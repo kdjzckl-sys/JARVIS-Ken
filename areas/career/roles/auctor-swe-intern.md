@@ -87,7 +87,7 @@ CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
 - **Direct field sales, WOW** — carried a quota door to door. Comfortable owning the explanation
   when a skeptical buyer wants to know why the thing works.
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.8 GPA.
+  2029 — 3.9 GPA.
 
 ### Cover letter — paste (269 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
@@ -234,3 +234,4 @@ CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
 - 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/auctor (curl, HTTP 200) still lists 'Software Engineering Intern' (id 9d67c881...), isListed true, OnSite New York, publishedAt 2026-04-13. No close date or season stated; closes stays blank. Packet now names the CV PDF (AI FOUNDER) so the board can attach it.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

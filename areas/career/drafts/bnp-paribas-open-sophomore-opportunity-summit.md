@@ -95,7 +95,7 @@ What a model can't show me is the client side: who needs the hedge, and why. BNP
 
 **What interests you about BNP Paribas' sustainability focus? (only if asked)** I haven't worked on sustainability finance, so I'd come to that session to learn. The part I'd want to understand is the markets side: how a desk hedges and finances the transition for clients, and whether that risk prices differently from the rest of the book.
 
-**Year / graduation / major / GPA:** Sophomore. Expected graduation May 2029 (inside the stated "Winter 2028 – Spring 2029" window). BS Mathematical Finance, Stillman School of Business, Seton Hall University. GPA: the PDF prints "Expected GPA: 3.8 / 4.0". If the field asks for cumulative, type what your transcript says. The page prefers 3.3+.
+**Year / graduation / major / GPA:** Sophomore. Expected graduation May 2029 (inside the stated "Winter 2028 – Spring 2029" window). BS Mathematical Finance, Stillman School of Business, Seton Hall University. GPA: the PDF prints "GPA: 3.9 / 4.0". If the field asks for cumulative, type what your transcript says. The page prefers 3.3+.
 
 **How did you hear about the Summit?** Your answer. Hunter can't know it.
 

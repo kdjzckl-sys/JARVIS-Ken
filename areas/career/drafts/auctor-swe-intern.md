@@ -74,7 +74,7 @@ CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
 - **Direct field sales, WOW** — carried a quota door to door. Comfortable owning the explanation
   when a skeptical buyer wants to know why the thing works.
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.8 GPA.
+  2029 — 3.9 GPA.
 
 ### Cover letter — paste (269 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 

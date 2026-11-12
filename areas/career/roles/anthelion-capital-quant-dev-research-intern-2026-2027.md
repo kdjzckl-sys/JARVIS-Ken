@@ -109,7 +109,7 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
   **200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** targets;
   **100+** to pre-LOI.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9 / 4.0**, expected May 2029.
 
 ### Cover note — paste into Ashby's free-text field if one exists
 
@@ -159,3 +159,4 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
 - 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/anthelioncap (curl, HTTP 200) still lists 'Quant Developer / Quant Research Intern - 2026/2027' (id 5e2ea37b...), the board's only job, isListed true, OnSite NYC, publishedAt 2026-07-23. No close date stated; closes stays blank.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

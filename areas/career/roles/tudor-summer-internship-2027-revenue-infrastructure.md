@@ -67,7 +67,7 @@ https://job-boards.greenhouse.io/tudorgroup/jobs/8103095
 | How did you hear about this job? | your answer; Hunter can't know it |
 | What location are you applying for? (multi-select) | **New York, NY only.** Leave Stamford, London and Singapore unchecked (NY-only seat gate, Kenneth 10-16) |
 | What is your graduation year? | **2029** |
-| What is your GPA? (3.4 or below / 3.5-4.0 / 4.0 or above) | Pick from your **transcript's cumulative** GPA. The PDF prints "Expected GPA: 3.8 / 4.0", which would be "3.5-4.0". **The posting's floor is "A minimum cumulative GPA of 3.5". If the transcript is below 3.5, don't apply.** |
+| What is your GPA? (3.4 or below / 3.5-4.0 / 4.0 or above) | Pick from your **transcript's cumulative** GPA. The PDF prints "GPA: 3.9 / 4.0", which would be "3.5-4.0". **The posting's floor is "A minimum cumulative GPA of 3.5". If the transcript is below 3.5, don't apply.** |
 | Will you now or in the future require sponsorship? | **No** (`profile.yml`) |
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
@@ -133,3 +133,4 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 ## Log
 - 2026-11-08 - Sourced and verified first-party. Greenhouse job 8103095 and its board API fetched: title "Summer Internship 2027 (Tudor Group)", updated 2026-10-27, no application deadline listed, pay $35-55/hr, locations NYC / Stamford CT / London / Singapore, no remote or hybrid statement (so in-person). Firms.md had it as "expected Q4"; it is live. cv_route check flags cv_variant REVIEW (file says BUYSIDE-SELLSIDE because Tudor is a hedge fund; the profile.yml lane default says S&T): decide the page in packet mode. Gate: pass. Score 82, status open, packet pending packet mode. Nothing submitted.
 - 2026-11-08 ~09:00 (hunter re-fire, packet mode): Greenhouse 8103095 re-read first-party (board API HTTP 200, updated 2026-10-27, still no deadline). Form questions read from the public API (?questions=true): no essays, optional cover letter, GPA bucket, grad year 2029 offered. Packet built on BUYSIDE-SELLSIDE (divergence from the profile.yml S&T default recorded in cv_variant_note). ATS exit 0, hard checks PASS, 43.3%. reviewer: NOT RUN (box under its RAM floor, no subagents). packet: drafted, resume_as_of 2026-11-08. Nothing submitted.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

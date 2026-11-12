@@ -7,7 +7,7 @@ eligible: no
 score: 53
 closes: ""
 days_left: none stated
-apply_url: https://www.trlm.com/apply/5076003007?gh_jid=5076003007
+apply_url: https://www.trlm.com/apply/?gh_jid=5076003007
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/trillium-summer-2027-equity-trader-internship-nyc.md

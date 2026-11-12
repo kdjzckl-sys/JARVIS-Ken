@@ -99,7 +99,7 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 | Standardized test type | ⚠ **yours** (SAT / ACT / Other) |
 | Best SAT result / Best ACT result | ⚠ **yours**. Both are required fields; pick "I don't have ... score" for the one you didn't take |
 | Anticipated graduation date range | **January 2029 - July 2029**. Never pick a range that isn't true |
-| GPA | **3.71 - 3.8**, to match the resume, which now prints "Expected GPA: 3.8 / 4.0" on every variant (Kenneth 11-04). ⚠ confirm |
+| GPA | **3.71 - 3.8**, to match the resume, which now prints "GPA: 3.9 / 4.0" on every variant (Kenneth 11-04). ⚠ confirm |
 | Sponsorship to begin working? | **No** (`areas/career/profile.yml`) |
 | Sponsorship in the future? | **No** |
 | Other context on sponsorship (optional) | leave blank |
@@ -117,7 +117,7 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 - FOMC reaction-function engine: ordered logit on 36 years of FOMC decisions, scored walk-forward across 233 scheduled meetings on point-in-time ALFRED data: 84.6% directional accuracy against a 68.7% always-hold baseline.
 - The futures strip caught 18.5 points more of the Fed's moves than the model at the same false-alarm rate, and that loss is published on the front page of the project.
 - Limit order book simulator calibrated against 1.2 million NASDAQ messages.
-- BS Mathematical Finance, Seton Hall, Expected GPA: 3.8 / 4.0.
+- BS Mathematical Finance, Seton Hall, GPA: 3.9 / 4.0.
 
 ### Short-answer bank (first round)
 
@@ -142,3 +142,4 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 - 2026-11-04 23:45 claims check vs S&T PDF (regenerated 2026-11-04): missing ['3.9'] -> drafted-stale until rebuilt.
 - 2026-11-04 23:50 rebuilt: GPA line moved to the resume's 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04, bin/resume/content.py line 20). All packet numbers now present in the S&T PDF text -> drafted.
 - 2026-11-08 - Re-verified first-party (Greenhouse API job 4823946101, first_published 2026-11-04, updated_at 2026-11-05): live, application_deadline null. Class text verbatim: 'Current student at a university in the United States or Canada graduating between September 2027 and July 2028 that is pursuing an Economics, Business, Finance or related degree'; eligible: no, kept open under the class-year rule. Housing: 'accommodations included'. Pay: posting states 'Base Salary: $165,000' (annualized figure; a candidate note called pay 'not stated', which is wrong). Gate pass. Open item for the packet pass: ats and reviewed are still blank, so it is not queue-eligible until the ATS gate and reviewer pass run.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

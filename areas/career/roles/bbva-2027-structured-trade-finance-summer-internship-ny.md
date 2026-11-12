@@ -135,7 +135,7 @@ Both asks are already drafted in `areas/network/outbox/2026-11-11-bbva/`, writte
 2. **Resume swap.** The Review page holds `IB.pdf` from 10/17. Upload `FINANCE.pdf` (11-04) so the letter's claims match the attached page.
 3. **PowerPoint.** The posting asks for it and the FINANCE page doesn't print it. Answer from what you've actually built.
 4. **Credit, structuring and trade-finance experience.** The page has none and the packet claims none. If the screen asks, the honest bridge is acquisition screening (see the risk answer).
-5. **"Strong academic record."** The PDF prints "Expected GPA: 3.8 / 4.0". If a form asks for cumulative GPA, type what the transcript says.
+5. **"Strong academic record."** The PDF prints "GPA: 3.9 / 4.0". If a form asks for cumulative GPA, type what the transcript says.
 6. **Cover-letter slot.** It's unknown whether this Easy Apply offers one. If it doesn't, keep the PDF for a recruiter follow-up.
 7. **Availability.** Confirm summer 2027 in New York is open. GM (applied 11-11) and GTB are for the same summer.
 8. **Posting asks with no evidence on the page:** pricing and return scenarios, client presentations, and working with Coverage, Risk and Legal. The nearest honest bridges are the Li Auto sensitivity and risk/reward case, and the AP document control (for documentation and detail). Nothing beyond those is claimed.
@@ -147,3 +147,4 @@ Both asks are already drafted in `areas/network/outbox/2026-11-11-bbva/`, writte
 - 2026-11-11: Easy Apply filled to the Review page by OUTCRY (contact prefilled; resume "Lionel, Kenneth Resume - IB.pdf" 10/17; sponsorship No). Final "Submit application" click is Kenneth's (auto-mode blocked the agent click). Open tab in Chrome.
 - 2026-11-11: posting read by OUTCRY in Kenneth's logged-in LinkedIn (read-only). BBVA-posted Easy Apply, NY on-site; eligibility, pay and duties copied from the posting. Status open.
 - 2026-11-11: filed as an unverified lead by OUTCRY from JARVIS's LinkedIn read. Verify on BBVA's posting before scoring or packeting.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

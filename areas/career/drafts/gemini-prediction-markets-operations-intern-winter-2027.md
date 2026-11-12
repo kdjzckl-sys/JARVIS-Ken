@@ -7,7 +7,7 @@ eligible: yes
 score: 81
 closes: ""
 days_left: none stated
-apply_url: https://boards.greenhouse.io/embed/job_app?for=gemini&token=8240204
+apply_url: https://job-boards.greenhouse.io/embed/job_app?for=gemini&token=8240204
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/gemini-prediction-markets-operations-intern-winter-2027.md

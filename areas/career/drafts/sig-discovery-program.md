@@ -64,7 +64,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 
 **Eligibility, verbatim, re-read 2026-10-01:** *"This opportunity is open to students who are planning to graduate in the winter of 2028 or the spring of 2029."* He graduates May 2029. Clears. Field list: *"Finance Economics Math/Applied Math Statistics Computer Science Engineering"* — Mathematical Finance sits inside it.
 
-**Form answers (from `profile.yml`):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ, United States · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · GPA 3.8 / 4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
+**Form answers (from `profile.yml`):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ, United States · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · GPA 3.9 / 4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
 
 ### Resume bullets — already on the S&T PDF, listed so he can see what the reader sees
 
@@ -80,7 +80,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 
 > Dear SIG Recruiting Team,
 >
-> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages, and the tape falsified five of my parameters. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029, and I'm applying for the Discovery Program in Capital Markets.
+> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages, and the tape falsified five of my parameters. I'm a Mathematical Finance sophomore at Seton Hall, 3.9 GPA, graduating May 2029, and I'm applying for the Discovery Program in Capital Markets.
 >
 > Most of what I build points at markets. I also wrote an ordered-logit model of the Fed's reaction function and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss. The market priced moves 18.5 points better at equal false-alarm cost. As Co-Vice President of the Hall Street Fund, I cover healthcare and wrote the thesis behind our 200-share Merck allocation.
 >

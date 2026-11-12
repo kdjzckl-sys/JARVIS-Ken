@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DealCard } from "./DealCard";
 import { LAMBO_COLOR, type OutboundChannelKey } from "./channels";
 import type { LeadVerdict } from "@/lib/outbound-engine.mjs";
@@ -87,6 +87,51 @@ function sortDeals(
 }
 
 /**
+ * Cards mounted per column before scrolling asks for more. Measured 2026-11-12
+ * with every card mounted (1,501 cards, 51,294 DOM nodes): a 2.4 s main-thread
+ * freeze on load and ~500 ms on every search keystroke. `content-visibility`
+ * saves layout and paint, not React's own work of building and diffing each
+ * card. Kenneth works the top of each column, the sort puts the right leads
+ * there, and the column header still counts the whole column.
+ */
+const FIRST_PAGE = 60;
+const NEXT_PAGE = 120;
+
+/**
+ * Sits after a column's last mounted card and asks for the next page when the
+ * column is scrolled to within ~2 screens of it. A plain button too, for a
+ * browser where the observer never fires.
+ */
+function MoreCards({ shown, total, onMore }: { shown: number; total: number; onMore: () => void }) {
+  const ref = useRef<HTMLButtonElement | null>(null);
+  const more = useRef(onMore);
+  useEffect(() => {
+    more.current = onMore;
+  });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) more.current();
+      },
+      { root: el.parentElement, rootMargin: "0px 0px 1200px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [shown]);
+  return (
+    <button
+      ref={ref}
+      onClick={onMore}
+      className="rounded px-1 py-2 text-center text-[10px] text-[var(--text-faint)] hover:text-accent"
+    >
+      showing {shown} of {total} · more
+    </button>
+  );
+}
+
+/**
  * The Kanban: one column per stage, cards sorted by qualification. Native HTML5
  * drag-and-drop — drop a card on a column to move it (optimistic, persisted via
  * onMove). Each column header shows count and, where it matters, summed ACV.
@@ -136,54 +181,61 @@ export function PipelineBoard({
 }) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [overStage, setOverStage] = useState<string | null>(null);
-  // No render cap: every card mounts, but each uses CSS `content-visibility:auto`
-  // so the browser skips layout/paint for off-screen cards. A 1,000-card column
-  // scrolls smoothly with no JS windowing and no dependency.
+  // Cards mounted per column (see FIRST_PAGE). Every card still carries CSS
+  // `content-visibility:auto`, so the mounted ones skip off-screen layout too.
+  const [limits, setLimits] = useState<Record<string, number>>({});
+  const showMore = useCallback(
+    (stageKey: string) => setLimits((l) => ({ ...l, [stageKey]: (l[stageKey] ?? FIRST_PAGE) + NEXT_PAGE })),
+    [],
+  );
 
   // The phone shown on a card. The deal's own `channels.phone` is canonical — BMW
   // enriched it from ALL its CSVs into the deal, so it covers every lead, not just
   // the two files the `phoneByCompany` join reads. We still take the confidence
   // label from that join when the company matches. Falls back to the join for any
   // deal without channels.
-  function phoneFor(d: Deal): { phone: string; confidence: string } | null {
-    const fromJoin = phoneByCompany ? phoneByCompany[companyKey(d.title)] : undefined;
-    if (d.channels?.phone) {
-      return { phone: d.channels.phone, confidence: fromJoin?.confidence ?? "" };
-    }
-    if (fromJoin) return fromJoin;
-    // Last: bosch's sidecar, keyed by id. deals.json is never written by
-    // enrichment, so this read is the only path from a harvested number to
-    // this card — and to `hasPhone`, which decides where the card sorts. The
-    // dial queue has always made this join; the board did not, which is why a
-    // handful of leads sat at the bottom of a column here and near the top of
-    // the call list. Same data, same order, both screens.
-    return enrichedPhones?.[d.id] ?? null;
-  }
+  const phoneFor = useCallback(
+    (d: Deal): { phone: string; confidence: string } | null => {
+      const fromJoin = phoneByCompany ? phoneByCompany[companyKey(d.title)] : undefined;
+      if (d.channels?.phone) {
+        return { phone: d.channels.phone, confidence: fromJoin?.confidence ?? "" };
+      }
+      if (fromJoin) return fromJoin;
+      // Last: bosch's sidecar, keyed by id. deals.json is never written by
+      // enrichment, so this read is the only path from a harvested number to
+      // this card — and to `hasPhone`, which decides where the card sorts. The
+      // dial queue has always made this join; the board did not, which is why a
+      // handful of leads sat at the bottom of a column here and near the top of
+      // the call list. Same data, same order, both screens.
+      return enrichedPhones?.[d.id] ?? null;
+    },
+    [phoneByCompany, enrichedPhones],
+  );
 
-  // "Has a phone" for the sort — exactly what the card resolves, so a "no phone"
-  // card and a bottom-sorted card always agree.
-  function hasPhone(d: Deal): boolean {
-    return phoneFor(d) !== null;
-  }
-
-  function attemptsOf(d: Deal): number {
-    return callAttempts?.[d.id] ?? 0;
-  }
-
-  function dealsIn(stageKey: string): Deal[] {
-    const idx = config.stages.findIndex((s) => s.key === stageKey);
-    return sortDeals(
-      deals.filter((d) => d.stage === stageKey),
-      idx,
-      hasPhone,
-      attemptsOf,
-    );
-  }
+  // Sorted columns, recomputed only when the leads or a sort input changes. A
+  // drag crossing into another column sets `overStage`, and that used to re-sort
+  // the whole book on every crossing.
+  const columns = useMemo(() => {
+    // "Has a phone" for the sort — exactly what the card resolves, so a "no
+    // phone" card and a bottom-sorted card always agree.
+    const hasPhone = (d: Deal) => phoneFor(d) !== null;
+    const attemptsOf = (d: Deal) => callAttempts?.[d.id] ?? 0;
+    const byStage: Record<string, Deal[]> = {};
+    for (const s of config.stages) byStage[s.key] = [];
+    for (const d of deals) byStage[d.stage]?.push(d);
+    const out: Record<string, Deal[]> = {};
+    config.stages.forEach((s, idx) => {
+      out[s.key] = sortDeals(byStage[s.key], idx, hasPhone, attemptsOf);
+    });
+    return out;
+  }, [deals, config.stages, phoneFor, callAttempts]);
 
   return (
     <div className="flex h-full gap-3 overflow-x-auto pb-2">
       {config.stages.map((stage, stageIdx) => {
-        const col = dealsIn(stage.key);
+        const col = columns[stage.key] ?? [];
+        const limit = limits[stage.key] ?? FIRST_PAGE;
+        const shownCards = col.length > limit ? col.slice(0, limit) : col;
         const acvSum = col.reduce((s, d) => s + (d.acv || 0), 0);
         const dialable = dialableByStage?.[stage.key];
         const isOver = overStage === stage.key;
@@ -269,7 +321,7 @@ export function PipelineBoard({
               role="list"
               aria-label={`${stage.label} — ${col.length} lead${col.length === 1 ? "" : "s"}`}
             >
-              {col.map((d) => (
+              {shownCards.map((d) => (
                 <DealCard
                   key={d.id}
                   deal={d}
@@ -286,6 +338,9 @@ export function PipelineBoard({
                   onReply={stage.key === "contacted" ? onReply : undefined}
                 />
               ))}
+              {shownCards.length < col.length ? (
+                <MoreCards shown={shownCards.length} total={col.length} onMore={() => showMore(stage.key)} />
+              ) : null}
               {col.length === 0 ? (
                 <div className="px-1 py-3 text-center text-[10px] text-[var(--text-faint)]">—</div>
               ) : null}

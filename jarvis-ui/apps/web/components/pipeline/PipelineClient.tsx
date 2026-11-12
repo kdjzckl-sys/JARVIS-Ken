@@ -109,6 +109,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
   // Last JSON seen per poll — skip setState when a tick brings nothing new, so an
   // idle poll never re-renders the board (keeps the memoized cards memoized).
   const lastDealsJson = useRef("");
+  const dealsEtag = useRef(""); // ETag of the last /api/lambo/deals 200
   const lastOutboundJson = useRef("");
 
   // BMW phone-confidence join for the Auctus board. The deal's own `channels.phone`
@@ -198,8 +199,14 @@ export function PipelineClient({ initial }: { initial: Store }) {
     const tick = async () => {
       if (busy.current || editing) return;
       try {
-        const res = await fetch("/api/lambo/deals", { cache: "no-store" });
+        // Send back the ETag from the last answer: an unchanged book comes back
+        // as an empty 304 (res.ok is false), so an idle tick moves no data.
+        const res = await fetch("/api/lambo/deals", {
+          cache: "no-store",
+          headers: dealsEtag.current ? { "If-None-Match": dealsEtag.current } : undefined,
+        });
         if (!res.ok) return;
+        const etag = res.headers.get("etag") ?? "";
         const data = (await res.json()) as {
           pipelines?: Store;
           enrichedPhones?: Record<string, { phone: string; confidence: string }>;
@@ -215,6 +222,10 @@ export function PipelineClient({ initial }: { initial: Store }) {
             lastDealsJson.current = json;
             setStore((cur) => ({ ...cur, ...data.pipelines }));
           }
+          // Remember the ETag only once this answer is on the board. A tick that
+          // lands mid-edit skips the merge, so it must not mark the data as seen,
+          // or every later tick would 304 and the board would never catch up.
+          dealsEtag.current = etag;
         }
       } catch {
         // keep last good snapshot on a read hiccup

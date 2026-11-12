@@ -99,7 +99,7 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 
 > Dear Citi Markets Recruiting Team,
 >
-> I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029, and your posting asks for Fall 2027 or Spring 2028 graduates.
+> I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, graduating May 2029, and your posting asks for Fall 2027 or Spring 2028 graduates.
 >
 > I'm applying anyway because of the work it describes: rotating across products, pitching trade ideas, and researching and marketing securities to institutional clients. That's the work I already choose to do. On my own time I built a two-sided limit order book simulator with a market-making seat in it and calibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified five of my parameters, which was the point: I wanted the market to tell me where my model was wrong.
 >

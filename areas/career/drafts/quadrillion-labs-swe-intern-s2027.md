@@ -121,7 +121,7 @@ below. **Read this version only.**
 - **Co-Vice President, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
   Merck & Co.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029 —
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9 / 4.0**, expected May 2029 —
   **currently a sophomore at a US university**, and **based in Hoboken, one PATH stop from
   Midtown.**
 

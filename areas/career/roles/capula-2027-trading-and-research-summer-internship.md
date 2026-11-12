@@ -73,14 +73,14 @@ mostly the form's eight short fields. Workable form, no account. No cover-letter
 | Degree level | Bachelor's |
 | Broad subject | Finance (or Mathematics, whichever the list offers; the degree is a BS in Mathematical Finance) |
 | Specific degree | BS Mathematical Finance, Stillman School of Business |
-| Expected grade/GPA | 3.8 / 4.0 |
+| Expected grade/GPA | 3.9 / 4.0 |
 | Expected graduation year | **2029.** The posting asks for 2027 or 2028 graduates, so this is an apply-anyway seat whatever the dropdown offers. If 2029 isn't in the list, you can't answer truthfully, so stop. |
 | Top office | New York |
 | Other offices | **Your call.** "None" is honest if you would only do New York. |
 | Gender | You answer |
 | Python proficiency | **Your call.** You built the Fed model in dependency-free Python; pick the level you'd defend in a live coding challenge. |
 | Other languages | TypeScript (order-book simulator), JavaScript/Node (Auctus systems). **You set the levels.** Don't list SQL unless it's true. |
-| Positions / awards | Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) · Founder, Auctus Systems & Ops (AI implementation consultancy) and Alt. Ego · Business and Service Leadership Scholarship · 2x High School Chess Champion · GPA 3.8 |
+| Positions / awards | Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) · Founder, Auctus Systems & Ops (AI implementation consultancy) and Alt. Ego · Business and Service Leadership Scholarship · 2x High School Chess Champion · GPA 3.9 |
 | Nationality / visas | **You supply** |
 | Referred by | Leave blank |
 | How did you hear | You choose the true one |
@@ -115,3 +115,4 @@ mostly the form's eight short fields. Workable form, no account. No cover-letter
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (one req across London / New York / Singapore / Hong Kong: select New York).
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

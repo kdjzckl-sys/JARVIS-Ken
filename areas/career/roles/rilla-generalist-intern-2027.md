@@ -71,7 +71,7 @@ The posting asks for *"Evidence that you've done hard things and figured stuff o
 
 Dear Rilla team,
 
-Rilla sells to companies that sell offline, to buyers who aren't tech companies. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, and that's the work I already do, plus the software behind it.
+Rilla sells to companies that sell offline, to buyers who aren't tech companies. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, and that's the work I already do, plus the software behind it.
 
 Since January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, from sourcing and decision-maker verification to multi-channel outreach, and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals.
 
@@ -101,10 +101,10 @@ Auctus has 210+ prospects in active outreach and I have carried self-sourced lea
 At WOW Brand I replaced generic-template outreach with 1,100+ individually researched packets - an invite email plus a call script, each grounded in a specific detail about that owner's business. Small-business owners can tell when you have not looked at what they do.
 
 **Why are you a fit for a generalist role?**
-I already split my week across sales (Primerica, WOW, Auctus), finance (300+ lower middle-market companies screened from CIMs and financials at Acquisition Network, a 3.8 expected GPA in Mathematical Finance) and building (the outbound system behind Auctus, on Next.js, Node and Postgres). None of that is a specialty yet; all of it is real output.
+I already split my week across sales (Primerica, WOW, Auctus), finance (300+ lower middle-market companies screened from CIMs and financials at Acquisition Network, a 3.9 GPA in Mathematical Finance) and building (the outbound system behind Auctus, on Next.js, Node and Postgres). None of that is a specialty yet; all of it is real output.
 
 **School / degree / graduation date.**
-Seton Hall University, Stillman School of Business - Bachelor of Science in Mathematical Finance, GPA 3.8/4.0, expected May 2029.
+Seton Hall University, Stillman School of Business - Bachelor of Science in Mathematical Finance, GPA 3.9 / 4.0, expected May 2029.
 
 **Are you currently enrolled in an undergraduate program?**
 Yes - full-time undergraduate, class of 2029.
@@ -147,3 +147,5 @@ None. No contact in the CRM is at Rilla or one step from it. The two "Bessemer" 
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-07 07:09 hunter daily: the 11-05 rebuild fixed 1 of 3 GPA lines. The other 2 packet lines ('(3.9)', 'a 3.9 in Mathematical Finance') -> '3.8 expected GPA', the PDF's wording. Packet stays drafted.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

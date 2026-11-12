@@ -78,7 +78,7 @@ https://careers-sig.icims.com/jobs/11571/discovery-event%3a--high-school-%2b-fir
 
 **Why are you interested in quantitative trading? (if asked, ~80 words)** I built a limit order book simulator to understand how a market maker's quotes interact with order flow, then tested it against real NASDAQ data. The data broke five of my assumptions. That gap between a model and a live book is what I want to see from inside a trading firm. Your posting puts "split-second decision-making" next to the math and the technology. That's the part I know from competitive chess, not from my code, and I want to see how a trading firm trains it. After this event I want to stay on SIG's radar for the on-site Discovery Program and the 2028 internship.
 
-**Expected graduation:** May 2029. **School:** Seton Hall University, Stillman School of Business. **Major:** BS Mathematical Finance. **GPA:** 3.8 / 4.0.
+**Expected graduation:** May 2029. **School:** Seton Hall University, Stillman School of Business. **Major:** BS Mathematical Finance. **GPA:** 3.9 / 4.0.
 
 **Session preference (if asked):** December 2026.
 

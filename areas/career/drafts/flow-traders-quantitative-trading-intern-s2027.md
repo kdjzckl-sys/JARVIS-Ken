@@ -76,7 +76,7 @@ misses include arbitrage, strategies, mental math and programming: reported, not
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; shipped **8** working systems on Node and Postgres backends; built a **970+** target outbound pipeline in-house.
 - **2x High School Chess Champion**; competitive chess on the Interests line — the one competitive-under-a-clock credential on the page.
 - **Technical:** Excel; Python — the two the posting names.
-- **BS Mathematical Finance, Seton Hall University**, Expected GPA **3.8 / 4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, Expected GPA **3.9 / 4.0**, expected May 2029.
 
 ### The essay — SPINE ONLY. Rewrite in your own words before pasting. 239 words as written, inside the 100-250 window; cut before you add.
 
@@ -86,7 +86,7 @@ misses include arbitrage, strategies, mental math and programming: reported, not
 >
 > So this fall I built the fast version. Trading Floor is a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared book. I calibrated it against 1.2 million messages of real NASDAQ order-book data, and the tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names. Quoting from the market-making seat on that book is the closest I’ve come to your traders’ work, and I want to see the real version: how they seize arbitrage opportunities and work together to optimize and improve their desk.
 >
-> I’m a Mathematical Finance sophomore with a 3.8 expected GPA. I also founded an AI implementation consultancy and shipped 8 working systems for it, so I’m used to building something, testing it and fixing what breaks. I was a two-time high school chess champion. The posting prefers the class of 2028; I’m class of 2029 and would rather be measured now than wait.
+> I’m a Mathematical Finance sophomore with a 3.9 GPA. I also founded an AI implementation consultancy and shipped 8 working systems for it, so I’m used to building something, testing it and fixing what breaks. I was a two-time high school chess champion. The posting prefers the class of 2028; I’m class of 2029 and would rather be measured now than wait.
 
 ### Short answers — superday / phone screen
 

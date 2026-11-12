@@ -62,7 +62,7 @@ The posting fixes the summer: *"You must be available to work full-time, in-offi
 **Where to apply:** https://dowjones.wd1.myworkdayjobs.com/Dow_Jones_Career/job/NYC---1211-Ave-of-the-Americas/Summer-2027-Internship-Program---B2B-Sales-Intern_Job_Req_55863
 **Pick one requisition.** Five identical-titled reqs went up on 2026-11-02. 55863 and 55864 read *"Business Area: Dow Jones - Risk Sales"*, and 55865, 55866 and 55867 read *"Business Area: Dow Jones - Risk"*. Apply to **55863** (Risk Sales). The posting doesn't say whether Dow Jones penalizes multiple applications, so don't file five.
 
-**Form answers (profile.yml / the SALES PDF):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · Expected graduation **May 2029** · GPA **3.8 / 4.0 (expected, as printed on the PDF)**, but type what your transcript says if the field asks for cumulative · Sponsorship now or future: **No** · How did you hear: Dow Jones careers site · EEO self-identification: **his to enter**.
+**Form answers (profile.yml / the SALES PDF):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · Expected graduation **May 2029** · GPA **3.9 / 4.0 (expected, as printed on the PDF)**, but type what your transcript says if the field asks for cumulative · Sponsorship now or future: **No** · How did you hear: Dow Jones careers site · EEO self-identification: **his to enter**.
 
 ### Resume bullets — all on the SALES PDF, in the read order a sales screener wants
 
@@ -114,6 +114,6 @@ The posting fixes the summer: *"You must be available to work full-time, in-offi
 0. **Two gaps the reviewer found that only you can close.** (a) The posting asks for *"Competency with the Microsoft Suite (Excel, Word, and PowerPoint)"*, and the SALES PDF prints Excel only. If the form asks, answer from what you actually use. (b) It asks for *"motivated by results"* and *"sell to customers"*, and the page has no closed sale. Auctus stops at "through to proposal". If you have a real booked meeting or close you can name, it's the strongest line you could add to the rejection answer. If you don't, leave it out.
 1. **The Workday account** (email and password). Creating it is your click, by rule.
 2. **The requisition choice.** 55863 is recommended (Risk Sales). Don't file all five.
-3. **Transcript GPA.** If the form asks for cumulative GPA, type what the transcript says. The PDF prints "Expected GPA: 3.8 / 4.0".
+3. **Transcript GPA.** If the form asks for cumulative GPA, type what the transcript says. The PDF prints "GPA: 3.9 / 4.0".
 4. **Any form question beyond the bank above.** The Workday application flow sits behind the account wall, so its questions were not read.
 5. **The pay unit.** The posting prints "$28.00 - $28.00" with no unit beside it. Hourly is the likely reading, but it is unconfirmed.

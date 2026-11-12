@@ -102,7 +102,7 @@ misses include arbitrage, strategies, mental math and programming: reported, not
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; shipped **8** working systems on Node and Postgres backends; built a **970+** target outbound pipeline in-house.
 - **2x High School Chess Champion**; competitive chess on the Interests line — the one competitive-under-a-clock credential on the page.
 - **Technical:** Excel; Python — the two the posting names.
-- **BS Mathematical Finance, Seton Hall University**, Expected GPA **3.8 / 4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, Expected GPA **3.9 / 4.0**, expected May 2029.
 
 ### The essay — SPINE ONLY. Rewrite in your own words before pasting. 239 words as written, inside the 100-250 window; cut before you add.
 
@@ -112,7 +112,7 @@ misses include arbitrage, strategies, mental math and programming: reported, not
 >
 > So this fall I built the fast version. Trading Floor is a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared book. I calibrated it against 1.2 million messages of real NASDAQ order-book data, and the tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names. Quoting from the market-making seat on that book is the closest I’ve come to your traders’ work, and I want to see the real version: how they seize arbitrage opportunities and work together to optimize and improve their desk.
 >
-> I’m a Mathematical Finance sophomore with a 3.8 expected GPA. I also founded an AI implementation consultancy and shipped 8 working systems for it, so I’m used to building something, testing it and fixing what breaks. I was a two-time high school chess champion. The posting prefers the class of 2028; I’m class of 2029 and would rather be measured now than wait.
+> I’m a Mathematical Finance sophomore with a 3.9 GPA. I also founded an AI implementation consultancy and shipped 8 working systems for it, so I’m used to building something, testing it and fixing what breaks. I was a two-time high school chess champion. The posting prefers the class of 2028; I’m class of 2029 and would rather be measured now than wait.
 
 ### Short answers — superday / phone screen
 
@@ -169,3 +169,5 @@ misses include arbitrage, strategies, mental math and programming: reported, not
 - 2026-11-05 09:00 reviewer (fresh context): no unsupported numbers. Blocking items fixed: "3.8" now "3.8 expected GPA" (PDF wording); misquotes of the posting fixed ("desk to improve" -> traders "work together to optimize and improve their desk"; "instead of a training class" cut, because the posting lists structured educational courses); "I never saw the closes" cut (unverifiable); the ATS note no longer calls the misses firm nouns. Also addressed: the opener no longer frames trading as taking a view; the essay now uses the posting’s "arbitrage" and "entrepreneurial" (founder line); essay prompt added to What’s missing. Left alone: the Auctus bullet counts inputs because the PDF states no client or revenue figure. Essay 239 words. One revision round, shipped.
 
 - 2026-11-08 - hunter verify pass: Greenhouse boards API 8047166 HTTP 200, live, updated_at 2026-10-13, first_published 2026-07-08, location New York. Class text unchanged: "Class of 2028, preferred" and "Candidate for a Bachelor's degree studying in the United States with a major in Finance, Science, Technology, Engineering, Mathematics, Statistics, Computer Science, Economics or related". Pay confirmed first-party (the candidate brief had it unknown): "the total compensation for this role includes a prorated base salary of $150,000." Housing: "Flow Traders will assist with housing and accommodations." Still rolling: "once all positions are filled, the recruitment process will close"; "the entire recruitment process can take between 5-10 weeks". Gate: PASS. Packet and score unchanged.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

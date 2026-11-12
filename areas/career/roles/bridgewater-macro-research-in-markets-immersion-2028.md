@@ -2,7 +2,7 @@
 employer: Bridgewater Associates, LP
 role: "2028 Investment Associate Intern - Macro Research in Markets Immersion"
 lane: s-and-t
-status: watch
+status: killed
 term: "Invitation-only one-day event, New York City office; date not listed; tied to the Summer Investment Internship"
 class_years: "\"designed for students in their sophomore year who are exploring a future in markets, trading, or macro research\" (page labels part of its text as last year's reference)"
 eligible: yes
@@ -61,3 +61,4 @@ None. Not open. No separate packet is ever needed (see above).
 
 ## Log
 - 2026-11-08 (hunter): Sourced and VERIFIED first-party (Greenhouse page and board API; first_published 2026-10-26, updated 2026-11-04). Page itself says applications are not yet open and shows last year's information. Gate: ask (buy-side track call). Filed watch, score 72, recheck 2026-11-22 for the open notice and event date.
+- 2026-11-12 — KILLED by the track gate (bin/career/track_gate.py). The S&T-only rule (Kenneth, 2026-10-11) drops this insight programme, and the buy-side call has no `track_call_by`. File kept. OUTCRY or Kenneth can revive it by setting `track_call_by`. The 2027-01-08 Macro Investing Immersion is reached by applying to bridgewater-investment-associate-intern-2028, which got its packet today.

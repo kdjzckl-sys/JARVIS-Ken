@@ -139,7 +139,7 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 
 > Dear Citi Markets Recruiting Team,
 >
-> I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029, and your posting asks for Fall 2027 or Spring 2028 graduates.
+> I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, graduating May 2029, and your posting asks for Fall 2027 or Spring 2028 graduates.
 >
 > I'm applying anyway because of the work it describes: rotating across products, pitching trade ideas, and researching and marketing securities to institutional clients. That's the work I already choose to do. On my own time I built a two-sided limit order book simulator with a market-making seat in it and calibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified five of my parameters, which was the point: I wanted the market to tell me where my model was wrong.
 >
@@ -190,3 +190,4 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - 2026-11-12 hunter daily: re-verified first-party (Workday CXS JSON, direct curl to req 25928736): `canApply: true`, "Posted 6 Days Ago", startDate 2026-11-06 unchanged — still the repost, not a new req. Full posting body re-grepped: "Anticipated Posting Close Date:</b></h2>Nov 13, 2026" verbatim, unchanged from 11-08. **Closes tomorrow — today is the last safe evening.** Eligibility text not re-pulled this pass (unchanged on 11-08, low drift risk on a static field). revisit -> 2026-11-13.
 - 2026-11-12 — 13:45 deadline re-verify (Workday CXS JSON, https://citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/job/New-York-New-York-United-States/Markets---Sales-and-Trading--Summer-Analyst--New-York-City---US--2027_25928736): HTTP 200, canApply true, 'Posted 6 Days Ago', startDate 2026-11-06, verbatim 'Anticipated Posting Close Date: Nov 13, 2026'. Unchanged; date_confidence stays estimated (Citi labels it anticipated). Eligibility re-pulled, unchanged: 'graduating in Fall 2027 or Spring 2028'.
 - 2026-11-12 — YAML repair: `score_note` was an unquoted value containing ': ' ('Anticipated Posting Close Date: Nov 13, 2026'), which made the whole frontmatter fail to parse (present in HEAD before this pass). Wrapped the value in single quotes; text unchanged.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

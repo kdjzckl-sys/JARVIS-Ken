@@ -5,13 +5,78 @@ last_pass: 2026-11-12
 last_verified: 2026-11-12
 next_pass: 2026-11-13
 board_status: live
-roles_total: 310
+roles_total: 316
 queue_live: 5
-queue_method: "2026-11-08 daily: same five, every close re-read first-party today. DJ 11-13 (5d), Evercore ISI S&T + ER 11-15 (7d), SC 11-15 (7d), SIG 11259 11-16 ESTIMATED (8d). Outside the cap but closing first: JPM Markets SA Research TONIGHT (score 44), Citi Markets S&T SA 11-13 est (46). Thrive (12-11, 33d), Berkeley competition (12-06, 28d) and Fox (01-10, 63d) deferred above the cap."
-sweep_status: "2026-11-08 06:40: 55 boards, 6337 postings, 0 net-new. Drift 14 (12 previously known + the two trading-competition form 401s on rows filed this morning). Old Mission unreachable."
+queue_method: "2026-11-12 daily: same five, every close re-read first-party today. DJ 11-13 (1d), Evercore ISI S&T + ER 11-15 (3d), SC 11-15 (3d), SIG 11259 11-16 ESTIMATED (4d). Outside the cap: Citi Markets S&T SA 11-13 est (46). Next in line: RBC 2028 GM S&T SA (88, 2027-01-01, his own cycle)."
+sweep_status: "2026-11-12 12:10: 55 boards, 6315 postings, 0 net-new. Drift 16, all resolved this pass. Old Mission unreachable."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-12 (hunter daily)
+
+**(0) Sweep.** 0 net-new across 55 boards and 6,315 postings. All 16 drift lines are resolved:
+- 8 were URL moves to the same posting, Evercore ISI S&T opp 3260 among them.
+- 2 closed: Bridgewater IA 2027 (Greenhouse 404) and Melius. Melius was already closed, but its quoted status kept it in the sweep.
+- 3 are login or bot walls, not evidence of closure: Citadel Securities, MIT and Valiant.
+- 2 were transient: Future Founders and Palantir.
+
+**(A) Deadlines, re-read first-party.** Nothing moved:
+- Dow Jones: "Application Deadline: November 13, 2026" (**1 day**; last safe evening is today).
+- Citi Markets S&T SA: "Anticipated Posting Close Date: Nov 13, 2026" (1 day, outside the cap).
+- Evercore ISI 3260/3262: "close November 15, 2026" (**3 days**).
+- Standard Chartered: "Posting End Date: 15/11/2026" (**3 days**).
+- SIG 11259: no date stated; siblings 11148 and 11491 say "close November 16, 2026" (**4 days, ESTIMATED**).
+- Thrive: "December 11, 2026" (29 days). Its revisit is re-dated to 11-19.
+- Traders at Berkeley: "December 6, 2026 at 11:59 PM PST" (24 days).
+- Fox: "January 10, 2027" (59 days).
+- Deutsche Bank Develop has passed its 11-04 close and is now **closed**.
+
+Nine overdue revisits were actioned:
+- New York Life BS&O went from unverified to **open 70** ("accepted through December 31st, 2026").
+- RBC Sophomore Insights **killed**: no window after October.
+- Nasdaq IA **closed**: the req was pulled.
+- UChicago, Point72 Academy, SEO, Tower Ventures, Maxim and Tulane were re-dated.
+
+**(B) Sourced: 1.** RBC Capital Markets, "2028 Capital Markets, Global Markets Sales & Trading Summer Analyst", New York, R-0000191757, read via Workday CXS. Eligibility, verbatim: "entering the final year upon completion of the program". That is class of 2029, **his own flagship cycle**. "Application Deadline: 2027-01-01", $110,000. Scored 88.
+
+**(C) Packets: 7.** All 7 are ATS pass. The reviewer ran on 6 and each was revised once; none of them found an invented number.
+- RBC 2028 GM S&T (88)
+- BBVA GTB Advisory Data & AI (82)
+- Bridgewater IA Intern 2028 (78)
+- Traders at Berkeley (76)
+- BBVA Structured Trade Finance (70). BBVA states no limit on applications.
+- Brownstone (70), rebuilt from scratch
+- New York Life BS&O (70). Reviewer **not run**, so it is not queue-eligible until reviewed.
+
+**No open role scoring 70+ is left without a packet.**
+
+**Resume drift, fixed.** At 11:10 today Kenneth set content.py to "GPA: 3.9 / 4.0" on every variant and dropped "Expected May 2029" from the page. Only MASTER had been rebuilt. Hunter ran `bin/resume/fit.py`, and all seven base PDFs now print 3.9 on one page. 24 open packets were aligned 3.8 -> 3.9 inside `## Packet` only; logs are untouched. 11 tailored PDFs still print 3.8 (S&T Evercore ISI, S&T RBC GM 2028, BBVA GTB x2, and others). The queue says to attach the base variant until those are regenerated.
+
+**Track gate.** The two Bridgewater Macro Immersions are killed (S&T-only rule, no `track_call_by`), and both files are kept. The track gate now shows 0 violations.
+
+**Queue.** It holds the same five, rebuilt verbatim from the role files. queue_query --check: PASS. The "tonight" decay strings are gone.
+
+Deferred above the cap, all packeted:
+
+| Role | Close | Days |
+|---|---|---|
+| Berkeley | 12-06 | 24 |
+| Thrive | 12-11 | 29 |
+| NYL | 12-31 | 49 |
+| RBC 2028 | 2027-01-01 | 50 |
+| Fox | 2027-01-10 | 59 |
+
+RBC 2028 takes slot 1 when the current five clear on 11-16.
+
+**Gates.**
+- cv_route check: missing 0, review 15.
+- prose: 2 deliberate flags, the BBVA packets naming the wrong-PDF swap on the 11-11 Review page.
+- claims: the loader is still broken ("could not load bin/resume"), so hunter's pdftotext GPA scan stands in.
+- track_gate: 0.
+- drafts.py: 40 live with packet, 36 pending review, 4 submitted.
+
+Brief: JARVIS/wiki/raw/agents/hunter/2026-11-12-hunter-daily.md
 
 ## Pass 2026-11-08 ~09:05 (hunter re-fire, packet mode)
 

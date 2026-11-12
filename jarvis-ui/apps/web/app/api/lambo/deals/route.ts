@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
   callAttemptsById,
@@ -49,7 +50,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ ok: false, error: `unknown pipeline "${pipeline}"` }, { status: 400 });
     }
     const file = await readDealsWithActivity(pipeline);
-    return NextResponse.json({
+    return jsonWithEtag(req, {
       ok: true,
       pipelines: { [pipeline]: file },
       enrichedPhones: await enrichedPhoneMap(),
@@ -57,12 +58,29 @@ export async function GET(req: Request) {
     });
   }
   const all = await readAllDeals();
-  return NextResponse.json({
+  return jsonWithEtag(req, {
     ok: true,
     pipelines: all,
     enrichedPhones: await enrichedPhoneMap(),
     callAttempts: await attemptsMap("auctus", all.auctus?.deals ?? []),
   });
+}
+
+/**
+ * JSON with a content-hash ETag. The board polls this every 6 s and the answer
+ * is ~2 MB, almost always unchanged. A caller that sends back the ETag it was
+ * given gets an empty 304 when nothing moved, and skips the download and the
+ * parse. Hashing the body costs ~3 ms. Callers that send no If-None-Match
+ * (curl, agents, the dial lane) get the same 200 they always did.
+ */
+function jsonWithEtag(req: Request, payload: unknown): Response {
+  const body = JSON.stringify(payload);
+  const etag = `"${createHash("sha1").update(body).digest("base64url")}"`;
+  const headers = { ETag: etag, "Cache-Control": "no-store" };
+  if (req.headers.get("if-none-match") === etag) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(body, { status: 200, headers: { ...headers, "Content-Type": "application/json" } });
 }
 
 /**

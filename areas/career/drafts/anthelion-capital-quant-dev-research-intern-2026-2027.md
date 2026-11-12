@@ -91,7 +91,7 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
   **200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** targets;
   **100+** to pre-LOI.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9 / 4.0**, expected May 2029.
 
 ### Cover note — paste into Ashby's free-text field if one exists
 

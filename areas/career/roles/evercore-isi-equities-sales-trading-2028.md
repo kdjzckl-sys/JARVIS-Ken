@@ -162,7 +162,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 > against the text of `Lionel, Kenneth Resume - S&T.pdf` (09-22). The 09-12 short-answer bank still holds, except: leave
 > out the "column every week" phrase there too.
 >
-> **One-liner:** Class of 2029, BS Mathematical Finance, 3.8 expected GPA. I build models, then test them against what the market
+> **One-liner:** Class of 2029, BS Mathematical Finance, 3.9 GPA. I build models, then test them against what the market
 > actually priced: my Fed reaction-function model lost to the fed funds futures strip by 18.5 points, and I published
 > that. What I have never done is say a view to someone who can trade against it.
 >
@@ -172,7 +172,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 > 18.5 points better. I published the loss. That result is why I want a Sales and Trading seat: the useful question was
 > never whether my view was clever, but whether it beat what was already priced.
 >
-> I am a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029. I also built a two-sided limit order
+> I am a Mathematical Finance sophomore at Seton Hall, 3.9 GPA, graduating May 2029. I also built a two-sided limit order
 > book with a market-making seat and an execution seat, then calibrated it against 1.2 million messages of real Nasdaq
 > data. The tape falsified five of my parameters before the corrected model passed 59 of 60 stylized-fact checks. As
 > Co-Vice President of the Hall Street Fund I oversee the pitch process and authored the thesis behind our 200-share
@@ -218,7 +218,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 
 #### The one-liner to lead with
 
-> Class of 2029, BS Mathematical Finance, 3.8 expected GPA. I write the research and I run the room it gets
+> Class of 2029, BS Mathematical Finance, 3.9 GPA. I write the research and I run the room it gets
 > presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare.
 > What I have never done is say a view to someone who can trade against it.
 
@@ -245,7 +245,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
   Postgres backends. *(Named deliberately and narrowly. The trading rotation covers **Cash,
   Electronic, Options and Program** - two of those four are systematic, and this is the only line on
   the page that reads on them. **He has never traded. Do not let this bullet imply he has.**)*
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **Expected GPA 3.8/4.0**,
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA: 3.9 / 4.0**,
   expected **May 2029.**
 
 > **CUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet.** It is the
@@ -257,7 +257,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 
 > Dear Evercore ISI Recruiting Team,
 >
-> I've written a pitch and defended it to a committee that could vote it down, but I've never said a view out loud to someone who can trade against it in the next minute. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029, and that gap is why I'm applying for the 2028 Equities Sales & Trading program.
+> I've written a pitch and defended it to a committee that could vote it down, but I've never said a view out loud to someone who can trade against it in the next minute. I'm a Mathematical Finance sophomore at Seton Hall, 3.9 GPA, graduating May 2029, and that gap is why I'm applying for the 2028 Equities Sales & Trading program.
 >
 > As Co-Vice President of the Hall Street Fund, our student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position. I build those views from filings, sell-side estimates and macro data, then have to hold them when the committee pushes back. I also oversee the fund's pitch process and organize its speaker events, office visits and networking nights, so the half of this desk that is talking to people is the half I already do every week. On a four-person Point72 equity research case, I worked on the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto.
 >
@@ -449,3 +449,5 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-11-07 15:46 hunter re-fire claims scan (pdftotext of the attached `S&T (Evercore ISI).pdf`, plus the generic S&T page): the 07:09 cut missed five more Stillman Exchange claims. Neither PDF prints them. All five are now cut, in the role file and in the queue copy: the 09-12 one-liner's 'and a weekly macro and policy column'; the 'Staff Writer, Stillman Exchange' bullet; 'and a column every week' in the sales-or-trading answer; the market-view answer now builds off the Hall Street Fund healthcare coverage instead of 'the beat you already write on for the Stillman Exchange'; and 'I have a weekly macro and policy column' in the sophomore answer. Nothing was added. WOW Brand '$3M+ in payment processing' checked: it's printed on the tailored PDF. Close is unchanged at 2026-11-15 (re-read 07:09 today).
 - 2026-11-08 hunter scan: re-verified first-party, tal.net opp 3260 rendered (no bot wall). Verbatim: 'Applications open September 9, 2026, and close November 15, 2026'; 'Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029'; 'Expected Base Salary Range: $115,000 - $115,000'; 'Students may submit a maximum of two applications'. Deadline unchanged, eligible yes, gate pass. 7 days. `revisit` cleared: the check it was set for is done; nothing left to revisit before the close. Packet text untouched this pass.
 - 2026-11-12 — 13:45 deadline re-verify: the stored apply_url (carrying session token xf-99abffff1473) now redirects to https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB (HTTP 200, rendered first try, no bot wall). SAME POSTING: opp 3260, same title, same graduation window ('Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029'), Apply form present (opp/3260/apply). The token was a stale session key, not a new requisition. apply_url updated to the tokenless canonical URL. Verbatim: 'Applications open September 9, 2026, and close November 15, 2026'; 'Applications will not be reviewed on a rolling basis.' Close unchanged.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

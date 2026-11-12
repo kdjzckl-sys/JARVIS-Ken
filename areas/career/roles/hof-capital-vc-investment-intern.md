@@ -156,7 +156,7 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
 - **Co-Vice President, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
   Merck & Co.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9 / 4.0**, expected May 2029.
 
 ### Cover note — paste
 
@@ -231,7 +231,7 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
    public, that is now the third role file recording the same gap — **it is costing you in the
    `ai` lane specifically.**
 4. **Expected graduation and current enrollment** — trivial, but pre-fill it: May 2029,
-   Seton Hall University, GPA 3.8.
+   Seton Hall University, GPA 3.9.
 
 ## Log
 - 2026-08-31 - **Re-verified live first-party. Posting renders in full; apply URL loads a
@@ -332,3 +332,4 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
 - 2026-10-28 (hunter via JARVIS): live. workstream.us HOF Capital "Venture Capital Investment Intern Fall 2026" HTTP 200, Apply button present, $1,000-6,000/month, New York / Remote; no deadline stated. The title is Fall 2026 and we are in late fall, so the seat can be filled at any time.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

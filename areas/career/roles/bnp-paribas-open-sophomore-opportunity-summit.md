@@ -106,7 +106,7 @@ What a model can't show me is the client side: who needs the hedge, and why. BNP
 
 **What interests you about BNP Paribas' sustainability focus? (only if asked)** I haven't worked on sustainability finance, so I'd come to that session to learn. The part I'd want to understand is the markets side: how a desk hedges and finances the transition for clients, and whether that risk prices differently from the rest of the book.
 
-**Year / graduation / major / GPA:** Sophomore. Expected graduation May 2029 (inside the stated "Winter 2028 – Spring 2029" window). BS Mathematical Finance, Stillman School of Business, Seton Hall University. GPA: the PDF prints "Expected GPA: 3.8 / 4.0". If the field asks for cumulative, type what your transcript says. The page prefers 3.3+.
+**Year / graduation / major / GPA:** Sophomore. Expected graduation May 2029 (inside the stated "Winter 2028 – Spring 2029" window). BS Mathematical Finance, Stillman School of Business, Seton Hall University. GPA: the PDF prints "GPA: 3.9 / 4.0". If the field asks for cumulative, type what your transcript says. The page prefers 3.3+.
 
 **How did you hear about the Summit?** Your answer. Hunter can't know it.
 
@@ -127,3 +127,4 @@ Two BNP contacts are in the CRM: `areas/network/contacts/alexa-brennan.md` (Anal
 - 2026-10-27 (hunter, S&T insight sweep): group.bnpparibas still 403s and bnppus.tal.net shows a captcha. Last edition (Jan 2026) was for grads Winter 2027-Spring 2028; the 2027 edition is not readable. Stays unverified. Revisit 11-15.
 - 2026-11-08 (hunter): VERIFIED first-party via usa.bnpparibas/en/jobs/open-sophomore-opportunity-summit/ (BNP's US site; group.bnpparibas still 403s). Window is now "Winter 2028 – Spring 2029", so eligible: yes (the earlier "no" came from last cycle's brochure). Global Markets named. Posted 2026-09-15, no deadline, Jan 13 & 14 (no year). Apply link is the bwelcome.hr.bnpparibas ATS (href only; not opened). unverified -> open, score 83. Gate: pass.
 - 2026-11-08 ~09:00 (hunter re-fire, packet mode): page re-read first-party (usa.bnpparibas, HTTP 200). Window, the Jan 13 & 14 dates, the 2028 SA interview line and the Global Markets description were all quoted from the live text. Still no deadline. Packet built on the S&T PDF, Global Markets only. ATS exit 0, hard checks PASS, 30.0%. reviewer: NOT RUN (box under its RAM floor, no subagents). packet: drafted, resume_as_of 2026-11-08. Nothing submitted.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

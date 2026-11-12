@@ -1,0 +1,262 @@
+"""Kenneth 2026-11-12: "when it says email them, her, him whoever with the emails there, figure out which
+is the best and draft an email".
+
+Scans the Auctus pipeline (areas/auctus/lambo/deals.json) for call notes that say to email the lead
+("email her", "Email them, the email is on their website", "steve@x.com email him"), picks the best
+address, and writes one draft per lead to drafts.json. outlook_drafts.ps1 saves them into SHU Outlook
+Drafts (never sends). Re-run any time: a lead is drafted once per instruction (drafted.json ledger).
+
+Picking the address, best first:
+  1. an address written in the same note as the instruction (what the person on the phone gave)
+  2. the decision-maker's own address (local part carries their first or last name)
+  3. the deal's channels.email
+  generic inboxes (info@, contact@, office@ ...) rank below a named one unless the call named them.
+  NEVER a template (firstname@, first.last@) or a status word ("verified"). When only a template exists,
+  the firm's own site is read (bin/enrich/crawlee/profile_hunt.py, robots-respecting) for the
+  decision-maker's real address; if that finds nothing the lead is reported, not guessed.
+
+Class C, deterministic, no send. USAGE  python os/auctus/outbound/email-them/build.py [--no-web]
+"""
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+R = HERE.parents[3]
+sys.path.insert(0, str(R / "bin" / "outbound"))
+sys.path.insert(0, str(R / "bin" / "enrich" / "crawlee"))
+from human_voice import check_voice  # noqa: E402
+
+DEALS = R / "areas" / "auctus" / "lambo" / "deals.json"
+LEDGER = HERE / "drafted.json"
+TODAY = dt.date(2026, 11, 12) if "--today-fixed" in sys.argv else dt.date.today()
+NL = "\n"
+
+INSTR = re.compile(r"\b(?:e-?mail|send (?:an )?e-?mail to)\s+(?:them|her|him|the (?:owner|broker|contact))\b", re.I)
+EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,24}")
+TEMPLATE_LOCAL = {"firstname", "first.last", "first_last", "firstlast", "first", "last", "flast", "f.last",
+                  "firstinitiallastname", "name", "yourname", "email"}
+STATUS_WORDS = {"guessed", "verified", "pattern-matched"}
+GENERIC = re.compile(r"^(info|contact|office|admin|hello|sales|inquiries|inquiry|team|mail|frontdesk|reception|support)\b", re.I)
+NICK = {"richard": ["dick", "rick", "rich"], "robert": ["bob", "rob"], "william": ["bill", "will"],
+        "james": ["jim", "jimmy"], "steven": ["steve"], "stephen": ["steve"], "michael": ["mike"],
+        "thomas": ["tom"], "joseph": ["joe"], "elizabeth": ["liz", "beth"], "katherine": ["kate", "kathy"]}
+CAL = "https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outlook&utm_content=followup"
+SIG = NL.join(["--", "Kenneth Lionel", "Founder, Auctus Systems & Ops", "AI operations for small and mid-market firms",
+               "auctussystemsops.com", "923 Garden St, Apt 2, Hoboken, NJ 07030",
+               "If you'd rather not hear from me, reply and I won't email again."])
+
+# One value line per lead, written from the deal's own signal (no invented stats). A new lead without a
+# line here gets the fallback for its vertical (VERTICAL below) and is flagged for a human read.
+LINE = {
+    "monarch-title-agency-inc": "Title shops spend a lot of the day on order entry, search follow-ups and closing paperwork, and that's the work we set AI up to handle.",
+    "team-francesco-christies-international-real-estate-group-hob": "Teams your size spend a lot of time on listing paperwork, transaction files and client follow-ups, and that's the kind of work we set AI up to take off the staff.",
+    "the-agency-rutherford": "A new office is the easiest time to set up how listings, transaction files and agent questions get handled, and AI can run a lot of that from day one.",
+    "tarvin-realtors": "With Passaic's rent control rules covering the rentals you manage, there are a lot of notices and dates to track, and we set up AI that tracks them and drafts the paperwork.",
+    "christina-gibbons-group": "At $240M a year from one team, there's a lot of transaction paperwork and client follow-up, and that's the kind of work we set AI up to take off the staff.",
+    "henry-j-austin-health-center": "I saw you're hiring a call center patient service rep, and appointment scheduling is one of the first things we set AI up to handle so the team can focus on patients.",
+    "zona-properties": "With buildings from 1 to 100 units, a lot of leasing calls come in after hours, and we set up AI that answers them and books showings so none go to voicemail.",
+    "all-island-property-options": "Every missed call from an owner or tenant costs a management company, and we set up AI that answers, logs and routes those calls when the office is busy.",
+    "atl-partners": "Congrats on the COO role. At a 14-person firm the ops seat carries a lot of reporting and back and forth, and I can show you two or three pieces AI could take over first.",
+    "librett-real-estate-group": "New Rochelle's lead certificate rule means a lot of inspection dates and re-certifications to track across your rentals, and we set up AI that tracks them and drafts the paperwork.",
+}
+SUBJECT = {
+    "monarch-title-agency-inc": "Order entry at Monarch Title",
+    "team-francesco-christies-international-real-estate-group-hob": "Following up on today's call",
+    "the-agency-rutherford": "After speaking with Maria",
+    "tarvin-realtors": "Passaic rent control and your rentals",
+    "christina-gibbons-group": "$240M a year from one team",
+    "henry-j-austin-health-center": "Before you fill the call center role",
+    "zona-properties": "After-hours leasing calls",
+    "all-island-property-options": "After speaking with Mya",
+    "young-america-capital-llc": "Your intern program",
+    "atl-partners": "Your first year as COO",
+    "librett-real-estate-group": "New Rochelle's lead certificate rule",
+}
+VERTICAL = [
+    (re.compile(r"title|settlement|abstract", re.I), "Title shops spend a lot of the day on order entry, search follow-ups and closing paperwork, and that's the work we set AI up to handle."),
+    (re.compile(r"-pm-|property management|propert(y|ies)", re.I), "Every missed call from an owner or tenant costs a management company, and we set up AI that answers, logs and routes those calls when the office is busy."),
+    (re.compile(r"health|medical|clinic|dental", re.I), "Scheduling, reminders and intake take up a lot of the front desk's day, and that's the kind of work we set AI up to handle."),
+    (re.compile(r"ib-pe|capital|partners|advis", re.I), "Firms your size carry a lot of reporting and back and forth on a small team, and I can show you two or three pieces AI could take over first."),
+    (re.compile(r"re-|real[- ]estate|realt|brokerage|homes", re.I), "Teams your size spend a lot of time on listing paperwork, transaction files and client follow-ups, and that's the kind of work we set AI up to take off the staff."),
+]
+
+
+def segments(notes: str) -> list[str]:
+    return [s.strip() for s in re.split(r"\s+/\s+|\s+·\s+|\n+", notes or "") if s.strip()]
+
+
+def valid(addr: str) -> bool:
+    a = addr.strip().lower()
+    if a in STATUS_WORDS or "@" not in a:
+        return False
+    return a.split("@")[0] not in TEMPLATE_LOCAL
+
+
+def dm_names(subtitle: str) -> tuple[str, list[str]]:
+    name = re.split(r"\s*[·|,]\s*", subtitle or "")[0].strip()
+    parts = [p for p in re.split(r"[^A-Za-z]+", name) if len(p) >= 2]
+    first = parts[0] if parts else ""
+    toks = [p.lower() for p in parts if len(p) >= 3]
+    for p in list(toks):
+        toks += NICK.get(p, [])
+    return first, toks
+
+
+def pick(deal: dict, seg: str) -> tuple[str, str, list]:
+    """-> (address, why, ranked candidates)"""
+    first, toks = dm_names(deal.get("subtitle", ""))
+    cands: dict[str, list] = {}
+
+    def add(a: str, pts: int, why: str):
+        a = a.strip().rstrip(".,;:")
+        if not valid(a):
+            return
+        k = a.lower()
+        c = cands.setdefault(k, [a, 0, []])
+        c[1] += pts
+        c[2].append(why)
+
+    for a in EMAIL.findall(seg):
+        add(a, 100, "given on the call")
+    for a in EMAIL.findall(deal.get("notes", "")):
+        add(a, 5, "in the deal notes")
+    ch = str((deal.get("channels") or {}).get("email") or "")
+    if "@" in ch:
+        add(ch, 10, "deal's channels.email")
+    for k, c in cands.items():
+        local = k.split("@")[0]
+        if any(t in local for t in toks):
+            c[1] += 40
+            c[2].append("decision-maker's own address")
+        if GENERIC.match(local):
+            c[1] -= 30
+            c[2].append("shared inbox")
+    ranked = sorted(cands.values(), key=lambda c: -c[1])
+    if ranked:
+        return ranked[0][0], "; ".join(dict.fromkeys(ranked[0][2])), ranked
+    return "", "", []
+
+
+def site_lookup(deal: dict) -> tuple[str, str]:
+    """Only templates on file: read the firm's own site for the DM's real address."""
+    tmpl = str((deal.get("channels") or {}).get("email") or "")
+    dom = tmpl.split("@")[-1] if "@" in tmpl else ""
+    m = re.search(r"src:\s*([a-z0-9.-]+\.[a-z]{2,24})", deal.get("notes", ""), re.I)
+    site = "https://" + (dom or (m.group(1) if m else ""))
+    if site == "https://":
+        return "", "no site on file"
+    import profile_hunt as PH  # stdlib only; robots-respecting; a 403/429 is a no
+    name = re.split(r"\s*[·|,]\s*", deal.get("subtitle", ""))[0].strip()
+    res = PH.hunt({"id": deal["id"], "firm": deal["title"], "dm": name, "site": site, "current_email": tmpl})
+    for h in res.get("hits", []):
+        if h.get("own_domain") and h.get("rule") == "name":
+            return h["email"], f"decision-maker's address on the firm's site ({h['page']})"
+    return "", f"site read, no named address found ({res.get('pages', 0)} pages)"
+
+
+def when(seg: str) -> str:
+    m = re.search(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b", seg)
+    if not m:
+        return ""
+    mo, d = int(m.group(1)), int(m.group(2))
+    y = int(m.group(3)) if m.group(3) else TODAY.year
+    y = y + 2000 if y < 100 else y
+    try:
+        day = dt.date(y, mo, d)
+    except ValueError:
+        return ""
+    if day > TODAY:
+        day = day.replace(year=day.year - 1)
+    n = (TODAY - day).days
+    if n == 0:
+        return " earlier today"
+    if n == 1:
+        return " yesterday"
+    if n < 7:
+        return " on " + day.strftime("%A")
+    return " in " + day.strftime("%B")
+
+
+def call_line(seg: str) -> str:
+    w = when(seg)
+    gk = re.search(r"\bspoke (?:to|with) ([A-Z][a-z]+)|\b([A-Z][a-z]+)[- ]gk\b", seg)
+    if gk:
+        return f"I spoke with {gk.group(1) or gk.group(2)} when I called{w} and was told to reach you by email."
+    if re.search(r"in a meeting", seg, re.I):
+        return f"I called{w} while you were in a meeting, so I'm following up here."
+    if re.search(r"\bpto\b|out of (the )?office|vacation", seg, re.I):
+        return f"I called{w} while you were out of the office and was told email was the best way to reach you."
+    if re.search(r"website", seg, re.I):
+        return f"I called{w} and was pointed to this address, so I'm following up here."
+    return f"I called the office{w} and was told email was the best way to reach you."
+
+
+def compose(deal: dict, seg: str, to: str) -> tuple[str, str, list]:
+    first, toks = dm_names(deal.get("subtitle", ""))
+    local = to.split("@")[0].lower()
+    someone_else = not GENERIC.match(local) and not any(t in local for t in toks)
+    hi = "Hi," if someone_else or not first else f"Hi {first},"
+    flags = []
+    if re.search(r"intern(ship)? program|internship", seg, re.I):
+        subj = SUBJECT.get(deal["id"], "Your intern program")
+        body = NL.join([hi, "", f"Kenneth Lionel here. When I called{when(seg)} about Auctus it wasn't a fit, but I wanted to ask about your intern program. I'm a mathematical finance student at Seton Hall, class of 2029.",
+                        "", "Is there a good way to apply, or someone I should send my resume to?", "", "Best,", "Kenneth"])
+        return subj, body, flags
+    line = LINE.get(deal["id"])
+    if not line:
+        hay = f"{deal.get('source', '')} {deal.get('title', '')}"
+        line = next((v for rx, v in VERTICAL if rx.search(hay)), VERTICAL[-1][1])
+        flags.append("generic value line (no LINE entry): read before sending")
+    subj = SUBJECT.get(deal["id"], "Following up on my call")
+    body = NL.join([hi, "", f"Kenneth Lionel here, founder of Auctus Systems & Ops in Hoboken. {call_line(seg)} {line}",
+                    "", f"Do you have 20 minutes Friday or Saturday? If not, any open time is here: {CAL}",
+                    "", "Best,", "Kenneth", "", SIG])
+    return subj, body, flags
+
+
+def main() -> int:
+    raw = DEALS.read_text(encoding="utf-8").lstrip("﻿")
+    deals = json.loads(raw)["deals"]
+    done = json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.exists() else {}
+    out, report = [], []
+    for d in deals:
+        if (d.get("qual") or {}).get("disqualified") or d.get("stage") in ("won", "lost"):
+            continue
+        segs = [s for s in segments(d.get("notes", "")) if INSTR.search(s)]
+        if not segs:
+            continue
+        seg = segs[-1]  # the latest instruction
+        key = d["id"] + ":" + hashlib.sha1(seg.encode()).hexdigest()[:10]
+        if key in done:
+            continue
+        to, why, ranked = pick(d, seg)
+        if not to and "--no-web" not in sys.argv:
+            to, why = site_lookup(d)
+        row = {"id": d["id"], "title": d["title"], "instruction": seg[-220:], "key": key,
+               "considered": [c[0] for c in ranked] or [str((d.get("channels") or {}).get("email") or "")]}
+        if not to:
+            row["status"] = "NO ADDRESS: " + (why or "only a template on file") + ". Not guessed."
+            report.append(row)
+            continue
+        subj, body, flags = compose(d, seg, to)
+        bad = check_voice(subj, body.split(NL + "--" + NL)[0])
+        row.update(to=to, why=why, subject=subj, voice=bad or "ok", flags=flags, status="DRAFT")
+        report.append(row)
+        out.append({"id": d["id"], "title": d["title"], "key": key, "to": to, "subject": subj, "body": body})
+    (HERE / "drafts.json").write_text(json.dumps({"built": TODAY.isoformat(), "drafts": out}, indent=1, ensure_ascii=False), encoding="utf-8")
+    (HERE / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    for r in report:
+        print(f"{r['status'][:9]:9} {r['title'][:44]:44} -> {r.get('to', '-'):38} | {r.get('why', r['status'])[:90]}"
+              + (f" | VOICE {r['voice']}" if r.get("voice") not in (None, "ok") else ""))
+    print(f"{len(out)} drafts staged, {sum(1 for r in report if r['status'] != 'DRAFT')} without a usable address")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -86,7 +86,7 @@ https://careers-sig.icims.com/jobs/11571/discovery-event%3a--high-school-%2b-fir
 
 **Why are you interested in quantitative trading? (if asked, ~80 words)** I built a limit order book simulator to understand how a market maker's quotes interact with order flow, then tested it against real NASDAQ data. The data broke five of my assumptions. That gap between a model and a live book is what I want to see from inside a trading firm. Your posting puts "split-second decision-making" next to the math and the technology. That's the part I know from competitive chess, not from my code, and I want to see how a trading firm trains it. After this event I want to stay on SIG's radar for the on-site Discovery Program and the 2028 internship.
 
-**Expected graduation:** May 2029. **School:** Seton Hall University, Stillman School of Business. **Major:** BS Mathematical Finance. **GPA:** 3.8 / 4.0.
+**Expected graduation:** May 2029. **School:** Seton Hall University, Stillman School of Business. **Major:** BS Mathematical Finance. **GPA:** 3.9 / 4.0.
 
 **Session preference (if asked):** December 2026.
 
@@ -106,3 +106,4 @@ https://careers-sig.icims.com/jobs/11571/discovery-event%3a--high-school-%2b-fir
 - 2026-10-28 (hunter via JARVIS): live. careers.sig.com/api/jobs?keywords=discovery HTTP 200: req 11571 "Discovery Event: High School + First Year College Students (Virtual)", posted 2026-10-05; "offered in December 2026 and May 2027. Students applying for the December 2026 session will hear from us in fall 2026". No close date stated; the December session needs the application in now. careers-sig.icims.com/jobs/11571/job?in_iframe=1 also HTTP 200.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
+- 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.

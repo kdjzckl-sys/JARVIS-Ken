@@ -72,7 +72,7 @@ https://job-boards.greenhouse.io/tudorgroup/jobs/8103095
 | How did you hear about this job? | your answer; Hunter can't know it |
 | What location are you applying for? (multi-select) | **New York, NY only.** Leave Stamford, London and Singapore unchecked (NY-only seat gate, Kenneth 10-16) |
 | What is your graduation year? | **2029** |
-| What is your GPA? (3.4 or below / 3.5-4.0 / 4.0 or above) | Pick from your **transcript's cumulative** GPA. The PDF prints "Expected GPA: 3.8 / 4.0", which would be "3.5-4.0". **The posting's floor is "A minimum cumulative GPA of 3.5". If the transcript is below 3.5, don't apply.** |
+| What is your GPA? (3.4 or below / 3.5-4.0 / 4.0 or above) | Pick from your **transcript's cumulative** GPA. The PDF prints "GPA: 3.9 / 4.0", which would be "3.5-4.0". **The posting's floor is "A minimum cumulative GPA of 3.5". If the transcript is below 3.5, don't apply.** |
 | Will you now or in the future require sponsorship? | **No** (`profile.yml`) |
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
