@@ -79,3 +79,92 @@ For basketball, swap the middle line: "I saw you played basketball at <school>; 
 ## Next
 - **extro (queued; launches when RAM is at least 1.5 GB):** LinkedIn keyword searches at the 8 application firms (chess, basketball, Tamil, philosophy, track). Then confirm current seats for the names above and file them as CRM contacts.
 - Kenneth's own outreach data: replies come from the SHU tie and the academic path. Lead with Seton Hall wherever it applies; use the hobby as the second line.
+
+## Sweep 2026-11-12 (workflow)
+
+Verified shared-interest leads from the 11-12 workflow pass. Drafts only; nothing sent. `keep` means name, firm, interest and seat are all stated on a retrieved page. `keep_old: confirm seat` means interest and firm are stated, but the seat is missing or the source is too old. Contact files are written for `keep` rows only, and only where the five-field sourced gate holds on a current seat.
+
+### Chess
+| Firm | Person | Seat | Evidence | Source | Status |
+|---|---|---|---|---|---|
+| JPMorgan Chase | NM Asuka Nakamura | not stated | JPMC top four, NACCL 2026 wk 2/4 (9.5+ pts); JPMC captain, board 1, NYCCL 2023 | [chess.com wk 4](https://www.chess.com/blog/charlottechesscenter/the-naccl-playoff-chase-intensifies-week-4-recap) | keep_old: confirm seat |
+| JPMorgan Chase | FM Maggie Feng | not stated | JPMC, NACCL 2026 wk 2 and wk 4 | [chess.com wk 2](https://www.chess.com/blog/charlottechesscenter/jane-street-and-capital-one-lead-naccl-week-2-recap) | keep_old: confirm seat |
+| JPMorgan Chase | Georgiy Zhikharev | not stated | JPMC board 3, NYCCL 2023 | [chess.com NYCCL 2023](https://www.chess.com/blog/Alisa_Melekhina/nyc-corporate-chess-league-returns-as-deutsche-bank-prevails-in-mega-summer-knock-out-championships) | keep_old: confirm seat |
+| DRW | NM Nicholas Desmarais | not stated | leads DRW, NACCL 2026 wk 2 | [chess.com wk 2](https://www.chess.com/blog/charlottechesscenter/jane-street-and-capital-one-lead-naccl-week-2-recap) | keep_old: confirm seat |
+| DRW | NM Andrew Lu | not stated | leads DRW, NACCL 2026 wk 2 (common name: match DRW first) | same | keep_old: confirm seat |
+| DRW | Samuel Olutola | not stated | DRW player, NACCL S13 wk 1 (2026-04-20) | [chess.com wk 1](https://www.chess.com/blog/charlottechesscenter/naccls-13th-season-underway-week-1-recap) | keep_old: confirm seat |
+| Susquehanna (SIG) | Andy Wu | not stated | 2.5/3 for SIG, NACCL 2026 wk 4 (common name) | [chess.com wk 4](https://www.chess.com/blog/charlottechesscenter/the-naccl-playoff-chase-intensifies-week-4-recap) | keep_old: confirm seat |
+| Susquehanna (SIG) | FM Ethan Li | not stated | SIG player, NACCL S13 wk 1 (common name) | [chess.com wk 1](https://www.chess.com/blog/charlottechesscenter/naccls-13th-season-underway-week-1-recap) | keep_old: confirm seat |
+| Jump Trading | Vladimir Gramagin | not stated | Jump co-captain NYCCL 2023; GS team 2018 (US Chess). House door if Jump opens | [chess.com NYCCL 2023](https://www.chess.com/blog/Alisa_Melekhina/nyc-corporate-chess-league-returns-as-deutsche-bank-prevails-in-mega-summer-knock-out-championships) | keep_old: confirm seat |
+| Jump Trading | Andrey Krasnov | not stated | Jump co-captain NYCCL 2023; blocked_by Gramagin | same | keep_old: confirm seat |
+| Jump Trading | Ashwin Agnihotri | not stated | Jump player, NACCL 2026 wk 2 (mentions are losses only: no game hook) | [chess.com wk 2](https://www.chess.com/blog/charlottechesscenter/jane-street-and-capital-one-lead-naccl-week-2-recap) | keep_old: confirm seat |
+| Jump Trading | Jack Lapinski | not stated | Jump player, NACCL S1 wk 1 (2025); not re-confirmed in 2026 | [chess.com S1 wk 1](https://www.chess.com/blog/charlottechesscenter/north-american-corporate-chess-league-season-starts-week-1-recap) | keep_old: confirm seat |
+| Goldman Sachs | Sarah Ascherman | not stated (team captain) | GS chess captain, NYCCL 2023. Strongest single GS door | [chess.com NYCCL 2023](https://www.chess.com/blog/Alisa_Melekhina/nyc-corporate-chess-league-returns-as-deutsche-bank-prevails-in-mega-summer-knock-out-championships) | keep_old: confirm seat |
+| Goldman Sachs | IM Zhe Quan | not stated | GS top board, NYCCL 2023 (no hook on the loss) | same | keep_old: confirm seat |
+| Goldman Sachs | IM Bogdan Vioreanu | not stated | GS top board, NYCCL 2023 | same | keep_old: confirm seat |
+| BlackRock | Alice Dong | not stated | BlackRock board 2, NYCCL 2023 (Bloomberg 2024 detail is snippet-only, unused) | same | keep_old: confirm seat |
+| Deutsche Bank | Nuj Naguleswaran | "banking analyst" (mid-2023 caption) | DB winning team, NYCCL 2023 | same | keep (gate hold: seat is 3 yrs old and IB, not S&T; 11-12 search found no current confirmation; no file) |
+| RBC Capital Markets | Kevin He | not stated | RBC captain, NYCCL 2023 (common name) | same | keep_old: confirm seat |
+| HSBC | NM Kevin Cao | not stated | HSBC captain, NYCCL 2023 | same | keep_old: confirm seat |
+| SMBC Group | Igor Sobolev | not stated | SMBC captain, NYCCL 2023 | same | keep_old: confirm seat |
+| BBVA Securities (ex-SocGen) | Paul Schepel | not stated | led SocGen's NYCCL debut 2023; BrokerCheck shows BBVA since 3/2025. Past-tense hook only | same; [BrokerCheck](https://brokercheck.finra.org/individual/summary/6414624) | keep_old: confirm seat |
+| BNY Mellon | Eric Dong | not stated | BNY captain, NYCCL 2023 | same | keep_old: confirm seat |
+| Bank of America | IM Victor Shen | not stated | BofA board 1, NYCCL 2018; employer unverified since | [US Chess 2018](https://new.uschess.org/news/alisa-ny-corporate-chess-league-lessons-playing-organizing) | keep_old: confirm seat |
+
+### Lacrosse
+| Firm | Person | Seat | Evidence | Source | Status |
+|---|---|---|---|---|---|
+| Morgan Stanley | Kaleb Knighten | Fixed Income Electronic Trading Desk, NYC (no title) | played collegiate lacrosse, Southwestern '25 (page dated 2026-01-08; re-fetched 11-12) | [Southwestern](https://www.southwestern.edu/live/news/17230-video-kaleb-knighten-25-reflects-on-his-journey) | keep (filed: `contacts/kaleb-knighten.md`, blocked_by `adeel-quraish.md`) |
+| Barclays | Jake Carraway | Associate, NY financial sponsors (IB, as of 2024-06) | PLL, Philadelphia Waterdogs | [eFinancialCareers](https://www.efinancialcareers.com/news/lacrosse-banking) | keep (gate hold: seat is from 2024 and IB; 11-12 search found no current confirmation; no file) |
+| Morgan Stanley | Seamus Glynn | not stated (wealth mgmt session) | Penn State lacrosse alum, NYC career day 2024-11-25 | [Penn State](https://gopsusports.com/news/2024/12/6/mens-lacrosse-players-travel-to-new-york-city-for-annual-career-information-day) | keep_old: confirm seat |
+| Bank of America (printed "BofA Merrill Lynch") | Sean O'Brien | not stated (wealth mgmt session) | Penn State lacrosse alum '92, same event (very common name) | same | keep_old: confirm seat |
+
+### Tamil
+| Firm | Person | Seat | Evidence | Source | Status |
+|---|---|---|---|---|---|
+| unconfirmed (BNY appears only in a LinkedIn snippet) | Balamurali Kothandaraman | not stated (tech per snippet) | President, New Jersey Tamil Sangam FY2022; VP FY2019-21 (990 filings). Do not cite BNY | [ProPublica 990](https://projects.propublica.org/nonprofits/organizations/201953408) | keep_old: confirm seat |
+
+### Channels (events and leagues to show up at)
+- **NYC Corporate Chess League (NYCCL)**, run by FM Alisa Melekhina and Alexandra Tuhrim. Latest: Summer Spritz blitz, 2026-06-25, Chief Flatiron (Two Sigma won). [ChessBase India](https://www.chessbase.in/news/nyccl-summer-spritz-speed-chess-two-sigma-wins-2026)
+- **North American Corporate Chess League (NACCL)**, Charlotte Chess Center, online spring season; S13 playoffs began 2026-05-28. JPMC, Jane Street, DRW, SIG, Jump, Goldman and Capital One field teams. [chess.com blog](https://www.chess.com/blog/charlottechesscenter)
+- **FIDE World Corporate Chess Championship**: online qualifiers, then finals (MS runner-up 2025). Must be employed since March 1 of the event year. [FIDE](https://worldcorporate.fide.com)
+- **IEX traders' chess tournament**, IEX HQ NYC, every April since 2023, about 70 players from about 20 firms. [Bloomberg](https://www.bloomberg.com/news/articles/2024-04-19/-flash-boys-ditch-happy-hour-to-compete-with-chess-grandmaster)
+- **Jane Street NY Chess League** (S16, 2026, 14 teams) and its summer tournament. [Jane Street](https://www.janestreet.com/culture/street-view/2026-05-05/)
+- **IMC US Chess Academy**: Chess.com qualifier, Chicago finals, tied to recruiting; 2026 was Jul 12-13, watch for 2027. [IMC](https://www.imc.com/chess)
+- **Optiver Chess Championship**: live finals in September with GM Anish Giri. [Optiver](https://www.optiver.com/insights/news/a-glimpse-into-life-in-championship-chess-with-anish-giri/)
+- **Penn State men's lacrosse NYC Career Information Day**: late November each year. [Penn State](https://gopsusports.com/news/2024/12/6/mens-lacrosse-players-travel-to-new-york-city-for-annual-career-information-day)
+- **Rutgers men's lacrosse NYC Career Development Day**: Jan/Feb; alumni traders host. [Rutgers](https://scarletknights.com/news/2022/1/17/mens-lacrosse-annual-nyc-career-development-day)
+- **Premier Lacrosse League** season (Jun-Sep): several players hold NYC finance day jobs. [eFinancialCareers](https://www.efinancialcareers.com/news/lacrosse-banking)
+- **Manhattan University student-athlete networking day at Goldman HQ** (Oct 2025, organized by alum Larry Grassi '93). [GoJaspers](https://gojaspers.com/news/2025/10/28/general-six-student-athletes-participate-in-networking-day-at-goldman-sachs-hq.aspx)
+- **Seton Hall O'Brien Capital Markets Colloquium**: every February (18th was 2026-02-11, with BlackRock, BNY Pershing and MS alumni). [SHU](https://www.shu.edu/business/capital-markets-colloquium.html)
+- **UMN Carlson "On Location" NYC finance trek**: January, with an alumni night (Timberwolves/Minnesota tie). [Carlson](https://carlsonschool.umn.edu/news/location-new-york-city)
+- **Net Gain charity basketball** (Youth INC, NYU): no roster or date found since 2012; check youthinc.org. [HedgeCo 2012](https://hedgeco.net/news/03/2012/philanthropy-private-equity-vs-hedge-fund-basketball-tournament.html)
+- **FeTNA convention**: the 39th ran 2026-07-02 to 07-04 at the NJ Convention & Exposition Center; 2027 date not found. [FeTNA](https://fetna.org/)
+- **New Jersey Tamil Sangam** events (Pongal in January, Tamil New Year in April). [Sulekha](https://events.sulekha.com/new-jersey-tamil-sangam-event-organizer-95)
+- **Tamils in Finance** (Toronto, TSX market close each January) and **CTPA "Toast to Success"** (Toronto, September). No current board member sits at a target firm. [Tamils in Finance board](https://tamilsinfinance.ca/board/), [CTPA](https://tamilprofessional.app.neoncrm.com/event.jsp?event=969)
+- **Fordham SMIF member bios**: philosophy/psychology minors, chess, basketball, named S&T placements. Several names are already in the CRM, so check each. [Fordham SMIF](https://www.fordhamsmif.com/current-members)
+
+### Zero
+- BBVA: only job postings (Schepel above came via BrokerCheck, not a BBVA page).
+- Scotiabank: only an IB hockey player and a former-employee Tamil tie.
+- Trillium Trading: no named person (Chris Moon already on file).
+- Bank of China (US): only postings and filings.
+- Kalshi: only its chess prediction markets.
+- Gemini: no named person.
+- Citi: nothing.
+- Optiver: sponsors players but names no employee-players; one first-name-only basketball line.
+- Hudson River Trading, Flow Traders, Virtu, Mizuho, MUFG, Nomura, Natixis, TD Securities, CIBC, State Street, Balyasny: nothing.
+- Citadel Securities: only Aidan Reilly (already in CRM); Cole Williams is at Citadel the hedge fund, in ops.
+- IMC: Mumbai staff, first names only.
+- BMO: Hao Li is snippet-only (Bloomberg returned 403), not sourced.
+- Jefferies: Jenny Krush is named at NYCCL 2026 but not shown as a player.
+- Two Sigma, Morgan Stanley, Deutsche Bank, BNP Paribas, Barclays, UBS, Wells Fargo, Jane Street (chess): every name found is already on this sheet.
+- BNP Paribas (athletics): no new names; the Business Insider lacrosse-list lead failed on DNS.
+- RBC Capital Markets: no new names (Edwards and Virgin on file; Agudelo played soccer).
+- Goldman Sachs (Tamil/music): the Saketharaman lead failed TLS and is likely an India tech seat; not returned.
+- JPMorgan (athletics): Anagha Nair is already in the CRM.
+- Seton Hall tie: every SHU alum found is already in the CRM (Glory, Reddy, McLain, Rosta, Galan).
+- Tamil / Indian film and music: no sourced individual at an S&T firm.
+- Houston Cougars / UH Bauer alumni in NY S&T: none named.
+- Sprint / track: no sprinters found at any listed firm.
+- Blocked, retry by hand: USA Lacrosse "Lacrosse prepares J.P. Morgan staffers" (404), Business Insider India lists (DNS), JHU lacrosse trip (403), Goldman careers blog (403), Citadel Securities Rabil page (403), SHU colloquium bios PDF (410).
