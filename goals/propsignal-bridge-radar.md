@@ -1165,6 +1165,11 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       choice). This session's own handoff pulse flagged DANGER again (592 MB free, commit 93%, battery 57%).
       No file touched, no network call, no commit. Holding; not re-logging further detail per standing
       discipline against noise until RAM clears or Kenneth answers.
+      **RE-CHECKED 2026-11-12 (stark, eighth pass same day):** direct `ram-floor.py --check`: 894 MB free,
+      floor 1500 — still BELOW, same two-way block (RAM floor + Kenneth's unanswered three-way lender-list
+      choice). This thread's own handoff pulse flagged DANGER (975 MB free, commit 93%, battery 57%) before
+      this pass even started. No file touched, no network call, no commit. Holding; not re-logging further
+      detail per standing discipline against noise until RAM clears or Kenneth answers.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before

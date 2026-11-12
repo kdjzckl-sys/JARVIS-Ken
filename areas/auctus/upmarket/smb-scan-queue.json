@@ -1,0 +1,937 @@
+[
+ {
+  "id": "leslie-j-garfield-co",
+  "firm": "Leslie J. Garfield & Co",
+  "site": "https://lesliegarfield.com/"
+ },
+ {
+  "id": "coleman-real-estate",
+  "firm": "Coleman Real Estate",
+  "site": "https://colemanrealestate.com/"
+ },
+ {
+  "id": "hqm-loans-high-quality-mortgage",
+  "firm": "HQM Loans (High Quality Mortgage)",
+  "site": "https://hqmloans.com/"
+ },
+ {
+  "id": "keller-williams-park-views-secaucus-mc",
+  "firm": "Keller Williams Park Views (Secaucus MC)",
+  "site": "https://www.kwparkviews.com/"
+ },
+ {
+  "id": "rosa-agency-inc-neno-rosa",
+  "firm": "Rosa Agency Inc (Neno-Rosa)",
+  "site": "https://rosaagency.com/"
+ },
+ {
+  "id": "joseph-a-del-forno-inc",
+  "firm": "Joseph A. Del Forno Inc",
+  "site": "https://delfornorealestate.com/"
+ },
+ {
+  "id": "boyne-realty",
+  "firm": "Boyne Realty",
+  "site": "https://boynerealtyjc.com/"
+ },
+ {
+  "id": "re-max-1st-advantage-dekanski-home-selling-team",
+  "firm": "RE/MAX 1st Advantage - Dekanski Home Selling Team",
+  "site": "https://dekanski.com/"
+ },
+ {
+  "id": "coccia-realty-inc-better-homes-gardens",
+  "firm": "Coccia Realty Inc (Better Homes & Gardens)",
+  "site": "https://cocciarealty.com/"
+ },
+ {
+  "id": "elysian-realty",
+  "firm": "Elysian Realty",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "douglas-elliman-of-nj-llc",
+  "firm": "Douglas Elliman of NJ LLC",
+  "site": "https://www.elliman.com/"
+ },
+ {
+  "id": "rem-residential",
+  "firm": "R.E.M. Residential",
+  "site": "https://remny.com/"
+ },
+ {
+  "id": "md-squared-property-group",
+  "firm": "MD Squared Property Group",
+  "site": "https://mdsquaredpropertygroup.com/"
+ },
+ {
+  "id": "fortune-title-agency",
+  "firm": "Fortune Title Agency",
+  "site": "https://fortunetitle.com/"
+ },
+ {
+  "id": "first-bergen-title-agency",
+  "firm": "First Bergen Title Agency",
+  "site": "https://firstbergentitle.com/"
+ },
+ {
+  "id": "acres-land-title-agency",
+  "firm": "Acres Land Title Agency",
+  "site": "https://acrestitle.com/"
+ },
+ {
+  "id": "compass-nj-jc-office",
+  "firm": "Compass NJ (JC office)",
+  "site": "https://compass.com/"
+ },
+ {
+  "id": "compass-nj-hoboken-office",
+  "firm": "Compass NJ (Hoboken office)",
+  "site": "https://jerseycitylifehomes.com/"
+ },
+ {
+  "id": "coldwell-banker-realty-hoboken",
+  "firm": "Coldwell Banker Realty - Hoboken",
+  "site": "https://cbrealty.com/"
+ },
+ {
+  "id": "keller-williams-city-life-realty-hoboken",
+  "firm": "Keller Williams City Life Realty Hoboken",
+  "site": "https://kwcitylifehoboken.com/"
+ },
+ {
+  "id": "team-francesco-christies-international-real-estate-group-hob",
+  "firm": "Team Francesco / Christie's International Real Estate Group Hoboken",
+  "site": "https://teamfrancesco.com/"
+ },
+ {
+  "id": "century-21-semiao-associates-secaucus",
+  "firm": "Century 21 Semiao & Associates - Secaucus",
+  "site": "https://www.century21semiao.com/"
+ },
+ {
+  "id": "century-21-semiao-associates-kearny",
+  "firm": "Century 21 Semiao & Associates - Kearny",
+  "site": "https://www.century21semiao.com/"
+ },
+ {
+  "id": "re-max-on-the-hudson-hoboken",
+  "firm": "RE/MAX On The Hudson Hoboken",
+  "site": "https://remax.net/"
+ },
+ {
+  "id": "realmart-realty-llc",
+  "firm": "Realmart Realty LLC",
+  "site": "https://realmart.com/"
+ },
+ {
+  "id": "kislak-company",
+  "firm": "Kislak Company",
+  "site": "https://kislakrealty.com/"
+ },
+ {
+  "id": "gebroe-hammer-associates",
+  "firm": "Gebroe-Hammer Associates",
+  "site": "https://gebroehammer.com/"
+ },
+ {
+  "id": "bussel-realty-corp",
+  "firm": "Bussel Realty Corp",
+  "site": "https://bussel.com/"
+ },
+ {
+  "id": "mile-square-property-management-llc",
+  "firm": "Mile Square Property Management LLC",
+  "site": "https://milesquarepm.com/"
+ },
+ {
+  "id": "story-residential-compass",
+  "firm": "Story Residential (Compass)",
+  "site": "https://storyresidential.com/"
+ },
+ {
+  "id": "access-homes-realty",
+  "firm": "Access Homes Realty",
+  "site": "https://accessrealtynj.com/"
+ },
+ {
+  "id": "exit-on-the-hudson-realty",
+  "firm": "Exit On The Hudson Realty",
+  "site": "https://exitonthehudson.com/"
+ },
+ {
+  "id": "the-property-shop-inc",
+  "firm": "The Property Shop Inc",
+  "site": "https://aol.com/"
+ },
+ {
+  "id": "able-title-agency-llc",
+  "firm": "Able Title Agency LLC",
+  "site": "https://able-title.com/"
+ },
+ {
+  "id": "harper-management",
+  "firm": "Harper Management",
+  "site": "https://harpermgt.com/"
+ },
+ {
+  "id": "golden-mortgage-corporation",
+  "firm": "Golden Mortgage Corporation",
+  "site": "https://goldmortgage.com/"
+ },
+ {
+  "id": "ams-mortgage-services-inc",
+  "firm": "AMS Mortgage Services Inc.",
+  "site": "https://amsmtg.com/"
+ },
+ {
+  "id": "independence-search-abstract-co-inc",
+  "firm": "Independence Search & Abstract Co. Inc.",
+  "site": "https://aol.com/"
+ },
+ {
+  "id": "afrm-title-abstract-llc",
+  "firm": "AFRM Title & Abstract LLC",
+  "site": "https://afrmtitle.com/"
+ },
+ {
+  "id": "power-realty-group",
+  "firm": "Power Realty Group",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "salmon-real-estate",
+  "firm": "Salmon Real Estate",
+  "site": "https://salmonrealestate.com/"
+ },
+ {
+  "id": "nicholas-real-estate-agency",
+  "firm": "Nicholas Real Estate Agency",
+  "site": "https://nicholasrealestate.com/"
+ },
+ {
+  "id": "lattimer-realty",
+  "firm": "Lattimer Realty",
+  "site": "https://aol.com/"
+ },
+ {
+  "id": "prestige-title-agency-inc",
+  "firm": "Prestige Title Agency Inc",
+  "site": "https://prestigetitle.net/"
+ },
+ {
+  "id": "prime-mortgage-company",
+  "firm": "Prime Mortgage Company",
+  "site": "https://primemtgusa.com/"
+ },
+ {
+  "id": "passaic-valley-title-service-inc",
+  "firm": "Passaic Valley Title Service Inc",
+  "site": "https://pvts.com/"
+ },
+ {
+  "id": "quintessential-mortgage-group-llc",
+  "firm": "Quintessential Mortgage Group LLC",
+  "site": "https://qmgllc.com/"
+ },
+ {
+  "id": "shore-view-property-management",
+  "firm": "Shore View Property Management",
+  "site": "https://shoreviewpm.com/"
+ },
+ {
+  "id": "mem-property-management",
+  "firm": "MEM Property Management",
+  "site": "https://memproperty.com/"
+ },
+ {
+  "id": "rondinelli-real-estate",
+  "firm": "Rondinelli Real Estate",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "richmond-property-management",
+  "firm": "Richmond Property Management",
+  "site": "https://richmondpm.com/"
+ },
+ {
+  "id": "hudson-heritage-realty-inc",
+  "firm": "Hudson Heritage Realty, Inc.",
+  "site": "https://hudsonheritagerealty.com/"
+ },
+ {
+  "id": "briante-realty-group-llc",
+  "firm": "Briante Realty Group, LLC",
+  "site": "https://brianterealtygroup.com/"
+ },
+ {
+  "id": "fischer-real-estate-brokers-richard-c-fischer-inc",
+  "firm": "Fischer Real Estate Brokers (Richard C. Fischer Inc.)",
+  "site": "https://fischerbrokers.com/"
+ },
+ {
+  "id": "the-gallery-residential-brokerage",
+  "firm": "The Gallery Residential Brokerage",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "robert-a-mccaffrey-realty-inc",
+  "firm": "Robert A. McCaffrey Realty, Inc.",
+  "site": "https://mccaffreyrealty.com/"
+ },
+ {
+  "id": "goodbuy-homes-nj-realty-gbhnj",
+  "firm": "GoodBuy Homes NJ Realty (GBHNJ)",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "lois-schneider-realtor",
+  "firm": "Lois Schneider Realtor",
+  "site": "https://lsrnj.com/"
+ },
+ {
+  "id": "david-realty-group",
+  "firm": "David Realty Group",
+  "site": "https://davidrealtygroup.com/"
+ },
+ {
+  "id": "michelle-david-realty-group",
+  "firm": "Michelle David Realty Group",
+  "site": "https://michelledavidgroup.com/"
+ },
+ {
+  "id": "leesa-byrnes-realty",
+  "firm": "Leesa Byrnes Realty",
+  "site": "https://leesabrealty.com/"
+ },
+ {
+  "id": "kerrigan-country-realty",
+  "firm": "Kerrigan Country Realty",
+  "site": "https://kerriganrealty.com/"
+ },
+ {
+  "id": "hamptons-realty-associates",
+  "firm": "Hamptons Realty Associates",
+  "site": "https://hamptonsrealtyassoc.com/"
+ },
+ {
+  "id": "simon-harrison-real-estate",
+  "firm": "Simon Harrison Real Estate",
+  "site": "https://aol.com/"
+ },
+ {
+  "id": "netter-real-estate-inc",
+  "firm": "Netter Real Estate Inc.",
+  "site": "https://netterrealestate.com/"
+ },
+ {
+  "id": "premium-group-realty-p-realty-ny",
+  "firm": "Premium Group Realty (P Realty NY)",
+  "site": "https://prealtyny.com/"
+ },
+ {
+  "id": "wardell-realty-inc",
+  "firm": "Wardell Realty Inc.",
+  "site": "https://wardellrealty.com/"
+ },
+ {
+  "id": "driftwood-real-estate-group",
+  "firm": "Driftwood Real Estate Group",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "stone-goff-partners",
+  "firm": "Stone-Goff Partners",
+  "site": "https://stonegoff.com/"
+ },
+ {
+  "id": "midcap-advisors-llc",
+  "firm": "MidCap Advisors, LLC",
+  "site": "https://midcapadvisors.com/"
+ },
+ {
+  "id": "clarion-capital-partners-llc",
+  "firm": "Clarion Capital Partners, LLC",
+  "site": "https://www.clarion-capital.com/"
+ },
+ {
+  "id": "young-america-capital-llc",
+  "firm": "Young America Capital, LLC",
+  "site": "https://yacapital.com/"
+ },
+ {
+  "id": "dbd-investment-bank",
+  "firm": "DBD Investment Bank",
+  "site": "https://dbdinvestmentbank.com/"
+ },
+ {
+  "id": "empire-valuation-consultants-llc",
+  "firm": "Empire Valuation Consultants, LLC",
+  "site": "https://empireval.com/"
+ },
+ {
+  "id": "vss-capital-partners",
+  "firm": "VSS Capital Partners",
+  "site": "https://vss.com/"
+ },
+ {
+  "id": "north-star-title-agency-llc",
+  "firm": "North Star Title Agency LLC",
+  "site": "https://northstartitle.com/"
+ },
+ {
+  "id": "corporate-fuel-advisors",
+  "firm": "Corporate Fuel Advisors",
+  "site": "https://corporatefuel.com/"
+ },
+ {
+  "id": "management-planning-inc-mpi",
+  "firm": "Management Planning, Inc. (MPI)",
+  "site": "https://mpival.com/"
+ },
+ {
+  "id": "librett-real-estate-group",
+  "firm": "Librett Real Estate Group",
+  "site": "https://librett.com/"
+ },
+ {
+  "id": "our-shore-real-estate",
+  "firm": "Our Shore Real Estate",
+  "site": "https://ourshorerealestate.net/"
+ },
+ {
+  "id": "metro-title-agency-inc",
+  "firm": "Metro Title Agency, Inc.",
+  "site": "https://metrotitle.net/"
+ },
+ {
+  "id": "forescene-title-agency-llc",
+  "firm": "Forescene Title Agency, LLC",
+  "site": "https://forescenetitle.com/"
+ },
+ {
+  "id": "fineprint-settlements-llc",
+  "firm": "FinePrint Settlements, LLC",
+  "site": "https://fpstitle.com/"
+ },
+ {
+  "id": "e-title-solutions-llc",
+  "firm": "e-Title Solutions, LLC",
+  "site": "https://e-titlesolutions.com/"
+ },
+ {
+  "id": "penzone-realty-llc",
+  "firm": "Penzone Realty, LLC",
+  "site": "https://penzonerealty.com/"
+ },
+ {
+  "id": "guardhill-financial-llc",
+  "firm": "GuardHill Financial LLC",
+  "site": "https://guardhill.com/"
+ },
+ {
+  "id": "premium-mortgage-corporation",
+  "firm": "Premium Mortgage Corporation",
+  "site": "https://premiummortgage.com/"
+ },
+ {
+  "id": "meadowbrook-financial-mortgage-bankers-corp",
+  "firm": "Meadowbrook Financial Mortgage Bankers Corp.",
+  "site": "https://mfmbankers.com/"
+ },
+ {
+  "id": "lynx-mortgage-bank-llc",
+  "firm": "Lynx Mortgage Bank LLC",
+  "site": "https://lynxmortgageny.com/"
+ },
+ {
+  "id": "partners-realty-group",
+  "firm": "Partners Realty Group",
+  "site": "https://njhomepartners.com/"
+ },
+ {
+  "id": "abstracts-incorporated",
+  "firm": "Abstracts, Incorporated",
+  "site": "https://abstractsinc.com/"
+ },
+ {
+  "id": "integrated-coverage-group",
+  "firm": "Integrated Coverage Group",
+  "site": "https://icgrisk.com/"
+ },
+ {
+  "id": "aec-advisors",
+  "firm": "AEC Advisors",
+  "site": "https://aecadvisors.com/"
+ },
+ {
+  "id": "fasten-halberstam-llp",
+  "firm": "Fasten Halberstam LLP",
+  "site": "https://fhllp.com/"
+ },
+ {
+  "id": "mspc-certified-public-accountants-and-advisors-pc",
+  "firm": "MSPC Certified Public Accountants and Advisors P.C.",
+  "site": "https://mspc.cpa/"
+ },
+ {
+  "id": "ddk-company-llp",
+  "firm": "DDK & Company LLP",
+  "site": "https://ddkcpas.com/"
+ },
+ {
+  "id": "houdini-plumbing-service-llc",
+  "firm": "Houdini Plumbing Service LLC",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "flood-watch-plumbing",
+  "firm": "Flood Watch Plumbing",
+  "site": "https://yahoo.com/"
+ },
+ {
+  "id": "curcio-plumbing-heating",
+  "firm": "Curcio Plumbing & Heating",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "continental-plumbers-llc",
+  "firm": "Continental Plumbers, LLC",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "above-and-beyond-plumbing-and-heating-llc",
+  "firm": "Above and Beyond Plumbing and Heating LLC",
+  "site": "https://gmail.com/"
+ },
+ {
+  "id": "silversons-realty-llc",
+  "firm": "Silversons Realty LLC",
+  "site": "https://silversons.com/"
+ },
+ {
+  "id": "homes-by-mara-realty",
+  "firm": "Homes By Mara Realty",
+  "site": "https://homesbymara.com/"
+ },
+ {
+  "id": "john-savoretti-realty",
+  "firm": "John Savoretti Realty",
+  "site": "https://optonline.net/"
+ },
+ {
+  "id": "the-modlin-group",
+  "firm": "The Modlin Group",
+  "site": "https://modlingroup.com/"
+ },
+ {
+  "id": "kleier-residential",
+  "firm": "Kleier Residential",
+  "site": "https://kleiers.com/"
+ },
+ {
+  "id": "mirador-real-estate",
+  "firm": "Mirador Real Estate",
+  "site": "https://miradorny.com/"
+ },
+ {
+  "id": "glen-kelly-real-estate-llc",
+  "firm": "Glen Kelly Real Estate LLC",
+  "site": "https://glenkelly.com/"
+ },
+ {
+  "id": "defelice-realty-group-llc",
+  "firm": "DeFelice Realty Group LLC",
+  "site": "https://defelicerealtygroup.com/"
+ },
+ {
+  "id": "atlantic-coast-abstract-company-inc",
+  "firm": "Atlantic Coast Abstract Company Inc",
+  "site": "https://atlanticcoastabstract.com/"
+ },
+ {
+  "id": "russo-real-estate",
+  "firm": "Russo Real Estate",
+  "site": "https://russorealestate.com/"
+ },
+ {
+  "id": "costanza-realtors-inc",
+  "firm": "Costanza Realtors Inc",
+  "site": "https://costanzarealtors.com/"
+ },
+ {
+  "id": "triumph-group-real-estate",
+  "firm": "Triumph Group Real Estate",
+  "site": "https://triumphbrokerage.com/"
+ },
+ {
+  "id": "donovan-realty-development-inc",
+  "firm": "Donovan Realty & Development Inc",
+  "site": "https://donovanrealtygroup.com/"
+ },
+ {
+  "id": "twill-realty-llc",
+  "firm": "Twill Realty LLC",
+  "site": "https://twillrealty.com/"
+ },
+ {
+  "id": "all-ways-lending",
+  "firm": "All Ways Lending",
+  "site": "https://allwayslending.com/"
+ },
+ {
+  "id": "century-21-viewpoint-realty",
+  "firm": "Century 21 Viewpoint Realty",
+  "site": "https://www.portliberte.com/"
+ },
+ {
+  "id": "northshore-properties-realty",
+  "firm": "Northshore Properties Realty",
+  "site": "https://www.northshorepropertiesrealty.com/"
+ },
+ {
+  "id": "agency-on-the-ave",
+  "firm": "Agency on the Ave",
+  "site": "https://agencyontheave.com/"
+ },
+ {
+  "id": "patrick-parker-realty",
+  "firm": "Patrick Parker Realty",
+  "site": "https://www.patrickparkerrealty.com/"
+ },
+ {
+  "id": "option-1-realty-group-llc",
+  "firm": "Option 1 Realty Group LLC",
+  "site": "https://option1realtygroup.com/"
+ },
+ {
+  "id": "spire-abstract",
+  "firm": "Spire Abstract",
+  "site": "https://www.spireabstract.com/"
+ },
+ {
+  "id": "concourse-land-transfer-llc",
+  "firm": "Concourse Land Transfer LLC",
+  "site": "https://concourselt.com/"
+ },
+ {
+  "id": "tamarix-capital-partners",
+  "firm": "Tamarix Capital Partners",
+  "site": "https://tamarixcapital.com/"
+ },
+ {
+  "id": "benchmark-title-agency-llc",
+  "firm": "Benchmark Title Agency, LLC",
+  "site": "https://www.benchmarkta.com/"
+ },
+ {
+  "id": "jeffrey-burke-plumbing-heating-llc",
+  "firm": "Jeffrey Burke Plumbing & Heating, LLC",
+  "site": "https://jeffburkeplumbing.com/"
+ },
+ {
+  "id": "nextstopny-next-stop-ny",
+  "firm": "NextStopNY (NEXT STOP NY)",
+  "site": "https://nextstopny.com/"
+ },
+ {
+  "id": "astor-brokerage-ltd",
+  "firm": "Astor Brokerage Ltd",
+  "site": "https://www.astorbrokerage.com/"
+ },
+ {
+  "id": "ruane-realty-inc",
+  "firm": "Ruane Realty Inc.",
+  "site": "https://www.ruanerealty.com/"
+ },
+ {
+  "id": "signature-premier-properties",
+  "firm": "Signature Premier Properties",
+  "site": "https://www.signaturepremier.com/"
+ },
+ {
+  "id": "two-rivers-title-cohen-direct",
+  "firm": "Two Rivers Title (Cohen direct)",
+  "site": "https://tworiverstitle.com/"
+ },
+ {
+  "id": "brewster-realtors",
+  "firm": "Brewster Realtors",
+  "site": "https://www.brewsterrealtors.com/"
+ },
+ {
+  "id": "fahey-realtors",
+  "firm": "Fahey Realtors",
+  "site": "https://fahey-realtors.com/"
+ },
+ {
+  "id": "lacerda-realtors",
+  "firm": "Lacerda REALTORS",
+  "site": "https://www.lacerdarealtors.com/"
+ },
+ {
+  "id": "evident-title-agency-inc",
+  "firm": "Evident Title Agency Inc",
+  "site": "https://www.evidenttitle.com/"
+ },
+ {
+  "id": "kinderhook-industries-llc",
+  "firm": "Kinderhook Industries, LLC",
+  "site": "https://www.kinderhook.com/"
+ },
+ {
+  "id": "leeds-equity-partners",
+  "firm": "Leeds Equity Partners",
+  "site": "https://www.leedsequity.com/"
+ },
+ {
+  "id": "oberon-securities-llc",
+  "firm": "Oberon Securities, LLC",
+  "site": "https://oberonsecurities.com/"
+ },
+ {
+  "id": "protegrity-advisors",
+  "firm": "Protegrity Advisors",
+  "site": "https://protegrityadvisors.com/"
+ },
+ {
+  "id": "rbsm-llp",
+  "firm": "RBSM LLP",
+  "site": "https://rbsmllp.com/"
+ },
+ {
+  "id": "eidman-agency-inc",
+  "firm": "Eidman Agency Inc",
+  "site": "https://eidmanagency.com/"
+ },
+ {
+  "id": "newbrook-insurance-agency",
+  "firm": "Newbrook Insurance Agency",
+  "site": "https://www.newbrookins.com/"
+ },
+ {
+  "id": "americana-mortgage-group",
+  "firm": "Americana Mortgage Group",
+  "site": "https://www.americanamortgage.com/"
+ },
+ {
+  "id": "ed-ryan-real-estate-group",
+  "firm": "Ed Ryan Real Estate Group",
+  "site": "https://edryanrealestategroup.com/"
+ },
+ {
+  "id": "archer-greiner-pc",
+  "firm": "Archer & Greiner P.C.",
+  "site": "https://www.archerlaw.com/"
+ },
+ {
+  "id": "core-real-estate",
+  "firm": "CORE Real Estate",
+  "site": "https://corenyc.com/"
+ },
+ {
+  "id": "mns-real-estate",
+  "firm": "MNS Real Estate",
+  "site": "https://mns.com/"
+ },
+ {
+  "id": "highline-residential",
+  "firm": "Highline Residential",
+  "site": "https://hlres.com/"
+ },
+ {
+  "id": "coastal-title-agency-inc",
+  "firm": "Coastal Title Agency Inc",
+  "site": "https://coastaltitleagency.com/"
+ },
+ {
+  "id": "mortgage-xpress-llc",
+  "firm": "Mortgage Xpress LLC",
+  "site": "https://mtgx.loan/"
+ },
+ {
+  "id": "title-agency-of-new-jersey-inc",
+  "firm": "Title Agency of New Jersey Inc",
+  "site": "https://taofnj.net/"
+ },
+ {
+  "id": "investment-title",
+  "firm": "Investment Title",
+  "site": "https://investmenttitle.com/"
+ },
+ {
+  "id": "on-track-realty",
+  "firm": "On Track Realty",
+  "site": "https://ontrackrealty.com/"
+ },
+ {
+  "id": "brightwire-loans-llc",
+  "firm": "Brightwire Loans LLC",
+  "site": "https://brightwireloans.com/"
+ },
+ {
+  "id": "giner-realty-giner-real-estate-inc",
+  "firm": "Giner Realty (Giner Real Estate Inc)",
+  "site": "https://ginerrealty.com/"
+ },
+ {
+  "id": "allied-title-llc",
+  "firm": "Allied Title LLC",
+  "site": "https://allied-title.com/"
+ },
+ {
+  "id": "dwell-realty-corp",
+  "firm": "Dwell Realty Corp",
+  "site": "https://dwellrealtynj.com/"
+ },
+ {
+  "id": "exit-realty-lucky-associates",
+  "firm": "Exit Realty Lucky Associates",
+  "site": "https://www.luckyrealty.com/"
+ },
+ {
+  "id": "the-pinto-group-compass",
+  "firm": "The Pinto Group (Compass)",
+  "site": "https://thepintorealestategroup.com/"
+ },
+ {
+  "id": "jc-brokerage-sutherlin-group-compass",
+  "firm": "JC Brokerage - Sutherlin Group (Compass)",
+  "site": "https://sutherlingroup.com/"
+ },
+ {
+  "id": "heritage-financial-corporation",
+  "firm": "Heritage Financial Corporation",
+  "site": "https://www.getheritageloans.com/"
+ },
+ {
+  "id": "counsellors-title-agency",
+  "firm": "Counsellors Title Agency",
+  "site": "https://counsellorstitle.net/"
+ },
+ {
+  "id": "crosscountry-mortgage-hoboken",
+  "firm": "CrossCountry Mortgage Hoboken",
+  "site": "https://crosscountrymortgage.com/"
+ },
+ {
+  "id": "karen-demarco-real-estate",
+  "firm": "Karen DeMarco Real Estate",
+  "site": "https://karendemarco.com/"
+ },
+ {
+  "id": "hudson-realty-group-bhs-nj",
+  "firm": "Hudson Realty Group (BHS NJ)",
+  "site": "https://hudsonrealtygroup.com/"
+ },
+ {
+  "id": "trompeter-real-estate-serhant",
+  "firm": "Trompeter Real Estate (SERHANT)",
+  "site": "https://www.trompeterrealestate.com/"
+ },
+ {
+  "id": "ridgeco-properties-inc",
+  "firm": "Ridgeco Properties Inc.",
+  "site": "https://ridgecoproperties.com/"
+ },
+ {
+  "id": "walter-r-breyer-real-estate-co-inc",
+  "firm": "Walter R. Breyer Real Estate Co., Inc.",
+  "site": "https://www.breyerrealty.com/"
+ },
+ {
+  "id": "story-residential-alli",
+  "firm": "Story Residential - Alli",
+  "site": "https://storyresidential.com/"
+ },
+ {
+  "id": "florostone-realty-inc",
+  "firm": "FloroStone Realty Inc.",
+  "site": "https://florostone.com/"
+ },
+ {
+  "id": "kreinces-rollins-shanker-llc-krs-cpas",
+  "firm": "Kreinces Rollins & Shanker LLC (KRS CPAs)",
+  "site": "https://krscpas.com/"
+ },
+ {
+  "id": "bogle-agency-insurance",
+  "firm": "Bogle Agency Insurance",
+  "site": "https://bogleagency.com/"
+ },
+ {
+  "id": "frontier-abstract-research-services",
+  "firm": "Frontier Abstract & Research Services",
+  "site": "https://www.frontierabstract.com/"
+ },
+ {
+  "id": "station-cities",
+  "firm": "Station Cities",
+  "site": "https://stationcities.com/"
+ },
+ {
+  "id": "tag-financial-institutions-group",
+  "firm": "TAG Financial Institutions Group",
+  "site": "https://tagfingroup.com/"
+ },
+ {
+  "id": "sackman-realty",
+  "firm": "Sackman Realty",
+  "site": "https://sackmanrealty.com/"
+ },
+ {
+  "id": "hudson-atlantic-realty",
+  "firm": "Hudson Atlantic Realty",
+  "site": "https://hudsonatlantic.com/"
+ },
+ {
+  "id": "ny-empire-real-estate",
+  "firm": "NY Empire Real Estate",
+  "site": "https://nyempirerealestate.com/"
+ },
+ {
+  "id": "realty-performance-group",
+  "firm": "Realty Performance Group",
+  "site": "https://realtyperformancegroup.com/"
+ },
+ {
+  "id": "migrate-realty-llc",
+  "firm": "Migrate Realty LLC",
+  "site": "https://migraterealty.com/"
+ },
+ {
+  "id": "court-square-capital-partners",
+  "firm": "Court Square Capital Partners",
+  "site": "https://www.courtsquare.com/"
+ },
+ {
+  "id": "stella-point-capital",
+  "firm": "Stella Point Capital",
+  "site": "https://stellapoint.com/"
+ },
+ {
+  "id": "berkshire-global-advisors",
+  "firm": "Berkshire Global Advisors",
+  "site": "https://berkshireglobal.com/"
+ },
+ {
+  "id": "the-beekman-group",
+  "firm": "The Beekman Group",
+  "site": "https://thebeekmangroup.com/"
+ },
+ {
+  "id": "premier-homes",
+  "firm": "Premier Homes",
+  "site": "https://premierhomespros.com/"
+ },
+ {
+  "id": "r-new-york",
+  "firm": "R New York",
+  "site": "https://wernewyork.com/"
+ },
+ {
+  "id": "hudson-gold-team",
+  "firm": "Hudson Gold Team",
+  "site": "https://hudsongold.com/"
+ }
+]

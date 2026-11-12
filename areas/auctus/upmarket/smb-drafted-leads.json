@@ -10,7 +10,8 @@
    "~90% sell-side townhouse specialist, ~$5.7M median (2025 TRD) Ã¢â‚¬â€ high-doc townhouse transactions = compliance/coordination load "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "coleman-real-estate",
@@ -23,7 +24,8 @@
    "Highest median sale price (~$7M) among top-25 NYC firms, median +400% YoY (2025 TRD) Ã¢â‚¬â€ luxury micro-shop scaling deal value "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "hqm-loans-high-quality-mortgage",
@@ -36,7 +38,8 @@
    "Independently owned broker shop founded 2015, growing team (Casasnovas, Elkhatibe, Corsi, Domenech) Ã¢â‚¬â€ multi-LO 1003-intake + doc-chase pain is Gap 8 core "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "keller-williams-park-views-secaucus-mc",
@@ -49,7 +52,8 @@
    "TIER-1: Market center has a named Compliance Coordinator (Janine Casper) + Director of Agent Services & Technology (Amanda DeMarco) = dedicated comp/tech seats = active back-office spend; Secaucus satellite of the Rutherford MC (2026-Q2) "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "rosa-agency-inc-neno-rosa",
@@ -62,7 +66,8 @@
    "TIER-1: Live careers page (rosaagency.com careers) + ZipRecruiter/Crelate job listings (Dec 2025) actively recruiting agents; 45-yr regional office spanning residential/commercial/multifamily/short-sale/foreclosure = max transaction-type di"
   ],
   "pre": "event-recent",
-  "sig_date": "2025-12"
+  "sig_date": "2025-12",
+  "tier": "none"
  },
  {
   "id": "joseph-a-del-forno-inc",
@@ -75,7 +80,8 @@
    "TIER-1 DOUBLE-WEDGE + CALENDAR: Brokerage + property management arm since 1962 in Jersey City = directly exposed to JC Mar 3 annual landlord registration + insurance attestation (Tyler portal) AND Oct-2025 minimum-penalty ordinance ($100/da"
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "boyne-realty",
@@ -88,7 +94,8 @@
    "CALENDAR: Downtown JC brokerage in the citywide rent-control audit zone (Solomon EO 2025, monthly enforcement updates); NJ CPEA/NAR buyer-rep mandate ($250 NJMLS fine) hits all JC transactions (2026) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "re-max-1st-advantage-dekanski-home-selling-team",
@@ -101,7 +108,8 @@
    "High-volume mega-team across all Hudson incl  Guttenberg/Harrison/Kearny/Secaucus/Weehawken; buyer-rep mandate hits every transaction at scale = compliance volume (2026) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "coccia-realty-inc-better-homes-gardens",
@@ -116,7 +124,8 @@
    "Kearny residential "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "elysian-realty",
@@ -129,7 +138,8 @@
    "CALENDAR: Hoboken independent = Hoboken Jun 30 2026 rent registration exposure; buyer-rep mandate (2026-06-30) "
   ],
   "pre": "generic",
-  "sig_date": "2026-06"
+  "sig_date": "2026-06",
+  "tier": "none"
  },
  {
   "id": "douglas-elliman-of-nj-llc",
@@ -142,7 +152,8 @@
    "Named managing broker (Lisa Poggi) oversees Hoboken residential sales + NJ New Development Marketing; buyer-rep mandate at luxury-brand volume (2026-Q1) "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "rem-residential",
@@ -155,7 +166,8 @@
    "NYC rent-stabilization compliance parallel to NJ rent control; 300+ buildings / 12000+ units family-owned "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "md-squared-property-group",
@@ -168,7 +180,8 @@
    "Markets 24/7 client availability Ã¢â‚¬â€ feels the after-hours leasing/maintenance leak; 80+ buildings / 3000+ units "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "fortune-title-agency",
@@ -182,7 +195,8 @@
    "fortunetitle.com/our-leaders + ALTA member profile + BBB https://fortunetitle.com/our-leaders/ "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "first-bergen-title-agency",
@@ -195,7 +209,8 @@
    "Mid 3rd-generation family transition (3 of 4 children in firm) = stack-modernization moment; Bergen high LLC-buyer volume = FinCEN exposure "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "acres-land-title-agency",
@@ -208,7 +223,8 @@
    "90+ staff = real examiner desk-time to compress; family-owned with named succession (sons Pete + Tony) "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "compass-nj-jc-office",
@@ -221,7 +237,8 @@
    "Top JC luxury team Compass roster "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "compass-nj-hoboken-office",
@@ -236,7 +253,8 @@
    "Compass franchise overlay "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "coldwell-banker-realty-hoboken",
@@ -249,7 +267,8 @@
    "RealTrends Top 30 Mega Team US 2025 + #1 CB team NJ; $3B+ lifetime $/6000+ closed transactions; Markets Hoboken JC Union City Weehawken Bayonne WNY North Bergen "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "keller-williams-city-life-realty-hoboken",
@@ -264,7 +283,8 @@
    "KW franchise overlay "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "team-francesco-christies-international-real-estate-group-hob",
@@ -278,7 +298,8 @@
    "Team Francesco managing partner "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "century-21-semiao-associates-secaucus",
@@ -291,7 +312,8 @@
    "Per-office BoR under Fernando Semiao umbrella "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "century-21-semiao-associates-kearny",
@@ -304,7 +326,8 @@
    "Per-office BoR Kearny location "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "re-max-on-the-hudson-hoboken",
@@ -318,7 +341,8 @@
    "Franchise overlay "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "realmart-realty-llc",
@@ -331,7 +355,8 @@
    "JC project developer Golden 100 (2013); low-fee MLS brokerage "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "kislak-company",
@@ -344,7 +369,8 @@
    "Hudson specialist; 70 Central Lofts $20M + 3-building $11.1M Hudson portfolio + Steven II exclusive "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "gebroe-hammer-associates",
@@ -357,7 +383,8 @@
    "13-year vet; North Jersey multifamily Bergen + Hudson "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "bussel-realty-corp",
@@ -370,7 +397,8 @@
    "1984 founded; Central NJ industrial w/ Secaucus + Hudson coverage "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "mile-square-property-management-llc",
@@ -384,7 +412,8 @@
    "Hoboken rent-leveling exposure "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "story-residential-compass",
@@ -398,7 +427,8 @@
    "Same as above "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "access-homes-realty",
@@ -411,7 +441,8 @@
    "Independent owner-broker UC+Hudson "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "exit-on-the-hudson-realty",
@@ -424,7 +455,8 @@
    "Independent owner-broker recognized "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "the-property-shop-inc",
@@ -437,7 +469,8 @@
    "Bayonne residential + commercial "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "able-title-agency-llc",
@@ -450,7 +483,8 @@
    "Auctus-sized Mercedes Gap 17/18 buyer "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "harper-management",
@@ -463,7 +497,8 @@
    "East Orange Ch.218 5% cap; no rent increase allowed without current rent-roll on file (annual Sept 1 filing; 2025 application window cited 6/30/25). Owns/manages buildings in both East Orange and Paterson rent-control towns. "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "golden-mortgage-corporation",
@@ -476,7 +511,8 @@
    "FS-DATED: goldmortgage.com re-captured by Wayback 2026-03-15 (recent site activity ~3mo ago vs the stale title shops) = the one shop in batch actively investing in its web presence; independent broker since 1998 competing on speed-to-quote "
   ],
   "pre": "other",
-  "sig_date": "2026-03"
+  "sig_date": "2026-03",
+  "tier": "none"
  },
  {
   "id": "ams-mortgage-services-inc",
@@ -489,7 +525,8 @@
    "FS-DATED: Yelp profile Updated June 2026 (dated liveness) + Newark branch page now lists 51 sponsored loan officers (each w/ NMLS#) - a 51-LO branch churns LOs constantly = LO intake is the live scaling bottleneck; old branchListings.shtml "
   ],
   "pre": "other",
-  "sig_date": "2026-06"
+  "sig_date": "2026-06",
+  "tier": "none"
  },
  {
   "id": "independence-search-abstract-co-inc",
@@ -502,7 +539,8 @@
    "FS-undated: live evergreen careers page recruiting searchers + firm operating email is an aol.com address (independenceabst@aol.com) = genuine no-modern-IT tell on a 24-48hr all-21-county SLA shop = examiner desk-time is the constraint "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "afrm-title-abstract-llc",
@@ -515,7 +553,8 @@
    "FS-undated: 15 Alignable business-owner recommendations + named clearance/orders desk (Cooper ext.315) = the literal examiner seat Gap 6 automates; site steady-state across Wayback 2025-07-10/2026-03-11 (no relaunch) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-03"
+  "sig_date": "2026-03",
+  "tier": "none"
  },
  {
   "id": "power-realty-group",
@@ -528,7 +567,8 @@
    "Operates Passaic Co.; Passaic City rent-control ordinance (3% cap, vacancy-decontrol eliminated, 9,800 households) takes effect = Landlord-Ops bundle for every landlord client (2025-09-22) "
   ],
   "pre": "generic",
-  "sig_date": "2025-09"
+  "sig_date": "2025-09",
+  "tier": "none"
  },
  {
   "id": "salmon-real-estate",
@@ -541,7 +581,8 @@
    "NYC FARE Act (eff Jun 11 2025) + owner ran 52-unit rent-stabilized bldg (rent/landlord-ops literate) = double compliance surface (2025-06-11) "
   ],
   "pre": "generic",
-  "sig_date": "2025-06"
+  "sig_date": "2025-06",
+  "tier": "none"
  },
  {
   "id": "nicholas-real-estate-agency",
@@ -554,7 +595,8 @@
    "name-only (no signal) - 46-yr Clifton/Passaic independent; Passaic-corridor rent-control segment tailwind "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "lattimer-realty",
@@ -567,7 +609,8 @@
    "name-only (no signal) - independent Essex (Caldwell/Verona/Cedar Grove) since 1983; buyer-rep segment tailwind "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "kza-realty-group-inc",
@@ -581,7 +624,8 @@
    "Bronx CRE bro. \n\nCall tomorrow after 2pm meaning call August 20, 2026"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "event"
  },
  {
   "id": "prestige-title-agency-inc",
@@ -594,7 +638,8 @@
    "Stood up two NEW sister entities (PTCS Title Agency LLC settlement + PTCS Paralegal Services LLC doc-prep) plus a Clifton location = stack-decision moment for new workflows "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "prime-mortgage-company",
@@ -607,7 +652,8 @@
    "High-volume independent (~$970M funded to date, 15+ yrs) still running manual 1003 intake = the doors-per-LO ratio that justifies LO Intake Concierge "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "passaic-valley-title-service-inc",
@@ -620,7 +666,8 @@
    "Deep family-owned independent (formed 1982) with a named Chief Title Officer = real examiner desk-time to compress (Gap 6) + closing-status surface (Gap 17) "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "quintessential-mortgage-group-llc",
@@ -633,7 +680,8 @@
    "Fully-staffed 6-LO independent branch still running individual LO intake = the per-LO leak Gap 8 closes "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "shore-view-property-management",
@@ -646,7 +694,8 @@
    "name-only (no dated signal); growing-portfolio language only "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "mem-property-management",
@@ -657,7 +706,8 @@
   "site": "https://memproperty.com/",
   "bmw_signals": [],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "rondinelli-real-estate",
@@ -670,7 +720,8 @@
    "Manages 80-plus residential + commercial, sales + PM under one roof - leasing calls compete with sales calls for owner attention "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "richmond-property-management",
@@ -683,7 +734,8 @@
    "Family SI PM since 2009; residential + multi - after-hours leasing gap; owner email published so reachable "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "hudson-heritage-realty-inc",
@@ -696,7 +748,8 @@
    "Named HGAR REALTOR of the Year and installed as 2026 HGAR Regional Director - Orange; article dated 2026-02-02, installation 2026-01-29 "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-02"
+  "sig_date": "2026-02",
+  "tier": "none"
  },
  {
   "id": "briante-realty-group-llc",
@@ -709,7 +762,8 @@
    "name-only (no signal). Undated structural tell: a second principal-office license, Briante Realty Group Associates LLC, registered at the same Carmel address - no issue date found, so it is NOT presented as dated "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "fischer-real-estate-brokers-richard-c-fischer-inc",
@@ -722,7 +776,8 @@
    "name-only (no signal) - no dated event found "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "the-gallery-residential-brokerage",
@@ -735,7 +790,8 @@
    "Undated CONTRACTION, not growth: ran four Monmouth offices (Manasquan/Wall, Asbury Park, Red Bank, and Spring Lake opened 2020-01) and now lists Spring Lake only; the Dec-2018 exec bench including a Director of Operations is entirely gone f"
   ],
   "pre": "event-old",
-  "sig_date": "2020-01"
+  "sig_date": "2020-01",
+  "tier": "none"
  },
  {
   "id": "robert-a-mccaffrey-realty-inc",
@@ -748,7 +804,8 @@
    "name-only (no signal) - nothing dated found across 2024-2026 "
   ],
   "pre": "generic",
-  "sig_date": "2024-20"
+  "sig_date": "2024-20",
+  "tier": "none"
  },
  {
   "id": "goodbuy-homes-nj-realty-gbhnj",
@@ -761,7 +818,8 @@
    "name-only (no signal). Liveness solid: blog publishing continuously through 2026-06-16 with an NYC-exodus content angle "
   ],
   "pre": "generic",
-  "sig_date": "2026-06"
+  "sig_date": "2026-06",
+  "tier": "none"
  },
  {
   "id": "lois-schneider-realtor",
@@ -774,7 +832,8 @@
    "name-only (no signal) - no dated event found "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "david-realty-group",
@@ -787,7 +846,8 @@
    "name-only (no signal) - no dated event found "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "michelle-david-realty-group",
@@ -800,7 +860,8 @@
    "name-only (no signal) - no dated event found "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "leesa-byrnes-realty",
@@ -813,7 +874,8 @@
    "name-only (no DATED signal). Undated structural trigger: a DOS-registered BRANCH OFFICE at 550 Route 111, Hauppauge - a real second location, but the dataset carries no open date so it does NOT clear the dated bar "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "kerrigan-country-realty",
@@ -826,7 +888,8 @@
    "name-only (no signal) - none found; search budget exhausted, absence UNPROVEN "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "hamptons-realty-associates",
@@ -839,7 +902,8 @@
    "name-only (no signal) - none found; search budget exhausted, absence UNPROVEN "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "simon-harrison-real-estate",
@@ -852,7 +916,8 @@
    "name-only (no signal) - none found; search budget exhausted, absence UNPROVEN "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "netter-real-estate-inc",
@@ -865,7 +930,8 @@
    "No dated signal found. Firm states 2025 volume >$215M and 26,000 lifetime sales (undated page); blog has no 2025-26 posts. "
   ],
   "pre": "other",
-  "sig_date": "2025-26"
+  "sig_date": "2025-26",
+  "tier": "none"
  },
  {
   "id": "premium-group-realty-p-realty-ny",
@@ -878,7 +944,8 @@
    "No signal found "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "wardell-realty-inc",
@@ -891,7 +958,8 @@
    "2025-03-05 - CRESSKILL (published farm town) amended Ch 207 Art III Certificates of Occupancy and Resale/Rental Certificates by Ord. No. 25-04-1660; the amendment to Sec. 207-31 installed a LEAD-TIME-TIERED resale-certificate fee: $100 if r"
   ],
   "pre": "other",
-  "sig_date": "2025-03"
+  "sig_date": "2025-03",
+  "tier": "none"
  },
  {
   "id": "driftwood-real-estate-group",
@@ -904,7 +972,8 @@
    "2026-07-22 - LONG BRANCH (published farm town) adopted Ord. No. O-16-26 adopting the 2021 International Property Maintenance Code (Ch 262 Art II). Three weeks old. "
   ],
   "pre": "other",
-  "sig_date": "2026-07"
+  "sig_date": "2026-07",
+  "tier": "none"
  },
  {
   "id": "blue-wolf-capital-partners-llc",
@@ -917,7 +986,8 @@
    "Named Chief Financial Officer - a brand-new CFO roughly eight weeks into the seat as of this run. Third senior operations/finance appointment inside seven months: Anne Bailey named Lead Operating Partner 2026-07-09, Paul Claro named Operati"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-07"
+  "sig_date": "2026-07",
+  "tier": "event"
  },
  {
   "id": "stone-goff-partners",
@@ -930,7 +1000,8 @@
    "New platform investment in 5Q Partners with a concurrent add-on acquisition of One11 Advisors. Earlier the same year DeFelice himself was promoted from Vice President to Principal, Portfolio Operations (2026-01-15) - so the person who owns "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-01"
+  "sig_date": "2026-01",
+  "tier": "none"
  },
  {
   "id": "oneill-logistics",
@@ -943,7 +1014,8 @@
    "Signed to deploy 24 Robust.AI 'Carter' collaborative mobile robots across its Monroe NJ and Savannah GA distribution centers, go-live Q4 2026. Reilly is the named buyer in the release: 'We needed automation that would make our associates mo"
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "event"
  },
  {
   "id": "midcap-advisors-llc",
@@ -956,7 +1028,8 @@
    "Exclusive financial advisor on the sale of a Gulf Coast insurance agency platform to Third Wave, a TPG-backed brokerage; the firm's release frames it as securing Third Wave's spot among the top 100 US brokerages. Two further dated 2026 mand"
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "csg-partners-llc",
@@ -969,7 +1042,8 @@
    "CSG launched an expanded suite of post-transaction services supporting employee-owned companies across the full ESOP lifecycle, and appointed veteran ESOP advisor Steve Suckow as Director of Client Services. (2026-04-08) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-04"
+  "sig_date": "2026-04",
+  "tier": "event"
  },
  {
   "id": "clarion-capital-partners-llc",
@@ -982,7 +1056,8 @@
    "Clarion announced formation of the Clarion Performance Team (CPT) at its Annual General Meeting - a dedicated, newly formalized value-creation group. Haas is named to it as Managing Director of Portfolio Transformation, alongside David Ragi"
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "rrbb-rosenberg-rich-baker-berman",
@@ -995,7 +1070,8 @@
    "Gail Rosen CPA PC joined RRBB in a Somerset County tie-up, with Roth quoted in the announcement. The firm also announced two new Somerset partners. (2025-12-17) "
   ],
   "pre": "event-recent",
-  "sig_date": "2025-12"
+  "sig_date": "2025-12",
+  "tier": "event"
  },
  {
   "id": "botwinick-company-llc",
@@ -1008,7 +1084,8 @@
    "Welcomed Abrams & McKeever CPAs LLC to the firm in early 2026, expanded the Rochelle Park office to seat the new partners and associates, and added a seminar space. Also opened a second office in Boca Raton FL. (2026-01) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-01"
+  "sig_date": "2026-01",
+  "tier": "event"
  },
  {
   "id": "young-america-capital-llc",
@@ -1021,7 +1098,8 @@
    "Exclusive advisor to Trasteel Holding S.A. on its $1.3 billion business combination with Sizzle Acquisition Corp II (Nasdaq: SZZL) - a cross-border de-SPAC an order of magnitude larger than the firm's typical mandate. (2026-05-11) "
   ],
   "pre": "other",
-  "sig_date": "2026-05"
+  "sig_date": "2026-05",
+  "tier": "none"
  },
  {
   "id": "dbd-investment-bank",
@@ -1034,7 +1112,8 @@
    "DBD announced a strategic expansion with new West Coast and Salt Lake City offices, taking the firm to four locations (New York HQ, White Plains NY, Salt Lake City UT, Los Angeles CA). Follow-on 2026 items on the firm news index: a Jan 13 p"
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "empire-valuation-consultants-llc",
@@ -1047,7 +1126,8 @@
    "name-only (weak signal). The only dated 2026 commitment found is Empire's listing as the sole 2026 Annual Leader Sponsor of The ESOP Association's New York/New Jersey Chapter. That is a real, current-year, in-footprint commitment but it is "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "vss-capital-partners",
@@ -1060,7 +1140,8 @@
    "Six simultaneous promotions across the investment and finance teams: Brad Corbin to Managing Director, Aditya Govil and Sai Parepally to Principal, Jon-Michael Beckelman to Vice President, Jack Lewin to Senior Associate, and Dan Miyoshi to "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "north-star-title-agency-llc",
@@ -1073,7 +1154,8 @@
    "Founded 2025-02-01 and already at 25+ named staff - fastest headcount ramp in the cohort. Joined ALTA 2025 (first-year member). Talent raid in progress: Jana Segarra moved from Investment Title (Freehold) to North Star GM mid-2026; leadersh"
   ],
   "pre": "event-old",
-  "sig_date": "2025-02"
+  "sig_date": "2025-02",
+  "tier": "none"
  },
  {
   "id": "mega-title-llc",
@@ -1086,7 +1168,8 @@
    "Open req naming AccuTitle as the incumbent production system - 'Experience with AccuTitle or other title production software' - posted ~2026-08-25, the freshest production-system signal in the entire NJ sweep. AccuTitle is a smaller regiona"
   ],
   "pre": "other",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "event"
  },
  {
   "id": "bst-co-cpas-llp-now-bst-gallagher-flynn",
@@ -1099,7 +1182,8 @@
    "Merger with Gallagher Flynn & Co. (South Burlington VT) closed effective 2026-08-05; combined 230+ professionals, 4 offices (NY, VT, NH, India); leadership told Albany Business Review that integration 'along with technology upgrades needed,"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "event"
  },
  {
   "id": "corporate-fuel-advisors",
@@ -1112,7 +1196,8 @@
    "Promoted Philip Annacone and Robert Lubin to Partner 2026-02-06 (own release), doubling the partner bench to four; sector M&A commentary published 2026-02-12, 02-13 and 04-22 (2026-02-06) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-02"
+  "sig_date": "2026-02",
+  "tier": "none"
  },
  {
   "id": "management-planning-inc-mpi",
@@ -1125,7 +1210,8 @@
    "William F. Murray named to Forbes Best-In-State CPAs 2026, posted on the firm's own insights page 2026-05-22; prior insight 2026-01-22 - dated first-party activity only, no 2026 deal or hire announcement (weak signal) (2026-05-22) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-05"
+  "sig_date": "2026-05",
+  "tier": "none"
  },
  {
   "id": "librett-real-estate-group",
@@ -1138,7 +1224,8 @@
    "NYS Lead Rental Registry final regulations published in the State Register 2026-04-08 (law effective 2025-11-03). Mandatory for rentals of 2+ units built before 1980 in New Rochelle ZIP 10801 - Librett's own HQ ZIP and the core of its 3,000"
   ],
   "pre": "other",
-  "sig_date": "2026-04"
+  "sig_date": "2026-04",
+  "tier": "none"
  },
  {
   "id": "our-shore-real-estate",
@@ -1151,7 +1238,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "metro-title-agency-inc",
@@ -1164,7 +1252,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "forescene-title-agency-llc",
@@ -1177,7 +1266,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "fineprint-settlements-llc",
@@ -1190,7 +1280,8 @@
    "Seated as CHAIR of the New Jersey Land Title Association Agency Section Management Board - the top elected agency-side seat in the NJ title industry. NJLTA's own board page publishes her name, the Chair title, her direct phone and her direc"
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "e-title-solutions-llc",
@@ -1203,7 +1294,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "jamie-pavlis-real-estate-inc",
@@ -1216,7 +1308,8 @@
    "HEADQUARTERED IN EATONTOWN, the town that repealed and replaced its entire Certificate of Occupancy chapter on 2026-08-26 (Ord. 17-2026). Sec.116-2(a) makes it unlawful for an 'agent/broker firm' to rent or lease without a CO first obtained"
   ],
   "pre": "other",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "regulatory"
  },
  {
   "id": "katora-realty",
@@ -1229,7 +1322,8 @@
    "Bradley Beach adopted Ord. 2026-25 on 2026-05-05, creating a BRAND-NEW Chapter 274 'Lead-Based Paint Inspections' (a supplement, not an amendment). Sec.274-2(D) reads: 'The owner, landlord, and/or AGENT of every applicable rental dwelling u"
   ],
   "pre": "other",
-  "sig_date": "2026-25"
+  "sig_date": "2026-25",
+  "tier": "regulatory"
  },
  {
   "id": "pasch-real-estate",
@@ -1242,7 +1336,8 @@
    "Bradley Beach Ord. 2026-25, adopted 2026-05-05, creates a new Chapter 274 'Lead-Based Paint Inspections'. Sec.274-2(D): 'The owner, landlord, and/or AGENT of every applicable rental dwelling unit shall obtain an inspection every three (3) y"
   ],
   "pre": "other",
-  "sig_date": "2026-25"
+  "sig_date": "2026-25",
+  "tier": "regulatory"
  },
  {
   "id": "penzone-realty-llc",
@@ -1255,7 +1350,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "cornell-pace-inc",
@@ -1268,7 +1364,8 @@
    "HQ at 542 Main Street sits inside ZIP 10801 - one of only four ZIPs the NY State Lead Rental Registry covers in Westchester (Mount Vernon 10550, New Rochelle 10801, Yonkers 10701 and 10705). Law effective 2025-11-03; FINAL REGULATIONS PUBLI"
   ],
   "pre": "other",
-  "sig_date": "2025-11"
+  "sig_date": "2025-11",
+  "tier": "regulatory"
  },
  {
   "id": "guardhill-financial-llc",
@@ -1281,7 +1378,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "premium-mortgage-corporation",
@@ -1294,7 +1392,8 @@
    "Published a 25th-anniversary post on 2026-01-23 marking the firm's founding in winter 1999 and positioning itself as 'the most innovative regional lender', with a stated commitment to community programs. Earlier corroborating growth marker:"
   ],
   "pre": "other",
-  "sig_date": "2026-01"
+  "sig_date": "2026-01",
+  "tier": "none"
  },
  {
   "id": "meadowbrook-financial-mortgage-bankers-corp",
@@ -1307,7 +1406,8 @@
    "Seated as PRESIDENT of the Empire State Mortgage Bankers Association and Chair of its Events Committee for the 2026 committee year - the top elected seat in the NY mortgage-banking association. ESMBA's own board page publishes her name, tit"
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "lynx-mortgage-bank-llc",
@@ -1320,7 +1420,8 @@
    "Seated as Past-President & Director of the Empire State Mortgage Bankers Association AND Co-Chair of its LEGISLATIVE Committee for the 2026 committee year, per ESMBA's own dated '2026 Committees' block. She is also a past president of the N"
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "silvera-realty-co",
@@ -1333,7 +1434,8 @@
    "Firm farms Eatontown and Long Branch. Eatontown Ord. 17-2026 (adopted 2026-08-26) rewrote all 14 sections of Ch. 116 Certificates of Occupancy - CO now required on every rent / re-rent / transfer with the 'agent/broker' named as a liable pa"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "regulatory"
  },
  {
   "id": "partners-realty-group",
@@ -1346,7 +1448,8 @@
    "South Amboy Ord. 2026-10 (adopted 2026-06-17) added Ch. 116 Lead-Based Paint Inspections requiring a lead inspection at EVERY tenant turnover for all single-family, two-family and multiple rental dwellings - the ordinance text names the 'ow"
   ],
   "pre": "generic",
-  "sig_date": "2026-10"
+  "sig_date": "2026-10",
+  "tier": "none"
  },
  {
   "id": "rise-real-estate",
@@ -1359,7 +1462,8 @@
    "South Amboy Ord. 2026-10 (adopted 2026-06-17) added Ch. 116 Lead-Based Paint Inspections - inspection at every tenant turnover, 'owner, landlord, and/or agent' liable. The firm's own site states it serves Monmouth, Ocean, Middlesex and Huds"
   ],
   "pre": "other",
-  "sig_date": "2026-10"
+  "sig_date": "2026-10",
+  "tier": "regulatory"
  },
  {
   "id": "fleetwood-realty",
@@ -1372,7 +1476,8 @@
    "NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIP"
   ],
   "pre": "other",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "regulatory"
  },
  {
   "id": "double-c-realty",
@@ -1385,7 +1490,8 @@
    "NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Yonkers to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are"
   ],
   "pre": "other",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "regulatory"
  },
  {
   "id": "shaw-properties",
@@ -1398,7 +1504,8 @@
    "NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Yonkers to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are"
   ],
   "pre": "other",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "regulatory"
  },
  {
   "id": "dalling-dalling-real-estate-inc",
@@ -1411,7 +1518,8 @@
    "NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIP"
   ],
   "pre": "other",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "regulatory"
  },
  {
   "id": "joncar-realty-inc",
@@ -1424,7 +1532,8 @@
    "City of Beacon is a Good Cause Eviction opt-in (345% FMR threshold) in DHCR's notice updated 2026-05-04. Landlords there need a stated good cause to evict or refuse renewal and face the rent-increase cap. The firm lists Property Management "
   ],
   "pre": "other",
-  "sig_date": "2026-05"
+  "sig_date": "2026-05",
+  "tier": "regulatory"
  },
  {
   "id": "berardi-realty",
@@ -1437,7 +1546,8 @@
    "City of Kingston is a NYS Lead Rental Registry community (2+ unit pre-1980 rentals, lead certificate every 3 years from 2026) and a Good Cause Eviction opt-in at a 300% FMR threshold (DHCR notice updated 2026-05-04). The firm lists Resident"
   ],
   "pre": "other",
-  "sig_date": "2026-05"
+  "sig_date": "2026-05",
+  "tier": "regulatory"
  },
  {
   "id": "amodio-real-estate-and-properties-llc",
@@ -1450,7 +1560,8 @@
    "City of Kingston is a NYS Lead Rental Registry community (lead certificate every 3 years from 2026) and a Good Cause Eviction opt-in at a 300% FMR threshold (DHCR notice updated 2026-05-04). (2026-05-04) "
   ],
   "pre": "other",
-  "sig_date": "2026-05"
+  "sig_date": "2026-05",
+  "tier": "regulatory"
  },
  {
   "id": "kaled-management-corporation",
@@ -1463,7 +1574,8 @@
    "NYC HPD: the firm is managing agent of record on 52 buildings; 2 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed. Under MDL s.325 an unregistered building cannot recover rent in a "
   ],
   "pre": "other",
-  "sig_date": "2025-09"
+  "sig_date": "2025-09",
+  "tier": "regulatory"
  },
  {
   "id": "gumley-haft",
@@ -1476,7 +1588,8 @@
    "NYC HPD: the firm is managing agent of record on 58 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (2 expired >1yr in total). Under MDL s.325 an unregistered building"
   ],
   "pre": "other",
-  "sig_date": "2025-09"
+  "sig_date": "2025-09",
+  "tier": "regulatory"
  },
  {
   "id": "blue-owl-management-llc",
@@ -1489,7 +1602,8 @@
    "NYC HPD: the firm is managing agent of record on 46 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed. Under MDL s.325 an unregistered building cannot recover rent in a "
   ],
   "pre": "other",
-  "sig_date": "2025-09"
+  "sig_date": "2025-09",
+  "tier": "regulatory"
  },
  {
   "id": "abstracts-incorporated",
@@ -1502,7 +1616,8 @@
    "NYSLTA Executive Committee seat, 2026-27 membership year (agents side). Own site published FinCEN guidance updates on 2026-03-20, 2026-05-15 and 2026-05-22: compliance-change load landing on a 19-person shop. Founder 42 years in with a fami"
   ],
   "pre": "generic",
-  "sig_date": "2026-27"
+  "sig_date": "2026-27",
+  "tier": "none"
  },
  {
   "id": "integrated-coverage-group",
@@ -1515,7 +1630,8 @@
    "Gregg Knepper named in Insurance Journal 2025 Agents of the Year (issue date to confirm) (2025) "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "aec-advisors",
@@ -1528,7 +1644,8 @@
    "Co-financial advisor (with BGL) to ENTACT on J.F. Lehman's sale of ENTACT to Ridgemont Equity Partners, announced 2026-08-04; firm deals page also lists a 2026 lead sell-side role on Clearlake's acquisition of Qualus from New Mountain (2026"
   ],
   "pre": "other",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "none"
  },
  {
   "id": "fasten-halberstam-llp",
@@ -1541,7 +1658,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "mspc-certified-public-accountants-and-advisors-pc",
@@ -1554,7 +1672,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "ddk-company-llp",
@@ -1567,7 +1686,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "lanzo-plumbing-sewer-llc",
@@ -1580,7 +1700,8 @@
    "3 BBB complaints Aug-Oct 2025 on phone staff and responsiveness ('no response from him'); office hours Mon-Fri 9-5 only (2025-08-26) "
   ],
   "pre": "other",
-  "sig_date": "2025-10"
+  "sig_date": "2025-10",
+  "tier": "event"
  },
  {
   "id": "houdini-plumbing-service-llc",
@@ -1593,7 +1714,8 @@
    "Newly BBB accredited 2026-02-24 (reputation spend; no call-handling signal) (2026-02-24) "
   ],
   "pre": "other",
-  "sig_date": "2026-02"
+  "sig_date": "2026-02",
+  "tier": "none"
  },
  {
   "id": "flood-watch-plumbing",
@@ -1606,7 +1728,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "curcio-plumbing-heating",
@@ -1619,7 +1742,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "continental-plumbers-llc",
@@ -1632,7 +1756,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "above-and-beyond-plumbing-and-heating-llc",
@@ -1645,7 +1770,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "ef-hutton-co-llc",
@@ -1658,7 +1784,8 @@
    "Promoted Geoffrey D. Liddy to COO to build out operations and the compliance framework as part of an expansion push (2026-06-01) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-06"
+  "sig_date": "2026-06",
+  "tier": "event"
  },
  {
   "id": "silversons-realty-llc",
@@ -1671,7 +1798,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "homes-by-mara-realty",
@@ -1684,7 +1812,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "john-savoretti-realty",
@@ -1697,7 +1826,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "the-modlin-group",
@@ -1710,7 +1840,8 @@
    "$213M 2025 volume on 14 agents; $8.2M avg sale price (highest citywide per TRD) = extreme deal-value-per-head, thin ops bench = automation leverage "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "kleier-residential",
@@ -1723,7 +1854,8 @@
    "~500% YoY sales-volume jump + median price +70% (2025 TRD) Ã¢â‚¬â€ fast-growing family shop scaling transaction volume on a lean owner-run back office "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "mirador-real-estate",
@@ -1736,7 +1868,8 @@
    "FARE Act + owner/developer-rep + property-management mix = compliance and transaction-coordination across rentals, sales, and managed units "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "glen-kelly-real-estate-llc",
@@ -1749,7 +1882,8 @@
    "Independent owner-operated brokerage (2 offices Toms River + Lacey, 30+ yrs) team-based luxury-waterfront + Ocean-County volume Ã¢â‚¬â€ owner-broker runs back office personally = deal-desk relief "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "defelice-realty-group-llc",
@@ -1762,7 +1896,8 @@
    "Boutique family-culture brokerage (Ocean/Monmouth, waterfront Point Pleasant/Lavallette) Ã¢â‚¬â€ small owner-led team scaling = deal-desk + compliance back office before they add agents "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "atlantic-coast-abstract-company-inc",
@@ -1775,7 +1910,8 @@
    "FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) Ã¢â‚¬â€ title settlement agent default reporter on NJ all-cash/LLC closings "
   ],
   "pre": "generic",
-  "sig_date": "2026-03"
+  "sig_date": "2026-03",
+  "tier": "none"
  },
  {
   "id": "russo-real-estate",
@@ -1788,7 +1924,8 @@
    "Independent ~35-agent family brokerage (founded 1970) competing against corporate franchises on personal service Ã¢â‚¬â€ deal-desk + compliance back office is the scale lever "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "costanza-realtors-inc",
@@ -1801,7 +1938,8 @@
    "TIER-1 DOUBLE-WEDGE: Active flagship development projects B22 + Prospect Crossing (Bayonne ground-up) per own site = capital-investment moment; #1 Bayonne sales AND one of largest Bayonne property owners/managers = JC-style rent-reg exposur"
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "triumph-group-real-estate",
@@ -1814,7 +1952,8 @@
    "CALENDAR: JC residential+commercial brokerage with active rental vertical (triumphbrokerage.com/rent) = JC audit-zone + buyer-rep mandate exposure (2026) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "donovan-realty-development-inc",
@@ -1827,7 +1966,8 @@
    "CALENDAR: JC brokerage + development arm = JC audit-zone + PILOT-audit EO exposure (Mondaq Mar 2026) on development projects (2026) "
   ],
   "pre": "other",
-  "sig_date": "2026-03"
+  "sig_date": "2026-03",
+  "tier": "none"
  },
  {
   "id": "twill-realty-llc",
@@ -1840,7 +1980,8 @@
    "Union City Paterson Plank corridor; UC rent-leveling + buyer-rep exposure on rental volume; owner=BoR (2026) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "all-ways-lending",
@@ -1853,7 +1994,8 @@
    "Small independent broker = the 1-20-LO shop still on email + manual stare-and-compare "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "century-21-viewpoint-realty",
@@ -1866,7 +2008,8 @@
    "Independent owner-operator "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "northshore-properties-realty",
@@ -1879,7 +2022,8 @@
    "name-only (no signal) - none found; search budget exhausted, absence UNPROVEN "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "agency-on-the-ave",
@@ -1892,7 +2036,8 @@
    "No dated signal. Owner Jim McGuire is Past President of the Nutley Chamber of Commerce and sits on several local boards (undated) - a warm-intro angle more than a buying signal. "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "patrick-parker-realty",
@@ -1905,7 +2050,8 @@
    "2026-07-22 - LONG BRANCH (published farm town) adopted Ord. No. O-16-26, \"Property Maintenance: Adoption of 2021 International Property Maintenance Code Amendment Ch 262 Art II.\" Three weeks old. A wholesale property-maintenance code replac"
   ],
   "pre": "other",
-  "sig_date": "2026-07"
+  "sig_date": "2026-07",
+  "tier": "none"
  },
  {
   "id": "option-1-realty-group-llc",
@@ -1918,7 +2064,8 @@
    "2026-07-24 - firm-level, marketing-activity only: the firm resumed active listing promotion on its own Instagram after a near-dormant 2024-25, posting 141 Lenox Avenue Irvington ($499,900) with an open house Sunday 26 July 1-4PM, listing ag"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-07"
+  "sig_date": "2026-07",
+  "tier": "none"
  },
  {
   "id": "spire-abstract",
@@ -1931,7 +2078,8 @@
    "Founded 2023 and already running 5 offices - Haddonfield HQ, Turnersville NJ, Marlton NJ, plus two Philadelphia locations (1516 N 5th St and 233A Pennsport Plaza). Carries a dedicated Chief Business Officer (Rachel Rau-Franchetti), a BD lea"
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "concourse-land-transfer-llc",
@@ -1944,7 +2092,8 @@
    "Employs a Chief Growth Officer (Lindsey Meyer) whose stated remit includes technology implementation - a tech-buying posture at 6 staff is unusual and means someone is already scoping tools. No system named; the buying-posture read is an in"
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "tamarix-capital-partners",
@@ -1957,7 +2106,8 @@
    "Provided financing for a family-office-led acquisition of a transportation management services provider, announced 2026-03-25 (2026-03-25) "
   ],
   "pre": "other",
-  "sig_date": "2026-03"
+  "sig_date": "2026-03",
+  "tier": "none"
  },
  {
   "id": "hertz-herson-cpa-llp",
@@ -1970,7 +2120,8 @@
    "Buyer-side merger: merged in Coopersmith Simon & Vogel (Uniondale NY) effective 2026-01-01; CSV team relocating to a new Garden City LI office - two client-file systems and two staffs to integrate across 3 offices (2026-01-01) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-01"
+  "sig_date": "2026-01",
+  "tier": "event"
  },
  {
   "id": "benchmark-title-agency-llc",
@@ -1983,7 +2134,8 @@
    "NYSLTA Executive Committee seat 2026-27 (agents side). Women-owned (WBE) agency with a named Director of Operations and an open careers page. (2026-10-09) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-27"
+  "sig_date": "2026-27",
+  "tier": "none"
  },
  {
   "id": "jeffrey-burke-plumbing-heating-llc",
@@ -1996,7 +2148,8 @@
    "Careers page live, no specific roles (footer 2026); BBB accredited 12/2023 "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "nextstopny-next-stop-ny",
@@ -2009,7 +2162,8 @@
    "Founder profiled on Talking Manhattan podcast as closing 150+ deals/yr; firm careers page recruiting 'fastest growing' with two storefront offices (Midtown East, UES) (2026-04-09) "
   ],
   "pre": "other",
-  "sig_date": "2026-04"
+  "sig_date": "2026-04",
+  "tier": "none"
  },
  {
   "id": "astor-brokerage-ltd",
@@ -2022,7 +2176,8 @@
    "NYC FARE Act (eff Jun 11 2025) - Queens 1-3 family + co-op/condo rentals = FARE Act fee/disclosure workflow (2025-06-11) "
   ],
   "pre": "generic",
-  "sig_date": "2025-06"
+  "sig_date": "2025-06",
+  "tier": "none"
  },
  {
   "id": "ruane-realty-inc",
@@ -2035,7 +2190,8 @@
    "name-only (no signal) - Yonkers independent; buyer-rep segment tailwind "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "signature-premier-properties",
@@ -2048,7 +2204,8 @@
    "Locally-owned non-franchise LI firm, one of LI's fastest-growing; NYC FARE Act (LL119, eff 6/11/2025) flipped rental broker-fee liability to landlords; DCWP enforcing - rental-desk compliance retooling wedge (2026-06-05) "
   ],
   "pre": "generic",
-  "sig_date": "2026-06"
+  "sig_date": "2026-06",
+  "tier": "none"
  },
  {
   "id": "two-rivers-title-cohen-direct",
@@ -2061,7 +2218,8 @@
    "FinCEN RRE readiness "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "brewster-realtors",
@@ -2074,7 +2232,8 @@
    "No dated signal found "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "fahey-realtors",
@@ -2087,7 +2246,8 @@
    "Generational handoff from founder Angela Fahey to Carolyn visible on LinkedIn but UNDATABLE. No dated signal confirmed. "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "lacerda-realtors",
@@ -2100,7 +2260,8 @@
    "No signal found "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "evident-title-agency-inc",
@@ -2113,7 +2274,8 @@
    "NAME-ONLY (no signal) - no dated buying signal found. Runs 4 offices across NJ/NY with a named 4-person exec bench including Danielle Esposito, VP Operations. An ops seat that already exists means budget precedent for ops spend, and per the"
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "kinderhook-industries-llc",
@@ -2126,7 +2288,8 @@
    "Closed the $1.1B take-private of Enhabit (home health and hospice; NYSE-delisted) 2026-05-15, announced 2026-02-22 - a public-company integration landing on a 30-person firm (2026-05-15) "
   ],
   "pre": "other",
-  "sig_date": "2026-05"
+  "sig_date": "2026-05",
+  "tier": "none"
  },
  {
   "id": "leeds-equity-partners",
@@ -2139,7 +2302,8 @@
    "Sold OptionMetrics to Equality Asset Management 2026-08-05 and agreed the sale of datacenterHawk to S&P Global 2026-07-28 (carve-out from Simplify Compliance); closed the latest fund at $1.9B above target 2026-04-10; engage2learn add-on 202"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "none"
  },
  {
   "id": "oberon-securities-llc",
@@ -2152,7 +2316,8 @@
    "Served as exclusive financial advisor to Data Conversion Laboratory on its acquisition by CTI, announced 2026-05-11 (Business Wire) - a 2026 close on a platform of ~80 independent bankers whose central team is four people (2026-05-11) "
   ],
   "pre": "other",
-  "sig_date": "2026-05"
+  "sig_date": "2026-05",
+  "tier": "none"
  },
  {
   "id": "protegrity-advisors",
@@ -2165,7 +2330,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "park-madison-partners-llc",
@@ -2178,7 +2344,8 @@
    "Park Madison Partners Accelerates Growth of Capital Advisory Under Brian Di Salvo's Leadership - press release Jul 15 2026, following a Jun 2025 round of Managing Partner promotions (Naik/Koch/Kohn) - leadership bench expanding faster than "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-07"
+  "sig_date": "2026-07",
+  "tier": "event"
  },
  {
   "id": "first-flag-realty-inc",
@@ -2191,7 +2358,8 @@
    "Village of New Hyde Park L.L. 4-2026 and L.L. 5-2026, both passed 2026-08-20. L.L. 4 bars any rental occupancy permit for a transient rental property. L.L. 5 makes every rental occupancy permit a one-year permit renewable annually with re-i"
   ],
   "pre": "other",
-  "sig_date": "2026-08"
+  "sig_date": "2026-08",
+  "tier": "regulatory"
  },
  {
   "id": "mcniff-real-estate-ltd",
@@ -2204,7 +2372,8 @@
    "City of Poughkeepsie (12601) NYS Lead Rental Registry community: pre-1980 2+ unit rentals register and renew a lead-safety certificate every three years (Dutchess County program). Also a Good Cause Eviction opt-in (DHCR notice updated 2026-"
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "regulatory"
  },
  {
   "id": "rbsm-llp",
@@ -2217,7 +2386,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "eidman-agency-inc",
@@ -2230,7 +2400,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "newbrook-insurance-agency",
@@ -2243,7 +2414,8 @@
    "name-only (no signal) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "americana-mortgage-group",
@@ -2256,7 +2428,8 @@
    "Largest single-firm delegation in the NYAMB directory (11 people): the firm most likely to fill seats at the Oct 27 2026 NYAMB conference (inference). Undated. "
   ],
   "pre": "other",
-  "sig_date": "2026-10"
+  "sig_date": "2026-10",
+  "tier": "none"
  },
  {
   "id": "ed-ryan-real-estate-group",
@@ -2269,7 +2442,8 @@
    "Elected LIBOR 2027 Secretary/Treasurer, announced 2026-06-24 - the ONLY dated buying signal in the entire Long Island tranche "
   ],
   "pre": "other",
-  "sig_date": "2026-06"
+  "sig_date": "2026-06",
+  "tier": "none"
  },
  {
   "id": "archer-greiner-pc",
@@ -2282,7 +2456,8 @@
    "Sat on the 'Responsible Governance: Managing Risk & Ethical Considerations' AI panel at NJBIA's Tech Forward NJ (2026-06-03, Pines Manor, Edison NJ), alongside two state legislators and Integris's Chief Transformation Officer. (2026-06-03) "
   ],
   "pre": "other",
-  "sig_date": "2026-06"
+  "sig_date": "2026-06",
+  "tier": "none"
  },
  {
   "id": "cuddy-feder-llp",
@@ -2295,7 +2470,8 @@
    "Enrolled in the FIRST cohort (25 organizations) of the Business Council of Westchester's 'AI Intensive 2026' - a hands-on professional-development program, supported by Google.org, built specifically to help small and mid-size businesses AP"
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "event"
  },
  {
   "id": "core-real-estate",
@@ -2308,7 +2484,8 @@
    "NAR settlement buyer-rep written-agreement mandate live for REBNY members since 1/13/2025 Ã¢â‚¬â€ new-dev sales shop (40+ projects, $14B) faces per-deal compliance paperwork = Deal Desk wedge "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "falcon-rappaport-berkman-llp",
@@ -2321,7 +2498,8 @@
    "Opened a Newark NJ office at 3 Gateway Center in May 2026 explicitly to run as the firm's AI-Native incubator, hiring Warren to launch it and co-chair the AI Practice Group. Co-Managing Partner Moish Peltz: the firm 'believes that AI belong"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-05"
+  "sig_date": "2026-05",
+  "tier": "event"
  },
  {
   "id": "sax-advisory-group",
@@ -2334,7 +2512,8 @@
    "Acquired Scheidel, Sullivan & Lanni CPA and Sierra Financial Advisors effective 2026-01-04, then bought Owen J. Flanagan & Co. in NYC announced 2026-01-23, after an earlier CoMetrics Partners deal. Sax Wealth Advisors is now ~20 advisors an"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-01"
+  "sig_date": "2026-01",
+  "tier": "event"
  },
  {
   "id": "mns-real-estate",
@@ -2347,7 +2526,8 @@
    "FARE Act rental-compliance + new-dev marketing arm = dual Deal Desk + Compliance Co-Pilot fit; Manhattan + Brooklyn rental/new-dev volume "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "highline-residential",
@@ -2360,7 +2540,8 @@
    "FARE Act + tech/finance-founder DNA (Harvard/Brown/MIT) Ã¢â‚¬â€ already platform-minded, rental+sales volume = automation receptive "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "coastal-title-agency-inc",
@@ -2373,7 +2554,8 @@
    "FinCEN residential real-estate reporting rule effective Mar 1 2026, vacated Mar 19 2026, appeal live Ã¢â‚¬â€ names title settlement agent as default reporter on entity/all-cash NJ closings "
   ],
   "pre": "generic",
-  "sig_date": "2026-03"
+  "sig_date": "2026-03",
+  "tier": "none"
  },
  {
   "id": "mortgage-xpress-llc",
@@ -2386,7 +2568,8 @@
    "Independent broker shop, 16 employees with named ops bench (VP Sales Sean Brennan, Co-Owner Daniel Jimenez, Processing Mgr Tara Keay) Ã¢â‚¬â€ multi-LO intake + processing-queue pain is Gap 8 core "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "title-agency-of-new-jersey-inc",
@@ -2399,7 +2582,8 @@
    "Second-generation family transition (founder David Santosuosso retired to of-counsel, Patrick now President) = stack-modernization window, same pattern as First Bergen "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "thalle-industries-inc",
@@ -2412,7 +2596,8 @@
    "Enrolled in the FIRST cohort (25 organizations) of the Business Council of Westchester's 'AI Intensive 2026' - a hands-on program supported by Google.org, built specifically to help small and mid-size businesses APPLY AI TO STREAMLINE OPERA"
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "event"
  },
  {
   "id": "investment-title",
@@ -2425,7 +2610,8 @@
    "Mid roll-up: absorbed Noble Title 6/1/2023 + explicit merge-with-small-to-mid-agencies strategy = serial acquirer integrating mismatched back-office stacks across offices (standardization buyer) "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "on-track-realty",
@@ -2438,7 +2624,8 @@
    "Independent owner-operated brokerage (founded 1994) covering Middlesex/Mercer/Somerset/Union/Hudson Ã¢â‚¬â€ multi-county residential volume + South-Asian-buyer niche on a lean back office = deal-desk + compliance fit "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "brightwire-loans-llc",
@@ -2451,7 +2638,8 @@
    "NJ-ONLY independent broker (founded 2013, NMLS 1074453), ex-Cisco sales-engineer founder, growing team (named Ops Mgr + 2 LOs hired 2020-22) Ã¢â‚¬â€ lean tech-literate shop scaling LO count = textbook intake-automation buyer "
   ],
   "pre": "event-old",
-  "sig_date": "2020-22"
+  "sig_date": "2020-22",
+  "tier": "none"
  },
  {
   "id": "giner-realty-giner-real-estate-inc",
@@ -2464,7 +2652,8 @@
    "No dated event found. Standing hook: firm runs an in-house Closing department plus Admin/Marketing/Technology departments - a named ops function already exists to sell into. "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "allied-title-llc",
@@ -2477,7 +2666,8 @@
    "FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) Ã¢â‚¬â€ multi-state title agency (NJ/NY/PA) with heavy entity-buyer exposure "
   ],
   "pre": "generic",
-  "sig_date": "2026-03"
+  "sig_date": "2026-03",
+  "tier": "none"
  },
  {
   "id": "dwell-realty-corp",
@@ -2490,7 +2680,8 @@
    "Boutique brokerage founded by ex-Keller-Williams top producer (8 yrs) Miriam Lebovits, serving Passaic/Clifton/Nutley North-Jersey + commercial Ã¢â‚¬â€ founder-led growth phase = deal-desk + compliance fit "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "blue-island-homes",
@@ -2503,7 +2694,8 @@
    "Greenvale (North Shore) office opened 2026-05-07; Commercial Division launched 2026-07-22; Best Boutique RE Agency LI 2025-01-10 "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-07"
+  "sig_date": "2026-07",
+  "tier": "event"
  },
  {
   "id": "exit-realty-lucky-associates",
@@ -2516,7 +2708,8 @@
    "Newark P.L. 2025 c.085 - every rented unit must register within 120 days or be denied increases; Newark/Elizabeth multifamily-investor book = registration filer (2025-01-01) "
   ],
   "pre": "other",
-  "sig_date": "2025-01"
+  "sig_date": "2025-01",
+  "tier": "none"
  },
  {
   "id": "the-pinto-group-compass",
@@ -2529,7 +2722,8 @@
    "Compass back-office overlay "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "jc-brokerage-sutherlin-group-compass",
@@ -2543,7 +2737,8 @@
    "JC residential focus "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "heritage-financial-corporation",
@@ -2558,7 +2753,8 @@
    "Same as Tina Shah "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "counsellors-title-agency",
@@ -2571,7 +2767,8 @@
    "counsellorstitle.net + RocketReach https://counsellorstitle.net/ "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "crosscountry-mortgage-hoboken",
@@ -2584,7 +2781,8 @@
    "LO-level "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "karen-demarco-real-estate",
@@ -2597,7 +2795,8 @@
    "Covers Guttenberg/Harrison/Kearny/Secaucus/Weehawken = multi-municipality buyer-rep compliance complexity; owner=BoR (2026) "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "hudson-realty-group-bhs-nj",
@@ -2612,7 +2811,8 @@
    "Same as above "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "trompeter-real-estate-serhant",
@@ -2626,7 +2826,8 @@
    "SERHANT transition "
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "ridgeco-properties-inc",
@@ -2639,7 +2840,8 @@
    "name-only (no signal). Undated homepage claims: $225M closed 2024-2025, top 1% closed volume within NJMLS "
   ],
   "pre": "generic",
-  "sig_date": "2024-20"
+  "sig_date": "2024-20",
+  "tier": "none"
  },
  {
   "id": "walter-r-breyer-real-estate-co-inc",
@@ -2652,7 +2854,8 @@
    "name-only (no dated signal). Site text 'Walter recently was awarded Emmeritus Status from the Realtor Board' timestamps to 2018 metadata - STALE, do not use as current "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "story-residential-alli",
@@ -2665,7 +2868,8 @@
    "Same as above "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "florostone-realty-inc",
@@ -2678,7 +2882,8 @@
    "name-only (no dated signal). Structural: publishes a 5-town farm (Newark, Elizabeth, Roselle, Linden, Edison) spanning four counties - Union, Essex, Bergen and Middlesex - on nine agents. Elizabeth and Newark are dense older housing stock w"
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "cb-title-group-llc",
@@ -2691,7 +2896,8 @@
    "Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best Practices Certified with a named third-party auditor (Habif Arogeti & Wynne LLP) - the only third-pa"
   ],
   "pre": "event-undated",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "event"
  },
  {
   "id": "fustcharles-llp",
@@ -2704,7 +2910,8 @@
    "Stephen J Flood, CPA, PLLC of Latham NY joined the firm effective Jan 1 2026 - a sole-practitioner book acquisition that ALSO opened a new Capital Region geography. Corroborated by Rochester Business Journal (Jan 7) and CPA Practice Advisor"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-01"
+  "sig_date": "2026-01",
+  "tier": "event"
  },
  {
   "id": "kreinces-rollins-shanker-llc-krs-cpas",
@@ -2717,7 +2924,8 @@
    "name-only (no distinct dated signal) - two 2026-09-08 site posts are an employee profile and a tax article, neither a buying signal; NJBIZ Best Places to Work is recurring 2011-2025, not a dated event "
   ],
   "pre": "generic",
-  "sig_date": "2026-09"
+  "sig_date": "2026-09",
+  "tier": "none"
  },
  {
   "id": "bogle-agency-insurance",
@@ -2730,7 +2938,8 @@
    "IIABA/Reagan Best Practices Agency 22nd straight year; son Phil G. Bogle named contact (next generation) (2024-10-22) "
   ],
   "pre": "event-old",
-  "sig_date": "2024-10"
+  "sig_date": "2024-10",
+  "tier": "none"
  },
  {
   "id": "frontier-abstract-research-services",
@@ -2743,7 +2952,8 @@
    "Bill Collins (Director of Title Insurance; NYSLTA president 2016-17) holds a 2026-27 NYSLTA Executive Committee seat and the DEI vice-chair. Three-office upstate network serving all 62 counties. (2026-10-09) "
   ],
   "pre": "other",
-  "sig_date": "2026-27"
+  "sig_date": "2026-27",
+  "tier": "none"
  },
  {
   "id": "station-cities",
@@ -2756,7 +2966,8 @@
    "Careers page: 'growing team' hiring across NYC/NJ/CT/Chicago for relocation-heavy brokerage; relocation ops load. Undated. (2026-11-02) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-11"
+  "sig_date": "2026-11",
+  "tier": "none"
  },
  {
   "id": "tag-financial-institutions-group",
@@ -2769,7 +2980,8 @@
    "FIG/insurance M&A tombstones dated Jul 2026 (Allied Trust; Taurus M&A) after May 2026 DPG/APCO; ~5 closes 2025 and 5+ in 2026 YTD on a 17-head team with no ops/finance/admin seat (2026-07-01) "
   ],
   "pre": "other",
-  "sig_date": "2026-07"
+  "sig_date": "2026-07",
+  "tier": "none"
  },
  {
   "id": "sackman-realty",
@@ -2782,7 +2994,8 @@
    "name-only (no signal) - full-service Monmouth (Asbury Park/Keansburg) independent; buyer-rep segment tailwind "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "hudson-atlantic-realty",
@@ -2795,7 +3008,8 @@
    "name-only (no signal) - self-billed 'NJ's Top Multifamily Listing Brokerage' selling rent-controlled stock; rent-control segment tailwind "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "ny-empire-real-estate",
@@ -2808,7 +3022,8 @@
    "Forest Hills/Rego Park solo-led brokerage since 1995; NYC FARE Act (LL119, eff 6/11/2025) flipped rental broker-fee liability to landlords; DCWP enforcing - rental-desk compliance retooling wedge (2026-06-05) "
   ],
   "pre": "generic",
-  "sig_date": "2026-06"
+  "sig_date": "2026-06",
+  "tier": "none"
  },
  {
   "id": "realty-performance-group",
@@ -2821,7 +3036,8 @@
    "HOA/condo + commercial across Rochester/Buffalo/Syracuse - reframe to TriageLine (association resident-call triage), low FrontDesk-leasing fit "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "migrate-realty-llc",
@@ -2834,7 +3050,8 @@
    "No signal found "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "soundcore-capital-partners",
@@ -2847,7 +3064,8 @@
    "Fund III closed oversubscribed at $450M Feb 2026; Michael Khutorsky promoted to Partner 2026-05-07 as firm expands buy-and-build strategy; two Fund III platforms (TreeServe, Reliable Energy Partners) actively rolling up add-ons (2026-05-07)"
   ],
   "pre": "event-recent",
-  "sig_date": "2026-05"
+  "sig_date": "2026-05",
+  "tier": "event"
  },
  {
   "id": "truarc-partners",
@@ -2860,7 +3078,8 @@
    "Closed TruArc Partners Fund V at $1.2B, exceeding its $1.1B target, for specialty-manufacturing and business-services investing (2026-07-21) "
   ],
   "pre": "other",
-  "sig_date": "2026-07"
+  "sig_date": "2026-07",
+  "tier": "event"
  },
  {
   "id": "court-square-capital-partners",
@@ -2873,7 +3092,8 @@
    "Announced acquisition of a majority stake in CallTower, a global enterprise cloud-communications (UCaaS/CCaaS) provider, from BV Investment Partners (2026-04-02) "
   ],
   "pre": "other",
-  "sig_date": "2026-04"
+  "sig_date": "2026-04",
+  "tier": "none"
  },
  {
   "id": "stella-point-capital",
@@ -2886,7 +3106,8 @@
    "Equity partnership with TRX Services 2026-03-31; portfolio co TotalMed named Tammy Browning CEO (posted 2026-09-28) (2026-03-31) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-09"
+  "sig_date": "2026-09",
+  "tier": "none"
  },
  {
   "id": "berkshire-global-advisors",
@@ -2899,7 +3120,8 @@
    "Six exclusive-advisor mandates posted 2026-07-09..2026-10-01 (Spire Investment Partners 10-01, Ironbark Financial 09-28, ORIX USA 09-24, Bennelong Funds 09-16, Spire Partners + Venturi Private Wealth 07-09): asset/wealth-mgmt M&A velocity o"
   ],
   "pre": "other",
-  "sig_date": "2026-10"
+  "sig_date": "2026-10",
+  "tier": "none"
  },
  {
   "id": "the-beekman-group",
@@ -2912,7 +3134,8 @@
    "Beekman-backed AutoManager completed the acquisition of Macrosmith (2026-01-28); AutoManager is a serial add-on platform (4 deals). No operating-partner / portfolio-ops seat on the internal team - external advisor bench only (2026-01-28) "
   ],
   "pre": "other",
-  "sig_date": "2026-01"
+  "sig_date": "2026-01",
+  "tier": "none"
  },
  {
   "id": "modera-wealth-management",
@@ -2925,7 +3148,8 @@
    "Named COO July 2026 - joined from Coldstream where they ran business integrations; CIO Gaurav Mallik named the same week. Firm also closed the NorthStar Financial deal (June 2026) and acquired tax firm Ferrentino & Associates. (2026-07) "
   ],
   "pre": "event-recent",
-  "sig_date": "2026-07"
+  "sig_date": "2026-07",
+  "tier": "event"
  },
  {
   "id": "premier-homes",
@@ -2938,7 +3162,8 @@
    "Live Join the Team recruiting funnel; most recent dated press item is 2023 (Rookie of the Year). No 2025-26 event found. "
   ],
   "pre": "other",
-  "sig_date": "2025-26"
+  "sig_date": "2025-26",
+  "tier": "none"
  },
  {
   "id": "r-new-york",
@@ -2951,7 +3176,8 @@
    "FARE Act rental-compliance retooling â€” large indie rental/sales shop "
   ],
   "pre": "generic",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  },
  {
   "id": "hudson-gold-team",
@@ -2964,6 +3190,7 @@
    "Hudson residential team "
   ],
   "pre": "other",
-  "sig_date": ""
+  "sig_date": "",
+  "tier": "none"
  }
 ]

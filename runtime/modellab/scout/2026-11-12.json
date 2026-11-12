@@ -1,0 +1,544 @@
+{
+  "date": "2026-11-12",
+  "generated_at": "2026-11-12T14:41:34.695Z",
+  "dry": false,
+  "last_bench": "2026-11-06T22-44-47",
+  "providers": {
+    "nvidia": {
+      "ok": true,
+      "count": 83,
+      "ms": 305,
+      "added": [],
+      "removed": [
+        "google/diffusiongemma-26b-a4b-it"
+      ]
+    },
+    "mistral": {
+      "ok": true,
+      "count": 56,
+      "ms": 350,
+      "added": [
+        "mistral-large-latest"
+      ],
+      "removed": []
+    },
+    "cerebras": {
+      "ok": true,
+      "count": 2,
+      "ms": 124,
+      "added": [],
+      "removed": []
+    },
+    "gemini": {
+      "ok": true,
+      "count": 63,
+      "ms": 192,
+      "added": [
+        "gemini-4-carbon",
+        "gemini-decision-1"
+      ],
+      "removed": []
+    }
+  },
+  "cockpit": [
+    {
+      "consumer": "cockpit:/api/interview/prep",
+      "const": "NVIDIA_MODEL",
+      "env": "NVIDIA_BELFORT_MODEL",
+      "fallback": "google/diffusiongemma-26b-a4b-it",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": ".env.local"
+    },
+    {
+      "consumer": "cockpit:/api/lambo/script",
+      "const": "NVIDIA_CALL_MODEL",
+      "env": "NVIDIA_SCRIPT_MODEL",
+      "fallback": "google/diffusiongemma-26b-a4b-it",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": ".env.local"
+    },
+    {
+      "consumer": "cockpit:/api/lambo/script",
+      "const": "NVIDIA_WRITE_MODEL",
+      "env": "NVIDIA_OUTREACH_MODEL",
+      "fallback": "google/diffusiongemma-26b-a4b-it",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": ".env.local"
+    },
+    {
+      "consumer": "cockpit:/api/markets/ask",
+      "const": "NVIDIA_MODEL",
+      "env": "NVIDIA_KENNY_MODEL",
+      "fallback": "google/diffusiongemma-26b-a4b-it",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": ".env.local"
+    },
+    {
+      "consumer": "cockpit:/api/trainer/rep",
+      "const": "NVIDIA_MODEL",
+      "env": "NVIDIA_MAVERICK_MODEL",
+      "fallback": "google/diffusiongemma-26b-a4b-it",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": ".env.local"
+    }
+  ],
+  "probes": [
+    {
+      "provider": "mistral",
+      "model": "mistral-medium-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "roles": [
+        "fleet:nissan",
+        "fleet:aston",
+        "fleet:extro",
+        "candidate"
+      ],
+      "pinned": true,
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 213,
+      "listed": true,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-medium-2604",
+      "key_env": "MISTRAL_API_KEY",
+      "roles": [
+        "fleet:pagani",
+        "candidate"
+      ],
+      "pinned": true,
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 265,
+      "listed": true,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "provider": "mistral",
+      "model": "magistral-medium-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "roles": [
+        "fleet:mercedes",
+        "fleet:lambo",
+        "fleet:kenny",
+        "fleet:bolt",
+        "candidate"
+      ],
+      "pinned": true,
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 268,
+      "listed": true,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "provider": "mistral",
+      "model": "codestral-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 288,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "mistral",
+      "model": "ministral-14b-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 524,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 221,
+      "listed": true,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "key_env": null,
+      "roles": [
+        "fleet:midas",
+        "fleet:ultron",
+        "fleet:structuro"
+      ],
+      "pinned": true,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 587,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "key_env": null,
+      "roles": [
+        "fleet:ferrari",
+        "fleet:bugatti",
+        "fleet:bmw",
+        "fleet:ford",
+        "fleet:vision"
+      ],
+      "pinned": true,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 1532,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-flash-latest",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "http",
+      "status": 503,
+      "ms": 35379,
+      "listed": true,
+      "error": "{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"statu"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-flash-lite-latest",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 1355,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-pro-latest",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 167,
+      "listed": true,
+      "error": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 11333,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "hang",
+      "status": 0,
+      "ms": 45009,
+      "listed": true,
+      "error": "no answer in 45000ms"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 9613,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "hang",
+      "status": 0,
+      "ms": 45005,
+      "listed": true,
+      "error": "no answer in 45000ms"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.7-flash",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "http",
+      "status": 503,
+      "ms": 22538,
+      "listed": true,
+      "error": "{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"statu"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "key_env": "NVIDIA_API_KEY",
+      "roles": [
+        "cockpit:/api/interview/prep",
+        "cockpit:/api/lambo/script",
+        "cockpit:/api/markets/ask",
+        "cockpit:/api/trainer/rep"
+      ],
+      "pinned": true,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 874,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "nvidia",
+      "model": "google/gemma-4-31b-it",
+      "key_env": "NVIDIA_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 99,
+      "listed": true,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '48c619ec-c254-48da-8fcc-6ef8a04fed6e' version 'null': Specified function in account 'pOS8h4ELlfXkITybzB"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "key_env": "NVIDIA_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 124,
+      "listed": true,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ac74040f-9fc9-4c5e-ac74-279ba5161d69': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "key_env": "NVIDIA_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 2465,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-nano-3-30b-a3b",
+      "key_env": "NVIDIA_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 187,
+      "listed": true,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '2b2dcd47-c858-425a-9c04-4cacf2eac993': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
+    },
+    {
+      "provider": "nvidia",
+      "model": "openai/gpt-oss-20b",
+      "key_env": "NVIDIA_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "hang",
+      "status": 0,
+      "ms": 45010,
+      "listed": true,
+      "error": "no answer in 45000ms"
+    },
+    {
+      "provider": "nvidia",
+      "model": "writer/palmyra-creative-122b",
+      "key_env": "NVIDIA_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 49,
+      "listed": true,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '00bdd0a7-e38f-4423-9007-c4d8730a3f78': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
+    },
+    {
+      "provider": "nvidia",
+      "model": "writer/palmyra-fin-70b-32k",
+      "key_env": "NVIDIA_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 54,
+      "listed": true,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '316490c6-f1ed-41f9-9da8-3fa9e885653b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
+    },
+    {
+      "provider": "cerebras",
+      "model": "gpt-oss-120b",
+      "key_env": "CEREBRAS_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "http",
+      "status": 402,
+      "ms": 83,
+      "listed": true,
+      "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}"
+    },
+    {
+      "provider": "cerebras",
+      "model": "qwen-3.8-27b",
+      "key_env": "CEREBRAS_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "http",
+      "status": 402,
+      "ms": 187,
+      "listed": true,
+      "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}"
+    }
+  ],
+  "broken": [],
+  "best": [
+    {
+      "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+      "ms": 874,
+      "det_pass": 1,
+      "det_n": 10,
+      "bench": "2026-11-06T22-44-47",
+      "roles": [
+        "cockpit:/api/interview/prep",
+        "cockpit:/api/lambo/script",
+        "cockpit:/api/markets/ask",
+        "cockpit:/api/trainer/rep"
+      ]
+    },
+    {
+      "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "ms": 2465,
+      "det_pass": 1,
+      "det_n": 10,
+      "bench": "2026-11-06T22-44-47",
+      "roles": [
+        "candidate"
+      ]
+    },
+    {
+      "ref": "mistral:ministral-14b-latest",
+      "ms": 524,
+      "det_pass": 0,
+      "det_n": 10,
+      "bench": "2026-11-06T22-22-06",
+      "roles": [
+        "candidate"
+      ]
+    }
+  ],
+  "bench_queue": [],
+  "mirror_drift": [
+    {
+      "agent": "aston",
+      "mirror": "mistral-large-latest",
+      "real": "mistral-medium-latest"
+    },
+    {
+      "agent": "nissan",
+      "mirror": "mistral-large-latest",
+      "real": "mistral-medium-latest"
+    }
+  ],
+  "alerts": []
+}

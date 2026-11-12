@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-06",
+  "date": "2026-11-12",
   "ids": {
     "cerebras": [
-      "qwen-3.8-27b",
-      "gpt-oss-120b"
+      "gpt-oss-120b",
+      "qwen-3.8-27b"
     ],
     "mistral": [
       "codestral-2508",
@@ -20,6 +20,7 @@
       "ministral-8b-latest",
       "mistral-large-4",
       "mistral-large-4-0",
+      "mistral-large-latest",
       "mistral-medium-latest",
       "mistral-medium",
       "mistral-medium-3-5",
@@ -74,7 +75,6 @@
       "google/codegemma-1.1-7b",
       "google/codegemma-7b",
       "google/deplot",
-      "google/diffusiongemma-26b-a4b-it",
       "google/gemma-2b",
       "google/gemma-3-12b-it",
       "google/gemma-3-4b-it",
@@ -195,6 +195,7 @@
       "gemini-3.7-flash",
       "gemini-3.8-flash",
       "gemini-4-argon",
+      "gemini-4-carbon",
       "lyria-3-clip-preview",
       "lyria-3-pro-preview",
       "lyria-3.5",
@@ -222,7 +223,8 @@
       "gemini-3.8-live-extended-thinking",
       "gemini-robotics-er-2-streaming-preview",
       "gemini-3.5-live-translate-preview",
-      "lyria-realtime-exp"
+      "lyria-realtime-exp",
+      "gemini-decision-1"
     ]
   }
 }
