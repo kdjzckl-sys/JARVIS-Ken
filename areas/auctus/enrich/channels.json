@@ -2767,8 +2767,20 @@
       "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "modera-wealth-management": {
-      "attempts": 2,
-      "channels": {},
+      "attempts": 3,
+      "channels": {
+        "email": {
+          "value": "skapoor@moderawealth.com",
+          "confidence": "verified",
+          "method": "mailto on Shelly Kapoor's own people page on the firm site",
+          "sources": [
+            "https://moderawealth.com/people/shelly-kapoor/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
       "last_run": "2026-11-11",
       "not_found": [
         "email"
@@ -3859,8 +3871,20 @@
       "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
     },
     "premier-homes": {
-      "attempts": 1,
-      "channels": {},
+      "attempts": 2,
+      "channels": {
+        "email": {
+          "value": "george@premierprosnj.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto under 'George Castro II President & CEO, Lic. R.E. Broker' on his own agent page, decoded",
+          "sources": [
+            "https://premierhomespros.com/agents/george-castro-ii"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
       "last_run": "2026-11-11",
       "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
     },
@@ -4099,8 +4123,20 @@
       "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "r-new-york": {
-      "attempts": 1,
-      "channels": {},
+      "attempts": 2,
+      "channels": {
+        "email": {
+          "value": "sberkin@wernewyork.com",
+          "confidence": "verified",
+          "method": "printed under 'Stefani Berkin President and Broker' on her own agent page",
+          "sources": [
+            "https://www.wernewyork.com/Agent/27441/Stefani-Berkin"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
       "last_run": "2026-11-11",
       "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
     },

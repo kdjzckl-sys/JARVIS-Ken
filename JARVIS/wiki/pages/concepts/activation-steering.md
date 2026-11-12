@@ -2,8 +2,8 @@
 title: Activation Steering
 type: concept
 created: 2026-08-25
-last_updated: 2026-09-12
-sources: [2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o]
+last_updated: 2026-11-11
+sources: [2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o, 2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents]
 tags: [alignment, activation-steering, safety, mechanistic-interpretability, runtime-defense]
 status: stub
 ---
@@ -51,12 +51,24 @@ Key results:
 - INLP with rank-truncated leading directions preserves most suppression at near-baseline perplexity — tunable capability dial
 - **Geometric finding**: nullspace projection collapses activations *between* harmful/harmless clusters (absence); counterfactual flipping moves them *into* the opposite cluster — see [[concept-absence-encoding]]
 
+## TACT: Agent Drift Correction in Coding Agents (arXiv:2605.05980v3)
+
+Third source extends activation steering from alignment (honesty, refusal) into **agent-runtime trajectory calibration**. Coding agents degrade over long trajectories via two failure modes — overthinking (repeated reasoning over known info) and overacting (tool calls without integrating observations). TACT labels trajectory steps and finds that hidden states for the three classes (overthinking / overacting / calibrated) separate linearly along **drift axes** in the residual stream (AUC ≈ 0.9).
+
+Intervention: project each step's activation onto the drift axes at test time; pull drifted activations back toward the calibrated region. No retraining. Results: +5.8pp resolve rate on Qwen3.5-27B, +4.8pp on Gemma-4-26B; steps-to-resolve cut up to 26% across SWE-bench Verified, Terminal-Bench 2.0, CLAW-Eval.
+
+This is the same residual-stream principle as honesty/refusal steering — a linear direction encodes the target behavioral property; a selective projection corrects deviations. The difference is the target: behavioral failure mode in a deployed agent rather than an alignment property in a static model.
+
+See [[agent-drift]] for the named failure-mode taxonomy.
+
 ## Connections
 
 - [[jarvis]] — model-internal safety layer; relevant to all agent dispatches, especially under adversarial prompts, emergent misalignment, or fine-tuning pressure
 - [[auctus-systems-and-ops]] — Auctus delivery checklist surface #24; surface #58 adds competing-method context (DiM vs. INLP on refusal)
 - [[2026-08-25-activation-steering-for-aligned-open-ended-generation-withou]] — founding source
 - [[2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o]] — second source; DiM vs. INLP comparison on refusal; geometric findings
+- [[2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents]] — third source; TACT agent drift correction in coding agents
+- [[agent-drift]] — named failure-mode taxonomy introduced by TACT; overthinking + overacting as steerable residual-stream directions
 - [[emergent-misalignment]] — sibling concept; activation steering is the documented recovery mechanism
 - [[eval-safety-gap]] — alignment brittleness has linear activation-space structure; tractable at runtime without retraining
 - [[containment-verification]] — orthogonal safety layer; framework-boundary formal proof vs. model-internal activation intervention

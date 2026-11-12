@@ -12,10 +12,10 @@ cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/graham-capital-summer-internship-2027.md
 generated: 2026-11-11
-review: pending
-reviewed_on: ""
-submitted: ""
-submitted_on: ""
+review: approved
+reviewed_on: "2026-11-11"
+submitted: "yes"
+submitted_on: "2026-11-11"
 ---
 
 # Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC

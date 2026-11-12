@@ -86,7 +86,7 @@ that he lost - that is attribution discipline - then the fund and the models.
 
 Dear Lazard Asset Management Recruiting Team,
 
-I built a model of Federal Reserve policy decisions, tested it against the fed funds futures market, and published that the market won. I'm a Mathematical Finance sophomore at Seton Hall graduating in 2029, and that habit, measuring against the benchmark that can beat you and reporting the result either way, is why I'm applying to the 2027 Portfolio Manager Summer Internship on the Equity Advantage team.
+I built a model of Federal Reserve policy decisions, tested it against the fed funds futures market, and published that the market won. I'm a Mathematical Finance sophomore at Seton Hall, graduating in 2029, and I'm applying to the 2027 Portfolio Manager Summer Internship on the Equity Advantage team because of the habit behind that result: measure against the benchmark that can beat you, and report the result either way.
 
 The model is an ordered-logit fit in Python, scored walk-forward across 233 FOMC meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Against the futures strip it lost by 18.5 points at equal false-alarm cost, and that's the result I published. On the equity side, I'm Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, where I wrote the thesis behind the fund's 200-share Merck position and pitched it to the investment committee. On a four-person Point72 equity research case I worked on the three-statement model, DCF and comps on Li Auto, and at Acquisition Network I screened 300+ lower middle-market companies from CIMs and full financials.
 

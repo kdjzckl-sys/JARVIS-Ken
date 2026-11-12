@@ -53,7 +53,7 @@ TAG = re.compile(r"<[^>]+>")
 def fetch(url: str, limit: int = 2_000_000) -> str:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xml,*/*"})
-        with urllib.request.urlopen(req, timeout=15, context=CTX) as r:
+        with urllib.request.urlopen(req, timeout=10, context=CTX) as r:
             raw = r.read(limit)
             cs = r.headers.get_content_charset() or "utf-8"
             return raw.decode(cs, "replace")
@@ -135,7 +135,11 @@ def bare(h: str) -> str:
     return h.lower().split("://")[-1].split("/")[0].removeprefix("www.")
 
 
+LEAD_SECS = 75  # per-lead wall clock; huge nested sitemaps once stalled a whole run
+
+
 def hunt(lead: dict) -> dict:
+    t_end = time.time() + LEAD_SECS
     firsts, lasts = M.name_parts(lead["dm"])
     res = {"id": lead["id"], "firm": lead["firm"], "dm": lead["dm"], "hits": [], "pages": 0, "cands": 0}
     if not lasts:
@@ -166,7 +170,7 @@ def hunt(lead: dict) -> dict:
         rp, rtxt = robots(root)
         maps = re.findall(r"(?im)^sitemap:\s*(\S+)", rtxt or "") + [root + p for p in ("/sitemap.xml", "/sitemap_index.xml", "/wp-sitemap.xml")]
         seen, budget = set(), 12
-        while maps and budget:
+        while maps and budget and time.time() < t_end - 30:
             sm = maps.pop(0)
             if sm in seen:
                 continue
@@ -202,6 +206,9 @@ def hunt(lead: dict) -> dict:
     cands = list(dict.fromkeys(c for c in cands if not DIRECTORY.search(c)))[:8]
     res["cands"] = len(cands)
     for u in cands:
+        if time.time() > t_end:
+            res["timed_out"] = True
+            break
         r = root_of(u)
         if not allowed(r, u):
             continue

@@ -2,7 +2,7 @@
 employer: Five Rings LLC
 role: "LINK 2027: Software Development Intensive Program"
 lane: s-and-t
-status: open
+status: killed
 term: "LINK 2027, one 5-day session: LINK[0] Jan 4-8 2027 · LINK[1] Jan 11-15 2027 · LINK[2] Aug 9-13 2027"
 class_years: "\"This program will focus on current sophomores (those in their second year of university).\""
 eligible: yes
@@ -162,3 +162,5 @@ The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision
 - 2026-10-28 (hunter via JARVIS): live. boards-api.greenhouse.io/v1/boards/fiveringsllc/jobs/5394515008 HTTP 200, "LINK 2027: Software Development Intensive Program", sessions LINK[0] Jan 4-8 2027, LINK[1] Jan 11-15 2027, LINK[2] Aug 9-13 2027; no application deadline stated. January sessions are 9-10 weeks out, so the January selection window is closing even without a stated date.
 
 - 2026-11-08 - hunter verify pass: Greenhouse boards API 5394515008 HTTP 200, live, updated_at 2026-09-01, first_published 2026-08-18, location New York. Verbatim: "This program will focus on current sophomores (those in their second year of university)." Sessions LINK[0] Jan 4-8, LINK[1] Jan 11-15, LINK[2] Aug 9-13 2027; "Candidates apply once to LINK; session placement is determined during the offer process". Selected candidates receive "a $2,000 stipend", travel coverage and "housing accommodations". No application close date stated. Gate: PASS (eligible yes, NYC, housing provided, track_class markets-scoped through Quantitative Trading as classified 10-11; a C++/trading-systems workshop, kept because Five Rings is a prop shop and the form routes through the QT department). Timing: the Jan 4 session is 57 days out and no deadline is stated, so this is the item to submit first.
+
+- 2026-11-11 - **Killed by Kenneth** ("drop 5 rings"), mid-fill in the JARVIS apply session. Nothing was typed into the form and nothing was submitted. Stays killed unless he reverses it.

@@ -81,7 +81,9 @@ Dear Baird Recruiting Team,
 
 I want to see how an institutional equity desk turns research into a conversation with a client. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business, and Shadow Week puts me next to the people who do that: sales associates carrying the research to mutual fund, pension and hedge fund clients, and the sales trading and principal trading desks executing around it.
 
-Two things I've done point at that desk from opposite ends. At the Hall Street Fund I write healthcare research and defend it in front of an investment committee, and my Merck thesis became a 200-share position. Separately, I built a limit order book simulator in TypeScript and calibrated it against 1.2 million NASDAQ order-book messages. The real tape broke five of my assumptions, which taught me more about how equities actually trade than the model did. The other half of the job is sales. For my AI consultancy, Auctus, I built a 970+ target outbound pipeline myself, and the lesson so far is that research only matters once someone takes the call.
+Two things I've done point at that desk from opposite ends. At the Hall Street Fund I write healthcare research and defend it in front of an investment committee, and my Merck thesis became a 200-share position. Separately, I built a limit order book simulator in TypeScript and calibrated it against 1.2 million NASDAQ order-book messages. The real tape broke five of my assumptions, which taught me more about how equities actually trade than building the model did.
+
+The sales half I know only from the prospecting end. For my AI consultancy, Auctus, I built a 970+ target outbound pipeline myself, and the lesson so far is that research only matters once someone takes the call.
 
 What I want from the week is to watch both halves on one desk: how a sales associate decides which research a given client hears about, and what the traders need from that conversation. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 

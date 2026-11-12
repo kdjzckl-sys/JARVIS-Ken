@@ -257,28 +257,13 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 
 > Dear Evercore ISI Recruiting Team,
 >
-> I've written a pitch and defended it to a committee that could vote it down, but I've never said a
-> view out loud to someone who can trade against it in the next minute. I'm a Mathematical Finance
-> sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029, and that gap is why I'm applying
-> for the 2028 Equities Sales & Trading program.
+> I've written a pitch and defended it to a committee that could vote it down, but I've never said a view out loud to someone who can trade against it in the next minute. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029, and that gap is why I'm applying for the 2028 Equities Sales & Trading program.
 >
-> As Co-Vice President of the Hall Street Fund, our student-managed fund, I cover healthcare and wrote
-> the thesis behind our 200-share Merck position. I build those views from filings, sell-side
-> estimates and macro data, then have to hold them when the committee pushes back. I also oversee the
-> fund's pitch process and organize its speaker events, office visits and networking nights, so the
-> half of this desk that is talking to people is the half I already do every week. On a four-person
-> Point72 equity research case, I worked on the three-statement model, DCF and comps behind a
-> Buy-rated pitch on Li Auto.
+> As Co-Vice President of the Hall Street Fund, our student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position. I build those views from filings, sell-side estimates and macro data, then have to hold them when the committee pushes back. I also oversee the fund's pitch process and organize its speaker events, office visits and networking nights, so the half of this desk that is talking to people is the half I already do every week. On a four-person Point72 equity research case, I worked on the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto.
 >
-> To be straight about the gap: two real pitches, not dozens, and no trading experience. What I bring
-> is the research half done carefully and a year of having to defend it in a room. That's why I want
-> to learn this at Evercore ISI and not at a bank. Your product is the view itself, and your posting
-> notes that Institutional Investor ranked the firm #1 in US equity research. I'd rather learn how a
-> view gets sold where the research is the business, not an input to something else.
+> To be straight about the gap: two real pitches, not dozens, and no trading experience. What I bring is the research half done carefully and a year of having to defend it in a room. That's also why I want to learn this at Evercore ISI rather than at a bank. Your product is the view itself, and your posting notes that Institutional Investor ranked the firm #1 in US equity research. The research half is the one I can already do, so I'd rather learn the selling where the research is the business, not an input to something else.
 >
-> The summer is full time and in person; during the academic semester I can work hybrid or remote
-> only. Thank you for your time. I'd welcome the chance to talk about the Merck thesis and how I'd
-> pitch it to a client today. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+> The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'd welcome the chance to talk about the Merck thesis and how I'd pitch it to a client today. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
 
