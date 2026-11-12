@@ -76,10 +76,31 @@ Socials listed on the same Linktree: instagram.com/markmanson, tiktok.com/@iamma
 - **walled: reddit** (one `curl` of `reddit.com/search.json?q="purpose" manson app` returned 403; no retry). No official Purpose or Manson subreddit surfaced in two web searches. Organic Reddit chatter about the app: not reached.
 
 ## Decoded patterns (analyze mode)
-PENDING
+
+**The answer to the queue question.** When a big founder audience exists, Manson's own posts do **not** carry the app on the surfaces read. The post asks the viewer to reflect or comment, never to download. The app is never named in a Short title (0/30) or a sampled Short description (0/3), and there's no code or store-search CTA anywhere visible. The only social-side path to the app is passive: a profile link (Linktree, link 3 of 3; YT channel link 2 of 3; the YT "About" line "Co-Founder of Purpose AI"). **The brand account does no observable work.** None could be verified on any platform, the founder hub links none, and PRISM's one IG read (4 likes / 0 comments) could not be re-verified. Scored by per-account median: founder YT Shorts **42.5K** views; the brand has **no verifiable account to score**.
+
+- **Hook:** evergreen self-help in the founder's voice. Contrarian or second-person problem titles ("Why Instant Chemistry Is a Red Flag", "Self-Improvement Is Holding You Back"), numbered frameworks ("3 Questions That Decide 99% of Your Happiness"), philosopher borrowing ("Nietzsche's Marriage Test"). It works because it is the same voice that sold 20M books (publisher figure, PR release), and each one ends on a reflection prompt that pulls comments.
+- **Loop:** audience maintenance on social. Conversion happens off-platform: (1) the Linktree's "Sign Up for PURPOSE" goes to `purpose.app/web-payment-lp-bonus-course`, a web checkout plus a content bonus that routes around Apple's cut; (2) podcast reads go to `purpose.app/solved`, indexed as "LIMITED: Get Three Life-Changing Products for the Price of One" (search snippet only; Cloudflare-walled to curl); (3) every markmanson.net page carries a "Meet Purpose... Try It Free" banner (search-result titles across /about, /sponsor and the newsletter archive). Social builds the audience, and owned media (newsletter, podcast, site) does the selling.
+- **Buyer:** an existing Manson reader or listener who wants his voice on demand, already pre-sold by the books and newsletter. Not a cold social viewer.
+- **Cadence read:** YT Shorts ~2 a day at a fixed 05:00 PT (sampled 11-04 / 11-11 / 11-12). TikTok 835 videos lifetime (rate not reached). IG and X not reached. Brand: no cadence, because there's no verified account.
+- **Metric being optimized:** on social, views and follows (audience size). For the app, web sign-ups through owned media. The App Store numbers undercount it by design: the founder link sends people to web checkout, so 585 ratings and #98 rank (bugatti 11-11) are a floor on usage, not the whole funnel. The company's "Trusted by 250k+ people" is its own claim (bugatti 11-11).
+- **Spec map** (in spec but not built first):
+  - *Founder post carries a tracked ask per post* (Kenneth's 11-02 Option A: founder reels, `?via=kenneth-ep<N>`, measured as a funnel rate). This is **in spec and built as scripts** (ep15 / ep01 / ep07, wk44 scripts). Purpose is the inverse design: a large audience, no per-post ask, no per-post attribution. Whether the ep scripts are live and attributed was not checked this run.
+  - *Web checkout plus a sign-up bonus off the founder link*: **status not checked this run.** The 11-02 tier design (Free / Core $19.99 / Circle $49.99) is PROPOSED (os/altego/MEMORY.md), and whether Alt. Ego has a web checkout path was not verified.
+  - *Owned-media banner on every founder surface (newsletter / site "Try It Free")*: **new.** Alt. Ego has no founder newsletter. The Bottleneck is Auctus's.
+  - *Brand account as distribution*: Purpose is evidence it can sit idle without hurting the founder funnel. Not a mechanic to copy.
 
 ## Connect to Alt. Ego
-PENDING
+- **Funnel stage served:** top (founder audience), with the conversion step moved off-platform.
+- **Loop fed:** acquisition.
+- **What it means for Option A:** Purpose is what a founder audience looks like when the posts never ask. 2.2-2.3M IG followers and 42.5K-median Shorts sit beside 585 App Store ratings after about a year. Kenneth's Option A is the opposite bet: a small audience, a mechanic-first post that names the app every time, and a `?via` tag so each reel gets its own funnel rate. The comp supports keeping the ask inside every reel. A big audience did not stand in for an ask here, as far as the App Store side shows. The web-checkout undercount is the caveat.
+- **Metric it should move:** reveal starts per reel via `?via=kenneth-ep<N>` (starts per 1K views). No target set here; the first two weeks of attributed reels set the baseline.
 
 ## Where I'm uncertain
-PENDING
+- **Instagram is the big gap.** Manson's IG (2.2-2.3M) is the largest founder surface, and its last 30 reels and captions were not read (WebFetch not loaded in this session). CreatorDB claims Purpose sits in his IG bio. If the reels name the app or carry a code, the "founder posts don't carry the app" read is **YouTube + TikTok-bio only** and could flip on IG. Re-run the IG half in an interactive session with WebFetch: profile plus 5-10 single reel pages, captions and like/comment counts.
+- **TikTok per-post** captions and counts were not reached (yt-dlp is not installed). Only the bio and Linktree side is read.
+- **The description sample is 3 of 30.** The 0/3 no-link read is a sample, not a census.
+- **App Store numbers undercount** web sign-ups by design (the founder link goes to web checkout). 585 ratings is a floor, not the funnel.
+- **The brand IG handle** (`@purpose.app` per PRISM 11-08) is unverified. The same handle on TikTok is a different company, so confirm ownership before reusing the 4-like number.
+- **`purpose.app/solved` offer text** comes from a search-result title only. The page itself was Cloudflare-walled.
+- **YouTube subscriber count and X follower count** were not reached.

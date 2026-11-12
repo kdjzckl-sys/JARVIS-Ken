@@ -3,6 +3,8 @@
 #   OUTCRY-ST-Tracker-Daily     daily 07:30   bin/career/common-ground-run.ps1 -Tracker  (Class C workbook rebuild)
 # Same pattern as bin/sheets/install-cron.ps1: interactive user, limited rights, catches up if the box was off.
 # Remove: Unregister-ScheduledTask -TaskName OUTCRY-CommonGround-Weekly -Confirm:$false  (and OUTCRY-ST-Tracker-Daily)
+#   -TrackerOnly installs just the daily Class C tracker rebuild (no model, no agent).
+param([switch]$TrackerOnly)
 $Repo = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 $Runner = Join-Path $Repo "bin\career\common-ground-run.ps1"
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable `
@@ -12,6 +14,7 @@ $jobs = @(
   @{ Name = "OUTCRY-CommonGround-Weekly"; Args = ""; Trigger = (New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At "21:00") },
   @{ Name = "OUTCRY-ST-Tracker-Daily"; Args = " -Tracker"; Trigger = (New-ScheduledTaskTrigger -Daily -At "07:30") }
 )
+if ($TrackerOnly) { $jobs = $jobs | Where-Object { $_.Name -eq "OUTCRY-ST-Tracker-Daily" } }
 foreach ($j in $jobs) {
   $action = New-ScheduledTaskAction -Execute "powershell.exe" -WorkingDirectory $Repo `
       -Argument ("-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"{0}`"{1}" -f $Runner, $j.Args)

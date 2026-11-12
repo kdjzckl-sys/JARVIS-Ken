@@ -28,11 +28,13 @@ Set-Content -Path $Lock -Value $PID
 try {
   Note "weekly sweep START (RAM $free MB)"
   $prompt = (Get-Content (Join-Path $Dir "weekly-prompt.md") -Raw) + "`n`nToday is $(Get-Date -Format yyyy-MM-dd)."
-  $deny = "mcp__claude-in-chrome__*,mcp__playwright__*,mcp__linkedin__*,mcp__instagram__*,Workflow," +
-          "mcp__claude_ai_Microsoft_365__teams_send_chat_message,mcp__claude_ai_Microsoft_365__teams_send_channel_message," +
-          "mcp__claude_ai_Microsoft_365__teams_reply_channel_message,mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*," +
-          "mcp__vercel__vercel_promote,mcp__vercel__vercel_rollback,mcp__vercel__vercel_redeploy,mcp__vercel__vercel_set_env"
-  $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --disallowedTools $deny `
+  # ALLOWLIST, not bypass: anything not named here is auto-denied (no browser, no LinkedIn, no mail, no sends,
+  # no writes outside the CRM contacts and os/career, no shell beyond the two Class C helpers and BrokerCheck reads).
+  $allow = "Read,Grep,Glob,WebSearch,WebFetch,Agent," +
+           "Write(areas/network/contacts/**),Edit(areas/network/contacts/**),Write(os/career/**),Edit(os/career/**)," +
+           "Bash(py -3 bin/career/common_ground.py:*),Bash(py -3 os/career/st-workbook/build.py:*)," +
+           "Bash(curl -s https://api.brokercheck.finra.org/*),Bash(grep:*),Bash(ls:*)"
+  $out = $prompt | & claude -p --output-format text --permission-mode dontAsk --allowedTools $allow `
                      --max-turns $MaxTurns --model $Model 2>&1 | Out-String
   $tail = ($out.Trim() -split "`n" | Select-Object -Last 8) -join " "
   Note ("weekly sweep DONE: " + $tail)
