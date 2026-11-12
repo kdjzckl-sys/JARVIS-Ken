@@ -1129,6 +1129,21 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       objective is blocked on something only Kenneth can do (plus this box's RAM, now worse than either
       earlier check today). Not logging further near-duplicate detail; next pass should check for an actual
       change in one of: Kenneth's answer, RAM clearing the floor, or several more days having passed.
+      **RE-CHECKED 2026-11-12 (stark, fourth pass same day):** lessons ledgers re-confirmed absent
+      (`bin/loops/lessons/propsignal-bridge-radar.md`, `stark-content.md` both file-not-found), nothing to
+      apply. Pre-flight: `py -3 -I bin/agents/ram-floor.py --check` reported 1410 MB free against the 1500 MB
+      floor — still BELOW (this session's own handoff pulse separately flagged the thread itself critical: 928
+      MB free, commit 93%, battery 60%, warning it may be killed). Per this goal's own established discipline
+      (every prior below-floor reading has held), held rather than starting anything or touching the network.
+      Independent of RAM: re-read `Prop-Signal-AI/docs/goal-2026-10-28/DECISIONS.md` in full (58 lines, #1-9 +
+      R1-R3) — still ends at R3 (2026-11-02), Kenneth has still not answered the three-way lender-list question
+      (widen curated `PRIVATE_BRIDGE` with named lenders / wait several more days before re-testing / licensed
+      data vendor). Did not touch any file under the worktree, did not touch the network, did not start the
+      Coverage report script, made no commit. Stopping here per instruction — the first unchecked objective is
+      blocked on two independent conditions (Kenneth's unanswered choice, and this box's RAM below its own
+      floor). Kenneth: this thread itself flagged near-critical memory this pass (928 MB free at pulse time,
+      1410 MB on direct check moments later) — worth arming the handoff lifeboat
+      (`py -3 os/forge/keeper/handoff.py arm self`) or freeing RAM before the next pass on this goal.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
