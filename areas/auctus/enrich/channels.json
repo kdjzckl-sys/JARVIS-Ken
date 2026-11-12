@@ -181,7 +181,7 @@
       "last_run": "2026-08-28"
     },
     "the-boutique-real-estate-group": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "phone": {
           "value": "(201) 433-5500",
@@ -193,7 +193,8 @@
           "harvested_by": "bin/enrich/phones.py"
         }
       },
-      "last_run": "2026-08-28"
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "henry-j-austin-health-center": {
       "attempts": 2,
@@ -4773,6 +4774,228 @@
       "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "vri-homes-bayonne-office": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "homevest-realty": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "realty-express-labarbera": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "exit-elite-realty-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "halo-realty-hoboken-branch": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "historic-downtown-property-management": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "dvora-life-jersey-city": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "two-rivers-title-company-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "primetime-title-agency-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "sunnyside-title-agency": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "old-republic-title-hoboken": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "landmark-title-agency-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "hudson-united-title-services": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "vested-land-services-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "luxury-mortgage-corp": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "fort-funding-corp": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "fm-home-loans-rutherford": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "mortgage-world-bankers-inc-nj-branch": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "nj-lenders-corp-hoboken": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "loandepot-hoboken": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "alpine-mortgage-services": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "provident-bank-hoboken-mortgage": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "hudson-place-1979-boutique-sisti": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "citizens-bank-mortgage-hoboken": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "rate-guaranteed-rate-hoboken": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "avalon-cove-apartments-avalonbay": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "chase-home-lending-jc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "epire-development": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "sjp-properties-hoboken-waterfront": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "dvora-175-second-jc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "the-agency-hoboken": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "bayonne-crossing-apartments": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "ironstate-development": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "hudson-gold-team": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "two-rivers-title-powell": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "kv-nj-kensington-vanguard-nj": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "chicago-title-nj": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "fnf-nj-agency": {
       "attempts": 1,
       "channels": {},
       "last_run": "2026-11-11",

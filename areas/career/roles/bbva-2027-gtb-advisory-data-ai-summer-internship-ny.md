@@ -41,6 +41,7 @@ Not read first-party yet. LinkedIn job 4485772562 is a lead (JARVIS jarvis-b4 re
 See os/career/2026-11-11-bbva-gm-2027-advocates.md (Denzel Boateng, Allan Garcia).
 
 ## Log
+- 2026-11-11 20:30: Kenneth asked for an ATS + plain-voice version. Built "Lionel, Kenneth Resume - BBVA GTB.pdf" (Downloads/resume-2026-08; bin/resume/tailor_bbva_gtb_ats.py): same facts, posting words where true (SQL, data pipeline, forecasting/predictive model, generative AI, AI-enabled solutions, dashboards), 0 em-dashes, 1 page 8.75pt. NEW claims to confirm: SQL, dashboards. Upload it in place of AI FOUNDER before submitting (Edit Resume -> Upload resume).
 - 2026-11-11: Easy Apply filled to the Review page by OUTCRY (contact prefilled; resume "Lionel, Kenneth Resume - AI FOUNDER.pdf" 10/28; sponsorship No). Final "Submit application" click is Kenneth's (auto-mode blocked the agent click). Open tab in Chrome.
 - 2026-11-11: posting read by OUTCRY in Kenneth's logged-in LinkedIn (read-only). BBVA-posted Easy Apply, NY on-site; eligibility, pay and duties copied from the posting. Status open.
 - 2026-11-11: filed as an unverified lead by OUTCRY from JARVIS's LinkedIn read. Verify on BBVA's posting before scoring or packeting.

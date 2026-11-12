@@ -433,4 +433,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-11 19:14] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-11-11 19:15] clipping ingested (auto): **AI Isn't Getting Dumber, We're Getting Pickier: Rising Standards in Human Evaluation of Large Language Models**
 - [2026-11-11 19:30] [CLIP-REVIEW] **My AI agents found an unmapped Maya site** -- auto-ingest returned no verdict (`SKIPPED — failed capture (body = "Comments" only; no article content; topic outside all live threads)`), run `/ingest 2026-11-11-my-ai-agents-found-an-unmapped-maya-site` manually
-- [2026-11-11 19:32] clipping ingested (auto): **One Policy for 100 Household Tasks: Our Solution for the 2026 BEHAVIOR Challenge**
+- [2026-11-11 19:32] clipping ingested (auto): **One Policy for 100 Household Tasks: Our Solution for the 2026 BEHAVIOR Challenge**- [2026-11-11 20:25] feed-puller dropped 5 new clipping(s) into the triage queue
