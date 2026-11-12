@@ -2086,3 +2086,13 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-11-12,Major Products,drafted,,cruise,,torque,"os/auctus/outbound/2026-11-12-outlook-drafts-10mm/drafts.json (SHU Outlook draft, unsent; email verified on https://majorproducts.com/about/our-team/dan-derose/)"
 2026-11-12,TPG Architecture,drafted,,cruise,,torque,"os/auctus/outbound/2026-11-12-outlook-drafts-10mm/drafts.json (SHU Outlook draft, unsent; email verified on https://www.tpgarchitecture.com/leadership/2)"
 2026-11-12,Phyton Talent Advisors,drafted,,cruise,,torque,"os/auctus/outbound/2026-11-12-outlook-drafts-10mm/drafts.json (SHU Outlook draft, unsent; email verified on https://phytontalent.com/john-costa/)"
+2026-11-12,Jordano Electric,draft-held,,cruise,,torque,moved to SHU Outlook Drafts\Auctus hold - no signal: no strong dated buying signal (Kenneth rule 2026-11-12); lead parked RESERVE
+2026-11-12,Barr & Barr,draft-held,,cruise,,torque,moved to SHU Outlook Drafts\Auctus hold - no signal: no strong dated buying signal (Kenneth rule 2026-11-12); lead parked RESERVE
+2026-11-12,Park Pictures,draft-held,,cruise,,torque,moved to SHU Outlook Drafts\Auctus hold - no signal: no strong dated buying signal (Kenneth rule 2026-11-12); lead parked RESERVE
+2026-11-12,Sharp Decisions,draft-held,,cruise,,torque,moved to SHU Outlook Drafts\Auctus hold - no signal: no strong dated buying signal (Kenneth rule 2026-11-12); lead parked RESERVE
+2026-11-12,Chelsea Lighting,draft-held,,cruise,,torque,moved to SHU Outlook Drafts\Auctus hold - no signal: no strong dated buying signal (Kenneth rule 2026-11-12); lead parked RESERVE
+2026-11-12,Allegro Sanitation,draft-held,,cruise,,torque,moved to SHU Outlook Drafts\Auctus hold - no signal: no strong dated buying signal (Kenneth rule 2026-11-12); lead parked RESERVE
+2026-11-12,Major Products,draft-held,,cruise,,torque,moved to SHU Outlook Drafts\Auctus hold - no signal: no strong dated buying signal (Kenneth rule 2026-11-12); lead parked RESERVE
+2026-11-12,TPG Architecture,draft-held,,cruise,,torque,moved to SHU Outlook Drafts\Auctus hold - no signal: no strong dated buying signal (Kenneth rule 2026-11-12); lead parked RESERVE
+2026-11-12,Phyton Talent Advisors,draft-held,,cruise,,torque,moved to SHU Outlook Drafts\Auctus hold - no signal: no strong dated buying signal (Kenneth rule 2026-11-12); lead parked RESERVE
+2026-11-12,Two Rivers Title Company LLC,draft-deleted,,cruise,,torque,"duplicate SHU Outlook draft to mcohen@tworiverstitle.com (11-12 hunt batch) deleted; the 11-11 draft stands. Cause: Drafts dedupe read empty .Address on unresolved recipients, fixed in outlook_drafts.ps1"

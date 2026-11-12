@@ -32,7 +32,7 @@ try {
   # no writes outside the CRM contacts and os/career, no shell beyond the two Class C helpers and BrokerCheck reads).
   $allow = "Read,Grep,Glob,WebSearch,WebFetch,Agent," +
            "Write(areas/network/contacts/**),Edit(areas/network/contacts/**),Write(os/career/**),Edit(os/career/**)," +
-           "Bash(py -3 bin/career/common_ground.py:*),Bash(py -3 os/career/st-workbook/build.py:*)," +
+           "Bash(py -3 bin/career/common_ground.py:*),Bash(py -3 bin/career/brokercheck_confirm.py:*),Bash(py -3 os/career/st-workbook/build.py:*)," +
            "Bash(curl -s https://api.brokercheck.finra.org/*),Bash(grep:*),Bash(ls:*)"
   $out = $prompt | & claude -p --output-format text --permission-mode dontAsk --allowedTools $allow `
                      --max-turns $MaxTurns --model $Model 2>&1 | Out-String

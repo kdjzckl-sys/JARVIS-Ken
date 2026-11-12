@@ -1082,6 +1082,27 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       without re-paging or re-logging further detail, per that note's own stopping rule. **Still blocked on
       Kenneth** (widen curated `PRIVATE_BRIDGE` / wait several more days / licensed vendor). No file touched
       beyond this line, no network call, no commit.
+      **RE-CHECKED 2026-11-12 (stark):** lessons ledgers checked first (`bin/loops/lessons/propsignal-bridge-radar.md`,
+      `stark-content.md`) — both still absent via directory listing, nothing to apply. Pre-flight:
+      `py -3 -I bin/agents/ram-floor.py --check` reported 1326 MB free against the 1500 MB floor — BELOW (this
+      session's own handoff pulse separately flagged the same box critical: 1024 MB free, floor 1500, commit 90%,
+      battery 63%). Per this goal's own established discipline (every prior below-floor RAM reading has held,
+      regardless of how light the pending step looked), held rather than starting anything. Independent of RAM:
+      re-read `DECISIONS.md` tail in full — still ends at R3 (2026-11-02), no new entry answers the three-way
+      lender-list question (widen curated `PRIVATE_BRIDGE` with named lenders / wait several more days before
+      re-testing / licensed data vendor). Worktree confirmed clean at `ff48042` on `feat/bridge-radar`; main
+      checkout confirmed via `git branch --show-current` still on `goal/2026-10-28-masterpiece`, untouched. Four
+      calendar days have passed since the 2026-11-08 full-parity sweep, which may now clear the "several more
+      days" bar that sweep's own stopping rule set — but with RAM below floor this pass, a fresh live network
+      call is held regardless (the goal's RAM-floor discipline is independent of and does not defer to the
+      days-elapsed question). Did not touch any file under the worktree, did not touch the network, did not
+      start the Coverage report script. **Item stays unchecked, blocked on two independent conditions this
+      pass**: Kenneth's unanswered three-way choice, and this box's RAM below its own floor. No file touched
+      beyond this line, no network call, no commit. Stopping here per instruction: the first unchecked objective
+      is blocked. Kenneth: box is under memory pressure again (1024-1326 MB free, floor 1500 MB, commit 90%,
+      battery 63%) — worth freeing RAM or arming the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm self`)
+      before the next pass; separately, if you want to test a live window now that 4 days have passed since the
+      last full-parity sweep, that still needs RAM above floor first.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
