@@ -458,3 +458,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-12T11:08:36] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 103 + Pagani SILENT 34d. Alt. Ego content chain fully dark.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
 [2026-11-12T11:08:36] [P2] chairman escalation — jarvis: Clipper: 327 of 328 runs erroring in 7d. UNMAPPED: reel-studio-judge/anvil-probe/app-bridge.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
 [2026-11-12 11:10] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md (turns=27, cost=$1.6465)
+[2026-11-12 11:16] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
+[2026-11-12 11:17] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.77, turns=7, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-12T11-15-37.log)
