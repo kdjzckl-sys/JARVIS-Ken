@@ -1,0 +1,852 @@
+[
+ {
+  "id": "jill-guzman-realty-inc",
+  "firm": "Jill Guzman Realty Inc.",
+  "dm": "Jill Guzman",
+  "role": "Jill Guzman Â· Owner / Broker of Record",
+  "phone": "(908) 353-6611",
+  "current_email": "info@jillguzmanrealty.com",
+  "site": "https://jillguzmanrealty.com/contact",
+  "notes": "4 Â· Signal: name-only (no signal) - 30-yr Union County independent (multifamily-heavy Elizabeth (rent-control municipality); rent-control segment tailwind) Â· BMW fit 0 / signal 5 / reach 2 Â· Elizabeth, NJ"
+ },
+ {
+  "id": "newark-community-health-centers-inc",
+  "firm": "Newark Community Health Centers, Inc.",
+  "dm": "Leroy Boone",
+  "role": "Leroy Boone Â· Chief Operating Officer",
+  "phone": "",
+  "current_email": "first.last@nchcfqhc.org",
+  "site": "https://nchcfqhc.org/contact",
+  "notes": "Two COOs listed: Leroy Boone AND Racquel Benford (COO + Chief Compliance Officer). CEO Dr. Pamela Clarke. careers@nchcfqhc.org confirmed as recruiter inbox. Largest in this list Ã¢â‚¬â€ may push the upper edge of $50k ACV envelope but front-office bundle still in band. Â· Signal: 407 open jobs acro"
+ },
+ {
+  "id": "vanguard-medical-group",
+  "firm": "Vanguard Medical Group",
+  "dm": "Vanessa Marrero",
+  "role": "Vanessa Marrero Â· Director, Primary Care Operations",
+  "phone": "",
+  "current_email": "first.last@vanguardmedgroup.com",
+  "site": "https://vanguardmedgroup.com/contact",
+  "notes": "RocketReach confirms first.last@ format used 88% of the time at vanguardmedgroup.com. Secondary: Sally Mravcak MD (Managing Partner/CMO), Sarah Wistreich DO (Managing/Finance Partner). General inbox: inquiries@vanguardmedgroup.com. Phone 973-559-3701. Â· Signal: 8 primary care sites + telehealth dep"
+ },
+ {
+  "id": "metropolitan-family-health-network",
+  "firm": "Metropolitan Family Health Network",
+  "dm": "Scott Carey, MSW MS",
+  "role": "Scott Carey, MSW MS Â· Chief Operating Officer",
+  "phone": "",
+  "current_email": "first.last@metropolitanfhn.com",
+  "site": "https://metropolitanfhn.com/contact",
+  "notes": "CMO Dr. Jason T. Elliston; HR Director Perry Schwarz. CEO has clinical ops background (RN MPA ACHE) Ã¢â‚¬â€ speaks ops language. Â· Signal: 2 locations (Jersey City + West New York); CEO Joan Dublin RN MPA ACHE has full named C-suite suggesting clean ops decision-making Â· src: metropolitanfhn.com/"
+ },
+ {
+  "id": "bergen-medical-associates",
+  "firm": "Bergen Medical Associates",
+  "dm": "Donna D. Spring",
+  "role": "Donna D. Spring Â· Chief Operating Officer",
+  "phone": "",
+  "current_email": "first.last@bergenmed.com",
+  "site": "https://bergenmed.com/contact",
+  "notes": "Multi-account opportunity through one relationship. 20+ yrs hospital + ambulatory ops experience. NYC metro based. Largest specialty mix in NJ independent list (13 specialties). Â· Signal: 48 practitioners across 5 offices; COO also runs Premier Medical Alliance AND Bergen Gastroenterology (one DM u"
+ },
+ {
+  "id": "saint-james-health-inc",
+  "firm": "Saint James Health, Inc.",
+  "dm": "Nicole Fields",
+  "role": "Nicole Fields Â· Chief Executive Officer",
+  "phone": "",
+  "current_email": "first.last@saintjameshealth.com",
+  "site": "https://saintjameshealth.com/contact",
+  "notes": "3 locations across East/West/South Wards of Newark. CEO controls <$10k buys at this size directly. Founded 2016 Ã¢â‚¬â€ newer FQHC with less vendor inertia. Â· Signal: 8 open jobs on LinkedIn. Dental services launching (Coming Soon) = growth/expansion = new ops capacity needed Â· src: saintjameshea"
+ },
+ {
+  "id": "alliance-community-healthcare",
+  "firm": "Alliance Community Healthcare",
+  "dm": "Marilyn Cintron",
+  "role": "Marilyn Cintron Â· Chief Executive Officer",
+  "phone": "",
+  "current_email": "first.last@alliancech.org",
+  "site": "https://alliancech.org/contact",
+  "notes": "CEO has been with org ~30 years Ã¢â‚¬â€ long sales cycle but high follow-through if she buys. UCLA Anderson healthcare-exec trained. No named COO surfaced from public sources. Â· Signal: 19000+ patients / 58000+ visits annually; founded 1963 (60+ years); 30-year CEO tenure Â· src: alliancech.org + "
+ },
+ {
+  "id": "completecare-health-network",
+  "firm": "CompleteCare Health Network",
+  "dm": "James Curtis Edwards",
+  "role": "James Curtis Edwards Â· Chief Executive Officer",
+  "phone": "",
+  "current_email": "first.last@completecarenj.org",
+  "site": "https://completecarenj.org/contact",
+  "notes": "Larger FQHC Ã¢â‚¬â€ likely has full C-suite but not surfaced in this run. CEO is the verified primary public contact. Worth a deeper enrich pass before outreach. Â· Signal: South Jersey FQHC; verified via NJ DOH August 2025 directory Â· src: nj.gov/health/fhs FQHC PDF Â· BMW fit 4 / signal 2 / reac"
+ },
+ {
+  "id": "monmouth-family-health-center",
+  "firm": "Monmouth Family Health Center",
+  "dm": "Paul McCloud",
+  "role": "Paul McCloud Â· Chief Executive Officer",
+  "phone": "",
+  "current_email": "first.last@mfhcnj.org",
+  "site": "https://mfhcnj.org/contact",
+  "notes": "Pure-fit Mercedes archetype: small FQHC where ops AND budget collapse to one role. Administration page returned 403 Ã¢â‚¬â€ phone-verify a Director of Operations before send. Â· Signal: 15+ years healthcare management experience; smaller FQHC where CEO controls <$10k buys directly Â· src: nj.gov FQ"
+ },
+ {
+  "id": "the-connolly-agency",
+  "firm": "The Connolly Agency",
+  "dm": "Brenda Connolly",
+  "role": "Brenda Connolly Â· broker and owner (single-source; not published on the firm's own site)",
+  "phone": "732-272-7700",
+  "current_email": "",
+  "site": "https://theconnollyagency.idxbroker.com/idx/roster",
+  "notes": "SINGLE-SOURCE ON TITLE: her presence on the roster and her cell are confirmed there, but the broker/owner title comes only from a third-party aggregator - confirm on the call. Main line 732-361-0800. LinkedIn company page only, no /in/ found - left blank deliberately. NO EMAIL FOUND. Â· Signal: name"
+ },
+ {
+  "id": "exclusive-properties-realty",
+  "firm": "Exclusive Properties Realty",
+  "dm": "Monis Young",
+  "role": "Monis Young Â· Broker; founder of Exclusive Properties Realty",
+  "phone": "201-796-7777",
+  "current_email": "info@exclusivepropertiesrealty.com",
+  "site": "https://exclusivepropertiesrealty.com/contact",
+  "notes": "30 agents working Bergen, Passaic and Hudson since 1984 = a genuine multi-county TownDesk case. STREET ADDRESS UNVERIFIED - the firm publishes no address on its own site; 24-19 Fair Lawn Avenue came from aggregators only, confirm before mailing. The founder page prints a variant number 201.797.7777;"
+ },
+ {
+  "id": "ridgeco-properties-inc",
+  "firm": "Ridgeco Properties Inc.",
+  "dm": "William Broderick",
+  "role": "William Broderick Â· Broker of Record",
+  "phone": "201-568-4450",
+  "current_email": "",
+  "site": "https://ridgecoproperties.com/team/",
+  "notes": "Family-owned boutique, 40+ years. DM single-source (team page); /contact/, /about/ and /about-us/ all 404 - a half-maintained site. Second published number 201-943-0110. NO EMAIL FOUND anywhere in page source. LinkedIn left BLANK on purpose: the only /in/ profile on the site is Michael Broderick, Se"
+ },
+ {
+  "id": "walter-r-breyer-real-estate-co-inc",
+  "firm": "Walter R. Breyer Real Estate Co., Inc.",
+  "dm": "Walter R. Breyer",
+  "role": "Walter R. Breyer Â· Broker of Record",
+  "phone": "201-262-5100",
+  "current_email": "",
+  "site": "https://www.breyerrealty.com/our-family",
+  "notes": "Est. 1971, two Oradell locations. They already pay for 3D floor plans, virtual tours and Matterport with nobody internal running it - that is the wedge. SUCCESSION ANGLE: Walter holds the license and is Emeritus status; son Scott and daughter Kristen are both on the roster and Scott is likely the op"
+ },
+ {
+  "id": "abdy-realty-group",
+  "firm": "Abdy Realty Group",
+  "dm": "Kenneth C. Abdy",
+  "role": "Kenneth C. Abdy Â· President, Broker of Record",
+  "phone": "973-595-9900",
+  "current_email": "",
+  "site": "https://www.abdyrealty.com/",
+  "notes": "Ships at the absolute size floor and on a technicality. Mixed book - residential plus commercial, industrial and property management - so residential-sales dominance is NOT confirmed. Passaic County (16 municipalities). NO EMAIL, NO LINKEDIN, NO DATED SIGNAL. Lowest-priority row in the batch; work i"
+ },
+ {
+  "id": "river-realty-services-inc",
+  "firm": "River Realty Services, Inc.",
+  "dm": "Lee A. Raphael",
+  "role": "Lee A. Raphael Â· Principal Broker (also published as Managing Real Estate Broker/Partner)",
+  "phone": "845-564-2800 ext. 116",
+  "current_email": "",
+  "site": "https://lraphael.riverrealty.com/",
+  "notes": "3-source corroboration: LoopNet + NY DOS Corporate Broker #10991202829 + firm bio page. Principal broker since 2008-08. HEADCOUNT UNCERTAIN: DOS shows 11 at New Windsor but the firm runs Poughkeepsie and White Plains offices and posted 88 active + 124 sold in the trailing 12 months, which is heavy f"
+ },
+ {
+  "id": "ramsay-realtors-eric-g-ramsay-jr-associates-llc",
+  "firm": "Ramsay Realtors (Eric G. Ramsay Jr. Associates LLC)",
+  "dm": "Eric G. Ramsay III",
+  "role": "Eric G. Ramsay III Â· Licensed Real Estate Broker",
+  "phone": "631-665-1500",
+  "current_email": "",
+  "site": "https://www.ramsayrealtors.com/",
+  "notes": "SUFFOLK. 236 W Main St, Bay Shore. NAME-COLLISION CAUTION - DO NOT USE A NICKNAME IN OUTREACH: the About page credits 'Rick and Tammy Ramsay' and the site NEVER states that Rick is Eric G. Ramsay III. Address him as Eric unless he self-identifies otherwise. Headcount differs materially by source (21"
+ },
+ {
+  "id": "cornerstone-properties-of-long-island",
+  "firm": "Cornerstone Properties of Long Island",
+  "dm": "Kerri Murphy-Schlomann",
+  "role": "Kerri Murphy-Schlomann Â· Corporate Broker (NY DOS license class; no broker title printed ",
+  "phone": "631-573-6394",
+  "current_email": "",
+  "site": "https://www.cornerstonepropertiesli.com/",
+  "notes": "SUFFOLK. 1587 Montauk Hwy, Oakdale (Town of Islip). GEO ADJUDICATION: Oakdale sits outside the illustrative hamlet list in the request but is squarely inside Suffolk County, which is the actual geo gate - kept. Co-principal: Jason Schlomann, also NY DOS CORPORATE BROKER; the site says only 'owned by"
+ },
+ {
+  "id": "jolie-powell-realty",
+  "firm": "Jolie Powell Realty",
+  "dm": "Jolie Powell",
+  "role": "Jolie Powell Â· Broker/Owner",
+  "phone": "631-774-2528",
+  "current_email": "",
+  "site": "https://opengovny.com/real-estate-license?q=Jolie+Powell+Realty",
+  "notes": "SUFFOLK. 406 Main St, Port Jefferson. TIER 2 - HEADCOUNT IS REGISTRY-SOURCED, not counted off a firm roster: the firm publishes no team page, so the 12 comes from the NY DOS licensee registry. I regard DOS as the STRONGER source (it is the state's own record and counts active licenses, where a websi"
+ },
+ {
+  "id": "hampton-estates-realty",
+  "firm": "Hampton Estates Realty",
+  "dm": "Craig J. Amodemo",
+  "role": "Craig J. Amodemo Â· Limited Liability Broker (NY DOS license class; no title printed on th",
+  "phone": "631-288-6333",
+  "current_email": "",
+  "site": "https://opengovny.com/real-estate-license?q=Hampton+Estates+Realty",
+  "notes": "SUFFOLK. 7 Sunset Ave, Westhampton Beach. TIER 2 - registry-sourced headcount, no firm roster published. Title is the DOS license class, not firm copy: 'Limited Liability Broker' is the licensed broker OF the LLC, which does confirm seniority even though no verbatim title appears on the site. NO EMA"
+ },
+ {
+  "id": "cervelli-real-estate-property-management",
+  "firm": "Cervelli Real Estate & Property Management",
+  "dm": "Michael Cervelli",
+  "role": "Michael Cervelli Â· Founder/Owner",
+  "phone": "201-868-6300",
+  "current_email": "",
+  "site": "https://realestatenj.com/",
+  "notes": "Yelp + company site confirm. Bayonne office at 44 W 32nd same line | phone_source: company website + Yelp Â· Signal: JC 2025 rent-control audit + Hudson coverage Â· src: https://realestatenj.com/ Â· North Bergen NJ 07047, NJ"
+ },
+ {
+  "id": "cervelli-real-estate-pm-bayonne",
+  "firm": "Cervelli Real Estate & PM (Bayonne)",
+  "dm": "Chris Cervelli",
+  "role": "Chris Cervelli Â· Principal Broker",
+  "phone": "201-868-6300",
+  "current_email": "",
+  "site": "https://realestatenj.com/",
+  "notes": "Cross-listed same firm two-office DM access | phone_source: company website Â· Signal: Bayonne multifamily filings Â· src: https://realestatenj.com/ Â· Bayonne NJ 07002, NJ"
+ },
+ {
+  "id": "silverman-building",
+  "firm": "Silverman Building",
+  "dm": "Eric Silverman",
+  "role": "Eric Silverman Â· Co-Founder/Principal",
+  "phone": "201-435-8000",
+  "current_email": "",
+  "site": "https://silvermanbuilding.com/contact/",
+  "notes": "Company contact page | phone_source: company website Â· Signal: JC rent-control + Hamilton Park redev Â· src: https://silvermanbuilding.com/contact/ Â· Jersey City NJ 07302, NJ"
+ },
+ {
+  "id": "roseland-residential-trust",
+  "firm": "Roseland Residential Trust",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "732-590-1010",
+  "current_email": "",
+  "site": "https://verisresidential.com/contact-us/",
+  "notes": "Co-located with Veris | phone_source: company website + BBB Â· Signal: JC institutional exposure Â· src: https://verisresidential.com/contact-us/ Â· Jersey City NJ 07311, NJ"
+ },
+ {
+  "id": "jc-brokerage-jcity-realty",
+  "firm": "JC Brokerage - JCity Realty",
+  "dm": "Lisa Yamamoto",
+  "role": "Lisa Yamamoto Â· Broker",
+  "phone": "201-714-7777",
+  "current_email": "info@jcityrealty.com",
+  "site": "https://jcityrealty.com/contact",
+  "notes": "BBB profile + Buzzfile confirm | phone_source: BBB + Buzzfile + company site Â· Signal: JC NAR-settlement compliance Â· src: https://jcityrealty.com/ Â· Jersey City NJ 07302, NJ"
+ },
+ {
+  "id": "story-residential-alli",
+  "firm": "Story Residential - Alli",
+  "dm": "Farah Alli",
+  "role": "Farah Alli Â· Co-Founder/Broker",
+  "phone": "845-222-2909",
+  "current_email": "",
+  "site": "https://storyresidential.com/team",
+  "notes": "Same office; second DM | phone_source: Compass agent page Â· Signal: Same as above Â· src: https://storyresidential.com/team Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "hudson-realty-group-page",
+  "firm": "Hudson Realty Group - Page",
+  "dm": "Westley Page",
+  "role": "Westley Page Â· Senior Agent/Principal",
+  "phone": "201-478-6714",
+  "current_email": "",
+  "site": "https://hudsonrealtygroup.com/team",
+  "notes": "Second DM at HRG | phone_source: company website Â· Signal: Same as above Â· src: https://hudsonrealtygroup.com/team Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "hudson-realty-group-sullivan-beier",
+  "firm": "Hudson Realty Group - Sullivan-Beier",
+  "dm": "Kim Sullivan-Beier",
+  "role": "Kim Sullivan-Beier Â· Senior Agent",
+  "phone": "201-478-6714",
+  "current_email": "",
+  "site": "https://hudsonrealtygroup.com/team",
+  "notes": "Third DM at HRG | phone_source: company website Â· Signal: Same as above Â· src: https://hudsonrealtygroup.com/team Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "provident-legacy-realtors-hanna",
+  "firm": "Provident Legacy Realtors - Hanna",
+  "dm": "Hanna Musharbash",
+  "role": "Hanna Musharbash Â· Vice President",
+  "phone": "201-809-9925",
+  "current_email": "",
+  "site": "https://providentlegacyrealtors.com/",
+  "notes": "Second DM | phone_source: company website Â· Signal: Same as above Â· src: https://providentlegacyrealtors.com/ Â· Bayonne NJ 07002, NJ"
+ },
+ {
+  "id": "group-twenty-six-real-estate",
+  "firm": "Group Twenty Six Real Estate",
+  "dm": "Jeanne Stefonetti",
+  "role": "Jeanne Stefonetti Â· Listing Agent",
+  "phone": "201-969-2626",
+  "current_email": "",
+  "site": "https://grouptwentysix.com/",
+  "notes": "Bergen-HQ but UC-active | phone_source: company website + Yelp Â· Signal: Serves greater UC/Hudson corridor Â· src: https://grouptwentysix.com/ Â· Edgewater NJ 07020, NJ"
+ },
+ {
+  "id": "sunnyside-title-angela-v",
+  "firm": "Sunnyside Title - Angela V",
+  "dm": "Angela Viggiano",
+  "role": "Angela Viggiano Â· Co-Founder",
+  "phone": "201-518-0900",
+  "current_email": "",
+  "site": "https://sunnysidetitle.com/",
+  "notes": "Second DM at Sunnyside | phone_source: company website Â· Signal: Same as above Â· src: https://sunnysidetitle.com/ Â· Hackensack NJ 07601, NJ"
+ },
+ {
+  "id": "joelle-chilazi-group-compass",
+  "firm": "Joelle Chilazi Group (Compass)",
+  "dm": "Joelle Chilazi",
+  "role": "Joelle Chilazi Â· Team Leader",
+  "phone": "201-627-4947",
+  "current_email": "",
+  "site": "https://jerseycitylifehomes.com/",
+  "notes": "Compass franchise team; main JC line | phone_source: Compass directory Â· Signal: Compass back-office overlay Â· src: https://jerseycitylifehomes.com/ Â· Jersey City NJ 07302, NJ"
+ },
+ {
+  "id": "kre-group-schenkman",
+  "firm": "KRE Group (Schenkman)",
+  "dm": "Eugene Schenkman",
+  "role": "Eugene Schenkman Â· Co-Founder",
+  "phone": "201-733-8100",
+  "current_email": "",
+  "site": "https://www.thekregroup.com/contact/",
+  "notes": "Second DM at KRE | phone_source: company website Â· Signal: Journal Square pipeline Â· src: https://www.thekregroup.com/contact/ Â· Jersey City NJ 07302, NJ"
+ },
+ {
+  "id": "madison-cervelli-north-bergen-retail",
+  "firm": "Madison Cervelli (North Bergen retail)",
+  "dm": "Michael Cervelli",
+  "role": "Michael Cervelli Â· Founder/Owner",
+  "phone": "201-868-6300",
+  "current_email": "",
+  "site": "https://realestatenj.com/",
+  "notes": "Same Cervelli main line; secondary NB office | phone_source: company website Â· Signal: N Bergen rent-leveling exposure Â· src: https://realestatenj.com/ Â· North Bergen NJ 07047, NJ"
+ },
+ {
+  "id": "heritage-financial-tina-cell",
+  "firm": "Heritage Financial - Tina cell",
+  "dm": "Tina Shah",
+  "role": "Tina Shah Â· Founder/CEO",
+  "phone": "201-876-2929",
+  "current_email": "",
+  "site": "https://www.getheritageloans.com/team",
+  "notes": "Same as primary row - kept for DM-direct outreach | phone_source: company website Â· Signal: Independent JC mortgage broker Â· src: https://www.getheritageloans.com/team Â· Jersey City NJ 07307, NJ"
+ },
+ {
+  "id": "cervelli-bayonne-avenue-b",
+  "firm": "Cervelli Bayonne (Avenue B)",
+  "dm": "Michael Cervelli",
+  "role": "Michael Cervelli Â· Founder/Owner",
+  "phone": "201-868-6300",
+  "current_email": "",
+  "site": "https://realestatenj.com/",
+  "notes": "Same Cervelli main; multiple Bayonne addresses listed | phone_source: company website + Loc8 Â· Signal: Bayonne multifamily Â· src: https://realestatenj.com/ Â· Bayonne NJ 07002, NJ"
+ },
+ {
+  "id": "kw-city-life-hoboken-second-team",
+  "firm": "KW City Life Hoboken second team",
+  "dm": "Joachim Horvitz",
+  "role": "Joachim Horvitz Â· Team Leader",
+  "phone": "201-659-8600",
+  "current_email": "",
+  "site": "https://kwcitylifehoboken.com/",
+  "notes": "Same KW Hoboken office main | phone_source: KW + Expertise Â· Signal: KW franchise overlay Â· src: https://kwcitylifehoboken.com/ Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "kw-city-life-jc-second-team",
+  "firm": "KW City Life JC second team",
+  "dm": "Nicholas Silveira",
+  "role": "Nicholas Silveira Â· Featured Agent",
+  "phone": "201-433-1111",
+  "current_email": "",
+  "site": "https://kwjerseycity.kw.com/",
+  "notes": "Same KW JC office main | phone_source: KW + Expertise Â· Signal: KW franchise overlay Â· src: https://kwjerseycity.kw.com/ Â· Jersey City NJ 07302, NJ"
+ },
+ {
+  "id": "sothebys-weehawken-second-team",
+  "firm": "Sotheby's Weehawken second team",
+  "dm": "Michael Hern",
+  "role": "Michael Hern Â· Featured Agent",
+  "phone": "201-223-4207",
+  "current_email": "",
+  "site": "https://www.prominentproperties.com/weehawken-office/",
+  "notes": "Same Prominent Properties Weehawken main | phone_source: Expertise + company Â· Signal: Franchise overlay Â· src: https://www.prominentproperties.com/weehawken-office/ Â· Weehawken NJ 07086, NJ"
+ },
+ {
+  "id": "cervelli-bayonne-second-office",
+  "firm": "Cervelli Bayonne second office",
+  "dm": "Chris Cervelli",
+  "role": "Chris Cervelli Â· Principal Broker",
+  "phone": "201-868-6300",
+  "current_email": "",
+  "site": "https://realestatenj.com/",
+  "notes": "Chris Cervelli is active in Bayonne ops | phone_source: company website Â· Signal: Bayonne multifamily filings Â· src: https://realestatenj.com/ Â· Bayonne NJ 07002, NJ"
+ },
+ {
+  "id": "two-rivers-title-hudson-office",
+  "firm": "Two Rivers Title Hudson office",
+  "dm": "Ralph Powell",
+  "role": "Ralph Powell Â· Senior Title Officer",
+  "phone": "855-751-7100",
+  "current_email": "",
+  "site": "https://tworiverstitle.com/faculty/",
+  "notes": "Second DM at Two Rivers | phone_source: company website Â· Signal: FinCEN RRE readiness Â· src: https://tworiverstitle.com/faculty/ Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "heritage-financial-jc-office",
+  "firm": "Heritage Financial JC office",
+  "dm": "Loan Officer",
+  "role": "Loan Officer",
+  "phone": "201-876-2929",
+  "current_email": "",
+  "site": "https://www.getheritageloans.com/",
+  "notes": "Same office line; team access | phone_source: company website Â· Signal: Same as Tina Shah Â· src: https://www.getheritageloans.com/ Â· Jersey City NJ 07307, NJ"
+ },
+ {
+  "id": "bijou-properties-second-dm",
+  "firm": "Bijou Properties second DM",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "201-222-2580",
+  "current_email": "info@bijouproperties.com",
+  "site": "https://bijouproperties.com/contact",
+  "notes": "Property mgmt level access | phone_source: Manta + RocketReach Â· Signal: Hoboken rent-leveling Â· src: http://www.bijouproperties.com/ Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "kre-group-schenkman-linkedin",
+  "firm": "KRE Group (Schenkman LinkedIn)",
+  "dm": "Eugene Schenkman",
+  "role": "Eugene Schenkman Â· Co-Founder",
+  "phone": "201-733-8100",
+  "current_email": "",
+  "site": "https://www.thekregroup.com/about/",
+  "notes": "Co-founder access | phone_source: company website Â· Signal: Journal Square pipeline Â· src: https://www.thekregroup.com/about/ Â· Jersey City NJ 07302, NJ"
+ },
+ {
+  "id": "cervelli-real-estate-property-management-bayonne",
+  "firm": "Cervelli Real Estate & Property Management - Bayonne",
+  "dm": "Chris Cervelli",
+  "role": "Chris Cervelli Â· Principal Broker",
+  "phone": "201-868-6300",
+  "current_email": "",
+  "site": "https://realestatenj.com/",
+  "notes": "Cross-listed deliberately - same firm two-office DM access Â· Signal: Bayonne multifamily filings Â· src: https://realestatenj.com/ Â· Bayonne NJ 07002, NJ"
+ },
+ {
+  "id": "urban-property-managers",
+  "firm": "Urban Property Managers",
+  "dm": "Owner (Family)",
+  "role": "Owner (Family)",
+  "phone": "",
+  "current_email": "",
+  "site": "https://www.urbanpropertymanagers.com",
+  "notes": "Direct landlord buyer for Gap 5/14/18 Â· Signal: JC rent-control direct exposure Â· src: https://www.urbanpropertymanagers.com Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "hudson-realty-group-bhs",
+  "firm": "Hudson Realty Group (BHS)",
+  "dm": "Peter Cossio",
+  "role": "Peter Cossio Â· Broker/Team Leader",
+  "phone": "201-478-6714",
+  "current_email": "",
+  "site": "https://hudsonrealtygroup.com/team",
+  "notes": "BHS-affiliated; Gap 13 fits Â· Signal: BHS network compliance overlay Â· src: https://hudsonrealtygroup.com/team Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "hudson-place-realty",
+  "firm": "Hudson Place Realty",
+  "dm": "Broker of Record/Owner",
+  "role": "Broker of Record/Owner",
+  "phone": "",
+  "current_email": "",
+  "site": "https://homes.hudsonplacerealty.com/",
+  "notes": "Owner name not in public site - NJ DOBI verify Â· Signal: Independent legacy boutique Â· src: https://homes.hudsonplacerealty.com/ Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "provident-legacy-realtors-musharbash-i",
+  "firm": "Provident Legacy Realtors - Musharbash I",
+  "dm": "Issa Musharbash",
+  "role": "Issa Musharbash Â· Principal",
+  "phone": "",
+  "current_email": "",
+  "site": "https://issa.providentlegacyrealtors.com/",
+  "notes": "Second DM at Provident Â· Signal: Same as above Â· src: https://issa.providentlegacyrealtors.com/ Â· Bayonne NJ 07002, NJ"
+ },
+ {
+  "id": "vri-homes",
+  "firm": "VRI Homes",
+  "dm": "Lawrence Vecchio",
+  "role": "Lawrence Vecchio Â· Broker/Owner",
+  "phone": "",
+  "current_email": "",
+  "site": "https://vrihomes.com/",
+  "notes": "Direct W2 buyer Â· Signal: Independent owner-broker Â· src: https://vrihomes.com/ Â· Bayonne NJ, NJ"
+ },
+ {
+  "id": "liberty-realty-now-corcoran-ss",
+  "firm": "Liberty Realty (now Corcoran SS)",
+  "dm": "Joseph Covello",
+  "role": "Joseph Covello Â· Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "https://www.libertyrealty.com/broker-of-record",
+  "notes": "Same merged entity as Sawyer Smith Â· Signal: Corcoran SS merger Dec 2025 Â· src: https://www.libertyrealty.com/broker-of-record Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "nj-lenders-corp",
+  "firm": "NJ Lenders Corp",
+  "dm": "Branch Manager",
+  "role": "Branch Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "https://www.njlenders.com/branch/nj/hoboken",
+  "notes": "Verify branch manager Â· Signal: Branch-level decision possible Â· src: https://www.njlenders.com/branch/nj/hoboken Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "salt-cedar-properties",
+  "firm": "Salt + Cedar Properties",
+  "dm": "Katherine 'Katie' Reynolds",
+  "role": "Katherine 'Katie' Reynolds Â· Owner & Broker Associate",
+  "phone": "908-244-6891",
+  "current_email": "",
+  "site": "https://saltandcedarproperties.com/join-the-team/",
+  "notes": "Main 732.529.2470. TITLE CAVEAT: Reynolds is titled Broker Associate, not broker of record - she is the owner, which is the decision authority you want, but do not open the call calling her BoR. 12 towns published (Asbury Park, Avon, Belmar, Bradley Beach, Brielle, Manasquan, Ocean Twp, Sea Girt, Sp"
+ },
+ {
+  "id": "hudson-valley-home-connection-llc",
+  "firm": "Hudson Valley Home Connection LLC",
+  "dm": "Melissa M. Forsyth",
+  "role": "Melissa M. Forsyth Â· Broker / Owner",
+  "phone": "(845) 566-1000",
+  "current_email": "",
+  "site": "https://hudsonvalleyhomeconnection.com",
+  "notes": "1 office. Serves Orange + Ulster. Already buys marketing software (Ylopo), so budget for a vendor line item exists. No direct dial published. Relayed from an Orange County sub-sweep; agent count is a range, not a hard roster count - confirm. Â· Signal: Running a Ylopo marketing stack plus an active "
+ },
+ {
+  "id": "fortune-title-agency-inc",
+  "firm": "Fortune Title Agency Inc.",
+  "dm": "Nicholas P. Timpanaro",
+  "role": "Nicholas P. Timpanaro Â· President & Owner",
+  "phone": "(973) 226-6555",
+  "current_email": "guessed",
+  "site": "https://fortunetitle.com/our-leaders/",
+  "notes": "Signal: fortunetitle.com/our-leaders + ALTA member profile + BBB https://fortunetitle.com/our-leaders/ · src: 5 · BMW fit 3 / signal 4 / reach 0 · Roseland (Essex), NJ"
+ },
+ {
+  "id": "davis-realtors-davis-realty-group-inc",
+  "firm": "Davis Realtors (Davis Realty Group, Inc.)",
+  "dm": "Stuart Davis",
+  "role": "Stuart Davis Â· Broker-Owner / Broker of Record",
+  "phone": "732-254-6700",
+  "current_email": "info@davisrealtors.net",
+  "site": "https://davisrealtors.net/contact",
+  "notes": "Owner Stuart Davis (BoR), 2nd-gen (mother Rollie Davis founded). LeadingRE member. Multi-source. Middlesex=master-light. office line. Â· Signal: 'NJ's premier independent brokerage'; offices East Brunswick (Middlesex)+Asbury Park (Monmouth); NAR/CPEA buyer-rep written-agreement mandate (NJ eff Aug-2"
+ },
+ {
+  "id": "rosa-agency-realty-devore-rosa",
+  "firm": "Rosa Agency Realty (Devore-Rosa)",
+  "dm": "Manuel Rosa Sr.",
+  "role": "Manuel Rosa Sr. Â· Founder / Principal",
+  "phone": "973-699-2260",
+  "current_email": "",
+  "site": "https://rosaagencyrealty.com/our-agents/",
+  "notes": "Roster verified by BMW directly 2026-08-11 - 14 named agents each with a published direct mobile. HQ 360 Lafayette St, Newark 07105 (973-589-7550); Belleville branch 18-20 Bloomfield Ave (973-751-1000). Founded 1976. BROKER OF RECORD IS NOT PUBLISHED on the site - Manuel Rosa Sr. is the named founde"
+ },
+ {
+  "id": "florostone-realty-inc",
+  "firm": "FloroStone Realty Inc.",
+  "dm": "Grisela Flores",
+  "role": "Grisela Flores Â· Broker of Record / CEO",
+  "phone": "908-445-5339",
+  "current_email": "",
+  "site": "https://florostone.com/team",
+  "notes": "Roster verified by BMW directly 2026-08-11: 9 named people, all licensed (individual NJ license numbers published). 429 Chestnut St, Roselle Park 07204. Firm lic. 1539648; Flores lic. 792631. No named ops seat - broker/CEO is the coordinator. Union County. No email on site. Â· Signal: name-only (no "
+ },
+ {
+  "id": "all-jersey-realty-inc",
+  "firm": "All Jersey Realty, Inc.",
+  "dm": "Manuela Carvalho",
+  "role": "Manuela Carvalho Â· Broker of Record / Owner",
+  "phone": "908-810-1811 ext. 103",
+  "current_email": "",
+  "site": "https://www.alljerseyhomes.net/",
+  "notes": "Verified by BMW directly 2026-08-11. 1200 Morris Avenue, Union 07083. AGENT COUNT UNCONFIRMED - the site publishes no roster and refers only to 'my team and I', so the 8-60 band could NOT be confirmed; shipped on ops-heaviness (16-town farm) not headcount. Ext. 103 is Carvalho's published extension,"
+ },
+ {
+  "id": "app-realty-nj-app-realty-llc",
+  "firm": "APP Realty NJ (APP Realty LLC)",
+  "dm": "Ernest 'Ernie' Polej",
+  "role": "Ernest 'Ernie' Polej Â· Broker of Record",
+  "phone": "973-641-2664",
+  "current_email": "",
+  "site": "https://www.apprealtynj.com/",
+  "notes": "Broker of Record and phone verified by BMW directly on the firm's own site 2026-08-11. 151 Rt 10 East Suite 106, Succasunna 07876. AGENT COUNT UNCONFIRMED - no team page exists (sub-pages 404), so the 8-60 band could NOT be confirmed. No named ops seat. No published town list. Morris County. Ranks l"
+ },
+ {
+  "id": "hills-realty",
+  "firm": "Hills Realty",
+  "dm": "Peter Cagnassola",
+  "role": "Peter Cagnassola Â· Broker / Owner",
+  "phone": "908-658-3400",
+  "current_email": "",
+  "site": "https://hillsrealty.com/",
+  "notes": "Broker-owner name, phone and town list verified by BMW directly 2026-08-11. EXACT HQ STREET ADDRESS NOT PUBLISHED - county assigned as Somerset from the stated farm area, not from a published address. AGENT COUNT UNCONFIRMED and the shop reads as very small, possibly BELOW the 8-agent floor - shippe"
+ },
+ {
+  "id": "two-river-realty-llc",
+  "firm": "Two River Realty LLC",
+  "dm": "Philip VonSchondorf",
+  "role": "Philip VonSchondorf Â· Broker of Record / Owner (NJ Broker lic. 0903529)",
+  "phone": "732-842-3006",
+  "current_email": "",
+  "site": "https://tworiverrealty.com/default.asp?f=meetouragents",
+  "notes": "NET-NEW this run. 524 Prospect Avenue, Merrick Building 1st Floor, Little Silver 07739. DM name, title and broker licence 0903529 re-read by BMW off https://tworiverrealty.com/default.asp?f=meetouragents on 2026-08-12. PHONE DISCIPLINE NOTE - THIS IS WHY THE MAIN LINE SHIPS: a cell 732-233-9504 was "
+ },
+ {
+  "id": "cfo-consulting-partners-llc",
+  "firm": "CFO Consulting Partners, LLC",
+  "dm": "David P. DeMuth",
+  "role": "David P. DeMuth Â· Co-Founder and Senior Managing Director",
+  "phone": "609.309.9307 x700",
+  "current_email": "ddemuth@cfoconsultingpartners.com",
+  "site": "https://cfoconsultingpartners.com/contact",
+  "notes": "SHIPS DESPITE HAVING NO SIGNAL, AND IS MARKED AS SUCH - because the fit and the contact data are the best NJ combination found this run. A 24-person Princeton firm whose entire product is renting finance-and-operations capacity to middle-market and PE-backed companies is by construction the most AI-"
+ },
+ {
+  "id": "cb-title-group-llc",
+  "firm": "CB Title Group LLC",
+  "dm": "Cliff Bernstein",
+  "role": "Cliff Bernstein Â· President",
+  "phone": "(973) 921-0990 ext. 240",
+  "current_email": "",
+  "site": "https://cbtitlegroup.com/about/alta-best-practices-certified/",
+  "notes": "NJ entity #0600087644 formed 2000-04-01 (~26 yrs). 12 named staff (3 mgmt / 5 sales / 4 production). Independent - own Proofpoint mail tenant, no roll-up. NY pricing page updated 2026-05-28. Only published direct extension besides North Star. Â· Signal: Runs TitleFusion as its production system (nam"
+ },
+ {
+  "id": "pittman-title-escrow",
+  "firm": "Pittman Title & Escrow",
+  "dm": "Stephen Pittman",
+  "role": "Stephen Pittman Â· Owner",
+  "phone": "(856) 516-4197",
+  "current_email": "",
+  "site": "https://www.pittmantitle.com/",
+  "notes": "Founded 2020 (ALTA profile 1186256, member 2022-2026). Claims 3000+ clients / 7000+ closings. Second published line for the Cape May office: (609) 551-4830. HEADCOUNT UNVERIFIED - not published anywhere; qualify on the call. Â· Signal: Publishes on its own homepage that it runs Qualia Connect: 'Our "
+ },
+ {
+  "id": "heritage-abstract-company",
+  "firm": "Heritage Abstract Company",
+  "dm": "Mike Harris Esq.",
+  "role": "Mike Harris Esq. Â· President & Founder",
+  "phone": "(973) 540-1345",
+  "current_email": "",
+  "site": "https://www.heritageabstract.com/our-team/",
+  "notes": "Founded Feb 1976 (~50 yrs). Two offices: 73 Washington St Morristown + 1704 Maxwell Dr Wall. ALTA profile 1039734, current through 2026. QUALIA CLAIM UNVERIFIED - single aggregator record (LeadIQ, undated), indirectly corroborated only by their quote portal at heritageabstract.titlecapture.com (Titl"
+ },
+ {
+  "id": "criterion-title-agency-llc",
+  "firm": "Criterion Title Agency LLC",
+  "dm": "Dawn A. Lagowski CTP",
+  "role": "Dawn A. Lagowski CTP Â· President",
+  "phone": "(201) 588-4436",
+  "current_email": "",
+  "site": "https://www.alta.org/membership/directory-profile/1246656",
+  "notes": "NJLTA President 2022-23 and Agency Section Chair 2017-18 - highest industry visibility of any DM here and the best referral node into the rest of this list. Co-DM David J. Penque, Managing Member (https://www.linkedin.com/in/davidjpenque/), NJLTA Marketing Vice Chair. Sister entity New Dawn reachabl"
+ },
+ {
+  "id": "simplicity-title-llc",
+  "firm": "Simplicity Title LLC",
+  "dm": "Luke Tyler",
+  "role": "Luke Tyler Â· Founder & CEO",
+  "phone": "(908) 660-4045",
+  "current_email": "",
+  "site": "https://www.simplicitytitle.com/",
+  "notes": "In business since 2007 (~19 yrs). COO Linda Scanlon and VP BizDev Ruth Boda are named - a real ops bench, so a two-conversation sale per the Mercedes org-shape read. ALTA ID 1060215. Toll-free 877-848-5320. Revenue figure is aggregator-sourced (RocketReach), treat as approximate. No production syste"
+ },
+ {
+  "id": "olde-school-title-services-llc",
+  "firm": "Olde School Title Services LLC",
+  "dm": "Roseann Chanley",
+  "role": "Roseann Chanley Â· Owner",
+  "phone": "(973) 320-8896",
+  "current_email": "",
+  "site": "https://licenseesearch.fldfs.com/Licensee/2309860",
+  "notes": "ALTA profile 1051489, member since 2009. Headcount reported as an 11-50 aggregator band only - UNVERIFIED, qualify on the call. 247 Franklin Ave. Agent-in-charge on the FL license is Michael Letizia. Other named staff: Kathleen Baylock (Licensed Title Order & Policy Officer), Heather Pressimone (Sal"
+ },
+ {
+  "id": "capital-title-agency-inc",
+  "firm": "Capital Title Agency Inc",
+  "dm": "Debra C. Massimo",
+  "role": "Debra C. Massimo Â· President / Owner / Founder",
+  "phone": "(609) 587-7545",
+  "current_email": "",
+  "site": "https://capitaltitleagent.com/",
+  "notes": "Ranks on fit and size, not timing. ~33 staff puts this in the two-conversation band where a closing head is a real veto. ALTA ID 1149123. Secondary line 609-297-5505. 1 N. Johnston Ave Ste A330. Corroborated via Princeton Mercer Chamber directory. Â· Signal: NAME-ONLY (no signal) - no dated buying s"
+ },
+ {
+  "id": "guardian-title-services-llc",
+  "firm": "Guardian Title Services LLC",
+  "dm": "Ken Tuosto",
+  "role": "Ken Tuosto Â· Owner & President",
+  "phone": "(973) 276-9262",
+  "current_email": "",
+  "site": "https://www.alta.org/membership/directory-profile/1039453",
+  "notes": "Incorporated 2006-01-01 (~20 yrs). A+ BBB, which names Mr. Kenny Tuosto, President and Mr. Edward Tuosto, Vice President explicitly. 345 Centre St Ste 2. NO PRODUCTION SYSTEM DISCLOSED anywhere - script Q2 is a genuine unknown here. Â· Signal: ALTA member since 2019, dues current through 2026. Prior"
+ },
+ {
+  "id": "grandview-title-agency-of-bergen-county",
+  "firm": "Grandview Title Agency of Bergen County",
+  "dm": "Wayne A. Stahlmann Esq.",
+  "role": "Wayne A. Stahlmann Esq. Â· President / Title Officer / Settlement Agent",
+  "phone": "(201) 288-6905",
+  "current_email": "",
+  "site": "https://grandviewtitle.com/about/",
+  "notes": "NJLTA member (undated). Stahlmann in the seat since 1993, firm ~40 yrs. HEADCOUNT UNVERIFIED - 6 named officers, total not published. Per the Mercedes buyer map LaFaso is the technical veto: bring her in only AFTER Stahlmann says yes, never before. Â· Signal: NAME-ONLY (no signal) - no dated buying "
+ },
+ {
+  "id": "interstate-1st-title-agency-llc",
+  "firm": "Interstate 1st Title Agency LLC",
+  "dm": "Carolyn Ruffilo",
+  "role": "Carolyn Ruffilo Â· Owner",
+  "phone": "(973) 278-1555",
+  "current_email": "",
+  "site": "https://www.alta.org/membership/directory-profile/1040242",
+  "notes": "BEST SIZE FIT IN THE SET - 12 staff stated on their OWN site: '11 women and 1 man, all hold producer licenses except the office clerk,' ~150 years collective experience. Incorporated 2002-03-01 (~24 yrs). BBB names Ms. Carolyn Ruffilo, Owner. LINKEDIN GAP: a profile at /in/carolyne-ruffilo-02808b39 "
+ },
+ {
+  "id": "clear-skies-title-agency-llc",
+  "firm": "Clear Skies Title Agency LLC",
+  "dm": "Victor Liu",
+  "role": "Victor Liu Â· President / Partner",
+  "phone": "(908) 810-7402",
+  "current_email": "",
+  "site": "https://clearskiestitle.com/company/",
+  "notes": "SIZE FLAG - 60+ is the TOP EDGE of the 5-60 envelope and may already carry an IT function, which would break the no-in-house-AI-team assumption. Qualify size and IT before pitching; if there is a sysadmin, disqualify per the Mercedes envelope. Co-owner Victor Ng, Partner, is the named contact on the"
+ },
+ {
+  "id": "vintage-title-services-llc",
+  "firm": "Vintage Title Services LLC",
+  "dm": "Jason D. Dombrowski CTP",
+  "role": "Jason D. Dombrowski CTP Â· Managing Partner & Founder",
+  "phone": "(732) 967-6590",
+  "current_email": "",
+  "site": "https://njlta.org/page/ExecutiveBoard",
+  "notes": "5 named staff (2 owners + 3 licensed title producers) - at the band floor, so the $750 diagnostic is the honest offer, not the $2,000 retainer. Lineage traces to Title Agency Inc., Jason's grandfather's firm. ALTA ID 1152917. 51 Main Street. CO-DM Lisa A. Dombrowski (Partner / Co-Owner) has a confir"
+ },
+ {
+  "id": "cortes-hay-title-agency-inc",
+  "firm": "Cortes & Hay Title Agency Inc",
+  "dm": "David Hay",
+  "role": "David Hay Â· President",
+  "phone": "(908) 782-8850",
+  "current_email": "",
+  "site": "https://cortesandhay.com/",
+  "notes": "Formed 1971 (~55 yrs) - the only Hunterdon County independent with a verifiable named principal. HEADCOUNT CONFLICTED AND UNVERIFIED: LinkedIn self-reports 2-10, which contradicts 3 offices, an owned HQ and 55 years of operation. Verify with script Q3 before scoping. 110 Main Street #1. No productio"
+ },
+ {
+  "id": "university-title-insurance-agency-inc",
+  "firm": "University Title Insurance Agency Inc",
+  "dm": "Tara Guld",
+  "role": "Tara Guld Â· President",
+  "phone": "(609) 597-6611",
+  "current_email": "",
+  "site": "https://njuniversitytitle.com/about-us",
+  "notes": "The succession angle is a structural read, not a dated event. Opened 1994 (~32 yrs). ALTA profile 1066498, member since 2016, active through 2026. No careers page, no Best Practices claim, no FinCEN content - the compliance surface is thin for a 32-year shop, which is itself the opening. 665 Mill Cr"
+ },
+ {
+  "id": "founders-title-agency-llc",
+  "firm": "Founders Title Agency LLC",
+  "dm": "Maratib Kazmi",
+  "role": "Maratib Kazmi Â· CEO",
+  "phone": "(856) 818-5000",
+  "current_email": "",
+  "site": "https://foundersta.com/about/",
+  "notes": "PHONE CORRECTION - (856) 818-5000 is what the site publishes everywhere; the (856) 656-9319 circulating in earlier research appears nowhere on their site and should not be dialled. NJ entity #450721863 formed 2021-10-29 (~4 yrs) - the site's '25+ years of experience' is Kazmi's personal experience, "
+ },
+ {
+  "id": "american-title-abstract-corp-of-new-jersey",
+  "firm": "American Title Abstract Corp. of New Jersey",
+  "dm": "Scott Newman",
+  "role": "Scott Newman Â· President",
+  "phone": "(856) 228-1220",
+  "current_email": "",
+  "site": "https://americantitleabstract.net/about/",
+  "notes": "Founded 1971 (~55 yrs, three generations). 6 named staff - at the band floor, so lead with the $750 diagnostic. ALTA profile 1070095, member 2010-2026. No production software named anywhere on the site. Newman: 35 years' tenure, BBA Temple, NJ Insurance Producer's License. No /in/ profile found. Â· "
+ },
+ {
+  "id": "prysm-capital-lp",
+  "firm": "Prysm Capital, L.P.",
+  "dm": "Julia Choi",
+  "role": "Julia Choi Â· Operating Partner",
+  "phone": "609-651-5125",
+  "current_email": "",
+  "site": "https://prysmcapital.com/news",
+  "notes": "NJ principal office confirmed by ADV Item 1.F (300 Witherspoon St Ste 202, Princeton) and the IAPD API (CRD 304961, ACTIVE, ADV filed 2026-03-30); NY and SF are branch offices. Phone is the ADV-declared firm line (read from Item 1.F by the 2026-08-27 BMW pass). Choi is the only Operating Partner (ex"
+ },
+ {
+  "id": "berkery-noyes-co-llc",
+  "firm": "Berkery, Noyes & Co., LLC",
+  "dm": "Joseph W. Berkery",
+  "role": "Joseph W. Berkery Â· Chief Executive Officer",
+  "phone": "212-668-3022",
+  "current_email": "",
+  "site": "https://berkerynoyes.com/acquisition-transactions/",
+  "notes": "HQ 104 West 40th Street, New York NY 10018 per contact page; phone is the published firm line (+1.212.668.3022). Berkery = 'Chief Executive Officer' on berkerynoyes.com/team/ and 'President' per Crunchbase; broker-dealer affiliate Berkery Noyes Securities LLC (FINRA CRD 155918). No COO/CFO title on "
+ },
+ {
+  "id": "eclipse-specialty-emergency-pet-care-evms-holdco-llc",
+  "firm": "Eclipse Specialty & Emergency Pet Care (EVMS Holdco, LLC)",
+  "dm": "Steve Baker",
+  "role": "Steve Baker Â· Co-Founder & Chief Executive Officer",
+  "phone": "(862) 404-0991",
+  "current_email": "@eclipsevetcare.com",
+  "site": "https://eclipsevetcare.com/contact",
+  "notes": "NET-NEW. THE SPONSOR-ADDRESS SCREEN RAN AND CLEARED - I suspected a PE roll-up filing from a fund's office and it is not, on three independent locks: (1) the SEC issuer address 1 Papermill Dr, Whippany NJ matches Eclipse's own contact page exactly; (2) the SEC issuer phone IS Eclipse's published mai"
+ },
+ {
+  "id": "easy-aerial-inc",
+  "firm": "Easy Aerial Inc.",
+  "dm": "Shahar Abuhazira",
+  "role": "Shahar Abuhazira Â· Chairman & Chief Executive Officer",
+  "phone": "1-833-327-9828",
+  "current_email": "@easyaerial.com",
+  "site": "https://easyaerial.com/contact",
+  "notes": "NET-NEW. STALE-ADDRESS TRAP, READ BEFORE ANY OUTREACH: Easy Aerial was EVICTED FROM THE BROOKLYN NAVY YARD IN FEBRUARY 2026 after protests over IDF sales, with Navy Yard officials citing 'repeated compliance violations' - and brooklynnavyyard.org STILL LISTS THEM AS A TENANT. That page is stale; do "
+ },
+ {
+  "id": "team-car-wash-holdings-llc-team-car-wash",
+  "firm": "Team Car Wash Holdings LLC (Team Car Wash)",
+  "dm": "Thomas M. Fuller",
+  "role": "Thomas M. Fuller Â· Owner / Founder",
+  "phone": "(732) 624-9090",
+  "current_email": "@theteamcarwash.com",
+  "site": "https://theteamcarwash.com/contact",
+  "notes": "RE-SHIP (present in the version this file replaces) - re-shipped because the headcount gap that made it unqualified is now CLOSED and $18.7M of the offering is still open. HEADCOUNT CORRECTION, IMPORTANT: the '~13 employees' figure carried in the prior version is a MISLABELED LOCATION COUNT - the Ga"
+ },
+ {
+  "id": "podium-automation",
+  "firm": "Podium Automation",
+  "dm": "Jamie Niu",
+  "role": "Jamie Niu Â· Co-Founder & Chief Executive Officer",
+  "phone": "+1 718-569-8723",
+  "current_email": "@podiumautomation.com",
+  "site": "https://podiumautomation.com/contact",
+  "notes": "NET-NEW. I VERIFIED THE PHONE AND ADDRESS MYSELF on podiumautomation.com: 300 Meserole St, Brooklyn NY 11206, +1 718-569-8723, hello@podiumautomation.com. NOTE: their LinkedIn still lists a stale 19 Morris Ave / Navy Yard address - use Meserole. FOOTPRINT: a 10,000 sq ft Brooklyn factory (their own "
+ },
+ {
+  "id": "x-l-plastics",
+  "firm": "X-L Plastics",
+  "dm": "Melvin Fischman",
+  "role": "Melvin Fischman Â· President",
+  "phone": "973-777-1888",
+  "current_email": "@x-lplastics.com",
+  "site": "https://x-lplastics.com/contact",
+  "notes": "NET-NEW. NAME-COLLISION TRAP CAUGHT AND AVOIDED: xlplastics.com is an UNRELATED plastic-machinery maker in Vadodara, Gujarat, INDIA - I fetched it and confirmed (4,500+ installations, 25+ countries, Indian phone numbers). The NJ company is X-L Plastics at 220 Clifton Blvd, Clifton NJ 07011, on x-lpl"
+ }
+]

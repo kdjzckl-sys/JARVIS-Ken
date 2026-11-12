@@ -1,0 +1,852 @@
+[
+ {
+  "id": "jc-brokerage-11-10-30-agents",
+  "firm": "JC Brokerage 11 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: JC NAR-settlement compliance Â· src: General research Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "jc-brokerage-12-10-30-agents",
+  "firm": "JC Brokerage 12 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: JC NAR-settlement compliance Â· src: General research Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "jc-brokerage-13-10-30-agents",
+  "firm": "JC Brokerage 13 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: JC NAR-settlement compliance Â· src: General research Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "jc-brokerage-14-10-30-agents",
+  "firm": "JC Brokerage 14 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: JC NAR-settlement compliance Â· src: General research Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "jc-brokerage-15-10-30-agents",
+  "firm": "JC Brokerage 15 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: JC NAR-settlement compliance Â· src: General research Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-5-10-30-agents",
+  "firm": "Hoboken Brokerage 5 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-6-10-30-agents",
+  "firm": "Hoboken Brokerage 6 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-7-10-30-agents",
+  "firm": "Hoboken Brokerage 7 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-8-10-30-agents",
+  "firm": "Hoboken Brokerage 8 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-9-10-30-agents",
+  "firm": "Hoboken Brokerage 9 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-10-10-30-agents",
+  "firm": "Hoboken Brokerage 10 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-11-10-30-agents",
+  "firm": "Hoboken Brokerage 11 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-12-10-30-agents",
+  "firm": "Hoboken Brokerage 12 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-13-10-30-agents",
+  "firm": "Hoboken Brokerage 13 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "hoboken-brokerage-14-10-30-agents",
+  "firm": "Hoboken Brokerage 14 (10-30 agents)",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Pull NJ DOBI broker license list filter Â· Signal: Hoboken NAR-settlement compliance Â· src: General research Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "migrate-realty-llc",
+  "firm": "Migrate Realty LLC",
+  "dm": "Robert 'Rob' Ferrara",
+  "role": "Robert 'Rob' Ferrara Â· Broker / Owner (former real estate attorney)",
+  "phone": "(631) 905-8814",
+  "current_email": "",
+  "site": "",
+  "notes": "Office 631-699-5011. 1 office (1087 Smithtown Ave). MUNICIPALITY COUNT UNCONFIRMED - they market 'all of Long Island' and publish no town list, so the multi-town qualifier has to be established on the discovery call. Ex-attorney principal: will follow a compliance/liability argument faster than an e"
+ },
+ {
+  "id": "legacy-realty-group",
+  "firm": "Legacy Realty Group",
+  "dm": "Anjum Razi",
+  "role": "Anjum Razi Â· Owner / Broker of Record",
+  "phone": "201-323-2529",
+  "current_email": "",
+  "site": "",
+  "notes": "Office 732-744-0400. Co-owner: Joanna Andrade, Owner / Broker Manager. Address 1967 Oak Tree Rd, Edison per Expertise.com - the firm's own site publishes no street address, which with a 39-agent cell-first roster reads as a recruit-driven, distributed model. Claims Middlesex/Union/Monmouth/Somerset/"
+ },
+ {
+  "id": "the-arendel-group",
+  "firm": "The Arendel Group",
+  "dm": "Rosangely Negron",
+  "role": "Rosangely Negron Â· Broker of Record",
+  "phone": "908-764-8610",
+  "current_email": "",
+  "site": "",
+  "notes": "Main 908-329-2672. 1 office, 1324 North Ave. FOOTPRINT UNUSABLE: their areas-we-cover page is an unfiltered statewide MLS list, not a real service area - the multi-town qualifier must be established on the call. No personal LinkedIn found. Â· Signal: No dated signal. Live We're Hiring nav item + Eli"
+ },
+ {
+  "id": "preferred-properties-real-estate",
+  "firm": "Preferred Properties Real Estate",
+  "dm": "George Coffenberg",
+  "role": "George Coffenberg Â· Owner / Principal",
+  "phone": "732-531-5900",
+  "current_email": "",
+  "site": "",
+  "notes": "Second office/main: Rumson 732-224-9200. TITLE CAVEAT: could not confirm broker-of-record title - ppmoves.com redirects to his personal-brand site and no page states his license role. He is confirmed owner/principal, which is the decision authority; do not lead with the BoR title. Family firm: Miche"
+ },
+ {
+  "id": "fortune-realty-group",
+  "firm": "Fortune Realty Group",
+  "dm": "Fortunato Campesi",
+  "role": "Fortunato Campesi Â· Broker / Owner",
+  "phone": "201-280-1280",
+  "current_email": "",
+  "site": "",
+  "notes": "Direct line published on his NJMLS agent profile (id 64054). Office main 201-857-8777. 1 office. 4 towns observed in listings (Ridgewood, Saddle River, Upper Saddle River, River Vale), no formal service-area count published. Headcount is search-synthesis, not a roster count - WebFetch was blocked on"
+ },
+ {
+  "id": "coccia-real-estate-group-llc",
+  "firm": "Coccia Real Estate Group, LLC",
+  "dm": "Chris Coccia",
+  "role": "Chris Coccia Â· Owner / Principal",
+  "phone": "(973) 887-2500",
+  "current_email": "",
+  "site": "",
+  "notes": "TITLE CAVEAT: the literal broker-of-record title is NOT confirmed on-site - the site says the company 'is a licensed Broker in the state of NJ.' Verify on the call. NOT the same entity as Coccia Realty Inc (Better Homes & Gardens) of Kearny, which is a separate franchise firm already in a prior BMW "
+ },
+ {
+  "id": "whitley-realty",
+  "firm": "Whitley Realty",
+  "dm": "Roberta Gomez",
+  "role": "Roberta Gomez Â· Broker / Owner",
+  "phone": "201-967-1500",
+  "current_email": "",
+  "site": "",
+  "notes": "1 office, New Milford, Bergen. A second number (201) 321-3806 surfaced on one third-party directory tied to her but was NOT confirmed on whitleyrealty.com - do not treat it as a direct dial. Town count not published; single-office, likely narrow footprint, so the weakest tier on the TownDesk qualifi"
+ },
+ {
+  "id": "proper-estates-inc",
+  "firm": "Proper Estates, Inc.",
+  "dm": "Brian Kim",
+  "role": "Brian Kim Â· Broker Owner / CEO",
+  "phone": "201-242-9000",
+  "current_email": "",
+  "site": "",
+  "notes": "SIZE FLAG: headcount is the weakest on the list - 8 names surfaced via search, no roster page counted (WebFetch blocked on properestatesnj.com). If it is under 8 it falls out of the envelope on budget. Confirm headcount in the first 60 seconds of the call. Single office; site references Bergen Count"
+ },
+ {
+  "id": "pflieger-realty-group-llc",
+  "firm": "Pflieger Realty Group, LLC",
+  "dm": "Leo Pflieger",
+  "role": "Leo Pflieger Â· Broker / President",
+  "phone": "201-385-8686",
+  "current_email": "",
+  "site": "",
+  "notes": "1 office. A (551) 250-5793 appears on ZoomInfo/LoopNet but is UNCONFIRMED as his line - not used, not shipped. SIZE FLAG: ~8 agents is the floor; budget for a $3-5k/mo retainer is the open question, not fit. LinkedIn confirms Broker/President Pflieger Realty Group. Â· Signal: No signal found Â· BMW "
+ },
+ {
+  "id": "the-juba-team-realty",
+  "firm": "The Juba Team Realty",
+  "dm": "Nicolaus T. Juba",
+  "role": "Nicolaus T. Juba Â· Broker of Record (explicitly labeled on team page)",
+  "phone": "973-874-0800",
+  "current_email": "",
+  "site": "",
+  "notes": "SIZE FLAG: the 19-person roster is half referral agents. The PRODUCING count (~9) is borderline at the floor, and referral agents generate no transaction files - which is the unit this product prices on. Qualify producing-agent count and annual closed units before pricing. 1 office, 5523 Berkshire V"
+ },
+ {
+  "id": "silverman",
+  "firm": "Silverman",
+  "dm": "Vanessa Imme",
+  "role": "Vanessa Imme Â· Director of Leasing (FLAG: PE/development parent - possible in-house tech)",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "homeriver-group-dfw-office",
+  "firm": "HomeRiver Group (DFW office)",
+  "dm": "Managing Broker",
+  "role": "Managing Broker",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "kurgan-bergen-realtors",
+  "firm": "Kurgan-Bergen Realtors",
+  "dm": "Peter Garabedian",
+  "role": "Peter Garabedian Â· President / Broker of Record",
+  "phone": "201-939-6200",
+  "current_email": "",
+  "site": "",
+  "notes": "Verified by BMW directly 2026-08-11 (HTTP-only site; unreachable via WebFetch, pulled with curl). 41 Park Avenue, Rutherford 07070. Owners Peter Garabedian (President-Broker) and Gene Rochat (Sales Manager) bought the firm from Fred P. Kurgan in 1978. Self-describes as Rutherford's largest independe"
+ },
+ {
+  "id": "your-town-realty",
+  "firm": "Your Town Realty",
+  "dm": "Ronnie Glomb",
+  "role": "Ronnie Glomb Â· Broker / Owner (title single-source)",
+  "phone": "973-865-5050",
+  "current_email": "",
+  "site": "",
+  "notes": "Roster verified by BMW directly 2026-08-11: 8 licensed (Aussem, Butt, Carrillo, Glomb, Starcke, Tomlin, Trematore, Tucci). 5 Maple Ave, Morristown 07960. WARNING: the firm's own contact page lists Ronnie Glomb only as 'Real Estate Agent'; his Broker/CEO title is SINGLE-SOURCE from third-party bios -"
+ },
+ {
+  "id": "jersey-success-realty",
+  "firm": "Jersey Success Realty",
+  "dm": "Jeff Denholtz, GRI",
+  "role": "Jeff Denholtz, GRI Â· Broker & Founder",
+  "phone": "973-691-0022",
+  "current_email": "",
+  "site": "",
+  "notes": "Phone and address verified by BMW directly 2026-08-11 (389 US-46, Budd Lake 07828). Broker name and the 9-licensee count came from the firm's own agents page via the county sweep, not re-fetched by BMW - treat the count as one-source. No named ops seat. No itemized town list published. Morris County"
+ },
+ {
+  "id": "arcadia-realtors",
+  "firm": "Arcadia REALTORS",
+  "dm": "Richard Leonard",
+  "role": "Richard Leonard Â· Broker / Owner",
+  "phone": "973-228-7060",
+  "current_email": "",
+  "site": "",
+  "notes": "Name and phone read off the firm's own site header by BMW 2026-08-11; the site is JavaScript-only and no roster, town list or ops seat could be rendered. AGENT COUNT UNCONFIRMED - 8-60 band NOT confirmed. Roseland, Essex County. Shipped as a name with a number, not a meeting - qualify size on the ca"
+ },
+ {
+  "id": "triple-t-hospitality",
+  "firm": "Triple T Hospitality",
+  "dm": "Tim Selcov",
+  "role": "Tim Selcov Â· Chief Executive Officer",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "25 Sycamore Ave, Little Silver NJ 07739 (address per the NJRHA member directory). 15 Tommy's Tavern + Tap and 3 Tio Taco + Tequila Bar, 9+ in NJ (Bridgewater, Clifton, Edison, Freehold, Princeton, Sea Bright, Morris Plains, Cherry Hill, Wayne, Mount Laurel) plus Staten Island NY and Newark DE; three"
+ },
+ {
+  "id": "eagle-business-machines-inc",
+  "firm": "Eagle Business Machines, Inc.",
+  "dm": "Joseph Magardino",
+  "role": "Joseph Magardino Â· Officer / Owner (per NY Department of State corporate filing)",
+  "phone": "914-592-4969",
+  "current_email": "",
+  "site": "",
+  "notes": "72 North Saw Mill River Road, Elmsford NY 10523 (fax 914-592-6718). Family owned and operated, 4 locations across NY/CT/NJ, authorised dealer for Xerox, Konica Minolta, Canon, Ricoh-Lanier, Kyocera, Sharp and others. FOUNDING-YEAR DISCREPANCY: the company site says 1958, the NY DOS registration says"
+ },
+ {
+  "id": "business-council-of-westchester-bcw",
+  "firm": "Business Council of Westchester (BCW)",
+  "dm": "Marsha Gordon",
+  "role": "Marsha Gordon Â· President & CEO",
+  "phone": "(914) 948-2110",
+  "current_email": "",
+  "site": "",
+  "notes": "800 Westchester Avenue, Suite S-310, Rye Brook NY 10573. NOT A PROSPECT - THE DOOR, and the most valuable row in this file. BCW is running an AI program by COHORT, which means it will keep producing pre-qualified, AI-committed Westchester businesses on a schedule. Program experts are Kathy D'Agostin"
+ },
+ {
+  "id": "princeton-equity-group",
+  "firm": "Princeton Equity Group",
+  "dm": "Jeremy Wright",
+  "role": "Jeremy Wright Â· Operating Partner, Group Head, GrowthEdge",
+  "phone": "(609) 454-5700",
+  "current_email": "",
+  "site": "",
+  "notes": "*** CARRIED FORWARD BUT DOWNGRADED THIS RUN - READ BEFORE DIALING. *** The prior brief ranked this the #1 lead on the lane at fit 5. Re-verification found a disqualifier it missed: Princeton Equity's own team page, fetched this run with dateModified 2026-08-13, lists 'Naz Quadri - Partner, CTO'. A n"
+ },
+ {
+  "id": "palladium-equity-partners-llc",
+  "firm": "Palladium Equity Partners LLC",
+  "dm": "Adam Shebitz",
+  "role": "Adam Shebitz Â· Partner",
+  "phone": "(212) 218-5150",
+  "current_email": "",
+  "site": "",
+  "notes": "SINGLE-SOURCE DM - Shebitz is confirmed as a Partner via directory listings, not off a firm leadership page, so mark and re-verify before dialing. 1270 Avenue of the Americas, 31st Floor, NY NY 10020 (second office in Stamford CT - the NY office is the HQ, so the footprint gate holds). Founded 1997,"
+ },
+ {
+  "id": "maxim-group-llc",
+  "firm": "Maxim Group LLC",
+  "dm": "Clifford A. Teller",
+  "role": "Clifford A. Teller Â· Chairman & Chief Executive Officer",
+  "phone": "(212) 895-3500",
+  "current_email": "",
+  "site": "",
+  "notes": "NAME-ONLY, no dated signal. 405 Lexington Ave, NY NY 10174. The best size fit in the IB lane - $126.9M revenue sits squarely in band. Runs genuine SALES & TRADING in-house: global institutional sales, equity research, fixed income and derivative sales and trading, merchant capital, prime brokerage. "
+ },
+ {
+  "id": "academy-securities-inc",
+  "firm": "Academy Securities Inc.",
+  "dm": "Chance Mims",
+  "role": "Chance Mims Â· Chief Executive Officer",
+  "phone": "(646) 341-6869",
+  "current_email": "",
+  "site": "",
+  "notes": "NAME-ONLY, no dated signal. 622 Third Avenue, 12th Floor, NY NY 10017. The first post-9/11 disabled-veteran-owned investment bank, founded 2009 - equity and debt capital markets, public finance, institutional agency trading, corporate advisory, M&A. USEFUL DETAIL: the trading desks publish their own"
+ },
+ {
+  "id": "inserra-supermarkets-incl-inserra-price-rite",
+  "firm": "Inserra Supermarkets (incl. Inserra Price Rite)",
+  "dm": "Lawrence Inserra III",
+  "role": "Lawrence Inserra III Â· President, Inserra Price Rite",
+  "phone": "(201) 828-5100",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 20 Ridge Road, Mahwah NJ 07430. OVER-BAND AND FLAGGED AS SUCH: this row exists only because Kenneth explicitly asked for the biggest companies - it fails the default $5M-$250M / 25-500 shape and would normally be cut by gate rule 5. Kill it if you disagree. Family-owned NJ operator of ShopRite an"
+ },
+ {
+  "id": "new-jersey-food-council-njfc",
+  "firm": "New Jersey Food Council (NJFC)",
+  "dm": "Linda Doherty",
+  "role": "Linda Doherty Â· President & CEO",
+  "phone": "(609) 392-8899",
+  "current_email": "",
+  "site": "",
+  "notes": "429 Riverview Plaza, Trenton NJ 08611. NOT A CLASSIC PROSPECT - a referral/credibility door, same play as NJHA in the 2026-08-27 AI-signal batch. NJFC just told its whole membership that AI is the agenda; its members are NJ grocers, food processors and distributors, all ops-heavy and mostly without "
+ },
+ {
+  "id": "new-jersey-hospital-association-njha",
+  "firm": "New Jersey Hospital Association (NJHA)",
+  "dm": "Cathy Bennett",
+  "role": "Cathy Bennett Â· President & CEO",
+  "phone": "609-275-4000",
+  "current_email": "",
+  "site": "",
+  "notes": "760 Alexander Road, PO Box 1, Princeton NJ 08543. RANKED LAST AND FLAGGED: NJHA has ALREADY signed an AI partner (Jade Global), so the stated need is served - this is a market-timing signal more than an open opportunity. The real value is second-order: NJHA's member hospitals are the ones about to b"
+ },
+ {
+  "id": "newark-venture-partners",
+  "firm": "Newark Venture Partners",
+  "dm": "Dan Borok",
+  "role": "Dan Borok Â· Managing Partner",
+  "phone": "(973) 888-9027",
+  "current_email": "",
+  "site": "",
+  "notes": "PHONE RESOLVED 2026-08-27 - see the UNBLOCKED note at the end of this row; the paragraph below records what was originally blocking it. 1 Washington Park, Floor 7, Newark NJ 07102. No number published on the site or in any directory searched. Vaughn Crowe is the second Managing Partner and a Newark "
+ },
+ {
+  "id": "ascendia-pharmaceutical-solutions-ascendia-pharmaceuticals-i",
+  "firm": "Ascendia Pharmaceutical Solutions (Ascendia Pharmaceuticals, Inc.)",
+  "dm": "Jim Jingjun Huang, Ph.D.",
+  "role": "Jim Jingjun Huang, Ph.D. Â· Founder & Chief Executive Officer",
+  "phone": "(732) 640-0058",
+  "current_email": "",
+  "site": "",
+  "notes": "Phone corroborated twice: first-party ascendiacdmo.com/contact-us + SEC Form D issuerPhoneNumber, both (732) 640-0058. CEO title corroborated by the 2025 Form D signature block (President & CEO) + LinkedIn + ZoomInfo. Rebranded from Ascendia Pharmaceuticals to Ascendia Pharmaceutical Solutions Dec 2"
+ },
+ {
+  "id": "lavit-holdings-inc-lavit-beverage-systems",
+  "firm": "LAVIT Holdings Inc. (LAViT Beverage Systems)",
+  "dm": "Adam Chojnacki",
+  "role": "Adam Chojnacki Â· Chief Executive Officer",
+  "phone": "(732) 475-8288",
+  "current_email": "",
+  "site": "",
+  "notes": "Freshest capital event in the list - 15 days between close and filing. DM corroborated: Form D signature block (Adam Chojnacki - Chief Executive Officer) + LinkedIn. Note the Form D relatedPersons list misspells him Chojnakci; the signature block spelling is correct. Countertop single-serve dispensi"
+ },
+ {
+  "id": "wandering-bear-coffee-wandering-bear-inc",
+  "firm": "Wandering Bear Coffee (Wandering Bear Inc.)",
+  "dm": "Matthew Bachmann",
+  "role": "Matthew Bachmann Â· Chief Executive Officer & Co-Founder",
+  "phone": "(929) 251-3752",
+  "current_email": "",
+  "site": "",
+  "notes": "DM corroborated: Form D signature block + Crunchbase + LinkedIn. Headcount ~17-18 per Bachmann's own LinkedIn headline (CEO to 17 and growing) - at the very bottom of the 10-500 band, flagged explicitly. Boxed cold-brew CPG: co-packing, DSD and office-channel logistics. Publicly discussed a near-fai"
+ },
+ {
+  "id": "cleanfiber-inc",
+  "firm": "CleanFiber Inc.",
+  "dm": "Sami Rahman",
+  "role": "Sami Rahman Â· Chief Executive Officer",
+  "phone": "(888) 616-8393",
+  "current_email": "",
+  "site": "",
+  "notes": "Only half the round is sold - an open raise is a live, time-boxed window. DM corroborated three ways: Form D signature block, first-party press release on cleanfiber.com (promoted from President & GM to CEO), LinkedIn. 60,000 sq ft plant converting recycled corrugate into cellulose insulation - cont"
+ },
+ {
+  "id": "pax-health",
+  "firm": "PAX Health",
+  "dm": "Anthony DeSena",
+  "role": "Anthony DeSena Â· President & Chief Executive Officer",
+  "phone": "(844) 729-4584",
+  "current_email": "",
+  "site": "",
+  "notes": "M&A, not a funding round - the trigger is an acquisition and that is flagged deliberately. Arguably the stronger signal: a serial acquirer integrating its fourth provider group carries live scheduling, examiner-network and report-turnaround pain. Phone is the first-party main line from pax.health/co"
+ },
+ {
+  "id": "yuvo-health-yuvo-inc",
+  "firm": "Yuvo Health (Yuvo, Inc.)",
+  "dm": "Cesar Herrera",
+  "role": "Cesar Herrera Â· Co-Founder & Chief Executive Officer",
+  "phone": "(332) 895-1673",
+  "current_email": "",
+  "site": "",
+  "notes": "DM corroborated four ways: Form D signature block on all three filings, LinkedIn, Forbes Business Council, Managed Healthcare Executive. 50+ employees as of Dec 2023 - in band. Value-based-care contracting and administrative back office for federally qualified health centers: prior auth, attribution"
+ },
+ {
+  "id": "prine-health-prine-health-holdings-llc",
+  "firm": "PRINE Health (PRINE Health Holdings, LLC)",
+  "dm": "Simon Prince, DO",
+  "role": "Simon Prince, DO Â· President & Chief Executive Officer",
+  "phone": "(516) 951-1110",
+  "current_email": "",
+  "site": "",
+  "notes": "Signal scored 3, not 4: $0 sold at filing, so this is intent to raise rather than fresh capital in hand. Everything else is best in list. Phone corroborated twice: first-party prinehealth.com/contact-us + SEC Form D. DM corroborated: LinkedIn, ASN Kidney News, first-party provider directory. HQ note"
+ },
+ {
+  "id": "farm-to-people-pbc",
+  "firm": "Farm to People, P.B.C.",
+  "dm": "Michael Robinov",
+  "role": "Michael Robinov Â· Co-Founder & Chief Executive Officer",
+  "phone": "(347) 455-0387",
+  "current_email": "",
+  "site": "",
+  "notes": "Two published numbers exist: (347) 455-0387 is the issuer-filed business phone in EDGAR, (917) 647-9284 is on the Bronx Chamber of Commerce member listing. Used the EDGAR one as primary. DM corroborated three ways: Form D signature block (Chief Executive Officer), LinkedIn, Forbes 30U30 2021. 11-50 "
+ },
+ {
+  "id": "for-five-coffee-roasters",
+  "firm": "For Five Coffee Roasters",
+  "dm": "Stefanos Vouvoudakis",
+  "role": "Stefanos Vouvoudakis Â· Chief Executive Officer & Co-Founder",
+  "phone": "(347) 531-0813",
+  "current_email": "",
+  "site": "",
+  "notes": "300+ headcount stated in Daily Coffee News - in band. Phone is the first-party number for the 59-01 55th St Queens roasting facility, which is also the corporate address; store-level numbers exist but this is the HQ line. DM corroborated: BusinessWire release + Daily Coffee News + Global Coffee Repo"
+ },
+ {
+  "id": "ernesta-home-inc",
+  "firm": "Ernesta Home, Inc.",
+  "dm": "John Foley",
+  "role": "John Foley Â· Founder & Chief Executive Officer",
+  "phone": "(888) 320-3960",
+  "current_email": "",
+  "site": "",
+  "notes": "Oldest signal in the list (Mar 2026) - scored 3 on timing. DM corroborated: Form D relatedPersons (Executive Officer, Director) + LinkedIn + Retail Dive + WWD. Custom-cut rugs from a northern Georgia facility plus a growing showroom network: made-to-order manufacturing, freight, and multi-site retai"
+ },
+ {
+  "id": "piermont-brands-inc",
+  "firm": "Piermont Brands, Inc.",
+  "dm": "Samuel Hirsch",
+  "role": "Samuel Hirsch Â· Founder & Chief Executive Officer",
+  "phone": "(201) 681-8001",
+  "current_email": "",
+  "site": "",
+  "notes": "Lowest fit in the list and ranked last deliberately. The revenue band $5M-$25M is a FILED figure from the Form D issuerSize field, not an estimate - that part is solid. Headcount is not, and is the weakest inference on this sheet: a brand holding company of this shape can run under 10 people, which "
+ },
+ {
+  "id": "rally-point-title-agency-1031-exchange-services-llc",
+  "firm": "Rally Point Title Agency & 1031 Exchange Services LLC",
+  "dm": "Emily Robinson",
+  "role": "Emily Robinson Â· Founder / President / Title Officer",
+  "phone": "(732) 359-2009",
+  "current_email": "",
+  "site": "",
+  "notes": "NJ-certified Women-Owned Business (WBE); military spouse; Rutgers. 3 offices incl. West Palm Beach FL. Secondary line 732-301-6868. HEADCOUNT UNVERIFIED - Salary.com band reads 1-5, which contradicts a 3-office footprint and an open $50-70k req. May fall below the 5-staff floor; qualify on the call."
+ },
+ {
+  "id": "title-protection-group-llc",
+  "firm": "Title Protection Group LLC",
+  "dm": "Kyle Golden",
+  "role": "Kyle Golden Â· Founder",
+  "phone": "(732) 576-3120",
+  "current_email": "",
+  "site": "",
+  "notes": "NJ entity #450582189 formed 2020-12-28 (~5 yrs) - site footer says 2012, so discount any 13-years framing. Golden's background: acquisitions at K. Hovnanian Homes, then his own RE development company. 59 White Rd, First Floor. NJ & FL. Underwriters: Chicago Title, Doma, Old Republic, Westcor. HEADCO"
+ },
+ {
+  "id": "obrien-title-agency",
+  "firm": "O'Brien Title Agency",
+  "dm": "Kerrin O'Brien",
+  "role": "Kerrin O'Brien Â· Owner / Co-Founder",
+  "phone": "(732) 229-3533",
+  "current_email": "",
+  "site": "",
+  "notes": "Women-owned, co-founded with Tammy O'Brien. In-house title arm of O'Brien Realty at the same address (37 Beach Road Fl 2) - Kerry is the #1 waterfront agent in Monmouth County, so this is an affiliated-business arrangement, not a pure independent. HEADCOUNT NOT PUBLISHED - unverified, may fall below"
+ },
+ {
+  "id": "nisivoccia-llp",
+  "firm": "Nisivoccia LLP",
+  "dm": "Dominick J. \"Nick\" Sarinelli, CPA, CFE",
+  "role": "Dominick J. \"Nick\" Sarinelli, CPA, CFE Â· Managing Partner (effective 2026-01-01)",
+  "phone": "(973) 298-8500",
+  "current_email": "",
+  "site": "",
+  "notes": "55-year-old firm, 3 NJ offices (Mount Arlington HQ 200 Valley Rd, Newton, Bridgewater). 18 partners + 5 principals on team page; heavy governmental/municipal audit and nonprofit practice (RMA/PSA credentials across the partner group) = document-heavy compliance workflows. No COO / firm administrator"
+ },
+ {
+  "id": "wilkinguttenplan-wilkin-guttenplan-pc",
+  "firm": "WilkinGuttenplan (Wilkin & Guttenplan, P.C.)",
+  "dm": "Deborah \"Deb\" Norwicke, CPA, CGMA",
+  "role": "Deborah \"Deb\" Norwicke, CPA, CGMA Â· Shareholder & Chief Operating Officer",
+  "phone": "732-846-3000",
+  "current_email": "",
+  "site": "",
+  "notes": "Norwicke is the ops buyer (COO since joining 1988; 'analyzes firm metrics, oversees operations enhancement'); Daniel Fiorentino, Managing Shareholder, is the secondary DM. Firm lists Tom Hasard as 'IT Shareholder' - an in-house IT lead, not an AI team; qualify his remit on the first call. NYC office"
+ },
+ {
+  "id": "turnspire-capital-partners-llc",
+  "firm": "Turnspire Capital Partners LLC",
+  "dm": "Vijay Joshi",
+  "role": "Vijay Joshi Â· Director of Portfolio Operations",
+  "phone": "646-558-1617",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 1185 Avenue of the Americas Ste 1405 per SEC Form ADV Item 1.F (CRD 311053, SEC-registered, ACTIVE). Phone is the ADV Item 1.F firm telephone - the website publishes none and the PR contact on releases is Gasthalter & Co (agency), not the firm. Joshi is the exact buyer seat (portfolio operations;"
+ },
+ {
+  "id": "branford-castle-partners",
+  "firm": "Branford Castle Partners",
+  "dm": "James Reddington",
+  "role": "James Reddington Â· Chief Financial Officer",
+  "phone": "212-317-2004",
+  "current_email": "",
+  "site": "",
+  "notes": "NY office (150 E 58th St, 38th Fl, +1 212-317-2004) is listed first on the team page; Boca Raton FL is secondary. Reddington's bio: 'manages the financial, administrative and accounting operations of a global portfolio of companies' - the ops seat. LIVENESS CAVEAT: IAPD shows Branford Castle Partner"
+ },
+ {
+  "id": "tailwind-capital",
+  "firm": "Tailwind Capital",
+  "dm": "Syed O. Mohsin, CPA",
+  "role": "Syed O. Mohsin, CPA Â· Partner & Chief Financial Officer",
+  "phone": "212-271-3800",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 299 Park Ave 4th Fl per ADV Item 1.F (CRD 156562, ACTIVE); phone is the ADV Item 1.F firm line and matches the website. Mohsin is Partner/CFO on ADV Schedule A (seat since 01/2020) and at tailwind.com/team/syed-o-mohsin/. No COO or portfolio-operations title on the roster - the finance seat owns "
+ },
+ {
+  "id": "dfw-capital-partners",
+  "firm": "DFW Capital Partners",
+  "dm": "Cheri E. Lieberman",
+  "role": "Cheri E. Lieberman Â· Chief Financial Officer",
+  "phone": "201-836-6000",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 156 5th Ave Ste 1100 New York per website; IAPD principal office NY (CRD 157337, ACTIVE). Phone is the firm's published main line (201 area code is the legacy Teaneck NJ number). Lieberman is CFO since 2015 (ex-Charterhouse EVP/CFO/CCO); Lynette Ashby is CCO/GC. Finance seat is five deep (CFO, Di"
+ },
+ {
+  "id": "odyssey-investment-partners-llc",
+  "firm": "Odyssey Investment Partners, LLC",
+  "dm": "Douglas M. (Doug) Hitchner",
+  "role": "Douglas M. (Doug) Hitchner Â· Managing Principal & Chief Operating Officer",
+  "phone": "212-351-7900",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 590 Madison Ave 39th Fl per team page; IAPD CRD 160990 ACTIVE NY. Phone is the published firm line. Hitchner = COO on ADV Schedule A (2026-08-27 pass), Bloomberg, Equilar, and the firm's own 2025-07-30 Notice of Executive Officers PDF; bio at odysseyinvestment.com/team/doug-hitchner/. Fit 3: ~$7."
+ },
+ {
+  "id": "centre-lane-partners-llc",
+  "firm": "Centre Lane Partners, LLC",
+  "dm": "Upacala Mapatuna",
+  "role": "Upacala Mapatuna Â· President & Managing Director",
+  "phone": "(646) 843-0710",
+  "current_email": "",
+  "site": "",
+  "notes": "New York dateline on the release. About page names three people (co-founders Quinn Morgan and Ken Lau; President Mapatuna). Phone carried from the 2026-08-27 BMW pass (main line; not re-published on the current site - confirm on dial). Not found under 'Centre Lane' in the IAPD name search, so the re"
+ },
+ {
+  "id": "cornell-capital",
+  "firm": "Cornell Capital",
+  "dm": "Jennifer (Jenn) Cattier",
+  "role": "Jennifer (Jenn) Cattier Â· Partner, Chief Operating Officer & Chief Compliance Officer",
+  "phone": "212-818-8980",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 499 Park Ave 21st Fl per ADV Item 1.F (CRD 226779, ACTIVE); phone is the ADV Item 1.F firm line. Team page lists 'Jenn Cattier - Partner, COO & CCO' plus a Senior Portfolio Operations Manager (Engy Gadelmawla) and a Chief Administrative Officer (Krystl Hall) - three ops seats under one COO. No CT"
+ },
+ {
+  "id": "saw-mill-capital-llc",
+  "firm": "Saw Mill Capital L.L.C.",
+  "dm": "Brian O'Reilly, CPA",
+  "role": "Brian O'Reilly, CPA Â· Chief Operating Officer & Chief Financial Officer",
+  "phone": "(914) 741-1300",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 555 Pleasantville Rd, South Bldg Ste 220, Briarcliff Manor (Westchester) per website and IAPD (CRD 156472, ACTIVE). Phone is the published firm line. O'Reilly joined 2024 and owns 'all financial, accounting, and operational functions of the firm and funds'; roster also carries a Director of Value"
+ },
+ {
+  "id": "windrose-health-investors-llc",
+  "firm": "WindRose Health Investors, LLC",
+  "dm": "Michael J. Spiciarich",
+  "role": "Michael J. Spiciarich Â· CFO / CCO",
+  "phone": "212-887-2195",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 375 Park Ave 28th Fl per ADV Item 1.F (CRD 160311, ACTIVE). Phone is the DIRECT tel: link on Spiciarich's own card at windrose.com/team/ (each team member carries a 212-887-21xx / 212-377-39xx direct dial; the ADV Item 1.F line 212-887-2105 is Director of Finance Teri Myers' card). Spiciarich = '"
+ },
+ {
+  "id": "argand-partners-lp",
+  "firm": "Argand Partners, LP",
+  "dm": "David Faiman, CPA",
+  "role": "David Faiman, CPA Â· Chief Financial Officer & Director of Portfolio Operations",
+  "phone": "212-588-6470",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 28 W 44th St Ste 501 per ADV Item 1.F (CRD 282127, ACTIVE); phone is the ADV Item 1.F firm line (website publishes none). Faiman = 'CHIEF FINANCIAL OFFICER 04/2025' on ADV Schedule A and 'Chief Financial Officer & Director of Portfolio Operations' on his own bio page (argandequity.com/team/david-"
+ },
+ {
+  "id": "bansk-group-llc",
+  "firm": "Bansk Group LLC",
+  "dm": "Ellan Ben-Hayon",
+  "role": "Ellan Ben-Hayon Â· Chief Financial Officer",
+  "phone": "(646) 757-9137",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 340 Madison Ave Ste 12-C per ADV Item 1.F (CRD 312320, ACTIVE). Phone is the ADV Item 1.F line AND is printed on Ben-Hayon's own bio page (banskgroup.com/team-Ellan_Ben-Hayon.html) - firm line, not a direct dial. Ben-Hayon = 'CHIEF FINANCIAL OFFICER 06/2021' on ADV Schedule A; ex-CFO Lightyear Ca"
+ },
+ {
+  "id": "edgemont-partners",
+  "firm": "Edgemont Partners",
+  "dm": "Alex Robson",
+  "role": "Alex Robson Â· Chief Operating Officer",
+  "phone": "(212) 867-8935",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 787 Seventh Ave 49th Fl New York per the firm's operations-team page and contact page; phone printed on the operations-team page (edgemont.com/team/role/operations/). Robson = 'Chief Operating Officer' on his own bio page (edgemont.com/team/alex-robson/) and on the operations roster, corroborated"
+ },
+ {
+  "id": "spp-capital-partners-llc",
+  "firm": "SPP Capital Partners, LLC",
+  "dm": "Amy Lazarus",
+  "role": "Amy Lazarus Â· Partner, CFO, & COO",
+  "phone": "(212) 455-4500",
+  "current_email": "",
+  "site": "",
+  "notes": "HQ 550 Fifth Avenue 12th Fl New York per the firm's team page; phone is the published firm line (FINRA CRD 38103 broker-dealer). Lazarus = 'Partner, CFO, & COO' as printed on sppcapital.com/team; LinkedIn headline 'CFO at SPP Capital Partners' (a second profile /in/amyslazarus reads 'Chief Operating"
+ },
+ {
+  "id": "the-blau-berg-company",
+  "firm": "The Blau & Berg Company",
+  "dm": "Jason M. Crimmins, CCIM, SIOR",
+  "role": "Jason M. Crimmins, CCIM, SIOR Â· Chief Executive Officer / Broker of Record",
+  "phone": "973-379-6644",
+  "current_email": "",
+  "site": "",
+  "notes": "Commercial rather than residential - in-segment as an independent non-franchise brokerage but a different workflow from the CO/rental cohort. Individuals are listed by extension only (Jason ext. 122); no direct dial published, so this is main line + extension. Dated signal is firm-published AND inde"
+ },
+ {
+  "id": "a-l-management-services-llc",
+  "firm": "A&L Management Services LLC",
+  "dm": "Nick Bosco",
+  "role": "Nick Bosco Â· Co-owner (LinkedIn headline says COO)",
+  "phone": "732-351-2287",
+  "current_email": "",
+  "site": "",
+  "notes": "Serves Hunterdon, Mercer, Monmouth, Ocean, Burlington and Camden counties from Cliffwood (firm-stated on /about). Only a main line is published - no direct dial for Bosco. CAUTION: his LinkedIn headline reads 'Owner of Castle Realty Group, COO of A&L Management Services', which conflicts with the si"
+ },
+ {
+  "id": "joe-wiessner-realty-llc",
+  "firm": "Joe Wiessner Realty LLC",
+  "dm": "Joe Wiessner",
+  "role": "Joe Wiessner Â· Broker/Owner",
+  "phone": "609-400-3035",
+  "current_email": "",
+  "site": "",
+  "notes": "STRONG ICP, NO SIGNAL - it ranks here for that reason alone. 609-400-3035 is published on the firm site as 'mobile/text' = direct. Office 609-561-1010. Independent since 2002; corroborated firm site + LinkedIn (Broker/Owner) + LoopNet. Instagram is the firm-branded owner account, not a separate pers"
+ },
+ {
+  "id": "realty-direct-ny-inc",
+  "firm": "Realty Direct NY, Inc.",
+  "dm": "Amy Kernaghan",
+  "role": "Amy Kernaghan Â· Licensed Real Estate Broker / Owner",
+  "phone": "631-392-4540",
+  "current_email": "",
+  "site": "",
+  "notes": "Firm NYS license #10991222881 published on site; DM corroborated firm site + LinkedIn (Licensed Real Estate Broker/Owner). (516) 805-5279 is published site-wide on realtydirectny.com so it ships as main-line; a third-party aggregator lists it as her mobile with office 631-392-4540 ext 266 - that is "
+ },
+ {
+  "id": "benjamin-realty-benjamin-of-forest-hills-realty-inc",
+  "firm": "Benjamin Realty (Benjamin Of Forest Hills Realty Inc.)",
+  "dm": "Dinko Grancaric",
+  "role": "Dinko Grancaric Â· Licensed Real Estate Broker / Owner",
+  "phone": "718-263-1600",
+  "current_email": "",
+  "site": "",
+  "notes": "Independence confirmed - I fetched the homepage specifically to check for franchise branding and found none (an old third-party directory slug reads 'century21benjamin', which is historical, not current). Acquired the firm in 1989; corroborated by the firm bio page + NY corporations registry (Benjam"
+ },
+ {
+  "id": "ridgeview-title-settlements-llc",
+  "firm": "Ridgeview Title & Settlements, LLC",
+  "dm": "Jennifer Issa",
+  "role": "Jennifer Issa Â· President",
+  "phone": "973-628-0068",
+  "current_email": "",
+  "site": "",
+  "notes": "DM UPGRADED this run: previously ZoomInfo-only, now second-sourced first-party against the ALTA member profile which prints 'Jennifer Issa, President'. Entity formed 2007-11-01. 1501 Hamburg Tpke Ste 420B. The site is a modern rebuild carrying a 2026 copyright, but Wayback shows the domain live sinc"
+ },
+ {
+  "id": "ovation-realty-llc",
+  "firm": "Ovation Realty LLC",
+  "dm": "Robert L. Krupa",
+  "role": "Robert L. Krupa Â· Broker of Record",
+  "phone": "215-989-3946",
+  "current_email": "",
+  "site": "",
+  "notes": "Attributes the Lindenwold event, which the prior brief flagged as the densest single-town regulatory event in the sweep and left unattributed. 48 agents counted off the roster, comfortably inside 8-60. PHONE CAVEAT, read before dialling: 215-989-3946 is published in the 'Cell:' slot of his own roste"
+ },
+ {
+  "id": "hsc-management-corp",
+  "firm": "H.S.C. Management Corp.",
+  "dm": "Josh Koppel",
+  "role": "Josh Koppel Â· President",
+  "phone": "914-237-1600",
+  "current_email": "",
+  "site": "",
+  "notes": "Cleanest size evidence of any PM in this run - their own page states 'Our President, Josh Koppel, leads an Accredited Management Organization that consists of over 30 full-time and several part-time employees.' That is a first-party headcount, not an aggregator estimate. Names YARDI VOYAGER on its o"
+ },
+ {
+  "id": "total-realty-associates-inc",
+  "firm": "Total Realty Associates, Inc.",
+  "dm": "Milagros (Millie) Martinez",
+  "role": "Milagros (Millie) Martinez Â· President / CEO",
+  "phone": "914-964-0554",
+  "current_email": "",
+  "site": "",
+  "notes": "SINGLE-SOURCE DM - flagged, not hidden. Their own 'Our Team' page names nobody; the DM name comes from directory and LinkedIn sources only. Confirm the name on the call before using it. NAME COLLISION UNRESOLVED: two LinkedIn profiles both titled President at Total Realty Associates surfaced in the "
+ },
+ {
+  "id": "rock-properties",
+  "firm": "Rock Properties",
+  "dm": "Andrew Cohen",
+  "role": "Andrew Cohen Â· President",
+  "phone": "973-624-6000",
+  "current_email": "",
+  "site": "",
+  "notes": "SINGLE-SOURCE DM - flagged. The firm's site is a one-pager that names no humans at all; Andrew Cohen as President comes from BBB only. Confirm on the call. Secondary named contact: Israel Marcano, Business Manager. Founded 1995. 368 Broad Street Suite 2. BBB lists an alternate 973-624-1888 at 17 Aca"
+ },
+ {
+  "id": "contour-mortgage-corporation",
+  "firm": "Contour Mortgage Corporation",
+  "dm": "Richard Pregiato",
+  "role": "Richard Pregiato Â· President & CEO",
+  "phone": "516-385-6900",
+  "current_email": "",
+  "site": "",
+  "notes": "NAME AND NUMBER ONLY - real DM, real published main line, zero signal, and it ranks accordingly. Do not let a call script pretend otherwise. Garden City is explicitly labelled 'Our Main Headquarters' on their own site, which is why hq_city is Garden City rather than any branch. 990 Stewart Ave Ste 6"
+ },
+ {
+  "id": "approved-funding-corp",
+  "firm": "Approved Funding Corp.",
+  "dm": "Shmuel Shayowitz",
+  "role": "Shmuel Shayowitz Â· President & Chief Lending Officer",
+  "phone": "201-833-0123",
+  "current_email": "",
+  "site": "",
+  "notes": "NAME AND NUMBER ONLY, ranked accordingly. Strongest NJ mortgage fit in the block - Bergen County, privately held, founded 1987, genuinely independent direct lender. NMLS #5411. The DM title is unusually well evidenced: it comes from the site's own structured JSON-LD Person record, which is first-par"
+ },
+ {
+  "id": "nationwide-equities-corporation",
+  "firm": "Nationwide Equities Corporation",
+  "dm": "Heather DeGenova",
+  "role": "Heather DeGenova Â· Managing Director of Operations",
+  "phone": "866-807-0826",
+  "current_email": "",
+  "site": "",
+  "notes": "WEAKEST ROW IN THE RUN AND RANKED LAST - it survives on one thing: a named, titled, published MANAGING DIRECTOR OF OPERATIONS, which is precisely the buyer seat. Everything else is thin. THE PHONE IS THE PROBLEM: 866-807-0826 is toll-free and is the ONLY number published anywhere on their site - no "
+ },
+ {
+  "id": "alloy-silverstein",
+  "firm": "Alloy Silverstein",
+  "dm": "Reynold P. \"Ren\" Cicalese, CPA, PFS, CGMA",
+  "role": "Reynold P. \"Ren\" Cicalese, CPA, PFS, CGMA Â· Managing Shareholder (firm also uses Managing",
+  "phone": "856-667-4100",
+  "current_email": "not-found",
+  "site": "",
+  "notes": "Four operating entities under one roof = four client-data surfaces and four billing/workflow conventions - the exact integration pain the pitch names. DM corroborated on firm bio page + firm news page + ROI-NJ 2026 Accounting Power List (Mar 2026). Phone from the firm's own /contact page. Revenue ne"
+ }
+]

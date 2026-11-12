@@ -10,19 +10,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-c3",
    "state": "alive",
-   "lastSeen": "2026-11-11T20:03:34"
-  },
-  "7f1895bc-2fde-4d61-9b69-eeb7e8d76d95": {
-   "pid": 16356,
-   "start": "2026-11-11T16:40:15",
-   "shellPid": 4568,
-   "shellStart": "2026-11-11T16:40:11",
-   "type": "tab",
-   "sessionId": "7f1895bc-2fde-4d61-9b69-eeb7e8d76d95",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-b0",
-   "state": "alive",
-   "lastSeen": "2026-11-11T20:03:34"
+   "lastSeen": "2026-11-11T20:17:31"
   },
   "0573707e-3665-447d-820d-f01bd15982d1": {
    "pid": 22820,
@@ -34,19 +22,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "OUTCRY",
    "state": "alive",
-   "lastSeen": "2026-11-11T20:03:34"
-  },
-  "b9680e20-44aa-45e6-ba17-fe17bb16972e": {
-   "pid": 3528,
-   "start": "2026-11-11T16:56:43",
-   "shellPid": 38584,
-   "shellStart": "2026-11-11T16:56:39",
-   "type": "tab",
-   "sessionId": "b9680e20-44aa-45e6-ba17-fe17bb16972e",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "ANVIL",
-   "state": "alive",
-   "lastSeen": "2026-11-11T20:03:34"
+   "lastSeen": "2026-11-11T20:17:31"
   },
   "1727b7e0-d1c6-42c3-85b0-9d81ff2d97d2": {
    "pid": 31548,
@@ -58,7 +34,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "TORQUE",
    "state": "alive",
-   "lastSeen": "2026-11-11T20:03:34"
+   "lastSeen": "2026-11-11T20:17:31"
   },
   "3937bf30-fb4e-4e70-8e35-2f74764f8f35": {
    "pid": 28360,
@@ -70,7 +46,19 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "ANVIL-new",
    "state": "alive",
-   "lastSeen": "2026-11-11T20:03:34"
+   "lastSeen": "2026-11-11T20:17:31"
+  },
+  "e9b9c232-db54-40fb-b582-a2b564128010": {
+   "pid": 29984,
+   "start": "2026-11-11T20:15:32",
+   "shellPid": 30324,
+   "shellStart": "2026-11-11T20:09:42",
+   "type": "tab",
+   "sessionId": "e9b9c232-db54-40fb-b582-a2b564128010",
+   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
+   "name": "jarvis-8e",
+   "state": "alive",
+   "lastSeen": "2026-11-11T20:17:31"
   }
  },
  "history": {
@@ -99,19 +87,4 @@
    "2026-11-11T16:41:33"
   ]
  },
- "released": [
-  "45c1f437-0f87-43a5-85e5-14b7067c6287",
-  "5e19437d-2210-4fd7-832c-d02aefc31a2f",
-  "ed79332a-b244-4756-9afe-d1a304e1245a",
-  "0620055d-ec87-4724-b0ff-b524801c4e1f",
-  "PRISM",
-  "TORQUE",
-  "ANVIL",
-  "ANVIL-KEEL",
-  "OUTCRY",
-  "15781c99-7315-4310-8105-5138c0372064",
-  "1c77601b-1c48-44d6-96cf-dd75cb3653a7",
-  "ANVIL-NEW"
- ],
- "lastTick": "2026-11-11T20:03:34"
-}
+ "released": [

@@ -1,0 +1,852 @@
+[
+ {
+  "id": "dawson-mechanical-contracting-llc",
+  "firm": "Dawson Mechanical Contracting LLC",
+  "dm": "David (Dave) Weinfeldt",
+  "role": "David (Dave) Weinfeldt · President (BBB licenses 36BI01177200 / 19HC00018200)",
+  "phone": "908-464-4181",
+  "current_email": "info@dawsonmechanical.com",
+  "site": "https://dawsonmechanical.com/contact",
+  "notes": "Union. Owner 3 sources: BBB + site + Noritz contractor finder (7 employees). Plumbing/HVAC/boiler. Weinfeldt teaches continuing ed for the NJ State League of Master Plumbers, a possible association intro path (not a referral, ships blank). 4.85 on 123 HomeAdvisor reviews. Small enough that the owner"
+ },
+ {
+  "id": "force-plumbing-heating-llc",
+  "firm": "Force Plumbing & Heating LLC",
+  "dm": "Joseph Zanghi",
+  "role": "Joseph Zanghi · Co-owner (with Ali Zanghi)",
+  "phone": "732-850-5720",
+  "current_email": "",
+  "site": "https://www.forceplumbingandheating.com/careers",
+  "notes": "Monmouth. single-source owner (Patch 2020-10-30; the site names no owners). Site licenses: Master Plumber 12626, HVACR 19HC00331500 (holder unconfirmed). GATEKEEPER: site says every call is answered personally by a team member. (no email found) · Signal: Careers page 'now hiring' (no titles, undated"
+ },
+ {
+  "id": "william-travisano-plumbing-and-heating-llc",
+  "firm": "William Travisano Plumbing and Heating LLC",
+  "dm": "William E. Travisano",
+  "role": "William E. Travisano · Owner (Master Plumber 36BI01098100, DCA active)",
+  "phone": "(973) 227-9242",
+  "current_email": "services@wtplumbingheating.com",
+  "site": "https://wtplumbingheating.com/contact",
+  "notes": "Essex. Owner 2 sources: BBB + DCA (the site names no owner). Thin site, Saturday service. SOLO RISK: no size evidence, so confirm crew size on the call. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · Caldwell, NJ"
+ },
+ {
+  "id": "pipe-fitters-plumbing-heating-cooling-llc",
+  "firm": "Pipe Fitters Plumbing Heating & Cooling LLC",
+  "dm": "Wilbert 'Alex' Blandon",
+  "role": "Wilbert 'Alex' Blandon · President (VP Lina Suarez; BBB licenses 36BI01111100 / 19HC004074",
+  "phone": "908-241-2362",
+  "current_email": "info@pipefittersplumbing.com",
+  "site": "https://pipefittersplumbing.com/contact",
+  "notes": "Union. Owner from BBB plus a review naming Alex as the owner who came out. SIZE UNVERIFIED (President + VP = at least 2). Hours M-F 7-4, Sat 7-2, closed Sunday, an after-hours gap. One undated, ambiguous BBB review about service. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · Ken"
+ },
+ {
+  "id": "tm-adams-inc",
+  "firm": "TM Adams, Inc.",
+  "dm": "Thomas M. Adams",
+  "role": "Thomas M. Adams · Owner (Master Plumber 36BI01323500 + Master HVACR 19HC00306100, DCA acti",
+  "phone": "(201) 254-9759",
+  "current_email": "office@tmadams.com",
+  "site": "https://tmadams.com/contact",
+  "notes": "Bergen. Owner 3 sources: BBB + DCA + site. GATEKEEPER: BBB office manager Tiffany Galluzzo; BBB alt number (201) 843-6192. Reviews name Tom, Carlos and Brian. 135 business accounts per the site. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 2 · Elmwood Park, NJ"
+ },
+ {
+  "id": "roosevelt-cross-incorporated",
+  "firm": "Roosevelt & Cross, Incorporated",
+  "dm": "Charles Stavitski",
+  "role": "Charles Stavitski · Chief Executive Officer",
+  "phone": "212-344-2500",
+  "current_email": "",
+  "site": "https://www.roosevelt-cross.com/roosevelt-cross-gets-new-leadership-team/",
+  "notes": "Old-line NYC muni dealer, 140 Broadway 22nd Fl. single-source DM (firm site). Signal ~11 months old; no 2026 deal news found. New CEO ~1 year in seat. No email found. · Signal: Leadership reset: Stavitski promoted from interim to CEO; Elaine Brennan named President (2024-11-26) · src: https://www.ro"
+ },
+ {
+  "id": "magone-company-pc",
+  "firm": "Magone & Company, P.C.",
+  "dm": "Nick Magone",
+  "role": "Nick Magone · Managing Partner",
+  "phone": "973-301-2300",
+  "current_email": "",
+  "site": "https://www.magoneadvisors.com/",
+  "notes": "Family-owned, independent; Alliott Global Alliance member (independent network, not a sponsor). Phone + Parsippany HQ (4 Century Dr Ste 260) on firm site magoneadvisors.com (magonecpas.com 301s there). DM 2 sources: franchiseexpo.com speaker profile + Patch release; CPA licensed NJ/NY, CFP. Older li"
+ },
+ {
+  "id": "windheim-plumbing-heating-co-econo-rooter",
+  "firm": "Windheim Plumbing & Heating Co. (Econo-Rooter)",
+  "dm": "Fred T. Windheim III",
+  "role": "Fred T. Windheim III · Owner, 3rd generation (inferred); qualifying Master Plumber + Maste",
+  "phone": "(973) 667-6886",
+  "current_email": "info@windheimplumbing.com",
+  "site": "https://windheimplumbing.com/contact",
+  "notes": "Essex County, 420 Franklin Ave. DM confirmed by license link: the site prints 'Master Plumber Licenses #143 & #10985'. NJ DCA: #143 = FRED T WINDHEIM (Deceased), #10985 = FRED T WINDHEIM III, Master Plumber 36BI01098500 plus Master HVACR 19HC00416900, Active, Nutley. That is the third generation the"
+ },
+ {
+  "id": "the-bouklis-group-inc",
+  "firm": "The Bouklis Group Inc",
+  "dm": "Tom (Athanasios) Bouklis",
+  "role": "Tom (Athanasios) Bouklis · Principal Broker (DOS broker of record)",
+  "phone": "212-402-7855",
+  "current_email": "",
+  "site": "https://www.bouklisgroup.com/",
+  "notes": "Corroboration: NY DOS + bouklisgroup.com + LoopNet/StreetEasy/Realty.com profiles (Principal Broker, caps offices ~40 associates). Astoria office 718-685-2775. No published email, no LinkedIn matched. Signal = rental-book volume snapshot not a hiring/event signal. Athens, Greece office - HQ stays NY"
+ },
+ {
+  "id": "station-cities",
+  "firm": "Station Cities",
+  "dm": "Ben O'Connell",
+  "role": "Ben O'Connell · Director, Operations (HQ NY)",
+  "phone": "212-768-7272",
+  "current_email": "",
+  "site": "https://stationcities.com/careers",
+  "notes": "single-source DM. DOS broker of record is Pamela Roman, but site lists her as NJ Principal Broker; the HQ ops seat is Ben O'Connell (title family match) per stationcities.com/the-station-cities-leadership-team/. Multi-market (NY/NJ/CT/Chicago, 4 offices) - borderline vs NJ/NY-only; HQ 135 Madison Av"
+ },
+ {
+  "id": "tag-financial-institutions-group",
+  "firm": "TAG Financial Institutions Group",
+  "dm": "Steven Nigro",
+  "role": "Steven Nigro · Managing Partner (BrokerCheck: CEO / FINOP)",
+  "phone": "212-993-7430",
+  "current_email": "",
+  "site": "https://tagfingroup.com/transactions.html",
+  "notes": "DM corroborated: team page + BrokerCheck directOwners (CRD 318850, legal name TAG Capital Partners LLC, 275 Madison Ave 30th Fl). Signal date is MONTH-LEVEL, derived from tombstone image filenames - say 'this summer', not a date. BrokerCheck main office number is 212-993-7400; the site prints 7430. "
+ },
+ {
+  "id": "pinnacle-real-estate-group-llc",
+  "firm": "Pinnacle Real Estate Group LLC",
+  "dm": "Davielier Turner",
+  "role": "Davielier Turner Â· Broker / Principal",
+  "phone": "(201) 892-8007",
+  "current_email": "",
+  "site": "",
+  "notes": "JC multifamily/investment focus in audit zone. BoR confirm via DOBI. Â· Signal: Active multifamily+investment listings in JC = JC audit-zone + investor-client rent-reg exposure (2026) Â· src: https://www.realty.com/office/210184/pinnacle_real_estate_group_llc Â· BMW fit 4 / signal 3 / reach 3 Â· Jer"
+ },
+ {
+  "id": "hernandez-realty",
+  "firm": "Hernandez Realty",
+  "dm": "Alex Ruiz",
+  "role": "Alex Ruiz Â· Real Estate Broker",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "WNY independent. Verify name overlap w/ Ruiz Realty. Â· Signal: WNY independent; WNY rent-leveling + buyer-rep (2026) Â· src: https://www.linkedin.com/in/alex-ruiz-378808123/ Â· BMW fit 4 / signal 2 / reach 4 Â· West New York, NJ"
+ },
+ {
+  "id": "cresa-nj",
+  "firm": "Cresa NJ",
+  "dm": "Tenant Rep Broker",
+  "role": "Tenant Rep Broker",
+  "phone": "",
+  "current_email": "pattern-matched",
+  "site": "",
+  "notes": "Signal: https://re-nj.com/ · src: 3 · BMW fit 2 / signal 3 / reach 0 · n/a NJ, enterprise"
+ },
+ {
+  "id": "applied-housing-management-co",
+  "firm": "Applied Housing Management Co",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "201-963-5200",
+  "current_email": "",
+  "site": "",
+  "notes": "Affiliated with Ironstate-area portfolio | phone_source: Yelp Â· Signal: Hoboken rent-leveling exposure Â· src: https://www.yelp.com/biz/applied-housing-management-co-hoboken-2 Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "jda-group-llc",
+  "firm": "JDA Group LLC",
+  "dm": "Gregory Dell'Aquila",
+  "role": "Gregory Dell'Aquila Â· CEO",
+  "phone": "201-792-6648",
+  "current_email": "",
+  "site": "",
+  "notes": "Meadowlands chamber + LinkedIn | phone_source: Meadowlands directory + LeadIQ Â· Signal: Final approval Q1 2026 = Gap 15 hot Â· src: https://www.linkedin.com/company/jda-group-llc Â· Hoboken NJ 07030, NJ\n\n[merged 1 duplicate row(s) sharing phone 2017926648] Project-level DM Â· Signal: Active dev Â· "
+ },
+ {
+  "id": "corcoran-sawyer-smith-former-liberty-realty",
+  "firm": "Corcoran Sawyer Smith (former Liberty Realty)",
+  "dm": "Joseph Covello",
+  "role": "Joseph Covello Â· Broker of Record",
+  "phone": "201-610-1010",
+  "current_email": "",
+  "site": "",
+  "notes": "Same merged entity; both lines work | phone_source: Yelp + LoopNet Â· Signal: Corcoran SS merger signal Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "berkshire-hathaway-homeservices-hudson-river-properties",
+  "firm": "Berkshire Hathaway HomeServices Hudson River Properties",
+  "dm": "Managing Broker",
+  "role": "Managing Broker",
+  "phone": "201-216-0909",
+  "current_email": "",
+  "site": "",
+  "notes": "Yelp + Buzzfile + LoopNet confirm | phone_source: Yelp + Buzzfile Â· Signal: Franchise but boutique W2 fit Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "century-21-innovative-realty-jc",
+  "firm": "Century 21 Innovative Realty - JC",
+  "dm": "Broker of Record",
+  "role": "Broker of Record",
+  "phone": "201-792-7601",
+  "current_email": "",
+  "site": "",
+  "notes": "Same Innovative Realty franchise; JC Heights location | phone_source: Century 21 directory Â· Signal: Franchise overlay Â· src: https://www.century21.com/office/list/city/nj/jersey-city Â· Jersey City NJ 07307, NJ\n\n[merged 1 duplicate row(s) sharing phone 2017927601] Yelp confirms; also JC office at"
+ },
+ {
+  "id": "re-max-villa-realtors-jc",
+  "firm": "RE/MAX Villa Realtors (JC)",
+  "dm": "Broker Manager",
+  "role": "Broker Manager",
+  "phone": "201-946-2700",
+  "current_email": "",
+  "site": "",
+  "notes": "Yelp confirms; also NB office | phone_source: Yelp + RE/MAX directory Â· Signal: Franchise overlay Â· src: https://www.yelp.com/biz/re-max-villa-realtors-jersey-city Â· Jersey City NJ 07302, NJ"
+ },
+ {
+  "id": "re-max-villa-north-bergen",
+  "firm": "RE/MAX Villa (North Bergen)",
+  "dm": "Broker Manager",
+  "role": "Broker Manager",
+  "phone": "201-868-3100",
+  "current_email": "",
+  "site": "",
+  "notes": "RE/MAX directory | phone_source: RE/MAX directory Â· Signal: Franchise overlay Â· src: https://www.remax.com/real-estate-offices/remax-villa-north-bergen-nj/100426926 Â· North Bergen NJ 07047, NJ"
+ },
+ {
+  "id": "re-max-select-hoboken",
+  "firm": "RE/MAX Select - Hoboken",
+  "dm": "Broker Manager",
+  "role": "Broker Manager",
+  "phone": "201-292-2000",
+  "current_email": "",
+  "site": "",
+  "notes": "Co-located at the 50 Harrison operator hub | phone_source: RE/MAX directory Â· Signal: Franchise overlay Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "re-max-select-secaucus",
+  "firm": "RE/MAX Select - Secaucus",
+  "dm": "Sonia Andriani",
+  "role": "Sonia Andriani Â· Broker Manager",
+  "phone": "201-888-2000",
+  "current_email": "",
+  "site": "",
+  "notes": "Yelp + RE/MAX directory | phone_source: Yelp + RE/MAX Â· Signal: Franchise overlay Â· src: https://www.remax.com/real-estate-offices/remax-select-secaucus-nj/100427254 Â· Secaucus NJ 07094, NJ"
+ },
+ {
+  "id": "re-max-signature-homes",
+  "firm": "RE/MAX Signature Homes",
+  "dm": "Broker Manager",
+  "role": "Broker Manager",
+  "phone": "201-660-9933",
+  "current_email": "",
+  "site": "",
+  "notes": "Multi-listing JC presence | phone_source: RE/MAX directory Â· Signal: Franchise overlay Â· src: https://www.remax.com/real-estate-agents/jersey%20city-nj Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "jc-nb-property-owners",
+  "firm": "JC/NB Property Owners",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "201-963-1222",
+  "current_email": "",
+  "site": "",
+  "notes": "Same number as Historic Downtown PM - may be related | phone_source: Yellow Pages Â· Signal: JC rent-control direct exposure Â· src: https://www.yellowpages.com/jersey-city-nj/mip/jc-nb-property-owners-492427665 Â· Jersey City NJ 07302, NJ"
+ },
+ {
+  "id": "wells-fargo-home-mortgage-hoboken",
+  "firm": "Wells Fargo Home Mortgage Hoboken",
+  "dm": "Mortgage Consultant",
+  "role": "Mortgage Consultant",
+  "phone": "201-792-5500",
+  "current_email": "",
+  "site": "",
+  "notes": "Yelp confirms; corporate routing | phone_source: Yelp Â· Signal: LO-level Â· src: https://www.yelp.com/biz/wells-fargo-home-mortgage-hoboken Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "coho-management-llc",
+  "firm": "Coho Management LLC",
+  "dm": "Richard Garcia",
+  "role": "Richard Garcia Â· Key Contact",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Name from rocketreach-style aggregator; verify Â· Signal: JC rent-control exposure Â· src: Secondary search ref Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "proactive-property-management",
+  "firm": "Proactive Property Management",
+  "dm": "Daniel Rivera",
+  "role": "Daniel Rivera Â· Founder",
+  "phone": "(973) 330-8261",
+  "current_email": "",
+  "site": "",
+  "notes": "Verify on NJ Div of Revenue Â· Signal: JC rent-control direct exposure Â· src: Secondary search ref Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "the-pinto-group",
+  "firm": "The Pinto Group",
+  "dm": "Eric Leventhal",
+  "role": "Eric Leventhal Â· Team Leader",
+  "phone": "(917) 523-5497",
+  "current_email": "",
+  "site": "",
+  "notes": "Compass franchisee Â· Signal: Compass back-office overlay Â· src: Expertise.com listing Â· Jersey City NJ 07302, NJ"
+ },
+ {
+  "id": "realty-collective",
+  "firm": "Realty Collective",
+  "dm": "Victoria Alexander",
+  "role": "Victoria Alexander Â· Co-Founder",
+  "phone": "(718) 834-1440",
+  "current_email": "",
+  "site": "",
+  "notes": "Brooklyn-HQ secondary fit Â· Signal: Cross-state ops Â· src: Expertise.com listing Â· Brooklyn NY 11231, NJ"
+ },
+ {
+  "id": "ben-bay-realty-co",
+  "firm": "Ben Bay Realty Co",
+  "dm": "Charles Fabbella",
+  "role": "Charles Fabbella Â· Managing Member",
+  "phone": "(718) 238-6080",
+  "current_email": "",
+  "site": "",
+  "notes": "Brooklyn-HQ secondary fit Â· Signal: Cross-state ops Â· src: Expertise.com listing Â· Brooklyn NY 11209, NJ"
+ },
+ {
+  "id": "first-alliance-bayonne",
+  "firm": "First Alliance - Bayonne",
+  "dm": "Eric Estevez",
+  "role": "Eric Estevez Â· LO (NMLS #1652378)",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Office-level LO Â· Signal: Bayonne LO Â· src: Search ref Â· Bayonne NJ 07002, NJ"
+ },
+ {
+  "id": "new-jersey-mortgage-services",
+  "firm": "New Jersey Mortgage Services",
+  "dm": "Tom Altieri",
+  "role": "Tom Altieri Â· Broker/Owner",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Verify Hudson HQ Â· Signal: NJ statewide Â· src: Search ref Â· NJ regional, NJ"
+ },
+ {
+  "id": "guaranteed-rate-hoboken",
+  "firm": "Guaranteed Rate Hoboken",
+  "dm": "Matt Holmes",
+  "role": "Matt Holmes Â· LO (NMLS #907375)",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "National lender - LO not broker shop Â· Signal: LO-level Â· src: Search ref Â· Hoboken NJ 07030, NJ"
+ },
+ {
+  "id": "the-gotham-panepinto-ironstate",
+  "firm": "The Gotham (Panepinto + Ironstate)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "(201) 932-2527",
+  "current_email": "",
+  "site": "",
+  "notes": "Principal level Panepinto + Ironstate Â· Signal: JC rent-control exposure Â· src: Trade press Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "portside-towers-equity-residential",
+  "firm": "Portside Towers (Equity Residential)",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Equity owns - institutional but signal anchor Â· Signal: Active federal litigation - high signal Â· src: https://jerseydigs.com/portside-towers-jersey-city-rent-control-case/ Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "urby-jersey-city",
+  "firm": "Urby Jersey City",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "(201) 514-2472",
+  "current_email": "",
+  "site": "",
+  "notes": "Property-level DM Â· Signal: JC rent-control + active operations Â· src: Trade press Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "urby-hoboken",
+  "firm": "Urby Hoboken",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Property-level DM Â· Signal: Hoboken rent-leveling exposure Â· src: Trade press Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "harborside-8-panepinto",
+  "firm": "Harborside 8 (Panepinto)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Project-level DM Â· Signal: Active dev = Mercedes Gap 15 Â· src: Trade press Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "151-bay-street",
+  "firm": "151 Bay Street",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "(201) 217-6626",
+  "current_email": "",
+  "site": "",
+  "notes": "Property-level DM Â· Signal: JC rent-control on rentals within Â· src: Trade press Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "charlie-at-hoboken-connect",
+  "firm": "Charlie at Hoboken Connect",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "(212) 760-0060",
+  "current_email": "",
+  "site": "",
+  "notes": "Property-level DM Â· Signal: Hoboken rent-leveling exposure Â· src: Trade press Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "35-cottage-street-namdar",
+  "firm": "35 Cottage Street (Namdar)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Project-level DM Â· Signal: Active dev Â· src: Trade press Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "1404-willow-avenue-advance",
+  "firm": "1404 Willow Avenue (Advance)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "(866) 486-6198",
+  "current_email": "",
+  "site": "",
+  "notes": "Project-level DM Â· Signal: Hoboken rent-leveling on lease-up Â· src: Trade press Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "1200-madison-street-pegasus",
+  "firm": "1200 Madison Street (Pegasus)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Project-level DM Â· Signal: Hoboken rent-leveling exposure Â· src: Jersey Digs Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "1330-jefferson-street-pegasus",
+  "firm": "1330 Jefferson Street (Pegasus)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Project-level DM Â· Signal: Hoboken rent-leveling Â· src: Jersey Digs Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "1300-jefferson-street-pegasus",
+  "firm": "1300 Jefferson Street (Pegasus)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Project-level DM Â· Signal: Hoboken rent-leveling Â· src: Jersey Digs Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "2-hoboken-avenue-jda",
+  "firm": "2 Hoboken Avenue (JDA)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Project-level DM Â· Signal: Active dev = Gap 15 hot Â· src: re-nj.com Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "journal-squared-kre",
+  "firm": "Journal Squared (KRE)",
+  "dm": "Property Manager",
+  "role": "Property Manager",
+  "phone": "(201) 659-7100",
+  "current_email": "",
+  "site": "",
+  "notes": "Property-level DM under KRE Â· Signal: Active KRE dev pipeline Â· src: Trade press Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "park-garden-bijou",
+  "firm": "Park & Garden (Bijou)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Bijou-controlled Â· Signal: Hoboken rent-leveling Â· src: Trade press Â· Hoboken NJ, NJ"
+ },
+ {
+  "id": "schroeder-lofts-sawyer-smith-new-dev",
+  "firm": "Schroeder Lofts (Sawyer Smith new dev)",
+  "dm": "Asset Manager",
+  "role": "Asset Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "Project-level DM Â· Signal: JC dev project Â· src: Trade press Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "the-majestic-condominium",
+  "firm": "The Majestic Condominium",
+  "dm": "Board President/Manager",
+  "role": "Board President/Manager",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": "HOA-level DM Â· Signal: JC condo board Â· src: Trade press Â· Jersey City NJ, NJ"
+ },
+ {
+  "id": "excalibur-homes",
+  "firm": "Excalibur Homes",
+  "dm": "Owner / Principal (named in press/podcasts",
+  "role": "Owner / Principal (named in press/podcasts; title not formally confirmed)",
+  "phone": "(678) 825-0500",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "homeriver-group-dallas-fort-worth-office",
+  "firm": "HomeRiver Group (Dallas/Fort Worth office)",
+  "dm": "Managing Broker / Branch Director",
+  "role": "Managing Broker / Branch Director",
+  "phone": "(214) 903-4663",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "mccaw-property-management",
+  "firm": "McCaw Property Management",
+  "dm": "Owner / Broker",
+  "role": "Owner / Broker",
+  "phone": "(817) 491-2553",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "sureway-property-management",
+  "firm": "SureWay Property Management",
+  "dm": "Owner / Broker",
+  "role": "Owner / Broker",
+  "phone": "(856) 552-0505",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "sgi-property-management",
+  "firm": "SGI Property Management",
+  "dm": "Owner / President",
+  "role": "Owner / President",
+  "phone": "(972) 746-4557",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "blue-crown-properties",
+  "firm": "Blue Crown Properties",
+  "dm": "Broker / Owner",
+  "role": "Broker / Owner",
+  "phone": "(214) 432-4115",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "ashoka-lion",
+  "firm": "Ashoka Lion",
+  "dm": "Owner / Principal",
+  "role": "Owner / Principal",
+  "phone": "(832) 364-6025",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "real-property-management-charlotte",
+  "firm": "Real Property Management (Charlotte",
+  "dm": "Rami Lokas",
+  "role": "Rami Lokas",
+  "phone": "",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "nj-standard-management",
+  "firm": "NJ Standard Management",
+  "dm": "Owner / Principal",
+  "role": "Owner / Principal",
+  "phone": "(201) 531-1120",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "cms-property-management",
+  "firm": "CMS Property Management",
+  "dm": "Owner / President",
+  "role": "Owner / President",
+  "phone": "(732) 838-3000",
+  "current_email": "",
+  "site": "",
+  "notes": ""
+ },
+ {
+  "id": "morris-home-title-agency",
+  "firm": "Morris Home Title Agency",
+  "dm": "Gordon Korn",
+  "role": "Gordon Korn Â· President",
+  "phone": "(973) 267-0240",
+  "current_email": "pattern-matched",
+  "site": "",
+  "notes": "Signal: ZoomInfo + mhtitle.com/about-us https://www.zoominfo.com/p/Gordon-Korn/9581832845 · src: 5 · BMW fit 3 / signal 4 / reach 0 · Morristown (Morris), NJ"
+ },
+ {
+  "id": "emerald-title-agency",
+  "firm": "Emerald Title Agency",
+  "dm": "Elizabeth (Betsy) Kusnirik",
+  "role": "Elizabeth (Betsy) Kusnirik Â· Owner",
+  "phone": "(609) 581-0001",
+  "current_email": "pattern-matched",
+  "site": "",
+  "notes": "Signal: ZoomInfo + emeraldtitleagencynj.com https://www.zoominfo.com/p/Betsy-Kusnirik/1632148930 · src: 4 · BMW fit 2 / signal 4 / reach 0 · Hamilton (Mercer), NJ"
+ },
+ {
+  "id": "hunter-title-agency-inc",
+  "firm": "Hunter Title Agency Inc.",
+  "dm": "Paul Galman",
+  "role": "Paul Galman Â· President",
+  "phone": "(856) 489-7668",
+  "current_email": "guessed",
+  "site": "",
+  "notes": "Signal: Buzzfile + D&B + BBB + Birdeye https://www.bbb.org/us/nj/cherry-hill/profile/title-companies/hunter-title-agency-0221-90228737 · src: 4 · BMW fit 2 / signal 4 / reach 0 · Cherry Hill (Camden), NJ"
+ },
+ {
+  "id": "rpm-development-group",
+  "firm": "RPM Development Group",
+  "dm": "Rich Mattocks",
+  "role": "Rich Mattocks Â· President",
+  "phone": "973-744-5410",
+  "current_email": "",
+  "site": "",
+  "notes": "UPPER-BAND FLAG: 4,000+ units exceeds core 50-1,500 target - kept for Montclair in-town fit + ops-heavy multi-municipality compliance. Steve Tancer Dir. of PM Operations = ops buyer. Phone verified rpmdev.com 77 Park St Montclair; alt 973-744-6277. Â· Signal: Montclair Ch.257 4% cap (2.5% senior); p"
+ },
+ {
+  "id": "priority-search-services-llc",
+  "firm": "Priority Search Services LLC",
+  "dm": "Clyde T. Kopchak",
+  "role": "Clyde T. Kopchak Â· President",
+  "phone": "732-741-5080",
+  "current_email": "",
+  "site": "",
+  "notes": "4 Â· Signal: FS-DATED: website refresh - footer copyright flipped 2025->2026; last 2025 Wayback capture 2025-09-10 Â· BMW fit 0 / signal 5 / reach 4 Â· Tinton Falls, NJ"
+ },
+ {
+  "id": "ensure-title-hudson-american-abstract-llc",
+  "firm": "Ensure Title (Hudson American Abstract LLC)",
+  "dm": "Sabrina Kubiak",
+  "role": "Sabrina Kubiak Â· Principal Contact (DOBI registrant)",
+  "phone": "908-464-6606",
+  "current_email": "",
+  "site": "",
+  "notes": "4 Â· Signal: FS-DATED: website relaunch to '(c) 2026' build - Wayback shows prior build at 2025-10-09 Â· BMW fit 0 / signal 5 / reach 4 Â· Summit, NJ"
+ },
+ {
+  "id": "greater-nj-mortgage-corp",
+  "firm": "Greater NJ Mortgage Corp",
+  "dm": "Shailesh Doshi",
+  "role": "Shailesh Doshi Â· President",
+  "phone": "732-549-7001",
+  "current_email": "",
+  "site": "",
+  "notes": "Independent NJ mortgage broker, Edison/Middlesex Co (Yelp profile geos to Parsippany - verify primary office). President Shailesh ('Sam') Doshi CORROBORATED: BBB + chamberofcommerce + Nextdoor. NMLS via Consumer Access (portal 403'd). Name appears as Shailesh and Sam across listings. Open: 'Independ"
+ },
+ {
+  "id": "riverside-abstract-llc",
+  "firm": "Riverside Abstract LLC",
+  "dm": "Brian Getts",
+  "role": "Brian Getts Â· Owner / Founder",
+  "phone": "609-923-3206",
+  "current_email": "",
+  "site": "",
+  "notes": "Owner-run since 1991. Burlington Co. CORROBORATED: riversideabstract.com + D&B (Owner) + Manta + clustrmaps. NAME-COLLISION FLAG: distinct from the larger Lakewood/Brooklyn rsabstract.com (that Birdeye 14-review profile is NOT this shop) - this is the small Riverside-NJ shop at 309 Lippincott Ave, 6"
+ },
+ {
+  "id": "union-title-company-llc",
+  "firm": "Union Title Company LLC",
+  "dm": "Michael Dineen",
+  "role": "Michael Dineen Â· Principal (DOBI registrant)",
+  "phone": "856-514-2263",
+  "current_email": "",
+  "site": "",
+  "notes": "Founded 1997, Salem Co, residential+commercial. CORROBORATED firm liveness: uniontitlegroup.com + Instagram(active @uniontitle) + FB + LinkedIn co page. DM single-source (DOBI registrant Michael Dineen); alt Meghan Dineen (family shop). The Discover Pennsville Feature Friday is Dec-2024 = stale, dem"
+ },
+ {
+  "id": "century-21-venture-real-estate",
+  "firm": "Century 21 Venture Real Estate",
+  "dm": "Fernando Semiao",
+  "role": "Fernando Semiao Â· Broker / Owner (Principal)",
+  "phone": "(201) 376-7700",
+  "current_email": "",
+  "site": "",
+  "notes": "FLAG: franchise-brand + OVER-SIZE (350 agents/6 counties). Owner-operated merger mid-transition = back-office-ops play, Kenneth's call. Direct 201-376-7700; office 201-460-8000. Bergen. Net-new vs master. Â· Signal: 3-way C21 merger (Semiao+Christel+Gemini) into Century 21 Venture - three sets of fi"
+ },
+ {
+  "id": "signature-realty-nj-llc",
+  "firm": "Signature Realty NJ LLC",
+  "dm": "Michelle Pais",
+  "role": "Michelle Pais Â· Founder & Broker",
+  "phone": "973-921-1111",
+  "current_email": "",
+  "site": "",
+  "notes": "Founder/Broker Michelle Pais; husband Jonathan Steingraber=CEO (ops buyer). Founded 2009 independent. DATED expansion (yr). Union/Essex/Morris. office line. Net-new vs master. Â· Signal: Opened new Summit luxury office = expansion; #1 luxury independent group NJ - high-ticket buyer-rep files = Deal "
+ },
+ {
+  "id": "nj-realty-center",
+  "firm": "NJ Realty Center",
+  "dm": "Mary Ann Sgobba",
+  "role": "Mary Ann Sgobba Â· Broker/Owner",
+  "phone": "(973) 942-2200",
+  "current_email": "",
+  "site": "",
+  "notes": "NJMLS Broker-Owner record (primary). office line. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - Passaic County independent; buyer-rep segment tailwind Â· src: njmls.com agent#41352 Â· BMW fit 4 / signal 2 / reach 4 Â· Totowa, NJ"
+ },
+ {
+  "id": "terrie-oconnor-realtors",
+  "firm": "Terrie O'Connor Realtors",
+  "dm": "Terrie O'Connor",
+  "role": "Terrie O'Connor Â· Founder & Broker/Owner",
+  "phone": "201-934-0600",
+  "current_email": "",
+  "site": "",
+  "notes": "FLAG OVER-SIZE: 420 agents/40 staff/8 offices. Founder-owned, no in-house AI = back-office-ops play, Kenneth's call. Multi-source. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - leading independent N-Jersey/Rockland brokerage since 1991; buyer-rep segment tailwind Â· src: tocr.com "
+ },
+ {
+  "id": "cass-inc-realtors",
+  "firm": "Cass Inc. Realtors",
+  "dm": "Tekeste Ghebremicael",
+  "role": "Tekeste Ghebremicael Â· Broker/Owner & Founder",
+  "phone": "(973) 243-9330",
+  "current_email": "",
+  "site": "",
+  "notes": "Independent Essex shop; founder-broker. Multi-source. office line. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - 20+yr independent Essex (West Orange/Verona/South Orange/Livingston); buyer-rep segment tailwind Â· src: cassrealtors.com + BBB Â· BMW fit 4 / signal 2 / reach 4 Â· Wes"
+ },
+ {
+  "id": "nj-elite-group-realtors-investors",
+  "firm": "NJ Elite Group Realtors & Investors",
+  "dm": "Nicholas 'Nick' Sinopoli",
+  "role": "Nicholas 'Nick' Sinopoli Â· Co-Owner & Investment Director",
+  "phone": "(732) 523-0757",
+  "current_email": "",
+  "site": "",
+  "notes": "Co-owner Sinopoli. Investor clientele=good wedge fit. Multi-source. Monmouth NOT in master. office line. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - investor-focused Monmouth brokerage; investor/multifamily clientele = rent-control segment tailwind Â· src: njelitegroup.com + BBB"
+ },
+ {
+  "id": "sackman-realty",
+  "firm": "Sackman Realty",
+  "dm": "Morgan Sackman",
+  "role": "Morgan Sackman Â· Owner",
+  "phone": "(732) 798-8188",
+  "current_email": "",
+  "site": "",
+  "notes": "Owner Morgan Sackman; Patrick Crean=BoR (name-collision resolved to owner). office line. Monmouth. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - full-service Monmouth (Asbury Park/Keansburg) independent; buyer-rep segment tailwind Â· src: sackmanrealty.com + LoopNet Â· BMW fit 4 /"
+ },
+ {
+  "id": "shire-realty",
+  "firm": "Shire Realty",
+  "dm": "Paul Amato",
+  "role": "Paul Amato Â· Broker of Record / Owner",
+  "phone": "(732) 528-6560",
+  "current_email": "",
+  "site": "",
+  "notes": "Owner Paul Amato; 18 agents + Director of Marketing (ops buyer). Jersey Shore=NOT in master. office line. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - 40+yr Jersey Shore independent w/ Director of Marketing on staff (ops bench); buyer-rep segment tailwind Â· src: shirerealtors.co"
+ },
+ {
+  "id": "barefoot-real-estate",
+  "firm": "Barefoot Real Estate",
+  "dm": "Kim Surowicz",
+  "role": "Kim Surowicz Â· Owner / Broker",
+  "phone": "732-475-6691",
+  "current_email": "",
+  "site": "",
+  "notes": "Owner Kim Surowicz (a.k.a. Kimberly A. Allen in MLS - flagged). Multi-source. Ocean County=NOT in master. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - Jersey Shore beach sales+rentals; rental-heavy shore book; buyer-rep + rental segment tailwind Â· src: barefootrealestatenj.com +"
+ },
+ {
+  "id": "ginnel-real-estate",
+  "firm": "Ginnel Real Estate",
+  "dm": "Dan Ginnel",
+  "role": "Dan Ginnel Â· Principal & Broker",
+  "phone": "(914) 234-9234",
+  "current_email": "",
+  "site": "",
+  "notes": "4 Â· Signal: name-only (no signal) - #1 selling office N. Westchester since 1951 (3-gen family-owned; buyer-rep segment tailwind) Â· BMW fit 0 / signal 4 / reach 2 Â· Bedford Hills, NY"
+ },
+ {
+  "id": "ragette-real-estate",
+  "firm": "Ragette Real Estate",
+  "dm": "Ralph Ragette Jr.",
+  "role": "Ralph Ragette Jr. Â· President / 5th-Gen Owner",
+  "phone": "(914) 358-0027",
+  "current_email": "",
+  "site": "",
+  "notes": "4 Â· Signal: name-only (no signal) - Westchester's oldest family-owned firm (since 1885 (5 gens); buyer-rep segment tailwind) Â· BMW fit 0 / signal 4 / reach 2 Â· Scarsdale, NY"
+ },
+ {
+  "id": "home-sweet-home-properties-inc",
+  "firm": "Home Sweet Home Properties Inc.",
+  "dm": "Theresa Bruno",
+  "role": "Theresa Bruno Â· Owner / Principal Broker",
+  "phone": "(914) 350-2168",
+  "current_email": "",
+  "site": "",
+  "notes": "Owner Theresa Bruno; direct 914-350-2168 (main 914-777-5900). Multi-source. Westchester=NOT in master. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - independent Westchester (New Rochelle/Mamaroneck/Yonkers) since 2004; buyer-rep segment tailwind Â· src: hshprop.com + OneKey MLS + "
+ },
+ {
+  "id": "damico-group-real-estate",
+  "firm": "Damico Group Real Estate",
+  "dm": "Daniel D'Amico",
+  "role": "Daniel D'Amico Â· Broker/Owner & Founder",
+  "phone": "347-773-2900",
+  "current_email": "",
+  "site": "",
+  "notes": "Founder Daniel D'Amico; 347-773-2900=mobile-style direct on firm site. single-source on site. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - Yonkers/Westchester independent; buyer-rep segment tailwind Â· src: thedamicogroup.com Â· BMW fit 4 / signal 2 / reach 4 Â· Yonkers, NY | ema"
+ },
+ {
+  "id": "corcoran-legends-realty",
+  "firm": "Corcoran Legends Realty",
+  "dm": "Phyllis Lerner",
+  "role": "Phyllis Lerner Â· Co-Owner / Licensed Broker",
+  "phone": "914-438-7556",
+  "current_email": "",
+  "site": "",
+  "notes": "Corcoran-affiliated but owner-operated; charter co-owners Lerner/Stroub/Aloia/Friedner. Lerner direct 914-438-7556. Westchester=NOT in master. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - Lower-Hudson Westchester firm (Tarrytown/Sleepy Hollow/Briarcliff/Irvington/Bronxville); buy"
+ },
+ {
+  "id": "prereal-prendamano-real-estate",
+  "firm": "PreReal - Prendamano Real Estate",
+  "dm": "James Prendamano",
+  "role": "James Prendamano Â· Owner / Broker / CEO",
+  "phone": "718-200-7799",
+  "current_email": "",
+  "site": "",
+  "notes": "Owner/CEO James Prendamano (runs a CRE podcast/marketing engine = AI-receptive). office line. SI=virgin. NAME-ONLY. Net-new vs master. Â· Signal: name-only (no signal) - marketing-forward SI brokerage (content/tech-heavy = warm AI buyer); FARE Act segment tailwind Â· src: prereal.com Â· BMW fit 4 / "
+ }
+]

@@ -621,17 +621,24 @@
       "name": "Real Estate Fund (working name)",
       "one_liner": "Invest in real estate properties through a fund we fundraise for",
       "owner": "forge",
-      "stage": "idea",
+      "stage": "parked",
       "home": [
         "os/forge/ventures/re-fund/"
       ],
       "status": {
         "date": "2026-11-11",
-        "fact": "Logged from Kenneth's /greenlight ask. Kenneth + one friend (both college students); accredited angels or institutions; $5-10MM first raise, no fixed amount; emerging or fast-growth RE markets, property type undecided. Nothing built, no research run, nothing contacted, $0. Pitch final; council held on the RAM guard.",
-        "source": "Kenneth, /greenlight; os/forge/ventures/re-fund/council/2026-11-11/PITCH.md"
+        "fact": "Logged from Kenneth's /greenlight ask. Kenneth + one friend (both college students); accredited angels or institutions; $5-10MM first raise, no fixed amount; emerging or fast-growth RE markets, property type undecided. Pitch Council KILL 0-7 (all HIGH), parked. A chair-built prototype (LP soft-circle page) and a fact pack exist; nothing contacted, $0, no raise started. Reopens only on a new fact: a named experienced co-GP, investment committee or anchor LP agrees in writing, or at least $250k of written non-binding indications from at least 4 accredited non-family investors who already know the founders, after a securities-counsel check, against a one-page term sheet naming one property type, one market and fee/carry. Adjacent: propsignal (distressed-property signals; two seats named it as a possible edge, not judged).",
+        "source": "Kenneth, /greenlight; os/forge/ventures/re-fund/council/2026-11-11/VERDICT.md"
       },
       "kill_check": null,
-      "council": null
+      "council": {
+        "date": "2026-11-11",
+        "verdict": "KILL",
+        "tally": "0-7",
+        "rounds": 1,
+        "run": "os/forge/ventures/re-fund/council/2026-11-11"
+      },
+      "parked_reason": "Pitch Council KILL 0-7 on 2026-11-11"
     },
     {
       "id": "ai-skills-college",

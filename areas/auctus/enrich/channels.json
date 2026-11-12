@@ -4482,6 +4482,108 @@
       "channels": {},
       "last_run": "2026-11-11",
       "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "nest-seekers-international": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "eddies@nestseekers.com",
+          "confidence": "verified",
+          "method": "printed on his agent profile page (Founder, CEO)",
+          "sources": [
+            "https://www.nestseekers.com/agent/eddie-shapiro/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "the-pinto-group-compass": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "eric.leventhal@compass.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto on his agent profile, decoded from page source",
+          "sources": [
+            "https://thepintorealestategroup.com/agents/eric-leventhal"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "jc-brokerage-sutherlin-group-compass": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "diana@sutherlingroup.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto in contact block of Sutherlin Group homepage, decoded from source",
+          "sources": [
+            "https://sutherlingroup.com/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "heritage-financial-corporation": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "tina@getheritageloans.com",
+          "confidence": "verified",
+          "method": "mailto in her team-page contact section",
+          "sources": [
+            "https://www.getheritageloans.com/team"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "counsellors-title-agency": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "ralph@counsellorstitle.com",
+          "confidence": "verified",
+          "method": "printed under his name, Ralph Aponte President & Founder, on agents page",
+          "sources": [
+            "https://counsellorstitle.net/agents"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "crosscountry-mortgage-hoboken": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "daniell@ccm.com",
+          "confidence": "verified",
+          "method": "emailAddress in branch page loan-officer data for Daniel Lemeshev, SVP Mortgage Lending Hoboken",
+          "sources": [
+            "https://crosscountrymortgage.com/hoboken-nj-3413/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
     }
   }
 }

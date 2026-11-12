@@ -113,11 +113,19 @@ const crawler = new CheerioCrawler({
   failedRequestHandler({ request }, err) {
     emit({ type: 'fail', lead_id: request.userData.lead_id, url: request.url, error: String(err && err.message || err).slice(0, 160) });
   },
-}, new Configuration({ persistStorage: false, memoryMbytes: 800 }));
+}, new Configuration({ persistStorage: false, memoryMbytes: Number(process.env.MEM_MB || 800) }));
 
 const start = [];
 for (const s of seeds) {
-  for (const r of s.roots) {
+  // REFETCH mode: a seed may carry `pages` (exact URLs an earlier pass already read). They start at
+  // depth 2, so nothing new is enqueued; used to re-read pages after an extractor fix.
+  for (const p of s.pages || []) {
+    let u;
+    try { u = new URL(p); } catch { emit({ type: 'fail', lead_id: s.lead_id, url: p, error: 'invalid page url' }); continue; }
+    if (!/^https?:$/.test(u.protocol)) continue;
+    start.push({ url: u.href, uniqueKey: s.lead_id + '|' + u.href, userData: { lead_id: s.lead_id, depth: 2 } });
+  }
+  for (const r of s.roots || []) {
     try { new URL(r); } catch { emit({ type: 'fail', lead_id: s.lead_id, url: r, error: 'invalid seed url' }); continue; }
     if (!/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,24}\/?$/i.test(r)) { emit({ type: 'fail', lead_id: s.lead_id, url: r, error: 'invalid seed url' }); continue; }
     start.push({ url: r, uniqueKey: s.lead_id + '|' + r, userData: { lead_id: s.lead_id, depth: 0 } });
