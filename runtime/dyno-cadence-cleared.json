@@ -1,15 +1,15 @@
 [
  {
-  "id": "windheim-plumbing-heating-co-econo-rooter",
-  "title": "Windheim Plumbing & Heating Co. (Econo-Rooter)",
-  "subtitle": "Fred T. Windheim III \u00b7 Owner, 3rd generation (inferred); qualifying Master Plumber + Master HVACR",
+  "id": "chasan-lamparello-mallon-cappuzzo",
+  "title": "Chasan Lamparello Mallon & Cappuzzo",
+  "subtitle": "Ralph J. Lamparello \u00b7 Co-Managing Partner",
   "stage": "sourced",
-  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "source": "bmw:2026-11-12-njny-10mm-hudson",
   "qual": {
-   "fit": 34,
+   "fit": 40,
    "intent": 0,
-   "score": 34,
-   "band": "cold",
+   "score": 40,
+   "band": "warm",
    "checklist": {
     "budget": false,
     "authority": true,
@@ -19,10 +19,10 @@
    "disqualified": false,
    "reason": ""
   },
-  "notes": "Essex County, 420 Franklin Ave. DM confirmed by license link: the site prints 'Master Plumber Licenses #143 & #10985'. NJ DCA: #143 = FRED T WINDHEIM (Deceased), #10985 = FRED T WINDHEIM III, Master Plumber 36BI01098500 plus Master HVACR 19HC00416900, Active, Nutley. That is the third generation the site claims. Family firm since 1911. The apprenticeship listing gives wph1911@yahoo.com for Fred (personal-looking; use the info@ address for cold email). In band: TRACK A, a wireline owner-reach row. It's open Saturday, so dial Sat 11-07 8-9 ET. \u00b7 Signal: Careers page live on 2026-11-04: 'currently searching for an experienced plumber for an immediate start.' Registered apprenticeship sponsor. Hours Mon-Fri 8-6 and Sat 8-4:30, so every call after 6 weekdays and all day Sunday hits a closed office. (2026-11-04) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 Nutley, NJ",
+  "notes": "Hudson County law firm since 1957 (governmental, education, civil defense, employment, land use), 300 Lighting Way Suite 200 Secaucus; main 201-348-6000. Direct line and email both printed on Lamparello's own bio page: https://www.chasanlaw.com/professional/ralph-lamparello/ . Co-MP Robert A. Cappuzzo, direct 201-809-6022, rcappuzzo@chasanlaw.com (printed on his bio). Sources: https://www.chasanlaw.com/professional/ralph-lamparello/ ; https://www.chasanlaw.com/professionals/Robert_Cappuzzo/ \u00b7 Signal: Robert A. Cappuzzo named co-managing partner (leadership change) (2025-10) \u00b7 src: https://www.chasanlaw.com/professionals/Robert_Cappuzzo/ \u00b7 BMW fit 4 / signal 3 / reach 5 \u00b7 Secaucus, NJ \u00b7 SIGNAL CHECK 2026-11-12 (STRONG): Robert A. Cappuzzo named co-managing partner (leadership change, Oct 2025) (2025-10) \u00b7 src: https://www.chasanlaw.com/professionals/Robert_Cappuzzo/",
   "channels": {
-   "email": "info@windheimplumbing.com",
-   "phone": "(973) 667-6886"
+   "email": "rlamparello@chasanlaw.com",
+   "phone": "201-809-6001"
   },
   "verdicts": {
    "email": "OK",
@@ -37,29 +37,29 @@
   ]
  },
  {
-  "id": "nextstopny-next-stop-ny",
-  "title": "NextStopNY (NEXT STOP NY)",
-  "subtitle": "Craig Roth \u00b7 Founder / Principal (DOS broker of record)",
+  "id": "peckar-abramson",
+  "title": "Peckar & Abramson",
+  "subtitle": "Steven M. Charney \u00b7 Chair",
   "stage": "sourced",
-  "source": "bmw:2026-11-02-njny-real-estate",
+  "source": "bmw:2026-11-12-njny-10mm-core",
   "qual": {
-   "fit": 34,
+   "fit": 40,
    "intent": 0,
-   "score": 34,
-   "band": "cold",
+   "score": 40,
+   "band": "warm",
    "checklist": {
     "budget": false,
     "authority": true,
     "need": true,
-    "timeline": false
+    "timeline": true
    },
    "disqualified": false,
    "reason": ""
   },
-  "notes": "SOFT signal (founder volume profile + agent recruiting, not an ops hire). Residential co-op/condo sales+rentals since 2004, REBNY member, no franchise. Corroboration: NY DOS + nextstopny.com contact page + CityRealty brokerage page + StreetEasy license 49RO1064284 (via search snippet). Signal is soft (podcast/volume + agent recruiting, not an ops hire). Email is the firm's generic inbox. LinkedIn not found. Email: GENERIC firm inbox, not the DM personal address. \u00b7 Signal: Founder profiled on Talking Manhattan podcast as closing 150+ deals/yr; firm careers page recruiting 'fastest growing' with two storefront offices (Midtown East, UES) (2026-04-09) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 New York, NY",
+  "notes": "National construction law firm HQ 70 Grand Ave River Edge. Phone = River Edge office P line printed on his bio (also NY office 212-382-0909). Email: mailto on his bio page and in his vCard. NJ Co-Managing Partner: Levi W. Barrett; NY Co-Managing Partner: Gregory H. Chertoff. Liveness: site news dated Nov 9 2026. Sources: https://www.pecklaw.com/attorney/steve-charney/ ; https://www.pecklaw.com/about/ ; https://www.pecklaw.com/wp-content/uploads/2016/10/Steven-M.-Charney.vcf \u00b7 BMW fit 4 / signal 0 / reach 4 \u00b7 River Edge, NJ \u00b7 SIGNAL CHECK 2026-11-12 (STRONG): Opened a Denver office to expand national trial capabilities (announced Nov 5, 2026) (2026-11-05) \u00b7 src: https://www.pecklaw.com/news/",
   "channels": {
-   "email": "LetsMeet@NextStopNY.com",
-   "phone": "212-319-1668"
+   "email": "scharney@pecklaw.com",
+   "phone": "201-343-3434"
   },
   "verdicts": {
    "email": "OK",
@@ -74,16 +74,16 @@
   ]
  },
  {
-  "id": "silversons-realty-llc",
-  "title": "Silversons Realty LLC",
-  "subtitle": "Michele Silverman Bedell \u00b7 Broker / Owner",
+  "id": "wilentz-goldman-spitzer",
+  "title": "Wilentz, Goldman & Spitzer",
+  "subtitle": "Angelo J. Cifaldi \u00b7 President and Managing Director",
   "stage": "sourced",
-  "source": "bmw:2026-11-02-njny-real-estate",
+  "source": "bmw:2026-11-12-njny-10mm-core",
   "qual": {
-   "fit": 34,
+   "fit": 40,
    "intent": 0,
-   "score": 34,
-   "band": "cold",
+   "score": 40,
+   "band": "warm",
    "checklist": {
     "budget": false,
     "authority": true,
@@ -93,10 +93,10 @@
    "disqualified": false,
    "reason": ""
   },
-  "notes": "Independent since 2005, Scarsdale. Corroboration: NY DOS roster (broker of record) + silversons.com/agents (title BROKER OWNER, email, direct phone published 2026-11-02) + Homes.com/LoopNet profile. No franchise marks on site. Firm main (914) 725-9344. No dated signal found; Scarsdale/Westchester rental-registry search found nothing for Scarsdale (Croton-on-Hudson only). Careers page exists but no postings. LinkedIn /in/ not identity-matched. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 4 \u00b7 Scarsdale, NY",
+  "notes": "Century-old NJ firm (HQ 90 Woodbridge Center Dr). Elected President & Managing Director 2022 per firm history page. Direct T: line and mailto both printed on his bio. Liveness: events listed for Nov 19 2026. Sources: https://www.wilentz.com/professionals/angelo-j-cifaldi ; https://www.wilentz.com/about/history \u00b7 BMW fit 4 / signal 0 / reach 5 \u00b7 Woodbridge, NJ \u00b7 SIGNAL CHECK 2026-11-12 (STRONG): Renewed Woodbridge HQ lease through 2042 with a full interior redesign (Feb 26, 2026); steady 2026 lateral hires (2026-02-26) \u00b7 src: https://www.wilentz.com/about/news/firm/2026-02-26-wilentz-goldman-spitzer-pa-affirms-commitment-to-woodbridge-with-new-lease",
   "channels": {
-   "email": "michele@silversons.com",
-   "phone": "(914) 906-4376"
+   "email": "acifaldi@wilentz.com",
+   "phone": "732-855-6096"
   },
   "verdicts": {
    "email": "OK",
@@ -111,29 +111,66 @@
   ]
  },
  {
-  "id": "homes-by-mara-realty",
-  "title": "Homes By Mara Realty",
-  "subtitle": "Mara Navaretta \u00b7 Broker/Owner (Founder)",
+  "id": "seward-kissel",
+  "title": "Seward & Kissel",
+  "subtitle": "Daniel Bresler \u00b7 Managing Partner",
   "stage": "sourced",
-  "source": "bmw:2026-11-02-njny-real-estate",
+  "source": "bmw:2026-11-12-njny-10mm-core",
   "qual": {
-   "fit": 32,
+   "fit": 42,
    "intent": 0,
-   "score": 32,
+   "score": 42,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "Investment-management and capital-markets firm, One Battery Park Plaza (main 212-574-1200). Direct line and email printed on his bio; named to 2026 Lawdragon 100 Managing Partners. Liveness: news Nov 10 2026. Sources: https://www.sewkis.com/people/daniel-bresler/ ; https://www.sewkis.com/about-us/ \u00b7 BMW fit 4 / signal 0 / reach 5 \u00b7 New York, NY \u00b7 SIGNAL CHECK 2026-11-12 (STRONG): 2026 hiring wave: 10th lawyer from McDermott Will & Schulte (Apr 28, 2026), new maritime finance co-heads (Feb-Mar 2026), new Financial Institution Risk Management practice (2026-04-28) \u00b7 src: https://www.sewkis.com/news/seward-kissel-adds-clara-zylberg-as-special-counsel-marking-10th-hire-from-mcdermott-will-schulte/",
+  "channels": {
+   "email": "bresler@sewkis.com",
+   "phone": "212-574-1203"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "absent",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ },
+ {
+  "id": "morrison-cohen",
+  "title": "Morrison Cohen",
+  "subtitle": "Steven M. Cooperman \u00b7 Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-11-12-njny-10mm-core",
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
    "band": "cold",
    "checklist": {
     "budget": false,
     "authority": true,
     "need": true,
-    "timeline": false
+    "timeline": true
    },
    "disqualified": false,
    "reason": ""
   },
-  "notes": "DOS broker of record Navaretta Mara D; firm site homesbymara.com names Mara Navaretta founder (est. 2010) + OneKey MLS profile. Independent boutique; shares office with law firm Navaretta & Howard. Latest agent-welcome press found is undated Patch items (Lara Raifman, Linda Li) and 2022 LI Press; nothing dated 2026. One unverified negative Birdeye review. Email: Address published (obfuscated) on homesbymara.com. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Syosset, NY",
+  "notes": "Firm management page prints his direct line and email. Ops seat: Jenni Eastman COO 212.735.8871. Office 909 Third Ave (main 212-735-8600). Liveness: (c) 2026 site, sitemap lastmod 2025-01-21. Source: https://www.morrisoncohen.com/leadership-team \u00b7 BMW fit 3 / signal 0 / reach 5 \u00b7 New York, NY \u00b7 SIGNAL CHECK 2026-11-12 (STRONG): Launched an Independent Sponsors practice group (Feb 2, 2026); Government Strategies practice's Q1-2026 revenue matched its full 2025 (firm's claim); two new partners Jan 2026 (2026-02-02) \u00b7 src: https://www.morrisoncohen.com/insights/morrison-cohen-launches-independent-sponsors-practice-group",
   "channels": {
-   "email": "mara@homesbymara.com",
-   "phone": "516-364-2500"
+   "email": "scooperman@morrisoncohen.com",
+   "phone": "212-735-8876"
   },
   "verdicts": {
    "email": "OK",

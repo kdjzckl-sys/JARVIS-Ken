@@ -2490,3 +2490,39 @@ Ongoing ambiguities carried forward (not new):
 - 2026-11-12 11:11 | [Context from JARVIS/wiki/raw/agents/rolls/2026-11-08-auctus-rollup.md]
 ---
 agen | slug: context-from-jarviswikirawagentsrolls2026-11-08
+
+---
+## 2026-11-12 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 8 deals with explicit `next_touch` passed, ranked by stage value × days overdue (cap 10). Thresholds: Proposal/Meeting >1d past next_touch; Contacted >1d past next_touch.
+
+Proposal tier (next_touch was 2026-11-07, 5d overdue each):
+1. **Stanton Company REALTORS** (proposal, 5d) — Trial UNSIGNED. 10-free-leads pilot offered verbally (Kenneth 11-01); fee range $3k–$10k/mo not settled; nothing in writing. Advanceable today: call 917-536-8257, run the trial, get scope in writing. Only advanceable proposal in pipeline.
+2. **Unnamed Commercial Lending Client** (proposal, 5d) — BLOCKED: no company name, authority blank. Kenneth must provide name + contact. $35–50k/mo scope heard verbally 11-01. Hardware block before contract.
+3. **Conroy** (proposal, 5d) — BLOCKED: no company name, no DM, hardware gap unresolved. 50k leads/mo scope; deposit/month-1 required before signing.
+4. **Sawyer Smith (Corcoran)** (proposal, 5d) — BLOCKED: no company name. Same 10-free-leads pilot offered verbally 11-01.
+
+Contacted tier (ranked by days overdue × fit):
+5. **Librett Real Estate Group** (contacted, 65d, fit 50) — Steve Librett 914-636-6100. Keel Phase-0 angle. DM confirmed triple-corroborated since 2026-11-10; dial is unblocked.
+6. **Ed Ryan Real Estate Group** (contacted, 51d, fit 44/intent 45, score 89) — 631-647-4100. Navigate to signing DM (Paige Ryan is entry point only).
+7. **Carollo Management** (contacted, 27d) — Anthony Carollo 718-366-6636. HPD lapse opener; compliance risk angle.
+8. **TKR Property Services, Inc.** (contacted, 20d) — Howard Mandel (718) 788-7900. MDL s.325 angle; email sent 10-19 (howard@tkrmgmt.com) unreplied.
+
+**Stale callback tier** (70–76d overdue, 6+ consecutive sweeps unchanged — decide, do not carry as call items):
+Blue Wolf Capital Partners (76d), Stone-Goff Partners (76d — NOTE: cruise draft promoted today with 2026-05 signal; email now viable), Atlantic Westchester Inc. (76d), The Agency Rutherford (74d), O'Neill Logistics (73d), MidCap Advisors LLC (73d), CSG Partners LLC (72d), Levitt-Fuirst Associates (72d), Thalle Industries (72d), Clarion Capital Partners (71d), Tompkins Excavating Corp. (71d), Murphy Brothers Contracting (71d), Thompson & Bender (70d), Garnett Station Partners (70d), A Neumann & Associates (70d) — 15 deals, all intent=0 on record. Recommendation: log terminal outcome or action the email channel (Stone-Goff has a live draft).
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Meeting >3d = stale; Contacted >7d = stale (a Contacted lead going quiet for 7d is early-stale; a Proposal going quiet for 3d is stale given higher stage value). Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (5):** All 5 are stale. Stanton, Conroy, Sawyer Smith, Unnamed Commercial Lender — 5d past next_touch. Brown Harris Stevens NJ - Hoboken — stage ambiguous (6th consecutive sweep; log 2026-11-06 net = meeting then pushed back to proposal; last real contact 2026-08-20, 83d stale).
+- **Meeting (1):** EFK Group — board shows stage=meeting but log 2026-11-06 fragment "stage-change,lost,meeting...via /pipeline board · disqualified." Data cleanup overdue (6th sweep noting this). Board inflated by 1 until deals.json updated.
+- **Contacted (251):** Entire active pool stale >7d. No next_touch set on the majority. Top by recency + fit: Librett (65d, fit 50), Ed Ryan (51d, fit 44/intent 45), Carollo (27d), TKR (20d).
+
+**Signal changes (since 2026-11-11 sweep):**
+
+1. **Stone-Goff Partners** (contacted; in stale-callback tier) — fragment (log 2026-11-12): "strong signal found by web search (2026-05); draft rewritten signal-first and moved back to Drafts." Stone-Goff has been in the stale-callback (76d, intent=0) tier since the 08-28 wave. Today's log shows cruise found a dated signal and promoted the draft — email channel is now live for this deal. Recommend Kenneth review and decide: approve the email or formally log terminal.
+
+2. **Team Car Wash Holdings LLC** (stage moved sourced→contacted today) — fragment (log 2026-11-12): "2x called no response voicemail, 11/12/2026." First dial attempt logged; no contact yet. Phone is flagship store line (732) 624-9090 — ask for Tom Fuller by name, it will be answered by a shift lead. No DM LinkedIn confirmed (three Thomas Fullers, collision unresolved).
+
+Ongoing ambiguities carried forward (not new):
+- **EFK Group**: log 2026-11-06 "stage-change,lost,meeting" vs deals.json stage=meeting. Board inflated by 1. 6th sweep; needs manual deals.json correction.
+- **Brown Harris Stevens NJ - Hoboken**: conflicting log entries 2026-11-06. Net stage unknown; 83d since real contact (2026-08-20). Call Richard Woodhold 551-655-4130 to confirm pulse or log terminal.
