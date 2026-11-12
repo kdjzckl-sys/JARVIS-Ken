@@ -199,3 +199,13 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - No invented stats or case studies.
   - All 62 SHU drafts were rewritten this way: os/auctus/outbound/2026-11-12-value-rewrite/value_rewrite.py (VALUE + LEAD maps); old_subject/old_body are kept in its signal-update.json for rollback. 62/62 pass human_voice.
 - 2026-11-12: $10MM+ wave 2 switched to SIGNAL-FIRST sourcing: news event first, then size check, then the named person as DM. None of the 6 bmw reserves had a strong signal, and their DM/phone data was never on disk. Five candidates are verified but NOT yet ingested: Kuiken, Einhorn Barbarito, Everflow, ExtensisHR and Vitaquest. State and next steps: os/auctus/2026-11-12-wave2-signal-first.md.
+- 2026-11-12: Read-test of the 62 drafts is in os/auctus/outbound/2026-11-12-value-rewrite/READ-TEST.md.
+  - SHU Outlook has NO Auctus cold-email send history (0 matches on 311 pipeline addresses), so there's nothing to backtest against.
+  - Baseline: cold email 0 calls from 66; LinkedIn threads Kenneth opened 89/213.
+  - Findings (fixes NOT applied, waiting on Kenneth):
+    - 5 drafts where the value line doesn't fit the person it goes to: North Star, Archer & Greiner, Kislak, E.F. Hutton, Chasan.
+    - 4 risky subjects: the 3 lapsed-HPD ones and Lanzo's voicemail one.
+    - 5 weak subjects.
+    - The stiff, repeated "that is the work we hand to AI".
+    - The 20-minute-call ask: proposed an A/B against "want me to send the list?".
+- 2026-11-12: KENNETH: a new Outlook signature for Auctus work. Created "Auctus" (%APPDATA%/Microsoft/Signatures/Auctus.htm + .txt), text-only with a navy #0B3D91 rule. It's NOT the account default, because the SHU account also carries school mail; insert it via Insert > Signature > Auctus. The same block was put into the 62 plain-text drafts' footer (signature_apply.ps1); address and unsubscribe kept. No phone number, since none is on file. Future drafts should use this footer.
