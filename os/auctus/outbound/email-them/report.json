@@ -1,13 +1,20 @@
 [
  {
-  "id": "monarch-title-agency-inc",
-  "title": "Monarch Title Agency Inc",
-  "instruction": "Call at a later time or email her",
-  "key": "monarch-title-agency-inc:c946b88955",
+  "id": "fortune-title-agency",
+  "title": "Fortune Title Agency",
+  "instruction": "11/12: Left voicemail, follow-up tomorrow or email her",
+  "key": "fortune-title-agency:0516f3e049",
   "considered": [
-   "firstname@monarchtitlenj.com"
+   "nicole@fortunetitle.com"
   ],
-  "status": "NO ADDRESS: only a template on file. Not guessed."
+  "to": "nicole@fortunetitle.com",
+  "why": "deal's channels.email; decision-maker's own address",
+  "subject": "Following up on my voicemail",
+  "voice": "ok",
+  "flags": [
+   "generic value line (no LINE entry): read before sending"
+  ],
+  "status": "DRAFT"
  },
  {
   "id": "team-francesco-christies-international-real-estate-group-hob",
@@ -54,26 +61,6 @@
   "voice": "ok",
   "flags": [],
   "status": "DRAFT"
- },
- {
-  "id": "christina-gibbons-group",
-  "title": "Christina Gibbons Group",
-  "instruction": "call another time or email them",
-  "key": "christina-gibbons-group:01ef29bec8",
-  "considered": [
-   "firstname@christinagibbonsgroup.com"
-  ],
-  "status": "NO ADDRESS: only a template on file. Not guessed."
- },
- {
-  "id": "henry-j-austin-health-center",
-  "title": "Henry J. Austin Health Center",
-  "instruction": "10/19-Email them",
-  "key": "henry-j-austin-health-center:7a45ef8be4",
-  "considered": [
-   "first.last@henryjaustin.org"
-  ],
-  "status": "NO ADDRESS: only a template on file. Not guessed."
  },
  {
   "id": "zona-properties",

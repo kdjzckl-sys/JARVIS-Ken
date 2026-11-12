@@ -160,19 +160,25 @@ def site_lookup(deal: dict) -> tuple[str, str]:
     return "", f"site read, no named address found ({res.get('pages', 0)} pages)"
 
 
-def when(seg: str) -> str:
+def note_date(seg: str) -> dt.date | None:
+    """The date written on the call note ("11/10:", "9/8/2026-"), if any."""
     m = re.search(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b", seg)
     if not m:
-        return ""
+        return None
     mo, d = int(m.group(1)), int(m.group(2))
     y = int(m.group(3)) if m.group(3) else TODAY.year
     y = y + 2000 if y < 100 else y
     try:
         day = dt.date(y, mo, d)
     except ValueError:
+        return None
+    return day.replace(year=day.year - 1) if day > TODAY else day
+
+
+def when(seg: str) -> str:
+    day = note_date(seg)
+    if not day:
         return ""
-    if day > TODAY:
-        day = day.replace(year=day.year - 1)
     n = (TODAY - day).days
     if n == 0:
         return " earlier today"
@@ -183,22 +189,42 @@ def when(seg: str) -> str:
     return " in " + day.strftime("%B")
 
 
+VOICEMAIL = re.compile(r"voicemail|left (?:a )?(?:vm|message)|\bl?vm\b", re.I)
+
+
 def call_line(seg: str) -> str:
+    """What happened on the call, claiming only what the note says. "Was told" needs a person in the note."""
     w = when(seg)
     gk = re.search(r"\bspoke (?:to|with) ([A-Z][a-z]+)|\b([A-Z][a-z]+)[- ]gk\b", seg)
     if gk:
         return f"I spoke with {gk.group(1) or gk.group(2)} when I called{w} and was told to reach you by email."
+    if VOICEMAIL.search(seg):
+        return f"I left you a voicemail{w} and wanted to follow up here."
     if re.search(r"in a meeting", seg, re.I):
         return f"I called{w} while you were in a meeting, so I'm following up here."
     if re.search(r"\bpto\b|out of (the )?office|vacation", seg, re.I):
-        return f"I called{w} while you were out of the office and was told email was the best way to reach you."
-    if re.search(r"website", seg, re.I):
-        return f"I called{w} and was pointed to this address, so I'm following up here."
-    return f"I called the office{w} and was told email was the best way to reach you."
+        return f"I called{w} while you were out of the office, so I'm following up here."
+    if re.search(r"\b(said|told|asked)\b", seg, re.I):
+        return f"I called{w} and was told email was the best way to reach you."
+    return f"I called the office{w} and wanted to follow up by email."
+
+
+def greet_name(subtitle: str, to: str) -> str:
+    """First name to greet. A subtitle can carry two people ("Nick Timpanaro; Nicole Timpanaro"): greet
+    the one whose name is in the address, else the first listed."""
+    head = re.split(r"\s*[·|,]\s*", subtitle or "")[0]
+    people = [p.strip() for p in re.split(r";|\s+&\s+|\s+and\s+", head) if p.strip()]
+    local = to.split("@")[0].lower()
+    for p in people:
+        first = (re.split(r"[^A-Za-z]+", p) or [""])[0]
+        if first and len(first) >= 3 and any(n in local for n in [first.lower()] + NICK.get(first.lower(), [])):
+            return first
+    return (re.split(r"[^A-Za-z]+", people[0]) or [""])[0] if people else ""
 
 
 def compose(deal: dict, seg: str, to: str) -> tuple[str, str, list]:
-    first, toks = dm_names(deal.get("subtitle", ""))
+    _, toks = dm_names(deal.get("subtitle", ""))
+    first = greet_name(deal.get("subtitle", ""), to)
     local = to.split("@")[0].lower()
     someone_else = not GENERIC.match(local) and not any(t in local for t in toks)
     hi = "Hi," if someone_else or not first else f"Hi {first},"
@@ -213,7 +239,7 @@ def compose(deal: dict, seg: str, to: str) -> tuple[str, str, list]:
         hay = f"{deal.get('source', '')} {deal.get('title', '')}"
         line = next((v for rx, v in VERTICAL if rx.search(hay)), VERTICAL[-1][1])
         flags.append("generic value line (no LINE entry): read before sending")
-    subj = SUBJECT.get(deal["id"], "Following up on my call")
+    subj = SUBJECT.get(deal["id"]) or ("Following up on my voicemail" if VOICEMAIL.search(seg) else "Following up on my call")
     body = NL.join([hi, "", f"Kenneth Lionel here, founder of Auctus Systems & Ops in Hoboken. {call_line(seg)} {line}",
                     "", f"Do you have 20 minutes Friday or Saturday? If not, any open time is here: {CAL}",
                     "", "Best,", "Kenneth", "", SIG])
@@ -270,7 +296,10 @@ def main() -> int:
         row.update(to=to, why=why, subject=subj, voice=bad or "ok", flags=flags, status="DRAFT")
         report.append(row)
         dm = re.split(r"\s*[·|,]\s*", d.get("subtitle", ""))[0].strip()
-        out.append({"id": d["id"], "title": d["title"], "dm": dm, "key": key, "to": to, "subject": subj, "body": body})
+        # Sent Items after this date = already followed up. Undated note: the last 14 days.
+        since = note_date(seg) or (TODAY - dt.timedelta(days=14))
+        out.append({"id": d["id"], "title": d["title"], "dm": dm, "key": key, "to": to, "since": since.isoformat(),
+                    "subject": subj, "body": body})
     write_ledger(done)
     payload = json.dumps({"built": TODAY.isoformat(), "drafts": out}, indent=1, ensure_ascii=False)
     if only:

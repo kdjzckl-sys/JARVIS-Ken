@@ -20,37 +20,32 @@ if (Test-Path $ledgerPath) {
 }
 $ol = New-Object -ComObject Outlook.Application
 $ns = $ol.GetNamespace('MAPI')
-function Get-Rows($folder, $filter, [switch]$Deep) {
-  # One Table read per folder: the display-To and Categories columns for every item, in a few COM
-  # calls per row. Walking Items -> Recipients -> PropertyAccessor (the old way) made 3+ round trips
-  # per recipient and took minutes on Sent Items, which a save-triggered run can't afford.
-  $rows = New-Object System.Collections.Generic.List[string]
-  $tbl = if ($filter) { $folder.GetTable($filter) } else { $folder.GetTable() }
-  [void]$tbl.Columns.Add('To')
+function Find-Items($folder, $addr, $dm, $sinceDate, [switch]$Deep) {
+  # Outlook does the matching (a DASL filter on the display-To line), so only hits come back over COM.
+  # Reading every item and its recipients one call at a time took minutes on a cold Outlook, which a
+  # save-triggered run can't afford. An item matches on the address, or on the decision-maker's full
+  # name, since Outlook shows a resolved recipient by name. Over-matching only ever skips a draft.
+  $q = @("""urn:schemas:httpmail:displayto"" LIKE '%" + $addr.Replace("'", "''") + "%'")
+  if ($dm -and ($dm.Trim() -split '\s+').Count -ge 2) { $q += ("""urn:schemas:httpmail:displayto"" LIKE '%" + $dm.Trim().Replace("'", "''") + "%'") }
+  $f = '@SQL=(' + ($q -join ' OR ') + ')'
+  if ($sinceDate) { $f += " AND ""urn:schemas:httpmail:date"" >= '$sinceDate'" }
+  $hits = @()
+  $tbl = $folder.GetTable($f)
   [void]$tbl.Columns.Add('Categories')
-  while (-not $tbl.EndOfTable) {
-    $r = $tbl.GetNextRow()
-    $rows.Add(($folder.Name + '|' + [string]$r.Item('Categories') + '|' + ([string]$r.Item('To')).ToLower()))
-  }
-  if ($Deep) { foreach ($f in $folder.Folders) { foreach ($x in (Get-Rows $f $null -Deep)) { $rows.Add($x) } } }
-  return ,$rows
+  while (-not $tbl.EndOfTable) { $r = $tbl.GetNextRow(); $hits += ($folder.Name + ':' + [string]$r.Item('Categories')) }
+  if ($Deep) { foreach ($sub in $folder.Folders) { $hits += @(Find-Items $sub $addr $dm $null -Deep) } }
+  return $hits
 }
-# A sent or drafted item matches when its To line holds the address, or the decision-maker's full name
-# (Outlook shows a resolved recipient by name). Over-matching only ever skips a draft, never doubles one.
-function Find-Rows($rows, $addr, $dm) {
-  $needles = @($addr.ToLower())
-  if ($dm -and ($dm.Trim() -split '\s+').Count -ge 2) { $needles += $dm.Trim().ToLower() }
-  return @($rows | Where-Object { $row = $_; ($needles | Where-Object { $row.Split('|')[2].Contains($_) }).Count -gt 0 })
-}
-$since = (Get-Date).AddDays(-120).ToString('MM/dd/yyyy')
-$sent = Get-Rows ($ns.GetDefaultFolder(5)) "[SentOn] >= '$since'"
-$draftRows = Get-Rows ($ns.GetDefaultFolder(16)) $null -Deep
-Write-Output ("read {0} sent items (120 days) and {1} drafts" -f $sent.Count, $draftRows.Count)
+$sentFolder = $ns.GetDefaultFolder(5)
+$draftFolder = $ns.GetDefaultFolder(16)
 $made = 0
 foreach ($d in $want) {
   $to = $d.to.ToLower()
-  if ((Find-Rows $sent $to $d.dm).Count) { Write-Output "skip (already emailed, Sent Items): $to | $($d.title)"; $ledger[$d.key] = @{ status = 'already-sent'; to = $to; at = (Get-Date -Format s) }; continue }
-  $prior = @(Find-Rows $draftRows $to $d.dm | ForEach-Object { $p = $_.Split('|'); $p[0] + ':' + $p[1] })
+  # Already followed up = an email to them on or after the day of the call note. A cold email sent
+  # before the call doesn't count: the call is what this draft follows up on.
+  $since = ([datetime]::ParseExact([string]$d.since, 'yyyy-MM-dd', $null)).ToString('MM/dd/yyyy')
+  if (@(Find-Items $sentFolder $to $d.dm $since).Count) { Write-Output "skip (already emailed since $($d.since), Sent Items): $to | $($d.title)"; $ledger[$d.key] = @{ status = 'already-sent'; to = $to; at = (Get-Date -Format s) }; continue }
+  $prior = @(Find-Items $draftFolder $to $d.dm $null -Deep)
   if ($prior | Where-Object { $_ -match [regex]::Escape(":$CAT") }) { Write-Output "skip (follow-up draft already exists): $to | $($d.title)"; continue }
   if (-not $Create) { Write-Output ("would draft: $to | $($d.subject)" + $(if ($prior.Count -and $prior[0]) { "  [older draft: $($prior -join ', ')]" } else { '' })); continue }
   $m = $ol.CreateItem(0)
