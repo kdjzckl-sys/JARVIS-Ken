@@ -44490,7 +44490,7 @@
     },
     {
       "id": "unnamed-commercial-capital-lender",
-      "title": "Conroy",
+      "title": "Sawyer Smith (Corcoran)",
       "subtitle": "[DM unknown — no company identified]",
       "stage": "proposal",
       "acv": null,
@@ -44514,7 +44514,7 @@
       },
       "notes": "UNSIGNED. NO DEPOSIT. 50k biz-capital leads/mo discussed at 5-50k/mo (~/usr/bin/bash.70-1.00/lead). Client heard number verbally 2026-11-01. No company name, no DM, no signed agreement. DELIVERY BLOCK: Kenneth 11-01 — cannot deliver on current hardware; do not sign or countersign before compute exists or client puts deposit/month-1 down. Fit=0: cannot score without company identity. Intent=32: client initiated with specific scope and heard a price, but nothing locked. No phone. See os/auctus/2026-11-01-hot-pipeline.md. Log row 2026-11-02.",
       "created": "2026-11-03",
-      "updated": "2026-11-06"
+      "updated": "2026-11-12"
     },
     {
       "id": "mastropiero-plumbing-heating-corp",
@@ -45370,7 +45370,7 @@
     },
     {
       "id": "unnamed-commercial-lending-client-nov2026",
-      "title": "Unnamed Commercial Lending Client",
+      "title": "Conroy (Commerical Lending)",
       "subtitle": "[Company + contact — Kenneth to provide before deal advances]",
       "stage": "proposal",
       "acv": null,
@@ -45394,7 +45394,7 @@
       },
       "notes": "UNNAMED — Kenneth must provide company name + contact before deal can advance (Authority box blank = not advanceable). Quoted: $35-50k/mo for 50,000 business-needs-capital leads/month, sourced from SEC filings + web signals. Client HAS heard the price (Kenneth, 11-01). HIGH-INTENT / PARTIAL-FIT: Authority unknown — time sink risk if not resolved fast. HARD BLOCKER: cannot deliver at this volume on current hardware (Kenneth 11-01). Required before signing: written delivery spec + deposit / month-1 scope to fund compute. No contract without a name. Source: os/auctus/2026-11-01-hot-pipeline.md",
       "created": "2026-11-07",
-      "updated": "2026-11-07"
+      "updated": "2026-11-12"
     },
     {
       "id": "kuehne-company",
@@ -47666,6 +47666,34 @@
         "phone": "212-935-7676"
       },
       "notes": "HQ 667 Madison Ave NY 10065; phone on berensonco.com AND BrokerCheck main office (ACTIVE). Firm site lists no leadership, so DM rests on Reuters (founder) + Mergr (CEO) - aggregator-grade second source. Ops-seat alternate Michael Lewis (CFO/CCO per Mergr only - unconfirmed); Mohammed Ansari listed as President on Mergr - unconfirmed. Mergr direct dials not used (aggregator). Ownership is shifting to the incoming co-leaders - ask who owns ops before pitching. Pitch: CIM / buyer-list / tracker capacity as the tech practice scales. No email/LinkedIn seen -> bosch. · Signal: Raymond James tech and services IB co-heads Brendan Ryan and Jon Steele reported joining as co-leaders with a ~50% stake to build out tech M&A advisory (Reuters, anonymous sources); arrival announced ~Aug 2026 - origination being added ahead of execution capacity (2026-06-16) · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "created": "2026-11-12",
+      "updated": "2026-11-12"
+    },
+    {
+      "id": "sawyer-smith-corcoran",
+      "title": "Sawyer Smith (Corcoran)",
+      "subtitle": "",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "",
+      "next_touch": "",
+      "source": "",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 0,
+        "score": 0,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": false,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "",
       "created": "2026-11-12",
       "updated": "2026-11-12"
     }
