@@ -2,7 +2,11 @@
 
 Kenneth: "I want to research both of my ideas in two workflows launch different research agents with different objectives so we can understand the depth of these vague ideas"
 
-**State:** HELD on the RAM guard. 203-1,042 MB free, commit 85-90%, floor 1,500. ram-floor.py guards Agent, Task AND Workflow. A background wait loop polls `ram-floor.py --check` and fires on 3 clean reads in a row. Nothing has launched yet.
+**State:** HELD on the RAM guard. 203-1,042 MB free, commit 85-90%, floor 1,500. ram-floor.py guards Agent, Task AND Workflow. A background wait loop polls `ram-floor.py --check` and fires on 3 clean reads in a row. Nothing has launched yet. On Kenneth's "try now", the guard refused one Workflow launch at 254 MB (no retry).
+
+**To launch (one call per venture, re-fund first):**
+- `Workflow({scriptPath: "os/forge/research/depth/venture-depth-research.js", args: <JSON in os/forge/research/depth/re-fund.args.json>})`
+- Then the same call with `ai-skills-college.args.json`. Pass args as a JSON object, not a string.
 
 **This does not reopen either venture.** Both are parked on a 0-7 KILL. Reopening needs a new customer fact in a new PITCH.md, and desk research isn't one. The aim is depth: what each vague idea decomposes into, and which decisions only Kenneth can make.
 
