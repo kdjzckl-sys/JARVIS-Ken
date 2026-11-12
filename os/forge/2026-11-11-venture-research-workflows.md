@@ -2,7 +2,7 @@
 
 Kenneth: "I want to research both of my ideas in two workflows launch different research agents with different objectives so we can understand the depth of these vague ideas"
 
-**State:** HELD on the RAM guard. 203-1,042 MB free, commit 85-90%, floor 1,500. ram-floor.py guards Agent, Task AND Workflow. A background wait loop polls `ram-floor.py --check` and fires on 3 clean reads in a row. Nothing has launched yet. On Kenneth's "try now", the guard refused one Workflow launch at 254 MB (no retry).
+**State:** BOTH LAUNCHED. re-fund run wf_f9ed5908-ef5 started at 1,903 MB free; ai-skills-college run wf_fa2e4e2a-d85 started at 1,576 MB. If this thread dies, resume each with `Workflow({scriptPath, resumeFromRunId})`, since completed agents come back cached. Earlier: HELD on the RAM guard. 203-1,042 MB free, commit 85-90%, floor 1,500. ram-floor.py guards Agent, Task AND Workflow. A background wait loop polls `ram-floor.py --check` and fires on 3 clean reads in a row. Nothing has launched yet. On Kenneth's "try now", the guard refused one Workflow launch at 254 MB (no retry).
 
 **To launch (one call per venture, re-fund first):**
 - `Workflow({scriptPath: "os/forge/research/depth/venture-depth-research.js", args: <JSON in os/forge/research/depth/re-fund.args.json>})`

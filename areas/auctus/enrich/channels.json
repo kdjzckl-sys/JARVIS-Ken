@@ -5091,6 +5091,108 @@
         }
       },
       "last_run": "2026-11-11"
+    },
+    "fustcharles-llp": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "tknych@fustcharles.com",
+          "confidence": "verified",
+          "method": "mailto on Thomas M. Knych's own bio page (Partner) on the firm site",
+          "sources": [
+            "https://www.fustcharles.com/who-we-are/our-team/thomas-m-knych-cpa"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "kreinces-rollins-shanker-llc-krs-cpas": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "mrollins@krscpas.com",
+          "confidence": "verified",
+          "method": "'Contact Maria at mrollins@krscpas.com' on her own partner page on the firm site",
+          "sources": [
+            "https://krscpas.com/partners/maria-t-rollins/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "bogle-agency-insurance": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "prbogle@bogleagency.com",
+          "confidence": "verified",
+          "method": "mailto in the firm's own news post; local part = Philip R. Bogle's initials + surname",
+          "sources": [
+            "https://bogleagency.com/bogle_agency_insurance_to_expand/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "frontier-abstract-research-services": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "tosullivan@frontierabstract.com",
+          "confidence": "verified",
+          "method": "EMAIL field in Tim O'Sullivan's vCard hosted on the firm site",
+          "sources": [
+            "https://www.frontierabstract.com/s/Tim-OSullivan.vcf"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "station-cities": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "ben.oconnell@stationcities.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto on Ben O'Connell's own agent page (Director, Operations), decoded",
+          "sources": [
+            "https://stationcities.com/agents/ben-oconnell/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "tag-financial-institutions-group": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "snigro@tagfingroup.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto under 'Steven Nigro MANAGING PARTNER' on his own bio page, decoded",
+          "sources": [
+            "https://www.tagfingroup.com/steven-h-nigro.html"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
     }
   }
 }

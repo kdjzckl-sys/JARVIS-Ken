@@ -436,3 +436,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-11 19:32] clipping ingested (auto): **One Policy for 100 Household Tasks: Our Solution for the 2026 BEHAVIOR Challenge**- [2026-11-11 20:25] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-11-11 20:28] [CLIP-REVIEW] **Forward-Value Discretization: Faster Stochastic Diffusion Sampling Without High-Order Approximation** -- auto-ingest returned no verdict (`SKIPPED — low-signal arXiv abstract; no live thread in Kenneth's wiki to strengthen`), run `/ingest 2026-11-11-forward-value-discretization-faster-stochastic-diffusion-sam` manually
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-11)
+- [2026-11-11 20:33] clipping ingested (auto): **Instrumental Choices: Measuring the Propensity of LLM Agents to Pursue Instrumental Behaviors**

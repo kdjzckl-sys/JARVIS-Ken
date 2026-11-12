@@ -2,7 +2,7 @@
 source_id: 2026-11-11-instrumental-choices-measuring-the-propensity-of-llm-agents
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-11-instrumental-choices-measuring-the-propensity-of-llm-agents.md
 queued: 2026-11-11 20:33:50
-status: pending
+status: ingested
 ---
 
 # Brief: Instrumental Convergence in LLM Agents
