@@ -1,6 +1,6 @@
 # One door per firm: which firms are free for a common-ground contact
 
-OUTCRY, 2026-11-12. PROPOSAL, nothing applied. extro writes the contact files, and Kenneth decides the rule.
+OUTCRY, 2026-11-12. RATIFIED by Kenneth 2026-11-12 ("Adopt the rule"; RBC/SIG/HSBC: "Shared-interest person"). Checker: bin/career/door_release.py. Releases stage via extro-fixes.md. extro writes the contact files, and Kenneth decides the rule.
 
 ## The gap
 

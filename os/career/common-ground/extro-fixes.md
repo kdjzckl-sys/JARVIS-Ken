@@ -6,6 +6,20 @@ dispatch). Mark each item `DONE <date>` in place once applied; never delete an i
 
 ## Open
 
+- **door release 2026-11-12: kaleb-knighten.md** (Morgan Stanley; door adeel-quraish.md conversation logged 2026-10-06 (status active)): clear `blocked_by`, give it the next free `planned_first_touch` slot, and add a dated log line naming the rule. 
+- **door release 2026-11-12: paul-schepel.md** (BBVA Securities; door alejandro-cuadrado.md first touch 2026-10-12, 31 days, no reply): clear `blocked_by`, give it the next free `planned_first_touch` slot, and add a dated log line naming the rule. 
+- **door release 2026-11-12: aidan-reilly.md** (Citadel Securities LLC; door jordan-cila.md conversation logged 2026-11-03 (status replied)): clear `blocked_by`, give it the next free `planned_first_touch` slot, and add a dated log line naming the rule. 
+- **door release 2026-11-12: elina-cotler.md** (Deutsche Bank; door matthew-raskin.md first touch 2026-10-22, 21 days, no reply): clear `blocked_by`, give it the next free `planned_first_touch` slot, and add a dated log line naming the rule. 
+- **door release 2026-11-12: asuka-nakamura.md** (JPMorgan Chase; door sarah-hart.md conversation logged 2026-10-07 (status cold)): clear `blocked_by`, give it the next free `planned_first_touch` slot, and add a dated log line naming the rule. Re-point georgiy-zhikharev.md to `blocked_by: asuka-nakamura.md`.
+- **door release 2026-11-12: jacob-furfine.md** (Jane Street; door taig-singh.md first touch 2026-04-07, 219 days, no reply): clear `blocked_by`, give it the next free `planned_first_touch` slot, and add a dated log line naming the rule. Re-point alexander-schrader.md, christopher-yang.md, david-peng.md, matias-shundi.md, max-vaysburd.md to `blocked_by: jacob-furfine.md`.
+- **door swap 2026-11-12 (Kenneth: "shared-interest person" goes first where the door was never sent).** At RBC,
+  brendan-krebs.md becomes the door: clear its `blocked_by` and give it the next free slot; set izaac-brook.md,
+  braden-edwards.md and andy-ansel.md to `blocked_by: brendan-krebs.md`. At SIG, nicholas-brinkmann.md becomes the door;
+  set devang-patel.md and nalin-khanna.md to `blocked_by: nicholas-brinkmann.md`. At HSBC, katelyn-igneri.md becomes
+  the door; set matthew-murray.md to `blocked_by: katelyn-igneri.md`. Add a dated log line in each file.
+- **Goldman, 2026-11-18:** deen-hussain.md goes stale that day if there's no reply. `py -3 bin/career/door_release.py
+  --stage` will then stage madison-crutchfield.md (the ex-Goldman sophomore intern) as the GS door. Do not release it
+  early.
 5. **sean-obrien.md → close it like joshua-sheng.md (dropped, wealth seat).** OUTCRY's audit agrees with extro's
    re-check. CRD 2157067 has an active investment-adviser registration at Merrill since 2021-06-17 (Series 65), and the
    source page puts him on the Wealth Management & Private Banking session. bin/career/brokercheck_confirm.py now holds

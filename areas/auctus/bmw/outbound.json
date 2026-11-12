@@ -1,14 +1,14 @@
 {
-  "updated": "2026-11-12T18:37:10.021Z",
+  "updated": "2026-11-12T22:10:23.007Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1524
+    "leads_in_window": 1525
   },
   "verified": 541,
-  "blocked": 983,
+  "blocked": 984,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
@@ -24320,12 +24320,27 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "sawyer-smith-corcoran",
+      "checks": {
+        "icp": "fail",
+        "email": "fail",
+        "phone": "fail",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "icp"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
-      "icp": 469,
+      "icp": 470,
       "unreachable": 511,
       "compliance": 3
     },
