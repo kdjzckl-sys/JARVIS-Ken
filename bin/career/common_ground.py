@@ -11,7 +11,8 @@ Statuses: filed (CRM contact written by the workflow) | in_crm (contact existed 
           confirmed (current firm + seat type confirmed on BrokerCheck by bin/career/brokercheck_confirm.py; extro files it) |
           confirm_seat (interest + firm sourced, current seat not yet confirmed) | held (seat found but fails the S&T gate) |
           moved (left the firm) | dropped.
-A person with a contact file in areas/network/contacts is always filed/in_crm, whatever a row says.
+A person with a contact file in areas/network/contacts reads filed/in_crm, unless a gate verdict (held/moved/dropped)
+says otherwise: then the contact file is stale and extro closes it (os/career/common-ground/extro-fixes.md).
 """
 import datetime as dt
 import glob
@@ -62,7 +63,8 @@ def crm_status(row):
     s = slug(row["name"])
     if os.path.exists(os.path.join(CONTACTS, s + ".md")):
         row["contact_slug"] = s
-        if row.get("status") not in ("filed",):
+        # a gate verdict (held/moved/dropped) outranks "a contact file exists": the file may predate the verdict
+        if row.get("status") not in ("filed", "held", "moved", "dropped"):
             row["status"] = "in_crm"
     return row
 

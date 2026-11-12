@@ -1,0 +1,13 @@
+{
+  "batch_id": "2026-11-12-the-jill-biggs-group-coldwell-banker",
+  "_hold": "HELD FOR KENNETH REVIEW — per dyno routing 2026-11-12. Do not enqueue to auto-send until Kenneth approves.",
+  "messages": [
+    {
+      "lead_slug": "the-jill-biggs-group-coldwell-banker",
+      "to": "jillkbiggs@gmail.com",
+      "subject": "Saw the ops posting",
+      "body": "Hi Jill,\n\nAt 6,000-plus transactions across Hudson County, the work absorbing that hire is typically buyer intake, rep-agreement collection, and TC coordination.\n\nThat is the layer Auctus handles without adding to payroll.\n\nAre you around Tuesday at 2 or Thursday at 11 to walk through what that looks like on a team at this volume?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "hiring-signal-ops"
+    }
+  ]
+}
