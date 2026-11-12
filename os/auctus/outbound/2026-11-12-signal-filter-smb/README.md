@@ -251,3 +251,26 @@ The 48 kept drafts were rewritten so the one plain line after the intro is the l
 - `signal_update.ps1` now takes an `expect` field (the line being replaced). If a draft's current Outlook body no longer contains it, the draft was edited by hand and is skipped.
 - Applied: 48 rewritten, 0 skipped, 53 Auctus drafts in Drafts, Outbox 0.
 - Voice check (`bin/outbound/human_voice.py`): 48/48 pass on per-message tells (12 were trimmed under 120 words; "Robust.AI" and "the NorthStar" were reworded). The batch-sameness share is still 64-90% (median 80%). It was 63-90% (median 84%) before the rewrite, because the intro and ask paragraphs come from 3-4 shared templates. That only matters if a batch ever goes out through the auto-send gate.
+
+## Web-search signal pass on the 179 held, 2026-11-12
+
+Five bmw agents each took about 36 firms and ran at most 2 standard WebSearch calls per firm, writing one line per firm to `areas/auctus/upmarket/held-signal-pass/out-N.jsonl`. They used about 925k subagent tokens and took about 5 minutes. All 179 got a verdict. **9 STRONG**, and those 9 were promoted with `promote_build.py --notes` and `promote.ps1 -Apply`. Each draft's line was swapped and the draft moved back to Drafts. Everything else is noted on the deal as "SIGNAL PASS 2026-11-12 ... draft stays held".
+
+- Ops/structure events:
+  - North Star Title named Jana Segarra GM (2025-10-21, ALTA).
+  - DBD Investment Bank opened Salt Lake City and LA offices (2025-05-28).
+  - Kislak opened a new Woodbridge HQ (re-NJ, Jun 17 2026; TORQUE confirmed the date on the page after bmw couldn't).
+  - Modlin Group formed a Knight Frank brand partnership (2026-05-12, The Real Deal). Borderline.
+- PE deal events (they meet the M&A rule but don't show ops pain):
+  - Kinderhook made its 6th Fund 8 platform deal (2026-07-20).
+  - Leeds Equity closed Fund VIII at $1.9B (2026-04-10). Verified on the firm's own release; the OptionMetrics sale date was NOT verified and isn't used.
+  - Court Square bought CallTower (2026-04-02).
+  - Stone-Goff invested in 5Q Partners (2026-05).
+  - Stella Point invested in TRX Services (2026-03-31).
+- Rejected near-misses:
+  - Premium Mortgage bought Gateless underwriting automation (2025-11-13). It's a tech purchase, which isn't on the list, but it's the closest thing to an AI-ops buying signal in the set.
+  - MidCap's deals were client mandates.
+  - VSS made a minority growth investment, and its other items are dated 2024.
+  - Hudson Atlantic's ownership change was dated 2025-01, before the cutoff.
+- MapQuest shows these as closed, so check before any call: Curcio Plumbing & Heating, Eidman Agency, Realty Performance Group.
+- Result: SHU Drafts holds 62 Auctus drafts, every one with a dated, cited signal. The hold folder has 179 (170 SMB + 9 $10MM+). Outbox 0.

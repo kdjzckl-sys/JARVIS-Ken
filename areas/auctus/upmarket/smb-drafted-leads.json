@@ -370,7 +370,8 @@
   ],
   "pre": "other",
   "sig_date": "",
-  "tier": "none"
+  "tier": "search",
+  "search_signal": "Kislak opened a new brokerage and administrative headquarters at 10 Woodbridge Center Drive, Woodbridge NJ, housing its corporate team and NJ brokerage affiliates (re-NJ, Jun 17 2026; date confirmed by TORQUE). (2026-06-17, https://re-nj.com/kislak-opens-new-brokerage-administrative-headquarters-at-woodbridge-office-tower/)"
  },
  {
   "id": "gebroe-hammer-associates",
@@ -1001,7 +1002,8 @@
   ],
   "pre": "event-recent",
   "sig_date": "2026-01",
-  "tier": "none"
+  "tier": "search",
+  "search_signal": "Stone-Goff Partners announced an investment in Atlanta-based 5Q Partners, which concurrently completed an add-on acquisition of One11 Advisors. (2026-05, https://proptechconnect.com/stone-goff-partners-announces-investment-in-5q-partners-and-add-on-acquisition-of-one11-advisors/)"
  },
  {
   "id": "oneill-logistics",
@@ -1113,7 +1115,8 @@
   ],
   "pre": "event-undated",
   "sig_date": "",
-  "tier": "none"
+  "tier": "search",
+  "search_signal": "DBD Investment Bank opened new Salt Lake City and West Coast (Los Angeles) offices, naming Maxwell Walters Director for Utah, taking the firm to four locations. (2025-05-28, https://markets.financialcontent.com/stocks/article/abnewswire-2025-5-28-dbd-investment-bank-announces-strategic-expansion-with-new-west-coast-and-salt-lake-city-offices)"
  },
  {
   "id": "empire-valuation-consultants-llc",
@@ -1155,7 +1158,8 @@
   ],
   "pre": "event-old",
   "sig_date": "2025-02",
-  "tier": "none"
+  "tier": "search",
+  "search_signal": "North Star Title Agency named Jana Segarra (licensed NJ/PA/FL/NY, ex-EVP and senior title officer) as General Manager, per ALTA news dated 2025-10-21. (2025-10-21, https://alta.org/news-and-publications/news/20251021-North-Star-Title-Names-General-Manager)"
  },
  {
   "id": "mega-title-llc",
@@ -1843,7 +1847,8 @@
   ],
   "pre": "other",
   "sig_date": "",
-  "tier": "none"
+  "tier": "search",
+  "search_signal": "Knight Frank re-entered New York through a brand partnership with Modlin Group, giving Modlin clients access to Knight Frank's Private Office and international network. (2026-05-12, https://therealdeal.com/new-york/2026/05/12/adam-modlins-modlin-group-partners-with-knight-frank/)"
  },
  {
   "id": "kleier-residential",
@@ -2293,7 +2298,8 @@
   ],
   "pre": "other",
   "sig_date": "2026-05",
-  "tier": "none"
+  "tier": "search",
+  "search_signal": "Kinderhook acquired Pete & Pete Container Service and Boyas Recycling & Excavating, a Northeast Ohio C&D waste platform, as the sixth platform investment in its $2.75B Fund 8. (2026-07-20, https://www.kinderhook.com/press-release/building-northeast-ohios-cd-platform-kinderhook-acquires-pete-pete-container-service-and-boyas-recycling/)"
  },
  {
   "id": "leeds-equity-partners",
@@ -2307,7 +2313,8 @@
   ],
   "pre": "event-recent",
   "sig_date": "2026-08",
-  "tier": "none"
+  "tier": "search",
+  "search_signal": "Leeds Equity Partners completed the sale of portfolio company OptionMetrics to Equality Asset Management, following its $1.9B Fund VIII final close in April 2026. (2026-08-05, https://www.streetinsider.com/PRNewswire/Leeds+Equity+Partners+Announces+Sale+of+OptionMetrics/26871215.html)"
  },
  {
   "id": "oberon-securities-llc",
@@ -3101,7 +3108,8 @@
   ],
   "pre": "other",
   "sig_date": "2026-04",
-  "tier": "none"
+  "tier": "search",
+  "search_signal": "Court Square Capital Partners acquired a majority stake in cloud-communications provider CallTower from BV Investment Partners. (2026-04-02, https://www.vcaonline.com/news/2026040232/court-square-capital-partners-announces-acquisition-of-calltower/)"
  },
  {
   "id": "stella-point-capital",
@@ -3115,7 +3123,8 @@
   ],
   "pre": "event-recent",
   "sig_date": "2026-09",
-  "tier": "none"
+  "tier": "search",
+  "search_signal": "Stella Point Capital made an equity investment in Atlanta-based payment processor TRX Services, announced March 31, 2026. (2026-03-31, https://www.businesswire.com/news/home/20260331741331/en/)"
  },
  {
   "id": "berkshire-global-advisors",
