@@ -241,3 +241,13 @@ Result: 48 keep (22 event / 18 regulatory / 8 found by bin/auctus/signal_scan.py
 - Premier Homes / george@premierprosnj.com
 - R New York / sberkin@wernewyork.com
 - Hudson Gold Team / nader@hudsongold.com
+
+## Rewrite, 2026-11-12 (Kenneth: "continue")
+
+The 48 kept drafts were rewritten so the one plain line after the intro is the lead's signal, the way the 5 kept $10MM+ drafts already read. The greeting, intro, ask, day and time, Calendly link and footer are unchanged, and the subject is unchanged.
+
+- `signal_rewrite.py keep48.json`: the 48 lines live in `LINE`. Each one is built only from the deal's recorded signal or the 2026-11-12 own-site scan. The script stages `update` entries into `signal-update.json`.
+- `keep48.json`: the 48 drafts as they were before the rewrite (subject, body). Rolling back means putting these bodies back.
+- `signal_update.ps1` now takes an `expect` field (the line being replaced). If a draft's current Outlook body no longer contains it, the draft was edited by hand and is skipped.
+- Applied: 48 rewritten, 0 skipped, 53 Auctus drafts in Drafts, Outbox 0.
+- Voice check (`bin/outbound/human_voice.py`): 48/48 pass on per-message tells (12 were trimmed under 120 words; "Robust.AI" and "the NorthStar" were reworded). The batch-sameness share is still 64-90% (median 80%). It was 63-90% (median 84%) before the rewrite, because the intro and ask paragraphs come from 3-4 shared templates. That only matters if a batch ever goes out through the auto-send gate.
