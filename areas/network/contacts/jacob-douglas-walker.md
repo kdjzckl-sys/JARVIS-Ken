@@ -13,7 +13,7 @@ sourced: 2026-10-28
 first_touch: ""
 planned_first_touch: 2026-11-03
 last_touch: ""
-next_touch: 2026-11-03
+next_touch: 2026-11-17
 priority: medium
 pirate_overlap: false
 email: ""
@@ -51,3 +51,4 @@ Lives in `connect/drafts/2026-10-28.md` §li:jacob-douglas-walker (one copy). Se
 ## Touchpoints
 
 - 2026-10-28 - Entered from the connect queue (`li:jacob-douglas-walker`, rung connected). Five fields taken from the LinkedIn export. In-thread DM drafted (50 words). Nothing sent (extro-daily).
+- 2026-11-12 - Queue served it again (open_draft). The 10-28 DM was reviewed and still holds: no dates, 50 words, and "your profile has you as" covers the unknown summer. It was never sent, so it is re-dated to **Tue 2026-11-17**. No second copy. That makes it the first BNY door; harry-moumdjian follows 11-24. Nothing sent (extro-daily).

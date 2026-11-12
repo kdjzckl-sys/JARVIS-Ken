@@ -1,9 +1,9 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-08
-last_verified: 2026-11-08
-next_pass: 2026-11-09
+last_pass: 2026-11-12
+last_verified: 2026-11-12
+next_pass: 2026-11-13
 board_status: live
 roles_total: 310
 queue_live: 5
@@ -571,3 +571,44 @@ All read first-party by plain HTTP (Greenhouse / Lever public APIs), except Vole
 4. Packets owed when no item is inside 24 hours: DV Trading F&O Analyst (78) and Group One (72), both undated. Rebuild
    T. Rowe, Verition and Citi Markets SA without the Stillman citation once something is submitted.
 5. Parametric "2027 Investment Strategy Insights Internship - NY" (MS opp 22212): re-try the page.
+
+---
+
+# Pass 2026-11-12 (hunter daily, gate FAIL -> staleness fix)
+
+Gate ran stale: `staleDays=4/3` (last write 11-08, 4 days old). roles=310, livePackets=31, openRoles=43,
+nearestClose=2026-11-13. Checklist in `goals/career-pipeline.md` is fully checked — nothing unchecked to
+advance there — so this pass's one verified increment is closing the staleness gap itself, prioritized on
+the two items that close **tomorrow, 2026-11-13**: Dow Jones B2B Sales Intern (req 55863, item 1 in the
+live queue) and Citi Markets S&T Summer Analyst (score 46, outside the cap, class-year override).
+
+**Re-verified first-party (direct curl to each employer's own Workday CXS JSON, not an aggregator):**
+- Dow Jones (`dowjones.wd1.myworkdayjobs.com`, req 55863): `canApply: true`, "Application Deadline:
+  November 13, 2026" verbatim, unchanged since 11-05/11-08. Still "Posted 10 Days Ago" — same posting, not
+  reposted.
+- Citi (`citi.wd5.myworkdayjobs.com`, site `2`, req 25928736): `canApply: true`, "Anticipated Posting Close
+  Date:</b></h2>Nov 13, 2026" verbatim, unchanged since the 11-08 repost (`startDate: 2026-11-06`).
+
+Both confirmed live and unchanged. **Today, 11-12, is the last safe evening for both** — this matches the
+queue's own "Last safe evening Thu 11-12" column for item 1 and is now stated explicitly for the Citi
+override too. Logged in both role files (`dow-jones-b2b-sales-intern-s2027.md`,
+`citi-markets-sales-trading-summer-analyst-2027.md`) with `revisit: 2026-11-13` set on each (did it get
+submitted, or did the req disappear). `apply-queue.md` carries a matching re-verify note above the
+countdown table. No packet content changed — neither needed a rebuild, only a freshness check.
+
+No new sourcing this pass (scope was the staleness fix + the two imminent closes, not a full sweep). The
+five-item queue, the two boxed outside-cap items, and the deferred/undated sections are otherwise as the
+hunter left them on 11-08 and have NOT been independently re-read today — treat anything beyond Dow Jones
+and Citi (items 2-5, SIG, Standard Chartered, Evercore x2, Thrive, Berkeley, Fox, Graham, BNP, Tudor) as
+last confirmed 11-07/11-08, not today.
+
+## Next pass, in priority order
+
+1. **Did Dow Jones (req 55863) and/or Citi Markets S&T SA get submitted on 11-12?** Set `applied:` on
+   whichever role file(s) Kenneth confirms, or note the skip. Both close 11-13.
+2. Re-read items 2-5 (Evercore ISI x2, Standard Chartered, SIG) first-party — none were touched this pass,
+   and Evercore/SC close 11-15 (3 days after Citi/DJ).
+3. Run a real sweep for net-new postings — this pass spent its whole budget on the staleness fix, so
+   `roles_total` is unchanged at 310 and nothing new entered the board.
+4. `queue_method` / `sweep_status` fields above in frontmatter are still dated 11-08 — refresh them on the
+   next full daily pass, not just the three date fields this pass touched.

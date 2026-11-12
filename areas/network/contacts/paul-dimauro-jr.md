@@ -12,7 +12,7 @@ sourced: 2026-10-01
 first_touch: ""
 planned_first_touch: 2026-11-03
 last_touch: ""
-next_touch: 2026-11-03  # re-dated 2026-10-04 from 10-22: Nelson (warm JPM debt) takes the week of 10-19; this cold JPM note moves to a JPM-free week
+next_touch: 2026-11-24  # re-dated 2026-11-12: sebastian-tudor (JPM) note staged 11-12; one JPM door per ~2 weeks
 priority: medium
 pirate_overlap: false
 email: ""
@@ -48,3 +48,5 @@ Senior Associate in Public Finance Trading Services at JPMorgan — the muni tra
 - Seat is self-reported on LinkedIn and five weeks old at entry. Nothing about this person beyond the export row is known; nothing may be invented. Draft lives in `areas/network/connect/drafts/2026-10-01.md`.
 - 2026-10-01 (pm): Draft redone in kenneth-t1 format (same drafts file), send still 2026-10-22.
 - 2026-10-04 — Re-dated 10-22 -> 11-03 by extro (JPM same-week collision with nicholas-nelson.md 10-23; the warm thread outranks the cold note). Draft text unchanged (connect/drafts/2026-10-01.md). Nothing sent.
+
+- 2026-11-12 - Queue served `li:paul-dimauro`, which read `in_crm: false` because the queue slug drops "-jr" (this file exists). The 10-01 draft was reviewed and is still sound: no dates in the text, rung-4 seat hook, 74 words. Re-dated to **send Tue 2026-11-24**, clear of the sebastian-tudor JPM note (11-12). The follow-up trigger moves to "no reply by 2026-12-08". Nothing sent (extro-daily).

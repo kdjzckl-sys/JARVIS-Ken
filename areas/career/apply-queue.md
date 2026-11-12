@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-11-08 ~07:15 ET (hunter daily. Same five; every close re-read first-party today. Two packets outside the cap close first: JPM Markets SA Research TONIGHT, Citi Markets S&T SA 11-13. Both class-year misses, both now packeted.) | re-verified 2026-11-12 ~? ET: Dow Jones (item 1) and Citi Markets S&T SA (outside cap) both re-read first-party on their own Workday CXS JSON, both unchanged (canApply true, deadline still "November 13, 2026" / "Anticipated Posting Close Date: Nov 13, 2026"). TODAY, 11-12, is the last safe evening for both — they close tomorrow.
+generated: 2026-11-08 ~07:15 ET (hunter daily. Same five; every close re-read first-party today. Two packets outside the cap close first: JPM Markets SA Research TONIGHT, Citi Markets S&T SA 11-13. Both class-year misses, both now packeted.) | re-verified 2026-11-12: Dow Jones (item 1) and Citi Markets S&T SA (outside cap) both re-read first-party on their own Workday CXS JSON, both unchanged (canApply true, deadline still "November 13, 2026" / "Anticipated Posting Close Date: Nov 13, 2026"). TODAY, 11-12, is the last safe evening for both — they close tomorrow.
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) by build_queue.py on 2026-11-06. Order = close date. SIG 11259 carries an ESTIMATED close (its sibling 11148's stated 2026-11-16), labelled in the role file.
 cap: 5
 ---

@@ -74,7 +74,7 @@ Hey Nelson,
 
 We connected in April and have never actually spoken. I'm a Seton Hall sophomore in Mathematical Finance and co-VP of the Hall Street Fund.
 
-You trade equities on the buy side at Lazard Asset Management. Could we do 10 minutes by phone Tue 11/10 or Thu 11/12 on what that seat decides that the portfolio manager never sees?
+You trade equities on the buy side at Lazard Asset Management. Could we do 10 minutes by phone Tue 11/17 or Thu 11/19 on what that seat decides that the portfolio manager never sees?
 
 Kenneth
 ```
@@ -96,3 +96,5 @@ After sending: `py -3 bin/network/mark_sent.py nelson-pena`. A reply or booked c
 - 2026-10-04 — The intro ask to Savastano was rewritten in the new voice; live text is in `albert-savastano.md` (2026-10-04 section). Gate unchanged: only after Al replies, not before 10-19. Direct fallback unchanged. Nothing sent.
 
 - 2026-11-01 - Connect queue served `ask_for_intro` via albert-savastano again (open_draft). Reviewed, not re-written. **The intro route can't fire:** Al's report-back (Draft B) has never been sent (`last_touch: 2026-03-19`), so there is no live Al thread to ask through. The 10-15 direct call ask is the move, and its days had passed (Tue 10/27 or Thu 10/29). Re-dated in place to Tue 11/10 or Thu 11/12, same character count. Send Tue 11-03. Check the Lazard headline first. Nothing sent (extro-daily).
+
+- 2026-11-12 - Queue served `li:nelson-pea` (ask_for_intro via albert-savastano; the queue slug drops the n-tilde, so it read `in_crm: false` and this file was missed). Intro still cannot fire: no live Al thread. Direct note re-dated in place for the third time: call days Tue 11/17 or Thu 11/19, **send Fri 11-13**. Check the Lazard headline first. Nothing sent (extro-daily).

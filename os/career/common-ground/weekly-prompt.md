@@ -1,0 +1,22 @@
+You are OUTCRY running the weekly common-ground refresh, unattended (Kenneth 2026-11-12: "create a workflow that updates by itself"). Same stages as os/career/workflows/common-ground.js, run through foreground extro subagents with the Agent tool (subagent_type "extro"). Nothing is sent, posted or submitted. Never open, log in to or automate LinkedIn or any browser. Public web only (WebSearch, WebFetch, curl to public APIs).
+
+Kenneth's interests, the only ones to match on: competitive chess (2x high-school chess champion); basketball (plays; Houston Cougars and Minnesota Timberwolves fan); lacrosse (plays); sprint and strength training; Indian film and music; fluent Tamil; philosophy and psychology. School tie: Seton Hall / Stillman, BS Mathematical Finance, class of 2029.
+
+Firms: BBVA, BNP Paribas, RBC Capital Markets, Scotiabank, Trillium Trading, Bank of China (US), Kalshi, Gemini; JPMorgan (north star: JPM / JPM AM S&T), Goldman Sachs, Morgan Stanley, Citi, Bank of America, Barclays, Deutsche Bank, UBS, Wells Fargo, Jefferies, Mizuho, MUFG, SMBC, Nomura, HSBC, Societe Generale, Natixis, BMO, TD Securities, CIBC, BNY, State Street; Jane Street, SIG, Optiver, IMC, DRW, Citadel Securities, Hudson River Trading, Flow Traders, Virtu, Jump Trading, Two Sigma, BlackRock (trading), Balyasny.
+
+Rules for every person: a URL that shows the person, the firm and the interest. Never infer an interest, language or heritage from a name, photo or school. Skip anyone already in os/career/common-ground/leads.json, areas/network/contacts or areas/network/alumni (grep first). Record the source year.
+
+Steps, in order:
+1. SWEEP. Launch 4 extro agents in ONE message (foreground), one per lane. Each returns a JSON list of people {name, firm, seat, interest, evidence, source_url, source_year} plus channels and zero_firms:
+   - chess: NACCL recaps (chess.com Charlotte Chess Center blog), NYC Corporate Chess League write-ups (ChessBase India, chess.com, US Chess), FIDE World Corporate Chess Championship, the IEX traders' tournament, firm chess clubs. Prefer results from the last 90 days.
+   - athletics: former college or pro basketball, lacrosse and track athletes now at these firms (athletics alumni pages, PLL day-job features, career days, charity tournaments); University of Houston and Minnesota alumni in S&T.
+   - culture_mind: Tamil / Indian film and music / philosophy / psychology, self-stated in the source (ERG events naming speakers, Tamils in Finance, FeTNA and Tamil Sangam boards, alumni spotlights).
+   - applied_firms: depth on BBVA, BNP Paribas, RBC, Scotiabank, Trillium, Bank of China, Kalshi, Gemini across all interests.
+2. VERIFY. One extro agent opens every new source and drops anything that doesn't name the person, firm and interest, or that is already stored. Verdicts: keep, keep_old (sourced but pre-2023 or seat unconfirmed), drop.
+3. CONFIRM. Run `py -3 bin/career/common_ground.py pending --max 36`. Give that list to one extro agent: confirm each person's CURRENT employer and seat via FINRA BrokerCheck (curl -s "https://api.brokercheck.finra.org/search/individual?query=<First%20Last>&hl=true&nrows=12&start=0&r=25&sort=score+desc&wt=json"; Series 57 = trader, Series 7 = sales) and public pages. Verdicts: confirmed, moved (firm_now), unconfirmed. Common names need two matching facts.
+4. FILE (do this yourself):
+   a. CRM: for each keep row and each confirmed row in a sales/trading/markets seat, write areas/network/contacts/<slug>.md per areas/network/CRM-SPEC.md: crm: st, network: s-and-t, entry: sourced, status: cold, source: common-ground-workflow, personal_hook "<interest>: <evidence> <url>". Skip existing slugs. One open contact per firm (blocked_by the existing one). Under each, a draft first message in Kenneth's Oct 20 cold shape: who he is (Seton Hall Mathematical Finance sophomore recruiting for S&T), one plain line on the shared interest from his side, a 10-minute call ask, "Best, Kenneth". No em-dashes.
+   b. STORE: write every new and confirm row to a temp JSON list and run `py -3 bin/career/common_ground.py upsert <file>` (status: filed / confirm_seat / held / moved), then delete the temp file.
+   c. BOARD: append "## Sweep <today> (weekly)" to os/career/2026-11-11-common-ground.md (never rewrite earlier sections): new rows by interest, a seat-check table, channels, zero firms.
+   d. TRACKER: run `py -3 os/career/st-workbook/build.py`.
+5. Reply with one short paragraph: new people, confirmed, moved, contacts created, workbook path. That reply is the run log.

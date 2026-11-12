@@ -1,0 +1,352 @@
+[
+ {
+  "id": "kuehne-company",
+  "firm": "Kuehne Company",
+  "site": "https://www.kuehnecompany.com/"
+ },
+ {
+  "id": "dg3-diversified-global-graphics-group",
+  "firm": "DG3 (Diversified Global Graphics Group)",
+  "site": "https://dg3.com/"
+ },
+ {
+  "id": "i-halper-paper-supplies",
+  "firm": "I. Halper Paper & Supplies",
+  "site": "https://www.ihalper.com/"
+ },
+ {
+  "id": "eastern-millwork",
+  "firm": "Eastern Millwork",
+  "site": "https://easternmillwork.com/"
+ },
+ {
+  "id": "national-packaging-services-nps",
+  "firm": "National Packaging Services (NPS)",
+  "site": "https://natpack.com/"
+ },
+ {
+  "id": "liberty-science-center",
+  "firm": "Liberty Science Center",
+  "site": "https://lsc.org/"
+ },
+ {
+  "id": "white-toque",
+  "firm": "White Toque",
+  "site": "https://www.whitetoque.com/"
+ },
+ {
+  "id": "debragga",
+  "firm": "DeBragga",
+  "site": "https://www.debragga.com/"
+ },
+ {
+  "id": "heliflite",
+  "firm": "HeliFlite",
+  "site": "https://www.heliflite.com/"
+ },
+ {
+  "id": "anadata",
+  "firm": "AnaData",
+  "site": "https://www.anadata.com/"
+ },
+ {
+  "id": "allegro-sanitation",
+  "firm": "Allegro Sanitation",
+  "site": "https://www.allegrosanitation.com/"
+ },
+ {
+  "id": "soltage",
+  "firm": "Soltage",
+  "site": "https://www.soltage.com/"
+ },
+ {
+  "id": "bayonne-dry-dock-repair",
+  "firm": "Bayonne Dry Dock & Repair",
+  "site": "https://www.bayonnedrydock.com/"
+ },
+ {
+  "id": "hudson-river-moving-storage",
+  "firm": "Hudson River Moving & Storage",
+  "site": "https://www.hudsonrivermoving.com/"
+ },
+ {
+  "id": "general-glass-international-ggi",
+  "firm": "General Glass International (GGI)",
+  "site": "https://www.generalglass.com/"
+ },
+ {
+  "id": "p-b-intermodal",
+  "firm": "P&B Intermodal",
+  "site": "https://www.pbintermodal.com/"
+ },
+ {
+  "id": "langer-transport",
+  "firm": "Langer Transport",
+  "site": "https://www.langertransport.com/"
+ },
+ {
+  "id": "rainforest-distribution",
+  "firm": "Rainforest Distribution",
+  "site": "https://www.rainforestdistribution.com/"
+ },
+ {
+  "id": "showfab-showman-fabricators",
+  "firm": "ShowFab (Showman Fabricators)",
+  "site": "https://showfab.com/"
+ },
+ {
+  "id": "headzup",
+  "firm": "Headzup",
+  "site": "https://www.headzup.com/"
+ },
+ {
+  "id": "yama-seafood",
+  "firm": "Yama Seafood",
+  "site": "https://www.yamaseafood.com/"
+ },
+ {
+  "id": "chasan-lamparello-mallon-cappuzzo",
+  "firm": "Chasan Lamparello Mallon & Cappuzzo",
+  "site": "https://www.chasanlaw.com/"
+ },
+ {
+  "id": "bokara-rug-company",
+  "firm": "Bokara Rug Company",
+  "site": "https://bokara.com/"
+ },
+ {
+  "id": "dykes-lumber-company",
+  "firm": "Dykes Lumber Company",
+  "site": "https://www.dykeslumber.com/"
+ },
+ {
+  "id": "pat-lafrieda-meat-purveyors",
+  "firm": "Pat LaFrieda Meat Purveyors",
+  "site": "https://www.lafrieda.com/"
+ },
+ {
+  "id": "hudson-county-motors",
+  "firm": "Hudson County Motors",
+  "site": "https://www.volvotrucks.us/"
+ },
+ {
+  "id": "uncommon-carrier",
+  "firm": "Uncommon Carrier",
+  "site": "https://uncommoncarrier.com/"
+ },
+ {
+  "id": "michael-aram",
+  "firm": "Michael Aram",
+  "site": "https://michaelaram.com/"
+ },
+ {
+  "id": "mac-products",
+  "firm": "MAC Products",
+  "site": "https://www.macproducts.net/"
+ },
+ {
+  "id": "rajbhog-foods",
+  "firm": "Rajbhog Foods",
+  "site": "https://www.rajbhog.com/"
+ },
+ {
+  "id": "vericon-construction",
+  "firm": "Vericon Construction",
+  "site": "https://vericon.com/"
+ },
+ {
+  "id": "versa-products",
+  "firm": "VERSA Products",
+  "site": "https://www.versa-valves.com/"
+ },
+ {
+  "id": "armistead-mechanical",
+  "firm": "Armistead Mechanical",
+  "site": "https://www.armisteadmechanical.com/"
+ },
+ {
+  "id": "vrh-construction",
+  "firm": "VRH Construction",
+  "site": "https://www.vrhconstruction.com/"
+ },
+ {
+  "id": "maxlite",
+  "firm": "MaxLite",
+  "site": "https://www.maxlite.com/"
+ },
+ {
+  "id": "peckar-abramson",
+  "firm": "Peckar & Abramson",
+  "site": "https://www.pecklaw.com/"
+ },
+ {
+  "id": "wilentz-goldman-spitzer",
+  "firm": "Wilentz, Goldman & Spitzer",
+  "site": "https://www.wilentz.com/"
+ },
+ {
+  "id": "burgess-steel",
+  "firm": "Burgess Steel",
+  "site": "https://burgesssteel.com/"
+ },
+ {
+  "id": "allen-flavors",
+  "firm": "Allen Flavors",
+  "site": "https://www.allenflavors.com/"
+ },
+ {
+  "id": "depasquale-salon-systems",
+  "firm": "DePasquale Salon Systems",
+  "site": "https://www.depasqualesalonsystems.com/"
+ },
+ {
+  "id": "tucs-cleaning-service",
+  "firm": "Tucs Cleaning Service",
+  "site": "https://www.tucscleaning.com/"
+ },
+ {
+  "id": "verrex",
+  "firm": "Verrex",
+  "site": "https://www.verrex.com/"
+ },
+ {
+  "id": "major-products",
+  "firm": "Major Products",
+  "site": "https://majorproducts.com/"
+ },
+ {
+  "id": "hillmann-consulting",
+  "firm": "Hillmann Consulting",
+  "site": "https://www.hillmannconsulting.com/"
+ },
+ {
+  "id": "comrise",
+  "firm": "Comrise",
+  "site": "https://comrise.com/"
+ },
+ {
+  "id": "woodmont-properties",
+  "firm": "Woodmont Properties",
+  "site": "https://www.woodmontproperties.com/"
+ },
+ {
+  "id": "jordano-electric",
+  "firm": "Jordano Electric",
+  "site": "https://jordanoelectric.com/"
+ },
+ {
+  "id": "tanis-concrete",
+  "firm": "Tanis Concrete",
+  "site": "https://www.tanisconcrete.com/"
+ },
+ {
+  "id": "unique-photo",
+  "firm": "Unique Photo",
+  "site": "https://www.uniquephoto.com/"
+ },
+ {
+  "id": "coyne-pr",
+  "firm": "Coyne PR",
+  "site": "https://www.coynepr.com/"
+ },
+ {
+  "id": "sciame-construction",
+  "firm": "Sciame Construction",
+  "site": "https://sciame.com/"
+ },
+ {
+  "id": "barr-barr",
+  "firm": "Barr & Barr",
+  "site": "https://www.barrandbarr.com/"
+ },
+ {
+  "id": "kleinfeld-bridal",
+  "firm": "Kleinfeld Bridal",
+  "site": "https://kleinfeldbridal.com/"
+ },
+ {
+  "id": "robert-am-stern-architects-ramsa",
+  "firm": "Robert A.M. Stern Architects (RAMSA)",
+  "site": "https://www.ramsa.com/"
+ },
+ {
+  "id": "park-pictures",
+  "firm": "Park Pictures",
+  "site": "https://parkpictures.com/"
+ },
+ {
+  "id": "crossmedia",
+  "firm": "Crossmedia",
+  "site": "https://www.xmedia.com/"
+ },
+ {
+  "id": "nemo-tile-stone",
+  "firm": "Nemo Tile + Stone",
+  "site": "https://nemotile.com/"
+ },
+ {
+  "id": "seward-kissel",
+  "firm": "Seward & Kissel",
+  "site": "https://www.sewkis.com/"
+ },
+ {
+  "id": "juice-generation",
+  "firm": "Juice Generation",
+  "site": "https://www.juicegeneration.com/"
+ },
+ {
+  "id": "tpg-architecture",
+  "firm": "TPG Architecture",
+  "site": "https://www.tpgarchitecture.com/"
+ },
+ {
+  "id": "time-equities",
+  "firm": "Time Equities",
+  "site": "https://timeequities.com/"
+ },
+ {
+  "id": "sharp-decisions",
+  "firm": "Sharp Decisions",
+  "site": "https://sharpdecisions.com/"
+ },
+ {
+  "id": "chelsea-lighting",
+  "firm": "Chelsea Lighting",
+  "site": "https://www.chelsealighting.com/"
+ },
+ {
+  "id": "wb-wood",
+  "firm": "WB Wood",
+  "site": "https://wbwood.com/"
+ },
+ {
+  "id": "levelup-hcs",
+  "firm": "LevelUP HCS",
+  "site": "https://www.leveluphcs.com/"
+ },
+ {
+  "id": "icon-interiors",
+  "firm": "Icon Interiors",
+  "site": "https://iconinteriors.com/"
+ },
+ {
+  "id": "phyton-talent-advisors",
+  "firm": "Phyton Talent Advisors",
+  "site": "https://phytontalent.com/"
+ },
+ {
+  "id": "breakaway-courier",
+  "firm": "Breakaway Courier",
+  "site": "https://www.breakawaycourier.com/"
+ },
+ {
+  "id": "globetax",
+  "firm": "GlobeTax",
+  "site": "https://www.globetax.com/"
+ },
+ {
+  "id": "morrison-cohen",
+  "firm": "Morrison Cohen",
+  "site": "https://www.morrisoncohen.com/"
+ }
+]
