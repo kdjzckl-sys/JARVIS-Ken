@@ -23,6 +23,10 @@ Built by OUTCRY from the CRM plus a public-web pass. Every row has a link that s
 | **SIG** | Nan Zhao | quantitative researcher | SIG team, 3rd at WCCC 2024 | [Yahoo/Bloomberg](https://ca.finance.yahoo.com/news/wall-street-bankers-traders-beaten-143000927.html) |
 | **UBS** | Andrik Starke | not stated | UBS team, 4th at WCCC 2024 | [ChessBase](https://en.chessbase.com/post/chessify-wins-the-world-corporate-chess-championship) |
 
+| **Wells Fargo** | GM Ashwin Jayaram; Patrick McCartney; David Stamper; Charlie Durham; Sampath Kumar | not stated (league is Charlotte-based) | Wells Fargo team, 2nd in NACCL Season 1 (2021); old, confirm still there | [NACCL news](https://nacclnews.chess.stream/category/season-1) |
+
+**Chess recruiting channels (apply as a player, not just network):** IMC runs a **US Chess Academy**: online Chess.com qualifier, finals at IMC Chicago, recruiting tied in ([IMC](https://www.imc.com/chess)); the 2026 edition was July 12-13, so watch for 2027. Optiver runs the **Optiver Chess Championship**, a recruiting event (Europe; [Optiver](https://optiver.com/recruitment-events/optiver-chess-championship/)).
+
 Not found with chess teams (zero, said plainly): BBVA, BNP Paribas, RBC, Scotiabank, Trillium, Bank of China, Kalshi, Gemini, Citi, Barclays.
 
 ## Basketball / athletics (Kenneth: plays basketball and lacrosse; sprint and strength training)
@@ -34,6 +38,9 @@ Not found with chess teams (zero, said plainly): BBVA, BNP Paribas, RBC, Scotiab
 | **JPMorgan** | Jody Parker | not stated | coaches basketball on the side | CRM: contacts/jody-parker.md (Kenneth's own note) |
 | **Seton Hall alum** | Michael Nzei '18 | in alumni pipeline | SHU men's basketball, Big East scholar-athlete | CRM: alumni/pipeline.md |
 | **Trillium** | Chris Moon | incoming equity trader (Aug 2025-) | working out; trades options | [village.ai](https://village.ai/person/chris-moon-NDYwMjQ2MjM) |
+| **BTIG** (NYC) | Jon Onyiriuka | MD, US cash equities sales trading | college basketball, Rochester '08 | [U of Rochester](https://www.rochester.edu/newscenter/jon-onyiriuka-from-courtside-to-client-side-634452) |
+| **Balyasny** (ex-BofA 11 yrs equities, ex-GS, ex-JPM) | Stephen Peyser | Global Head of Trading & Capital Markets (since 2025) | **lacrosse**: Johns Hopkins, 2 national titles, 6 seasons pro (MLL New York Lizards); from Lloyd Harbor NY | [eFinancialCareers](https://www.efinancialcareers.com/news/stephen-peyser-balyasny-lacrosse), [Wikipedia](https://en.wikipedia.org/wiki/Stephen_Peyser) |
+| ICAP (ex-Barclays VP) | Mark Rubin | futures and options trader | **strength/fitness**: named Wall Street's "best athlete" 4 years running (2015; old) | [Business Insider](https://www.businessinsider.in/this-trader-is-wall-streets-undefeated-best-athlete-for-the-4th-year-in-a-row/articleshow/47678516.cms) |
 | Redburn (equity sales, NYC) | Julian Lipinski | equity sales | St. Rose men's basketball star | [Saint Rose](https://www.strose.edu/?p=142978) |
 | **BMO** | Vail Hartman | | varsity track and field, Michigan: UNVERIFIED, don't use until read | CRM |
 
