@@ -14,7 +14,7 @@ CONTACT = "Hoboken, NJ  |  917-703-1115  |  lionelke@shu.edu  |  linkedin.com/in
 EDU = dict(
     left="Seton Hall University, Stillman School of Business  |  South Orange, NJ",
     right="",   # was "Expected May 2029"; see the GRAD YEAR note below
-    sub="Bachelor of Science in Mathematical Finance  |  Expected GPA: 3.8 / 4.0",
+    sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.9 / 4.0",
     honors="Business and Service Leadership Scholarship; 2x High School Chess Champion",
 )
 # GRAD YEAR -- Kenneth, 2026-11-11 (JARVIS session): "remove my grad year from it all of the
@@ -24,9 +24,10 @@ EDU = dict(
 # GPA -- Kenneth, 2026-11-04 (OUTCRY seat): "for my resumes all of them put expected gpa of 3.8".
 # ALL variants, MASTER included. Supersedes 2026-11-03 "just for the master put 3.7" and the old
 # 3.9 on every other variant. EDU_MASTER is kept as a name so make_all.py needs no change.
-# 2026-11-12 (Kenneth, JARVIS session): "put the gpa on master as 3.9, remove expected". MASTER
-# ONLY; every other variant still reads "Expected GPA: 3.8 / 4.0" until he says otherwise.
-EDU_MASTER = dict(EDU, sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.9 / 4.0")
+# 2026-11-12 (Kenneth, JARVIS session): "put the gpa on master as 3.9, remove expected", then
+# asked whether the rest should match: "yes do that". ALL variants now read "GPA: 3.9 / 4.0"
+# with no "Expected". Supersedes the 11-04 expected-3.8 rule above.
+EDU_MASTER = dict(EDU)
 
 AUCTUS = dict(left="Auctus Systems & Ops  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
 # 2026-09-02, Kenneth: "Stanton is lost, I didn't sign my first client yet." The closed-client
