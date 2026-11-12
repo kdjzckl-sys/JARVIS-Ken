@@ -56,12 +56,21 @@ A thirty-year markets career (NYSE specialist, Banc of America Specialist, GETCO
 - event — Penn State lacrosse alum '92, listed as "Sean O'Brien '92 (Bank of America Merrill Lynch)" on the Wealth Management & Private Banking session of Penn State men's lacrosse's career information day in Bank of America Tower, New York, 2024-12-06 — https://gopsusports.com/news/2024/12/6/mens-lacrosse-players-travel-to-new-york-city-for-annual-career-information-day (retrieved 2026-11-12)
 - firm — Sean Thomas O'Brien, BrokerCheck CRD 2157067: Merrill Lynch, Pierce, Fenner & Smith, New York since 2012-11-14 (Series 55, 57, 24; Series 65 and adviser registration since 2021); in industry since 1994 at Adler Coleman — https://brokercheck.finra.org/individual/summary/2157067 (retrieved 2026-11-12)
 
+> Hi Sean, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I saw you spoke at Penn State lacrosse's 2024 career day in New York; I play lacrosse too. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 199 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) LinkedIn same-person check: the profile must show Penn State and a 1992 class year (or lacrosse at Penn State) and Merrill / Bank of America; if not, stop and log it. (2) The same profile must show a markets or trading seat. If it reads as Merrill wealth management or financial advisor, do not send: close the file the way joshua-sheng.md was closed (S&T seat gate). (3) The shared-interest line from Kenneth's side must be true at send time. (4) Blocked by `sarah-kouch.md` (the open Bank of America markets door): set a date only after that thread replies or parks. (5) Do not mention the wealth-management session or his BrokerCheck history in any message.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Sean, I'm Kenneth Lionel, a Seton Hall Mathematical Finance sophomore recruiting for S&T. I saw you spoke at Penn State lacrosse's 2024 career day in New York. I play lacrosse too. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 235 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) LinkedIn same-person check: the profile must show Penn State and a 1992 class year (or lacrosse at Penn State) and Merrill / Bank of America; if not, stop and log it. (2) The same profile must show a markets or trading seat. If it reads as Merrill wealth management or financial advisor, do not send: close the file the way joshua-sheng.md was closed (S&T seat gate). (3) The shared-interest line from Kenneth's side must be true at send time. (4) Blocked by `sarah-kouch.md` (the open Bank of America markets door): set a date only after that thread replies or parks. (5) Do not mention the wealth-management session or his BrokerCheck history in any message.
+Length: 235 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -73,6 +82,7 @@ Character count: 159. Park after that. Re-open no earlier than 2027-03-01, and o
 
 ## Touchpoints
 - 2026-11-12: Filed from os/career/common-ground/extro-fixes.md item 4 (OUTCRY found the second fact: CRD 2157067 entered the industry 1994, two years after the Penn State '92 class). extro re-retrieved the source page and BrokerCheck CRD 2157067 the same day and found the Series 65 / adviser registration and the wealth-management session, recorded above as a seat caveat. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 199 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - COMMON NAME. A BrokerCheck name search (2026-11-12) returns 27 Sean O'Brien / OBrien records; CRD 2157067 is the only one currently at Merrill Lynch. A second Sean Thomas O'Brien (CRD 4338565, FEF Distributors, Sausalito CA / Gaithersburg MD) is NOT him. The Penn State '92 match on LinkedIn is what ties the source page to this CRD.

@@ -57,12 +57,21 @@ The junior rung at Morgan Stanley's fixed income markets floor, ten months into 
 - interest — "Knighten was able to play collegiate lacrosse" during his three and a half years at Southwestern — https://www.southwestern.edu/live/news/17230-video-kaleb-knighten-25-reflects-on-his-journey (retrieved 2026-11-12)
 - move — Southwestern '25 December grad who "headed to New York City to begin his role in the financial services firm's Fixed Income Electronic Trading Desk" at Morgan Stanley — https://www.southwestern.edu/live/news/17230-video-kaleb-knighten-25-reflects-on-his-journey (retrieved 2026-11-12)
 
+> Hi Kaleb, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I read about your path from Southwestern lacrosse to Morgan Stanley; I play lacrosse too. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 199 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Pre-send checks:** (1) Confirm on his LinkedIn that he is still on the MS fixed income e-trading desk; if not, cut the desk clause and re-count. (2) The "I play lacrosse too" line must be true at send time (Kenneth plays). (3) Blocked by `adeel-quraish.md` (open MS markets door, first touch 2026-10-06): set a date only after that thread replies or parks.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Kaleb, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw Southwestern's piece on your path from college lacrosse to Morgan Stanley's Fixed Income Electronic Trading Desk; I play lacrosse too. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 289 (len(), no em dashes). Fits the 300-char note limit.
-
-**Pre-send checks:** (1) Confirm on his LinkedIn that he is still on the MS fixed income e-trading desk; if not, cut the desk clause and re-count. (2) The "I play lacrosse too" line must be true at send time (Kenneth plays). (3) Blocked by `adeel-quraish.md` (open MS markets door, first touch 2026-10-06): set a date only after that thread replies or parks.
+Length: 289 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM (178 chars), then stop:
@@ -74,6 +83,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a Morgan Stanle
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (lacrosse lane), source page re-fetched by extro. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 199 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - Morgan Stanley house holds 9 other files; `adeel-quraish.md` (QIS trader, active) is the open markets door, so this file carries `blocked_by` and no date.

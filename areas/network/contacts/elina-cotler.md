@@ -55,12 +55,21 @@ A Deutsche Bank MD and a titled player (WIM, former US Women's Championship play
 - interest — WIM and "league favourite" pictured at the 2026 NYC Corporate Chess League Summer Spritz as "Managing Director at Deutsche Bank" — https://www.chessbase.in/news/nyccl-summer-spritz-speed-chess-two-sigma-wins-2026 (retrieved 2026-11-12)
 - firm — Managing Director (ChessBase India, 2026 NYCCL Summer Spritz caption); Series 7 at Deutsche Bank Securities Inc., New York (BrokerCheck CRD 4830882; exams also include 52/53/55/79, so the desk is not inferable) — https://brokercheck.finra.org/individual/summary/4830882 (retrieved 2026-11-12)
 
+> Hi Elina, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I saw you play this year's NYCCL Summer Spritz; I was a 2x high school chess champ. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 193 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Deutsche Bank; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `matthew-raskin.md` (the open Deutsche Bank door): set a date only after that thread replies or parks.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Elina, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw you play for Deutsche Bank at the NYC Corporate Chess League's Summer Spritz this year; I was a two-time high-school chess champion. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 287 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Deutsche Bank; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `matthew-raskin.md` (the open Deutsche Bank door): set a date only after that thread replies or parks.
+Length: 287 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -72,6 +81,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a Deutsche Bank
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 4830882 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 193 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - Igor Shneider (DB) is HELD: ChessBase labels him Investment Banking VP. Cotler is the DB chess door.

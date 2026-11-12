@@ -55,12 +55,21 @@ A five-year HSBC S&T junior who went straight from a varsity lacrosse team to th
 - interest — Brown women's lacrosse, class of 2021; senior Q&A lists "Plans after graduation: Sales and Trading at HSBC in NYC" — https://brownbears.com/news/2021/5/10/womens-lacrosse-bruno-catch-up-katelyn-igneri-womens-lacrosse.aspx (retrieved 2026-11-12)
 - firm — Series 7 at HSBC Securities (USA) Inc., New York (BrokerCheck CRD 7384220, in industry since 2021); Brown 2021 Q&A: "Plans after graduation: Sales and Trading at HSBC in NYC" — https://brokercheck.finra.org/individual/summary/7384220 (retrieved 2026-11-12)
 
+> Hi Katelyn, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I saw Brown's senior Q&A on your move from lacrosse to HSBC; I play lacrosse too. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 193 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at HSBC; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `matthew-murray.md` (the open HSBC door): set a date only after that thread replies or parks.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Katelyn, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw Brown's senior Q&A from when you were heading from lacrosse to sales and trading at HSBC; I play lacrosse too. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 267 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at HSBC; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `matthew-murray.md` (the open HSBC door): set a date only after that thread replies or parks.
+Length: 267 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -72,6 +81,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a HSBC sophomor
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (lacrosse lane); source page and BrokerCheck CRD 7384220 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 193 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - One door per house: `matthew-murray.md` holds the open first touch at HSBC, so this file carries `blocked_by` and no date.

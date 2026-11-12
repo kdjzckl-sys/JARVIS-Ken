@@ -55,12 +55,21 @@ A junior-to-mid sales seat at BBVA who organized his firm's corporate chess team
 - interest — named among the team captains "running point internally" as "Paul Schepel (SocGen)" at the NYC Corporate Chess League summer championship (2023) — https://www.chess.com/blog/Alisa_Melekhina/nyc-corporate-chess-league-returns-as-deutsche-bank-prevails-in-mega-summer-knock-out-championships (retrieved 2026-11-12)
 - firm — Series 7 at BBVA Securities Inc., New York, since 3/2025 (BrokerCheck CRD 6414624, in industry since 2020) — https://brokercheck.finra.org/individual/summary/6414624 (retrieved 2026-11-12)
 
+> Hi Paul, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I saw you captained SocGen's NYC corporate chess team; I was a 2x high school chess champ. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 199 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at BBVA Securities; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `alejandro-cuadrado.md` (the open BBVA Securities door): set a date only after that thread replies or parks.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Paul, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw you captained SocGen's team in the NYC Corporate Chess League in 2023; I was a two-time high-school chess champion. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 269 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at BBVA Securities; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `alejandro-cuadrado.md` (the open BBVA Securities door): set a date only after that thread replies or parks.
+Length: 269 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -72,6 +81,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a BBVA Securiti
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 6414624 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 199 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - The chess fact is from his SocGen years; never imply he plays for BBVA.

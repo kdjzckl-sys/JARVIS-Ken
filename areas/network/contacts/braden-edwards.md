@@ -55,12 +55,21 @@ An equity S&T MD who has spent years coaching young lacrosse players: the most n
 - interest — Gettysburg lacrosse co-captain and All-American defenseman (1989, 1990), Gettysburg Athletic Hall of Fame 2009; coached lacrosse 11 years and co-founded the Alcatraz Outlaws travel program — https://bouldercrest.org/person/braden-edwards/ (retrieved 2026-11-12)
 - firm — "Managing Director of Equity Sales and Trading with the Royal Bank of Canada" (Boulder Crest bio, undated); Series 57 at RBC Capital Markets, LLC, San Francisco (BrokerCheck CRD 3214754) — https://brokercheck.finra.org/individual/summary/3214754 (retrieved 2026-11-12)
 
+> Hi Braden, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I read about your All-American lacrosse career at Gettysburg; I play lacrosse too. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 193 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at RBC Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `izaac-brook.md` (the open RBC Capital Markets door): set a date only after that thread replies or parks.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Braden, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I read about your Gettysburg lacrosse career and the Alcatraz Outlaws program you started; I play lacrosse too. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 261 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at RBC Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `izaac-brook.md` (the open RBC Capital Markets door): set a date only after that thread replies or parks.
+Length: 261 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -72,6 +81,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a RBC Capital M
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (lacrosse lane); source page and BrokerCheck CRD 3214754 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 193 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - San Francisco office per BrokerCheck; any call time is Pacific.

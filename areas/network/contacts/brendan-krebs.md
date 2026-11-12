@@ -55,12 +55,21 @@ The junior rung at RBC Capital Markets and a pro lacrosse player. His new Series
 - interest — Manhattan College lacrosse class of 2021, listed for the Jaspers' 2024 Alumni Networking Night as "Analyst - RBC Capital Markets & Professional PLL Player" — https://gojaspers.com/news/2024/1/11/mens-lacrosse-hosts-alumni-networking-night (retrieved 2026-11-12)
 - firm — Series 7 + 63 at RBC Capital Markets, LLC, New York, since 2025-12-24 (BrokerCheck CRD 7609861, Brendan Luke Krebs); Manhattan College 2024 list: "Analyst - RBC Capital Markets" — https://brokercheck.finra.org/individual/summary/7609861 (retrieved 2026-11-12)
 
+> Hi Brendan, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I saw Manhattan College list you as an RBC analyst and PLL player; I play lacrosse too. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 199 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at RBC Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `izaac-brook.md` (the open RBC Capital Markets door): set a date only after that thread replies or parks.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Brendan, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw Manhattan's alumni night list you as an RBC Capital Markets analyst and PLL player; I play lacrosse too. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 261 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at RBC Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `izaac-brook.md` (the open RBC Capital Markets door): set a date only after that thread replies or parks.
+Length: 261 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -73,6 +82,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a RBC Capital M
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (lacrosse lane); source page and BrokerCheck CRD 7609861 retrieved by extro. Draft written. Nothing sent.
 - 2026-11-12: CRD and pro-lacrosse fact recorded (OUTCRY, extro-fixes.md item 3; re-checked by extro on BrokerCheck the same day). He is CRD 7609861: RBC Capital Markets NY, Series 7 + 63, registered 2025-12-24. CRD 3204375 is a different man (RBC, Boston/Hartford/Wakefield, adviser-registered). The 2024 Manhattan College source lists "2021: Analyst - RBC Capital Markets & Professional PLL Player". The draft already names the PLL fact, so it was left unchanged. blocked_by unchanged. Nothing sent.
+- 2026-11-12: note trimmed to 199 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - Identity: two Brendan Krebs records at RBC on BrokerCheck. CRD 3204375 (Boston/Hartford, older; OUTCRY: RBC wealth, in industry since 2000) is NOT him; CRD 7609861 (New York, Series 7 + 63, 2025-12-24) is the analyst. Confirm on LinkedIn before sending. The draft must not say S&T: the desk is unknown.

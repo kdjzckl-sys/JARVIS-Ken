@@ -55,12 +55,21 @@ Junior SIG trader. The Kevin Carl loss claim from the relay is struck (not on th
 - interest — "Nicholas Brinkmann won two of his three games" for Susquehanna in NACCL Season 13 week 6 as SIG clinched a playoff spot — https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap (retrieved 2026-11-12)
 - firm — Series 57 at Susquehanna Securities, LLC, Bala Cynwyd (BrokerCheck CRD 7772155, in industry since 2023) — https://brokercheck.finra.org/individual/summary/7772155 (retrieved 2026-11-12)
 
+> Hi Nicholas, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I saw you win 2 of 3 as SIG clinched the playoffs; I was a 2x high school chess champ. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 199 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Susquehanna International Group; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `devang-patel.md` (the open Susquehanna International Group door): set a date only after that thread replies or parks.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Nicholas, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw you won two of three for Susquehanna in the week SIG clinched its NACCL playoff spot; I was a two-time high-school chess champion. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 288 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Susquehanna International Group; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `devang-patel.md` (the open Susquehanna International Group door): set a date only after that thread replies or parks.
+Length: 288 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -72,6 +81,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a Susquehanna I
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 7772155 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 199 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - One door per house: `devang-patel.md` holds the open first touch at Susquehanna International Group, so this file carries `blocked_by` and no date.

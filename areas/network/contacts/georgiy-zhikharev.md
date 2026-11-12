@@ -55,12 +55,21 @@ Second JPM chess name. Queued behind Nakamura inside the house as well as behind
 - interest — played board 3 for the JPMC team led by NM Asuka Nakamura in the NYC Corporate Chess League (2023) — https://www.chess.com/blog/Alisa_Melekhina/nyc-corporate-chess-league-returns-as-deutsche-bank-prevails-in-mega-summer-knock-out-championships (retrieved 2026-11-12)
 - firm — Series 7 at J.P. Morgan Securities LLC, New York (BrokerCheck CRD 4461247, in industry since 2014) — https://brokercheck.finra.org/individual/summary/4461247 (retrieved 2026-11-12)
 
+> Hi Georgiy, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I saw you on board 3 for JPMorgan in the NYCCL; I was a 2x high school chess champ. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 195 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at JPMorgan Chase; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `sarah-hart.md` (the open JPMorgan Chase door): set a date only after that thread replies or parks.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Georgiy, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw you on board 3 for JPMC in the NYC Corporate Chess League; I was a two-time high-school chess champion. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 260 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at JPMorgan Chase; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `sarah-hart.md` (the open JPMorgan Chase door): set a date only after that thread replies or parks.
+Length: 260 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -72,6 +81,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a JPMorgan Chas
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 4461247 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 195 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - Second in the JPM chess queue after asuka-nakamura.md.

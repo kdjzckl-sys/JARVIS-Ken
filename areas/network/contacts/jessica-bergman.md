@@ -55,12 +55,21 @@ A 34-year fixed income salesperson who stays close to college athletes, and a Ne
 - interest — Brandeis '91 three-year basketball starter (eight points, five rebounds a game); Hall of Fame inductee as a contributor after a decade as President of the Friends of Brandeis Athletics — https://brandeisjudges.com/news/2024/9/24/brandeis-athletics-hall-of-fame-alumni-spotlight-jessica-bergman-91-contributor.aspx (retrieved 2026-11-12)
 - firm — Series 7 at BMO Capital Markets Corp., New York, since 2026-10-14 (BrokerCheck CRD 2221907; TD Securities 2016-06 to 2026-10-08, Credit Suisse 1996-2016). Brandeis 2024 bio: Director at TD Securities covering "some of the largest money funds in the US for all Fixed Income product" — https://brokercheck.finra.org/individual/summary/2221907 (retrieved 2026-11-12)
 
+> Hi Jessica, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I read Brandeis's Hall of Fame piece on your basketball career; I play basketball too. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 198 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at BMO Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `brandon-labanca.md` (the open BMO Capital Markets door): set a date only after that thread replies or parks.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Jessica, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I read Brandeis's Hall of Fame spotlight on your basketball career and fixed income sales work; I play basketball too. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 269 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at BMO Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `brandon-labanca.md` (the open BMO Capital Markets door): set a date only after that thread replies or parks.
+Length: 269 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -72,6 +81,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a BMO Capital M
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (basketball lane); source page and BrokerCheck CRD 2221907 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 198 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - Do not mention the BMO move (not public on any page found; BrokerCheck only). Basketball tie is playing; no Houston or Minnesota.

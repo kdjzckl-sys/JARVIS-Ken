@@ -55,12 +55,21 @@ A futures sales trader at an inter-dealer broker who has kept elite training alo
 - interest — former Penn State safety who won the Wall Street Decathlon "for the second straight year" while a futures trader at Barclays (Penn State, 2013-08-19) — https://www.psu.edu/news/academics/story/smeal-alumni-profile-wall-streets-best-athlete-fuses-finance-and-fitness (retrieved 2026-11-12)
 - firm — Series 7 at TP ICAP Global Markets Americas LLC, New York, since 2015-06-22 (BrokerCheck CRD 5804135; previously ICAP Securities USA and Barclays Capital 2010-2015) — https://brokercheck.finra.org/individual/summary/5804135 (retrieved 2026-11-12)
 
+> Hi Mark, I'm a Seton Hall Math Finance sophomore recruiting for S&T. I read about your Wall Street Decathlon wins; I sprint and lift 4-5 days a week. Open to a 10-minute call?
+> Best, Kenneth
+
+Character count: 189 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at TP ICAP; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Send date 2027-01-19 is after the existing sendable tail; no other house door is open.
+
+## Long version
+
+The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
+
 > Hi Mark, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I read Penn State's profile on your Wall Street Decathlon wins; I do sprint and strength training four to five days a week. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Character count: 271 (len(), no em dashes). Fits the 300-char note limit.
-
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at TP ICAP; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Send date 2027-01-19 is after the existing sendable tail; no other house door is open.
+Length: 271 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -72,6 +81,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a TP ICAP sopho
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (sprint_strength lane); source page and BrokerCheck CRD 5804135 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: note trimmed to 189 chars (free LinkedIn 200 cap); long version kept.
 
 ## Notes
 - The shared interest is training (sprint and strength), not football. Do not claim Kenneth played football.
