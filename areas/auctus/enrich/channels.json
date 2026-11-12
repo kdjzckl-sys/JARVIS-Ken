@@ -4852,9 +4852,21 @@
       "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "two-rivers-title-company-llc": {
-      "attempts": 1,
-      "channels": {},
-      "last_run": "2026-11-11",
+      "attempts": 2,
+      "channels": {
+        "email": {
+          "value": "mcohen@tworiverstitle.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto under 'Matthew A. Cohen, Esq. Founder and CEO' on his own page, decoded",
+          "sources": [
+            "https://tworiverstitle.com/faculty/matthew-a-cohen-esq/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12",
       "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "primetime-title-agency-llc": {
@@ -4924,9 +4936,21 @@
       "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "loandepot-hoboken": {
-      "attempts": 1,
-      "channels": {},
-      "last_run": "2026-11-11",
+      "attempts": 2,
+      "channels": {
+        "email": {
+          "value": "bkechian@loandepot.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto on loanDepot's own Hoboken branch page, decoded; local part = B + Kechian",
+          "sources": [
+            "https://www.loandepot.com/branches/hoboken-nj"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12",
       "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "alpine-mortgage-services": {
@@ -5008,9 +5032,21 @@
       "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "hudson-gold-team": {
-      "attempts": 1,
-      "channels": {},
-      "last_run": "2026-11-11",
+      "attempts": 2,
+      "channels": {
+        "email": {
+          "value": "nader@hudsongold.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto (Email Address) on Nader Rezai's own agent page, decoded",
+          "sources": [
+            "https://hudsongold.com/agents/nader-rezai"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12",
       "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "two-rivers-title-powell": {

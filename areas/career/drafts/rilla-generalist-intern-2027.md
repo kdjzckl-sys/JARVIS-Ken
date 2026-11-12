@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/rilla/450c6d61-15d8-40b8-8f72-bfbe49935831
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/rilla-generalist-intern-2027.md
-generated: 2026-11-11
+generated: 2026-11-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -83,9 +83,11 @@ Dear Rilla team,
 
 Rilla sells to companies that sell offline, to buyers who aren't tech companies. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, and that's the work I already do, plus the software behind it.
 
-Since January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, from sourcing and decision-maker verification to multi-channel outreach, and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals. The rest is selling with no software in front of it. At Primerica I run 10–15 appointments a week with households from a market I sourced myself, off 100+ outbound contacts. At WOW Brand I rebuilt guest acquisition and took the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook.
+Since January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, from sourcing and decision-maker verification to multi-channel outreach, and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals.
 
-You ask for evidence of hard things figured out alone. Auctus is that: nobody handed me a playbook for an outbound engine, so I built one. Your posting says your generalists are constantly talking to and visiting customers in the field. I want that: the selling I do now, at a company whose customers live and work in the real world.
+The rest is selling with no software in front of it. At Primerica I run 10–15 appointments a week with households from a market I sourced myself, off 100+ outbound contacts. At WOW Brand I rebuilt guest acquisition and took the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook.
+
+You ask for evidence of hard things figured out alone. Auctus is that: nobody handed me a playbook for an outbound engine, so I built one. Your posting says your generalists are constantly talking to and visiting customers in the field. I'd like to do the selling I do now at a company whose customers live and work in the real world.
 
 The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 

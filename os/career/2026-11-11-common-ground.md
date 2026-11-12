@@ -29,12 +29,15 @@ Not found with chess teams (zero, said plainly): BBVA, BNP Paribas, RBC, Scotiab
 | Firm | Person | Seat | Evidence | Source |
 |---|---|---|---|---|
 | **Goldman Sachs** | Melvis Langyintuo | global macro trader (ex-Morgan Stanley, ex-JPMorgan) | played on Skidmore's basketball team; class president | [Business Insider slideshow](https://businessinsider.in/Here-are-19-of-the-best-basketball-players-on-Wall-Street/But-thats-not-all-/slideshow/49542158.cms) (undated: confirm current seat) |
+| **RBC Capital Markets** | Braden Edwards | MD, Equity Sales & Trading (office not stated) | **lacrosse**: Gettysburg co-captain, All-American defenseman 1989-90, Gettysburg Athletic Hall of Fame 2009 | [Boulder Crest](https://bouldercrest.org/person/braden-edwards/) |
 | **BNP Paribas** | J.P. Muir | MD, Global Prime Brokerage | basketball was "the gateway" to his career | [Global Custodian](https://www.globalcustodian.com/?p=48015) |
 | **JPMorgan** | Jody Parker | not stated | coaches basketball on the side | CRM: contacts/jody-parker.md (Kenneth's own note) |
 | **Seton Hall alum** | Michael Nzei '18 | in alumni pipeline | SHU men's basketball, Big East scholar-athlete | CRM: alumni/pipeline.md |
 | **Trillium** | Chris Moon | incoming equity trader (Aug 2025-) | working out; trades options | [village.ai](https://village.ai/person/chris-moon-NDYwMjQ2MjM) |
 | Redburn (equity sales, NYC) | Julian Lipinski | equity sales | St. Rose men's basketball star | [Saint Rose](https://www.strose.edu/?p=142978) |
 | **BMO** | Vail Hartman | | varsity track and field, Michigan: UNVERIFIED, don't use until read | CRM |
+
+Searched 11-12, still zero on the open web: BBVA, Scotiabank, Gemini, Bank of China. Kalshi: no named person shares an interest. Its affiliated trading arm hires people with competitive-games backgrounds such as poker ([eFinancialCareers](https://www.efinancialcareers.co.uk/news/prediction-markets-jobs-kalshi-polymarket)). These firms need the LinkedIn pass.
 
 ## Tamil / South India
 - No sourced individual yet. Names are never used to guess heritage.

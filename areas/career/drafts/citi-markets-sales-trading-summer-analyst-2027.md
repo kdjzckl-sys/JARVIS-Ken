@@ -6,12 +6,12 @@ role_status: open
 eligible: no
 score: 46
 closes: 2026-11-13
-days_left: 2
+days_left: 1
 apply_url: https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Markets---Sales-and-Trading--Summer-Analyst--New-York-City---US--2027_25928736
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md
-generated: 2026-11-11
+generated: 2026-11-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -101,11 +101,13 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 >
 > I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029, and your posting asks for Fall 2027 or Spring 2028 graduates.
 >
-> I'm applying anyway because the work it describes, rotating across products, pitching trade ideas, and researching and marketing securities to institutional clients, is the work I already choose to do. On my own time I built a two-sided limit order book simulator with a market-making seat in it and calibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified five of my parameters, which was the point: I wanted the market to tell me where my model was wrong. As Co-Vice President of the Hall Street Fund, our student-managed fund, I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share Merck position, then defended it to a committee whose job was to find the hole.
+> I'm applying anyway because of the work it describes: rotating across products, pitching trade ideas, and researching and marketing securities to institutional clients. That's the work I already choose to do. On my own time I built a two-sided limit order book simulator with a market-making seat in it and calibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified five of my parameters, which was the point: I wanted the market to tell me where my model was wrong.
 >
-> Citi is where I've already spent the most time looking at how a Markets business works. I've completed your Markets & Securities Services programme and the Citi Markets Quantitative Analysis virtual programme. A rotational summer is what I'm after, because I haven't earned an opinion yet on which product fits me, and rotating is how I'd form one.
+> As Co-Vice President of the Hall Street Fund, our student-managed fund, I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share Merck position, then defended it to a committee whose job was to find the hole.
 >
-> If the graduation window is firm, I'd rather be told no by Citi this year than wait a year to find out. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for considering it. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+> I've already completed two of Citi's own virtual programmes, Markets & Securities Services and Markets Quantitative Analysis, so this isn't my first look at how your Markets business works. A rotational summer is what I'm after, because I haven't earned an opinion yet on which product fits me, and rotating is how I'd form one.
+>
+> If the graduation window is firm, I understand. I'd still rather hear no from Citi this year than wait a year to ask. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for considering it. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
 

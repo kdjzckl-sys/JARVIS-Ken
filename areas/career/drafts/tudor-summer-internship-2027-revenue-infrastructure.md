@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/tudorgroup/jobs/8103095
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/tudor-summer-internship-2027-revenue-infrastructure.md
-generated: 2026-11-11
+generated: 2026-11-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -94,7 +94,9 @@ The posting says *"There is a minimum commitment of 10 weeks during summer"* and
 >
 > Both of my independent projects this fall test a model against real market data. I'm a Mathematical Finance sophomore at Seton Hall, applying for a Revenue role in Tudor's Summer 2027 internship in New York.
 >
-> The first is an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions with point-in-time ALFRED vintages and scored walk-forward across 233 meetings. It gets 84.6% of directional calls right, against 68.7% for always predicting a hold. Then I benchmarked it against the fed funds futures strip and published that the market prices moves 18.5 points better at equal false-alarm cost. The second is a two-sided limit order book in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names. On the equity side, I wrote the healthcare thesis behind the Hall Street Fund's 200-share Merck & Co. allocation.
+> The first is an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions with point-in-time ALFRED vintages and scored walk-forward across 233 meetings. It gets 84.6% of directional calls right, against 68.7% for always predicting a hold. Then I benchmarked it against the fed funds futures strip and published that the market prices moves 18.5 points better at equal false-alarm cost.
+>
+> The second is a two-sided limit order book in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and exposed one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names. On the equity side, I wrote the healthcare thesis behind the Hall Street Fund's 200-share Merck & Co. allocation.
 >
 > Tudor runs discretionary and quantitative global macro next to equity strategies. My Fed model asks the question a macro desk asks every meeting. The market answered it better. I want to learn how a macro firm decides what the market knows that a model doesn't, and when the model is the one that's right.
 >

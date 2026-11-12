@@ -73,7 +73,9 @@ Dear Rilla team,
 
 Rilla sells to companies that sell offline, to buyers who aren't tech companies. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, and that's the work I already do, plus the software behind it.
 
-Since January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, from sourcing and decision-maker verification to multi-channel outreach, and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals. The rest is selling with no software in front of it. At Primerica I run 10–15 appointments a week with households from a market I sourced myself, off 100+ outbound contacts. At WOW Brand I rebuilt guest acquisition and took the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook.
+Since January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, from sourcing and decision-maker verification to multi-channel outreach, and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals.
+
+The rest is selling with no software in front of it. At Primerica I run 10–15 appointments a week with households from a market I sourced myself, off 100+ outbound contacts. At WOW Brand I rebuilt guest acquisition and took the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook.
 
 You ask for evidence of hard things figured out alone. Auctus is that: nobody handed me a playbook for an outbound engine, so I built one. Your posting says your generalists are constantly talking to and visiting customers in the field. I'd like to do the selling I do now at a company whose customers live and work in the real world.
 
