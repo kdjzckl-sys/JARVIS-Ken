@@ -7754,3 +7754,5 @@ Weekdays checked with Python datetime: Fri 11-20, Mon 11-23, Fri 12-04, Mon 12-0
 > Stillman School of Business, Seton Hall University
 
 **Long-horizon observation:** none. **Handoffs to extro:** none.
+
+- 2026-11-12 (from extro): **Harry Moumdjian**, Seton Hall B.S. Finance, MD and Head of Sales, BNY Global Markets Trading (https://delex.delbarton.org/hosts/bank-of-new-york-mellon). A natural HSF speaker. Extro holds the 1:1 (`contacts/harry-moumdjian.md`, send 11-24). **No pirate approach before 2026-12-22.** If he answers extro, the speaker ask goes through that thread.

@@ -5,6 +5,7 @@ tier: md
 entry: sourced
 role: "Managing Director, Head of Sales, Global Markets Trading (GMT), BNY"
 firm: BNY (The Bank of New York)
+group: "Global Markets Trading"
 how_met: cold
 how_kenneth_knows: ""
 status: cold
@@ -42,6 +43,10 @@ crm: st
 - **Junior attempt on the same desk, 2026-11-12:** searched BNY's first-party iFlow / Global Markets Trading surfaces for an analyst or associate. The only named people are senior: Jason Vitale (Head of GMT), Bob Savage (Head of Markets Strategy and Insights), and the regional macro strategists John Velis, Geoff Yu and Wee Khoon Chong. No analyst or associate is published. The attempt failed, so he enters, and the Seton Hall tie outranks a cold junior at another house.
 
 **Never cite:** the host page lists him as a Delbarton parent. That's a family detail, for prep only.
+
+## Why them
+
+Seton Hall finance alum who built a career in FX sales (VP at Goldman Sachs, then Global Head of eFX Sales at Morgan Stanley). Since 2018 at BNY, now running sales for Global Markets Trading across FX, fixed income, equities and capital markets, plus the Markets Strategy and Insights team and iFlow. He's the senior Seton Hall node on a markets floor.
 
 ## Lane ownership with pirate
 

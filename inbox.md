@@ -445,3 +445,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-11 21:15] clipping ingested (auto): **TACT: Mitigating Overthinking and Overacting in Coding Agents via Activation Steering**
 [2026-11-12 09:19] bmw FAILED — API max_turns: max_turns
 [2026-11-12 09:24] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-12-purpose-founder-to-app-split.md (turns=37, cost=$2.1137)
+[2026-11-12 09:28] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-12-extro-daily.md (turns=43, cost=$3.4767)
