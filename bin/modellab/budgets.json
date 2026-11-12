@@ -26,7 +26,8 @@
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
       "thinking": true, "min_cap": { "one_number": 532, "lesson": null },
       "finance_det": "10/10 at cap 1100", "latency": "3-4.5 s one number, 18-38 s tails",
-      "note": "Lesson shape not measured."
+      "starved_at": { "call_script": [900] },
+      "note": "Lesson shape not measured. Call-script shape (lambo/script, 2026-11-12): thinking ON at 900 = 1/4 empty (900/900 reasoning) and 3/4 cut off (finish=length, ~475 reasoning); email 1/2 empty. Thinking OFF (chat_template_kwargs.enable_thinking:false) at 900 = 3/3 complete in 477-601 tokens, first text ~1 s; live route 7/7 clean. Use thinking OFF for prose routes whose numbers are computed in code."
     },
     "gemini:gemini-2.5-flash": {
       "thinking": true, "min_cap": { "one_number": null, "lesson": 1100 },

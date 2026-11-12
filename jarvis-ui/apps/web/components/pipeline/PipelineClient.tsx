@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { PipelineBoard } from "./PipelineBoard";
 import { DealEditor } from "./DealEditor";
@@ -108,7 +108,10 @@ export function PipelineClient({ initial }: { initial: Store }) {
   const busy = useRef(false); // suppress poll-merge during edit/save
   // Last JSON seen per poll — skip setState when a tick brings nothing new, so an
   // idle poll never re-renders the board (keeps the memoized cards memoized).
-  const lastDealsJson = useRef("");
+  // Seeded with what the page rendered, so the first poll (which has no ETag yet) doesn't read the
+  // same book as a change and redraw every card 6 s after load.
+  const [initialJson] = useState(() => JSON.stringify(initial));
+  const lastDealsJson = useRef(initialJson);
   const dealsEtag = useRef(""); // ETag of the last /api/lambo/deals 200
   const lastOutboundJson = useRef("");
 
@@ -379,19 +382,27 @@ export function PipelineClient({ initial }: { initial: Store }) {
   // Board filter: name search (company/contact/source, case-insensitive substring)
   // AND the dial-view corporate hide. Applied together so the board shows only
   // dialable, matching leads across every stage.
-  const q = query.trim().toLowerCase();
+  //
+  // The board filters on a DEFERRED copy of the query: the search box repaints on the keystroke, and
+  // the board re-render that follows runs at low priority in interruptible slices. Measured 2026-11-12:
+  // a keystroke that changes which cards show cost 0.4-1.2 s of blocked main thread, so typing lagged.
+  const deferredQuery = useDeferredValue(query);
+  const q = deferredQuery.trim().toLowerCase();
   const dropCorporate = auctusActive && hideCorporate;
-  const file =
-    q || dropCorporate
-      ? {
-          ...rawFile,
-          deals: rawFile.deals.filter((d) => {
-            if (dropCorporate && d.segment === "corporate") return false;
-            if (q && ![d.title, d.subtitle, d.source].some((f) => f?.toLowerCase().includes(q))) return false;
-            return true;
-          }),
-        }
-      : rawFile;
+  const file = useMemo(
+    () =>
+      q || dropCorporate
+        ? {
+            ...rawFile,
+            deals: rawFile.deals.filter((d) => {
+              if (dropCorporate && d.segment === "corporate") return false;
+              if (q && ![d.title, d.subtitle, d.source].some((f) => f?.toLowerCase().includes(q))) return false;
+              return true;
+            }),
+          }
+        : rawFile,
+    [rawFile, q, dropCorporate],
+  );
   const stats = summarize(file, active);
 
   // Strip metrics come from the FULL pipeline (not the search filter) so the
