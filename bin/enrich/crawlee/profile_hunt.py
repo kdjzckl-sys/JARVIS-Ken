@@ -18,7 +18,9 @@ USAGE  python bin/enrich/crawlee/profile_hunt.py QUEUE.json [QUEUE2.json ...] --
 """
 from __future__ import annotations
 
+import gzip
 import html as htmlmod
+import zlib
 import json
 import re
 import ssl
@@ -55,9 +57,18 @@ def fetch(url: str, limit: int = 2_000_000) -> str:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xml,*/*"})
         with urllib.request.urlopen(req, timeout=10, context=CTX) as r:
             raw = r.read(limit)
+            # some servers gzip even when the request never asked for it (barrandbarr.com,
+            # 2026-11-12); urllib does not decompress, so the page read as empty
+            enc = (r.headers.get("Content-Encoding") or "").lower()
+            if enc == "gzip" or raw[:2] == b"\x1f\x8b":
+                raw = gzip.decompress(raw)
+            elif enc == "deflate":
+                raw = zlib.decompress(raw)
             cs = r.headers.get_content_charset() or "utf-8"
             return raw.decode(cs, "replace")
     except Exception:
+        # A 403/429 is the site declining automated reads. Respect it: no retry with another client
+        # to get past the block (a curl fallback was tried and removed 2026-11-12).
         return ""
 
 
