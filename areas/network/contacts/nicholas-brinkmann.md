@@ -1,0 +1,77 @@
+---
+name: Nicholas Brinkmann
+network: s-and-t
+crm: st
+crm_secondary: []
+tier: analyst
+entry: sourced
+role: "Trader (Series 57), Susquehanna Securities, Bala Cynwyd (BrokerCheck)"
+firm: "Susquehanna International Group"
+how_met: cold
+how_kenneth_knows: ""
+status: cold
+source: common-ground-workflow
+sourced: 2026-11-12
+first_touch: ""
+planned_first_touch: ""
+last_touch: ""
+next_touch: ""
+priority: low
+pirate_overlap: false
+blocked_by: devang-patel.md
+personal_hook: "chess: 'Nicholas Brinkmann won two of his three games' for Susquehanna in NACCL Season 13 week 6 as SIG clinched a playoff spot https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap"
+email: ""
+linkedin: ""
+channel: linkedin
+channel_verified: none
+channel_source: "Profile URL not retrieved (no logged-in LinkedIn access by policy). Kenneth finds it by name + firm before sending."
+channel_checked: ""
+source_urls:
+  - https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap
+  - https://brokercheck.finra.org/individual/summary/7772155
+---
+
+# Nicholas Brinkmann
+
+## Gate fields: all five pass
+
+| Field | Value | Source |
+|---|---|---|
+| Full name | Nicholas Brinkmann | https://brokercheck.finra.org/individual/summary/7772155 |
+| Current firm | Susquehanna International Group | BrokerCheck CRD 7772155 (retrieved 2026-11-12) |
+| Current seat | Series 57 at Susquehanna Securities, LLC, Bala Cynwyd (BrokerCheck CRD 7772155, in industry since 2023) | BrokerCheck + source page |
+| Why-them | Shared interest (chess): "Nicholas Brinkmann won two of his three games" for Susquehanna in NACCL Season 13 week 6 as SIG clinched a playoff spot | https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap |
+| Source URL | https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap | retrieved 2026-11-12 |
+
+## Why this person matters
+Junior SIG trader. The Kevin Carl loss claim from the relay is struck (not on the page).
+
+## Draft — first touch (LinkedIn connection note)
+
+**Channel:** LinkedIn connection note.
+
+**Evidence:**
+
+- interest — "Nicholas Brinkmann won two of his three games" for Susquehanna in NACCL Season 13 week 6 as SIG clinched a playoff spot — https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap (retrieved 2026-11-12)
+- firm — Series 57 at Susquehanna Securities, LLC, Bala Cynwyd (BrokerCheck CRD 7772155, in industry since 2023) — https://brokercheck.finra.org/individual/summary/7772155 (retrieved 2026-11-12)
+
+> Hi Nicholas, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw you won two of three for Susquehanna in the week SIG clinched its NACCL playoff spot; I was a two-time high-school chess champion. Would you have 10 minutes for a call?
+> Best, Kenneth
+
+Character count: 288 (len(), no em dashes). Fits the 300-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Susquehanna International Group; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `devang-patel.md` (the open Susquehanna International Group door): set a date only after that thread replies or parks.
+
+## Follow-up trigger
+14 days after the note is accepted with no reply, send one DM, then stop:
+
+> Hi Nicholas, following up on my note. One question if a call is hard to fit: what was the SIG interview process like from the inside?
+> Best, Kenneth
+
+Park after that. Re-open no earlier than 2027-03-01, and only on a Susquehanna International Group sophomore or S&T summer program posting.
+
+## Touchpoints
+- 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 7772155 retrieved by extro. Draft written. Nothing sent.
+
+## Notes
+- One door per house: `devang-patel.md` holds the open first touch at Susquehanna International Group, so this file carries `blocked_by` and no date.

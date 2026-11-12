@@ -1,27 +1,21 @@
 ---
-generated: 2026-11-11 18:05
+generated: 2026-11-12 12:10
 tool: bin/career/sweep.py
 class: C
 ---
 
-# Career sweep - 2026-11-11
+# Career sweep - 2026-11-12
 
 Deterministic, $0. **Hunter: read this before searching anything.** The web search is for what this sweep cannot see (own-portal employers: Citi, Two Sigma, Bridgewater, SIG, Optiver, Verition-style Greenhouse boards not yet in boards.json).
 
 | boards | postings | student-relevant | not on board | **net-new today** | URL drift | CV missing | drafts pending | submitted |
 |---|---|---|---|---|---|---|---|---|
-| 55 | 6309 | 178 | 127 | **3** | 15 | 0 | 34 | 0 |
+| 55 | 6315 | 178 | 127 | **0** | 16 | 0 | 29 | 4 |
 
 
-## 1. Net-new postings since the previous sweep (2026-11-10-boards.json)
+## 1. Net-new postings since the previous sweep (2026-11-11-boards.json)
 
-**3 new** first-party posting(s). These are LEADS - the five-field gate still applies; read the posting for class year before scoring.
-
-| Employer | Title | Location | URL |
-|---|---|---|---|
-| Brex | Software Engineer, Intern  (Summer 2027) | San Francisco, California, United States | https://www.brex.com/careers/8936403002?gh_jid=8936403002 |
-| Notion | Product Design Intern (Summer 2027) | New York, New York | https://jobs.ashbyhq.com/notion/ea6f01b1-dda2-4b0f-b351-d3e7c5e9c9e9 |
-| Robinhood | People Partner Intern (Summer 2027) | New York, NY | https://boards.greenhouse.io/robinhood/jobs/8197614?t=gh_src=&gh_jid=8197614 |
+None. 6315 postings seen across 55 boards; 178 student-relevant; 127 not yet on the board (all already seen yesterday).
 
 **Boards unreachable this run** (reported, not dropped):
 
@@ -29,7 +23,7 @@ Deterministic, $0. **Hunter: read this before searching anything.** The web sear
   Old Mission                  greenhouse/oldmissioncapital  HTTPError
 ```
 
-## 2. Apply-URL drift (15 need attention)
+## 2. Apply-URL drift (16 need attention)
 
 ```
 [MOVED] academy-securities-internship-interest-form. 200
@@ -38,10 +32,11 @@ Deterministic, $0. **Hunter: read this before searching anything.** The web sear
 [FAIL ] citadel-securities-discover-us-2027.md       403
 [MOVED] evercore-isi-equities-sales-trading-2028.md  200
 [MOVED] evercore-wealth-management-summer-analyst-20 200
-[FAIL ] future-founders-fellowship.md                202
+[FAIL ] future-founders-fellowship.md                RemoteDisconnected
 [MOVED] gemini-prediction-markets-operations-intern- 200
 [MOVED] gemini-product-management-intern-winter-2027 200
 [FAIL ] melius-swe-intern-fall-winter-2026.md        404
+[FAIL ] palantir-year-swe-intern.md                  TimeoutError
 [MOVED] point72-quantitative-developer-intern-s2027. 200
 [FAIL ] traders-at-berkeley-berkeley-trading-competi 401
 [FAIL ] traders-at-mit-intercollegiate-trading-compe 401
@@ -51,7 +46,7 @@ Deterministic, $0. **Hunter: read this before searching anything.** The web sear
 
 A 403 is usually a bot wall. Open it in a real browser before demoting - the drop-dead date for 'does this exist' is short, the one for a deadline is not (les-00003).
 
-## 3. Resume routing (ok 56 / missing 0 / review 9 / PDFs missing: none)
+## 3. Resume routing (ok 55 / missing 0 / review 9 / PDFs missing: none)
 
 ```
 [REVIEW ] bbva-2027-corporate-credit-risk-summer-internship-ny lane=fit-other    has=FINANCE    expect=MASTER      (profile.yml resume.variants[default])
@@ -67,6 +62,6 @@ A 403 is usually a bot wall. Open it in a real browser before demoting - the dro
 
 ## 4. Review drafts (`areas/career/drafts/README.md`)
 
-- 34 live roles have a packet -> 34 draft files (34 changed this run)
-- review: 34 pending / 0 approved; submitted: 0
+- 33 live roles have a packet -> 33 draft files (0 changed this run)
+- review: 29 pending / 4 approved; submitted: 4
 - 24 live roles have NO packet yet - listed at the bottom of the index; hunter owes them

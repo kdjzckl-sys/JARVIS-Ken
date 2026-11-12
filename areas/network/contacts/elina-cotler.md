@@ -1,0 +1,78 @@
+---
+name: Elina Cotler
+network: s-and-t
+crm: st
+crm_secondary: []
+tier: md
+entry: sourced
+role: "Managing Director, Deutsche Bank (ChessBase India 2026); BrokerCheck: Series 7, Deutsche Bank Securities, New York; desk not stated"
+firm: "Deutsche Bank"
+how_met: cold
+how_kenneth_knows: ""
+status: cold
+source: common-ground-workflow
+sourced: 2026-11-12
+first_touch: ""
+planned_first_touch: ""
+last_touch: ""
+next_touch: ""
+priority: medium
+pirate_overlap: false
+blocked_by: matthew-raskin.md
+personal_hook: "chess: WIM and 'league favourite' pictured at the 2026 NYC Corporate Chess League Summer Spritz as 'Managing Director at Deutsche Bank' https://www.chessbase.in/news/nyccl-summer-spritz-speed-chess-two-sigma-wins-2026"
+email: ""
+linkedin: ""
+channel: linkedin
+channel_verified: none
+channel_source: "Profile URL not retrieved (no logged-in LinkedIn access by policy). Kenneth finds it by name + firm before sending."
+channel_checked: ""
+source_urls:
+  - https://www.chessbase.in/news/nyccl-summer-spritz-speed-chess-two-sigma-wins-2026
+  - https://brokercheck.finra.org/individual/summary/4830882
+---
+
+# Elina Cotler
+
+## Gate fields: all five pass
+
+| Field | Value | Source |
+|---|---|---|
+| Full name | Elina Cotler | https://brokercheck.finra.org/individual/summary/4830882 |
+| Current firm | Deutsche Bank | BrokerCheck CRD 4830882 (retrieved 2026-11-12) |
+| Current seat | Managing Director (ChessBase India, 2026 NYCCL Summer Spritz caption); Series 7 at Deutsche Bank Securities Inc., New York (BrokerCheck CRD 4830882; exams also include 52/53/55/79, so the desk is not inferable) | BrokerCheck + source page |
+| Why-them | Shared interest (chess): WIM and "league favourite" pictured at the 2026 NYC Corporate Chess League Summer Spritz as "Managing Director at Deutsche Bank" | https://www.chessbase.in/news/nyccl-summer-spritz-speed-chess-two-sigma-wins-2026 |
+| Source URL | https://www.chessbase.in/news/nyccl-summer-spritz-speed-chess-two-sigma-wins-2026 | retrieved 2026-11-12 |
+
+## Why this person matters
+A Deutsche Bank MD and a titled player (WIM, former US Women's Championship player) who anchors the bank's chess team. Desk unconfirmed; the registrations span muni, equity trading and banking.
+
+## Draft — first touch (LinkedIn connection note)
+
+**Channel:** LinkedIn connection note.
+
+**Evidence:**
+
+- interest — WIM and "league favourite" pictured at the 2026 NYC Corporate Chess League Summer Spritz as "Managing Director at Deutsche Bank" — https://www.chessbase.in/news/nyccl-summer-spritz-speed-chess-two-sigma-wins-2026 (retrieved 2026-11-12)
+- firm — Managing Director (ChessBase India, 2026 NYCCL Summer Spritz caption); Series 7 at Deutsche Bank Securities Inc., New York (BrokerCheck CRD 4830882; exams also include 52/53/55/79, so the desk is not inferable) — https://brokercheck.finra.org/individual/summary/4830882 (retrieved 2026-11-12)
+
+> Hi Elina, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw you play for Deutsche Bank at the NYC Corporate Chess League's Summer Spritz this year; I was a two-time high-school chess champion. Would you have 10 minutes for a call?
+> Best, Kenneth
+
+Character count: 287 (len(), no em dashes). Fits the 300-char note limit.
+
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Deutsche Bank; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `matthew-raskin.md` (the open Deutsche Bank door): set a date only after that thread replies or parks.
+
+## Follow-up trigger
+14 days after the note is accepted with no reply, send one DM, then stop:
+
+> Hi Elina, following up on my note. One question if a call is hard to fit: which seat at Deutsche would you point a sophomore toward if they like fast, competitive work?
+> Best, Kenneth
+
+Park after that. Re-open no earlier than 2027-03-01, and only on a Deutsche Bank sophomore or S&T summer program posting.
+
+## Touchpoints
+- 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 4830882 retrieved by extro. Draft written. Nothing sent.
+
+## Notes
+- Igor Shneider (DB) is HELD: ChessBase labels him Investment Banking VP. Cotler is the DB chess door.
+- One door per house: `matthew-raskin.md` holds the open first touch at Deutsche Bank, so this file carries `blocked_by` and no date.

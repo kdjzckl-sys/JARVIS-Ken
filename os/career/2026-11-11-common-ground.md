@@ -168,3 +168,83 @@ Verified shared-interest leads from the 11-12 workflow pass. Drafts only; nothin
 - Houston Cougars / UH Bauer alumni in NY S&T: none named.
 - Sprint / track: no sprinters found at any listed firm.
 - Blocked, retry by hand: USA Lacrosse "Lacrosse prepares J.P. Morgan staffers" (404), Business Insider India lists (DNS), JHU lacrosse trip (403), Goldman careers blog (403), Citadel Securities Rabil page (403), SHU colloquium bios PDF (410).
+
+## Sweep 2026-11-12 (workflow)
+
+Second pass of the day. Drafts only; nothing sent. Every source URL below was re-fetched by extro on 11-12, and every filed contact's current firm was checked against FINRA BrokerCheck. 24 contact files written (`crm: st`, `network: s-and-t`, `entry: sourced`). Three are open doors with dates (Onyiriuka 2027-01-13, Rubin 2027-01-19, Peyser 2027-01-25); the other 21 carry `blocked_by` the house's open first touch.
+
+### Chess
+| Firm | Person | Seat | Evidence | Source | Status |
+|---|---|---|---|---|---|
+| Goldman Sachs | NM Deepyaman Datta | not stated | beat previously undefeated Hilby (Capital One), NACCL S13 wk 6 | [chess.com S13 wk 6](https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap) | keep_old: confirm seat |
+| Susquehanna (SIG) | Tej Lalvani | not stated | 3/3; d-file pin clinched SIG's playoff spot (strongest SIG hook) | same | keep_old: confirm seat |
+| Susquehanna (SIG) | Yury Ustinovskiy | not stated | 2.5/3, S12 wk 6; "won on time" is NOT on the page | [chess.com S12 wk 6](https://www.chess.com/blog/charlottechesscenter/naccl-playoff-field-set-week-6-knockout-preview) | keep_old: confirm seat |
+| Susquehanna (SIG) | Andrew Peterson | not stated | 3/3, S12 wk 6 (common name) | same | keep_old: confirm seat |
+| Susquehanna (SIG) | Nicholas Brinkmann | Series 57 trader, Bala Cynwyd (BrokerCheck 7772155) | won 2 of 3, S13 wk 6 | [chess.com S13 wk 6](https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap) | filed: `contacts/nicholas-brinkmann.md`, blocked_by `devang-patel.md` |
+| Susquehanna (SIG) | Nalin Khanna | Series 57 trader, Bala Cynwyd (BrokerCheck 7805705) | SIG second board, S13 wk 6 (no win to cite) | same | filed: `contacts/nalin-khanna.md`, blocked_by `devang-patel.md` |
+| Susquehanna (SIG) | Leo Wang | not stated | SIG fifth board, 10 pts, S12 (very common name) | [chess.com S12 wk 6](https://www.chess.com/blog/charlottechesscenter/naccl-playoff-field-set-week-6-knockout-preview) | keep_old: confirm seat |
+| Susquehanna (SIG) | Eugene Strulyov | not stated | decided the SIG/Jump tiebreak, S12 | same | keep_old: confirm seat |
+| Susquehanna (SIG) | Ella Papanek | SIG team captain, WCCC 2024; no job title | "Chess is a big part of the culture at SIG" (via WSJ) | [InvestmentNews](https://www.investmentnews.com/industry-news/news/asset-managers-to-square-off-at-global-chess-championship-254404) | keep_old: confirm seat |
+| DRW | FM Igor Tsyganov | not stated | 1.5/3, S13 wk 6; FIDE ID and Illinois Open unretrieved | [chess.com S13 wk 6](https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap) | keep_old: confirm seat |
+| Jump Trading | Adam Muhs | not stated | Jump fifth board, 10 pts, S12 | [chess.com S12 wk 6](https://www.chess.com/blog/charlottechesscenter/naccl-playoff-field-set-week-6-knockout-preview) | keep_old: confirm seat |
+| Jane Street | Alexander Schrader | Series 57 trader, New York (BrokerCheck 7755138) | walked his opponent's king out to f5, S12 wk 1 | [chess.com S12 wk 1](https://www.chess.com/blog/charlottechesscenter/naccl-season-12-kicks-off-week-1-recap) | filed: `contacts/alexander-schrader.md`, blocked_by `taig-singh.md` |
+| J.P. Morgan | Tobias Gaglio | no title; "captain" only implied | describes JPM's ~500-player global chess club | [FIDE](https://www.fide.com/decision-making-from-chessboard-to-boardroom/) | keep_old: confirm seat |
+| UBS | Stefan Candea | no title; office unknown | UBS Zurich chess club, expanding to US and India | same | keep_old: confirm seat |
+| Deutsche Bank | William Graif | associate engineer (tech) | competed from childhood; WCCC 2024 NYC | [Daily Maverick](https://www.dailymaverick.co.za/article/2024-06-18-wall-street-bankers-beaten-in-smartest-chess-tournament/) | keep (gate hold: tech seat, not S&T; no file) |
+| RBC Capital Markets (2018) | FM Kyron Griffith | not stated; current employer unknown | RBC captain, NYCCL 2018; IM | [US Chess 2018](https://new.uschess.org/news/alisa-ny-corporate-chess-league-lessons-playing-organizing) | keep_old: confirm seat |
+| RBC Capital Markets | Andy Ansel | Series 7, New York (BrokerCheck 1955809) | played for RBC in NYCCL Season 1 (2018 game header only) | same | filed: `contacts/andy-ansel.md`, blocked_by `izaac-brook.md` |
+
+### Basketball
+| Firm | Person | Seat | Evidence | Source | Status |
+|---|---|---|---|---|---|
+| BMO Capital Markets (was TD Securities) | Jessica Bergman | Series 7, BMO CM New York since 2026-10-14 (BrokerCheck 2221907); Director, FI money-fund sales at TD per the 2024 page | Brandeis '91 three-year basketball starter, Hall of Fame contributor | [Brandeis](https://brandeisjudges.com/news/2024/9/24/brandeis-athletics-hall-of-fame-alumni-spotlight-jessica-bergman-91-contributor.aspx) | keep (filed: `contacts/jessica-bergman.md`, blocked_by `brandon-labanca.md`). MOVE found on BrokerCheck; the input said TD |
+
+### Lacrosse
+| Firm | Person | Seat | Evidence | Source | Status |
+|---|---|---|---|---|---|
+| RBC Capital Markets | Brendan Krebs | Series 7, New York since 2025-12-24 (BrokerCheck 7609861); "Analyst" in Jan 2024 | Manhattan College lacrosse '21, PLL player | [GoJaspers](https://gojaspers.com/news/2024/1/11/mens-lacrosse-hosts-alumni-networking-night) | keep (filed: `contacts/brendan-krebs.md`, blocked_by `izaac-brook.md`) |
+| Bank of America | Brian Kirkwood | not stated (2019) | led Providence lacrosse's BofA trading-floor tour | [Friars 2019](https://friars.com/news/2019/1/14/mens-lacrosse-friar-lacrosse-travels-to-nyc-for-networking-day) | keep_old: confirm seat |
+| Jefferies | Matt Pymm | not stated (2019) | co-hosted Providence lacrosse on the Jefferies floor | same | keep_old: confirm seat |
+| Jefferies | Brian McCarthy | Series 57 trader, New York (BrokerCheck 5503994) | co-hosted with Pymm; "shares a house" claim was fabricated, removed | same | filed: `contacts/brian-mccarthy.md`, blocked_by `john-rohe.md` (common name: match Providence '00 first) |
+| HSBC | Katelyn Igneri | Series 7, HSBC Securities New York (BrokerCheck 7384220) | Brown lacrosse '21; "Sales and Trading at HSBC in NYC" | [Brown](https://brownbears.com/news/2021/5/10/womens-lacrosse-bruno-catch-up-katelyn-igneri-womens-lacrosse.aspx) | filed: `contacts/katelyn-igneri.md`, blocked_by `matthew-murray.md` |
+| Wells Fargo Securities | Paige Hanson | equity S&T analyst as of 2018 | UNC lacrosse, 2013 national champion | [GoHeels](https://goheels.com/news/2018/4/11/student-athlete-development-goheels-exclusive-unc-and-espnw-team-up-for-campus-conversation) | keep_old: confirm seat |
+
+### Philosophy
+| Firm | Person | Seat | Evidence | Source | Status |
+|---|---|---|---|---|---|
+| RBC Capital Markets (2016) | Mark Lee | incoming IB analyst (2016), not S&T | BA Philosophy, First Class Honours (very common name) | [UCalgary](https://news.ucalgary.ca/news/haskayne-grad-gets-wall-street-job-straight-out-university) | keep_old: confirm seat |
+
+### Store-confirmed rows filed this pass (BrokerCheck seat, source re-fetched)
+Onyiriuka (BTIG, open, 2027-01-13), Rubin (TP ICAP, open, 2027-01-19; training tie via the [Penn State profile](https://www.psu.edu/news/academics/story/smeal-alumni-profile-wall-streets-best-athlete-fuses-finance-and-fitness), the BI India URL is dead), Schepel (BBVA, blocked_by `alejandro-cuadrado.md`), Cotler (DB, `matthew-raskin.md`), Ioffe (GS, `deen-hussain.md`; InvestmentNews, the Yahoo URL is 404), Crutchfield (GS, `deen-hussain.md`), Nakamura and Zhikharev (JPM, `sarah-hart.md`), Furfine, Vaysburd, Shundi, C. Yang, Peng (Jane Street, `taig-singh.md`), Sheng (MS, `adeel-quraish.md`; Series 66 Menlo Park suggests wealth, confirm desk), Edwards (RBC, `izaac-brook.md`). Held at the gate: Hao Li and Xun Liu (only source is Bloomberg, 403), Julian Lipinski (strose.edu no longer resolves), Igor Shneider (ChessBase: Investment Banking VP). Left `confirmed` (common name, no second fact): Andy Wu, Ethan Li, Sean O'Brien.
+
+### Seat checks
+| Person | Firm | Verdict | Seat now | Source |
+|---|---|---|---|---|
+| Stephen Peyser | Balyasny | confirmed: filed (`contacts/stephen-peyser.md`, open, 2027-01-25) | Global Head of Trading and Capital Markets (since Feb 2025) | [Hedgeweek](https://www.hedgeweek.com/balyasny-taps-pro-athlete-turned-banker-for-global-trading-and-capital-markets-role/) |
+| Clifford Virgin III | RBC Wealth Management | confirmed, not S&T: held | Series 7/63 advisor, Florham Park NJ | [BrokerCheck 1878876](https://brokercheck.finra.org/individual/summary/1878876) |
+| Alex Bian | JPMorgan Chase | firm confirmed, seat not stated: confirm_seat | not stated | [chess.com S13](https://www.chess.com/news/view/jane-street-wins-north-american-corporate-chess-league-season-13) |
+| Edward Song | JPMorgan Chase | firm confirmed, seat not stated: confirm_seat | not stated | same |
+| Maggie Feng | JPMorgan Chase | firm confirmed, seat not stated: confirm_seat | not stated | [chess.com wk 2](https://www.chess.com/blog/charlottechesscenter/jane-street-and-capital-one-lead-naccl-week-2-recap) |
+| Ashwin Agnihotri | Jump Trading | firm confirmed, seat not stated: confirm_seat | not stated | same |
+| Jack Lapinski | Jump Trading | firm confirmed (2025), seat not stated: confirm_seat | not stated | [chess.com S11 wk 1](https://www.chess.com/blog/charlottechesscenter/north-american-corporate-chess-league-season-starts-week-1-recap) |
+| David Moskovic | Morgan Stanley | firm confirmed, seat not stated: confirm_seat | not stated | [FIDE QF](https://www.fide.com/fwccc-2025-morgan-stanley-deloitte-greco-and-google-through-to-semi-finals/) |
+| Scott Bacigalupo | was Merrill Lynch | moved | Nasdaq Execution Services, NY (Series 57/24) since 2026-05-07 | [BrokerCheck 2373887](https://brokercheck.finra.org/individual/summary/2373887) |
+| Seamus Glynn | was Morgan Stanley | moved | Paralel Distributors, NY (Series 7/66) since 2025-05-30 | [BrokerCheck 7569562](https://brokercheck.finra.org/individual/summary/7569562) |
+| Jared Conners | was Barclays (Boston) | moved | unknown; Barclays ended 2026-09-07 | [BrokerCheck 6975565](https://brokercheck.finra.org/individual/summary/6975565) |
+| Will Mangan | was UBS | moved | unknown; UBS ended 2023-05-03 | [BrokerCheck 6162061](https://brokercheck.finra.org/individual/summary/6162061) |
+| Andrey Krasnov | Jump Trading | unconfirmed: Jump registration ended 2026-09-04 | unknown | [BrokerCheck 5242354](https://brokercheck.finra.org/individual/summary/5242354) |
+| Victor Shen | Bank of America | unconfirmed: BofA ended 2025-05-20 | unknown | [BrokerCheck 6348515](https://brokercheck.finra.org/individual/summary/6348515) |
+| Sarah Ascherman | Goldman Sachs | unconfirmed: GS ended 2024-08-22 | unknown | [BrokerCheck 7095488](https://brokercheck.finra.org/individual/summary/7095488) |
+| Zhe Quan | Goldman Sachs | unconfirmed: GS ended 2024-07-10 | unknown | [BrokerCheck 6098667](https://brokercheck.finra.org/individual/summary/6098667) |
+| J.P. Muir | BNP Paribas | unconfirmed: BNP ended 2018-02-08 | unknown | [BrokerCheck 2291727](https://brokercheck.finra.org/individual/summary/2291727) |
+| Alexander Krol | BlackRock | unconfirmed (likely Noah Alexander Krol, MD FI derivatives alpha; aggregator only) | not confirmed | [MarketScreener](https://be.marketscreener.com/insider/NOAH-ALEXANDER-KROL-A22371/) |
+| Alice Dong | BlackRock | unconfirmed (2024 only) | product manager (2024) | [Daily Maverick](https://www.dailymaverick.co.za/article/2024-06-18-wall-street-bankers-beaten-in-smartest-chess-tournament/) |
+| Rusa Goletiani | BlackRock | unconfirmed (2024 only) | FX trader (2024) | [IEX podcast](https://www.iex.io/podcast/grandmaster-of-her-domain-from-the-chessboard-to-wall-street-with-rusa-goletiani) |
+| Andrew Lu | DRW | unconfirmed (undated snippet) | not confirmed | [LinkedIn snippet](https://sg.linkedin.com/in/andrewlu64) |
+| Melvis Langyintuo; Eric Dong; Calvin Yang; Nicholas Desmarais; Samuel Olutola; Bogdan Vioreanu; Kevin Cao; Vladimir Gramagin; Gabor Szamoskozi; Peter Acs; Kevin He; Nan Zhao; Igor Sobolev; Andrik Starke; Gary Herman | (stored firms) | unconfirmed: no current source either way | not confirmed | none current |
+
+### Channels
+NACCL S14 knockout (date unpublished) and S15 (spring 2027) recaps at [chess.com/blog/charlottechesscenter](https://www.chess.com/blog/charlottechesscenter); NYCCL and Marshall Chess Club for in-person chess; FIDE World Corporate (no 2026 edition found); Morgan Stanley's internal interoffice tournament as an MS talking point; lacrosse alumni days at Manhattan (January), Providence (January), Penn State (early December) and the PLL Player Alumni Network; Fintech Takes 3v3 at NY Fintech Week and the Carlson NYC trek (February) for basketball; Tamils in Finance and CTPA (Toronto) plus NJ Tamil Sangam and FeTNA for the Tamil tie; Chhandayan (NYC) for Carnatic music; and the Seton Hall O'Brien Capital Markets Colloquium as the school-tie room.
+
+### Zero
+No new sourced shared-interest names at BBVA, BNP Paribas, Scotiabank, Trillium, Bank of China (US), Kalshi, Gemini, Citi, Barclays, Wells Fargo, Mizuho, MUFG, SMBC, Nomura, SocGen, Natixis, CIBC, BNY, State Street, Optiver, IMC, Citadel Securities, HRT, Flow Traders, Virtu, Two Sigma, BlackRock or Balyasny beyond names already on file; JPMorgan's USA Lacrosse article is 404, the Business Insider India lists fail DNS, and the DRW philosophy trader ("Brad") and Citadel's "AJ" have no full name.
