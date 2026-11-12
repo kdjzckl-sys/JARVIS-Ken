@@ -22,6 +22,15 @@ sys.path.insert(0, str(R / 'bin' / 'loops' / 'gates'))
 from human_voice import check_voice  # noqa: E402
 
 PLINE = {
+    'north-star-title-agency-llc': "I saw North Star brought on Jana Segarra as general manager last fall.",
+    'kinderhook-industries-llc': "I saw Kinderhook added Pete & Pete and Boyas as the sixth platform in Fund 8 this summer.",
+    'dbd-investment-bank': "I saw DBD opened Salt Lake City and Los Angeles offices last year, which took the firm to four locations.",
+    'the-modlin-group': "I saw you partnered with Knight Frank in May to bring them back into New York.",
+    'leeds-equity-partners': "I saw Leeds closed Fund VIII at $1.9B in April.",
+    'court-square-capital-partners': "I saw Court Square picked up a majority stake in CallTower in April.",
+    'stone-goff-partners': "I saw Stone-Goff invested in 5Q Partners in May, alongside 5Q's add-on of One11 Advisors.",
+    'stella-point-capital': "I saw Stella Point made its investment in TRX Services back in March.",
+    'kislak-company': "I saw Kislak moved into its new Woodbridge headquarters in June.",
 }
 
 SENT = re.compile(r'(?<=[.!?])\s+')
