@@ -438,7 +438,7 @@ def founder(pt=FIT_DEFAULT, drop=("shufin", "p72", "crowe"), fomc="full", auctus
 
 # ------------------------------------------------------- S&T / MARKETS
 def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"),
-            hsf="markets", hfc="short", fomc="full", tfloor="full"):
+            hsf="short", hfc="short", fomc="st", tfloor="two"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
@@ -523,13 +523,24 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"),
     NOTE the pattern, because it is now three for three: the entry that had to come off
     was not the one that felt expendable, it was the one the fitter priced cheapest.
     Accounts payable, the Primerica line, and now the mentee bullet."""
+    # 2026-11-12 (Kenneth: "keep it to 2 bullet points and the em dashes have to go include my
+    # Bd internship at WOW brand"). Every entry is exactly 2 bullets, the page holds zero em
+    # dashes (S&T-only keys in content.py, shared lists untouched), and WOW Brand is back after
+    # being dropped for fit on 2026-09-01. WOW sits second: employer seats lead by relevance (the
+    # deal seat first, per the standing precedent), then the founder seats. It runs the MASTER
+    # bullets Kenneth approved 2026-11-03 ($3M+ close leads), the sales evidence an S&T reader
+    # wants. Cut to pay for it: ACQ "deep" third bullet (sector view), FOMC third (leak
+    # methodology, folded into bullet 1), Trading Floor third (Almgren-Chriss, folded into
+    # bullet 1 via "two"), HSF third (sector views).
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Professional Experience")
-    role(r, C.ACQ, C.ACQ_B["deep"])
-    role(r, C.AUCTUS, C.AUCTUS_B["short"])
-    role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    role(r, C.ACQ_ST, C.ACQ_B["full"])
+    if "wow" not in drop:
+        role(r, C.WOW_ST, C.WOW_B["master"])
+    role(r, C.AUCTUS, C.AUCTUS_B["st"])
+    role(r, C.ALTEGO, C.ALTEGO_B["st"])
     if "prim" not in drop:
         role(r, C.PRIM, C.PRIM_B["short"])
     if "shufin" not in drop:
@@ -562,8 +573,8 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"),
     if "hfc" not in drop:
         role(r, C.HFC, C.HFC_B[hfc])
     if "p72" not in drop:
-        role(r, C.P72, C.P72_B["short"])
-    skills(r, C.SKILLS_TECHNICAL)
+        role(r, C.P72_ST, C.P72_B["short"])
+    skills(r, C.SKILLS_TECHNICAL, certs=C.CERTS_ST)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T.docx"))
 
 

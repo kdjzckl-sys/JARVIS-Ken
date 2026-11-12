@@ -820,3 +820,27 @@ INTERESTS_LEAN = INTERESTS
 # (Industrials)"). Coverage is industrials, so the research bullet says industrials too; the
 # Merck thesis is kept as written (it is the fund's real 200-share position).
 HSF_MASTER = dict(HSF, sub="Co-Vice President; Senior Equity Research Analyst (Industrials)")
+
+# ---- S&T page, 2026-11-12 (Kenneth: "keep it to 2 bullet points and the em dashes have to go
+# include my Bd internship at WOW brand") ---------------------------------------------------
+# Every entry on S&T runs exactly 2 bullets and the page carries ZERO em dashes. The shared
+# lists above still hold em dashes and are UNTOUCHED, so no other variant moves; these keys are
+# S&T-only. Every claim below is the shared bullet with the dash re-punctuated (colon, parens,
+# comma) or an existing two-bullet set reused as-is. Nothing new is claimed. En dashes in date
+# ranges ("Oct 2025 – Mar 2026") are not em dashes and stay.
+ACQ_ST = dict(ACQ, sub="Investment Banking Intern, Deal Sourcing")
+WOW_ST = dict(WOW, sub="Business Development Intern, Outbound")
+P72_ST = dict(P72, sub="Team of Four: Li Auto Inc. (NASDAQ: LI)")
+AUCTUS_B["st"] = [
+  AUCTUS_B["short"][0],
+  "Shipped 8 working systems on Node and Postgres backends (deal origination, distress scoring, a client portal with Stripe billing), scoped from gap research across 10+ industries.",
+]
+ALTEGO_B["st"] = [
+  "Building a consumer identity-intelligence platform (self-assessment, structured development, and community) toward a 2026 beta.",
+  ALTEGO_B["short"][1],
+]
+FOMC_B["st"] = [
+  "Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline, on point-in-time ALFRED vintages filtered by publication date.",
+  FOMC_B["two"][1],
+]
+CERTS_ST = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs: Bank of America Global Markets S&T, Citi Markets Quantitative Analysis.")
