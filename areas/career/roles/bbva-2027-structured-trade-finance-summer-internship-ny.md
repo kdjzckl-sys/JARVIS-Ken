@@ -26,7 +26,7 @@ crm_link: "areas/network/contacts/allan-garcia.md"
 packet: drafted
 cv_variant: "FINANCE"
 ats: "pass (2026-11-12)"
-reviewed: ""
+reviewed: 2026-11-12
 resume_as_of: 2026-11-04
 app_limit: "stated: none (BBVA postings 4485758900 / 4485772562 / 4485766680 and bbva.com careers pages read 2026-11-12)"
 last_verified: 2026-11-12
@@ -69,9 +69,9 @@ https://www.linkedin.com/jobs/view/4485758900/ and then **Easy Apply** (posted b
 - Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.
 - Built a three-statement model, DCF and comparable company analysis on Li Auto Inc. in a four-person team (Point72 Equity Research Case Study, Oct 2025). Delivered a Buy-rated pitch grounded in valuation, sensitivity and an explicit risk/reward case.
 - As the High Finance Club's oil & gas M&A analyst, produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value).
-- Co-Vice President, Hall Street Fund: develop sector views from company filings, sell-side estimates and macro data, and defend them against committee challenge. Authored the thesis behind a 200-share allocation to Merck & Co.
+- Student Intern Worker, Finance Office, Seton Hall University Accounts Payable (Oct 2025 to Apr 2026): processed 70 to 100 vendor invoices per day, inbound and outbound, in Unimarket and Banner Finance, and ran document control for the invoice cycle (filing, printing and collating the paperwork supporting each payment).
 
-### Cover letter (upload as PDF if Easy Apply offers a cover-letter slot; 300 words, built to PLAYBOOK.md)
+### Cover letter (upload as PDF if Easy Apply offers a cover-letter slot; 276 words, built to PLAYBOOK.md)
 *PDF: `python os/career/cover-letters/build_pdf.py bbva-2027-structured-trade-finance-summer-internship-ny --firm "BBVA (Structured Trade Finance)"`. Each BBVA letter needs its own --firm name, or the second build overwrites the first.*
 
 > Dear BBVA Recruiting Team,
@@ -91,36 +91,40 @@ https://www.linkedin.com/jobs/view/4485758900/ and then **Easy Apply** (posted b
 
 ### PLAYBOOK §8 pre-ship checklist
 1. Firm name: "BBVA" only. The other names are Acquisition Network, Point72, Li Auto, ExxonMobil, Pioneer and Seton Hall, all PDF facts, and none of them is a bank he's applying to. **Pass.**
-2. Word count: 300 including salutation and sign-off, under the 320 default. **Pass.**
-3. Hook in sentence 1 (300+ companies screened, earnings durability); identity in sentence 2 (Mathematical Finance, Seton Hall Stillman, expected May 2029). **Pass.**
-4. Swap test, P4: built on the posting's own STFS description (origination through execution, Coverage and Risk, research reaching commodities and countries). It fails for any non-trade-finance posting. Another bank's trade finance posting could share it, and `os/career/firm-intel/` has no BBVA dossier. **Partial pass.**
+2. Word count: 276 including salutation and sign-off, under the 320 default. **Pass.**
+3. Hook in sentence 1 (300+ companies screened for earnings durability and customer concentration); identity in sentence 2 (Mathematical Finance, Seton Hall Stillman, expected May 2029). **Pass.**
+4. Swap test, P4: built on the gap between his company-level diligence and the transaction-level view the posting describes (research reaching commodities and countries, origination through execution). It fails for any non-trade-finance posting. Another bank's trade finance posting could share it, and `os/career/firm-intel/` has no BBVA dossier. **Partial pass.**
 5. Numbers: 300+, 100+, four, $59.5 billion, 70 to 100, May 2029 all come from the FINANCE PDF text. The availability line is Kenneth-stated. **Pass.**
 6. Every claim is on the attached variant (FINANCE, not the IB file LinkedIn pre-attached). **Pass, once the file is swapped.**
 7. Slop: `bin/slop/score.py` scored **0.0 [clean], TELLS none**. The first draft scored 82.8 on four tricolons, and they were cut.
 8. Close: thanks, availability and contact. **Pass.**
-9. One page, Garamond: run the build_pdf line above and look at the PNG preview.
+9. One page, Garamond: built 11-12 as `Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - BBVA (Structured Trade Finance).pdf` (11.5pt; text ends at 527 of 728pt). The preview PNG was checked: one page, white space, nothing clipped. **Pass.**
 10. Outside read: Kenneth's call.
 
 ### Short-answer bank
 **What the Easy Apply form asks** (as OUTCRY saw it on the 11-11 fill): email **lionelke@shu.edu**, phone **917-703-1115** (both printed on the PDF); resume (FINANCE, swapped in); sponsorship now or in the future: **No** (profile.yml, LinkedIn's saved answer). If a work-authorization question appears: **Yes** (profile.yml). The 11-11 fill logged no essay boxes. The answers below are for the recruiter screen and the first round.
 
 **Why structured trade finance, and why this team?**
-> Every deal I've screened came down to the same question: will the cash be there when it's needed? At Acquisition Network that meant reading 300+ companies through CIMs, P&Ls and full financial statements for earnings durability and customer concentration. The STFS internship asks the same credit question about a specific transaction, and it follows the deal the whole way from origination and structuring through credit analysis, documentation and execution. I'd rather learn one product end to end than watch one stage of many.
+> My diligence so far has been company-level. At Acquisition Network I read 300+ companies through CIMs, P&Ls and full financial statements for earnings durability and customer concentration. That was acquisition screening, not lending. Structured trade finance puts a credit view on a specific transaction, with the commodity and the country behind it, and the posting says the intern sees the full deal lifecycle, from origination and structuring through credit analysis, documentation and execution. That's the step from what I've done to what I want to learn.
+
+*Kenneth: one real sentence on why trade finance, and why BBVA's team, beats anything drafted here. The repo has no BBVA dossier to draw on.*
 
 **Walk me through how the three statements link.** *(the posting asks for "understanding of three-statement models")*
 > Net income from the income statement starts the cash flow statement. You add back non-cash charges like depreciation and adjust for changes in working capital to get cash from operations, then add investing flows like capex and financing flows like debt and dividends. The net change in cash moves the cash line on the balance sheet. Net income less dividends flows into retained earnings, capex and depreciation move PP&E, and debt raised or repaid moves the debt balance, so the balance sheet still balances. I built one on Li Auto in a four-person team for a Point72 equity research case study, with a DCF and comparable company analysis on top.
 
 **Tell us about a time you assessed risk in a company or a deal.**
-> At Acquisition Network I screened lower middle-market targets for acquisition fit, which meant looking for what could go wrong: earnings that might not last, a customer base concentrated in a few names, a business whose quality didn't hold up past the CIM. I advanced 100+ of 300+ to the pre-LOI stage by synthesizing the diligence findings and weighing the downside drivers against the upside ones. That was acquisition screening, not lending, and I'd want to learn how a credit view on a trade transaction differs from it.
+> At Acquisition Network I screened lower middle-market targets for acquisition fit, which meant assessing business quality, earnings durability and customer concentration on each one. I advanced 100+ of 300+ to the pre-LOI stage by synthesizing the diligence findings and weighing the downside drivers against the upside ones. That was acquisition screening, not lending, and I'd want to learn how a credit view on a trade transaction differs from it.
 
 **Tell us about research on an industry, commodity or country.**
-> As the High Finance Club's oil & gas analyst, I produced the club's M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources, a deal with a $64.5 billion enterprise value. At the Hall Street Fund I build sector views from company filings, sell-side estimates and macro data, and I defend them against committee challenge before the fund acts on them.
+> As the High Finance Club's oil & gas analyst, I produced the club's M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources, a deal with a $64.5 billion enterprise value. At the Hall Street Fund I build sector views from company filings, sell-side estimates and macro data, and I defend them against committee challenge.
 
 **How do you use AI, Excel and PowerPoint?** *(the posting asks for "Proficiency in AI, Excel and PowerPoint")*
-> AI: I founded Auctus Systems & Ops, an AI implementation consultancy, and have shipped 8 working systems for it, including an M&A deal-origination platform and a real-estate distress-scoring engine. The resume lists AI prompt engineering and LLM workflow design as skills. Excel: three-statement modeling and valuation (DCF, comps, precedent transactions). *PowerPoint isn't printed on the FINANCE page, so Kenneth answers that part from what he has actually built.*
+> On AI, I founded Auctus Systems & Ops, an AI implementation consultancy, and I've shipped 8 working systems for it, including an M&A deal-origination platform and a real-estate distress-scoring engine. Day to day that means prompt engineering and LLM workflow design. In Excel I do three-statement modeling and valuation: DCF, comps and precedent transactions.
+
+*Kenneth adds PowerPoint himself. The FINANCE page doesn't print it, so the packet doesn't claim it.*
 
 **Tell us about working on a team.**
-> In October 2025 I worked in a four-person team on a Point72 equity research case study on Li Auto. We built a three-statement model, a DCF and a comparable company analysis, and delivered a Buy-rated pitch with a sensitivity and an explicit risk/reward case. At the Hall Street Fund, Seton Hall's student-managed fund, I'm Co-Vice President: I oversee the pitch process, set the agenda for general meetings and interview incoming analysts alongside the Presidents.
+> In October 2025 I worked in a four-person team on a Point72 equity research case study on Li Auto. We built a three-statement model, a DCF and a comparable company analysis, and delivered a Buy-rated pitch with a sensitivity and an explicit risk/reward case. At the Hall Street Fund, a student-managed investment fund, I'm Co-Vice President: I oversee the pitch process, set the agenda for general meetings and interview incoming analysts alongside the Presidents.
 
 ### Referral path
 CRM grep of `areas/network/contacts/` for "BBVA": 17 files. **Nearest to STFS: `allan-garcia.md`**, VP, Trade Finance Sales, Institutional Client Group, BBVA. LinkedIn 1st-degree since April 2026, never messaged. He's the only trade-finance seat in the CRM. Second: `denzel-boateng.md`, a Seton Hall student who was a BBVA Global Markets Summer Analyst and is already in the 11-03 Nasdaq thread.
@@ -134,8 +138,12 @@ Both asks are already drafted in `areas/network/outbox/2026-11-11-bbva/`, writte
 5. **"Strong academic record."** The PDF prints "Expected GPA: 3.8 / 4.0". If a form asks for cumulative GPA, type what the transcript says.
 6. **Cover-letter slot.** It's unknown whether this Easy Apply offers one. If it doesn't, keep the PDF for a recruiter follow-up.
 7. **Availability.** Confirm summer 2027 in New York is open. GM (applied 11-11) and GTB are for the same summer.
+8. **Posting asks with no evidence on the page:** pricing and return scenarios, client presentations, and working with Coverage, Risk and Legal. The nearest honest bridges are the Li Auto sensitivity and risk/reward case, and the AP document control (for documentation and detail). Nothing beyond those is claimed.
 
 ## Log
+- 2026-11-12 hunter packet mode: **app-limit gate = stated: none.** Re-read BBVA's three NY postings logged out on LinkedIn's public guest endpoint, plus bbva.com/en/careers/ and /cib/. No cap on applications and no withdraw/block rule; the GM "Application Process" text is quoted under Eligibility. Still open ("1 week ago", "Over 200 applicants", Apply live); no close date. Full posting saved to %TEMP%/hunter-bbva-2027-structured-trade-finance-summer-internship-ny.txt. cv_route check `[OK] expect=FINANCE`. Packet drafted from the FINANCE PDF text layer (11-04 build). **The 11-11 Review page holds IB.pdf, not FINANCE: swap before submit.** CRM: allan-garcia.md (VP Trade Finance Sales) is the nearest seat; crm_link set. No new outreach drafted (extro saturated). Not submitted.
+- 2026-11-12 ATS: exit 0, "RESULT: hard checks pass. Soft warnings above are judgement calls." 40.0% keyword coverage (report only). Slop 0.0 clean. Letter PDF built, one page.
+- 2026-11-12 reviewer (fresh general-purpose subagent; given only the posting, the FINANCE text, the packet and the ATS output): no invented claim, all numbers matched, but it flagged overreach. Changes: cut the "will the cash be there / same credit question" framing, which recast M&A screening as credit work; letter hook changed from "the first question on each one" to the PDF's own criteria; dropped "before the headline numbers" and "before the fund acts on them"; letter P4 is now built on the company-to-transaction gap instead of parroting the posting; the generic HSF bullet was swapped for AP document control (documentation and detail); the AI/Excel/PowerPoint answer was finished, with PowerPoint left to Kenneth; the risk answer is cut to the PDF's criteria. Open: "why BBVA" fails the swap test (no dossier); pricing, presentations and Coverage/Risk/Legal have no evidence on the page. Drafting defect: interpretive framings written past the PDF.
 - 2026-11-11: Easy Apply filled to the Review page by OUTCRY (contact prefilled; resume "Lionel, Kenneth Resume - IB.pdf" 10/17; sponsorship No). Final "Submit application" click is Kenneth's (auto-mode blocked the agent click). Open tab in Chrome.
 - 2026-11-11: posting read by OUTCRY in Kenneth's logged-in LinkedIn (read-only). BBVA-posted Easy Apply, NY on-site; eligibility, pay and duties copied from the posting. Status open.
 - 2026-11-11: filed as an unverified lead by OUTCRY from JARVIS's LinkedIn read. Verify on BBVA's posting before scoring or packeting.

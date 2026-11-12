@@ -1,39 +1,37 @@
 # Markets read — 2026-11-12 midday
 
-_As of 11:55 ET._
+_As of 14:01 ET._
 
----
-
-**Fed-meeting odds — ENGINE DOWN (cli.py timed out this run). Fallback (fomc-dashboard-sigma.vercel.app/fed, rendered 16:57 ET 11-12-2026): snapshot built on Oct 27 2026 data — predates the Oct 28 FOMC HOLD. Stale for future-meeting odds. Confirmed and secondhand below:**
-
-- **Oct 28, 2026 FOMC:** HELD — 3.75%–4.00% confirmed (10-2 vote; Cook + Hammack dissented for a hike). Source: CNBC / advisorperspectives.com, accessed 11:55 ET 2026-11-12.
-- **Dec 9, 2026 (next meeting):** hike 86–95% / hold 4–14% / cut 0% — unverified secondhand (Kalshi + defirate.com + predictionmarketspicks.com, accessed ~11:55 ET 2026-11-12). Engine down; no SOFR options cross-check available this run. Fallback Oct 27 figure was 78.9% hike — secondhand now reads 86–95%, a +7–16pp shift post-HOLD + hot Oct CPI. Waller stated 50bps should be weighed if core CPI ≥0.3% — October core delivered 0.3%. 50bps is on the table.
-- **Jan 27, 2027:** hike ~48% / hold ~52% — unverified secondhand (one prediction-market tracker, source date unclear, accessed this run).
-- **Mar 17, 2027:** not quoted this run; engine down.
+**Fed-meeting odds (source: fomc-dashboard-sigma.vercel.app/fed fallback, snapshot 10/27/2026 — stale, pre-Nov-10 CPI; engine path unavailable this run):**
+- Dec 9, 2026: hike 78.9% / hold 21.1% / cut 0% this meeting; cumulative vs 4.00%: higher 78.9% (futures-based; snapshot 10/27/2026). **Note: pre-Nov-10 CPI — likely understates current hike probability. First midday read today (11:55 ET) cited 86-95% consensus.**
+- Jan 27, 2027: hike 37.1% / hold 62.9% / cut 0% this meeting; cumulative: higher 88.3% by Jan 27 (snapshot 10/27/2026).
+- Mar 17, 2027: hike 66.4% / hold 33.6% / cut 0% this meeting; cumulative: higher 96.1% by Mar 17 (snapshot 10/27/2026).
 
 ---
 
 ## Tape
 
-NVDA is the tape. Jensen Huang's resignation — confirmed today in a Nvidia Form 8-K, with Colette Kress named Interim CEO and CFO — sent NVDA down approximately 11% intraday (sources: Al Jazeera, CNN, NBC News, accessed 11:55 ET). Market cap dropped below $4 trillion. That is the proximate driver of a split session: S&P 500 opened -0.32% at 7,595, Nasdaq opened -0.49% at 25,341, and both staged a partial recovery to flat-or-green by late morning as energy and value absorbed the tech outflow (Yahoo Finance live feed / JournalArta, accessed ~11:55 ET). The macro ceiling tightened the screws: October CPI printed +0.4% MoM headline and +0.3% core on Monday Nov 10 — both above consensus — and the bond market was dark on Nov 11 (Veterans Day). The 10Y reopened today at ~4.99–5.00%, last seen at this level in mid-October (TipRanks / TradingEconomics, accessed ~11:55 ET). The day's story is corporate-governance shock meeting a rate ceiling, with Dec 9 hike now consensus.
+Risk-off with a rotation subplot. Jensen Huang's resignation has been the day's organizing event since the open — NVDA printed -13% at the bell, pared to -5.2% by 14:01 ET, and the AI basket has split cleanly: NVDA -5.2%, while AVGO +5.4%, AMD +4.7%, ANET +4.4% absorb the implied hyperscaler order-rotation thesis. Rates are the second variable: 10Y hit 5.11% (+11bp), breaking through the 5% threshold after hot Oct CPI (+0.4%/+0.3% core, Nov 10) and an NFP 165K print cemented a Dec 9 hike. Russell 2000 -1.06% underperforms sharply — small-cap is the first casualty of a 5.11% 10Y. Gold -2.82% confirms this is a real-yield repricing session, not a flight-to-safety trade.
 
 ## Moves that matter
 
-- **NVDA ~-11% intraday:** Jensen Huang out; Colette Kress Interim CEO; no named long-term successor. Q3 FY27 earnings Nov 17 is the first credibility test for bench depth. This is a governance event, not a demand-destruction event — the market can't separate the two until Nov 17. Source: Al Jazeera / CNN / Nvidia 8-K, accessed 11:55 ET 2026-11-12.
-- **10Y UST ~4.99–5.00% (+~15bps from pre-Veterans Day close):** Bonds reopened after Veterans Day with Oct CPI in hand. OER +0.3% and electricity +0.9% drove the core beat; used cars -1.2% held it at 0.3% not 0.4%. 5% is the established tech-multiple re-rating threshold. Source: TipRanks / TradingEconomics, accessed ~11:55 ET 2026-11-12.
-- **Oct CPI: +0.4% MoM headline / +0.3% core (above consensus):** Last inflation print before Dec 9 FOMC. Waller said 50bps on the table at ≥0.3% core — delivered. Annual rates not officially published (government shutdown); outside economists estimate ~4.0% YoY headline. Source: Yahoo Finance / TheStreet / KuCoin flash, accessed 11:55 ET 2026-11-12.
-- **S&P ~7,610 / Nasdaq ~25,350 (intraday, turning higher from -0.32%/-0.49% open):** Value and energy sectors leading; tech lagging. Dow +0.3% confirming the rotation. Source: Yahoo Finance / JournalArta, accessed ~11:55 ET 2026-11-12.
-- **WTI ~$86.70 (last confirmed Nov 9 close, state.md — not live-fetched this run):** No new Hormuz/geopolitical catalyst visible; oil is not the story on this tape.
-- **DXY ~102 (stale — last confirmed Oct 27, babypips.com; not live-fetched this run):** Dollar firm on rate-differential; no fresh FX catalyst today.
+- **NVDA 164.69 (-5.20%)**: Jensen Huang resigned; Colette Kress is interim CEO. NYT linked exit to alleged intelligence-asset exposure; DOJ has multiple probes (antitrust + SMCI). Bernstein cut to $200/Market-Perform. Pared from -13% open on relief that the company is operational, but the CEO vacuum is a live overhang. 606.9M shares traded vs 131.1M average. (Yahoo Finance, 14:02 ET)
+- **10Y 5.11% (+11bp)**: crossed the 5% psychological threshold. Hot Oct CPI (+0.4% headline/+0.3% core) + NFP 165K combo locks Dec 9. Waller open to 50bp. 30Y at 5.44% (+8bp). 5Y 4.95% (+12bp). 5Y10s spread = 5.11-4.95 = +16bp. 2Y unavailable as yield this run. (Yahoo Finance bonds, ~14:01 ET)
+- **Gold (GC=F) 3,887.50 (-2.82%)**: real-yield compression from 5.11% 10Y dominates. This is not a safe-haven session — NVDA chaos did not drive gold bid. Rate environment is the master variable. (Yahoo Finance commodities, 13:44 ET)
+- **Russell 2000 2,816.21 (-1.06%)**: 10Y at 5.11% hits small-cap duration-and-credit harder than large-cap. Cleanest signal that rate repricing, not NVDA, is the structural driver. (Yahoo Finance, 14:02 ET)
+- **AVGO 363.84 (+5.39%)**: NVDA vacuum rotation — hyperscalers diversify custom-silicon sourcing. AMD +4.69%, ANET +4.39% same read-through. Physical layer (VRT +2.09%, GEV +1.84%, CEG +1.82%) bid independently of NVDA. (Yahoo Finance, 14:02 ET)
+- **WTI 88.22 (+1.95%) / Brent 95.24 (+2.67%)**: oil bid today. No single headline confirmed but Yahoo navigation shows active Hormuz topic; Brent approaching $95 reloads August CPI echo. (Yahoo Finance commodities, 13:44 ET)
 
 ## AI-infra basket
 
-NVDA's leadership event is the basket's first-order shock today. Silicon layer (AMD, AVGO, MU) is directionally lower via contagion — board uncertainty around Blackwell/NVL cycle continuity is unresolved until Nov 17. Power/grid names (GEV, VST, CEG) and networking (ANET, VRT, CRDO) are likely holding better: their AI-capex thesis is independent of Huang personally, and the moratorium-act rollback that drove AMD/CEG/SOX on Nov 9 is still a tail support. The 10Y at 5% is a valuation ceiling for data-center REITs (DLR, EQIX) and capex-heavy hyperscalers — that pressure is real and ongoing. No new AI-infra M&A or capex catalysts today.
+Split thesis confirmed intraday: NVDA is the loser, the rest of the picks-and-shovels layer is green. AVGO and AMD are the direct NVDA-disruption beneficiaries — hyperscalers accelerating custom-silicon build-out reduces NVDA single-vendor dependence. ANET +4.4% and VRT +2.1% benefit because networking and power demand is capex-committed regardless of who makes the GPU. GEV +1.84% is the cleanest contracted-revenue name — no NVDA correlation. Anthropic IPO (expected pricing Nov 18, reportedly multiple-times oversubscribed, Google ~$10B commitment per GuruFocus 14:01 ET) is the AI-capex confidence signal: the cycle is not disrupted by one CEO departure.
 
 ## Deals & IPOs
 
-Nothing material confirmed today. The BlackRock/NVIDIA/xAI $30B capital unlock partnership floated pre-resignation is in question-mark territory pending governance clarity.
+- **Anthropic IPO**: multiple times oversubscribed per Bloomberg (via Yahoo, 1 day ago); Google reportedly committed ~$10B (GuruFocus, ~14:01 ET); expected pricing Nov 18 (unverified — AI-generated Yahoo summary, not independently confirmed).
+- **Blackstone + Pfizer**: Blackstone backing Pfizer obesity push with $1.5B fund (Pharmaceutical Technology, ~12:00 ET).
+- **Fractile (UK chip startup)**: $720M at $7B valuation (Verdict, ~06:00 ET) — inference-silicon war continues at the private level.
 
 ## The sensitivity
 
-10Y through and holding **5.10%+** into the close: Nasdaq takes a second leg down (-2%+), tech P/E multiple compression accelerates, and AI-basket names without near-term catalysts (MU, AMD post-earnings, ANET, networking) take the full hit before NVDA Nov 17 earnings re-anchors the narrative. Flip scenario: Colette Kress delivers a credible guidance call on Nov 17 — confirming datacenter backlog, Blackwell cycle intact, no customer defections — reframes today as a governance blip, not a demand story. Dec 9 50bps hike is effectively priced; the surprise would be a hold or a 25bps split.
+**10Y sustained above 5.15%** is the flip. That level would trigger another leg of small-cap selling, slow NVDA's recovery, and pressure the AVGO/AMD multiple that absorbed today's rotation bid. Fed Governor Waller's open-to-50bp comment is the near-term catalyst. At 5.11% now, 4bp to the threshold. If Waller or another Fed speaker sharpens the 50bp language before the Dec 9 meeting, 10Y 5.15-5.20% + SPX retest toward 7,500-7,550 is the sequence.

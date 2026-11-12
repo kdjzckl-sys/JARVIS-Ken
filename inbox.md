@@ -431,3 +431,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-12 13:34] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-12-1220.md (turns=28, cost=$3.858)
 - [2026-11-12 13:34] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-11-12 14:05] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-12-extro-daily-refire.md (turns=30, cost=$3.821)
+[2026-11-12 14:05] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-12-extro-daily-refire.md at 9/20, retry skipped (cap=2 median=2.74) - weakest: novelty (The brief has no 'gone quiet' list at all: it only covers sourcing two new contacts, and its insights are about sourcing methodology rather than which existing contacts have lapsed and why.)
+[2026-11-12 14:07] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-12-markets-midday-2.md (turns=14, cost=$1.1992)

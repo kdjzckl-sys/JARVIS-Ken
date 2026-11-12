@@ -26,7 +26,7 @@ crm_link: "areas/network/contacts/denzel-boateng.md"
 packet: drafted
 cv_variant: "AI FOUNDER"
 ats: "pass (2026-11-12)"
-reviewed: ""
+reviewed: 2026-11-12
 resume_as_of: 2026-11-11
 app_limit: "stated: none (BBVA postings 4485772562 / 4485758900 / 4485766680 and bbva.com careers pages read 2026-11-12)"
 last_verified: 2026-11-12
@@ -98,7 +98,7 @@ https://www.linkedin.com/jobs/view/4485772562/ and then **Easy Apply** (posted b
 6. Every claim is on the attached variant. "Forecasting model" re-angles the PDF's "ordered-logit model of the Federal Reserve's reaction function". **Pass.**
 7. Slop: `bin/slop/score.py` scored **0.0 [clean], TELLS none**. The first draft scored 83.0 on two tricolons and 70.3 on sentence-length uniformity, and both were fixed.
 8. Close: thanks, availability and contact. **Pass.**
-9. One page, Garamond: run the build_pdf line above and look at the PNG preview.
+9. One page, Garamond: built 11-12 as `Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - BBVA (GTB Data and AI).pdf` (11.5pt; text ends at 541 of 728pt). The preview PNG was checked: one page, white space, nothing clipped. **Pass.**
 10. Outside read: Kenneth's call.
 
 ### Short-answer bank
@@ -153,5 +153,10 @@ Both asks are already drafted in `areas/network/outbox/2026-11-11-bbva/`, writte
 7. **Transaction-banking knowledge.** The posting lists treasury, transaction banking and the Working Capital Advisory and Sustainability pillars as pluses. The page touches none of them, and nothing in the repo (no BBVA dossier in `os/career/firm-intel/`) can make "why BBVA" more specific than the posting. One real line from you on why GTB, as opposed to GM, would beat anything drafted here.
 
 ## Log
+- 2026-11-12 hunter packet mode: **app-limit gate = stated: none.** Re-read BBVA's three NY postings logged out on LinkedIn's public guest endpoint, plus bbva.com/en/careers/ and /cib/. No cap on applications and no withdraw/block rule; the GM "Application Process" text is quoted under Eligibility. Still open ("1 week ago", "Over 200 applicants", Apply live); no close date. Full posting saved to %TEMP%/hunter-bbva-2027-gtb-advisory-data-ai-summer-internship-ny.txt. cv_route check `[OK] expect=AI FOUNDER`. Packet drafted from the AI FOUNDER PDF text layer (11-11 build). CRM: 17 BBVA files, none in GTB; crm_link -> denzel-boateng.md. No new outreach drafted (extro saturated). Not submitted.
+- 2026-11-12 ATS: exit 0, "RESULT: hard checks pass. Soft warnings above are judgement calls." 23.3% keyword coverage (report only; "apps script" shows as covered but that's a matcher artifact, since the page doesn't print it). Slop 0.0 clean. Letter PDF built, one page.
+- 2026-11-12 reviewer (fresh general-purpose subagent; given only the posting, the AI FOUNDER text, the packet and the ATS output): no blocking claim, all numbers matched. Changes: cut "so nothing unverified goes out" (past the PDF); the why-BBVA answer no longer implies dashboard experience; letter P4 fixed (GTB Advisory sits in CIB with Data & AI as one of three pillars; the draft had it backwards); the evidence-gate bullet was swapped for the Trading Floor 1.2M-message calibration; added a large-datasets answer; the time-management answer is cut to facts plus a note for Kenneth; the tools answer now bridges via "comparable scripting and automation". Open: "why BBVA" still fails the swap test (no dossier), and the AI FOUNDER page has no graduation date. Drafting defect: one inferred consequence clause written past the PDF.
 - 2026-11-11 20:30: Kenneth asked for an ATS + plain-voice version. Built "Lionel, Kenneth Resume - BBVA GTB.pdf" (Downloads/resume-2026-08; bin/resume/tailor_bbva_gtb_ats.py): same facts, posting words where true (SQL, data pipeline, forecasting/predictive model, generative AI, AI-enabled solutions, dashboards), 0 em-dashes, 1 page 8.75pt. NEW claims to confirm: SQL, dashboards. Upload it in place of AI FOUNDER before submitting (Edit Resume -> Upload resume).
-- 2026-11-11: Easy Apply filled to the Review page by OUTCRY (contact prefilled; resume "Lionel, Kenneth Resume - AI FOUNDER.pdf" 10/28; sponsorship No). Final "Submit application"
+- 2026-11-11: Easy Apply filled to the Review page by OUTCRY (contact prefilled; resume "Lionel, Kenneth Resume - AI FOUNDER.pdf" 10/28; sponsorship No). Final "Submit application" click is Kenneth's (auto-mode blocked the agent click). Open tab in Chrome.
+- 2026-11-11: posting read by OUTCRY in Kenneth's logged-in LinkedIn (read-only). BBVA-posted Easy Apply, NY on-site; eligibility, pay and duties copied from the posting. Status open.
+- 2026-11-11: filed as an unverified lead by OUTCRY from JARVIS's LinkedIn read. Verify on BBVA's posting before scoring or packeting.
