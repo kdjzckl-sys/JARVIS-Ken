@@ -28,7 +28,7 @@ import time
 import urllib.parse
 import urllib.request
 import urllib.robotparser
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -241,8 +241,29 @@ def main() -> int:
             seen.add(key)
             leads.append(x)
     t0 = time.time()
-    with ThreadPoolExecutor(threads) as ex:
-        res = list(ex.map(hunt, leads))
+    # Results stream to OUT.jsonl as each lead finishes, and a rerun skips ids already there, so a
+    # tool timeout or a reaped shell loses only the leads in flight (2026-11-11: a 225-lead run timed
+    # out at 570s and kept nothing when results were written only at the end).
+    stream = out.with_suffix(".jsonl")
+    done = set()
+    if stream.exists():
+        for line in stream.read_text(encoding="utf-8").splitlines():
+            try:
+                done.add(json.loads(line)["id"])
+            except Exception:
+                pass
+    todo = [x for x in leads if x["id"] not in done]
+    lock = threading.Lock()
+    with ThreadPoolExecutor(threads) as ex, open(stream, "a", encoding="utf-8") as fh:
+        for fut in as_completed([ex.submit(hunt, x) for x in todo]):
+            try:
+                r = fut.result()
+            except Exception:
+                continue
+            with lock:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+                fh.flush()
+    res = [json.loads(l) for l in stream.read_text(encoding="utf-8").splitlines() if l.strip()]
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     hit = [r for r in res if r["hits"]]
     print(json.dumps({"leads": len(leads), "with_hits": len(hit), "cands": sum(r["cands"] for r in res),
