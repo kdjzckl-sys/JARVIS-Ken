@@ -478,3 +478,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-12 15:16 | preclose read: NVDA -5.5% (Huang ousted) + 10Y 5.10% +10bp + WTI $89 +2.9% — succession vacuum trade (AMD +5.5%/AVGO +5.3%) vs rate/oil shock | slug: markets-preclose
 - 2026-11-12 16:31 | close read: NVDA -5.5% Huang exit+DOJ probe, Oct CPI +0.4%/+0.3% core locks Dec9 hike 86-95%, 10Y 5.10% +10bp breaks threshold, WTI $89 +2.9% reloads Nov CPI, AMD+AVGO +5.5% rotation — triple-shock close | slug: markets-close
 - 2026-11-12 18:15 | podcast read: 53rd consecutive stale pull — Spotify index ceiling Jul 6 2026 unchanged; structural read: claim-on-cashflow + regulatory displacement framing held from prior batch | slug: markets-podcast
+- 2026-11-13 18:15 | podcast read: 54th stale pull — operator-control repricing (Venice/NVDA parallel), regulatory displacement (Binance/GEV), claim-on-cashflow at 5.10% 10Y | slug: markets-podcast

@@ -442,3 +442,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-12 22:01] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8342)
 - [2026-11-12 22:05] feed-puller dropped 3 new clipping(s) into the triage queue
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-13): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+[2026-11-13 17:26] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.8716)
