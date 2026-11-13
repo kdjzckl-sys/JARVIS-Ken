@@ -1514,3 +1514,21 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 <!-- draft-count: 0 -->
 - 2026-11-12 13:58 | sourced 2 / drafted 2 | slug: extro-daily
 <!-- draft-count: 2 -->
+- 2026-11-13 (goal-run) — Gate re-run independently: `people=886/20 PASS (contacts=738
+  alumni=148), draftsToday=0/2 FAIL`. `connect/queue.json` had regenerated since the last
+  fully-checked timestamp (2026-11-08T09:55:47) to `generated: 2026-11-12T13:41:05`, 8 moves,
+  never audited by any prior entry including 2026-11-12's (which checked the drafts batch, not
+  this queue file) — genuinely new evidence per les-00071. Checked all 8 moves against their own
+  contact files rather than the `open_draft`/`in_crm` flags: `theo-fang`/`john-losavio` correctly
+  undrafted (`blocked_by: anthony-rizzo.md` on the latter); `jason-oliveira`/
+  `jacob-douglas-walker` correctly flagged `open_draft: true`; `li:nelson-pea` is the standing
+  ask-for-intro block on Albert Savastano's unsent reply (unchanged since 2026-10-21);
+  `li:paul-dimauro` is the same stale `in_crm: false` flag logged 2026-10-29 — file exists
+  (`paul-dimauro-jr.md`), correctly scheduled `next_touch: 2026-11-24`, not a gap. New stale-flag
+  instance: `ryan-mcneilly.md` shows `open_draft: false` but carries a live "call ask" draft
+  (send 2026-10-15, now 29 days overdue to send) — same class as `john-novak`/`grayson-stier`;
+  not fixable in the generated `queue.json`, not actionable (Kenneth's send backlog, not a
+  sourcing gap). Zero genuine non-padding draft exists today; no contact forced into a draft to
+  move the number. No checklist box touched (none open, 12/12). Nothing sent, queued, scheduled,
+  or automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/
+  `decisions/` untouched. Files written: `goals/network-outreach.md`, `areas/network/extro/state.md`.

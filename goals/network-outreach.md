@@ -956,3 +956,29 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
   untouched. Files written: `charles-stuckey.md`, `areas/network/extro/state.md`,
   `goals/network-outreach.md` (this addendum).
+  **Re-confirmed fresh 2026-11-13 (goal-run).** No checklist box open (12/12). Gate re-run
+  independently: `people=886/20 PASS (contacts=738 alumni=148), draftsToday=0/2 FAIL` — correctly
+  0, nothing drafted yet today. `connect/queue.json` had regenerated since the last fully-checked
+  timestamp (2026-11-08T09:55:47) to `generated: 2026-11-12T13:41:05`, 8 moves — never referenced
+  by any entry above, including the 2026-11-12 entry (which audited the `extro-daily` drafts batch,
+  not this queue file). Genuinely new, unaudited evidence (les-00071). Checked all 8 moves against
+  their own contact files rather than trusting the `open_draft`/`in_crm` flags, per the recurring
+  stale-flag pattern: `theo-fang.md` and `john-losavio.md` correctly show no draft (the latter
+  `blocked_by: anthony-rizzo.md`); `jason-oliveira.md` and `jacob-douglas-walker.md` correctly show
+  `open_draft: true` with live drafts in-file; `li:nelson-pea` is the standing
+  `ask_for_intro`-gated-on-Albert-Savastano's-reply block, unchanged since 2026-10-21 — his own
+  Draft B reply is still unsent per `albert-savastano.md`; `li:paul-dimauro` is the same stale
+  `in_crm: false` flag first logged 2026-10-29 — he has a file (`paul-dimauro-jr.md`), correctly
+  scheduled `next_touch: 2026-11-24` (re-dated 2026-11-12 for JPM one-door-per-~2-weeks spacing),
+  no draft due yet, not a gap. One stale flag beyond the already-known pattern: `ryan-mcneilly.md`
+  shows `open_draft: false` in the queue, but the file carries a live, dated "call ask" draft
+  (send 2026-10-15, now 29 days overdue to send) — same class of stale generated-flag as
+  `john-novak`/`grayson-stier` above; not fixed in `queue.json` (generated, not hand-maintained)
+  and not actionable regardless, since the block is Kenneth sending from the backlog, not a
+  sourcing gap. **Zero genuine non-padding draft exists today; zero candidate forced into a draft
+  to move the number.** A real verification pass with a documented negative result — not a new
+  checklist box (none open) and not a new draft (`draftsToday` still 0/2, unchanged). Nothing
+  sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains Kenneth's action (send from
+  the staged backlog, or supply Al's/Nelson's reply status) per les-00055/063, unchanged. Files
+  written: `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
