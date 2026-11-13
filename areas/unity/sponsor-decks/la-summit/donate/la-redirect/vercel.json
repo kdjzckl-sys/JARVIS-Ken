@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/(.*)", "destination": "https://unity-leadership-fund.vercel.app/$1", "permanent": false }
+  ]
+}

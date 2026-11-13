@@ -1203,6 +1203,18 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       session's own thread now at higher risk (311 MB free, battery 11%) than the box-level reading alone
       suggests. Kenneth: plug in and/or arm the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm self`)
       or `/exit` this thread before the next pass on this or any other goal.
+      **RE-CHECKED 2026-11-13 (stark, next pass):** lessons ledgers re-confirmed absent, nothing to apply.
+      Direct `ram-floor.py --check`: 926 MB free, floor 1500 — still BELOW, same block as both prior passes
+      today. `DECISIONS.md` re-read in full: still ends at R3 (2026-11-02), unchanged — Kenneth has not
+      answered the three-way lender-list question. Five calendar days have now passed since the 2026-11-08
+      full-parity sweep, crossing into "several more days" for the first time — but per the 2026-11-12 note,
+      the RAM-floor discipline is independent of and does not defer to the days-elapsed question, so that
+      alone doesn't authorize a fresh live network call while RAM stays below floor. No file touched, no
+      network call, no commit. Holding. Kenneth: box RAM is critically low again this session (926 MB free,
+      floor 1500) — worth freeing RAM or arming the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm
+      self`) before the next pass; separately, once RAM clears, five days elapsed may now be enough to
+      justify one more live window test on "wait for a later day," independent of whether you've answered
+      the lender-list question yet.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
