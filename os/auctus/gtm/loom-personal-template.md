@@ -60,7 +60,7 @@ Talk it. Don't read it. Target is 150-220 words.
 > So my question is {ONE QUESTION ABOUT THEIR WEEK: "who answers the form when you're out showing?" / "who chases the renewals that don't come back?" / "what happens to an estimate after it's sent?"}.
 >
 > **[0:70] The ask**
-> If it's worth twenty minutes, I do free calls on Fridays and Saturdays. You'd leave with a next step or a clear no. The link's below. And if the answer's "we've got it handled," just tell me, that's useful too.
+> If it's worth twenty minutes, I do free calls on weekday afternoons and Saturdays. You'd leave with a next step or a clear no. The link's below. And if the answer's "we've got it handled," just tell me, that's useful too.
 
 **The DM that carries the video** (keep it short and plain):
 

@@ -40,6 +40,6 @@ That number, minutes a week on steps you can name, is what you are actually shop
 ## What to do with it
 
 - **Do it yourself.** The full course, The Operator's Stack, turns this list into working drafts in Claude Code, OpenAI Codex or Gemini. It's being recorded now. Reply to the message this came in and I'll send it when it's out.
-- **Go through it with me.** I do free 20-minute calls on Fridays and Saturdays. Bring your list. I'll tell you which step is worth handing off first, and if none of them are, I'll say that too. Book here: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=course&utm_medium=worksheet&utm_campaign=course-tuesday-test
+- **Go through it with me.** I do free 20-minute calls on weekday afternoons and Saturdays. Bring your list. I'll tell you which step is worth handing off first, and if none of them are, I'll say that too. Book here: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=course&utm_medium=worksheet&utm_campaign=course-tuesday-test
 
 *Nothing on this page is a client result. Auctus doesn't publish numbers it can't source. The only numbers here are the ones you write down.*
