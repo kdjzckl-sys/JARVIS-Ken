@@ -1,0 +1,8 @@
+# Media stays local: the auto-commit hook must never push renders (see project_github_push_blocked_oversized_blobs).
+*.mp4
+*.mp3
+*.wav
+*.png
+*.webm
+*.jpg
+work/
