@@ -74,7 +74,7 @@ Both pass `bin/outbound/human_voice.py` (re-run 2026-10-19 on the agreement-plus
 | They say | Do | Counts as |
 |---|---|---|
 | "I'll pay later / tonight." | "Sure. The link stays live. I'll hold [kickoff slot] until 5pm today. If it isn't through by then, I'll text you once." | Not closed. Verbal yes. |
-| "My card's at the office / I need my partner." | "No problem. Can your partner join a 15-minute call Friday or Saturday? I'll hold the kickoff slot until then." | Not closed. |
+| "My card's at the office / I need my partner." | "No problem. Can your partner join a 15-minute call, say tomorrow at 1 or Thursday at 3? I'll hold the kickoff slot until then." | Not closed. |
 | "Send it to our AP / I need an invoice." | "What's the AP email?" Same day, create a Stripe invoice in the dashboard to that address for the same amount, due on receipt. Put the agreement in the portal that day. | Closed when the agreement is signed or the invoice is paid. |
 | "Can I pay by check or wire?" | "Bank transfer is on the same link, and it's cheaper for both of us." If they insist on a check: "Fine. The kickoff is booked when it arrives." | Closed when signed. |
 | "I want to read the agreement properly first." | "Of course. It's attached to that email, and the link's right under it whenever you're ready. I'll hold the kickoff until tomorrow at noon." | Closed when signed or paid. |

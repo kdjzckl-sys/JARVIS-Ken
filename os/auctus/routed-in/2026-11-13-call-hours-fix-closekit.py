@@ -4,7 +4,7 @@ so the clause is updated to the real hours. Kenneth reviews any agreement before
 """
 from pathlib import Path
 
-D = Path(__file__).resolve().parents[2] / 'csuite/2026-10-19-hour/close-kit'
+D = Path(__file__).resolve().parents[1] / 'csuite/2026-10-19-hour/close-kit'
 OLD = ("Auctus holds client calls on Fridays and Saturdays, so the readout call takes place on the first Friday or "
        "Saturday on or after day 7, and no later than 8 calendar days after kickoff.")
 NEW = ("Auctus holds client calls Monday to Friday from 12:00 to 5:00 pm ET and on Saturday from 3:00 to 5:00 pm ET, "

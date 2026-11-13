@@ -65,7 +65,7 @@ Target is about 400 spoken words at a normal pace. Read it once out loud, then t
 
 **Shot 6 (2:30-3:00). Back to the homepage hero. Cursor rests on "Book a 20-min call."**
 
-> That's everything free. Read it, use it, and you don't owe me anything. If you'd rather have someone look at your numbers with you, the call is free and it's twenty minutes, on Fridays and Saturdays. You'll leave with a next step or a clear no. The link's right here, and it's under this video too.
+> That's everything free. Read it, use it, and you don't owe me anything. If you'd rather have someone look at your numbers with you, the call is free and it's twenty minutes, on weekday afternoons or Saturdays. You'll leave with a next step or a clear no. The link's right here, and it's under this video too.
 
 End the recording on the hero. Don't add a closing slide.
 

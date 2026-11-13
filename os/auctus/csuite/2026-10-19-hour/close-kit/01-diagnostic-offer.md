@@ -23,7 +23,7 @@ You pick one workflow: the one that eats the most hours or loses the most revenu
 | **6. The numbers** | The upside model goes into your portal: each fix, what it recovers, what it costs. | Read it before the readout. |
 | **7. Readout** (a Fri or Sat) | 45-minute call. The ranked plan and the fixed price for the first build. | 45 minutes. Bring whoever signs off on spend. |
 
-Calls only happen on Fridays and Saturdays. A Saturday kickoff reads out the next Friday, on day 7. A Friday kickoff reads out the next Friday, on day 8, because day 7 lands on a Thursday.
+Calls happen Monday to Friday 12-5pm and Saturday 3-5pm ET (since 2026-11-12). The readout is the first call slot on or after day 7, so a kickoff on any day reads out a week later in the same window.
 
 ## The price
 

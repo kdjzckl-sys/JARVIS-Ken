@@ -21,7 +21,7 @@ Effective date: the date Client pays the payment link or signs this agreement, w
 
 1.1 Auctus will run a Diagnostic on one workflow: the one Client and Auctus agreed on the call. Within one hour of payment, Auctus confirms that workflow in writing by email (the "kickoff email"). If Client replies that the description is wrong, Client's correction controls.
 
-1.2 The Diagnostic runs over seven calendar days, starting at the kickoff call booked on the call and confirmed in the kickoff email (day 1). Auctus holds client calls on Fridays and Saturdays, so the readout call takes place on the first Friday or Saturday on or after day 7, and no later than 8 calendar days after kickoff.
+1.2 The Diagnostic runs over seven calendar days, starting at the kickoff call booked on the call and confirmed in the kickoff email (day 1). Auctus holds client calls Monday to Friday from 12:00 to 5:00 pm ET and on Saturday from 3:00 to 5:00 pm ET, so the readout call takes place in the first of those windows on or after day 7, and no later than 8 calendar days after kickoff.
 
 1.3 Auctus will deliver, in Client's portal:
   (a) By day 3. A map of the workflow as it runs today: each step, its owner, the tool it lives in, and the hours it takes.
