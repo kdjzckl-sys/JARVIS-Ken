@@ -982,3 +982,26 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains Kenneth's action (send from
   the staged backlog, or supply Al's/Nelson's reply status) per les-00055/063, unchanged. Files
   written: `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-13 (goal-run, 2nd invocation today).** No checklist box open
+  (12/12). `connect/queue.json` unchanged (still `generated: 2026-11-12T13:41:05`, already fully
+  audited by the entry above) — no re-sweep (les-00071). Found genuinely new, unaudited evidence
+  in a file that entry didn't open: the 2026-11-12 13:49 ET "Re-fire" section of
+  `connect/drafts/2026-11-12.md` carries two cold first-touch drafts (`gracie-sunoo`,
+  `jon-rather`) that the 2026-11-12 goal-run entry never checked — that entry audited only the
+  09:23 batch (`charles-stuckey`, `harry-moumdjian`, `ryan-mcneilly`). Per les-00070/032/056/084,
+  recomputed both drafts' character counts with Python `len()` under `-I` against the literal
+  quoted text (extracted by regex, not eyeballed): gracie-sunoo 299 chars/52 words, jon-rather 293
+  chars/51 words — both match the file's stated figures exactly, cap 300, zero drift. Checked
+  les-00076 (look-alike pairs need >=10 days apart): gracie-sunoo (MS, analyst, Institutional
+  Equity Division) and charles-stuckey (MS, vp, Corporate Derivatives Group) share a firm but
+  differ in tier and desk — not a lookalike pair; jon-rather (BofA, Director/vp, Credit Portfolio
+  Trading) shares no firm with either. The file's own MS one-door-per-week spacing
+  (jacqui-russo 11-12, michelle-tong 11-16, charles-stuckey 11-19, gracie-sunoo 11-30) is already
+  correct and unchanged. Checked les-00083 (no fabricated first-person Kenneth claims): both drafts
+  state only CRM-backed facts (Seton Hall, Math Finance) with no invented customer/revenue/age —
+  clean. **Zero defects found — a genuine verification pass with a documented negative result on a
+  batch no prior entry had checked**, not a new checklist box (none open) and not a new draft
+  (`draftsToday` still 0/2, unchanged — a verification, not a new send-ready message). Nothing
+  sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `goals/network-outreach.md`
+  (this addendum), `areas/network/extro/state.md`.

@@ -1532,3 +1532,22 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   move the number. No checklist box touched (none open, 12/12). Nothing sent, queued, scheduled,
   or automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/
   `decisions/` untouched. Files written: `goals/network-outreach.md`, `areas/network/extro/state.md`.
+- 2026-11-13 (goal-run, 2nd invocation today) — `connect/queue.json` unchanged (still `generated:
+  2026-11-12T13:41:05`, fully audited by the entry above) — no re-sweep (les-00071). Found the
+  2026-11-12 13:49 ET "Re-fire" section of `connect/drafts/2026-11-12.md` (`gracie-sunoo`,
+  `jon-rather`) unaudited by any prior entry — the 2026-11-12 goal-run entry only checked the
+  09:23 batch (`charles-stuckey`, `harry-moumdjian`, `ryan-mcneilly`). Recomputed both drafts'
+  char/word counts with Python `len()` under `-I` against the literal quoted text (regex-extracted,
+  not eyeballed): gracie-sunoo 299 chars/52 words, jon-rather 293 chars/51 words — both match the
+  file's stated figures exactly, cap 300, zero drift. Checked les-00076 (lookalike spacing):
+  gracie-sunoo (MS, analyst, Institutional Equity Division) vs charles-stuckey (MS, vp, Corporate
+  Derivatives Group) differ in tier and desk, not a lookalike; jon-rather (BofA) shares no firm
+  with either. MS one-door-per-week spacing (jacqui-russo 11-12, michelle-tong 11-16,
+  charles-stuckey 11-19, gracie-sunoo 11-30) already correct. Checked les-00083 (no fabricated
+  first-person Kenneth claims): both drafts use only CRM-backed facts — clean. **Zero defects
+  found — a genuine verification pass with a documented negative result on a previously-unchecked
+  batch.** No contact forced into a draft to move a count; no checklist box touched (none open,
+  12/12). Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any
+  kind. `compass.md`/`memory.md`/`decisions/` untouched. Gate independently re-run:
+  `people=886/20 PASS (contacts=738 alumni=148), draftsToday=0/2 FAIL`, unchanged — still
+  Kenneth's action. Files written: `goals/network-outreach.md`, `areas/network/extro/state.md`.
