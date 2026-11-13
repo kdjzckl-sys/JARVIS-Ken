@@ -228,6 +228,11 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Fixed: free-call-script (default slot pair), vsl-tour-script, gtm-30d (factual update only), 107 apex drafts' swap note, the Mayer Rispler Shabbat note, and MEMORY 232 updated in place. The 10-07 rollout doc got a superseded annotation, not a rewrite.
   - Live-site copy diff is PROPOSED in os/auctus/routed-in/2026-11-13-site-call-hours-diff.md and waits for Kenneth's yes.
   - Open, Kenneth's call: does the Mon-Thu marketing block stay now that calls land Mon-Fri afternoons?
+- 2026-11-13: JARVIS re-routed the LinkedIn posts + SaaS video brief as "never started". Both halves WERE done on 11-12 by another TORQUE session:
+  - Posts: os/auctus/inbound/posts/2026-11-12-linkedin-paste-set.md (13 posts). Still 0 posted per assets.jsonl.
+  - Video: os/auctus/content/saas-video/ (74.7 s MP4 + script).
+  - Fixed today: paste-set posts #3 and #4 promised "this Friday and Saturday" calls; now "most weekday afternoons".
+  - LESSON: check MEMORY and the output folders before redoing a routed brief.
 - 2026-11-12: TLC Loans (Trinity Lending, NMLS 2762052, Wayne NJ, John Fornino) stack read from outside: ARIVE = LOS+POS+PPE (Apply Now -> tlc-loans.my1003app.com, ~6 originator seats), Vendasta forms (forms-prod.apigateway.co) via agency SocialJack, M365 email. ARIVE Zapier (Pro+) exposes New Lead / New Loan / Loan Status Updated. Teardown: os/auctus/2026-11-12-tlc-loans-teardown.md.
 - 2026-11-12: my1003app.com subdomain = ARIVE borrower app (bundle carries ARIVE ToS + support@arive.com). apigateway.co + "AG-" namespace = Vendasta. Use both as LOS/CRM fingerprints on future mortgage prospects.
 - 2026-11-12: TLC's "Keith" on the main line = Keith Corsi, VP / Head of Loan Operations (ex-HQM): a second buyer, not a gatekeeper. hqmloans.com resolves but does not respond (11-12). deals.json carries 3 rows for Fornino (tlc-loans wrong domain, TLC row, dead HQM row); unmerged.

@@ -113,13 +113,13 @@ It isn't only real estate. Any step that sits between two roles belongs to neith
 
 The test: pull last year's late ones and write the actual cause next to each. Not the category. The specific thing that was missing, and who was waiting on whom. Then group them. A cause that repeats isn't luck. It's a defect, and a defect has an owner and a fix.
 
-What are your two? If you'd rather work through them out loud, I'm keeping 20-minute slots open this Friday and Saturday. Link in the comments.
+What are your two? If you'd rather work through them out loud, I keep 20-minute slots open most weekday afternoons. Link in the comments.
 
 ### FIRST COMMENT (pin it)
 
 The full issue, with NAR's table and sources (written on the July reading, 12%; September moved it to 16%, and the argument held): https://auctussystemsops.com/newsletter/the-12-percent?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-08-the-12-percent
 
-Free 20-minute call, Friday or Saturday: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-08-the-12-percent
+Free 20-minute call: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-08-the-12-percent
 
 ### LOG
 
@@ -147,11 +147,11 @@ How is a number in your weekly report checked against the source it came from? "
 
 What does it cost to run each month, and who pays when it breaks? Something that was cheap to build can still be expensive to keep alive, and that part rarely makes it into the pitch deck.
 
-A good vendor answers all four without a pause. If you've had a pitch and want a second opinion, I'm doing free 20-minute calls this Friday and Saturday. Link in the comments.
+A good vendor answers all four without a pause. If you've had a pitch and want a second opinion, I do free 20-minute calls most weekday afternoons. Link in the comments.
 
 ### FIRST COMMENT (pin it)
 
-Free 20-minute call, Friday or Saturday: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-hiring-an-ai-vendor
+Free 20-minute call: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-hiring-an-ai-vendor
 
 ### LOG
 
