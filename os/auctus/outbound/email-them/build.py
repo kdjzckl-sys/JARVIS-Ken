@@ -270,7 +270,9 @@ def compose(deal: dict, seg: str, to: str) -> tuple[str, str, list]:
         flags.append("generic value line (no LINE entry): read before sending")
     subj = SUBJECT.get(deal["id"]) or ("Following up on my voicemail" if VOICEMAIL.search(seg) else "Following up on my call")
     body = NL.join([hi, "", f"Kenneth Lionel here, founder of Auctus Systems & Ops in Hoboken. {call_line(seg)} {line}",
-                    "", f"Do you have 20 minutes Friday or Saturday? If not, any open time is here: {CAL}",
+                    # Calendly is Mon-Fri 12-5 + Sat 3-5 ET since 2026-11-12 (Fri/Sat-only is superseded):
+                    # every bookable slot is an afternoon, so the ask names no day.
+                    "", f"Do you have 20 minutes one afternoon this week? Any open time is here: {CAL}",
                     "", "Best,", "Kenneth", "", SIG])
     return subj, body, flags
 

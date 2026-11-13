@@ -5690,6 +5690,23 @@
         }
       },
       "last_run": "2026-11-12"
+    },
+    "einhorn-barbarito-frost-botwinick-nunn-musmanno-pc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "gbotwinick@einhornlawyers.com",
+          "confidence": "verified",
+          "method": "mailto on own bio page",
+          "sources": [
+            "https://www.einhornlawyers.com/attorneys/gary-r-botwinick/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-13"
+        }
+      },
+      "last_run": "2026-11-13"
     }
   }
 }

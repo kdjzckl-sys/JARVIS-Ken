@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-11-12",
+  "updated": "2026-11-13",
   "deals": [
     {
       "id": "bond-new-york",
@@ -47696,6 +47696,162 @@
       "notes": "",
       "created": "2026-11-12",
       "updated": "2026-11-12"
+    },
+    {
+      "id": "kuiken-brothers-company",
+      "title": "Kuiken Brothers Company",
+      "subtitle": "Doug Kuiken · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-13-njny-10mm-wave2-signal-first",
+      "priority": null,
+      "qual": {
+        "fit": 46,
+        "intent": 0,
+        "score": 46,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "201-652-1000"
+      },
+      "notes": "Signal-first wave 2. Family-owned since 1912; Doug Kuiken president since 2002 (HBSDealer, Patch). Two yards being folded in = two systems, two staffs. Phone = HQ line on kuikenbrothers.com (Fair Lawn). Only info@ published, so call-first. Sources: kuikenbrothers.com/contact-us ; mdm.com (2026-08-26) · Signal: Agreed to acquire Paramus Building Supply (Paramus + Bergenfield NJ yards); Bergenfield joined Kuiken on 2026-10-02 (2026-08-26) · BMW fit 5 / signal 5 / reach 3 · Fair Lawn, NJ",
+      "created": "2026-11-13",
+      "updated": "2026-11-13"
+    },
+    {
+      "id": "einhorn-barbarito-frost-botwinick-nunn-musmanno-pc",
+      "title": "Einhorn, Barbarito, Frost, Botwinick, Nunn & Musmanno, P.C.",
+      "subtitle": "Gary R. Botwinick · Co-Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-13-njny-10mm-wave2-signal-first",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "gbotwinick@einhornlawyers.com",
+        "phone": "973-586-4915"
+      },
+      "notes": "Signal-first wave 2. Co-managing partners Gary Botwinick (since 2019) and Matheu Nunn (since June 2025; mnunn@einhornlawyers.com, 973-586-4910). Main 973-627-7300; Hackensack 201-487-4747. Also moved HQ from Denville to The Arbors, Parsippany. Sources: einhornlawyers.com/attorneys/gary-r-botwinick/ ; njbiz.com · Signal: Combined with Hackensack firm Aronsohn Weiner Salerno & Kaufman, effective 2026-07-01; now Morris + Bergen offices (2026-07-01) · src: https://njbiz.com/einhorn-barbarito-aronsohn-weiner-bergen-county-merger/ · BMW fit 5 / signal 5 / reach 5 · Parsippany, NJ",
+      "created": "2026-11-13",
+      "updated": "2026-11-13"
+    },
+    {
+      "id": "everflow-supplies",
+      "title": "Everflow Supplies",
+      "subtitle": "Andrew Pacifico · CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-13-njny-10mm-wave2-signal-first",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "908-436-1100"
+      },
+      "notes": "Signal-first wave 2. PE-backed growth plan under a new CEO, so systems and reporting get rebuilt. Signal is 17 months old (inside the 18-month window). Phone = HQ line on everflowsupplies.com. No email published, so call-first. · Signal: Paceline Equity growth investment and new CEO Andrew Pacifico (ex-president of Fortiline Waterworks); founder David Templer stays as chairman (2025-06-04) · src: https://www.businesswire.com/news/home/20250604073050/en · BMW fit 4 / signal 4 / reach 3 · Carteret, NJ",
+      "created": "2026-11-13",
+      "updated": "2026-11-13"
+    },
+    {
+      "id": "extensishr",
+      "title": "ExtensisHR",
+      "subtitle": "Jen Morrow · President & Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-13-njny-10mm-wave2-signal-first",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "888-473-6398"
+      },
+      "notes": "Signal-first wave 2. Morrow is on extensishr.com/leadership. HQ 900 Route 9 North, Woodbridge. Large firm, so the angle is a single service-ops workflow, not the whole stack. Call-first. · Signal: Named Jen Morrow President & COO to redefine its tech-enabled HR service, effective 2026-01-05 (2026-01-05) · BMW fit 4 / signal 4 / reach 2 · Woodbridge, NJ",
+      "created": "2026-11-13",
+      "updated": "2026-11-13"
+    },
+    {
+      "id": "vitaquest-international",
+      "title": "Vitaquest International",
+      "subtitle": "Martin Gargiule · Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-13-njny-10mm-wave2-signal-first",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "973-575-9200"
+      },
+      "notes": "Signal-first wave 2. A new CFO a month into the seat. Gargiule is named on vitaquest.com. HQ 8 Henderson Drive, West Caldwell. Toll-free 800-526-9095. Call-first. · Signal: Appointed Martin Gargiule CFO, effective 2026-10-12 (2026-10-12) · src: https://www.citybiz.co/?p=922736 · BMW fit 4 / signal 5 / reach 3 · West Caldwell, NJ",
+      "created": "2026-11-13",
+      "updated": "2026-11-13"
     }
   ]
 }
