@@ -19,7 +19,7 @@ DRAFT ONLY. Kenneth posts each one by hand from his personal profile. Nothing po
 - **Bottleneck 01 "The 46%".** STALE. It runs on NAR's 2025 Technology Survey ("46% say it made no noticeable difference"). NAR's 2026 Technology Report (09-22) replaces it, and NAR's release doesn't publish an equivalent figure. Needs a rewrite on the 2026 numbers. The company page already ran it on 10-07.
 - **Bottleneck 12 "The 43,149" and 13 "The 59%".** Their issues aren't approved (not in build.py ISSUES). Approve the issues first.
 - **14 content-loop drafts** in JARVIS/wiki/raw/agents/aston/ since 10-06 (HVAC, mortgage, business-capital). They were never on the calendar and aren't in this set. The current one (areas/content/auctus/drafts/post.md, HALFTIME, 29 CFR 778) runs about 1,100 words and promises a one-pager that doesn't exist. Don't post it as is.
-- **Company page:** Bottleneck 07-11 never went up there either. Only 07 has company copy (os/auctus/content/2026-10-13-linkedin-issue-07-company.md).
+- **Company page:** Bottleneck 07 IS live there. It was posted 10-15 and found by JARVIS on the page admin 11-13; logged as `li-co-bottleneck-07-the-275-million`. 08-11 never went up there and have no company copy yet. The personal-profile set below is unchanged: the company post doesn't count as a personal post.
 
 ---
 
