@@ -39,7 +39,7 @@ Always offer two dated slots. Never "let me know". **Slots must sit inside the C
 | "Send me a proposal." | "Sure, I'll send it over." (fold) | "Happy to, but so I send the right one: is it [workflow A] or [B] you'd want fixed first?" Then put a 15-min review on the calendar to walk them through it. |
 | "Why pay for a diagnostic?" | Drop the price or give it away. | "Because the week produces the measured number and the instrumentation, and it's credited to the build. And my first three clients get it at half: $1,250 instead of $2,499." (50% off for the first three clients, Kenneth 2026-10-18; replaces the 10-17 day-7 refund.) |
 | "We tried ChatGPT." | Defend AI. | "What did you try it on?" The answer is usually a chat window with no hook into their systems, which is exactly the gap. |
-| "Let me think about it / run it by my partner." | "No worries, get back to me." | "Makes sense. What would your partner need to see? Can we put 15 minutes on Friday or Saturday with both of you?" |
+| "Let me think about it / run it by my partner." | "No worries, get back to me." | "Makes sense. What would your partner need to see? Can we put 15 minutes on the calendar with both of you, say [day] at [time] this week?" (any slot inside Mon–Fri 12–5 / Sat 3–5 ET, 12h out) |
 
 ## Free work, pilots and testimonials (policy, 2026-10-16)
 
