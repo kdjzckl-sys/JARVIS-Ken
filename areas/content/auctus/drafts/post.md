@@ -1,49 +1,53 @@
 # Auctus post draft
 
 **Platform:** LinkedIn
-**Date:** 2026-11-12
-**CTA keyword:** HALFTIME
+**Date:** 2026-11-13
+**CTA keyword:** DISPOSABLE
 
 ---
 
-A $2,000 Christmas check to every person on your floor can leave your overtime liability exactly where it was this morning. A $300 perfect-attendance bonus to one picker reprices every overtime hour she worked for the last thirteen weeks.
+A $50,000 consumer judgment against your warehouse lead reaches 25% of her paycheck and not a dollar more. A $400 support order against the person beside her reaches 65% of his.
 
-29 CFR 778. The amount is not the variable.
+15 U.S.C. 1673. The size of the debt is not the variable.
 
-Start with which way the rule points. Section 7(e), quoted in 778.108, "requires inclusion in the 'regular rate' of 'all remuneration for employment paid to, or on behalf of, the employee' except payments specifically excluded by paragraphs (1) through (7) of that subsection." Inclusion is the default. Every exclusion is an exception you have to earn against quoted text.
+Start with which way the rule points. The cap is not on the debt. It is on the week's paycheck, and it is a lesser-of test — two numbers, take the smaller. 1673(a): "the maximum part of the aggregate disposable earnings of an individual for any workweek which is subjected to garnishment may not exceed (1) 25 per centum of his disposable earnings for that week, or (2) the amount by which his disposable earnings for that week exceed thirty times the Federal minimum hourly wage prescribed by section 206(a)(1) of title 29 in effect at the time the earnings are payable, whichever is less."
 
-The holiday check earns one. Under 778.212(c), a bonus paid at Christmas "in the amount of two weeks' salary to all employees and an equal additional amount for each 5 years of service with the firm" is excludable, and stays excludable "even though it is paid with regularity so that the employees are led to expect it" - so long as the amounts "are not measured by or directly dependent upon hours worked, production, or efficiency."
+The famous number is 25%. The second clause is the one that decides most low-wage weeks, and it runs the other direction. The minimum wage in 206(a)(1)(C) is "$7.25 an hour," so thirty times it is $217.50 a week.
 
-The attendance bonus does not. 778.211(c): "Most attendance bonuses, individual or group production bonuses, bonuses for quality and accuracy of work, bonuses contingent upon the employee's continuing in employment until the time the payment is to be made and the like are in this category; in such circumstances they must be included in the regular rate of pay." Same method below, applied to $300: $30.00 of back overtime, per person.
+Take a week with $260 of disposable earnings. Clause (1) gives $65. Clause (2) gives $260 minus $217.50, or $42.50. Whichever is less. The answer is $42.50, and a system holding the 25% rule withheld $22.50 too much. Drop the same week to $217.50 and clause (2) produces $0 — against a $50,000 judgment, zero is the correct withholding, because the rule measures the paycheck and not the claim.
 
-Now run one fact pattern through the exclusion twice.
+Now run one fact pattern through the definition twice.
 
-A $1,200 quarterly bonus. Same employee, $24 an hour, 50 hours a week, thirteen weeks. Change only when you told her.
+$1,000 of gross earnings for the week. One garnishment order. Hold the amounts required by law to be withheld at $200 in both rounds, so the only thing moving is the kind of deduction.
 
-Round one: you announced it in January. 778.211(b): "if an employer announces to his employees in January that he intends to pay them a bonus in June, he has thereby abandoned his discretion regarding the fact of payment by promising a bonus to his employees. Such a bonus would not be excluded from the regular rate." In.
+Round one: she also defers $150 into the 401(k) and pays a $100 health premium. Payroll's net pay field reads $550. Twenty-five percent of that is $137.50.
 
-Round two: no announcement, no promise, both the payment and the figure decided at quarter end. 7(e)(3)(a), quoted in 778.211(a), excludes sums where "both the fact that payment is to be made and the amount of the payment are determined at the sole discretion of the employer at or near the end of the period and not pursuant to any prior contract, agreement, or promise causing the employee to expect such payments regularly." Out.
+Round two: identical gross, identical order, no voluntary deductions. Net pay reads $800. Twenty-five percent is $200.
 
-Same money. Same hours. Same quarter. The announcement is the rule.
+Both rounds are the same under the statute, and neither equals $137.50. 1672(b): "The term 'disposable earnings' means that part of the earnings of any individual remaining after the deduction from those earnings of any amounts required by law to be withheld." A 401(k) deferral is not required by law to be withheld. Neither is a health premium. Disposable earnings are $800 in round one and $800 in round two. Clause (1) gives $200; clause (2) gives $582.50; the lesser is $200.
 
-Worked, round one, by the method in 778.209. She worked 650 hours, 130 of them statutory overtime. 778.209(a): when the amount can be ascertained, "it must be apportioned back over the workweeks of the period during which it may be said to have been earned." 778.209(b) gives the per-hour way to do that - divide "the total bonus by the number of hours worked by the employee during the period for which it is paid" - then multiply the overtime hours by "one-half this hourly increase." $1,200 over 650 hours is $1.846. Half of that, times 130 hours, is $120.00.
+Same gross. Same order. Same week. The deduction's legal status is the rule.
 
-Then change the hours and nothing else. A coworker on the identical plan, same $1,200, who worked 44-hour weeks: 572 hours, 52 of them overtime. $1,200 over 572 is $2.098; half of that times 52 is $54.55.
+Round one under-withheld by $62.50. A system that garnishes off gross instead makes the mirror error and withholds $250, over the cap — and 1673(c) is the sentence that keeps the order from curing it: "No court of the United States or any State, and no State (or officer or agency thereof), may make, execute, or enforce any order or process in violation of this section."
 
-778.109 says why the two differ: the regular rate is "determined by dividing his total remuneration for employment (except statutory exclusions) in any workweek by the total number of hours actually worked by him in that workweek for which such compensation was paid." Hours actually worked. Not 40, and not what the schedule said.
+Your payroll system garnishes off net pay. The statute garnishes off a number your payroll system does not compute.
 
-Your payroll system posted that bonus as a flat line item and produced $0 for both.
+Next, the rule's own self-exclusion, because a single 25% rule is the wrong instrument more often than it is the right one. 1673(a) opens "Except as provided in subsection (b) and in section 1675 of this title." Then 1673(b)(1) says the restrictions of subsection (a) "do not apply in the case of" (A) "any order for the support of any person issued by a court of competent jurisdiction or in accordance with an administrative procedure, which is established by State law, which affords substantial due process, and which is subject to judicial review," (B) "any order of any court of the United States having jurisdiction over cases under chapter 13 of title 11," and (C) "any debt due for any State or Federal tax."
 
-The usual workaround is to write "discretionary" on the plan document. 778.211(d) closes it in one sentence: "The label assigned to a bonus does not conclusively determine whether a bonus is discretionary under section 7(e)(3)." And 778.108 closes the contract door behind it - the regular rate "cannot be left to a declaration by the parties as to what is to be treated as the regular rate for an employee; it must be drawn from what happens under the employment contract" - quoting the Supreme Court in Walling v. Youngerman-Reynolds Hardwood Co., 325 U.S. 419, that the computation's "result ... is unaffected by any designation of a contrary 'regular rate' in the wage contracts."
+Support orders get their own ceiling in (b)(2): "50 per centum of such individual's disposable earnings for that week" where the employee supports another spouse or dependent child, "60 per centum" where he does not — and then the window that moves both: "the 50 per centum specified in clause (A) shall be deemed to be 55 per centum and the 60 per centum specified in clause (B) shall be deemed to be 65 per centum, if and to the extent that such earnings are subject to garnishment to enforce a support order with respect to a period which is prior to the twelve-week period which ends with the beginning of such workweek." That twelve-week line is the whole hook. The $400 order takes 65% because of arrears older than twelve weeks, not because of its size.
 
-Illustrative, not a client result: the check Auctus builds reads the bonus register against the hours file, tests each payment for the one thing 7(e)(3)(a) actually measures - whether the fact and the amount were committed before the end of the period - allocates the included ones per 778.209(b) across hours actually worked, and stays silent where the regulation says nothing is owed. A holiday gift not measured by hours, production or efficiency is excluded under 778.212(c) and never reaches the list, however large it is.
+The usual workaround is to make the employee the problem and let them go. 1674(a) removes it in one sentence: "No employer may discharge any employee by reason of the fact that his earnings have been subjected to garnishment for any one indebtedness." Read the last three words. The sentence protects one indebtedness, not the employee — federal protection under this section does not reach the second creditor. Most people have it filed as a flat prohibition, and it is not one. 1674(b) prices the first: "Whoever willfully violates subsection (a) of this section shall be fined not more than $1,000, or imprisoned not more than one year, or both." Federal law stops there; whatever your state adds sits on top of this, not inside it.
 
-Two deadlines a calendar tuned to the bonus payroll date drops.
+Illustrative, not a client result: the check Auctus builds reads the active orders against the payroll register, rebuilds disposable earnings from gross minus only the withholding the law requires per 1672(b), runs the lesser-of test in 1673(a) against the $217.50 floor every week rather than once at setup, and switches instrument when the order is one 1673(b)(1) names.
 
-First, the back pay itself has a due date, and it is not the next audit. 778.106: "Payment may not be delayed for a period longer than is reasonably necessary for the employer to compute and arrange for payment of the amount due and in no event may payment be delayed beyond the next payday after such computation can be made." The clock starts when the bonus becomes computable.
+It also stays quiet where the regulation says nothing is owed. A week where disposable earnings land at or below $217.50 produces no garnishable amount under clause (2) however large the judgment, so that week never reaches the list. A state tax levy never reaches it either, because 1673(b)(1)(C) takes that debt out of this cap entirely — flagging it against the 25% rule would be the error, not the catch.
 
-Second, the one nobody tracks, because it reads like good news: a raise. 778.303: "Where a retroactive pay increase is awarded to employees as a result of collective bargaining or otherwise, it operates to increase the regular rate of pay of the employees for the period of its retroactivity. Thus, if an employee is awarded a retroactive increase of 10 cents per hour, he is owed, under the Act, a retroactive increase of 15 cents for each overtime hour he has worked during the period, no matter what the agreement of the parties may be." A lump-sum version is handled identically - "must be prorated back over the hours of the period to which it is allocable ... in precisely the same manner as a lump sum bonus." Backdate a raise eight weeks and you have created overtime you have not run.
+Two things a garnishment setup tuned to the active hourly payroll drops.
 
-Illustrative arithmetic off that same method: 60 hourly people on the $1,200 plan at 50-hour weeks is $7,200 of unrun overtime in one quarter, generated by a payment your ledger already shows as settled.
+First, the register it never opens. 1672(a): "The term 'earnings' means compensation paid or payable for personal services, whether denominated as wages, salary, commission, bonus, or otherwise, and includes periodic payments pursuant to a pension or retirement program." A retiree's periodic pension payment is earnings under this subchapter. The garnishment configuration lives in the active-employee payroll cycle, and the pension register is a different file on a different calendar.
 
-Comment HALFTIME and I'll send the one-pager: the 7(e) inclusion sentence with its (1)-(7) carve-out, the January-announcement sentence from 778.211(b) in full, the $1,200 bonus worked both ways at 650 and 572 hours, the 778.211(d) label sentence, and the 778.106 next-payday language.
+Second, the same sentence catches the commission and bonus runs — "whether denominated as wages, salary, commission, bonus, or otherwise" — which is usually a separate off-cycle payroll that was set up to pay a figure, not to apply a withholding order against it.
+
+Illustrative arithmetic off that same method, not a client figure: 40 people carrying active orders at the $62.50 weekly gap worked above is $2,500 a week, or $32,500 across a thirteen-week quarter, on orders your register already shows as satisfied.
+
+Comment DISPOSABLE and I'll send the one-pager: the 1672(b) disposable-earnings sentence in full, the 1673(a) lesser-of text with both clauses and the "whichever is less" phrase, the $1,000 gross week worked both ways at $137.50 and $200, the $260 week where $42.50 beats 25%, the 1673(b)(2) twelve-week sentence, and the 1674(a) "any one indebtedness" sentence.
