@@ -1170,6 +1170,22 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       choice). This thread's own handoff pulse flagged DANGER (975 MB free, commit 93%, battery 57%) before
       this pass even started. No file touched, no network call, no commit. Holding; not re-logging further
       detail per standing discipline against noise until RAM clears or Kenneth answers.
+      **RE-CHECKED 2026-11-13 (stark):** lessons ledgers checked first (`bin/loops/lessons/propsignal-bridge-radar.md`,
+      `stark-content.md`) — both confirmed absent (file-not-found), nothing to apply. Pre-flight: direct
+      `py -3 -I bin/agents/ram-floor.py --check` reported 201 MB free against the 1500 MB floor — BELOW, the
+      most severe reading logged anywhere in this goal's history (prior worst was 212 MB on 2026-11-12). This
+      session's own handoff pulse separately flagged the thread itself in DANGER (980 MB free at pulse time,
+      commit 90%, battery 16%, explicit warning it may be killed). Per this goal's own established discipline
+      (every prior below-floor RAM reading has held, regardless of how light the pending step looked), held
+      rather than starting anything, touching the network, or starting the Coverage report script. Independent
+      of RAM: re-read `DECISIONS.md` in full — still ends at R3 (2026-11-02), Kenneth has still not answered the
+      three-way lender-list question (widen curated `PRIVATE_BRIDGE` with named lenders / wait several more days
+      before re-testing / licensed data vendor) blocking the Exclusivity ledger item. No file touched beyond this
+      note, no network call, no commit. Stopping here per instruction — the first unchecked objective is blocked
+      on two independent conditions (Kenneth's unanswered choice, and this box's RAM, now critically below its
+      own floor with a dying-battery thread on top). Kenneth: battery is at 16% and this thread flagged itself at
+      risk of being killed — worth plugging in and/or arming the handoff lifeboat
+      (`py -3 os/forge/keeper/handoff.py arm self`) before the next pass on this or any other goal.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
