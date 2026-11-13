@@ -440,3 +440,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-12 15:47] I have a real word for it. No? And it's a... No? It's a... No. No. It's all right. It's all right. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No.
 [2026-11-12 16:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-12-markets-close.md (turns=29, cost=$1.6622)
 [2026-11-12 22:01] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8342)
+- [2026-11-12 22:05] feed-puller dropped 3 new clipping(s) into the triage queue
