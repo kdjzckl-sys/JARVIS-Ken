@@ -227,7 +227,9 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-13: ANVIL routed os/forge/routed/2026-11-13-auctus-call-hours-stale.md.
   - Fixed: free-call-script (default slot pair), vsl-tour-script, gtm-30d (factual update only), 107 apex drafts' swap note, the Mayer Rispler Shabbat note, and MEMORY 232 updated in place. The 10-07 rollout doc got a superseded annotation, not a rewrite.
   - Live-site copy diff is PROPOSED in os/auctus/routed-in/2026-11-13-site-call-hours-diff.md and waits for Kenneth's yes.
-  - Open, Kenneth's call: does the Mon-Thu marketing block stay now that calls land Mon-Fri afternoons?
+  - ANSWERED 11-13 (Kenneth, in ANVIL's thread): "I want you to push it to the website and calls can land on weekday afternoons".
+    - The Mon-Thu marketing-only block is GONE. Outreach moves to mornings and call gaps, and a booked call beats any block (gtm-30d.md updated).
+    - ANVIL is applying the staged site diff. TORQUE must NOT apply it as well (that would double-edit).
 - 2026-11-13: JARVIS re-routed the LinkedIn posts + SaaS video brief as "never started". Both halves WERE done on 11-12 by another TORQUE session:
   - Posts: os/auctus/inbound/posts/2026-11-12-linkedin-paste-set.md (13 posts). Still 0 posted per assets.jsonl.
   - Video: os/auctus/content/saas-video/ (74.7 s MP4 + script).
