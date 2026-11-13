@@ -1,14 +1,14 @@
-<title>Unity LA Fundraiser</title>
+<title>Unity Leadership Fund</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Support student participation, mentorship, and career exposure through Unity Trendsetters. Unity Student Leadership Gathering, November 19, 2026, Los Angeles.">
+<meta name="description" content="Help bring Unity: Leadership in Action to Seton Hall. Students meet executives, work on real business challenges, and put leadership concepts into practice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=Poppins:wght@600&display=swap">
 <style>
-/* Layout: the LA Summit's evening palette. One screen holds the ask (left) and the scan card (right);
-   a photo band and the program line sit below. #present turns the page into a projector-sized QR. */
+/* Layout: Unity's evening palette. One screen holds the ask (left) and the scan card (right);
+   the course band and the campaign line sit below. #present turns the page into a projector-sized QR. */
 :root{
-  --ink:#0F0E0D;        /* ground, same as the LA decks and invitation */
+  --ink:#0F0E0D;        /* ground, same as the Unity decks and invitation */
   --ink-2:#1A1917;      /* raised band */
   --rule:#3A3733;
   --cream:#EFE8DC;      /* text on ink */
@@ -78,30 +78,29 @@ h1 em{font-style:italic;font-weight:500;color:var(--gold)}
 .copy:hover{border-color:var(--ink)}
 .copy:focus-visible{outline-color:var(--ink)}
 
-/* the evening */
-.evening{background:var(--ink-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.evening .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);
+/* the course */
+.course{background:var(--ink-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.course .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);
   align-items:center;padding-block:clamp(2.5rem,6vw,4.5rem)}
 .photo{margin:0;min-width:0}
 .photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%;display:block;
   border-radius:2px;filter:saturate(.85)}
-.goal{min-width:0;display:grid;gap:1.6rem}
-.goal blockquote{margin:0;font-family:var(--f-display);font-style:italic;font-weight:500;
-  font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.18;text-wrap:balance}
-.supports{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+.model{min-width:0;display:grid;gap:1.6rem}
+.model blockquote{margin:0;font-family:var(--f-display);font-style:italic;font-weight:500;
+  font-size:clamp(1.45rem,2.8vw,2.05rem);line-height:1.2;text-wrap:balance}
+.anchors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   border-top:1px solid var(--rule)}
-.supports li{padding:.85rem 0;border-bottom:1px solid var(--rule);font-family:var(--f-display);font-weight:600;
+.anchors li{padding:.85rem 0;border-bottom:1px solid var(--rule);font-family:var(--f-display);font-weight:600;
   font-size:1.15rem;line-height:1.2}
-.supports li:nth-child(odd){padding-right:1rem}
+.anchors li:nth-child(odd){padding-right:1rem}
 
-/* program line */
-.slot{padding-block:clamp(2rem,5vw,3rem) clamp(2.5rem,6vw,4rem)}
-.slot .wrap{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:baseline;justify-content:space-between}
-.slot .t{font-family:var(--f-display);font-weight:600;font-size:1.6rem;font-variant-numeric:tabular-nums;
-  color:var(--gold);margin:0}
-.slot .what{margin:0;font-family:var(--f-display);font-size:1.25rem;line-height:1.3;min-width:0;flex:1 1 22rem}
-.slot .what b{font-weight:600}
-.slot .where{margin:0;color:var(--cream-mute);font-size:.85rem}
+/* campaign line */
+.campaign{padding-block:clamp(2rem,5vw,3rem) clamp(2.5rem,6vw,4rem)}
+.campaign .wrap{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:baseline;justify-content:space-between}
+.campaign .what{margin:0;font-family:var(--f-display);font-size:1.25rem;line-height:1.3;min-width:0;flex:1 1 22rem}
+.campaign .what b{font-weight:600;color:var(--gold)}
+.campaign .short{margin:0;color:var(--cream-mute);font-size:.85rem}
+.campaign .short a{color:var(--cream)}
 
 /* present mode */
 .present{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;
@@ -125,12 +124,12 @@ h1 em{font-style:italic;font-weight:500;color:var(--gold)}
   .scan{justify-self:start;max-width:21rem}
   .scan .hint .desk{display:none}
   .scan .hint .phone{display:inline}
-  .evening .wrap{grid-template-columns:minmax(0,1fr)}
+  .course .wrap{grid-template-columns:minmax(0,1fr)}
   .top .when{text-align:left}
 }
 @media (max-width:420px){
-  .supports{grid-template-columns:minmax(0,1fr)}
-  .supports li:nth-child(odd){padding-right:0}
+  .anchors{grid-template-columns:minmax(0,1fr)}
+  .anchors li:nth-child(odd){padding-right:0}
   .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -141,17 +140,17 @@ h1 em{font-style:italic;font-weight:500;color:var(--gold)}
     <div class="top">
       <img class="lockup" src="assets/ut-lockup-reversed.svg" alt="Unity Trendsetters" width="520" height="304">
       <div class="when">
-        <p class="eyebrow">Unity Student Leadership Gathering</p>
-        <p class="eyebrow mute">November 19, 2026 · Los Angeles</p>
+        <p class="eyebrow">Unity: Leadership in Action</p>
+        <p class="eyebrow mute">Course fundraising campaign</p>
       </div>
     </div>
 
     <div class="grid">
       <div class="ask">
-        <p class="eyebrow">Fundraising Invitation</p>
+        <p class="eyebrow">Support the course</p>
         <h1>Open the <em>next door.</em></h1>
-        <p class="lede">Support student participation, mentorship, and career exposure through Unity Trendsetters.</p>
-        <p class="body">During the evening of November 19, students studying Entertainment, Business Administration, and related fields will connect with leaders behind the stories, brands, and businesses that shape culture, and explore where their own talents can take them.</p>
+        <p class="lede">Help bring Unity: Leadership in Action to Seton Hall.</p>
+        <p class="body">Students meet executives, work on real business challenges, and put leadership concepts into practice. Your gift helps us launch the course and the programming that comes with it.</p>
         <div class="actions">
           <a class="btn give" id="give" href="https://www.paypal.com/donate/?hosted_button_id=F6FVT34YW294A" target="_blank" rel="noopener">
             Donate with PayPal
@@ -176,39 +175,38 @@ h1 em{font-style:italic;font-weight:500;color:var(--gold)}
   </div>
 </header>
 
-<section class="evening" aria-label="The evening">
+<section class="course" aria-label="The course">
   <div class="wrap">
     <figure class="photo">
-      <img src="assets/soho-networking.jpg" alt="Students and executives talking at a Unity gathering at Soho House" loading="lazy" width="1371" height="914">
+      <img src="assets/soho-networking.jpg" alt="Students and executives talking at a Unity gathering" loading="lazy" width="1371" height="914">
     </figure>
-    <div class="goal">
-      <p class="eyebrow">The evening’s goal</p>
-      <blockquote>Turn an evening of connection into financial support and meaningful commitments for young people.</blockquote>
+    <div class="model">
+      <p class="eyebrow">The Unity model</p>
+      <blockquote>Bringing students and leaders together, expanding access to opportunity, and turning connections into experiences that help students grow.</blockquote>
       <div>
-        <p class="eyebrow mute" style="margin-bottom:.75rem">Your gift supports</p>
-        <ul class="supports">
-          <li>Student access</li>
-          <li>Career programming</li>
-          <li>Executive engagement</li>
-          <li>Unity Trendsetters mentorship</li>
+        <p class="eyebrow mute" style="margin-bottom:.75rem">The semester is anchored by</p>
+        <ul class="anchors">
+          <li>Two Executive Masterclasses</li>
+          <li>One Business Challenge</li>
+          <li>A high school Career Readiness Workshop</li>
+          <li>The student-led Unity Luncheon</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="slot">
+<footer class="campaign">
   <div class="wrap">
-    <p class="t">8:45 p.m.</p>
-    <p class="what"><b>Open the Next Door.</b> The fundraising invitation at the Unity Student Leadership Gathering, Thursday, November 19.</p>
-    <p class="where">Hosted by Soho House West Hollywood</p>
+    <p class="what"><b>Unity Trendsetters</b> is raising support to launch Unity: Leadership in Action. Every gift goes through PayPal.</p>
+    <p class="short">Short link to share: <a href="https://www.paypal.com/donate/?hosted_button_id=F6FVT34YW294A" target="_blank" rel="noopener">Donate on PayPal</a></p>
   </div>
 </footer>
 
 <div class="present" id="present" hidden role="dialog" aria-modal="true" aria-label="Scan to donate">
   <button class="close" id="present-close" type="button">Close</button>
   <div class="stage">
-    <p class="eyebrow">Unity Trendsetters · Los Angeles</p>
+    <p class="eyebrow">Unity: Leadership in Action</p>
     <h2>Open the <em>next door.</em></h2>
     <div class="bigqr"><img src="assets/donate-qr.svg" alt="QR code linking to the Unity Trendsetters PayPal donation page" width="41" height="41"></div>
     <p class="sub">Scan with your phone camera to give through PayPal.</p>

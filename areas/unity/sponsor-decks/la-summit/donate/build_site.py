@@ -7,7 +7,7 @@ import os, re, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "site")
-DOMAIN = "https://unity-trendsetters-la.vercel.app"
+DOMAIN = "https://unity-leadership-fund.vercel.app"
 FAVICON = os.path.join(HERE, "..", "..", "..", "web", "favicon.png")
 PAYPAL = "https://www.paypal.com/donate/?hosted_button_id=F6FVT34YW294A"
 
@@ -32,7 +32,7 @@ page = f"""<!doctype html>
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{DOMAIN}/">
-<meta property="og:title" content="Open the Next Door · Unity Trendsetters LA">
+<meta property="og:title" content="Open the Next Door · Unity: Leadership in Action">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{DOMAIN}/assets/soho-networking.jpg">
 <meta name="twitter:card" content="summary_large_image">
