@@ -14,7 +14,7 @@ status: proposal, unratified
 
 **The constraint is conversations, not lead volume.** Auctus has sourced 1,172 leads and had 4 meetings ever. The tape shows 2 meetings from 244 contacted, 0 of 53 phone connects booked, and 0 of 29 gatekeepers passed (CRO 10-17). Adding leads multiplies a near-zero rate. The plan moves hours toward the touches that have ever produced a meeting, which are owner-direct reach and warm paths, and it makes every touch end in two dated slots.
 
-**Time budget:** about 3.25 h/day Mon-Thu, which is the operator advisory's ceiling (10-17). Calls run Fri/Sat only. Sunday is for logging, 20 minutes.
+**Time budget:** about 3.25 h/day Mon-Thu, which is the operator advisory's ceiling (10-17). Calls can be booked Mon–Fri 12–5pm and Sat 3–5pm ET (Calendly, since 2026-11-12). Whether the Mon–Thu marketing block moves is still Kenneth's call. Sunday is for logging, 20 minutes.
 
 ## Before Friday 10-23 (Kenneth only, about 45 min)
 
@@ -45,7 +45,7 @@ Volumes assume 17 outreach days (Mon-Thu, 10-22 to 11-19). "Booked" means a free
 | Mon-Thu, AM | **Phone 1.5 h** (owner-direct only, no switchboards). Every pickup ends with two named slots ("Friday 11 or Saturday 10?"). Log within the hour. |
 | Mon-Thu, midday | **LinkedIn 45 min.** 25 invites from the apex send order, then follow-ups on yesterday's accepts, then 1-2 Looms. Tick the box in the send order (it's unmeasured today, MEMORY 10-21). |
 | Mon-Thu, PM | **Email 15 min** (review the 10, run `--live`, reconcile against Gmail Sent). **Warm 20 min** (2 asks). **Content 15 min** on Mon/Tue/Thu (post the queued draft and run `inbound.py posted`). |
-| Fri/Sat | **Calls.** Lead with the free-call script. Say the price straight if asked. Book the Diagnostic start before hanging up. Same-day recap email. |
+| Booked slots (Mon–Fri 12–5, Sat 3–5 ET) | **Calls.** Lead with the free-call script. Say the price straight if asked. Book the Diagnostic start before hanging up. Same-day recap email. |
 | Sun | 20 min: `inbound.py learn`, lambo board, and next week's dial sheet. |
 
 ## The warm ask, done right

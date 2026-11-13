@@ -10,6 +10,7 @@ Create a new event type:
 - **Location:** Google Meet or phone
 - **Buffer:** 10 min after
 - **Availability: Friday and Saturday only** (Kenneth, 2026-10-07: calls Fri/Sat, Mon–Thu is marketing). Set it on this event's own schedule, not your account default, so other meetings aren't affected.
+- **Superseded 2026-11-12:** Kenneth moved availability to Mon–Fri 12–5pm + Sat 3–5pm ET for both event types; ANVIL set it in Calendly and confirmed after a reload. The line above is the 10-07 record.
 - **Booking window:** up to 14 days out, **minimum notice 12 hours** (not 2 days). With only two call days a week, a 2-day minimum means someone who reads a post on Friday can't book until the following Friday.
 
 Add three **required** invitee questions:

@@ -12,7 +12,7 @@ status: script, ready to record after the 3 pre-record fixes
 
 | Free asset | URL | Status | Use in tour? |
 |---|---|---|---|
-| Free 20-min call | `/` (hero and `#book`) | **Live.** Fri/Sat. The Calendly link is still the `strategy-call` slug ("Consulting Appointment") | Yes, as the close |
+| Free 20-min call | `/` (hero and `#book`) | **Live.** Mon–Fri 12–5pm, Sat 3–5pm ET (since 2026-11-12). The Calendly link is still the `strategy-call` slug ("Consulting Appointment") | Yes, as the close |
 | The Bottleneck newsletter hub | `/newsletter` | **Live.** 8 issues in full (01, 1 Sep, to 08, 20 Oct). 09-11 show as unlinked "scheduled" teasers. Subscribe is a mailto, and Kenneth adds people by hand | Yes |
 | Issue 08, "One file in eight settles late" | `/newsletter/the-12-percent` | **Live.** Ends with a do-it-yourself check: pull last year's closings and write the real cause next to each late one | Yes |
 | Insights: response-time article | `/insights/response-time` | **Live.** HBR 2011 tables, plus "What to measure, starting Monday" (four numbers) | Yes |

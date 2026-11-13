@@ -40,6 +40,7 @@ Kenneth
 - Not the same person as Dr. Dovid Friedman (CHEMED, Lakewood) in cruise's held list.
 - Identity: dyno-cleared 2026-10-20, routing record JARVIS/wiki/raw/agents/dyno/routing-2026-10-20-1043.md.
 - Fact used: "a leading provider of accounting, audit, tax and business consulting services to small to middle market companies since 1980"; offices 18 Heyward St Brooklyn and 1777 Avenue of the States, Lakewood NJ | source: https://www.risplercpa.com/about.php (fetched 2026-10-20). DM question is built on his bio line "manages all facets of the Firm and supervises its ongoing operations" (risplercpa.com/friedman.php, per bmw 2026-10-16).
+- **Superseded 2026-11-13:** Friday mornings are no longer bookable (Calendly is Mon-Fri 12-5pm, Sat 3-5pm ET). Offer Mon-Thu afternoons; skip Saturday (likely Shabbat) and late Friday. The note below is the earlier reasoning.
 - **Call day is Friday morning only, a deliberate change from the Fri/Sat pair.** Williamsburg HQ plus Lakewood office suggests Saturday is likely Shabbat. This follows cruise's w43-fresh handling of CHEMED and Fasten Halberstam. If the accept lands after Fri 10-30, use the next Friday morning.
 - Size-floor risk: site says "over twenty-five employees", LinkedIn band 11-50, revenue inferred $4-6M (bmw). Confirm headcount early on any call.
 - No overlap: not in any 2026-10-20 cruise outbox, and prior_touch.py returns no prior draft for him.

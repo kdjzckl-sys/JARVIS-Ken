@@ -40,7 +40,7 @@ Kenneth
 - Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
 - Fact used: RBJ 2026 Power List profile interview naming AI and talent (2026-03-27) | source: https://rbj.net/2026/03/27/tim-flaherty-3/
 - dyno rank #13 | segment accounting | NY | stage sourced | score 48
-- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Send the DM only after the invite is accepted. If the accept lands later, swap the dates in the DM for the next slots inside the Calendly window (Mon-Fri 12-5pm, Sat 3-5pm ET, at least 12h out).
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
 - Supersedes the older draft areas/auctus/apex/drafts/flaherty-salmin.md (old positioning, never logged as sent). Don't send both.

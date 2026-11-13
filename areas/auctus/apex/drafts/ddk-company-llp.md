@@ -42,7 +42,7 @@ Kenneth
 - Objection risk: sister brand DDKinfotech sells managed IT/cyber. The DM keeps the pitch inside DDK's own tax work, not infrastructure.
 - **Overlap with this week's email (check before sending):** Feinman is in TWO cruise outboxes this week, `areas/auctus/cruise/2026-10-20-njny-accounting-1/outbox.json` ("Prep review at your Jericho office") and `areas/auctus/cruise/2026-10-20-w43-fresh/outbox.json` ("The 40% and the 90%"). Only one of those should go. Send this LinkedIn invite in li-w44 only if he has not replied to the email. If he replied anywhere, it is lambo's and apex stays silent.
 - BMW fit 3 / signal 1 / reach 4 | Jericho NY + 1 Penn Plaza | stage sourced.
-- Send the DM only after the invite is accepted. If the accept lands after Fri 10-30, swap the dates in the DM for the next Fri/Sat.
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-30, swap the dates for the next slots inside the Calendly window (Mon-Fri 12-5pm, Sat 3-5pm ET, at least 12h out).
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
 

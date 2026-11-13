@@ -43,6 +43,6 @@ Kenneth
 - Re-routed from Tranche 2 (Oct 13); not drafted in Oct 13 or Oct 17 batches — sending queue pick-up today.
 - dyno rank ~278 | segment mortgage | Garden City, NY | stage sourced | fit 26 / band cold / score 26
 - Priority note: LOWEST of the 4 today — zero signal. Queue behind the RE brokerage leads. Only send if slot capacity allows.
-- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates for the next Fri/Sat.
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates for the next slots inside the Calendly window (Mon-Fri 12-5pm, Sat 3-5pm ET, at least 12h out).
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.

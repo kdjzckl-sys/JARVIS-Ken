@@ -40,7 +40,7 @@ Kenneth
 - Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
 - Fact used: Exclusive advisor to Data Conversion Laboratory on acquisition by CTI (Business Wire 2026-05-11) | source: Business Wire 2026-05-11
 - dyno rank #57 | segment ib-pe | NY | stage sourced | score 40
-- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Send the DM only after the invite is accepted. If the accept lands later, swap the dates in the DM for the next slots inside the Calendly window (Mon-Fri 12-5pm, Sat 3-5pm ET, at least 12h out).
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
 

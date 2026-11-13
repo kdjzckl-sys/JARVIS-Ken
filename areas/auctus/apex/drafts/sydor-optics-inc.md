@@ -40,7 +40,7 @@ Kenneth
 - Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
 - Fact used: $32M+ expansion, new 100,000 sq ft facility, 36 jobs added to 92 retained (ESD 2026-07-30) | source: Empire State Development release 2026-07-30
 - dyno rank #10 | segment vc-startups | NY | stage sourced | score 48
-- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Send the DM only after the invite is accepted. If the accept lands later, swap the dates in the DM for the next slots inside the Calendly window (Mon-Fri 12-5pm, Sat 3-5pm ET, at least 12h out).
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
 

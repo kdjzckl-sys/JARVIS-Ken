@@ -30,7 +30,7 @@ Write down **files/month × hours/file**. That's the closing-leak number. Say it
 
 "The next step is the Diagnostic. One week, $2,499, credited in full to the build if you go ahead. You get the measured version of what we just estimated, plus the instrumentation, whether or not we work together after. I've got [day] at [time] or [day] at [time] to kick it off. Which works?"
 
-Always offer two dated slots. Never "let me know". **Slots are Friday or Saturday only** (Mon–Thu is marketing time, Kenneth 2026-10-07). Default pair: this coming Friday and Saturday; if the call itself is on a Saturday, offer next Friday and Saturday.
+Always offer two dated slots. Never "let me know". **Slots must sit inside the Calendly window: Mon–Fri 12–5pm or Sat 3–5pm ET, at least 12 hours out** (Kenneth 2026-11-12; the 10-07 Fri/Sat-only rule is superseded). Default pair: the next two weekday afternoons at least 12 hours out, for example tomorrow at 1pm or the day after at 3pm.
 
 ## The four objections (drill these with maverick first)
 

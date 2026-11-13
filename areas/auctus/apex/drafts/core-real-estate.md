@@ -40,7 +40,7 @@ Kenneth
 - Identity: dyno-cleared 2026-10-25 (personal /in/ slug matches the named DM, Founder/CEO confirmed). Open the profile and confirm name + firm before sending.
 - Fact used: REBNY buyer-rep written-agreement mandate in effect since 1/13/2025; CORE Real Estate 40+ new-dev projects, $14B total, 4 NYC offices | source: rebny via streeteasy.com/blog/nar-settlement-nyc + corenyc.com (BMW notes 2026-07-02)
 - Email channel: pattern only — `firstname@corenyc.com` unverified. LinkedIn is the only confirmed cold channel for this lead.
-- Send the DM only after the invite is accepted. If the accept lands after 11/1, swap the dates for the next Fri/Sat.
+- Send the DM only after the invite is accepted. If the accept lands after 11/1, swap the dates for the next slots inside the Calendly window (Mon-Fri 12-5pm, Sat 3-5pm ET, at least 12h out).
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
 - Note: a draft was logged on 2026-07-02 but the file did not survive a subsequent repo restore. This is the reconstructed draft for the same lead, freshened for W44.

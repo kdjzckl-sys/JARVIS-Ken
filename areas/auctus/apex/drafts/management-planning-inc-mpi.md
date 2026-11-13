@@ -40,7 +40,7 @@ Kenneth
 - Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
 - Fact used: William F. Murray named to Forbes Best-In-State CPAs 2026 (firm insights page 2026-05-22) | source: https://mpival.com/resources/mpi-insights/
 - dyno rank #80 | segment ib-pe | NJ | stage sourced | score 36
-- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Send the DM only after the invite is accepted. If the accept lands later, swap the dates in the DM for the next slots inside the Calendly window (Mon-Fri 12-5pm, Sat 3-5pm ET, at least 12h out).
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
 

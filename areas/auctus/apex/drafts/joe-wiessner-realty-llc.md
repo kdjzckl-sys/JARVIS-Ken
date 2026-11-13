@@ -42,6 +42,6 @@ Kenneth
 - Independent Berlin, NJ firm; in business since 2002. No email published (Cloudflare-obfuscated site); LinkedIn is the only non-phone channel.
 - Re-routed from Tranche 2 (Oct 13); not drafted in Oct 13 or Oct 17 batches — sending queue pick-up today.
 - dyno rank ~225 | segment re-brokerage | Berlin, NJ | stage sourced | fit 42 / band warm / score 42
-- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates for the next Fri/Sat.
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates for the next slots inside the Calendly window (Mon-Fri 12-5pm, Sat 3-5pm ET, at least 12h out).
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.

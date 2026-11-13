@@ -41,7 +41,7 @@ Kenneth
 - Fact used: Named CEO effective 2026-01-01, announced 2026-01-06 — Kenneth Crimmins elevated Jason (presumably son) and named Alex Conte President simultaneously. First year ops-mandate window for a family-run commercial firm since 1932. | source: firm announcement
 - Re-routed from Tranche 2 (Oct 13); not drafted in Oct 13 or Oct 17 batches — sending queue pick-up today.
 - dyno rank ~218 | segment re-brokerage (commercial) | Short Hills, NJ | stage sourced | fit 40 / band warm / score 40
-- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates for the next Fri/Sat.
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates for the next slots inside the Calendly window (Mon-Fri 12-5pm, Sat 3-5pm ET, at least 12h out).
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
 

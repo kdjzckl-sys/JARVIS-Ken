@@ -219,6 +219,15 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - v2 was applied to all 60. Archer & Greiner and Kislak went to hold. The 60 were split into Drafts > Auctus send 1-4, 15 each, one folder per day, events first and regulatory last.
   - 11 non-batch emails stay in the Outbox (call follow-ups and other runs' drafts).
   - Detail: os/auctus/outbound/2026-11-12-value-rewrite/README.md. A/B arms are in ab-arms.json (30 call / 30 offer).
+- 2026-11-13: Call slots in the 60 drafts were remapped to the new Calendly window (slot_fix.ps1): 46 of 60 named unbookable slots (Fri 9am / 5:30pm, Sat 11am / 1pm / 2:30pm).
+- 2026-11-13: $10MM+ wave 2 SHIPPED, signal-first.
+  - Five leads went into deals.json at `sourced` via JARVIS/wiki/raw/agents/bmw/2026-11-13-njny-10mm-wave2-signal-first.csv (bin/auctus/wave2_csv.py): Kuiken, Einhorn Barbarito, Everflow, ExtensisHR, Vitaquest. Each has a dated cited signal, a named DM and a phone.
+  - Only Einhorn has a verified email (gbotwinick@ is a mailto on his own bio; record_email done). It's drafted in Drafts > Auctus send 1, now 16 drafts. The other 4 are call-first.
+  - GOTCHA: Outlook COM `Folder.Items.Add` on a Drafts SUBFOLDER saves the new mail to top-level Drafts. Move it after Save.
+- 2026-11-13: ANVIL routed os/forge/routed/2026-11-13-auctus-call-hours-stale.md.
+  - Fixed: free-call-script (default slot pair), vsl-tour-script, gtm-30d (factual update only), 107 apex drafts' swap note, the Mayer Rispler Shabbat note, and MEMORY 232 updated in place. The 10-07 rollout doc got a superseded annotation, not a rewrite.
+  - Live-site copy diff is PROPOSED in os/auctus/routed-in/2026-11-13-site-call-hours-diff.md and waits for Kenneth's yes.
+  - Open, Kenneth's call: does the Mon-Thu marketing block stay now that calls land Mon-Fri afternoons?
 - 2026-11-12: TLC Loans (Trinity Lending, NMLS 2762052, Wayne NJ, John Fornino) stack read from outside: ARIVE = LOS+POS+PPE (Apply Now -> tlc-loans.my1003app.com, ~6 originator seats), Vendasta forms (forms-prod.apigateway.co) via agency SocialJack, M365 email. ARIVE Zapier (Pro+) exposes New Lead / New Loan / Loan Status Updated. Teardown: os/auctus/2026-11-12-tlc-loans-teardown.md.
 - 2026-11-12: my1003app.com subdomain = ARIVE borrower app (bundle carries ARIVE ToS + support@arive.com). apigateway.co + "AG-" namespace = Vendasta. Use both as LOS/CRM fingerprints on future mortgage prospects.
 - 2026-11-12: TLC's "Keith" on the main line = Keith Corsi, VP / Head of Loan Operations (ex-HQM): a second buyer, not a gatekeeper. hqmloans.com resolves but does not respond (11-12). deals.json carries 3 rows for Fornino (tlc-loans wrong domain, TLC row, dead HQM row); unmerged.
@@ -229,7 +238,7 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - MBA's Q3 2026 IMB report was not out on 11-12 (2025's came 11-18), so "$10,936" dates around 11-18.
   - NAR's October RCI was not out (2025's came 11-20), so Bottleneck 08's September figures hold to about 11-19.
   - The FinCEN RRE appeal (5th Cir. No. 26-40285) is still open.
-- 2026-11-12: Calendly's free-20-minute-call event shows open Mon-Wed slots and Thanksgiving 11-26 (public API, 11-12). That conflicts with the Fri/Sat-only call rule. Kenneth's to fix.
+- 2026-11-12 (updated 11-13): FIXED by Kenneth on 11-12. Calendly is now Mon-Fri 12-5pm + Sat 3-5pm ET for both event types (ANVIL set it and confirmed), superseding the 10-07 Fri/Sat-only rule; the Mon-Wed slots are now correct. Thanksgiving Thu 11-26 sits inside the window and is still bookable; block it if he's off. TORQUE's script, GTM docs and apex notes were updated 11-13 (os/auctus/routed-in/2026-11-13-call-hours-fix.py).
 - 2026-11-12: SaaS video built on Kenneth's picks (chat): Keel + lead engine + Tempo/Rate Exposure; 16:9 at 60-90 s; AI host voice; no face.
   - Output: os/auctus/content/saas-video/2026-11-12-auctus-products-16x9.mp4 (74.7 s, gitignored) + 2026-11-12-script.md (VO, claim sheet, caption).
   - Keel screens came from ANVIL's keel-e2e run of record (%LOCALAPPDATA%/jarvis/keel-e2e, 1,791 PNGs), so no server was needed.
