@@ -292,3 +292,15 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - The "eyes": bin/auctus/reels/watch.py uses yt-dlp 2026.10.26, SHA-verified, at %LOCALAPPDATA%/jarvis/tools/yt-dlp/.
   - Output per video: transcript (with whisper word timing for short videos), a 0-3 s hook filmstrip, one frame per shot, cuts per 10 s, wpm and LUFS.
   - Videos are deleted after each run; watch/ is gitignored. A lock serializes concurrent watch jobs.
+- 2026-11-14: KENNETH chose "AI consultancy for mid-market companies" over "owner-run" ($10M+ targets). All TORQUE surfaces are switched (signature, 120 drafts, generators, reel captions, positioning brief).
+  - Site copy + calculator defaults (60 / $25k / 15% / 25% / 50%; 8 / 8 h / $55 / 35%) + the Pick-a-time auto-height fix: staged by ANVIL as e821595, awaiting Kenneth's go.
+- 2026-11-14: Off-site surfaces fixed by browser, read back live:
+  - Linktree tiles: book (free-20-minute-call, utm linktree/social/bio), calculator, website. Bio switched to mid-market.
+    - Old tiles hidden, NOT deleted, so their click history is kept: the emergent.host site, Calendly /strategy-call (that's the switched-off "Consulting Appointment" event), and the RE form.
+  - IG name "Auctus | AI Consultancy" (one of the 2 name changes per 14 days used 11-14) + new bio.
+  - LinkedIn company page: tagline, overview, website field and custom button were ALL on the old grow-smarter-3 emergent URL; now auctussystemsops.com.
+  - Calendly: free call = Mon-Fri 12-5 / Sat 3-5 ET, 12 h notice, 60 days. Question 1 (required) "Please share anything that will help prepare for our meeting." is what the calculator's a1 fills. A description was added.
+- 2026-11-14: Kenneth's call notes live INSIDE deals.json notes strings as "11/12: ..." (m/d, his own words), not in log.csv; log.csv has only /dial rows and stage changes.
+  - deals.json is a dict: raw["deals"] is the list.
+  - Scratch reader: thursday_calls.py pattern = split notes on " / ", keep segments with m/d dates, drop "SIGNAL" lines.
+- 2026-11-14: Site email is now lionelke@shu.edu (Kenneth, in ANVIL; site 47ee3ae). bin/newsletter/build.py lines 221 and 532 switched so Tuesday's rebuild can't revert it; images.py User-Agent left as is.

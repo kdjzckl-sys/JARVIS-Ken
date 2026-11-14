@@ -218,7 +218,7 @@ def footer():
       <a href="/#contact">Contact</a>
       <a href="/portal">Client login</a>
     </div>
-    <div class="copy">&copy; 2026 Auctus Systems &amp; Ops &middot; <a href="mailto:kenneth@auctussystemsops.com">kenneth@auctussystemsops.com</a></div>
+    <div class="copy">&copy; 2026 Auctus Systems &amp; Ops &middot; <a href="mailto:lionelke@shu.edu">lionelke@shu.edu</a></div>
   </div>
 </footer>"""
 
@@ -529,7 +529,7 @@ def render_hub(pub, sched, preview_links=False):
     <p>I have no client case studies to show you, so I don't use any. Every figure in every issue is third-party published research with a named source, a date, and a sample size where one exists. You can verify the whole argument in ten minutes, which is rather the point.</p>
     <p>Nothing is gated, and there's no drip sequence. One email on Tuesday, and every issue is published here in full whether you subscribe or not.</p>
     <div class="actions">
-      <a class="cta" href="mailto:kenneth@auctussystemsops.com?subject=Subscribe%20%E2%80%94%20The%20Bottleneck&amp;body=Add%20me%20to%20The%20Bottleneck.%0A%0AName%3A%0ACompany%3A%0AWhat%20you%20run%3A%0A%0A(Optional%2C%20but%20it%20shapes%20what%20I%20write%3A%20the%20one%20recurring%20task%20that%20most%20often%20costs%20you%20a%20day.)">Subscribe &rarr;</a>
+      <a class="cta" href="mailto:lionelke@shu.edu?subject=Subscribe%20%E2%80%94%20The%20Bottleneck&amp;body=Add%20me%20to%20The%20Bottleneck.%0A%0AName%3A%0ACompany%3A%0AWhat%20you%20run%3A%0A%0A(Optional%2C%20but%20it%20shapes%20what%20I%20write%3A%20the%20one%20recurring%20task%20that%20most%20often%20costs%20you%20a%20day.)">Subscribe &rarr;</a>
       {read_current}
     </div>
     <p class="fineprint">Opens your mail client. I add you by hand. Your address never goes to a list broker or anyone else. Reply "stop" to any issue and you're off it the same day.</p>
