@@ -454,3 +454,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-13)
 [2026-11-13 21:29] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-13T21-25-42.log) (turns=12, cost=$0.9323)
 [2026-11-13 21:46] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-13-hunter-daily.md (turns=30, cost=$3.0229)
+- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-14): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
