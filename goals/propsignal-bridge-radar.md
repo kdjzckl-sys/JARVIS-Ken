@@ -387,7 +387,7 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       checklist item. **Process note for Kenneth:** this goal file went stale by one full checklist item — a prior
       pass did real, verified, committed work and stopped without recording it here. Worth checking whether that
       pass's write to this file failed/raced, since the same gap could recur on the next item.
-- [ ] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
+- [x] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
       (30 days: Kenneth said yes to exclusivity 11-02, decision R2); hand-off refuses a key already handed to
       another client inside it.
       **PARTIAL 2026-11-05 (stark):** pre-flight: RAM ok (2765 MB free, floor 1500); C: ~1.86 GB free -- under
