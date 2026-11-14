@@ -460,3 +460,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-14 11:07] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-14T10-58-51.log) (turns=15, cost=$0.856)
 [2026-11-14 11:12] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-14-ucc-lien-type-filter-delta.md (turns=23, cost=$1.962)
 [2026-11-14 11:17] kenny ran — areas\personal\kenny\podcast-brief.md (turns=14, cost=$0.6749)
+[2026-11-14 11:47] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.35, turns=17, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-14T11-31-11.log)
