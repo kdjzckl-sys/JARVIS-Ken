@@ -37,6 +37,11 @@ The sections are:
 
 Borrowed from Three Ventures: the structure only. None of their copy, and none of their unsourced stats.
 
+## Changes after ANVIL's audit (327504d), synced into content.html
+
+- **Refund.** The line now reads only "In full if you cancel before kickoff". The 14-day delivery refund comes from the agreement draft's section 5.3, which Kenneth hasn't ratified, so it stays off the page until he does. If he keeps it, the line becomes: "In full if you cancel before kickoff, or if the three deliverables aren't in your portal within 14 days".
+- **Copy too close to the Three Ventures page.** "You need an independent view of" was a 6-word match with their page. ANVIL reworded it. TORQUE also reworded "A software vendor sells what it sells", which echoed their "Software vendors sell what they sell", to "Vendors are paid to sell their own product."
+
 ## Links to add (your call on placement)
 
 - `#how`: "The Diagnostic" step gets a "What's in it" link to `/diagnostic`.
