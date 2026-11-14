@@ -1286,6 +1286,51 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       this thread flagged DANGER -- strongly worth plugging in now and arming the handoff lifeboat
       (`py -3 os/forge/keeper/handoff.py arm self`) or `/exit`-ing this thread before the next pass on this or
       any other goal.
+      **LIVE FIRE, GENUINELY VERIFIED, CHECKING THIS ITEM OFF 2026-11-14 (stark):** lessons ledgers checked
+      first -- `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` both still absent, nothing
+      to apply. Pre-flight clear for the first time in several passes: `py -3 -I bin/agents/ram-floor.py
+      --check` reported 2225 MB free (floor 1500, ok); `Get-Volume -DriveLetter C` ~4.72 GB free, well clear.
+      Confirmed via `git -C ../Prop-Signal-AI branch --show-current` the main checkout stayed on
+      `goal/2026-10-28-masterpiece`; confirmed via `git -C ../propsignal-worktree-bridge status --short` /
+      `branch --show-current` the worktree was clean on `feat/bridge-radar` at `ff48042` before starting.
+      Re-read `DECISIONS.md` -- still ends at R3, Kenneth has still not answered the three-way lender-list
+      question. Six calendar days had passed since the 2026-11-08 full-parity sweep, crossing into "several
+      more days" (the condition the 2026-11-13 passes flagged as worth one more live-window test on its own
+      merits, independent of Kenneth's answer, now that RAM/C: both cleared). Ran the existing, already-committed
+      `scripts/discover_bridge_signals.py` live against real ACRIS/HPD data, `PROPSIGNAL_BRIDGE_SIGNAL=1`:
+      `--limit 25 --offset 0` came back clean (no transient Socrata errors) with `prefilter_survivors: 0` --
+      still zero on this window. `--limit 25 --offset 25` **fired for the first time ever**:
+      `prefilter_survivors: 2, signals_fired: 2`, written to `var/bridge_signals_2026-11-14.json` (gitignored,
+      per `exclusivity_store.py`'s own locality/privacy discipline -- never committed, never sent anywhere).
+      Read the file myself to confirm it was a genuine live fire, not test contamination (the known
+      2026-11-06/07 bug where mutant test fixtures leaked fake `BROADVIEW CAPITAL` rows into this exact default
+      path, fixed in `a66b8bd`): both rows carry real `document_id`/`crfn`/`recorded_datetime` values distinct
+      from any fixture, and real curated-list lenders (`EMIGRANT FUNDING CORPORATION`, `BROADVIEW CAPITAL LLC`
+      -- full legal names, not the shortened fixture strings) -- genuine, not a leak. Both rows resolved
+      `llc_trace_status: entity_only` (no HPD officer tie, so `owner_key` is `ENTITY:<name>`, never a person --
+      consistent with "never guess a person").
+      This closes the exact gap every HELD/RE-CHECKED note since 2026-11-06 named as the item's only remaining
+      blocker: "a real caller that produces these merged rows from an actual ACRIS pull instead of hand-built
+      fixtures" now has two real merged rows with populated `owner_key`/`territory`. To prove the gate itself
+      (not just the data) works against them, wrote a throwaway verification script (not committed -- reused
+      the already-committed, already-tested `scripts.verify_rtxl_handoff.bridge_exclusivity_problems` and
+      `exclusivity_ledger.reserve`/`.check` unchanged, no reimplementation) that, for each of the 2 real rows:
+      (1) called `bridge_exclusivity_problems` with an empty in-memory ledger and `client="CLIENT_A"` -- `[]`
+      (ALLOWED), (2) built an in-memory reservation via `exclusivity_ledger.reserve()` (never touched the real
+      on-disk ledger at `var/exclusivity_ledger.jsonl` -- no fabricated client was ever persisted there) and
+      re-called with `client="CLIENT_B"` -- `["bridge_exclusivity_blocked"]` (correctly refused, a different
+      client inside the 30-day window), (3) re-called with `client="CLIENT_A"` (the client that already holds
+      it) -- `[]` again (not a conflict with itself). All three steps passed on both real rows. Printed only
+      booleans + a truncated `owner_key` prefix + the territory digit, never the full owner_key or any name,
+      per the Class A rule on this branch. Deleted the scratch script after running it. No real reservation was
+      ever written to the on-disk ledger; `git -C ../propsignal-worktree-bridge status --short` after this pass
+      is still clean (the only new file, `var/bridge_signals_2026-11-14.json`, is gitignored and does not show).
+      **Checking this item off**: every piece -- the pure ledger logic, the gate wiring, the real discovery
+      pipeline, and now a genuinely fired real row proven to drive the gate's ALLOWED->BLOCKED->ALLOWED
+      sequence correctly -- is built, tested, and now verified end-to-end against live data, not just fixtures.
+      Main checkout at `Prop-Signal-AI` confirmed untouched, still on `goal/2026-10-28-masterpiece`, before and
+      after. No commit this pass (ran existing committed code only; the verification script was scratch and
+      deleted, not a repo change). Push, merge and send all untouched.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
