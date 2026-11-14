@@ -484,3 +484,5 @@ One line per autonomous run. Newest at bottom.
 
 - 2026-11-14 14:00 | preclose read: NVDA CEO void + 10Y 5.15% hawkish lock — Dec 9 hike 100%; silicon -2-8.8% Fri, energy +4.5% wk, Monday open is a governance binary | slug: markets-preclose
 - 2026-11-14 15:17 | preclose read: NVDA succession vacuum + 10Y 5.10-5.15% + hot PPI + Dec hike 100% — Monday binary is NVDA Nov 17 AC | slug: markets-preclose-2
+
+- 2026-11-14 16:32 | close read: Nasdaq -0.91%/NVDA -2% rates-led tech drawdown, 10Y 5.15% +5bps, BTC -5.7%, LLY/BLK hold on value rotation | slug: markets-close

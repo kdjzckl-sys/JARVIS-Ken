@@ -1,40 +1,41 @@
-# Markets read — 2026-11-14 pre-close
+# Markets read — 2026-11-14 close
 
-_As of 15:17 ET. NYSE closed (Saturday). Last confirmed prints: Friday Nov 13 close._
+_As of 16:32 ET. NYSE closed (Saturday). Friday Nov 13, 2026 session data — weekend pass._
 
-**Fed-meeting odds (fallback: fomc-dashboard-sigma.vercel.app/fed, snapshot 2026-11-14 16:04 ET; ZQ futures; current range 3.75–4.00%; EFFR 10-day median 3.88%):**
-- Dec 9, 2026 FOMC: hike 100% / hold 0% / cut 0% (ZQZ26 95.925, priced move +27.5bp, implied EFFR 4.155%, most likely 400–425); cumulative vs 3.75–4.00%: higher 100% (SOFR options 98.4%, Atlanta Fed report 2026-11-12 — gap 1.6pp, no flag)
-- Jan 27, 2027 FOMC: hike 74.1% / hold 25.9% / cut 0% (ZQG27 95.660, priced move +18.5bp); cumulative: higher 100% (SOFR options 92.7% — gap 7.3pp, within threshold)
-- Mar 17, 2027 FOMC: hike 70.9% / hold 29.1% / cut 0% (ZQH27 95.580, priced move +17.7bp); cumulative: higher 100% (SOFR options 88.4% — gap **11.6pp**, flag: futures and options diverge >10pp at 3-meeting horizon)
-- Apr 28, 2027 FOMC: hike 35.1% / hold 64.9% / cut 0% (ZQK27 95.395, priced move +8.8bp); cumulative: higher 100%
+---
 
-_Engine path not found (non-zero exit); figures are from fallback page, not live futures._
+**Fed-meeting odds** (ZQ futures, engine quote_date 2026-11-13; current range 375–400):
+
+- **Dec 9, 2026:** hike 100% (25bp=93.1%, 50bp=7.1%) / hold 0% / cut 0%; cumulative vs 375–400: higher 100% (SOFR options 98.4%, gap 1.6pp — instruments agree); most likely 400–425
+- **Jan 27, 2027:** hike 68.9% / hold 31.1% / cut 0%; cumulative vs 375–400: higher 100% (SOFR options 92.7%, gap 7.3pp — within tolerance); most likely 425–450
+- **Mar 17, 2027:** hike 66.4% / hold 33.6% / cut 0%; cumulative vs 375–400: higher 100% (no matching options row); most likely 450–475
+- **Apr 28, 2027:** hike 33.6% / hold 66.4% / cut 0%; cumulative vs 375–400: higher 100% (no matching options row); most likely 450–475
+
+_Source: FOMC engine (ZQZ26/ZQG27/ZQH27/ZQK27 + Atlanta Fed SOFR options, report_date 2026-11-12), quote_date 2026-11-13. Note: Jun 2027 options window shows 88.4% vs 100% ZQ futures — gap 11.6pp >10pp; futures and SOFR options diverging at the outer meetings._
 
 ---
 
 ## Tape
 
-Risk was clearly offered Friday. The tape handed three variables into the weekend: (1) the 10Y Treasury pressing and holding above 5%, confirmed Thursday at 5.10% and likely unchanged or higher after a hot PPI print (Dow Jones survey: +0.4% MoM / +6.6% YoY) on Friday — this is the first sustained 5%+ close on the 10Y since October and it is now the market's ceiling for tech multiples; (2) the NVDA CEO transition — Jensen Huang's resignation filed via SEC 8-K (Colette Kress interim), which crushed the stock 4.3% Thursday and partially recovered Friday (close ~$162.85); and (3) a fully priced December hike (100% per ZQ futures), Waller on record leaning +25bp and open to +50bp if core CPI stays ≥0.3% MoM for a third straight month. What matters for Monday open: NVDA Q3 FY2027 earnings Nov 17 (Monday AC) are the single most consequential binary in the AI-infra basket — Huang's exit raises execution-risk premia across the whole buildout.
+Nasdaq-led tech drawdown closed the week. Nasdaq −0.91%, S&P −0.40%, Dow +0.10%, Russell −0.31%. VIX climbed +3.21% to 19.30 — hedging, not capitulation. NVDA −2.01%, Marvell −7%, Intel −4%, GEV −1.88% led the selloff while LLY +1.26% and BLK +0.52% held on defensive rotation. The rate regime is the culprit: 10Y +5bps to 5.15%, 30Y +5bps to 5.48% (both near YTD highs), bear steepener intact. DXY 103.41. BTC −5.7% and XRP −10% were a parallel crypto liquidation with no visible macro contagion. Carry into Monday: Dec 9 hike priced at 100% and the Jan 27 / Mar 17 chain at 68.9% / 66.4%, so the ceiling for AI-multiple compression is not yet resolved.
 
 ## Moves that matter
 
-- **NVDA ~$162.85 (−4.3% Thu / partial recovery Fri):** SEC 8-K CEO transition, Colette Kress interim, Harvey Jones board chair. Q3 FY27 earnings Monday Nov 17 AC is the basket binary — a guide-down or any commentary on succession uncertainty sends the whole basket -8–12%. Source: SEC EDGAR, 247wallst.com, Nov 13 2026.
-- **AMD $534.06 (−8.75% Fri):** Sell-the-news after +19% week driven by Google Cloud host-infra deal. This is mechanical; demand thesis intact. Source: Motley Fool, Nov 14 2026.
-- **10Y ~5.10–5.15% (+7–12bp WoW):** Hot PPI and Fed repricing pushed the 10Y through 5% for the first time since October. Source: 247wallst.com (Thu close 5.10%); Saxo Markets Nov 11 2026.
-- **2Y ~4.73–4.75% (biggest one-week jump in 19 months):** Rate market is front-loading the Dec hike path aggressively. 2s10s ~5.12% − 4.73% = **+39bps** (computed from cited yields; bear steepener). Source: 247WallSt.com Nov 11 2026.
-- **S&P 500 ~7,544 / Dow ~52,277 / Nasdaq ~25,136 (Fri close):** SPX and Nasdaq dragged lower by tech; Dow near-flat on value rotation. Source: 247wallst.com widget, BusinessToday Nov 14 2026.
-- **Brent ~$96 (+3% Thu):** Elevated on Hormuz premium; still loading the Nov CPI energy component. Friday direction unconfirmed — no clean print sourced. Source: 247wallst.com Nov 13 2026.
+- **S&P 500** 7,561.67 (−0.40%): Dow +0.10% held the read — tech drags Nasdaq/SPX while value/defensive names absorb. VIX 19.30 is elevated but not a panic read; breadth is negative.
+- **10Y / 30Y** 5.15% / 5.48% (+5bps each, Yahoo Finance bonds page, accessed 2026-11-14 ~16:32 ET): bear steepener extended. 2Y unsourced this run (bonds page showed only 2Y futures at 101.77, not a yield); 2s10s not computed. 10Y at 5.15% is the valuation ceiling compressing long-duration tech.
+- **NVDA** 162.85 (−2.01%) [Yahoo Finance, 4:00 PM EST Nov 13]: Marvell −7%, Intel −4% (Yahoo News, unverified exact levels). No single-company catalyst — rate-regime repricing of AI multiples plus Anthropic IPO headline saturation draining marginal AI bid. NVDA AH −1.13% to 161.01.
+- **GEV** 803.13 (−1.88%) [Yahoo Finance, 4:00 PM EST Nov 13]: power/grid moved with tech, not on Vernova-specific news. AH −1.63% to 790.01.
+- **LLY** 1,443.50 (+1.26%) [Yahoo Finance, 4:01 PM EST Nov 13]: defensive pharma rotation, consistent pattern on days when semis/tech sell. BLK 1,222.91 (+0.52%) same read.
+- **BTC** ~$64,432 (−5.7%) [Yahoo Finance, accessed Nov 14]: XRP −10%, TRUMP memecoin −15%. Crypto-specific, no macro contagion visible in equities or gold ($3,886 flat).
 
 ## AI-infra basket
 
-NVDA's CEO transition is the basket's dominant variable into Monday. Absent succession clarity, risk premia expand across power (GEV, VST, CEG), silicon (AMD already sold off), and interconnect. GEV's Nov 9 close was ~$829 — no Friday confirm sourced; the name should track the NVDA overhang if Monday's Q3 print weakens guidance on data-center compute demand. The demand story itself (Azure growth, AWS, Meta capex) is intact; the question is whether the operator-of-record change creates a buyer's-strike into the print.
+Broad offered: NVDA −2%, Marvell −7% (unverified level), GEV −1.88%, Intel −4% (unverified level). Physical layer (power/grid) held marginally better than pure silicon but still red. CEG, VST, ANET, VRT not directly pulled this run. No basket-specific catalyst — 10Y at 5.15% is the operative ceiling. NVDA's after-hours continuation (161.01, −2.4% from prior close) means the bleed carries into Sunday Globex and Monday open.
 
 ## Deals & IPOs
 
-- IBM / Confluent: $11B acquisition completed. Source: MergerLinks, Nov 2026.
-- WSP Global / TRC Companies: $3.3B from Warburg Pincus, completed. Source: MergerLinks, Nov 2026.
-- No Nov 13–14 M&A confirmed; no IPO pricing found this weekend.
+Anthropic IPO: active on Yahoo headlines; no S-1 filing or confirmed valuation in Friday's data — headline noise not an event (unverified). No M&A of note in readable content. Existing home sales (Nov 12 release): 3.75M vs prior 3.99M (Yahoo Finance, unverified survey source) — adds to deceleration data stack but was not Friday's market mover.
 
 ## The sensitivity
 
-**NVDA Q3 FY27 earnings Monday Nov 17 AC:** guide-down or succession-uncertainty commentary → basket -8–12% (NVDA, GEV, AMD, ANET, VRT all in the blast radius). An in-line print with Kress explicitly retaining Jensen's roadmap → relief, but not a full re-rate until a permanent CEO is named. The secondary flip: if core CPI Nov print (date TBD, consensus unsourced this run) comes in ≥0.3% MoM for a third straight month, Waller's +50bp option is live and 10Y re-tests 5.25–5.30% → tech -5–8% beyond the NVDA-specific move.
+**10Y 5.30%+ on Monday open → AI-multiple repricing another −5–8% leg on NVDA/basket.** The rate level is now purely a function of whether any Fed speaker this week provides pushback on the Jan 27 (68.9% hike) or Mar 17 (66.4% hike) chain. SOFR options trail ZQ futures by 7.3pp at the Jan meeting; a gap widening past 10pp would signal the futures strip is running ahead of the derivatives market and could snap back. No FOMC meeting in November 2026 — Dec 9 is the next event and is fully live.
