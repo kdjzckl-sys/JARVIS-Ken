@@ -244,9 +244,9 @@
         "decisions/2026-09-18-fomc-extracted-standalone.md"
       ],
       "status": {
-        "date": "2026-10-02",
-        "fact": "Standalone repo, deployed on Vercel (project fomc-dashboard); a GitHub Action refreshes the snapshot on weekdays. Feeds Kenny's Fed odds. Outside users: not measured",
-        "source": "fomc-engine git log; os/career/os.json external.fomc; os/forge/MEMORY.md 2026-10-02"
+        "date": "2026-11-13",
+        "fact": "Daily refresh red 2026-10-28 to 2026-11-13 (15 runs; horizon.json frozen at 196 vs scorecard 197 after the Oct 28 meeting), dashboard frozen at the 2026-10-27 snapshot. Fix e2338a5 committed locally, green 50/50, NOT pushed (push is Kenneth's). Tests red 16 days trips kill condition (c) of decisions/2026-09-18-fomc-extracted-standalone.md, kill check 2026-11-17. Outside users: not measured",
+        "source": "gh run list refresh.yml; local cli.py all + test_fomc.py 2026-11-13; os/forge/routed/2026-11-13-fomc-refresh-gate-reply.md"
       },
       "kill_check": null,
       "council": null

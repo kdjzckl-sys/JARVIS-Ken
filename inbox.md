@@ -453,3 +453,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-13)
 [2026-11-13 21:29] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-13T21-25-42.log) (turns=12, cost=$0.9323)
+[2026-11-13 21:46] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-13-hunter-daily.md (turns=30, cost=$3.0229)
