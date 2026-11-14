@@ -235,6 +235,15 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Video: os/auctus/content/saas-video/ (74.7 s MP4 + script).
   - Fixed today: paste-set posts #3 and #4 promised "this Friday and Saturday" calls; now "most weekday afternoons".
   - LESSON: check MEMORY and the output folders before redoing a routed brief.
+- 2026-11-13: KENNETH: "I want the marketing agents to study, reverse engineer, test, create saas videos on instragram reels its suppose to draw them in, create a workflow around this".
+  - BUILT, NOT RUN: os/auctus/workflows/auctus-reels-lab.js. Phases: study (spotter + 2x aston) -> reverse (aston, patterns.json) -> create (aston) -> QA (rolls + 1 fix round) / learn mode.
+  - Front door: os/auctus/content/reels-lab/README.md, with assets.md (real-UI only), patterns.json (empty) and results.csv (Kenneth fills at 72 h).
+  - Kill condition: 12 reels -> 0 calls and <20 profile visits, so stop. Kill check 2026-12-18.
+  - GAPS:
+    - No reusable 9:16 renderer (the 11-12 video's ffmpeg scripts died with that scratchpad). Next build is bin/auctus/reels/.
+    - The Instagram MCP has no INSTAGRAM_ACCESS_TOKEN (whoami errored 11-13).
+    - The IG account is Kenneth's call.
+  - Run needs Kenneth's go plus >=1.5 GB free.
 - 2026-11-12: TLC Loans (Trinity Lending, NMLS 2762052, Wayne NJ, John Fornino) stack read from outside: ARIVE = LOS+POS+PPE (Apply Now -> tlc-loans.my1003app.com, ~6 originator seats), Vendasta forms (forms-prod.apigateway.co) via agency SocialJack, M365 email. ARIVE Zapier (Pro+) exposes New Lead / New Loan / Loan Status Updated. Teardown: os/auctus/2026-11-12-tlc-loans-teardown.md.
 - 2026-11-12: my1003app.com subdomain = ARIVE borrower app (bundle carries ARIVE ToS + support@arive.com). apigateway.co + "AG-" namespace = Vendasta. Use both as LOS/CRM fingerprints on future mortgage prospects.
 - 2026-11-12: TLC's "Keith" on the main line = Keith Corsi, VP / Head of Loan Operations (ex-HQM): a second buyer, not a gatekeeper. hqmloans.com resolves but does not respond (11-12). deals.json carries 3 rows for Fornino (tlc-loans wrong domain, TLC row, dead HQM row); unmerged.
