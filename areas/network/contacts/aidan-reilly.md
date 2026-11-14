@@ -12,9 +12,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-11-10
 first_touch: ""
-planned_first_touch: 2027-02-16
+planned_first_touch: 2026-12-21
 last_touch: ""
-next_touch: 2027-02-16
+next_touch: 2026-12-21
 priority: medium
 pirate_overlap: false
 blocked_by: ""
@@ -64,9 +64,9 @@ One door per house. Citadel Securities is open through jordan-cila.md (REPLIED, 
 
 Character count: 193 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
 
-Hook date check vs 2027-02-16: the eFC piece is from 2022 and the note does not date it. Pass.
+Hook date check vs 2026-12-21 (re-run 2026-11-13; was vs 2027-02-16): the eFC piece is from 2022 and the note does not date it. Pass.
 
-**Prerequisites:** (1) LinkedIn same-person check: the profile must show Berkeley and Citadel Securities, New York; if not, stop and log it (the Berkeley clause is there so a wrong match fails safely). (2) Kenneth reads the eFC piece before sending, or cuts the "in eFC" clause and re-counts. (3) Released 2026-11-12 under the door-release rule: send date 2027-02-16. At send time `jenny-xia.md` (first touch 2026-10-28) and `darius-grayer.md` (connected, planned 2026-11-03, no send logged) must not hold an open first touch under 21 days, and if `jordan-cila.md` produces a Citadel Securities intro, the intro goes first and this date moves. (4) "2x high school chess champ" is Kenneth's recorded fact (bin/resume/content.py); keep it only while it stays true.
+**Prerequisites:** (1) LinkedIn same-person check: the profile must show Berkeley and Citadel Securities, New York; if not, stop and log it (the Berkeley clause is there so a wrong match fails safely). (2) Kenneth reads the eFC piece before sending, or cuts the "in eFC" clause and re-counts. (3) Released 2026-11-12 under the door-release rule: send date 2026-12-21 (moved up 2026-11-13; was 2027-02-16). At send time `jenny-xia.md` (first touch 2026-10-28) and `darius-grayer.md` (connected, planned 2026-11-03, no send logged) must not hold an open first touch under 21 days, and if `jordan-cila.md` produces a Citadel Securities intro, the intro goes first and this date moves. (4) "2x high school chess champ" is Kenneth's recorded fact (bin/resume/content.py); keep it only while it stays true.
 
 ## Long version
 
@@ -89,6 +89,7 @@ Park after that. Re-open no earlier than 2027-05-03, and only on a Citadel Secur
 - 2026-11-10 — Sourced and entered (coffee pass). Held behind jordan-cila.md. Nothing drafted, nothing sent.
 - 2026-11-12: Door released under the door-release rule (os/career/common-ground/door-release.md, ratified by Kenneth 2026-11-12; staged in extro-fixes.md): `jordan-cila.md` had its conversation (replied; call held 2026-11-12). `blocked_by` cleared; planned_first_touch and next_touch set to 2027-02-16, the next free slot after the sendable tail (6-day minimum gap, weekday, no other touch that day). Hook date check vs 2027-02-16: the eFC piece is 2022 and the note does not date it; the seat rests on the live FINRA registration. Pass. Nothing sent.
 - 2026-11-12: First-touch draft written on release (the Hold section said no draft until the Cila thread settled; it settled under the rule). Nothing sent.
+- 2026-11-13: moved up to 2026-12-21 at Kenneth's OK (LinkedIn invites, 2-3/week). Pull-forward staged in os/career/common-ground/extro-fixes.md (target 2026-12-07); planned_first_touch = next_touch = 2026-12-21, was 2027-02-16. Clash check: 12-07 is now asuka-nakamura.md; kept behind katelyn-igneri.md (12-18); 12-21 is the next weekday with no LinkedIn first touch. The Citadel Securities prerequisite (jenny-xia.md, darius-grayer.md, jordan-cila.md) is unchanged. Nothing sent.
 
 ## Notes
 - Do not text. LinkedIn profile URL not yet confirmed.

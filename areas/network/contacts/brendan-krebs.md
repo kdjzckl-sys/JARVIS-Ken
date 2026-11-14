@@ -13,9 +13,9 @@ status: cold
 source: common-ground-workflow
 sourced: 2026-11-12
 first_touch: ""
-planned_first_touch: 2027-03-15
+planned_first_touch: 2026-12-10
 last_touch: ""
-next_touch: 2027-03-15
+next_touch: 2026-12-10
 priority: medium
 pirate_overlap: false
 blocked_by: ""
@@ -60,7 +60,7 @@ The junior rung at RBC Capital Markets and a pro lacrosse player. His new Series
 
 Character count: 199 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
 
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at RBC Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) ~~Blocked by `izaac-brook.md` (the open RBC Capital Markets door): set a date only after that thread replies or parks.~~ Door swap 2026-11-12: `izaac-brook.md` was never sent, and Kenneth picked the shared-interest person, so this file is now the RBC Capital Markets door. Send date 2027-03-15. At send time no other first touch at RBC Capital Markets may be open; if one is, move this date and log why.
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at RBC Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) ~~Blocked by `izaac-brook.md` (the open RBC Capital Markets door): set a date only after that thread replies or parks.~~ Door swap 2026-11-12: `izaac-brook.md` was never sent, and Kenneth picked the shared-interest person, so this file is now the RBC Capital Markets door. Send date 2026-12-10 (moved up 2026-11-13; was 2027-03-15). At send time no other first touch at RBC Capital Markets may be open; if one is, move this date and log why.
 
 ## Long version
 
@@ -84,6 +84,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a RBC Capital M
 - 2026-11-12: CRD and pro-lacrosse fact recorded (OUTCRY, extro-fixes.md item 3; re-checked by extro on BrokerCheck the same day). He is CRD 7609861: RBC Capital Markets NY, Series 7 + 63, registered 2025-12-24. CRD 3204375 is a different man (RBC, Boston/Hartford/Wakefield, adviser-registered). The 2024 Manhattan College source lists "2021: Analyst - RBC Capital Markets & Professional PLL Player". The draft already names the PLL fact, so it was left unchanged. blocked_by unchanged. Nothing sent.
 - 2026-11-12: note trimmed to 199 chars (free LinkedIn 200 cap); long version kept.
 - 2026-11-12: Became the RBC Capital Markets door under the door swap (Kenneth 2026-11-12: the shared-interest person goes first where the door was never sent; os/career/common-ground/door-release.md): `izaac-brook.md` was planned 2026-10-20 and never sent. `blocked_by` cleared; planned_first_touch and next_touch set to 2027-03-15, the next free slot after the sendable tail (6-day minimum gap, weekday, no other touch that day). Hook date check vs 2027-03-15: the note says what Manhattan College listed (Jan 2024), in the past tense. Pass. Nothing sent.
+- 2026-11-13: moved up to 2026-12-10 at Kenneth's OK (LinkedIn invites, 2-3/week). Pull-forward staged in os/career/common-ground/extro-fixes.md (target 2026-11-30); planned_first_touch = next_touch = 2026-12-10, was 2027-03-15. Clash check: 11-30 clashes (gracie-sunoo); kept behind jacob-furfine.md (12-09). Nothing sent.
 
 ## Notes
 - Identity: two Brendan Krebs records at RBC on BrokerCheck. CRD 3204375 (Boston/Hartford, older; OUTCRY: RBC wealth, in industry since 2000) is NOT him; CRD 7609861 (New York, Series 7 + 63, 2025-12-24) is the analyst. Confirm on LinkedIn before sending. The draft must not say S&T: the desk is unknown.
