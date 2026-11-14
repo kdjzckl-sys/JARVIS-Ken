@@ -449,3 +449,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-13 19:38] chairman FAILED — API budget_exhausted: budget_exhausted
 [2026-11-13 19:46] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
 [2026-11-13 19:46] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.79, turns=6, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-13T19-45-36.log)
+[2026-11-13 19:55] chairman SKIPPED — daily budget $2 hit (today: $2.03843655)
