@@ -1,0 +1,664 @@
+"""Auctus reel renderer: a reel spec (JSON) in, a 1080x1920 Instagram Reel out.
+
+Deterministic. The only model call is the TTS voice. Four stages, run in order:
+  vo      voice each scene on the house "host" talk voice (vo.mjs -> ai-baby-reels TTS vendor, read-only)
+  check   transcribe every VO clip on-box (faster-whisper base.en) and compare it with the script.
+          Catches the TTS defects seen 11-12 (a line read twice, "Keel" heard as "kill").
+  frames  compose one 1080x1920 PNG per shot from REAL screens (Playwright), plus a contact sheet
+  build   ffmpeg: slow push per shot, short crossfades, captions timed to the actual speech,
+          VO + quiet bed, loudness to -14 LUFS, then a full-decode check
+
+Usage:
+  py -3.14 bin/auctus/reels/reel.py <spec.json>                 # all four stages
+  py -3.14 bin/auctus/reels/reel.py <spec.json> frames build    # some stages
+  py -3.14 bin/auctus/reels/reel.py <spec.json> vo --redo 2     # re-voice scene 2
+Flags: --force (build even if check failed), --redo n,n (vo stage), --min-free-mb N (RAM floor, default 1000)
+
+Output: os/auctus/content/reels-lab/renders/<id>/  reel.mp4, cover.png, sheet.png, post.txt, report.json
+Spec format: bin/auctus/reels/SPEC.md. Nothing here posts anything. Kenneth posts every reel by hand.
+"""
+import argparse
+import ctypes
+import difflib
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).resolve().parent
+LAB = ROOT / "os/auctus/content/reels-lab"
+RENDERS = LAB / "renders"
+FONTS = ROOT / "jarvis-reels/public/fonts"
+BED = ROOT / "jarvis-reels/public/audio/auctus-bed.mp3"
+ASR_PY = ROOT / "jarvis-voice/.venv/Scripts/python.exe"
+CALENDLY = "https://calendly.com/kenneth-lionel73/free-20-minute-call"
+
+W, H, FPS = 1080, 1920, 30
+WIN_X, WIN_W = 90, 900            # screen window, left edge and width
+WIN_TOP, WIN_MAX_H = 560, 690     # window lives in y 560..1250
+CAP_Y = 1330                      # caption box centre: under the window, above the IG caption overlay (~1450+)
+LEAD, GAP, TAIL, XF = 0.25, 0.30, 1.6, 0.25
+PUSH = 0.02                       # slow push-in per shot (2%)
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,64}$")
+
+
+# ---------------------------------------------------------------- helpers
+def free_mb() -> int:
+    class MS(ctypes.Structure):
+        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+    m = MS()
+    m.dwLength = ctypes.sizeof(MS)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return int(m.ullAvailPhys // (1024 * 1024))
+
+
+def gate(stage, floor):
+    mb = free_mb()
+    if mb < floor:
+        raise SystemExit(f"{stage}: {mb} MB free RAM is under the {floor} MB floor. Not starting. Close something and rerun.")
+    return mb
+
+
+def run(cmd, cwd=None, quiet=True):
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=cwd)
+    if r.returncode != 0:
+        print((r.stdout or "")[-1500:])
+        print((r.stderr or "")[-3000:])
+        raise SystemExit(f"failed: {' '.join(str(c) for c in cmd[:5])} ...")
+    if not quiet and r.stdout:
+        print(r.stdout.rstrip())
+    return r
+
+
+def dur(p) -> float:
+    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).stdout.strip())
+
+
+def rp(p) -> Path:
+    q = Path(os.path.expandvars(str(p)))
+    return q if q.is_absolute() else ROOT / q
+
+
+NUMS = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7",
+        "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "fifteen": "15", "twenty": "20",
+        "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100"}
+
+
+def norm(w: str) -> str:
+    """One comparable token: lowercase alphanumerics, number words as digits (ASR writes 12, scripts say twelve)."""
+    x = re.sub(r"[^a-z0-9]", "", w.lower())
+    return NUMS.get(x, x)
+
+
+# Words whose loss flips the meaning or the ask. Missing any of these fails the check outright.
+CRITICAL = {"free", "keel", "keels", "auctus", "not", "never", "cant", "wont", "dont", "only", "no", "nothing"}
+
+
+def toks(text: str):
+    """Tokens for script-vs-transcript comparison: hyphens split ("twenty-minute" == "20 minute")."""
+    return [t for t in (norm(w) for w in re.split(r"[\s\-]+", text)) if t]
+
+
+def esc(s) -> str:
+    return html.escape(str(s or ""))
+
+
+def flat_shots(spec):
+    out = []
+    for si, sc in enumerate(spec["scenes"]):
+        for sj, sh in enumerate(sc["shots"]):
+            out.append((si, sj, sh))
+    return out
+
+
+# ---------------------------------------------------------------- spec
+def validate(spec):
+    errs, warns = [], []
+    if not ID_RE.match(str(spec.get("id", ""))):
+        errs.append("id must be lowercase letters, digits and hyphens (3-65 chars)")
+    scenes = spec.get("scenes") or []
+    if not scenes:
+        errs.append("scenes is empty")
+    has_end = False
+    for si, sc in enumerate(scenes):
+        tag = f"scene {si + 1}"
+        if not str(sc.get("vo", "")).strip():
+            errs.append(f"{tag}: vo text missing")
+        shots = sc.get("shots") or []
+        if not shots:
+            errs.append(f"{tag}: no shots")
+        toks = [norm(w) for w in str(sc.get("vo", "")).split()]
+        for sj, sh in enumerate(shots):
+            st = f"{tag} shot {sj + 1}"
+            card = sh.get("card")
+            if card == "end":
+                has_end = True
+            elif card == "text":
+                if not sh.get("lines"):
+                    errs.append(f"{st}: text card needs lines")
+            elif card:
+                errs.append(f"{st}: unknown card '{card}'")
+            else:
+                src = sh.get("src")
+                if not src or not rp(src).exists():
+                    errs.append(f"{st}: src missing or not found: {src}")
+                elif rp(src).suffix.lower() == ".png" and sh.get("crop") and len(sh["crop"]) != 4:
+                    errs.append(f"{st}: crop must be [x, y, w, h]")
+                elif rp(src).suffix.lower() in (".html", ".htm") and not (sh.get("anchor") or "y" in sh):
+                    errs.append(f"{st}: an html shot needs anchor (text to start at) or y (css px)")
+            at = sh.get("at")
+            if sj == 0 and at:
+                errs.append(f"{st}: the first shot of a scene starts with the scene; drop 'at'")
+            if at and find_phrase(toks, at) is None:
+                errs.append(f"{st}: 'at' phrase not in the scene's vo: {at!r}")
+            hl = sh.get("headline", sc.get("headline"))
+            if hl and len(str(hl).split()) > 8:
+                warns.append(f"{st}: headline is {len(str(hl).split())} words; keep it to 7 or fewer")
+    if not has_end:
+        warns.append("no end card ({\"card\": \"end\"}); the reel has no on-screen CTA")
+    if has_end and not spec.get("end"):
+        errs.append("an end card needs spec.end {headline, cta, sub}")
+    if not spec.get("claims"):
+        warns.append("no claims list: every spoken or on-screen claim needs a source line")
+    if not spec.get("caption"):
+        warns.append("no caption")
+    return errs, warns
+
+
+def find_phrase(toks, phrase):
+    p = [norm(w) for w in str(phrase).split() if norm(w)]
+    t = [x for x in toks]
+    for i in range(len(t) - len(p) + 1):
+        if t[i:i + len(p)] == p:
+            return i
+    return None
+
+
+def load(spec_path):
+    spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
+    errs, warns = validate(spec)
+    for w in warns:
+        print("WARN", w)
+    if errs:
+        for e in errs:
+            print("ERROR", e)
+        raise SystemExit("spec has errors; nothing rendered")
+    out = RENDERS / spec["id"]
+    for d in ("vo", "frames", "clips"):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    return spec, out
+
+
+# ---------------------------------------------------------------- stage: vo
+def stage_vo(spec_path, spec, out, redo):
+    cmd = ["node", HERE / "vo.mjs", Path(spec_path).resolve(), out / "vo"]
+    if redo:
+        cmd += ["--redo", redo]
+    r = subprocess.run([str(c) for c in cmd], text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        raise SystemExit("vo: at least one scene failed to voice (see above). Rerun vo; cached scenes are kept.")
+
+
+# ---------------------------------------------------------------- stage: check
+def stage_check(spec, out, floor):
+    clips = [out / "vo" / f"s{i + 1}.mp3" for i in range(len(spec["scenes"]))]
+    missing = [c.name for c in clips if not c.exists()]
+    if missing:
+        raise SystemExit(f"check: run vo first; missing {', '.join(missing)}")
+    if not ASR_PY.exists():
+        raise SystemExit(f"check: no speech checker at {ASR_PY}")
+    gate("check", floor)
+    run([ASR_PY, "-I", HERE / "asr.py", "base.en", *clips], quiet=False)
+    asr = json.loads((out / "vo" / "asr.json").read_text(encoding="utf-8"))
+    rows, ok = [], True
+    for i, sc in enumerate(spec["scenes"]):
+        key = f"s{i + 1}"
+        tw = toks(sc["vo"])
+        aw = toks(" ".join(w["w"] for w in asr.get(key, [])))
+        ratio = difflib.SequenceMatcher(a=tw, b=aw, autojunk=False).ratio()
+        too_long = len(aw) > 1.25 * len(tw) + 2      # the "read twice" defect
+        lost = sorted(t for t in set(tw) if t in CRITICAL and t not in set(aw))   # "Free" heard as "Three"
+        passed = ratio >= 0.88 and not too_long and not lost
+        ok &= passed
+        heard = " ".join(w["w"] for w in asr.get(key, []))
+        rows.append({"scene": key, "pass": passed, "match": round(ratio, 3), "lost_critical": lost, "words_heard": len(aw),
+                     "words_script": len(tw), "heard": heard, "seconds": round(dur(clips[i]), 2)})
+        print(f"{key} {'PASS' if passed else 'FAIL'}  match {ratio:.2f}  words {len(aw)}/{len(tw)}"
+              + (f"  LOST: {', '.join(lost)}" if lost else ""))
+        if not passed:
+            print(f"     script: {sc['vo']}")
+            print(f"     heard:  {heard}")
+    (out / "check.json").write_text(json.dumps({"pass": ok, "scenes": rows}, indent=1), encoding="utf-8")
+    if not ok:
+        raise SystemExit("check FAILED. Re-voice the failing scene (vo --redo n) or fix the script, then check again.")
+    print("check PASS")
+
+
+# ---------------------------------------------------------------- stage: frames
+BASE_CSS = f"""
+@font-face{{font-family:Fraunces;src:url('{(FONTS / "fraunces-600.woff2").as_uri()}') format('woff2');font-weight:600}}
+@font-face{{font-family:InterX;src:url('{(FONTS / "inter-500.woff2").as_uri()}') format('woff2');font-weight:500}}
+:root{{--ink:#0D0D0B;--cream:#ECE7DA;--green:#16B36A;--muted:#A8A396}}
+html,body{{margin:0;width:{W}px;height:{H}px;background:var(--ink);color:var(--cream);overflow:hidden;
+  font-family:InterX,'Segoe UI',sans-serif}}
+.top{{position:absolute;left:{WIN_X}px;width:{WIN_W}px;top:300px;display:flex;justify-content:space-between;
+  align-items:center;gap:20px}}
+.kicker{{font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);white-space:nowrap}}
+.chip{{font-size:21px;padding:7px 16px;border:1px solid rgba(236,231,218,.32);border-radius:999px;
+  color:rgba(236,231,218,.84);white-space:nowrap}}
+h1{{position:absolute;left:{WIN_X}px;width:{WIN_W}px;top:356px;margin:0;font-family:Fraunces,Georgia,serif;
+  font-weight:600;font-size:70px;line-height:1.06;letter-spacing:-.01em}}
+.win{{position:absolute;left:{WIN_X}px;width:{WIN_W}px;overflow:hidden;border-radius:26px;
+  border:2px solid rgba(236,231,218,.16);box-shadow:0 30px 80px rgba(0,0,0,.55);background:#111}}
+.win img{{display:block;width:{WIN_W}px}}
+.card{{background:#151512;padding:40px 56px;box-sizing:border-box}}
+.card ul{{list-style:none;margin:0;padding:0}}
+.card li{{font-family:Fraunces,Georgia,serif;font-size:62px;line-height:1.1;padding:30px 0;
+  border-bottom:1px solid rgba(236,231,218,.14)}}
+.card li:last-child{{border-bottom:0}}
+.card li:before{{content:'';display:inline-block;width:18px;height:18px;background:var(--green);
+  margin-right:28px;vertical-align:middle}}
+"""
+
+FIT_JS = """() => {
+  const h = document.getElementById('hl'); if (!h) return 0;
+  let s = parseFloat(getComputedStyle(h).fontSize); const max = parseFloat(h.dataset.max || 170);
+  while (h.offsetHeight > max && s > 44) { s -= 2; h.style.fontSize = s + 'px'; }
+  return s;
+}"""
+
+ANCHOR_JS = """(t) => {
+  const els = [...document.querySelectorAll('h1,h2,h3,h4,h5,p,li,th,td,blockquote,div,span,strong,b,em')];
+  let best = null;
+  for (const e of els) {
+    const tc = e.textContent || '';
+    if (tc.includes(t) && (!best || tc.length < (best.textContent || '').length)) best = e;
+  }
+  if (!best) return null;
+  const r = best.getBoundingClientRect();
+  return { top: r.top + window.scrollY, left: r.left + window.scrollX };
+}"""
+
+
+def top_html(kicker, chip, headline, hl_max=170):
+    k = f"<div class=kicker>{esc(kicker)}</div>" if kicker else "<div></div>"
+    c = f"<div class=chip>{esc(chip)}</div>" if chip else ""
+    h = f"<h1 id=hl data-max={hl_max}>{esc(headline)}</h1>" if headline else ""
+    return f"<div class=top>{k}{c}</div>{h}"
+
+
+def page_doc(body, extra_css=""):
+    return f"<!doctype html><meta charset=utf-8><style>{BASE_CSS}{extra_css}</style>{body}"
+
+
+def capture_html(pw_browser, src: Path, vw: int, dpr: float, cache_dir: Path):
+    """Full-page screenshot of a local report page at phone width; cached per (file, width, dpr)."""
+    key = f"_{src.stem}-{vw}-{str(dpr).replace('.', 'p')}"
+    png = cache_dir / f"{key}.png"
+    ctx = pw_browser.new_context(viewport={"width": vw, "height": 932}, device_scale_factor=dpr)
+    pg = ctx.new_page()
+    pg.goto(src.as_uri())
+    pg.evaluate("document.fonts.ready.then(() => true)")
+    pg.wait_for_timeout(250)
+    if not png.exists() or png.stat().st_mtime < src.stat().st_mtime:
+        pg.screenshot(path=str(png), full_page=True)
+    return ctx, pg, png
+
+
+def stage_frames(spec, out, floor):
+    from PIL import Image, ImageFilter
+    from playwright.sync_api import sync_playwright
+
+    gate("frames", floor)
+    fr = out / "frames"
+    for old in fr.glob("[0-9][0-9]*.png"):
+        old.unlink()
+    chip0, kick0 = spec.get("chip"), spec.get("kicker")
+    shots = flat_shots(spec)
+    made = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        html_pages = {}
+        canvas = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+        for n, (si, sj, sh) in enumerate(shots):
+            sc = spec["scenes"][si]
+            headline = sh.get("headline", sc.get("headline", ""))
+            kicker = sh.get("kicker", sc.get("kicker", kick0))
+            chip = sh.get("chip", sc.get("chip", chip0))
+            card = sh.get("card")
+            if card == "end":
+                e = spec["end"]
+                body = (f"<div class=end><div class=rule></div><div class=brand>Auctus Systems &amp; Ops</div>"
+                        f"<h1 id=hl data-max=300>{esc(e.get('headline'))}</h1><p class=cta>{esc(e.get('cta'))}</p>"
+                        f"<p class=sub>{esc(e.get('sub'))}</p><div class=url>auctussystemsops.com</div></div>")
+                doc = page_doc(body, f""".end{{position:absolute;left:{WIN_X}px;width:{WIN_W}px;top:620px}}
+.rule{{width:84px;height:6px;background:var(--green);margin-bottom:34px}}
+.brand{{font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:28px}}
+.end h1{{position:static;width:auto;font-size:88px;margin:0 0 42px}}
+.cta{{font-size:56px;color:var(--green);margin:0 0 14px}}
+.sub{{font-size:40px;margin:0 0 34px}}
+.url{{font-size:30px;color:var(--muted)}}""")
+            elif card == "text":
+                items = "".join(f"<li>{esc(x)}</li>" for x in sh["lines"])
+                body = top_html(kicker, chip, headline) + f"<div class='win card' style='top:{WIN_TOP + 40}px'><ul>{items}</ul></div>"
+                doc = page_doc(body)
+            else:
+                src = rp(sh["src"])
+                if src.suffix.lower() in (".html", ".htm"):
+                    vw, dpr = int(sh.get("vw", 430)), float(sh.get("dpr", 2.5))
+                    k = (str(src), vw, dpr)
+                    if k not in html_pages:
+                        html_pages[k] = capture_html(b, src, vw, dpr, fr)
+                    _, hpg, full = html_pages[k]
+                    if "y" in sh:
+                        top_css = float(sh["y"])
+                    else:
+                        a = hpg.evaluate(ANCHOR_JS, sh["anchor"])
+                        if not a:
+                            raise SystemExit(f"frames: anchor not found in {src.name}: {sh['anchor']!r}")
+                        top_css = max(0.0, a["top"] - float(sh.get("pad", 14)))
+                    x_css = float(sh.get("x", 0))
+                    w_css = float(sh.get("w", vw))
+                    h_css = float(sh.get("h", WIN_MAX_H * w_css / WIN_W))
+                    box = [x_css * dpr, top_css * dpr, w_css * dpr, h_css * dpr]
+                    im = Image.open(full)
+                else:
+                    im = Image.open(src)
+                    box = sh.get("crop") or [0, 0, im.width, im.height]
+                x, y, cw, ch = [float(v) for v in box]
+                x2, y2 = min(im.width, x + cw), min(im.height, y + ch)
+                crop = im.convert("RGB").crop((int(x), int(y), int(x2), int(y2)))
+                scale = WIN_W / crop.width
+                win_h = min(WIN_MAX_H, round(crop.height * scale))
+                big = crop.resize((WIN_W, round(crop.height * scale)), Image.LANCZOS)
+                if scale > 1.4:
+                    big = big.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+                big = big.crop((0, 0, WIN_W, win_h))
+                srcpng = fr / f"{n:02d}-src.png"
+                big.save(srcpng)
+                top = WIN_TOP + round((WIN_MAX_H - win_h) * 0.35)
+                body = top_html(kicker, chip, headline) + \
+                    f"<div class=win style='top:{top}px;height:{win_h}px'><img src='{srcpng.as_uri()}'></div>"
+                doc = page_doc(body)
+            f = fr / f"{n:02d}.html"
+            f.write_text(doc, encoding="utf-8")
+            canvas.goto(f.as_uri())
+            canvas.evaluate("document.fonts.ready.then(() => true)")
+            canvas.wait_for_timeout(120)
+            size = canvas.evaluate(FIT_JS)
+            png = fr / f"{n:02d}.png"
+            canvas.screenshot(path=str(png))
+            made.append(png)
+            label = card or Path(str(sh.get("src", ""))).name
+            print(f"frame {n:02d} scene {si + 1}.{sj + 1} {label}  headline {size:.0f}px  {headline}")
+        for ctx, _, _ in html_pages.values():
+            ctx.close()
+        b.close()
+    # contact sheet for review
+    thumbs = [Image.open(p).resize((270, 480), Image.LANCZOS) for p in made]
+    cols = min(5, len(thumbs))
+    rows = (len(thumbs) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * 280, rows * 490), (40, 40, 40))
+    for i, t in enumerate(thumbs):
+        sheet.paste(t, ((i % cols) * 280 + 5, (i // cols) * 490 + 5))
+    sheet.save(out / "sheet.png")
+    shutil.copyfile(made[0], out / "cover.png")
+    print(f"frames: {len(made)} -> {fr}  sheet: {out / 'sheet.png'}")
+
+
+# ---------------------------------------------------------------- timing
+def word_times(text, asr_words, d):
+    """Script words -> (start, end) seconds within the clip, from the on-box transcript.
+    Unmatched words are spaced evenly between their matched neighbours; no transcript = even spacing."""
+    tw = text.split()
+    tn = [norm(w) for w in tw]
+    aw = [(norm(x["w"]), x["s"], x["e"]) for x in (asr_words or [])]
+    aw = [x for x in aw if x[0]]
+    t = [None] * len(tw)
+    if aw:
+        idx = [i for i, n in enumerate(tn) if n]
+        sm = difflib.SequenceMatcher(a=[tn[i] for i in idx], b=[x[0] for x in aw], autojunk=False)
+        for a, bb, n in sm.get_matching_blocks():
+            for k in range(n):
+                t[idx[a + k]] = (aw[bb + k][1], aw[bb + k][2])
+    i = 0
+    while i < len(t):
+        if t[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(t) and t[j] is None:
+            j += 1
+        lo = t[i - 1][1] if i > 0 else 0.0
+        hi = t[j][0] if j < len(t) else d
+        hi = max(hi, lo)
+        step = (hi - lo) / (j - i)
+        for k in range(i, j):
+            t[k] = (lo + step * (k - i), lo + step * (k - i + 1))
+        i = j
+    return tw, t
+
+
+def cap_chunks(words, maxw=7):
+    """Caption chunks: one clause per caption; a long clause is split into equal parts, never 6 + an orphan."""
+    clauses, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i)
+        if re.search(r"[.,?!;:]$", w):
+            clauses.append(cur)
+            cur = []
+    if cur:
+        clauses.append(cur)
+    parts = []
+    for c in clauses:
+        if len(c) <= maxw:
+            parts.append(c)
+            continue
+        n = -(-len(c) // maxw)
+        size = -(-len(c) // n)
+        parts += [c[k:k + size] for k in range(0, len(c), size)]
+    out = []
+    for c in parts:   # a one-word clause rides with its neighbour when they fit together
+        if out and (len(c) == 1 or len(out[-1]) == 1) and len(out[-1]) + len(c) <= maxw:
+            out[-1] = out[-1] + c
+        else:
+            out.append(c)
+    return out
+
+
+def ts(x):
+    h, r = divmod(max(0.0, x), 3600)
+    m, s = divmod(r, 60)
+    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+
+# ---------------------------------------------------------------- stage: build
+def stage_build(spec, out, floor, force):
+    chk = out / "check.json"
+    if not force:
+        if not chk.exists():
+            raise SystemExit("build: run check first (or pass --force)")
+        if not json.loads(chk.read_text(encoding="utf-8")).get("pass"):
+            raise SystemExit("build: the last check FAILED; fix the VO or pass --force")
+    shots = flat_shots(spec)
+    frames = [out / "frames" / f"{n:02d}.png" for n in range(len(shots))]
+    if not all(f.exists() for f in frames):
+        raise SystemExit("build: run frames first")
+    mb = gate("build", floor)
+    nsc = len(spec["scenes"])
+    vo = [out / "vo" / f"s{i + 1}.mp3" for i in range(nsc)]
+    vo_dur = [dur(v) for v in vo]
+    asr_p = out / "vo" / "asr.json"
+    asr = json.loads(asr_p.read_text(encoding="utf-8")) if asr_p.exists() else {}
+
+    starts, t = [], LEAD
+    for d in vo_dur:
+        starts.append(t)
+        t += d + GAP
+    END = starts[-1] + vo_dur[-1] + TAIL
+    timed = [word_times(sc["vo"], asr.get(f"s{i + 1}"), vo_dur[i]) for i, sc in enumerate(spec["scenes"])]
+
+    # shot start times
+    sstart = []
+    for n, (si, sj, sh) in enumerate(shots):
+        if n == 0:
+            s0 = 0.0
+        elif sj == 0:
+            s0 = starts[si] - GAP / 2
+        else:
+            words, tt = timed[si]
+            k = find_phrase([norm(w) for w in words], sh["at"])
+            s0 = starts[si] + tt[k][0] - 0.08
+        sstart.append(round(max(s0, sstart[-1] + 0.6 if sstart else 0.0), 3))
+    bounds = sstart + [END]
+
+    # pass 1: one clip per shot
+    clips = []
+    for n, (si, sj, sh) in enumerate(shots):
+        L = bounds[n + 1] - bounds[n] + (XF if n < len(shots) - 1 else 0)
+        nf = int(round(L * FPS))
+        still = sh.get("card") == "end" or spec.get("motion") == "still"
+        z = "1" if still else f"1+{PUSH}*on/{nf}"
+        vf = (f"scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+              f":d=1:s={W}x{H}:fps={FPS},format=yuv420p")
+        clip = out / "clips" / f"{n:02d}.mp4"
+        run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-threads", "2", "-loop", "1", "-framerate", FPS,
+             "-t", f"{L:.3f}", "-i", frames[n], "-vf", vf, "-frames:v", nf, "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "14", "-pix_fmt", "yuv420p", clip])
+        clips.append(clip)
+        print(f"clip {n:02d} start {bounds[n]:6.2f}  len {L:5.2f}")
+
+    # captions, timed to the speech
+    ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "",
+           "[V4+ Styles]",
+           "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
+           "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
+           "MarginR, MarginV, Encoding",
+           "Style: Cap,Segoe UI Semibold,62,&H00DAE7EC,&H00DAE7EC,&H1A0B0D0D,&H1A0B0D0D,0,0,0,0,100,100,0,0,3,16,0,5,"
+           "90,90,0,1",
+           "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    caps = []
+    for si, (words, tt) in enumerate(timed):
+        for ch in cap_chunks(words):
+            text = " ".join(words[i] for i in ch)
+            text = re.sub(r"[.,;:]$", "", text).replace("{", "(").replace("}", ")")
+            caps.append([starts[si] + tt[ch[0]][0] - 0.05, starts[si] + tt[ch[-1]][1] + 0.12, text])
+    for i in range(len(caps)):
+        if i + 1 < len(caps):
+            caps[i][1] = min(caps[i][1], caps[i + 1][0])
+        caps[i][1] = max(caps[i][1], caps[i][0] + 0.45)
+    for a, b2, text in caps:
+        ass.append(f"Dialogue: 0,{ts(a)},{ts(b2)},Cap,,0,0,0,,{{\\an5\\pos({W // 2},{CAP_Y})}}{text}")
+    (out / "captions.ass").write_text("\n".join(ass) + "\n", encoding="utf-8")
+
+    # pass 2: crossfades + captions + audio
+    final = out / "reel.mp4"
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-threads", "2"]
+    for c in clips:
+        cmd += ["-i", c]
+    for v in vo:
+        cmd += ["-i", v]
+    use_bed = spec.get("bed", True) and BED.exists()
+    if use_bed:
+        cmd += ["-stream_loop", "-1", "-i", BED]
+    nv = len(clips)
+    fg, prev = [], "[0:v]"
+    for i in range(1, nv):
+        fg.append(f"{prev}[{i}:v]xfade=transition=fade:duration={XF}:offset={bounds[i]:.3f}[v{i}]")
+        prev = f"[v{i}]"
+    fg.append(f"{prev}subtitles=captions.ass,format=yuv420p[vout]")
+    labs = []
+    for k in range(nsc):
+        ms = int(starts[k] * 1000)
+        fg.append(f"[{nv + k}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[a{k}]")
+        labs.append(f"[a{k}]")
+    fg.append("".join(labs) + f"amix=inputs={nsc}:normalize=0,apad,atrim=0:{END:.3f}[vom]")
+    if use_bed:
+        fg.append(f"[{nv + nsc}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{END:.3f},volume=0.08,"
+                  f"afade=t=in:d=0.8,afade=t=out:st={END - 1.6:.3f}:d=1.6[bed]")
+        fg.append("[vom][bed]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+    else:
+        fg.append("[vom]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+    cmd += ["-filter_complex", ";".join(fg), "-map", "[vout]", "-map", "[aout]", "-t", f"{END:.3f}",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p",
+            "-r", FPS, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final.name]
+    run(cmd, cwd=str(out))
+
+    # verify: full decode, geometry, duration, loudness
+    dec = subprocess.run(["ffmpeg", "-v", "error", "-i", str(final), "-f", "null", "-"], capture_output=True,
+                         text=True, encoding="utf-8", errors="replace").stderr.strip().splitlines()
+    pr = json.loads(run(["ffprobe", "-v", "error", "-show_entries",
+                         "format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate",
+                         "-of", "json", final]).stdout)
+    eb = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(final), "-af", "ebur128=framelog=quiet",
+                         "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+    lufs = re.findall(r"I:\s+(-?[\d.]+) LUFS", eb)
+    v = next(s for s in pr["streams"] if s["codec_type"] == "video")
+    got = float(pr["format"]["duration"])
+    checks = {
+        "decode_errors": len(dec),
+        "size_ok": (v["width"], v["height"]) == (W, H),
+        "duration_s": round(got, 2),
+        "duration_ok": abs(got - END) < 0.2 and 15 <= got <= 60,
+        "lufs": float(lufs[-1]) if lufs else None,
+    }
+    ok = checks["decode_errors"] == 0 and checks["size_ok"] and checks["duration_ok"]
+    # Instagram has ONE clickable link (the bio); caption and comment links don't click. So the booking link is shared
+    # by every reel, and per-reel attribution comes from Insights (profile activity, link taps) plus the booking date.
+    utm = f"{CALENDLY}?utm_source=instagram&utm_medium=reel&utm_campaign=ig-reels"
+    report = {"id": spec["id"], "pass": ok, "checks": checks, "free_mb_at_build": mb,
+              "timeline": {"scene_starts": [round(s, 3) for s in starts], "vo_seconds": [round(d, 3) for d in vo_dur],
+                           "shot_starts": sstart, "end": round(END, 3)},
+              "captions": len(caps), "bed": bool(use_bed), "file": str(final), "link": utm}
+    (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    post = [f"REEL {spec['id']}  ({checks['duration_s']} s)  -- post by hand on Instagram; nothing posts on its own",
+            f"Video: {final}", f"Cover: {out / 'cover.png'}", "", "Caption:", spec.get("caption", "").strip(), "",
+            f"Bio link (one for every reel; set it once): {utm}",
+            "Per-reel attribution: Insights > this reel > profile activity and link taps, plus the booking date.", "",
+            f"After posting: python os/auctus/inbound/inbound.py posted {spec['id']}",
+            f"At 72 h: add a row for {spec['id']} to os/auctus/content/reels-lab/results.csv"]
+    (out / "post.txt").write_text("\n".join(post) + "\n", encoding="utf-8")
+    print(json.dumps(checks))
+    print(f"{'PASS' if ok else 'FAIL'}  {final}")
+    if not ok:
+        raise SystemExit("build: output failed verification (see report.json)")
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("spec")
+    ap.add_argument("stages", nargs="*", default=[])
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--redo", default="")
+    ap.add_argument("--min-free-mb", type=int, default=1000)
+    a = ap.parse_args()
+    stages = a.stages or ["vo", "check", "frames", "build"]
+    bad = [s for s in stages if s not in ("vo", "check", "frames", "build", "validate")]
+    if bad:
+        raise SystemExit(f"unknown stage(s): {bad}")
+    spec, out = load(a.spec)
+    print(f"reel {spec['id']} -> {out}  ({free_mb()} MB free)")
+    for s in stages:
+        if s == "vo":
+            stage_vo(a.spec, spec, out, a.redo)
+        elif s == "check":
+            stage_check(spec, out, a.min_free_mb)
+        elif s == "frames":
+            stage_frames(spec, out, a.min_free_mb)
+        elif s == "build":
+            stage_build(spec, out, a.min_free_mb, a.force)
+
+
+if __name__ == "__main__":
+    main()

@@ -14,7 +14,7 @@ Kenneth, 2026-11-13: "I want the marketing agents to study, reverse engineer, te
 | Reverse-engineer | aston | `patterns.json`, the pattern library (merged, never wiped), and `runs/<date>/patterns-update.md` |
 | Create | aston | `runs/<date>/reels/<id>.md` (script, VO, shot list, caption, claim sheet) and `render-queue.json` |
 | QA | rolls, then one fix round | `runs/<date>/qa.md`. Anything that fails twice is held. |
-| Render | TORQUE, deterministic (not an agent) | 9:16 MP4 per passing reel. See "Not built yet" below. |
+| Render | TORQUE, deterministic (not an agent): `py -3.14 bin/auctus/reels/reel.py specs/<id>.json` | `renders/<id>/reel.mp4` plus cover, sheet and `post.txt`. Tool and spec format: `bin/auctus/reels/README.md` |
 | Post | **Kenneth, by hand** | Run `python os/auctus/inbound/inbound.py posted <reel-id>` after posting |
 | Learn | aston (`args: { mode: 'learn' }`) | Updated pattern scores and `learn-<date>.md` with the next batch |
 
@@ -41,7 +41,8 @@ Modes:
   - Nothing reads like AI.
   - Faceless by default; Kenneth on camera is his call.
 - **CTA.**
-  - The free 20-minute call, with the link in bio or the first comment and `utm_source=instagram&utm_medium=reel&utm_campaign=<reel-id>`.
+  - The free 20-minute call, "link's in the bio". The bio is the only clickable link on Instagram (caption and comment links don't click).
+  - One bio link for every reel: `utm_source=instagram&utm_medium=reel&utm_campaign=ig-reels`. Per-reel attribution comes from Insights (profile activity, link taps) and the booking date.
   - No pricing in reels.
   - Call hours, if said: weekday afternoons and Saturdays.
 
@@ -67,15 +68,36 @@ This also answers the open question from TORQUE's 11-08 Instagram board: does In
 
 **Kill check:** 2026-12-18
 
+## Batch b0 (2026-11-13, rendered, not posted)
+
+Kenneth, 11-13: "turn scripts into reels". The lab hadn't run yet, so b0 is cut from the one script that was already claim-checked: the 11-12 product video (`os/auctus/content/saas-video/2026-11-12-script.md`). It went into three vertical reels, one per product.
+
+b0 is the **baseline**. Each reel is a different product, so b0 is not a controlled test. The first lab batch tests hooks against it.
+
+| Reel | Length | Hook (first 1.5 s) | Target metric |
+|---|---|---|---|
+| `b0-keel-cant-send` | 38.5 s | "This assistant can't send a single email. That's the whole point." | 3-second holds |
+| `b0-lead-engine-blank` | 22.0 s | "This lead list hides the phone number. On purpose." | profile visits |
+| `b0-diagnostic-cycle` | 30.2 s | "How long does a deal really take at your firm? Your CRM already knows." | average watch time |
+
+- **Checks.** All three pass: 0 decode errors, 1080x1920, -14 LUFS.
+- **Voice.** Every voice line passed the on-box speech check. Four takes were re-voiced first: "Free" was heard as "Three", "Keel's" as "Keys", "drafted" as "draft it", and "A new office, an acquisition" as "The new office and acquisition".
+- **Files.** Specs are in `specs/` and renders in `renders/<id>/`. Each render has a `post.txt` with the caption.
+
+**Before posting:** the bio link must reach the free-call Calendly event. On 10-23 the IG bio pointed to a Linktree whose Calendly tile was a deleted event.
+
 ## Not built yet (honest list)
 
-- **The 9:16 renderer.** The agents produce scripts, shot lists and a render queue, not MP4s. Yesterday's 16:9 product video was assembled with one-off ffmpeg scripts that weren't saved anywhere reusable. Next build: a deterministic 9:16 assembler under `bin/auctus/reels/`, using the house host voice (ai-baby-reels TTS vendor), burned-in captions and real-UI frames. It needs the box mostly idle; Remotion needs more RAM than ffmpeg.
 - **The Instagram connector token.** Until it's set, results come in by hand through `results.csv`.
 - **Which Instagram account.** Kenneth's founder account or a new Auctus account. That's Kenneth's call.
+- **New screens.** Keel's phone screens are 390 px at 1x and are upscaled about 2.3 times (legible, slightly soft). A 3x capture from a Keel run would be sharper. Capture needs the app running, so it's ANVIL's to schedule.
 
 ## Files
 
 - `patterns.json`: the pattern library. It starts empty, and the first `full` run fills it.
 - `assets.md`: the only visuals reels may use.
+- `screens/`: copies of those screens that reels render from (Keel phone screens, lead-engine captures, the two report pages).
+- `specs/<id>.json`: one render spec per reel. The create step writes them, and `reel.py ... validate` checks them.
+- `renders/<id>/`: the built reel, cover, sheet, `post.txt` and `report.json`. Gitignored; rebuild it from the spec.
 - `results.csv`: the 72-hour numbers per posted reel, which Kenneth fills.
 - `runs/<date>/`: each run's study, update, reel scripts, render queue and QA.

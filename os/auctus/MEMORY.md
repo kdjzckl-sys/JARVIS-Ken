@@ -240,10 +240,20 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Front door: os/auctus/content/reels-lab/README.md, with assets.md (real-UI only), patterns.json (empty) and results.csv (Kenneth fills at 72 h).
   - Kill condition: 12 reels -> 0 calls and <20 profile visits, so stop. Kill check 2026-12-18.
   - GAPS:
-    - No reusable 9:16 renderer (the 11-12 video's ffmpeg scripts died with that scratchpad). Next build is bin/auctus/reels/.
+    - (CLOSED 11-13) Renderer built: bin/auctus/reels/reel.py, see the bullet below.
     - The Instagram MCP has no INSTAGRAM_ACCESS_TOKEN (whoami errored 11-13).
     - The IG account is Kenneth's call.
   - Run needs Kenneth's go plus >=1.5 GB free.
+- 2026-11-13: KENNETH: "turn scripts into reels". BUILT bin/auctus/reels/ (reel.py + vo.mjs + asr.py + README with the spec format).
+  - Stages: vo -> check -> frames -> build; ffmpeg, NOT Remotion. A render took about 1 min at 2.2 GB free. Output goes to reels-lab/renders/<id>/ (gitignored).
+  - Rendered batch b0 from the 11-12 claim-checked script (keel 38.5 s, lead 22.0 s, diag 30.2 s). All pass: 0 decode errors, 1080x1920, -14 LUFS. NOT posted.
+  - The workflow create step now writes specs to reels-lab/specs/<id>.json and validates them; TORQUE renders.
+  - The speech checker is in the jarvis-voice venv. faster-whisper is NOT in py -3.14 or the uv cache; the base.en model is cached in HF.
+    - Critical-word gate caught: "Free" heard as "Three", "Keel's" as "Keys". 4 of 13 takes were re-voiced before all passed.
+  - The 11-12 build scripts were NOT lost: they're in session scratchpad 287725ca. Approved s3/s4 clips are copied to renders/_vo-library/.
+  - Instagram has ONE clickable link (the bio). Per-reel UTMs are impossible, so the shared bio link uses utm_campaign=ig-reels and per-reel attribution comes from Insights.
+  - Open: the IG bio Linktree's Calendly tile was a deleted event on 10-23; it must be fixed before posting.
+  - Lead-record screen trap: its event timeline says "phone verified 89%" while the field says "unverified". Never crop the timeline in.
 - 2026-11-12: TLC Loans (Trinity Lending, NMLS 2762052, Wayne NJ, John Fornino) stack read from outside: ARIVE = LOS+POS+PPE (Apply Now -> tlc-loans.my1003app.com, ~6 originator seats), Vendasta forms (forms-prod.apigateway.co) via agency SocialJack, M365 email. ARIVE Zapier (Pro+) exposes New Lead / New Loan / Loan Status Updated. Teardown: os/auctus/2026-11-12-tlc-loans-teardown.md.
 - 2026-11-12: my1003app.com subdomain = ARIVE borrower app (bundle carries ARIVE ToS + support@arive.com). apigateway.co + "AG-" namespace = Vendasta. Use both as LOS/CRM fingerprints on future mortgage prospects.
 - 2026-11-12: TLC's "Keith" on the main line = Keith Corsi, VP / Head of Loan Operations (ex-HQM): a second buyer, not a gatekeeper. hqmloans.com resolves but does not respond (11-12). deals.json carries 3 rows for Fornino (tlc-loans wrong domain, TLC row, dead HQM row); unmerged.

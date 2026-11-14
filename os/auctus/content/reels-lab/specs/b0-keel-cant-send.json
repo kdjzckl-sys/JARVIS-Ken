@@ -1,0 +1,69 @@
+{
+  "id": "b0-keel-cant-send",
+  "batch": "b0",
+  "pattern": "baseline: product demo, curiosity hook",
+  "hypothesis": "An assistant that is unable to send is a stronger stop for an owner than a feature list.",
+  "metric": "3-second holds per 1k reach",
+  "source_script": "os/auctus/content/saas-video/2026-11-12-script.md (scenes 2-4, claim-checked 11-12)",
+  "voice": "host",
+  "bed": true,
+  "kicker": "Keel",
+  "chip": "Real screen · demo account · sends simulated",
+  "scenes": [
+    {
+      "vo": "This assistant can't send a single email. That's the whole point.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 0, 390, 299],
+          "headline": "It can't send a single email." }
+      ]
+    },
+    {
+      "vo": "It's called Keel. It reads your mail and your calendar, and every morning it hands you what actually needs you. Already drafted.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 186, 390, 299],
+          "headline": "It drafts what needs you." }
+      ]
+    },
+    {
+      "vo": "A reply someone's waited six days on. An invoice nobody's answered in twelve. A meeting that hits your dentist appointment, with the next open slot already picked.",
+      "vo_file": "os/auctus/content/reels-lab/renders/_vo-library/2026-11-12-s3.mp3",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/09-card-reply.png", "crop": [0, 92, 390, 299],
+          "headline": "Replies you owe." },
+        { "src": "os/auctus/content/reels-lab/screens/keel/08-card-nudge.png", "crop": [0, 88, 390, 299],
+          "headline": "Invoices nobody answered.", "at": "An invoice" },
+        { "src": "os/auctus/content/reels-lab/screens/keel/07-card-calendar-move.png", "crop": [0, 0, 390, 299],
+          "headline": "Calendar clashes, caught.", "at": "A meeting" }
+      ]
+    },
+    {
+      "vo": "You approve, hold, or kill each one. Nothing goes out on its own. Keel's Google access is read-only, so you press send. And every week, you get a receipt.",
+      "vo_file": "os/auctus/content/reels-lab/renders/_vo-library/2026-11-12-s4.mp3",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 534, 390, 299],
+          "headline": "You approve, hold, or kill." },
+        { "src": "os/auctus/content/reels-lab/screens/keel/26-receipt.png", "crop": [0, 470, 390, 299],
+          "headline": "Read-only. You press send.", "at": "Keel's Google" },
+        { "src": "os/auctus/content/reels-lab/screens/keel/26-receipt.png", "crop": [0, 190, 390, 299],
+          "headline": "A receipt every week.", "at": "And every week" }
+      ]
+    },
+    {
+      "vo": "Want something like this running at your firm? Free twenty-minute call. Link's in the bio.",
+      "shots": [ { "card": "end" } ]
+    }
+  ],
+  "end": { "headline": "Want this at your firm?", "cta": "Free 20-minute call", "sub": "Link in bio" },
+  "caption": "An assistant that can't send a single email. That's the point.\n\nKeel reads your mail and calendar and drafts what needs you: the reply you owe, the invoice nobody answered, the meeting that clashes. You approve, hold, or kill each one. Its Google access is read-only, so you press send.\n\nReal screens, demo account. Free 20-minute call, link in bio.",
+  "claims": [
+    { "claim": "Keel can't send / nothing goes out on its own / read-only Google access, you press send",
+      "evidence": "Keel weekly receipt (26-receipt): \"Sent by Keel 0. Keel's Google access is read-only. It can't send.\" Queue copy: \"Nothing goes out until you approve it.\"" },
+    { "claim": "Reads mail and calendar, drafts what needs you",
+      "evidence": "Queue (03): \"Keel read your mail and calendar and drafted the 6 that need a yes from you.\"" },
+    { "claim": "Reply waited six days; invoice unanswered twelve days; dentist clash with the next open slot picked",
+      "evidence": "Cards 09, 08, 07 on the fixture account (demo data, described as shown, not presented as a result)." },
+    { "claim": "Approve, hold, or kill", "evidence": "Card action bar (03): Kill, Hold, Approve." },
+    { "claim": "Weekly receipt", "evidence": "26-receipt: \"Your week with Keel\"." },
+    { "claim": "Free 20-minute call", "evidence": "Calendly event free-20-minute-call (live 11-12)." }
+  ]
+}

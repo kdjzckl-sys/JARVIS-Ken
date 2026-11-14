@@ -1,0 +1,3 @@
+# Rendered reels, VO and frames are rebuilt by bin/auctus/reels/reel.py. Binaries stay out of git.
+*
+!.gitignore

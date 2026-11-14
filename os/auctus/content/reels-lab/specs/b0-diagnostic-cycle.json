@@ -1,0 +1,59 @@
+{
+  "id": "b0-diagnostic-cycle",
+  "batch": "b0",
+  "pattern": "baseline: product demo, question hook",
+  "hypothesis": "A question the owner can't answer about their own firm holds attention better than a product name.",
+  "metric": "average watch time",
+  "source_script": "os/auctus/content/saas-video/2026-11-12-script.md (scene 6, claim-checked 11-12)",
+  "voice": "host",
+  "bed": true,
+  "kicker": "Diagnostics",
+  "chip": "Real report · synthetic data",
+  "scenes": [
+    {
+      "vo": "How long does a deal really take at your firm? Your CRM already knows.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "Cycle Diagnostic",
+          "headline": "Your CRM already knows." }
+      ]
+    },
+    {
+      "vo": "Send us your CRM export, and we'll show how long a deal really takes, stage by stage, and which days your own best deals prove you can cut.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "1. What your cycle actually is",
+          "headline": "How long a deal really takes." },
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "2. Where the days sit", "w": 480,
+          "headline": "Stage by stage.", "at": "stage by stage" },
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "Removable is the gap",
+          "headline": "The days you can cut.", "at": "which days" }
+      ]
+    },
+    {
+      "vo": "Or send your debt schedule, and we'll price what each Fed move costs you. No forecast. Just exposure.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/rates.html", "anchor": "Rate Exposure Diagnostic",
+          "headline": "What each Fed move costs you." },
+        { "src": "os/auctus/content/reels-lab/screens/reports/rates.html", "anchor": "2. What each outcome costs you",
+          "headline": "Every outcome, priced.", "at": "and we'll price" },
+        { "src": "os/auctus/content/reels-lab/screens/reports/rates.html", "anchor": "4. What we do not claim",
+          "headline": "No forecast. Just exposure.", "at": "No forecast" }
+      ]
+    },
+    {
+      "vo": "Both run on your own numbers. Free twenty-minute call. Link's in the bio.",
+      "shots": [ { "card": "end" } ]
+    }
+  ],
+  "end": { "headline": "Run it on your own numbers.", "cta": "Free 20-minute call", "sub": "Link in bio" },
+  "caption": "How long does a deal really take at your firm? Your CRM already knows.\n\nSend your CRM export and we'll show the days per stage, and which ones your own best deals prove you can cut. Send your debt schedule and we'll price what each Fed move costs you. No forecast, just exposure.\n\nReal report output, synthetic data. Free 20-minute call, link in bio.",
+  "claims": [
+    { "claim": "From a CRM export: how long a deal takes, stage by stage",
+      "evidence": "Tempo report (os/auctus/gaas/clients/demo-brokerage/report-client.md): \"2. Where the days sit\" table, median per stage." },
+    { "claim": "Which days your own best deals prove you can cut",
+      "evidence": "Tempo report: \"Removable is the gap between your median and your own best quartile at that same stage.\"" },
+    { "claim": "From a debt schedule: what each Fed move costs; no forecast",
+      "evidence": "Rate Exposure report (os/auctus/rates/clients/rehearsal/report-client.md): \"2. What each outcome costs you\" and \"We are not selling you a Fed forecast.\"" },
+    { "claim": "Synthetic data on screen", "evidence": "Both reports carry their own SYNTHETIC banner; the first shot of each keeps it in frame; the chip says synthetic on every shot." },
+    { "claim": "Free 20-minute call", "evidence": "Calendly event free-20-minute-call (live 11-12)." }
+  ]
+}

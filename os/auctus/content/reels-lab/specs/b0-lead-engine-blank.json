@@ -1,0 +1,49 @@
+{
+  "id": "b0-lead-engine-blank",
+  "batch": "b0",
+  "pattern": "baseline: product demo, curiosity hook",
+  "hypothesis": "A list that refuses to guess earns more trust from an owner who has bought bad lists than a list that brags about volume.",
+  "metric": "profile visits per 1k reach",
+  "source_script": "os/auctus/content/saas-video/2026-11-12-script.md (scene 5, claim-checked 11-12)",
+  "voice": "host",
+  "bed": true,
+  "kicker": "Lead engine",
+  "chip": "Real screen · seeded demo data",
+  "scenes": [
+    {
+      "vo": "This lead list hides the phone number. On purpose.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/leadgen/leads-table.png", "crop": [700, 440, 470, 336],
+          "headline": "No number. On purpose." }
+      ]
+    },
+    {
+      "vo": "If it can't source a number or a decision-maker, it won't show you one. No source, no number.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/leadgen/lead-record.png", "crop": [367, 215, 420, 300],
+          "headline": "No source, no number." }
+      ]
+    },
+    {
+      "vo": "And we only call a company with a dated reason to talk. A new office, an acquisition, an ops hire.",
+      "shots": [
+        { "card": "text", "kicker": "Who we call", "chip": "",
+          "headline": "Only a dated reason to talk.",
+          "lines": ["A new office", "An acquisition", "An ops hire"] }
+      ]
+    },
+    {
+      "vo": "Want a pipeline built that way? Free twenty-minute call. Link's in the bio.",
+      "shots": [ { "card": "end" } ]
+    }
+  ],
+  "end": { "headline": "Want a pipeline built that way?", "cta": "Free 20-minute call", "sub": "Link in bio" },
+  "caption": "A lead list that hides the phone number, on purpose.\n\nIf we can't source a number or a decision-maker, the engine doesn't show one. And we only call a company with a dated reason to talk: a new office, an acquisition, an ops hire.\n\nReal screens, seeded demo data. Free 20-minute call, link in bio.",
+  "claims": [
+    { "claim": "Won't show a phone number or decision-maker it can't source",
+      "evidence": "Lead-gen app: phone and email render \"unverified\" without a published source; the lead record reads \"LinkedIn: withheld (owner not verified)\" (lib/leads/csv.ts withheld_reason gate). Same rule in the live engine: bin/enrich/record_email.py refuses a write without --source." },
+    { "claim": "We only call a company with a dated reason to talk (new office, acquisition, ops hire)",
+      "evidence": "Kenneth's 11-12 strong-signal rule, os/auctus/2026-11-12-upmarket-10mm-segment.md." },
+    { "claim": "Free 20-minute call", "evidence": "Calendly event free-20-minute-call (live 11-12)." }
+  ]
+}

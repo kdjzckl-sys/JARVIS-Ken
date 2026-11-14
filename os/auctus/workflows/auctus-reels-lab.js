@@ -6,7 +6,7 @@
  *
  * Loop:  STUDY (what makes SaaS / B2B reels pull) -> REVERSE-ENGINEER (pattern library)
  *        -> CREATE (Auctus reel scripts + shot lists on the best patterns) -> QA (claims, voice, rules)
- *        ... Kenneth renders/approves, posts by hand, fills results.csv ...
+ *        ... TORQUE renders the passing specs (bin/auctus/reels/reel.py); Kenneth approves, posts by hand, fills results.csv ...
  *        -> LEARN (score each pattern on real results, pick the next champion/challengers)
  *
  * Front door + rules: os/auctus/content/reels-lab/README.md. Every file this writes is under that folder.
@@ -116,10 +116,14 @@ if (mode === 'full' || mode === 'create') {
     `Each reel: id (${day}-<slug>), pattern id, the hypothesis it tests and the one metric it targets, 9:16 at 15-45 s, ` +
     `a hook that lands in the first 1.5 s, a spoken voiceover written the way people talk (house "host" voice, AI, no face), ` +
     `a shot list that uses ONLY the real screens listed in ${LAB}/assets.md (name the exact file or capture for each shot), burned-in captions, ` +
-    `the caption (short, plain, no hashtag walls, at most 3 hashtags), and the CTA: the free 20-minute call, link in bio / first comment, ` +
-    `with UTM utm_source=instagram&utm_medium=reel&utm_campaign=<reel id> on https://calendly.com/kenneth-lionel73/free-20-minute-call. ` +
+    `the caption (short, plain, no hashtag walls, at most 3 hashtags), and the CTA: the free 20-minute call, "link's in the bio" ` +
+    `(the bio is the only clickable link on Instagram; it is shared by every reel with utm_campaign=ig-reels, so per-reel attribution comes from Insights). ` +
     `Call hours if mentioned: weekday afternoons and Saturdays. No pricing in reels. Every spoken or on-screen claim needs a source line in a claim sheet. ` +
-    `Write one file per reel to ${RUN}/reels/<id>.md and a render queue ${RUN}/render-queue.json (id, length, shots with source files, VO text, captions). ${RULES}`,
+    `Write one file per reel to ${RUN}/reels/<id>.md (script, hypothesis, claim sheet) AND a render spec ${LAB}/specs/<id>.json in the exact ` +
+    `format of bin/auctus/reels/README.md (scenes with vo text; shots with a real src from ${LAB}/screens/ plus a crop or a report anchor; ` +
+    `headlines of 7 words or fewer; an end card; caption; claims). Validate every spec with ` +
+    `"py -3.14 bin/auctus/reels/reel.py ${LAB}/specs/<id>.json validate" and fix every ERROR. Do NOT run the vo, check, frames or build stages: ` +
+    `TORQUE renders. List the spec paths in ${RUN}/render-queue.json. ${RULES}`,
     { label: 'create:scripts', phase: 'Create', agentType: 'aston', schema: OUT });
   log(`created: ${made && made.summary}`);
 
@@ -127,19 +131,19 @@ if (mode === 'full' || mode === 'create') {
   phase('QA');
   const qaPrompt = (extra) =>
     `QA the reel scripts in ${RUN}/reels/. Check each one against: (1) every claim and number has a real source and nothing is invented; ` +
-    `(2) every shot names a real file from ${LAB}/assets.md, with no invented UI; (3) the voiceover sounds like a person talking and nothing reads like AI ` +
+    `(2) every shot names a real file from ${LAB}/assets.md, with no invented UI, and its spec in ${LAB}/specs/ passes the validate command;(3) the voiceover sounds like a person talking and nothing reads like AI ` +
     `(run python bin/outbound/human_voice.py on the caption text if useful); (4) the hook lands in the first 1.5 s; (5) the CTA and UTM are right and there is no pricing; ` +
     `(6) it would make the owner of a small professional firm stop scrolling, judged as that owner, not as a marketer. ` +
     `Write ${RUN}/qa.md with pass/fail per reel and the exact fix for each fail. ${extra} ${RULES}`;
   let qa = await agent(qaPrompt(''), { label: 'qa:round1', phase: 'QA', agentType: 'rolls', schema: QA });
   if (qa && qa.fail && qa.fail.length) {
-    await agent(`Apply these QA fixes to the reel files in ${RUN}/reels/ and update ${RUN}/render-queue.json to match: ` +
+    await agent(`Apply these QA fixes to the reel files in ${RUN}/reels/ and to the matching specs in ${LAB}/specs/ (re-validate them): ` +
       JSON.stringify(qa.fail) + ` ${RULES}`, { label: 'create:fixes', phase: 'QA', agentType: 'aston', schema: OUT });
     qa = await agent(qaPrompt('This is the second and final round; anything still failing is HELD, not shipped.'),
       { label: 'qa:round2', phase: 'QA', agentType: 'rolls', schema: QA });
   }
   log(`QA: pass ${qa ? qa.pass.length : 0}, held ${qa ? qa.fail.length : 0}`);
-  return { run: RUN, pass: qa ? qa.pass : [], held: qa ? qa.fail : [], next: 'render the passing reels, Kenneth approves and posts by hand, then fill results.csv' };
+  return { run: RUN, pass: qa ? qa.pass : [], held: qa ? qa.fail : [], next: 'TORQUE renders each passing spec: py -3.14 bin/auctus/reels/reel.py <spec>. Kenneth approves and posts by hand, then fills results.csv' };
 }
 
 if (mode === 'learn') {

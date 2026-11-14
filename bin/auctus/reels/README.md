@@ -1,0 +1,109 @@
+# bin/auctus/reels: reel spec in, Instagram Reel out
+
+Built by TORQUE on 2026-11-13. Kenneth asked to "turn scripts into reels".
+
+This is the renderer behind the Reels Lab (`os/auctus/content/reels-lab/`). A reel spec (JSON) goes in. A 1080x1920 MP4 comes out, with:
+- real product screens
+- the house "host" AI voice in talk style
+- captions timed to the actual speech
+- a quiet bed
+- loudness at about -14 LUFS
+
+It's deterministic. The only model call is the TTS voice: Gemini free tier through the ai-baby-reels vendor, imported read-only.
+
+**Nothing here posts.** Every reel is posted by Kenneth, by hand.
+
+```
+py -3.14 bin/auctus/reels/reel.py <spec.json>                  # vo -> check -> frames -> build
+py -3.14 bin/auctus/reels/reel.py <spec.json> validate         # spec errors only, renders nothing
+py -3.14 bin/auctus/reels/reel.py <spec.json> vo check --redo 2   # re-voice scene 2 and re-check
+py -3.14 bin/auctus/reels/reel.py <spec.json> frames build     # after a crop or headline change
+```
+
+Output goes to `os/auctus/content/reels-lab/renders/<id>/`, which is gitignored and rebuilt from the spec:
+
+| File | What it is |
+|---|---|
+| `reel.mp4` | The video |
+| `cover.png` | The first frame, which is the hook |
+| `sheet.png` | Every shot, for review |
+| `post.txt` | Caption, bio link and the after-posting steps |
+| `report.json` | Timeline, checks and loudness |
+| `check.json` | Script vs what the voice actually said |
+
+## Stages
+
+| Stage | What it does | Gate |
+|---|---|---|
+| `vo` | `vo.mjs` voices each scene. A scene is re-voiced only when its text changes, or when it's named in `--redo`. `vo_file` reuses an approved clip; if that file is missing, the scene is voiced from the text. | Exits non-zero if any scene fails |
+| `check` | `asr.py` (faster-whisper base.en, on-box, run in the jarvis-voice venv) transcribes every clip. Each clip is compared with the script. | Fails if: match is under 0.88; the clip runs 25% long (the "read twice" defect); or a critical word goes missing. Critical words: free, Keel, Auctus, not, never, can't, won't, don't, only, no, nothing. On 11-13 it caught "Free" heard as "Three". |
+| `frames` | Playwright composes one 1080x1920 PNG per shot from the source screen. PNG sources are cropped and Lanczos-scaled. HTML report pages are rendered at phone width (430 px, DPR 2.5) and cut at a text anchor. | RAM floor (default 1,000 MB free) |
+| `build` | ffmpeg makes one clip per shot with a 2% push (still on the end card), then 0.25 s crossfades, ASS captions, VO + bed, and loudnorm. Afterwards it verifies: full decode with 0 errors, 1080x1920, duration within 0.2 s of the timeline and 15-60 s, and LUFS. | Refuses to build if the last check failed (`--force` overrides). RAM floor. |
+
+## Layout (1080x1920)
+
+Everything is placed for Instagram's overlays:
+- **y 300:** kicker (green, uppercase) and the disclosure chip
+- **y 356:** headline (Fraunces, up to 2 lines, auto-shrinks)
+- **y 560-1250:** the screen window (900 wide)
+- **y 1330:** caption
+
+Below about 1,450 is left empty, because Instagram puts the username, caption and audio label there. The right column above that (x 960 and up) is where the buttons sit.
+
+Palette: Ink #0D0D0B, Paper #ECE7DA, Signal Green #16B36A. These are the same as the 11-12 product video.
+
+## Spec format
+
+```json
+{
+  "id": "b0-keel-cant-send",
+  "batch": "b0",
+  "pattern": "pattern id from patterns.json",
+  "hypothesis": "what this reel tests",
+  "metric": "the one metric it targets",
+  "voice": "host",
+  "bed": true,
+  "motion": "push",
+  "kicker": "Keel",
+  "chip": "Real screen · demo account · sends simulated",
+  "scenes": [
+    {
+      "vo": "What the voice says in this scene. Write it the way people talk.",
+      "vo_file": "optional: an approved mp3 to reuse",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 0, 390, 299],
+          "headline": "7 words or fewer" },
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "2. Where the days sit",
+          "w": 480, "headline": "Stage by stage.", "at": "stage by stage" },
+        { "card": "text", "headline": "...", "lines": ["A new office", "An acquisition"] }
+      ]
+    },
+    { "vo": "Close line. Free twenty-minute call. Link's in the bio.", "shots": [ { "card": "end" } ] }
+  ],
+  "end": { "headline": "Want this at your firm?", "cta": "Free 20-minute call", "sub": "Link in bio" },
+  "caption": "The Instagram caption.",
+  "claims": [ { "claim": "every spoken or on-screen claim", "evidence": "where the screen or a file proves it" } ]
+}
+```
+
+### Shot rules
+
+- **Shot timing.**
+  - A scene's first shot starts with the scene.
+  - A later shot starts on its `at` phrase, which must appear in that scene's `vo`. It's timed from the transcript, not guessed.
+- **PNG source.** `crop` is `[x, y, w, h]` in source pixels. Width scales to 900, and height is capped at 690. For a 390-wide phone screen, keep `h` at 299 or less.
+- **HTML source (a report page).**
+  - `anchor`: the window starts at the element that contains this text. Or give `y` in CSS px.
+  - Optional: `vw` (default 430), `dpr` (2.5), `x`, `w`, `h` and `pad`.
+- **Cards.**
+  - `"card": "text"` is a typographic card (kicker, headline and 2-4 lines). Use it sparingly, only for a rule or list that no screen shows.
+  - `"card": "end"` is the CTA card built from `end`.
+- **Disclosure.** `kicker` and `chip` can be set per shot (an empty string hides them). The chip is the demo/synthetic disclosure, so keep it on every product shot.
+
+### Content rules (the lab's, enforced by QA and not by code)
+
+- Real screens only, from `os/auctus/content/reels-lab/screens/` (see `assets.md`).
+- No invented numbers. Demo numbers can be shown, but never presented as a result.
+- No pricing.
+- The CTA is the free 20-minute call. "Link's in the bio" is the only clickable link on Instagram.
+- The bio link is shared by every reel: `utm_campaign=ig-reels`.
