@@ -39,6 +39,27 @@ def et_now():
     return u + dt.timedelta(hours=off), off
 
 
+# Weekend norms by kind of business, used ONLY when a lead has no posted hours. Labelled "likely-open (industry norm,
+# unverified)" and ranked below every verified open lead. Weekdays need no norm: hours-unknown leads keep stage order.
+WEEKEND_LIKELY = {   # whole-word matches only ("spa" must not match "space"); no bare "broker" (mortgage/insurance shut Sat)
+    "sat": [r"real estate", r"realty", r"realtors?", r"real estate brokerage", r"homes", r"properties", r"property management",
+            r"car wash", r"auto (?:body|repair|group|sales)", r"dealership", r"restaurant", r"salon", r"spa",
+            r"fitness", r"gym", r"veterinary", r"pet care", r"emergency", r"urgent care", r"dental", r"landscaping",
+            r"movers?", r"moving", r"self storage"],
+    "sun": [r"real estate", r"realty", r"realtors?", r"homes", r"car wash", r"restaurant", r"emergency", r"urgent care",
+            r"veterinary"],
+}
+_RX = {day: [(k, re.compile(r"\b" + k + r"\b", re.I)) for k in kws] for day, kws in WEEKEND_LIKELY.items()}
+
+
+def likely_open(d, day):
+    rxs = _RX.get(day)
+    if not rxs:
+        return None
+    blob = " ".join(str(d.get(k) or "") for k in ("title", "subtitle", "source")).replace("-", " ")
+    return next((k.replace("?", "").replace(r"(?:", "(") for k, rx in rxs if rx.search(blob)), None)
+
+
 def phone_of(d):
     ch = d.get("channels") or {}
     p = ch.get("phone") if isinstance(ch, dict) else None
@@ -71,11 +92,13 @@ def main():
             elif later:
                 group, key, status = 2, min(later), "opens-later"
             else:
-                group, key, status = 4, "", "closed-for-today"     # hours today already over
+                group, key, status = 5, "", "closed-for-today"     # hours today already over
         elif spans == []:
-            group, key, status = 4, "", "closed-today"
+            group, key, status = 5, "", "closed-today"
+        elif likely_open(d, day):
+            group, key, status = 3, "", "likely-open (industry norm, unverified: " + likely_open(d, day) + ")"
         else:
-            group, key, status = 3, "", "unknown"
+            group, key, status = 4, "", "unknown"
         rows.append({
             "id": d["id"], "title": d.get("title"), "stage": d.get("stage"), "phone": phone_of(d),
             "status": status, "hours_today": ", ".join(f"{o}-{c}" for o, c in spans) if spans else None,

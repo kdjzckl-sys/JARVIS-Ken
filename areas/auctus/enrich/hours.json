@@ -1,0 +1,110 @@
+{
+ "bond-new-york": {
+  "site": "https://bondnewyork.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "core-real-estate": {
+  "site": "https://corenyc.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "the-modlin-group": {
+  "site": "https://modlingroup.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "kleier-residential": {
+  "site": "https://kleiers.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.kleiers.com/",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "leslie-j-garfield-co": {
+  "site": "https://lesliegarfield.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "real-new-york": {
+  "site": "https://realnyproperties.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "mns-real-estate": {
+  "site": "https://mns.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "platinum-forbes-global-properties": {
+  "site": "https://platinumpropertiesnyc.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "bohemia-realty-group": {
+  "site": "https://bohemiarealtygroup.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "level-group": {
+  "site": "https://levelgroup.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "sloane-square-nyc": {
+  "site": "https://sloanesquarenyc.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "mirador-real-estate": {
+  "site": "https://miradorny.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:34:50+00:00"
+ }
+}
