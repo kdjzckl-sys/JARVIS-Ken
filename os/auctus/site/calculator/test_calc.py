@@ -1,7 +1,8 @@
 """Browser test for the site patch: serves a temp copy of the site with index.proposed.html, then checks
 the calculator math against hand-computed values, the a1 booking prefill, console errors, and takes screenshots.
 
-  py -3.14 os/auctus/site/calculator/test_calc.py <scratch_dir>
+  py -3.14 os/auctus/site/calculator/test_calc.py <scratch_dir>                      # local copy + proposed page
+  py -3.14 os/auctus/site/calculator/test_calc.py <scratch_dir> https://auctussystemsops.com/   # the live site
 """
 import http.server
 import shutil
@@ -17,11 +18,8 @@ from playwright.sync_api import sync_playwright
 SITE = Path("C:/Users/lionelke/Downloads/Auctus Website New")
 HERE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1])
-ROOT = OUT / "site"
-if ROOT.exists():
-    shutil.rmtree(ROOT)
-shutil.copytree(SITE, ROOT, ignore=shutil.ignore_patterns(".git", "*.pdf"))
-shutil.copyfile(HERE.parent / "index.proposed.html", ROOT / "index.html")
+OUT.mkdir(parents=True, exist_ok=True)
+PROD = sys.argv[2] if len(sys.argv) > 2 else None
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -29,10 +27,18 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-srv = socketserver.TCPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
-port = srv.server_address[1]
-threading.Thread(target=srv.serve_forever, daemon=True).start()
-url = f"http://127.0.0.1:{port}/"
+srv = None
+if PROD:
+    url = PROD
+else:
+    ROOT = OUT / "site"
+    if ROOT.exists():
+        shutil.rmtree(ROOT)
+    shutil.copytree(SITE, ROOT, ignore=shutil.ignore_patterns(".git", "*.pdf"))
+    shutil.copyfile(HERE.parent / "index.proposed.html", ROOT / "index.html")
+    srv = socketserver.TCPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/"
 
 fails = []
 
@@ -96,6 +102,7 @@ with sync_playwright() as p:
     real = [e for e in errs if "calendly" not in e.lower() and "_vercel" not in e and "favicon" not in e.lower()]
     expect("console/page errors", real, [])
     b.close()
-srv.shutdown()
+if srv:
+    srv.shutdown()
 print("ALL PASS" if not fails else f"FAILED: {fails}")
 sys.exit(1 if fails else 0)

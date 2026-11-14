@@ -282,7 +282,10 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
     - PENDING: b0 MP4s need re-rendering for the new end card (frames build) once RAM clears.
     - IG and LinkedIn: copy is in the brief; Kenneth pastes it by hand.
   - Site: os/auctus/site/build_patch.py does the copy plus the #calculator section and fixes the stale hero "Fri & Sat". ANVIL committed it as a2c3cd2 on branch site/ai-consultancy-calc.
-    - NOT PUSHED: ANVIL needs Kenneth's own go in ANVIL's tab (relayed authority doesn't count for a public push).
+    - LIVE 2026-11-13 as 68eeeb1 (a2c3cd2 + ANVIL's FAQ JSON-LD fix), on Kenneth's own go in ANVIL's tab. The prod test (test_calc.py <scratch> https://auctussystemsops.com/) passes 16/16.
+    - Lesson: ANVIL won't push a public site on a brief quoting Kenneth; he has to say go in ANVIL's tab. Tell him that up front.
+    - Kenneth then asked ANVIL to generalize the calculator to ANY revenue leak and ANY repeat-work savings. ANVIL owns it in the site repo; the LIVE index.html is the source.
+      After ANVIL's push, sync os/auctus/site/calculator/section.html and update test_calc.py's expectations.
 - 2026-11-13: KENNETH: "add a revenue leak & time saving calucator for the website". os/auctus/site/calculator/section.html; the browser test test_calc.py passes 16/16.
   - Every figure is a visitor input; the formulas are shown. The Book button carries the numbers to Calendly in a1. 48 working weeks a year.
 - 2026-11-13: KENNETH asked for a "large workflow" that watches videos to learn eye-popping reels. Running as wf_9e908fbc-d45; reusable copy at os/auctus/workflows/auctus-reel-watch-lab.js.
