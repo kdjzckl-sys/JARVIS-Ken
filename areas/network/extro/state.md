@@ -1595,3 +1595,31 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `curtis-langdon.md`,
   `goals/network-outreach.md`, `areas/network/extro/state.md`.
+- 2026-11-14 (goal-run, 2nd invocation today) | sourced 2 / drafted 1 | slug: goal-run — Resumed the two
+  `li:` sourcing items the first 2026-11-14 goal-run entry explicitly deferred to "a dedicated sourcing
+  invocation" rather than rushing them under this session's RAM-floor advisory. Pulled both from
+  `connect/queue.json` (`li:derek-hafer`, `li:eric-timm`), cross-checked against their rows in
+  `areas/network/graph-gap.csv` for the public profile URL (five-field gate: name, firm, seat, why-them,
+  source URL — both clear). **Derek Hafer** (Bank of America, Global Head - Macro Credit & Systematic
+  Trading, 1st-degree since 04 Jan 2026, NEVER-MESSAGED) — tier `md` per the dirk-willer.md Global-Head
+  precedent; entering an MD despite the s-and-t lane's md-cap rule is logged with reasoning in-file
+  (this reconciles an existing connection, not a cold desk search that passed over a junior candidate).
+  Real desk-specific hook on file (macro/systematic trading maps directly to Kenneth's own FOMC
+  reaction-function model), so drafted a genuine first touch — leading with his seat, not with Kenneth's
+  model, per the standing joe-meyers.md actionability convention; machine-counted 324 chars / 53 words
+  (Python `len()`/`split()`), under the queue's own 60-word ceiling. Checked `next_touch` collisions
+  across `contacts/*.md` before picking the send date: 2026-11-23 carries 3 existing touches, none the
+  same firm or desk — set there, no les-00076 lookalike. Pre-send: NONE (model description is a stable
+  methodological fact, not a decaying number). **Eric Timm** (BlackRock, Municipal Bond PM, 1st-degree
+  since 28 Feb 2026, SENT-NO-REPLY 1 msg) — tier `""` (Portfolio Manager title, untierable per the
+  2026-09-17 backfill precedent, not guessed). Applied les-00099 directly: the real touch history (one
+  message already sent) means this is a re-engagement, not a first touch, so the queue's generic
+  `linkedin_note` label was overridden. **Deliberately not drafted** — `blocked_by:
+  re-engagement-not-first-touch`: `graph-gap.csv` records only the SENT-NO-REPLY state and message
+  count, never the text or date of that first message, so a safe re-engagement draft needs Kenneth's own
+  account of what he already said. No checklist box touched (none open, 12/12 — this closes out the
+  deferred sourcing item from this morning's entry, lane-growth sourcing being the goal's standing
+  mandate, not a one-time item). Nothing sent, queued, scheduled, or automated on any channel; no
+  LinkedIn action of any kind. Kernel attention/knowledge files untouched. Files written:
+  `derek-hafer.md`, `eric-timm.md`, `goals/network-outreach.md`, this file.
+<!-- draft-count: 1 -->
