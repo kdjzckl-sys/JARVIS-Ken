@@ -17,6 +17,7 @@ The cockpit (/pipeline board and /dial queue) reads this file to put open-today 
 import argparse
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -96,13 +97,14 @@ def main():
         elif spans == []:
             group, key, status = 5, "", "closed-today"
         elif likely_open(d, day):
-            group, key, status = 3, "", "likely-open (industry norm, unverified: " + likely_open(d, day) + ")"
+            group, key, status = 3, "", "likely-open"
         else:
             group, key, status = 4, "", "unknown"
         rows.append({
             "id": d["id"], "title": d.get("title"), "stage": d.get("stage"), "phone": phone_of(d),
             "status": status, "hours_today": ", ".join(f"{o}-{c}" for o, c in spans) if spans else None,
             "hours_source": h.get("source"), "confidence": h.get("confidence"),
+            "why": ("industry norm, unverified: " + likely_open(d, day)) if status == "likely-open" else None,
             "_k": (group, key, 0 if d.get("stage") != "sourced" else 1, i),
         })
     rows.sort(key=lambda r: r["_k"])

@@ -106,5 +106,412 @@
   "status": "no-hours",
   "note": "3 page(s) read, no posted hours",
   "checked_at": "2026-11-14T17:34:50+00:00"
+ },
+ "manhattan-boutique-real-estate": {
+  "site": "https://mbreny.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "exr": {
+  "site": "https://exrny.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "coleman-real-estate": {
+  "site": "https://colemanrealestate.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "olshan-realty": {
+  "site": "https://olshan.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "highline-residential": {
+  "site": "https://hlres.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "new-heights-realty": {
+  "site": "https://newheightsrealty.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "living-new-york": {
+  "site": "https://livingny.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "value-companies-inc": {
+  "site": "https://www.valuecompanies.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "top-vine-mortgage-services-llc": {
+  "site": "https://topvinemtg.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "brightwire-loans-llc": {
+  "site": "https://brightwireloans.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://brightwireloans.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mortgage-xpress-llc": {
+  "site": "https://mtgx.loan",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "sat": [
+    [
+     "10:00",
+     "14:00"
+    ]
+   ],
+   "sun": []
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.mtgxpress.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bms-apartment-management": {
+  "site": "https://bmsapartmentmanagement.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "resources-real-estate-llc": {
+  "site": "https://www.resourcesrealestate.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "brokers-3-realtors-inc": {
+  "site": "https://brokers3.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sun": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ]
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://brokers3.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hallmark-realtors": {
+  "site": "https://www.hallmarkrealtors.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "on-track-realty": {
+  "site": "https://www.ontrackrealty.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "fox-foxx-realty": {
+  "site": "https://foxandfoxxrealty.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "glen-kelly-real-estate-llc": {
+  "site": "https://www.glenkelly.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "defelice-realty-group-llc": {
+  "site": "https://defelicerealtygroup.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dwell-realty-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "action-title-research-llc": {
+  "site": "https://actiontitleresearch.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "coastal-title-agency-inc": {
+  "site": "https://coastaltitleagency.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "all-jersey-title-llc": {
+  "site": "https://alljerseytitle.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "gemini-abstract-llc": {
+  "site": "https://geminiabstractllc.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "oxford-title-services-inc": {
+  "site": "https://oxfordtitle.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "essex-abstracting-associates-llc": {
+  "site": "https://essexabstracting.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "atlantic-coast-abstract-company-inc": {
+  "site": "https://atlanticcoastabstract.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "08:00",
+     "16:00"
+    ]
+   ],
+   "tue": [
+    [
+     "08:00",
+     "16:00"
+    ]
+   ],
+   "wed": [
+    [
+     "08:00",
+     "16:00"
+    ]
+   ],
+   "thu": [
+    [
+     "08:00",
+     "16:00"
+    ]
+   ],
+   "fri": [
+    [
+     "08:00",
+     "16:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.atlanticcoastabstract.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "commonwealth-title-monmouth-agency-inc": {
+  "site": "https://commonwealthtitleagency.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "allied-title-llc": {
+  "site": "https://allied-title.com",
+  "status": "blocked",
+  "note": "robots.txt disallows",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kika-abstract-llc": {
+  "site": "https://kikaabstract.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "monarch-title-agency-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bond-street-mortgage-llc": {
+  "site": "https://bondstreetmtg.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "faze-one-funding-llc": {
+  "site": "https://fazeonefunding.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "block-financial-resources-llc": {
+  "site": "https://blocklending.com",
+  "status": "blocked",
+  "note": "robots.txt disallows",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hqm-loans-high-quality-mortgage": {
+  "site": "https://www.hqmloans.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rvn-management-llc": {
+  "site": "https://rvnmanagement.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "russo-real-estate": {
+  "site": "https://russorealestate.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "special-properties-brook-hollow-group-inc": {
+  "site": "https://www.specialproperties.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "allstate-title-agency-llc": {
+  "site": "https://allstatetitleagency.net",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "gem-abstracting-llc": {
+  "site": "https://gemabstracting.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "varnnin-services-inc": {
+  "site": "https://varnnininc.com",
+  "status": "error",
+  "note": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "elite-county-abstract-llc": {
+  "site": "https://eliteabstract.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
  }
 }
