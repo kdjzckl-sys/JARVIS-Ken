@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/ramp/b87e898f-8d8b-447d-b3d5-9073ccf7d109/ap
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/ramp-risk-strategy-intern.md
-generated: 2026-11-13
+generated: 2026-11-14
 review: pending
 reviewed_on: ""
 submitted: ""

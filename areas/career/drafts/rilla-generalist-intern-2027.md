@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/rilla/450c6d61-15d8-40b8-8f72-bfbe49935831
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/rilla-generalist-intern-2027.md
-generated: 2026-11-13
+generated: 2026-11-14
 review: pending
 reviewed_on: ""
 submitted: ""

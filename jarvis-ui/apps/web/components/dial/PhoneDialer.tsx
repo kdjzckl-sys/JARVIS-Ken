@@ -30,6 +30,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
 import { GK_OUTCOMES, DISPOSITIONS, type CallTarget } from "@/lib/dialer";
+import { OPEN_COLOR } from "@/lib/openToday.mjs";
 import { CONF_STYLE, confHint, shortFacts, longFacts } from "@/lib/dialFacts";
 import { useScripts } from "./useScript";
 import { HourCoach, useDialStats } from "./HourCoach";
@@ -568,6 +569,17 @@ export default function PhoneDialer() {
                       >
                         {lead.phoneConfidence}
                       </span>
+                      {lead.openToday?.b ? (
+                        <span
+                          className="truncate rounded px-1 py-px text-[10px]"
+                          style={{
+                            color: OPEN_COLOR[lead.openToday.s] ?? "#9ca3af",
+                            border: `1px ${lead.openToday.s === "likely-open" ? "dashed" : "solid"} currentColor`,
+                          }}
+                        >
+                          {lead.openToday.b}
+                        </span>
+                      ) : null}
                       {lead.attemptsLogged > 0 && (
                         <span className="text-[10px] text-slate-500">
                           {lead.attemptsLogged + 1}

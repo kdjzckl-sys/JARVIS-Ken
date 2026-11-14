@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
 import { DISPOSITIONS, GK_OUTCOMES, sessionRates, type CallTarget } from "@/lib/dialer";
+import { OPEN_COLOR } from "@/lib/openToday.mjs";
 import { CONF_STYLE, confHint, shortFacts, longFacts } from "@/lib/dialFacts";
 import { useScripts } from "./useScript";
 import { HourCoach, useDialStats } from "./HourCoach";
@@ -387,6 +388,17 @@ export function DialConsole() {
                 {current.phoneConfidence}
               </span>
               <span className="text-slate-500">{confHint(current.phoneConfidence)}</span>
+              {current.openToday?.b ? (
+                <span
+                  className="rounded-md px-2 py-1"
+                  style={{
+                    color: OPEN_COLOR[current.openToday.s] ?? "#9ca3af",
+                    border: `1px ${current.openToday.s === "likely-open" ? "dashed" : "solid"} currentColor`,
+                  }}
+                >
+                  {current.openToday.b}
+                </span>
+              ) : null}
             </div>
 
             {/* Facts come from lib/dialFacts so this grid and the phone's can

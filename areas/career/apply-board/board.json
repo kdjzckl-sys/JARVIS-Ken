@@ -1,127 +1,13 @@
 {
- "generated": "2026-11-13",
+ "generated": "2026-11-14",
  "dated": [
-  {
-   "slug": "dow-jones-b2b-sales-intern-s2027",
-   "employer": "Dow Jones & Company",
-   "role": "Summer 2027 Internship Program – B2B Sales Intern",
-   "closes": "2026-11-13",
-   "safe": "2026-11-12",
-   "days": 0,
-   "work_mode": "hybrid",
-   "pay": "paid",
-   "insight": false,
-   "score": 82,
-   "apply_url": "https://dowjones.wd1.myworkdayjobs.com/Dow_Jones_Career/job/NYC---1211-Ave-of-the-Americas/Summer-2027-Internship-Program---B2B-Sales-Intern_Job_Req_55863",
-   "time_to_submit": "~20 minutes",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - SALES.pdf",
-   "file": "areas/career/roles/dow-jones-b2b-sales-intern-s2027.md",
-   "blocks": [
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "You must be available to work full-time, in-office during this period"
-      }
-     ]
-    },
-    {
-     "title": "Resume bullets — all on the SALES PDF, in the read order a sales screener wants",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- Financial Services Representative – Life Insurance Pre-Licensing, Primerica (Aug 2026 – Present). Generates his own appointment flow at 100+ outbound contacts per week and runs 10–15 appointments per week, while completing state life insurance pre-licensing.\n- Business Development Intern – Outbound, WOW Brand (May – Aug 2026). Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+. Built the process behind 1,100+ individually researched outreach packets (an invite email plus a call script for each), replacing the generic-template motion the team ran by hand.\n- Founder, Auctus Systems & Ops (Jan 2026 – Present). Built the outbound engine end to end, producing 970+ verified NJ/NY targets and advancing 210+ into active outreach. Owns every stage of the sale: positioning, pricing, cold email sequences and call scripts, discovery calls, and proposals. Has carried self-sourced leads through to proposal.\n- Investment Banking Intern – Deal Sourcing, Acquisition Network (Oct 2025 – Mar 2026). Screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced 100+ to the pre-LOI stage."
-      }
-     ]
-    },
-    {
-     "title": "Cover letter — paste, or save as PDF and upload (283 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Before you paste: the third paragraph says Dow Jones publishes the Wall Street Journal and Barron's, which is public fact. The posting never says what Risk Sales sells, so the letter doesn't claim to know. If you've looked at the Risk & Compliance product pages, one line about what you saw there would strengthen it.\n\nDear Dow Jones Recruiting Team,\n\nMost of my week is outbound: finding the right person, earning the first conversation, and following up until something moves. I'm a Mathematical Finance sophomore at Seton Hall, and I'm applying for the Summer 2027 B2B Sales internship on the Risk Sales team (req 55863).\n\nSince August I've worked as a financial services representative at Primerica, where I generate my own appointment flow at 100+ outbound contacts a week and run 10–15 appointments. This past summer, as a business development intern at WOW Brand, I rebuilt guest acquisition from manual prospecting into a sourcing process and grew the verified pool of New York small-business owners from 61 to 1,100+. Every record had a named owner, a direct line and a reason to call.\n\nI also founded Auctus Systems & Ops, an AI implementation consultancy, and built its outbound engine myself, with 970+ verified NJ/NY targets and 210+ in active outreach. I own every stage of the sale after that, from pricing to proposal. Running it alongside Primerica and my seat as Co-Vice President of the Hall Street Fund, I'm used to managing several projects without someone setting my week.\n\nDow Jones would be a different sale from anything I've done. You publish the Wall Street Journal and Barron's, so the name is trusted before the call starts, and the job is turning that trust into a meeting. The posting puts interns right alongside your sales reps on live campaigns. That's what I want: to learn how a team selling to sophisticated buyers runs its pipeline, and to bring my own prospecting habits to it.\n\nI'm available full time and in office June 7 to August 13, 2027. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel"
-      }
-     ]
-    },
-    {
-     "title": "Short-answer bank — for the form's free-text boxes and the first phone screen",
-     "kind": "answers",
-     "items": [
-      {
-       "label": "Why Dow Jones / why this internship?",
-       "text": "Finding future opportunities is the part of this job I've practised most. I built a 970+ target pipeline from scratch for my own consultancy, and I generate my own appointment flow at Primerica. But Primerica sells to households, and my consultancy is a one-person sales team. I want to learn the B2B version of the sale inside an established sales organization, where campaigns are planned and the pipeline is reviewed by people who have run it for years."
-      },
-      {
-       "label": "Tell us about a time you handled rejection / sold something hard.",
-       "text": "At Primerica I make 100+ outbound contacts a week to run 10–15 appointments, so most of my week is people saying no or not picking up. When the ratio slips, I check the list before I touch the script. That habit comes from WOW Brand this summer, before Primerica: the team had been prospecting by hand with generic templates, and I built the process behind 1,100+ individually researched outreach packets, each an invite email plus a call script built on a sourced detail about that owner's business. Every call opens on something specific to that person, and I keep calling."
-      },
-      {
-       "label": "The posting asks for \"a high level of initiative and ability to work in a team.\" Give an example of each.",
-       "text": "Initiative: I founded Auctus Systems & Ops and built its outbound engine myself, from sourcing 970+ verified NJ/NY targets to running discovery calls and writing proposals. I run it alongside a Primerica role and an officer seat at the student-managed fund, without a manager setting my week. Team: as Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I interview incoming analysts alongside the Presidents, and I run the fund's pitch process, general meetings, speaker events, office visits and networking nights."
-      },
-      {
-       "label": "Previous relevant internship or part-time work",
-       "text": "(the posting's own requirement)\nBusiness Development Intern – Outbound, WOW Brand (May – Aug 2026); Financial Services Representative, Primerica (Aug 2026 – present); Investment Banking Intern – Deal Sourcing, Acquisition Network (Oct 2025 – Mar 2026)."
-      },
-      {
-       "label": "Walk me through how you'd prospect a new account.",
-       "text": "(phone screen)\nI start with the record rather than the pitch: a named decision-maker, a direct line, and one specific fact about their business. That rule is what took WOW Brand's pool from 61 to 1,100+ owners. Then comes one message built on that fact, plus a call script that opens with it. Then I count. At Primerica, 100+ contacts turn into 10–15 appointments a week, and that ratio tells me whether the list or the message is the problem."
-      }
-     ]
-    },
-    {
-     "title": "CV variant + ATS verdict",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "Attach: `Lionel, Kenneth Resume - SALES.pdf` from `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\` (`cv_variant: SALES`). Every bullet and number above is printed on that page.\nATS 2026-11-05: exit 0, hard checks PASS (SALES PDF vs the live 55863 text). Keyword coverage is 20.0% of the top 30 terms. That number is a report, not an instruction: add nothing that is not on the page."
-      }
-     ]
-    },
-    {
-     "title": "What's missing — you must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "Two gaps the reviewer found that only you can close. (a) The posting asks for \"Competency with the Microsoft Suite (Excel, Word, and PowerPoint)\", and the SALES PDF prints Excel only. If the form asks, answer from what you actually use. (b) It asks for \"motivated by results\" and \"sell to customers\", and the page has no closed sale. Auctus stops at \"through to proposal\". If you have a real booked meeting or close you can name, it's the strongest line you could add to the rejection answer. If you don't, leave it out."
-      },
-      {
-       "label": "",
-       "text": "The Workday account (email and password). Creating it is your click, by rule."
-      },
-      {
-       "label": "",
-       "text": "The requisition choice. 55863 is recommended (Risk Sales). Don't file all five."
-      },
-      {
-       "label": "",
-       "text": "Transcript GPA. If the form asks for cumulative GPA, type what the transcript says. The PDF prints \"GPA: 3.9 / 4.0\"."
-      },
-      {
-       "label": "",
-       "text": "Any form question beyond the bank above. The Workday application flow sits behind the account wall, so its questions were not read."
-      },
-      {
-       "label": "",
-       "text": "The pay unit. The posting prints \"$28.00 - $28.00\" with no unit beside it. Hourly is the likely reading, but it is unconfirmed."
-      }
-     ]
-    }
-   ]
-  },
   {
    "slug": "evercore-isi-equities-sales-trading-2028",
    "employer": "Evercore Group L.L.C. (Evercore ISI)",
    "role": "2028 Equities: Sales & Trading Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 2,
+   "days": 1,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -263,7 +149,7 @@
    "role": "2028 Equities: Equity Research Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 2,
+   "days": 1,
    "work_mode": "",
    "pay": "paid",
    "insight": false,
@@ -373,7 +259,7 @@
    "role": "Spring Insight Programme 2027 - US",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 2,
+   "days": 1,
    "work_mode": "in-person",
    "pay": "unpaid",
    "insight": true,
@@ -525,7 +411,7 @@
    "role": "Discovery Program: Capital Markets (On-site)",
    "closes": "2026-11-16",
    "safe": "2026-11-15",
-   "days": 3,
+   "days": 2,
    "work_mode": "in-person",
    "pay": "unverified",
    "insight": true,
@@ -665,7 +551,7 @@
    "role": "Berkeley Trading Competition 2027 (BTC 2027)",
    "closes": "2026-12-06",
    "safe": "2026-12-05",
-   "days": 23,
+   "days": 22,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -775,7 +661,7 @@
    "role": "Thrive Capital Summer Fellowship",
    "closes": "2026-12-11",
    "safe": "2026-12-10",
-   "days": 28,
+   "days": 27,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -909,7 +795,7 @@
    "role": "2028 Capital Markets, Global Markets Sales & Trading Summer Analyst",
    "closes": "2026-12-31",
    "safe": "2026-12-30",
-   "days": 48,
+   "days": 47,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -1045,7 +931,7 @@
    "role": "2027 Business Strategy & Operations Summer Internship",
    "closes": "2026-12-31",
    "safe": "2026-12-30",
-   "days": 48,
+   "days": 47,
    "work_mode": "hybrid",
    "pay": "paid",
    "insight": false,
@@ -1149,7 +1035,7 @@
    "role": "Summer 2027 FOX Corporation Internship Program - Ad Sales",
    "closes": "2027-01-10",
    "safe": "2027-01-09",
-   "days": 58,
+   "days": 57,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -2802,6 +2688,98 @@
    ]
   },
   {
+   "slug": "ramp-risk-strategy-intern",
+   "employer": "Ramp",
+   "role": "Risk Strategy Intern",
+   "closes": "",
+   "safe": "",
+   "days": null,
+   "work_mode": "",
+   "pay": "unverified",
+   "insight": false,
+   "score": 78,
+   "apply_url": "https://jobs.ashbyhq.com/ramp/b87e898f-8d8b-447d-b3d5-9073ccf7d109/application",
+   "time_to_submit": "~20 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
+   "file": "areas/career/roles/ramp-risk-strategy-intern.md",
+   "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Ramp — Risk Strategy Intern, New York (HQ). 12-week summer internship. Pay: \"$8K per month\" (stated). No close date stated; posted 2026-11-13, read first-party the same day on Ramp's Ashby board.\nTime to submit: ~20 minutes. That covers the Ashby form, the resume upload, the letter if there's a field for it, and 2–4 short answers. The form's own questions don't render without JavaScript, so the bank below covers the likely ones.\n\nWhere to apply: https://jobs.ashbyhq.com/ramp/b87e898f-8d8b-447d-b3d5-9073ccf7d109/application\n\nCV to attach: `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf`. ATS check 2026-11-13: all hard checks PASS (text layer present, 5,548 chars, 1 page; name, email, phone and LinkedIn all parsed). Exit 0.\n\nForm answers: Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · B.S. Mathematical Finance · Expected graduation May 2029 · GPA 3.9 / 4.0 (as printed) · Work authorization: Yes · Sponsorship now or future: No · Team preference (if asked): Onboarding Risk first, then Fraud Strategy."
+      }
+     ]
+    },
+    {
+     "title": "Resume bullets that carry this application (all on the AI FOUNDER page, verbatim)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Architected and shipped the outbound system on Next.js, Node, and Postgres -- a multi-agent sourcing, verification, and routing pipeline that has produced 970+ verified targets and moved 210+ into active outreach.\n- Built a deterministic evidence gate that scores and filters every lead before it can be contacted, plus an intent layer that ranks the pipeline on observed buying signals rather than static firmographics.\n- Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings -- 84.6% directional accuracy against a 68.7% always-hold baseline, 0.494 log loss, and 6.76 bp mean absolute error.\n- Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+ -- every record carrying a named owner, a direct phone line, and a sourced hook. (WOW Brand)"
+      }
+     ]
+    },
+    {
+     "title": "Cover letter (paste or upload if the form offers a field; 279 words)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "Dear Ramp Risk Strategy Team,\n\nThe most useful thing I've built decides which records never get contacted. I'm a Mathematical Finance sophomore at Seton Hall and the founder of Auctus Systems & Ops, an AI implementation consultancy, and I'm applying for the Risk Strategy internship in New York.\n\nAt Auctus I architected the outbound system on Next.js, Node and Postgres: a multi-agent pipeline that sources, verifies and routes leads, and has produced 970+ verified targets. No lead can be contacted until it clears a deterministic evidence gate that scores and filters it, and an intent layer ranks what's left on observed signals rather than static firmographics. It's a small version of onboarding risk: decide on evidence, and stop the bad record before it costs anything. Separately, I built an ordered-logit model of the Fed's reaction function in Python and scored it walk-forward across 233 meetings, reaching 84.6% directional accuracy against a 68.7% always-hold baseline. I fixed the baselines before I saw the result.\n\nRamp sits in the transaction flow of $275B in annualized spend across 85,000+ companies, so the risk call happens inside the payment, not after it. That makes a fraud or onboarding policy a product decision. Set it too tight and a good customer's card declines at the wrong moment. Set it too loose and the loss is real. I want to work on that trade-off with the data in front of me, on Fraud Strategy, Onboarding Risk or Portfolio Risk.\n\nI'm available in New York for the full 12 weeks. Thank you for reading. I can be reached at lionelke@shu.edu or 917-703-1115.\n\nBest,\nKenneth Lionel\n\nPLAYBOOK §8 checklist: 1. Firm name: \"Ramp\" only, no other firm. PASS. 2. 279 words, under 320. PASS. 3. Hook in sentence 1, identity in sentence 2. PASS. 4. Swap test: PASS. P3 rests on Ramp's own stated position ($275B annualized spend, 85,000+ companies, risk \"in the transaction flow\") and names its three risk teams; another fintech can't take it unedited. 5. Numbers map to the AI FOUNDER page: 970+, 233, 84.6%, 68.7%. Ramp's $275B and 85,000+ come from the posting. Kenneth-stated, marked: \"sophomore\" and \"available for the full 12 weeks\". 6. Every claim about him is on the attached page. PASS. 7. Slop: see Log. 8. Close: availability, thanks and contact. PASS. 9. No PDF built; paste it as text. 10. Nobody has read it outside hunter. Reviewer NOT run (RAM floor, 2026-11-13)."
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "Why Ramp? (~80 words)",
+       "text": "Ramp makes its risk calls inside the payment, across $275B in annualized spend, so a policy is a product decision with a measurable cost both ways. That's the kind of problem I like: decide on evidence, fast, and know what being wrong costs. I've built that pattern once at small scale, an evidence gate that scores every record before it's used. I want to learn how it's done when the records are businesses and the money is real."
+      },
+      {
+       "label": "Tell us about something you built. (~90 words)",
+       "text": "I built the outbound system for my consultancy, Auctus Systems & Ops, on Next.js, Node and Postgres. It's a multi-agent pipeline that sources, verifies and routes leads, and it has produced 970+ verified targets, with 210+ moved into active outreach. The part I'd point to is the gate: a deterministic evidence check that scores and filters every lead before it can be contacted. An intent layer then ranks the survivors on observed buying signals instead of static firmographics. I built the filter before I built the speed."
+      },
+      {
+       "label": "How have you used AI/LLMs to solve a problem? (~70 words)",
+       "text": "The Auctus pipeline runs on multiple LLM agents: one sources, one verifies, one routes. Each agent's output is checked by a deterministic gate rather than trusted, because a model that's confidently wrong is the expensive failure. I've also shipped an agent-orchestration layer with hybrid keyword and embedding retrieval, and an LLM mentor for Alt. Ego that uses tool calling to schedule focus blocks and regenerate a user's weekly plan."
+      },
+      {
+       "label": "Describe your experience with SQL / data analysis. (~60 words; read the note below first)",
+       "text": "My systems run on Postgres backends, and the Auctus pipeline's verification and ranking work is data analysis on those records. For modeling, I fitted an ordered-logit model in Python on 36 years of Fed decisions and scored it walk-forward across 233 meetings, with baselines fixed before the result."
+      },
+      {
+       "label": "Which team interests you most? (~40 words)",
+       "text": "Onboarding Risk first. Deciding which businesses clear at the door is closest to what I've built. Fraud Strategy is a close second. I'd be useful on any of the three."
+      }
+     ]
+    },
+    {
+     "title": "What's missing (you supply)",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "SQL. The page lists \"Postgres/Supabase\", not \"SQL\", and the answer above stays inside that. If you write queries yourself, add one concrete sentence in your own words. Hunter didn't claim it."
+      },
+      {
+       "label": "",
+       "text": "Degree field. If the form asks for a CS or related major, answer with what's true: B.S. Mathematical Finance."
+      },
+      {
+       "label": "",
+       "text": "Availability. \"Full 12 weeks in New York\" is your call to confirm. The posting gives no dates."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "slug": "simular-gtm-intern-growth-ops",
    "employer": "Simular",
    "role": "GTM Intern, Growth Operations",
@@ -3618,6 +3596,86 @@
    ]
   },
   {
+   "slug": "robinhood-corporate-finance-intern-s2027",
+   "employer": "Robinhood Markets, Inc.",
+   "role": "Corporate Finance Intern (Summer 2027)",
+   "closes": "",
+   "safe": "",
+   "days": null,
+   "work_mode": "",
+   "pay": "unverified",
+   "insight": false,
+   "score": 71,
+   "apply_url": "https://boards.greenhouse.io/robinhood/jobs/8357464?gh_jid=8357464",
+   "time_to_submit": "~15 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - FINANCE.pdf",
+   "file": "areas/career/roles/robinhood-corporate-finance-intern-s2027.md",
+   "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Robinhood — Corporate Finance Intern (Summer 2027), New York, in office at least 3 days a week. Pay: \"$33 – $33 USD\" hourly, Zone 1 (stated). No close date stated; posted/updated 2026-11-13.\nTime to submit: ~15 minutes. That covers the Greenhouse form, the resume upload and the yes/no questions. One disclosure question needs a real answer, drafted below for you to confirm. The form has no cover-letter field (question list read 11-13), so the letter below is for a recruiter note or a field that appears later.\n\nWhere to apply: https://boards.greenhouse.io/robinhood/jobs/8357464?gh_jid=8357464\n\nCV to attach: `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - FINANCE.pdf`. ATS check 2026-11-13: all hard checks PASS (text layer present, 5,139 chars, 1 page; name, email, phone and LinkedIn all parsed). Exit 0.\n\nForm answers (the form's own questions, in order):\n- First / Last / Email / Phone: Kenneth · Lionel · lionelke@shu.edu · 917-703-1115\n- LinkedIn: https://linkedin.com/in/kenneth-lionel73\n- Legally authorized to work in the US: Yes · Visa sponsorship now or in the future: No\n- Ever worked for Robinhood: No\n- Willing to work from the office(s) listed: Yes (New York, 3+ days a week)\n- Relationships / outside business activities / >5% holdings / private-company investments / IP: answer YES (b and e), and confirm before you submit. He runs two companies. Draft for the follow-up box:\n  > b) Outside business activities I'd continue: I'm the founder of Auctus Systems & Ops, an AI implementation consultancy (Hoboken, NJ), and Alt. Ego, a consumer identity-intelligence platform in pre-beta. Neither offers brokerage, crypto or banking products. I'd disclose both through Robinhood's outside-activity approval process and follow its decision. e) I own the software built for both companies and would keep it separate from any Robinhood work.\n  Add anything else that's true and that hunter can't see, for example a licensing-track role at another financial-services firm. This is a compliance disclosure for a broker-dealer, and getting it wrong can disqualify the application.\n- Government official question: No to a, b and c (his to confirm)."
+      }
+     ]
+    },
+    {
+     "title": "Resume bullets that carry this application (all on the FINANCE page, verbatim)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.\n- Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.\n- Built an ordered-logit model of the Fed's reaction function in dependency-free Python, scored walk-forward on 233 meetings -- 84.6% directional accuracy against a 68.7% always-hold baseline -- on point-in-time ALFRED vintages.\n- Processed 70–100 vendor invoices per day through Accounts Payable, inbound and outbound, working in Unimarket and Banner Finance.\n- Founded an AI implementation consultancy building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products, sold on a build fee plus a monthly retainer."
+      }
+     ]
+    },
+    {
+     "title": "Cover letter / statement of interest (no field on the form; 262 words, for a recruiter note or a later field)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "Dear Robinhood Corporate Finance Team,\n\nFor a brokerage, a Fed decision is a line item before it's a headline. I'm a Mathematical Finance sophomore at Seton Hall, and I'm applying for the Corporate Finance internship in New York because that path from macro conditions to customer behavior to reported results is what I've spent this fall modeling.\n\nIn September I built an ordered-logit model of the Federal Reserve's reaction function in Python and scored it walk-forward across 233 meetings, reaching 84.6% directional accuracy against a 68.7% always-hold baseline on point-in-time data. Before that, as a deal-sourcing intern at Acquisition Network, I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and advanced 100+ to the pre-LOI stage. Most of that job was compressing a set of statements into a call someone else could act on in a few sentences.\n\nYour team owns the consolidated picture across Brokerage, Crypto and Money and turns it into the story leadership, the Board and investors rely on each quarter. I want to see a full earnings cycle from inside that model. I'd also bring the habit the posting asks for. I founded Auctus Systems & Ops, an AI implementation consultancy that builds automations and agent systems for operators, so using AI to take the manual steps out of a workflow is work I already do. I'd point it at forecast consolidation and KPI reporting.\n\nI'm available in the New York office for the full summer. Thank you for your time. I can be reached at lionelke@shu.edu or 917-703-1115.\n\nBest,\nKenneth Lionel\n\nPLAYBOOK §8 checklist: 1. Firm name: \"Robinhood\" only. \"Acquisition Network\" is his employer, not a competing firm. PASS. 2. 262 words, under 320. PASS. 3. Hook in sentence 1, identity in sentence 2. PASS. 4. Swap test: PASS. P3 names Brokerage, Crypto and Money and the Board/investor narrative from the posting itself. 5. Numbers map to the FINANCE page: 233, 84.6%, 68.7%, 300+, 100+. Kenneth-stated, marked: \"sophomore\" and \"available for the full summer\". 6. Every claim about him is on the FINANCE page. PASS. 7. Slop: see Log. 8. Close: availability, thanks and contact. PASS. 9. No PDF; the form takes none. 10. Nobody has read it outside hunter. Reviewer NOT run (RAM floor, 2026-11-13)."
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank (for a recruiter screen or a form that adds questions)",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "Why Robinhood corporate finance? (~70 words)",
+       "text": "Robinhood's results move with things outside its control: rates, crypto cycles, how active retail customers are in a given month. Corporate finance is where that becomes a forecast and then a story the Board and investors can trust. I've modeled the Fed side of it. I want to see how a business with three product lines turns that kind of uncertainty into a plan."
+      },
+      {
+       "label": "Tell us about a time you compressed a complex analysis. (~60 words)",
+       "text": "At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements. The output of each was one call: advance or pass, with the reason in a sentence. I advanced 100+ to the pre-LOI stage. The skill was deciding what mattered, whether that was earnings durability, customer concentration or fit, and dropping the rest."
+      },
+      {
+       "label": "How have you used AI to improve a workflow? (~60 words)",
+       "text": "I founded Auctus Systems & Ops to do exactly that for operators. It builds custom software, automations and agent systems across M&A, real estate, capital markets and consumer products. I've shipped 8 working systems to date, including an M&A deal-origination platform and a client portal with Stripe billing."
+      }
+     ]
+    },
+    {
+     "title": "What's missing (you supply)",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "The outside-activity disclosure (form question 9). Confirm the draft and add anything true that hunter can't see. Don't submit until this is right."
+      },
+      {
+       "label": "",
+       "text": "Availability. \"The full summer\" is your call. The posting gives no dates."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "slug": "bbva-2027-structured-trade-finance-summer-internship-ny",
    "employer": "BBVA",
    "role": "2027 Structured Trade Finance Solutions Summer Internship",
@@ -4038,8 +4096,8 @@
  ],
  "split": {
   "remote": 3,
-  "hybrid": 4,
+  "hybrid": 3,
   "in-person": 14,
-  "unverified-pay": 14
+  "unverified-pay": 16
  }
 }

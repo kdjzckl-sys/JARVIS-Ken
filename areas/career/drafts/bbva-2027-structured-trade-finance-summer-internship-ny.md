@@ -11,7 +11,7 @@ apply_url: https://www.linkedin.com/jobs/view/4485758900/ (LinkedIn Easy Apply, 
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/bbva-2027-structured-trade-finance-summer-internship-ny.md
-generated: 2026-11-13
+generated: 2026-11-14
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/877
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/bridgewater-investment-associate-intern-2028.md
-generated: 2026-11-13
+generated: 2026-11-14
 review: pending
 reviewed_on: ""
 submitted: ""

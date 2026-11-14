@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 88
 closes: 2026-12-31
-days_left: 48
+days_left: 47
 apply_url: https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Capital-Markets--Global-Markets-Sales---Trading-Analyst_R-0000191757-1
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md
-generated: 2026-11-13
+generated: 2026-11-14
 review: pending
 reviewed_on: ""
 submitted: ""

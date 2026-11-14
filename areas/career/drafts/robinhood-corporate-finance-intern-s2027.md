@@ -11,7 +11,7 @@ apply_url: https://boards.greenhouse.io/robinhood/jobs/8357464?gh_jid=8357464
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/robinhood-corporate-finance-intern-s2027.md
-generated: 2026-11-13
+generated: 2026-11-14
 review: pending
 reviewed_on: ""
 submitted: ""
