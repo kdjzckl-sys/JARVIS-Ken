@@ -5,7 +5,7 @@
 - **Lane / kind:** craft / tutorial (rebuilding a high-view faceless Short's edit in Premiere Pro)
 - **Numbers (yt-dlp, logged out):** 10,623 views · 444 likes · 57 comments · channel 81,000 subscribers · 900 s (15:00) · 3840x2160 (16:9 long-form, not a Short) · uploaded 2024-10-28
 - **Derived from the displayed numbers:** likes/views 4.18% · comments/views 0.54% · views/subscribers 0.13x. Engagement is high and reach is modest. It's a craft source, not a format to copy.
-- **Watch status:** ok (fresh watch). Files: `os/auctus/content/reels-lab/watch/youtube-CHwrHuEf3Jk/`. The transcript is YouTube's own captions (en-orig), so it has no word timing; first-word time and wpm are null.
+- **Watch status:** ok (files from the earlier watch reused on 2026-11-14). Files: `os/auctus/content/reels-lab/watch/youtube-CHwrHuEf3Jk/`. The transcript is YouTube's own captions (en-orig), so it has no word timing; first-word time and wpm are null.
 - **Pacing (watch.json):** 111 shots · 1.22 cuts per 10 s · median shot 5.48 s · longest 52.76 s (04:00.9 to 04:53.7, a held Premiere screen recording) · 0 cuts in the first 3 s · -20 LUFS
 
 ## What the viewer sees and hears
@@ -54,7 +54,7 @@
 
 **Screen-recording treatment.** Full-frame Premiere Pro capture, with a small face cam picture-in-picture top right in places (03:21.3). He punches into the timeline or the effect controls when a value matters. Some recordings run long: 52.8 s at 04:00.9 and 25.9 s at 11:18.8.
 
-**Audio.** A single presenter on a studio boom mic at a measured, conversational pace. Level -20 LUFS. The captions mark [Music] at the end screen. The music bed under the body can't be checked, because watch.py deletes the audio.
+**Audio.** A single presenter on a studio boom mic at a measured, conversational pace. Level -20 LUFS. Levels were measured on a separate audio-only fetch on 2026-11-14 (0.25 s RMS windows, file deleted after). Through the body (30 to 840 s) the 5th-percentile level stays at about -34 to -38 dBFS and rarely drops below -50, where a dry voice track would fall much lower between phrases. That fits a quiet continuous bed under the voice, most likely music, though levels can't say what it is. The captions mark [Music] only at the end screen.
 
 **CTA.** "make sure you subscribe" for a promised 3D-animation follow-up (14:37.9), then a sign-off line.
 

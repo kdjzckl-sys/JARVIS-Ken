@@ -2565,3 +2565,47 @@ Stale callback tier (14 names, 71-77d overdue): recommend close-lost or channel-
 5. **Conroy (Commercial Lending)** — log 2026-11-13: kill check date confirmed as 2026-11-17 (4 days). 4 blocking facts still unresolved.
 
 No new inbound replies or objections in inbox (empty except README).
+
+---
+## 2026-11-14 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 22+ explicit next_touch dates overdue. Ranked by stage value × days overdue, capped at 10. Threshold: any next_touch date that has passed. Stage weight: Proposal/Meeting > Contacted.
+
+Proposal/Meeting tier:
+1. **Stanton Company REALTORS** (proposal, 7d overdue, next_touch 2026-11-07) — Trial UNSIGNED since 11-01. Richard Stanton (917) 536-8257. Open items: written trial terms, 10-lead scope, monthly fee ($3k–$10k/mo not settled), ACV. Single most actionable deal in pipeline.
+2. **Conroy (Commercial Lending)** (proposal, 7d overdue, next_touch 2026-11-07) — BLOCKED on 4 facts: (1) company name/entity, (2) geography/scope, (3) lead definition, (4) exclusivity terms. Kill check 2026-11-17 (3 days). Cannot advance without a name from Kenneth.
+3. **EFK Group** (meeting, 74d since Randy meeting 2026-08-27, no next_touch set) — Stage restored by Kenneth 11-06; no activity since. Randy Morales 609-393-5838. Kenneth must decide: advance to proposal or disqualify clean.
+
+Contacted tier (ranked by days overdue × fit):
+4. **KeyVest LLC** (contacted, 2d overdue, next_touch 2026-11-12) — Thomas Santoro 732-597-1840. Long Branch Ord O-16-26 CO angle; Keel Phase-0 conversation. Orbital signal decaying.
+5. **Carollo Management** (contacted, 29d overdue, next_touch 2026-10-16) — Anthony Carollo 718-366-6636. HPD lapse + multi-borough PM compliance angle.
+6. **TKR Property Services, Inc.** (contacted, 22d overdue, next_touch 2026-10-23) — Howard Mandel (718) 788-7900. MDL s.325 compliance angle. Email 10-19 unreplied.
+7. **Ed Ryan Real Estate Group** (contacted, 53d overdue, next_touch 2026-09-22, fit 44/intent 45, score 89) — 631-647-4100. Navigate to signing DM; Paige Ryan is gatekeeper only.
+
+Stale callback tier (8+ consecutive sweeps unchanged — DECIDE not call):
+8. **Blue Wolf Capital Partners** (78d overdue) · **Stone-Goff Partners** (78d, cruise draft live) · **Atlantic Westchester Inc.** (78d) — and 12 more (see prior sweep; all 71–78d overdue, intent=0). Recommend: log terminal outcome or action Stone-Goff email draft in next pipeline session.
+
+---
+
+**Stale deals** — thresholds applied: Proposal >3d = stale; Meeting >14d = stale; Contacted >7d = stale.
+
+- **Proposal (4 per board):** Stanton (7d past next_touch, trial unsigned); Conroy (7d past next_touch, kill check 11-17); Brown Harris Stevens NJ-Hoboken (stage unclear since 11-06 log conflict, 85d since real contact). Sawyer Smith (Corcoran) is a data-integrity issue — log 11-12 moved it from proposal to sourced, but board still counts it; deals.json cleanup overdue.
+- **Meeting (1):** EFK Group — 74d cold. Stage restored 11-06 but no activity. Stale against any threshold.
+- **Contacted (220+):** Stale pool unchanged structurally. Fresh email touches logged 11-13 for: All Island Property Options, Librett Real Estate Group, Henry J. Austin Health Center, Fortune Title Agency, Team Francesco, The Agency Rutherford, Tarvin Realtors, Zona Properties, Young America Capital, ATL Partners, Christina Gibbons Group — these 11 deals moved from stale to recently touched (1d). Worst of remaining: Platinum Forbes Global, Hauss & Dwell, Coldwell Banker Realty-Hoboken, MIG Real Estate — 137d stale (last touch 2026-06-30).
+
+---
+
+**Signal changes** — from log entries 2026-11-13 to 2026-11-14 (new since yesterday's sweep):
+
+1. **All Island Property Options** (contacted) — log 2026-11-13: email sent to jason@rentaloptionsmgmt.com, subject "After speaking with Mya." First follow-up email logged; prior contact was a 2026-07-14 call. Fresh touch restarts staleness clock.
+2. **Librett Real Estate Group** (contacted) — log 2026-11-13: email sent to steve@librett.com, subject "New Rochelle's lead certificate rule." Fresh touch logged (email channel now active alongside pending phone); removes 67d-stale label.
+3. **Henry J. Austin Health Center** (contacted) — log 2026-11-13: email sent to info@henryjaustin.org. Fresh touch. No prior email logged in pipeline.
+4. **The Agency Rutherford** (contacted, in stale callback tier) — log 2026-11-13: email sent to justinassociates@theagencyre.com, subject "After speaking with Maria." Email channel activated on a stale-callback deal; watch for reply.
+
+No inbound replies in inbox (README only). No new objections, decision-maker changes, budget cycles, or explicit rejections since 2026-11-13 sweep.
+
+Ongoing ambiguities carried forward:
+- **EFK Group**: stage=meeting in deals.json vs. log 11-06 "stage-change,lost,meeting" — 7th sweep noting this. Manual deals.json fix overdue.
+- **Brown Harris Stevens NJ-Hoboken**: conflicting 11-06 log entries, net stage unclear. 85d since real contact. Richard Woodhold 551-655-4130.
+- **TLC Loans (Trinity Lending Company)**: explicit rejection 11-12 ("Already has it in place, not interested") not yet logged as close-lost in deals.json. Needs update.
+- **Jamie Pavlis Real Estate, Inc.**: near-terminal ("Not interested, looking to retire") 11-12. Recommend: close-lost or 12-month nurture tag.

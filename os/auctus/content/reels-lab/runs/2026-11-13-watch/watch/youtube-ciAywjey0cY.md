@@ -149,7 +149,7 @@ He also teaches eased scale and position zooms and a scale pop on text. The stil
   - "sound design is literally half of the video" (16:46);
   - then lower the SFX level.
 - **[17:00 to 17:08]** Colour pass: exposure, contrast, saturation.
-- **[17:29 and 18:01]** Try one new technique every video.
+- **[17:21 and 18:01]** Try one new technique every video.
 - **[19:19 to 19:21]** "sometimes done is better than perfect."
 
 ## For the Auctus pipeline
