@@ -4114,14 +4114,592 @@
  },
  "lg-realty-property-management": {
   "status": "no-site",
-  "checked_at": "2026-11-14T17:50:43+00:00"
+  "checked_at": "2026-11-14T17:36:11+00:00"
  },
  "jsq-realty": {
   "status": "no-site",
-  "checked_at": "2026-11-14T17:50:43+00:00"
+  "checked_at": "2026-11-14T17:36:11+00:00"
  },
  "awaye-realty-management-llc": {
   "status": "no-site",
-  "checked_at": "2026-11-14T17:50:43+00:00"
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tpg-management": {
+  "site": "https://tpgmanagement.net",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://tpgmanagement.net/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "coho-management-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "proactive-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "west-of-hudson-properties": {
+  "site": "https://www.westofhudsonproperties.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "atlantic-management": {
+  "site": "https://www.atmgt.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hudson-valley-property-management-inc-hoboken-page": {
+  "site": "https://www.hudsonvalleypropertymanagementinc.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": [],
+   "sun": []
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.hudsonvalleypropertymanagementinc.com/contact",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "pegasus-properties": {
+  "site": "https://jerseydigs.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "namdar-group": {
+  "site": "https://www.multihousingnews.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lcor-inc": {
+  "site": "https://www.multihousingnews.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "epire": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "toll-brothers-city-living": {
+  "site": "https://www.multihousingnews.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sculptor-real-estate": {
+  "site": "https://www.multihousingnews.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-boutique-real-estate-group": {
+  "site": "https://boutiquerealty.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "howard-hanna-rand-realty-jersey-city-journal-square": {
+  "site": "https://randrealty.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hudson-gold-team": {
+  "site": "https://hudsongold.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-pinto-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "realty-collective": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ben-bay-realty-co": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "two-rivers-title-powell": {
+  "site": "https://tworiverstitle.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "first-jersey-title-services": {
+  "site": "https://firstjerseytitle.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://firstjerseytitle.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-title-company-of-jersey": {
+  "site": "https://www.tcjonline.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kv-nj-kensington-vanguard-nj": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "elite-title-group-llc": {
+  "site": "https://www.elitetitlegroupllc.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "chicago-title-nj": {
+  "site": "https://newjersey.ctic.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "fnf-nj-agency": {
+  "site": "https://nationalagency.fnf.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hoboken-title-insurance-nj-title-company": {
+  "site": "https://nj-titlecompany.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "armour-title-company": {
+  "site": "https://www.armourtitlecompany.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "world-wide-land-transfer": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "first-alliance-bayonne": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "new-jersey-mortgage-services": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "guaranteed-rate-hoboken": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "manhattan-tower-holdings": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "port-liberte-owner-llc": {
+  "site": "https://www.portliberte.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-gotham-panepinto-ironstate": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "50-columbus-urban-renewal": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "70-columbus-urban-renewal": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "90-columbus-urban-renewal": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "portside-towers-equity-residential": {
+  "site": "https://jerseydigs.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "urby-jersey-city": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "urby-hoboken": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "harborside-8-panepinto": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "151-bay-street": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "charlie-at-hoboken-connect": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "35-cottage-street-namdar": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "1404-willow-avenue-advance": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "1200-madison-street-pegasus": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "1330-jefferson-street-pegasus": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "1300-jefferson-street-pegasus": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "2-hoboken-avenue-jda": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "journal-squared-kre": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "park-garden-bijou": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "schroeder-lofts-sawyer-smith-new-dev": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-majestic-condominium": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jc-title-shop-11": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jc-title-shop-12": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hoboken-title-shop-5": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "shamco-management-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "viking-residential": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jwb-real-estate-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "corsa-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "universal-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "excalibur-homes": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "specialized-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hekemian-co": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "taylor-management-company": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "homeriver-group-dallas-fort-worth-office": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mccaw-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sureway-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sgi-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "blue-crown-properties": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ashoka-lion": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "real-property-management-charlotte": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "nj-standard-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "cms-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rockwell-management-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "counsellors-title-agency": {
+  "site": "https://counsellorstitle.net",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "morris-home-title-agency": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "emerald-title-agency": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "title-evolution-llc": {
+  "site": "https://www.titleevolution.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "quality-title-abstract-agency": {
+  "site": "https://thejordangroup.net",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://thejordangroup.net/contact-us/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "smart-choice-title-agency-llc": {
+  "site": "https://www.caare.org",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "national-title-agency-of-new-jersey": {
+  "site": "https://nationaltitle.net",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://nationaltitle.net/contact-us/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "american-home-title-agency-inc": {
+  "site": "https://ahtagency.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hunter-title-agency-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "true-value-title-llc": {
+  "site": "https://www.caare.org",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
  }
 }

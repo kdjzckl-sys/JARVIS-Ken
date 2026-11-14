@@ -23,11 +23,16 @@ Set-Location $RepoRoot
 $Log = Join-Path $RepoRoot "runtime\open-today.log"
 function Stamp($msg) { Add-Content -Path $Log -Value ("{0}  {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $msg) -Encoding utf8 }
 
+# Out-File -Encoding utf8, not *>>: PS 5.1's redirect writes UTF-16 and turns the log binary
+# next to Add-Content's UTF-8 lines.
+function Run($label, [string[]]$pyArgs) {
+    $out = & py -3.14 @pyArgs 2>&1 | ForEach-Object { "$_" }
+    $code = $LASTEXITCODE
+    if ($out) { $out | Out-File -FilePath $Log -Append -Encoding utf8 }
+    Stamp "$label exit $code"
+}
 Stamp "start (max=$Max)"
-& py -3.14 bin\auctus\open_today.py *>> $Log
-Stamp "open_today #1 exit $LASTEXITCODE"
-& py -3.14 bin\enrich\hours.py --max $Max *>> $Log
-Stamp "hours exit $LASTEXITCODE"
-& py -3.14 bin\auctus\open_today.py *>> $Log
-Stamp "open_today #2 exit $LASTEXITCODE"
+Run "open_today #1" @("bin\auctus\open_today.py")
+Run "hours" @("bin\enrich\hours.py", "--max", "$Max")
+Run "open_today #2" @("bin\auctus\open_today.py")
 Stamp "done"

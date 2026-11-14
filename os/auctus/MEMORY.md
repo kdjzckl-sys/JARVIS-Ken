@@ -328,3 +328,6 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - TORQUE side ready: bin/enrich/hours_queue.py (next 60), os/auctus/loops/auctus-hours-lookup.prompt.md (verbatim rules), record_hours.py, hours-lookups.jsonl log.
   - Install routed to ANVIL (os/auctus/routed/2026-11-14-hours-lookup-loop-install.md). The kernel step (routing/policy.json workload auctus-hours-lookup) is JARVIS's pen. Kill check 11-28.
   - ANVIL's open-today wiring (board/dial badges, tier above R/Y/G) is built: tsc 0, 43/43 tests. Waiting on Kenneth's go to rebuild the cockpit and to install the 07:00 task.
+- 2026-11-14: The 07:00 open-today task is LIVE: scheduled task JARVIS-Auctus-Open-Today (ANVIL, on Kenneth's go). bin/loops/gates/open-today.ps1 runs open_today.py, then hours.py --max 150, then open_today.py; log runtime/open-today.log; first run 11-15 07:00.
+  - Agent loop is BLOCKED until Kenneth pastes os/auctus/routed/2026-11-14-hours-lookup-loop-install.md into his JARVIS tab (routing/policy.json, FULL Haiku model id, never an alias).
+  - After that, ANVIL writes the bosch 07:15 config, then needs Kenneth's go in ANVIL's tab.
