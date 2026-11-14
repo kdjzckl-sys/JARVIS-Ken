@@ -1361,6 +1361,54 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       writes the counts-only report to `docs/goal-2026-10-28/BRIDGE-RADAR.md` does not exist yet -- that is the
       remainder of this item, a separate pass, the same split `bridge_discovery.py` (pure) drew from
       `discover_bridge_signals.py` (the live caller) on checklist item 7.
+      **WRITTEN AND SELF/PYTEST-VERIFIED, NOT YET COMMITTED 2026-11-14 (stark, next pass):** lessons ledgers
+      checked first -- `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` both still absent,
+      nothing to apply. Pre-flight at the start of this pass: `py -3 -I bin/agents/ram-floor.py --check` reported
+      1780 MB free (floor 1500, ok); `Get-Volume -DriveLetter C` ~4.8 GB free, well clear. Confirmed via `git
+      status --short`/`branch --show-current` the worktree was clean at `bda8f5d` on `feat/bridge-radar`; main
+      checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece`. Built the remainder this pass's
+      note above named: the live caller. Wrote `scripts/build_coverage_report.py` (reuses
+      `discover_bridge_signals.py`'s own `fetch_parties_by_doc`/`fetch_bbl_by_doc`/`fetch_lot_documents`/
+      `fetch_hpd_snapshot_safe` unchanged, plus `bridge_signal._parse_date` -- adds only a monthly aggregate volume
+      count and a monthly candidate sample, since `discover_bridge_signals` queries the 9-24 month maturity window,
+      not a calendar month). `run()`: fetches the month's volume, a bounded `--sample-limit` (default 25) of
+      candidates, classifies each via `coverage_funnel.classify_candidate`, then runs the expensive lot-history +
+      HPD stage (`coverage_funnel.audit_candidate`) on a bounded `--audit-limit` (default 25) subset of the
+      private+entity survivors. Same fail-closed discipline as checklist item 7: a survivor with no resolvable BBL,
+      an unreadable lot history, a failed HPD fetch, or an unparseable recorded_datetime is EXCLUDED from `audited`
+      entirely (never counted as `still_open=False`, which would fabricate a result from missing data) --
+      `audited_skipped_unreadable`/`audited_skipped_deadline` make the exclusion visible. Writes a counts-only
+      markdown section to `docs/goal-2026-10-28/BRIDGE-RADAR.md` (default path) via `upsert_markdown()`, keyed on
+      a `## {month}` heading -- re-running a month replaces only that section, every other month's section is left
+      byte-for-byte untouched. Verified myself: `scripts/test_build_coverage_report.py` (`_month_window` on a
+      normal/leap/non-leap-Feb/December month plus five malformed-input cases; `fetch_month_volume`'s count parsing
+      including a missing/unparseable count reading as 0, never guessed; an end-to-end run with one real
+      private+entity survivor that's still open and named via HPD, checking both the returned report dict and the
+      markdown file byte-for-byte, including that no name ever leaks into either; a no-resolvable-BBL survivor
+      skipped and counted rather than fabricated; a load-bearing mutant proving the unreadable-lot-history guard is
+      load-bearing -- removing it wrongly counts the candidate as audited AND wrongly reads it as still_open;
+      `--audit-limit` bounding the expensive stage below the full survivor pool; `upsert_markdown` append/replace
+      behavior with every other month's section left untouched; and a second load-bearing mutant proving the
+      month-heading regex's `\n` anchor -- not a bare substring match -- is what stops upserting month "2025-1"
+      from wrongly collapsing an unrelated "## 2025-10" section) passes both as
+      `python -m scripts.test_build_coverage_report` and `python -m pytest scripts/test_build_coverage_report.py`;
+      re-ran all 14 bridge-radar suites together via one `pytest` invocation (adding this one to the 13 from the
+      morning's "PARTIAL" pass) -- all green.
+      **Stopped here, NOT committed:** immediately before committing, re-ran the standing RAM pre-flight per this
+      goal's own established discipline (every prior below-floor reading has held regardless of how light the
+      pending step looked) -- `py -3 -I bin/agents/ram-floor.py --check` now reported 1117 MB free, then 1009 MB
+      free on a second check moments later, both BELOW the 1500 MB floor (dropped from 1780 MB earlier in this same
+      pass, after the test run had already completed cleanly). Held rather than committing, touching the network,
+      or starting the live network run against real ACRIS/HPD data. Both new files exist on disk in the worktree,
+      untracked, self-test- and pytest-verified (`git status --short` shows exactly `scripts/build_coverage_report.py`
+      and `scripts/test_build_coverage_report.py`, nothing else) -- deliberately NOT a "DONE" note, mirroring the
+      2026-11-06 "WRITTEN, NOT YET VERIFIED" pattern under checklist item 7 (there it was verification that waited
+      on RAM; here verification is done and only the commit + the live run wait). Main checkout at `Prop-Signal-AI`
+      confirmed still on `goal/2026-10-28-masterpiece`, untouched throughout. **Item stays unchecked.** Next pass:
+      re-run the RAM pre-flight first; if it clears, commit these two files, then run
+      `python -m scripts.build_coverage_report --month <a real recent month>` for real against live ACRIS/HPD data,
+      confirm `docs/goal-2026-10-28/BRIDGE-RADAR.md` is written with counts only (no name anywhere in it), and only
+      then check this item off.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
       any row from it goes to a hand-off.
 
