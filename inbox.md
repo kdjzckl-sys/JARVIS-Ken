@@ -475,3 +475,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-14T12:24:16] [P2] chairman escalation — jarvis: Clipper 327/328 errors in 7d (P2 single-agent). Kenny 13/26 in 7d (P2). Both above 10/7d threshold.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-14-executive-brief.md
 [2026-11-14T12:24:16] [P2] chairman escalation — jarvis: UNMAPPED agents burning budget: anvil-probe (2 runs), app-bridge (1 run). No manifest owner. Declare or identify what is firing them.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-14-executive-brief.md
 [2026-11-14 12:24] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-14-executive-brief.md (turns=16, cost=$1.2495)
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-14.md — overnight fleet rollup
+[2026-11-14 12:35] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-14.md (turns=15, cost=$0.6514)

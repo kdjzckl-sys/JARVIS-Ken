@@ -1425,6 +1425,25 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       actually recovered above 1500 MB -- then: commit the two pending files, run
       `python -m scripts.build_coverage_report --month <a real recent month>` for real, confirm
       `docs/goal-2026-10-28/BRIDGE-RADAR.md` is written with counts only, and only then check this item off.
+      **HELD 2026-11-14 (stark, next pass):** lessons ledgers checked first -- `bin/loops/lessons/propsignal-bridge-radar.md`
+      and `stark-content.md` both still absent, nothing to apply. Standing pre-flight before the planned commit +
+      live run: `py -3 -I bin/agents/ram-floor.py --check` reported 905 MB free against the 1500 MB floor --
+      BELOW (this session's own handoff pulse separately flagged the thread itself under memory pressure: 1142 MB
+      free, floor 1500, commit 89%). Confirmed worktree unchanged via `git status --short` in
+      `C:\Users\lionelke\Downloads\propsignal-worktree-bridge`: exactly the same two untracked, already
+      self-test- and pytest-verified files from the prior two passes (`scripts/build_coverage_report.py`,
+      `scripts/test_build_coverage_report.py`), still on `feat/bridge-radar`; main checkout at `Prop-Signal-AI`
+      confirmed still on `goal/2026-10-28-masterpiece` via `git branch --show-current`. Same established
+      discipline applied again: held rather than committing or starting the live ACRIS/HPD network run, and did
+      not start any subagent this pass per this session's own low-memory guidance. Did not touch any file under
+      the worktree. **Item stays unchecked.** Not re-running on a timer; only on a signal that RAM has actually
+      recovered above 1500 MB -- then: commit the two pending files, run
+      `python -m scripts.build_coverage_report --month <a real recent month>` for real, confirm
+      `docs/goal-2026-10-28/BRIDGE-RADAR.md` is written with counts only, and only then check this item off.
+      Kenneth: this box has now held this exact item three consecutive passes on RAM alone, with the thread's
+      own handoff pulse warning on this pass too -- worth plugging in / closing other memory-heavy windows, or
+      arming the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm self`), before the next pass on this
+      goal.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
       any row from it goes to a hand-off.
 
