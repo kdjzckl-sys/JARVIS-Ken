@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|59972|20261112142050 -->
+<!-- reflect-artifact: apply-queue.md|60948|20261112192632 -->
 ## Lessons (newest first)
 - [les-00031] helpful=0 harmful=0 seen=2026-11-12 [2026-11-12] When a queue is re-verified on a later day than it was generated, rewrite the stale header and body instead of appending a correction block: the artifact's front matter and top box say 11-08 and "5 days" while the appended RE-VERIFIED 11-12 block says both seats close tomorrow, and item 1's own text still says "7 days". Fix it by recomputing every "Days" cell, "N days" string, and "TONIGHT" label from the re-verify date and stamping that date in the title line, so no row contradicts the block above it.
 - [les-00030] helpful=0 harmful=0 seen=2026-11-09 [2026-11-09] Dated-lead rule: when a deadline-driven queue holds items that close earlier than the capped list (outside the cap, class-year-miss seats like JPM tonight and Citi 11-13), pin them in a boxed block above the countdown table, ordered by true close, instead of leaving them only in a deferred or watch section. Each block must carry the close time (JPM: midnight ET = 05:00Z), the eligibility miss, the time cost including post-apply steps (HireVue and math test), and a one-line "skipping is legitimate" note, so Kenneth can't miss a seat that expires before the cap items just because it ranks below them.
