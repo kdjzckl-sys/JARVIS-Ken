@@ -2,8 +2,8 @@
 title: Hybrid Retrieval
 type: concept
 created: 2026-07-30
-last_updated: 2026-11-03
-sources: [2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-11-03-from-association-to-causation-improving-retrieval-precision]
+last_updated: 2026-11-14
+sources: [2026-11-14-umer-unifying-embedding-and-ranking-via-pair-aware-discrimin, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-11-03-from-association-to-causation-improving-retrieval-precision]
 tags: [rag, retrieval, llm, jarvis]
 status: stub
 ---
@@ -36,3 +36,7 @@ JARVIS's recall system already uses a hybrid architecture (ripgrep lexical searc
 - [[causal-retrieval-rag]] — the precision layer above hybrid retrieval; addresses the residual failure mode where docs pass the similarity gate but lack the causal link to the ideal answer (arXiv:2608.21702)
 - [[jarvis]] — current hybrid recall architecture; this paper benchmarks the same HNSW + RRF pattern
 - [[auctus-systems-and-ops]] — applies to knowledge-intensive Auctus client RAG builds
+
+## Unified MLLM variant (UMER, 2026-11-14)
+
+UMER (arXiv:2608.18504, [[umer]]) extends the separate-system cascade to a single MLLM jointly trained for both embedding and reranking. Rather than a cross-encoder reranker trained independently, UMER's discriminative branch uses Pair-Aware Discriminative Reasoning ([[pair-aware-discriminative-reasoning]]) — both query and candidate are fed together so the model can surface contrastive matching/discrepancy evidence. Mutual distillation transfers pairwise preferences between the embedding and ranking branches during training. Budget-adjustable at inference: embedding retrieval alone (fast) or optional pair-aware reranking (higher precision). Evaluated on MMEB-V2: 65.5/70.6 with Qwen2-VL-2B/7B, +1.4/2.0pp over matched-backbone baselines.

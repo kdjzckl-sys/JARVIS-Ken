@@ -2,7 +2,7 @@
 source_id: 2026-11-14-umer-unifying-embedding-and-ranking-via-pair-aware-discrimin
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-14-umer-unifying-embedding-and-ranking-via-pair-aware-discrimin.md
 queued: 2026-11-14 13:30:11
-status: pending
+status: ingested
 ---
 
 # Brief: UMER – Pair-Aware Discriminative Reasoning for Multimodal Retrieval

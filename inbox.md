@@ -438,3 +438,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-14 13:28] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-14-mobility-global-clears-its-gate-and-the-companion-laws-close-in.md (turns=34, cost=$3.4894)
 - [2026-11-14 13:22] clipping ingested (auto): **Semantic Overlays: Mitigating Prompt Injection with Annotations Beyond Tokens and Steering Vectors**
 [2026-11-14 13:32] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-14-extro-daily.md (turns=31, cost=$2.8145)
+- [2026-11-14 13:30] clipping ingested (auto): **UMER: Unifying Embedding and Ranking via Pair-Aware Discriminative Reasoning for Universal Multimodal Retrieval**
