@@ -331,3 +331,28 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-14: The 07:00 open-today task is LIVE: scheduled task JARVIS-Auctus-Open-Today (ANVIL, on Kenneth's go). bin/loops/gates/open-today.ps1 runs open_today.py, then hours.py --max 150, then open_today.py; log runtime/open-today.log; first run 11-15 07:00.
   - Agent loop is BLOCKED until Kenneth pastes os/auctus/routed/2026-11-14-hours-lookup-loop-install.md into his JARVIS tab (routing/policy.json, FULL Haiku model id, never an alias).
   - After that, ANVIL writes the bosch 07:15 config, then needs Kenneth's go in ANVIL's tab.
+- 2026-11-14: Hours pass done: 80 of 1,539 leads have sourced hours (849 have no site). open_today at 13:08 ET: 30 open-now, 405 likely-open, 774 unknown, 14 closed.
+- 2026-11-14: KENNETH: "create reels that will bring in more appointments where people will be able to sign immediately ICP: business with 10MM+ and with a lot of cash flow, people looking to implement AI".
+  - BUILT batch m1: 5 reels, 26-29 s, rendered and checked, NOT posted, sent to Kenneth's phone.
+    - New: m1-calc-upside, m1-ai-zero-return, m1-builder-on-call.
+    - Re-cut on v2: w1-diagnostic-best-deals and w1-keel-inbox-decisions.
+    - Sheet: os/auctus/content/reels-lab/runs/2026-11-14-m1/README.md.
+  - CTA = book now: "Book the free twenty-minute call. First button in our bio." Linktree tile 0 = the Calendly free call (read 11-14).
+  - Comment-keyword CTAs are RETIRED; they needed a manual DM before anyone could book.
+  - Every render has a linkedin.txt with a direct Calendly link, utm_source=linkedin&utm_content=<id>.
+- 2026-11-14: Renderer v2 is live in bin/auctus/reels/reel.py.
+  - Fields: box (hop), cut hard/whip/fade, zoom (3x layer + drift), cards stat/quote, spec.linkedin.
+  - Regression gate: the 3 b0 reels came out byte-identical (frame sha256 + framemd5).
+  - New bin/auctus/reels/capture_site.py captures the live #calculator logged out (third parties blocked) with named boxes.
+  - spot (spotlight read) is NOT built; w1 uses row boxes instead.
+- 2026-11-14: LESSON (TTS): Gemini TTS sometimes reads its own style prompt aloud ("Easy and a little amused. American voice...").
+  - 7 of about 30 m1 takes leaked; the speech check caught every one as too_long.
+  - Lines shaped like "Not a sales rep." leak repeatedly because they echo the prompt's "not a voice actor reading". Rephrase them.
+  - The check now joins "$675 ,000" back into one token.
+- 2026-11-14: LESSON (renderer): a {"text": ...} box target matched the smallest element ANYWHERE on the page, and a zoom landed on a table cell far below the shot.
+  - Text targets now search only the shot's visible band.
+  - It's an error if a box or zoom target is mostly outside the window.
+- 2026-11-14: Stat sources:
+  - MIT NANDA "GenAI Divide" 2025: "95% got zero return" and "hold vendors accountable to business metrics", verified via The Register + Virtualization Review. The PDF was not read.
+  - DON'T USE HBR's "7x within an hour" (paywalled, unverified) or MIT's "~90 days mid-market" (coverage may have dropped a "top performers" qualifier).
+- 2026-11-14: WindowsTerminal held ~2.2 GB; free RAM dipped to ~840 MB mid-render, then recovered to 2.8 GB. The speech check ran with --min-free-mb 700 once.

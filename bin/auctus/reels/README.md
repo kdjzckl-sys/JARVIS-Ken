@@ -100,10 +100,35 @@ Palette: Ink #0D0D0B, Paper #ECE7DA, Signal Green #16B36A. These are the same as
   - `"card": "end"` is the CTA card built from `end`.
 - **Disclosure.** `kicker` and `chip` can be set per shot (an empty string hides them). The chip is the demo/synthetic disclosure, so keep it on every product shot.
 
+### v2 fields (2026-11-14; design in reels-lab/runs/2026-11-13-watch/renderer-v2.md)
+
+All optional. A spec without them renders byte for byte as v1. That was checked on the three b0 reels: frames, captions and decoded video (framemd5) were identical before and after the change.
+
+- **`cut`** sets how the reel enters this shot. The options are `"fade"` (default, 0.25 s), `"hard"` (an instant cut, with a 0.25 s minimum gap) or `"whip"` (a 0.2 s smoothleft).
+  - Consecutive shots on the same screen, joined by hard cuts, share one continuous push, so there's no snap-back between hops.
+- **`box`** draws a green outline (the highlight hop) on a screen shot. Forms:
+  - `[x, y, w, h]` in source units: image px for a PNG, CSS px for HTML.
+  - `{"name": n}` from the PNG's `<stem>.boxes.json` sidecar, written by `capture_site.py`.
+  - `{"sel": css}` or `{"text": t}` on HTML, with optional `"row": n` for one rendered line.
+  - Every form takes `"pad"` in output px.
+  - A text match is searched only inside the shot's visible band, because the same words often repeat further down the page.
+  - It's an error if more than half the box is outside the window.
+- **`zoom`** is a punch-in on a 3x window layer, e.g. `{"to": <box or "full">, "from": "full", "ease": "out", "dur": 0.45, "delay": 0, "drift": 0.03}`.
+  - After the move it keeps drifting 3% so it never sits still.
+  - It's an error if the target is mostly outside the window.
+  - Use one effect per shot: `box` or `zoom`, not both.
+- **Cards:**
+  - `"card": "stat"` takes `big`, `label` and `source`. Use it for a cited number, and put the source on screen.
+  - `"card": "quote"` takes `quote`, `source` and optional `em` (the words to colour). Keep the quote under 15 words.
+- **`linkedin`** (spec level): the post text for a native LinkedIn video. `build` writes `linkedin.txt` with a direct Calendly link (`utm_source=linkedin&utm_content=<id>`), because LinkedIn posts carry clickable links.
+- **Site screens:** `py -3.14 bin/auctus/reels/capture_site.py` captures the live `#calculator` section (logged out, third-party requests blocked) to `screens/site/calculator-430.png` with named boxes and the values it read.
+- **Speech check:** the TTS sometimes reads its own style prompt aloud ("Easy and a little amused. American voice..."). The check catches it as `too_long`; re-voice with `vo --redo n`.
+  - Lines built like "Not a sales rep." trigger it repeatedly, because they echo the prompt's "not a voice actor reading". Rephrase them.
+
 ### Content rules (the lab's, enforced by QA and not by code)
 
 - Real screens only, from `os/auctus/content/reels-lab/screens/` (see `assets.md`).
 - No invented numbers. Demo numbers can be shown, but never presented as a result.
 - No pricing.
-- The CTA is the free 20-minute call. "Link's in the bio" is the only clickable link on Instagram.
+- The CTA is the free 20-minute call. "Link's in the bio" is the only clickable link on Instagram. Since 11-14 (Kenneth: "appointments where people will be able to sign immediately") the spoken ask is to book now: "Book the free twenty-minute call. First button in our bio." Linktree tile 1 is the Calendly event. No comment-keyword asks.
 - The bio link is shared by every reel: `utm_campaign=ig-reels`.

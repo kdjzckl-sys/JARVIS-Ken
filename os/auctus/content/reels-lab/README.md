@@ -86,6 +86,18 @@ b0 is the **baseline**. Each reel is a different product, so b0 is not a control
 
 **Before posting:** the bio link must reach the free-call Calendly event. On 10-23 the IG bio pointed to a Linktree whose Calendly tile was a deleted event.
 
+## Batch m1 (2026-11-14, rendered, not posted): book-now reels for $10M+ companies
+
+Kenneth, 11-14: "create reels that will bring in more appointments where people will be able to sign immediately ICP: business with 10MM+ and with a lot of cash flow".
+
+There are five reels, 26-29 s each:
+- three new ones: `m1-calc-upside`, `m1-ai-zero-return` and `m1-builder-on-call`;
+- the two w1 reels, `w1-diagnostic-best-deals` and `w1-keel-inbox-decisions`, re-cut with the booking CTA and rendered on renderer v2.
+
+Every reel now ends on "Book the free twenty-minute call. First button in our bio". The comment-keyword CTA is retired, and each reel has a `linkedin.txt` with a direct booking link.
+
+Batch sheet, posting order and sources: `runs/2026-11-14-m1/README.md`.
+
 ## Not built yet (honest list)
 
 - **The Instagram connector token.** Until it's set, results come in by hand through `results.csv`.
