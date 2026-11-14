@@ -1,18 +1,18 @@
 {
  "date": "2026-11-14",
  "weekday": "sat",
- "et_time": "13:00",
+ "et_time": "13:08",
  "utc_offset": -5,
- "generated_at": "2026-11-14T18:00:43+00:00",
+ "generated_at": "2026-11-14T18:08:43+00:00",
  "rule": "open now (closing soonest) > opens later today > hours unknown > closed today; contacted before sourced",
  "callable_counts": {
-  "open-now": 21,
+  "open-now": 30,
   "likely-open": 405,
-  "unknown": 787,
-  "closed-for-today": 5,
-  "closed-today": 5
+  "unknown": 774,
+  "closed-for-today": 7,
+  "closed-today": 7
  },
- "hours_coverage": "63 of 1539 leads",
+ "hours_coverage": "80 of 1539 leads",
  "leads": [
   {
    "id": "mortgage-xpress-llc",
@@ -44,6 +44,17 @@
    "status": "open-now",
    "hours_today": "09:00-14:00",
    "hours_source": "https://elitemotorsport.net/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "pipe-fitters-plumbing-heating-cooling-llc",
+   "title": "Pipe Fitters Plumbing Heating & Cooling LLC",
+   "stage": "sourced",
+   "phone": "908-241-2362",
+   "status": "open-now",
+   "hours_today": "07:00-14:00",
+   "hours_source": "https://www.pipefittersplumbing.com/",
    "confidence": "medium",
    "why": null
   },
@@ -202,6 +213,17 @@
    "why": null
   },
   {
+   "id": "unique-photo",
+   "title": "Unique Photo",
+   "stage": "sourced",
+   "phone": "973-377-2007",
+   "status": "open-now",
+   "hours_today": "10:00-17:00, 10:00-17:00",
+   "hours_source": "https://www.uniquephoto.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
    "id": "coldwell-banker-realty-hoboken",
    "title": "Coldwell Banker Realty - Hoboken",
    "stage": "contacted",
@@ -246,9 +268,42 @@
    "why": null
   },
   {
+   "id": "breakaway-courier",
+   "title": "Breakaway Courier",
+   "stage": "sourced",
+   "phone": "212-947-7777",
+   "status": "open-now",
+   "hours_today": "08:00-18:00",
+   "hours_source": "https://www.breakawaycourier.com/hours",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "kleinfeld-bridal",
+   "title": "Kleinfeld Bridal",
+   "stage": "sourced",
+   "phone": "646-633-4300",
+   "status": "open-now",
+   "hours_today": "09:15-18:30",
+   "hours_source": "https://kleinfeldbridal.com/pages/store-hours",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "juice-generation",
+   "title": "Juice Generation",
+   "stage": "sourced",
+   "phone": "212-513-3111",
+   "status": "open-now",
+   "hours_today": "08:00-20:00",
+   "hours_source": "https://www.juicegeneration.com/locations",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "le-botaniste-corp",
    "title": "Le Botaniste Corp.",
-   "stage": "sourced",
+   "stage": "contacted",
    "phone": "(646) 870-7770",
    "status": "open-now",
    "hours_today": "11:00-21:00",
@@ -259,12 +314,56 @@
   {
    "id": "bathhouse",
    "title": "Bathhouse",
-   "stage": "sourced",
+   "stage": "contacted",
    "phone": "(929) 489-2284",
    "status": "open-now",
    "hours_today": "08:00-23:30",
    "hours_source": "https://bathhouse.com/",
    "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "gladiator-services-llc-fka-jd-hodges-plumbing-mechanical",
+   "title": "Gladiator Services LLC (fka JD Hodges Plumbing & Mechanical)",
+   "stage": "sourced",
+   "phone": "(201) 497-3312",
+   "status": "open-now",
+   "hours_today": "00:00-23:59",
+   "hours_source": "https://www.gladiatorservicestoday.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "rupcoe-plumbing-heating-air-conditioning",
+   "title": "RupCoe Plumbing, Heating & Air Conditioning",
+   "stage": "sourced",
+   "phone": "908-226-1616",
+   "status": "open-now",
+   "hours_today": "00:00-23:59",
+   "hours_source": "https://www.rupcoeplumbing.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "jeffrey-burke-plumbing-heating-llc",
+   "title": "Jeffrey Burke Plumbing & Heating, LLC",
+   "stage": "sourced",
+   "phone": "732-469-5186",
+   "status": "open-now",
+   "hours_today": "00:00-23:59",
+   "hours_source": "https://jeffburkeplumbing.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "force-plumbing-heating-llc",
+   "title": "Force Plumbing & Heating LLC",
+   "stage": "sourced",
+   "phone": "732-850-5720",
+   "status": "open-now",
+   "hours_today": "00:00-23:59",
+   "hours_source": "https://www.forceplumbingandheating.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -15316,25 +15415,14 @@
    "why": null
   },
   {
-   "id": "gladiator-services-llc-fka-jd-hodges-plumbing-mechanical",
-   "title": "Gladiator Services LLC (fka JD Hodges Plumbing & Mechanical)",
-   "stage": "sourced",
-   "phone": "(201) 497-3312",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "maccabi-plumbing-heating",
    "title": "Maccabi Plumbing & Heating",
    "stage": "sourced",
    "phone": "(908) 376-9159",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://maccabiplumbing.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -15353,17 +15441,6 @@
    "title": "H. Hofmeister & Co. Inc. Plumbing Heating AC Sewer",
    "stage": "sourced",
    "phone": "(201) 666-1118",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "rupcoe-plumbing-heating-air-conditioning",
-   "title": "RupCoe Plumbing, Heating & Air Conditioning",
-   "stage": "sourced",
-   "phone": "908-226-1616",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -15404,32 +15481,10 @@
    "why": null
   },
   {
-   "id": "jeffrey-burke-plumbing-heating-llc",
-   "title": "Jeffrey Burke Plumbing & Heating, LLC",
-   "stage": "sourced",
-   "phone": "732-469-5186",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "houdini-plumbing-service-llc",
    "title": "Houdini Plumbing Service LLC",
    "stage": "sourced",
    "phone": "732-542-0969",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "force-plumbing-heating-llc",
-   "title": "Force Plumbing & Heating LLC",
-   "stage": "sourced",
-   "phone": "732-850-5720",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -15448,32 +15503,10 @@
    "why": null
   },
   {
-   "id": "william-travisano-plumbing-and-heating-llc",
-   "title": "William Travisano Plumbing and Heating LLC",
-   "stage": "sourced",
-   "phone": "(973) 227-9242",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "curcio-plumbing-heating",
    "title": "Curcio Plumbing & Heating",
    "stage": "sourced",
    "phone": "908.647.9172",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "pipe-fitters-plumbing-heating-cooling-llc",
-   "title": "Pipe Fitters Plumbing Heating & Cooling LLC",
-   "stage": "sourced",
-   "phone": "908-241-2362",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -15800,17 +15833,6 @@
    "why": null
   },
   {
-   "id": "windheim-plumbing-heating-co-econo-rooter",
-   "title": "Windheim Plumbing & Heating Co. (Econo-Rooter)",
-   "stage": "sourced",
-   "phone": "(973) 667-6886",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "h-b-service-plumbing-and-heating-llc",
    "title": "H B Service Plumbing and Heating, LLC",
    "stage": "sourced",
@@ -16130,17 +16152,6 @@
    "why": null
   },
   {
-   "id": "rainforest-distribution",
-   "title": "Rainforest Distribution",
-   "stage": "sourced",
-   "phone": "201-683-7953",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "showfab-showman-fabricators",
    "title": "ShowFab (Showman Fabricators)",
    "stage": "sourced",
@@ -16158,19 +16169,8 @@
    "phone": "201-293-4018",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "yama-seafood",
-   "title": "Yama Seafood",
-   "stage": "sourced",
-   "phone": "201-433-3888",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.headzup.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -16356,8 +16356,8 @@
    "phone": "201-871-3500",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://burgesssteel.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -16367,8 +16367,8 @@
    "phone": "908-561-5995",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.allenflavors.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -16449,17 +16449,6 @@
    "why": null
   },
   {
-   "id": "unique-photo",
-   "title": "Unique Photo",
-   "stage": "sourced",
-   "phone": "973-377-2007",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "coyne-pr",
    "title": "Coyne PR",
    "stage": "sourced",
@@ -16486,17 +16475,6 @@
    "title": "Barr & Barr",
    "stage": "sourced",
    "phone": "732-489-0561",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "kleinfeld-bridal",
-   "title": "Kleinfeld Bridal",
-   "stage": "sourced",
-   "phone": "646-633-4300",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -16552,17 +16530,6 @@
    "title": "Seward & Kissel",
    "stage": "sourced",
    "phone": "212-574-1203",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "juice-generation",
-   "title": "Juice Generation",
-   "stage": "sourced",
-   "phone": "212-513-3111",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -16651,17 +16618,6 @@
    "title": "Phyton Talent Advisors",
    "stage": "sourced",
    "phone": "212-797-1144",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "breakaway-courier",
-   "title": "Breakaway Courier",
-   "stage": "sourced",
-   "phone": "212-947-7777",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -16940,6 +16896,50 @@
    "status": "closed-for-today",
    "hours_today": "08:30-13:00",
    "hours_source": "https://www.bankofgreene.com/locations/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "william-travisano-plumbing-and-heating-llc",
+   "title": "William Travisano Plumbing and Heating LLC",
+   "stage": "sourced",
+   "phone": "(973) 227-9242",
+   "status": "closed-for-today",
+   "hours_today": "08:00-13:00",
+   "hours_source": "https://wtplumbingheating.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "windheim-plumbing-heating-co-econo-rooter",
+   "title": "Windheim Plumbing & Heating Co. (Econo-Rooter)",
+   "stage": "sourced",
+   "phone": "(973) 667-6886",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://windheimplumbing.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "rainforest-distribution",
+   "title": "Rainforest Distribution",
+   "stage": "sourced",
+   "phone": "201-683-7953",
+   "status": "closed-for-today",
+   "hours_today": "09:00-12:00",
+   "hours_source": "https://www.rainforestdistribution.com/contact-us/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "yama-seafood",
+   "title": "Yama Seafood",
+   "stage": "sourced",
+   "phone": "201-433-3888",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://www.yamaseafood.com/",
    "confidence": "medium",
    "why": null
   }

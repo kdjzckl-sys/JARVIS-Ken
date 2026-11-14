@@ -10739,5 +10739,133 @@
   "status": "no-hours",
   "note": "2 page(s) read, no posted hours",
   "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "phyton-talent-advisors": {
+  "site": "https://phytontalent.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "breakaway-courier": {
+  "site": "https://www.breakawaycourier.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "tue": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "wed": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "thu": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "fri": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "sat": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "sun": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ]
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.breakawaycourier.com/hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "globetax": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "morrison-cohen": {
+  "site": "https://www.morrisoncohen.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "galaxy-service-partners-holdings-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "brenton-point-capital-partners-llc": {
+  "site": "https://salestechstar.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "berenson-company-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sawyer-smith-corcoran": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kuiken-brothers-company": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "einhorn-barbarito-frost-botwinick-nunn-musmanno-pc": {
+  "site": "https://njbiz.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "everflow-supplies": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "extensishr": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "vitaquest-international": {
+  "site": "https://www.citybiz.co",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "resintech-inc": {
+  "site": "https://igrownews.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "core-x-partners-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "adm-tronics-unlimited-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mend-nutrition-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
  }
 }
