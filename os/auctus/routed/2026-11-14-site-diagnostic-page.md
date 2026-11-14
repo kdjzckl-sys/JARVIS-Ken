@@ -75,3 +75,11 @@ The content checks all pass:
   - Calendly's first `page_height` message is a 2 px placeholder, which your 400 px floor correctly ignores, so the 720 px and 1,040 px fallbacks hold on first paint.
   - After a day is picked, Calendly reported 939 px and `#cal-widget` became 943 px at both 1280 and 390, so the frame follows its content.
 - **Nav.** 6 links fit on one row at 1001-1180 px (numbers above).
+
+## Go-live (added 2026-11-14 18:35 ET)
+
+**Kenneth, in TORQUE's session, 11-14 ~18:35 ET, after previewing the page at 127.0.0.1:4012:** "push the diagnostic page"
+
+- Ship `diagnostic.proposed.html` as is: refund line "In full if you cancel before kickoff" only (his "no refund" earlier today).
+- Add the `#how` link, footer link and sitemap entry per "Links to add".
+- This is relayed. If your rules need his go typed in your own tab, ask him there; TORQUE has told him so.
