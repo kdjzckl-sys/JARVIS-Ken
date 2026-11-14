@@ -28,6 +28,14 @@ Built 2026-11-05 at Kenneth's request. This is the source of truth for the live 
 - No Nasdaq logo, wordmark or colour (Unity rule).
 - The resume upload forces the form to "Only people in my organization can respond." That's fine, because every partner club is SHU. Files land in Kenneth's SHU OneDrive under `Apps/Microsoft Forms/<form title>/`.
 
+## One open-ended question + entry disclaimer (Kenneth 11-13, in JARVIS): LIVE, API-verified 2026-11-13 ~21:30 ET
+Kenneth: keep "why they want to go and what they're hoping to get out of it" as the ONLY open-ended question, and add the disclaimer "Submission of the form does not guarantee entry".
+- Q14 retitled (`title` + `formsProRTQuestionTitle`) to "Why do you want to go on this visit, and what are you hoping to get out of it?" Its subtitle stays "150 words max."
+- Seven questions DELETEd (each returned 204): the old Q10, Q11, Q12, Q13, Q15, Q16 and Q18. The short fact fields stayed: name, phone, class year, major, clubs, leadership role, resume, LinkedIn, career paths, how-heard.
+- Description (`description` + `formsProRTDescription`, guarded so each old string matched once): "Applying does not guarantee a spot." became "Submission of the form does not guarantee entry.", and "Plan on about 15 minutes." became "Plan on about 5 minutes."
+- **3 responses existed before the delete.** Deleting a question erases its answers, so the full export was saved first: `Downloads/Nasdaq-Visit-Applications-backup-2026-11-13.xlsx` (static `formapi/DownloadExcelFile.ashx` download; 3 rows, every essay column filled). Score those 3 applicants from that file. The form keeps only Q14 for them. "Open results in Excel" was NOT used, because it creates a synced OneDrive workbook rather than a file.
+- Read-back: 11 questions, status Active, rowCount 3. Designer tab closed after the write.
+
 ## Deadline change #2 (Kenneth 11-11, in JARVIS): LIVE, API-verified 2026-11-11 ~16:10 ET
 Kenneth: "move it to Next Tuesday". The deadline is now **Tue Nov 17, 11:59 p.m. ET** (`settings.EndTime` `2026-11-14T04:59Z` -> `2026-11-18T04:59Z`). Decisions are by **Fri Nov 20** (Kenneth picked it, since the old Mon 11-16 fell before the close). Same three fields as 11-09. The write was guarded: each old string had to appear exactly once, and the old EndTime had to match. It returned 204. A fresh read-back showed EndTime as the only changed setting, no other top-level field changed, the questions were untouched, and status is Active. The designer tab was closed right after. It matches the r11 flyers ("APPLY BY TUE 11.17").
 **API lesson (11-11):** the designer now loads the form from `.../users/<user>/light/forms('<id>')`, and `prefetchFormUrl` carries that `/light/` path. **PATCH to `/light/` returns 405 and changes nothing.** PATCH the plain `.../users/<user>/forms('<id>')` path, which GETs the same form.
@@ -47,9 +55,9 @@ Nasdaq Visit: Student Application
 ## Description
 Unity Trendsetters is bringing a group of Seton Hall students to Nasdaq on Wednesday, December 2, 2026, from 2:30 to 5:00 p.m. The afternoon includes a conversation with Unity founder John Gaiters and senior Nasdaq executives, a guided tour, and the live closing bell.
 
-Please note: there is a select number of seats for this visit. Applying does not guarantee a spot. We'll choose a small group from everyone who applies.
+Please note: there is a select number of seats for this visit. Submission of the form does not guarantee entry. We'll choose a small group from everyone who applies.
 
-There are no interviews, so your resume and answers are how we'll get to know you. Plan on about 15 minutes.
+There are no interviews, so your resume and answers are how we'll get to know you. Plan on about 5 minutes.
 
 Applications close Tuesday, November 17 at 11:59 p.m. We'll email everyone by Friday, November 20.
 
@@ -66,19 +74,14 @@ Applications close Tuesday, November 17 at 11:59 p.m. We'll email everyone by Fr
 8. **LinkedIn profile URL** (optional, text)
 9. **Which career paths interest you most right now? Select all that apply.** (R, multi-select): Sales & Trading / Investment Banking / Asset or Wealth Management / Equity Research / Private Equity or Venture Capital / Fintech / Entrepreneurship / Consulting / Accounting / Still exploring, plus an Other option
 
-### Get to know you
-10. **Tell us about yourself. Who are you outside of your resume?** (R, long text). Subtitle: "150 words max."
-11. **What's something you've built, started or led that you're proud of? What was your part in it?** (R, long text). Subtitle: "150 words max."
-12. **Where do you see yourself after Seton Hall, and what's pulling you in that direction?** (R, long text). Subtitle: "150 words max."
-13. **What's one book, podcast, class or person that changed how you think about business or markets? What did you take from it?** (R, long text). Subtitle: "100 words max."
-14. **Why do you want to go on this visit, and what do you want to walk away with?** (R, long text). Subtitle: "150 words max."
-15. **Nasdaq's listings team works with companies deciding where and when to go public. What's one question you'd ask a Nasdaq executive, and why that one?** (R, long text). Subtitle: "100 words max."
-16. **Pick a company that went public in the last two years, or a market story you've followed closely. What happened, and why does it matter?** (R, long text). Subtitle: "150 words max."
-17. **How did you hear about this visit?** (optional, choice): A club I'm in / A friend / Email / Instagram or social media / A professor or dean / Other
-18. **Anything else we should know about you?** (optional, long text)
+### Get to know you (the only open-ended question since 11-13)
+10. **Why do you want to go on this visit, and what are you hoping to get out of it?** (R, long text). Subtitle: "150 words max." (API order 14000; it was Q14.)
+11. **How did you hear about this visit?** (optional, choice): A club I'm in / A friend / Email / Instagram or social media / A professor or dean / Other
+
+Deleted 11-13: "Tell us about yourself", "something you've built, started or led", "where after Seton Hall", "one book, podcast, class or person", "one question for a Nasdaq executive", "a company that went public", "anything else". The 3 earlier applicants' answers to them are in the 11-13 backup xlsx.
 
 ## Selection (for Kenneth, not on the form)
-- Score the resume plus Q10-Q16 1-3 each (24 max). On Q15, a specific question that only Nasdaq could answer beats a generic one. Q16 rewards a real point of view over a summary. Q11 is the best single signal of initiative.
+- Score the resume plus the one essay (Q10, why go / what you hope to get) 1-3 each. With one essay, the resume, the leadership-role answer and club spread carry more of the call. For the 3 applicants from before 11-13, the backup xlsx also has their deleted essays.
 - Then balance across clubs (Q5) so no partner club is shut out. Seats: 20 total. Ask Schild whether that includes him and John.
 - After selection, collect from selected students only: confirmation they can make the full 2:30-5:00 window, photo consent, the dress code, and a 48-hour drop notice.
 - Responses export to Excel from the form's Responses tab. Resumes sit in OneDrive.

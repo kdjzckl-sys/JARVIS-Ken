@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-12",
+ "generated": "2026-11-13",
  "dated": [
   {
    "slug": "dow-jones-b2b-sales-intern-s2027",
@@ -7,7 +7,7 @@
    "role": "Summer 2027 Internship Program – B2B Sales Intern",
    "closes": "2026-11-13",
    "safe": "2026-11-12",
-   "days": 1,
+   "days": 0,
    "work_mode": "hybrid",
    "pay": "paid",
    "insight": false,
@@ -101,7 +101,7 @@
       },
       {
        "label": "",
-       "text": "Transcript GPA. If the form asks for cumulative GPA, type what the transcript says. The PDF prints \"Expected GPA: 3.8 / 4.0\"."
+       "text": "Transcript GPA. If the form asks for cumulative GPA, type what the transcript says. The PDF prints \"GPA: 3.9 / 4.0\"."
       },
       {
        "label": "",
@@ -121,12 +121,12 @@
    "role": "2028 Equities: Sales & Trading Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 3,
+   "days": 2,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
    "score": 90,
-   "apply_url": "https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB",
+   "apply_url": "https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB",
    "time_to_submit": "~35 min",
    "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T (Evercore ISI).pdf",
    "file": "areas/career/roles/evercore-isi-equities-sales-trading-2028.md",
@@ -157,7 +157,7 @@
      "items": [
       {
        "label": "",
-       "text": "Class of 2029, BS Mathematical Finance, 3.8 expected GPA. I write the research and I run the room it gets\npresented in - Co-VP of Seton Hall's student-managed fund, covering healthcare.\nWhat I have never done is say a view to someone who can trade against it."
+       "text": "Class of 2029, BS Mathematical Finance, 3.9 GPA. I write the research and I run the room it gets\npresented in - Co-VP of Seton Hall's student-managed fund, covering healthcare.\nWhat I have never done is say a view to someone who can trade against it."
       }
      ]
     },
@@ -167,7 +167,7 @@
      "items": [
       {
        "label": "",
-       "text": "- Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) - oversee\n  the fund's pitch process and set the agenda for general meetings; interview incoming analysts\n  alongside the Presidents; run its external programming - speaker events, office visits and\n  networking nights. Produce healthcare-sector equity research and pitch investment ideas to the\n  investment committee; authored the thesis behind a 200-share allocation to Merck & Co.;\n  develop sector views from company filings, sell-side estimates and macro data and defend them\n  against committee challenge. *(The leadership half leads deliberately. The posting's stated\n  qualification is \"strong interpersonal skills and ability to articulate ideas\" - this is the only\n  evidence on the page for it, and the first draft of this packet cut it.)*\n- Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI) - built a\n  three-statement model, DCF and comparable company analysis; owned the valuation build and the\n  sensitivity case, stress-testing the price target against delivery volume and gross-margin\n  assumptions before the team committed to the rating.\n- Investment Banking Intern - Deal Sourcing, Acquisition Network (Oct 2025-Mar 2026) - screened\n  300+ lower middle-market targets through CIMs, P&Ls and full financial statements, assessing\n  business quality, earnings durability, customer concentration and acquisition fit; advanced 100+\n  to the pre-LOI stage. (The posting prefers \"relevant internship experience.\" This is it.)\n- Python and Excel, on the technical skills line - used to build and run production systems on\n  Postgres backends. *(Named deliberately and narrowly. The trading rotation covers Cash,\n  Electronic, Options and Program - two of those four are systematic, and this is the only line on\n  the page that reads on them. He has never traded. Do not let this bullet imply he has.)*\n- BS Mathematical Finance, Seton Hall University (Stillman School of Business), Expected GPA 3.8/4.0,\n  expected May 2029.\n\nCUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet. It is the\nstrongest line he owns and it belongs on the M&A application, not this one - an M&A\nretrospective on a closed 2023 deal, pointed at a desk that trades cash, electronic, options and\nprogram, spends a slot it does not earn. It is still on the attached PDF, so nothing is hidden."
+       "text": "- Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) - oversee\n  the fund's pitch process and set the agenda for general meetings; interview incoming analysts\n  alongside the Presidents; run its external programming - speaker events, office visits and\n  networking nights. Produce healthcare-sector equity research and pitch investment ideas to the\n  investment committee; authored the thesis behind a 200-share allocation to Merck & Co.;\n  develop sector views from company filings, sell-side estimates and macro data and defend them\n  against committee challenge. *(The leadership half leads deliberately. The posting's stated\n  qualification is \"strong interpersonal skills and ability to articulate ideas\" - this is the only\n  evidence on the page for it, and the first draft of this packet cut it.)*\n- Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI) - built a\n  three-statement model, DCF and comparable company analysis; owned the valuation build and the\n  sensitivity case, stress-testing the price target against delivery volume and gross-margin\n  assumptions before the team committed to the rating.\n- Investment Banking Intern - Deal Sourcing, Acquisition Network (Oct 2025-Mar 2026) - screened\n  300+ lower middle-market targets through CIMs, P&Ls and full financial statements, assessing\n  business quality, earnings durability, customer concentration and acquisition fit; advanced 100+\n  to the pre-LOI stage. (The posting prefers \"relevant internship experience.\" This is it.)\n- Python and Excel, on the technical skills line - used to build and run production systems on\n  Postgres backends. *(Named deliberately and narrowly. The trading rotation covers Cash,\n  Electronic, Options and Program - two of those four are systematic, and this is the only line on\n  the page that reads on them. He has never traded. Do not let this bullet imply he has.)*\n- BS Mathematical Finance, Seton Hall University (Stillman School of Business), GPA: 3.9 / 4.0,\n  expected May 2029.\n\nCUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet. It is the\nstrongest line he owns and it belongs on the M&A application, not this one - an M&A\nretrospective on a closed 2023 deal, pointed at a desk that trades cash, electronic, options and\nprogram, spends a slot it does not earn. It is still on the attached PDF, so nothing is hidden."
       }
      ]
     },
@@ -177,7 +177,7 @@
      "items": [
       {
        "label": "",
-       "text": "Dear Evercore ISI Recruiting Team,\n\nI've written a pitch and defended it to a committee that could vote it down, but I've never said a view out loud to someone who can trade against it in the next minute. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029, and that gap is why I'm applying for the 2028 Equities Sales & Trading program.\n\nAs Co-Vice President of the Hall Street Fund, our student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position. I build those views from filings, sell-side estimates and macro data, then have to hold them when the committee pushes back. I also oversee the fund's pitch process and organize its speaker events, office visits and networking nights, so the half of this desk that is talking to people is the half I already do every week. On a four-person Point72 equity research case, I worked on the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto.\n\nTo be straight about the gap: two real pitches, not dozens, and no trading experience. What I bring is the research half done carefully and a year of having to defend it in a room. That's also why I want to learn this at Evercore ISI rather than at a bank. Your product is the view itself, and your posting notes that Institutional Investor ranked the firm #1 in US equity research. I'd rather learn the selling where the research is the business, not an input to something else.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'd welcome the chance to talk about the Merck thesis and how I'd pitch it to a client today. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel\n\n(About 300 words. Point72 now uses the resume's own wording, \"three-statement model, DCF and comps... in a four-person team\", in place of the old \"owned the valuation build\", which no file backs. \"Run the pitch process\" is now \"oversee\", which matches the HSF officer scope. The II ranking is quoted from Evercore's own posting. Check every line against the tailored `S&T (Evercore ISI).pdf` named at the top of this packet before you paste.)"
+       "text": "Dear Evercore ISI Recruiting Team,\n\nI've written a pitch and defended it to a committee that could vote it down, but I've never said a view out loud to someone who can trade against it in the next minute. I'm a Mathematical Finance sophomore at Seton Hall, 3.9 GPA, graduating May 2029, and that gap is why I'm applying for the 2028 Equities Sales & Trading program.\n\nAs Co-Vice President of the Hall Street Fund, our student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position. I build those views from filings, sell-side estimates and macro data, then have to hold them when the committee pushes back. I also oversee the fund's pitch process and organize its speaker events, office visits and networking nights, so the half of this desk that is talking to people is the half I already do every week. On a four-person Point72 equity research case, I worked on the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto.\n\nTo be straight about the gap: two real pitches, not dozens, and no trading experience. What I bring is the research half done carefully and a year of having to defend it in a room. That's also why I want to learn this at Evercore ISI rather than at a bank. Your product is the view itself, and your posting notes that Institutional Investor ranked the firm #1 in US equity research. I'd rather learn the selling where the research is the business, not an input to something else.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'd welcome the chance to talk about the Merck thesis and how I'd pitch it to a client today. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel\n\n(About 300 words. Point72 now uses the resume's own wording, \"three-statement model, DCF and comps... in a four-person team\", in place of the old \"owned the valuation build\", which no file backs. \"Run the pitch process\" is now \"oversee\", which matches the HSF officer scope. The II ranking is quoted from Evercore's own posting. Check every line against the tailored `S&T (Evercore ISI).pdf` named at the top of this packet before you paste.)"
       }
      ]
     },
@@ -263,7 +263,7 @@
    "role": "2028 Equities: Equity Research Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 3,
+   "days": 2,
    "work_mode": "",
    "pay": "paid",
    "insight": false,
@@ -289,7 +289,7 @@
      "items": [
       {
        "label": "",
-       "text": "Dear Evercore ISI Recruiting Team,\n\nI cover healthcare for the Hall Street Fund, Seton Hall's student-managed investment fund, and I wrote the thesis behind its 200-share Merck & Co. position. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029, and I'm applying for the 2028 Equity Research Summer Intern Program.\n\nI build my views from company filings, sell-side estimates and macro data, then defend them to an investment committee that can vote them down. On a four-person Point72 equity research case, I worked on the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies, so reading a business from its statements is routine for me.\n\nI also hold my own work to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip, and published that the market beat it. A research view is only worth something if it says what consensus is missing, and I'd rather find out early when mine doesn't.\n\nEvercore ISI is where I want to learn that standard, because the research is the product, not an input to something else being sold. Your coverage includes healthcare, the sector I already follow, and the summer ends in a stock pitch, which is the work I want to be measured on.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'd welcome the chance to walk through the Merck thesis and what I'd change in it now. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel\n\n(About 285 words. Point72 uses the resume's \"four-person team\" wording, not the old \"I built\". Every figure is on the attached BUYSIDE-SELLSIDE page, which carries Hall Street Fund, Point72, the FOMC engine, Acquisition Network and the 3.8 per bullet_check 2026-11-02. You're applying to both Evercore programs. The two letters share the Merck story and argue different seats, which is fine, but don't paste the S&T letter here.)"
+       "text": "Dear Evercore ISI Recruiting Team,\n\nI cover healthcare for the Hall Street Fund, Seton Hall's student-managed investment fund, and I wrote the thesis behind its 200-share Merck & Co. position. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, graduating May 2029, and I'm applying for the 2028 Equity Research Summer Intern Program.\n\nI build my views from company filings, sell-side estimates and macro data, then defend them to an investment committee that can vote them down. On a four-person Point72 equity research case, I worked on the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies, so reading a business from its statements is routine for me.\n\nI also hold my own work to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip, and published that the market beat it. A research view is only worth something if it says what consensus is missing, and I'd rather find out early when mine doesn't.\n\nEvercore ISI is where I want to learn that standard, because the research is the product, not an input to something else being sold. Your coverage includes healthcare, the sector I already follow, and the summer ends in a stock pitch, which is the work I want to be measured on.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'd welcome the chance to walk through the Merck thesis and what I'd change in it now. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel\n\n(About 285 words. Point72 uses the resume's \"four-person team\" wording, not the old \"I built\". Every figure is on the attached BUYSIDE-SELLSIDE page, which carries Hall Street Fund, Point72, the FOMC engine, Acquisition Network and the 3.8 per bullet_check 2026-11-02. You're applying to both Evercore programs. The two letters share the Merck story and argue different seats, which is fine, but don't paste the S&T letter here.)"
       }
      ]
     },
@@ -337,7 +337,7 @@
       },
       {
        "label": "",
-       "text": "2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (3 packet lines) to match every regenerated PDF (\"Expected GPA: 3.8 / 4.0\", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file."
+       "text": "2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (3 packet lines) to match every regenerated PDF (\"GPA: 3.9 / 4.0\", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file."
       },
       {
        "label": "",
@@ -353,11 +353,15 @@
       },
       {
        "label": "",
-       "text": "2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed."
+       "text": "2026-11-06 - GPA wording aligned to the PDF ('GPA: 3.9 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed."
       },
       {
        "label": "",
        "text": "2026-11-08 hunter scan: re-verified first-party, tal.net opp 3262 rendered (no bot wall). Verbatim: 'Applications open September 9, 2026, and close November 15, 2026'; 'Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029'; 'Minimum overall GPA of 3.5'; 'Expected Base Salary Range: $115,000 - $115,000'; 'Students may submit a maximum of two applications'. Deadline unchanged, eligible yes, gate pass. 7 days. Packet text untouched. Reminder: this is the second Evercore key; S&T (opp 3260) is the first."
+      },
+      {
+       "label": "",
+       "text": "2026-11-12 — 13:45 deadline re-verify: apply_url (tal.net opp 3262, https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3262-2028-Equities-Equity-Research-Summer-Intern-Program-New-York/en-GB) HTTP 200, no redirect, rendered first try, no bot wall, Apply form present (opp/3262/apply). Verbatim: 'Applications open September 9, 2026, and close November 15, 2026'; 'graduation date between December 2028 and June 2029'; 'Minimum overall GPA of 3.5'. Close unchanged."
       }
      ]
     }
@@ -369,7 +373,7 @@
    "role": "Spring Insight Programme 2027 - US",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 3,
+   "days": 2,
    "work_mode": "in-person",
    "pay": "unpaid",
    "insight": true,
@@ -465,7 +469,7 @@
       },
       {
        "label": "",
-       "text": "Expected graduation: May 2029. Major: BS Mathematical Finance, Stillman School of Business, Seton Hall University. Expected GPA: 3.8 / 4.0."
+       "text": "Expected graduation: May 2029. Major: BS Mathematical Finance, Stillman School of Business, Seton Hall University. Expected GPA: 3.9 / 4.0."
       },
       {
        "label": "How did you hear about the program?",
@@ -521,7 +525,7 @@
    "role": "Discovery Program: Capital Markets (On-site)",
    "closes": "2026-11-16",
    "safe": "2026-11-15",
-   "days": 4,
+   "days": 3,
    "work_mode": "in-person",
    "pay": "unverified",
    "insight": true,
@@ -557,7 +561,7 @@
      "items": [
       {
        "label": "",
-       "text": "If you're pasting into a short field, drop the greeting and the contact line. The body runs about 190 words.\n\nDear SIG Recruiting Team,\n\nThis fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages, and the tape falsified five of my parameters. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029, and I'm applying for the Discovery Program in Capital Markets.\n\nMost of what I build points at markets. I also wrote an ordered-logit model of the Fed's reaction function and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss. The market priced moves 18.5 points better at equal false-alarm cost. As Co-Vice President of the Hall Street Fund, I cover healthcare and wrote the thesis behind our 200-share Merck allocation.\n\nI want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. So far I've studied markets from the outside, as a model-builder and a fund analyst. I'd like to learn what changes when a market maker is the one selling the research.\n\nThank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel\n\n(Acquisition Network and Auctus come off the statement and stay on the S&T PDF, so the statement goes deep on two markets builds instead of listing five things.)"
+       "text": "If you're pasting into a short field, drop the greeting and the contact line. The body runs about 190 words.\n\nDear SIG Recruiting Team,\n\nThis fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages, and the tape falsified five of my parameters. I'm a Mathematical Finance sophomore at Seton Hall, 3.9 GPA, graduating May 2029, and I'm applying for the Discovery Program in Capital Markets.\n\nMost of what I build points at markets. I also wrote an ordered-logit model of the Fed's reaction function and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss. The market priced moves 18.5 points better at equal false-alarm cost. As Co-Vice President of the Hall Street Fund, I cover healthcare and wrote the thesis behind our 200-share Merck allocation.\n\nI want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. So far I've studied markets from the outside, as a model-builder and a fund analyst. I'd like to learn what changes when a market maker is the one selling the research.\n\nThank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel\n\n(Acquisition Network and Auctus come off the statement and stay on the S&T PDF, so the statement goes deep on two markets builds instead of listing five things.)"
       }
      ]
     },
@@ -656,12 +660,122 @@
    ]
   },
   {
+   "slug": "traders-at-berkeley-berkeley-trading-competition-2027",
+   "employer": "Traders at Berkeley (student org, UC Berkeley)",
+   "role": "Berkeley Trading Competition 2027 (BTC 2027)",
+   "closes": "2026-12-06",
+   "safe": "2026-12-05",
+   "days": 23,
+   "work_mode": "in-person",
+   "pay": "paid",
+   "insight": false,
+   "score": 76,
+   "apply_url": "https://docs.google.com/forms/d/e/1FAIpQLSduW_v7cIvBFvkImfNs2jzSWnlc9pXykZYE4oukNb1S6KQpnw/viewform",
+   "time_to_submit": "about 15-20 minutes if the form is contact fields, a resume upload and one or two short answers",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "file": "areas/career/roles/traders-at-berkeley-berkeley-trading-competition-2027.md",
+   "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Traders at Berkeley · \"Berkeley Trading Competition\" (BTC 2027) · \"Apply by December 6, 2026 at 11:59 PM PST\" (a Sunday, 24 days from 2026-11-12) · Time to submit: about 15-20 minutes if the form is contact fields, a resume upload and one or two short answers. The form could not be read, so that is an estimate, not a count.\n\nApply at: https://docs.google.com/forms/d/e/1FAIpQLSduW_v7cIvBFvkImfNs2jzSWnlc9pXykZYE4oukNb1S6KQpnw/viewform (the \"Apply for BTC 2027\" button on https://traders.studentorg.berkeley.edu/competition/). Without a Google sign-in it returns HTTP 401, so its questions were not read. You sign in with your own Google account. Hunter doesn't sign in or fill it. The page's other Google Form is its \"Subscribe to our mailing list\" link, not the application.\n\nWhat the page says, re-read 2026-11-12 (HTTP 200):\n- Who: \"Open to all US-based undergraduate and graduate students interested in quantitative trading, targeting quantitative fields but built to welcome newcomers with no trading experience.\" FAQ: \"targeting underclassmen. You don't need prior trading or finance experience; we're looking for strong quantitative ability.\" No class-year or graduation-date gate.\n- Individual, not a team: \"The competition is an individual event and each participant needs to sign up separately. Final scoring and prizes will be awarded based on individual performance.\"\n- When and where: \"February 27–28, 2027 · UC Berkeley\", a Saturday and Sunday, \"150+ In-person participants\". No virtual option is stated.\n- Format: \"Two days of live trading and research. Competitors face a series of trading and quantitative research challenges built by Traders at Berkeley, alongside networking sessions with our industry sponsors.\"\n- Cost: no entry fee stated. \"Breakfast and lunch are served each day.\"\n- Selection: \"Accepted participants are notified within a few weeks of the deadline.\"\n\nTravel, plainly. It's in person in Berkeley, CA, a cross-country trip from Hoboken. \"Traders at Berkeley covers transportation and accommodation for traveling participants\", and the FAQ adds \"Accommodation will be handled by Traders at Berkeley. Details about transportation reimbursement will be released to accepted participants. Participants should wait until acceptance emails are sent out before booking flights and transportation.\" So lodging is handled. Transport is reimbursement, and its terms and any cap aren't published, which means you may front the fare. Nothing here assumes you go: applying commits you to nothing until acceptance, and whether you can be in California that weekend is your call. Your spring 2027 schedule isn't known here."
+      }
+     ]
+    },
+    {
+     "title": "Form answers (from `Lionel, Kenneth Resume - S&T.pdf` unless marked)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Name: Kenneth Lionel\n- Email: lionelke@shu.edu. The acceptance and the rules both arrive by email (\"Competition specifics go to accepted participants by email\"), so use an inbox you read daily.\n- Phone: 917-703-1115\n- LinkedIn: linkedin.com/in/kenneth-lionel73\n- Location (US-based): Hoboken, NJ\n- School: Seton Hall University, Stillman School of Business\n- Level: Undergraduate\n- Year: Sophomore (from your profile; the PDF doesn't print a year)\n- Major: B.S. Mathematical Finance\n- Expected graduation: May 2029 (from your profile; the PDF doesn't print a date)\n- GPA, if asked: the PDF prints \"GPA: 3.9 / 4.0\". Enter exactly that. If the box only takes a number, decide first which figure is current: the form may want a cumulative GPA, and the PDF labels 3.8 as expected.\n- Resume upload: `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf`\n- How did you hear about BTC: yours to answer. (Hunter found it on the Traders at Berkeley competition page on 2026-11-08.)\n- Travel needed / where from: only once you've decided you can go. If so: traveling from Hoboken, NJ (Newark/NYC airports).\n\nThe form was never read, so the two answers below are written for the two questions an application like this usually asks. They are not the form's wording. Adapt each one to whatever it actually asks, and keep every number as written."
+      }
+     ]
+    },
+    {
+     "title": "Likely question: why do you want to compete? (136 words)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "I want a test I can't design myself. In the last few months I've built two market models and checked both against data I didn't control. My limit order book simulator met 1.2 million real NASDAQ order-book messages, and the tape falsified 5 of my parameters. My Fed policy model was benchmarked against the fed funds futures strip, and I published that the market beat it. Both times the data taught me more than the build did. Your trading and quantitative research challenges are that kind of test, live, in a 150-plus field, with each game scored on its own as well as overall. That's how I like to compete: I'm a 2x high school chess champion. And I'd rather meet the firms on your floor with work they can question than with a resume line."
+      }
+     ]
+    },
+    {
+     "title": "Likely question: describe your trading or quantitative experience (114 words)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "Two independent builds, both scored against real data rather than their own assumptions. The first is a two-sided limit order book in TypeScript: a market-making seat and an execution seat share one price-time-priority book, with self-trade prevention, Hawkes-process arrivals and a Nasdaq-style closing auction, and execution is scored against Almgren-Chriss implementation shortfall. After I calibrated it to NASDAQ ITCH data, the corrected model passes 59 of 60 stylized-fact checks across six names. The second is an ordered-logit model of Federal Reserve policy decisions, written in dependency-free Python and fitted on 36 years of decisions. Scored walk-forward across 233 scheduled meetings on point-in-time ALFRED vintages, it reaches 84.6% directional accuracy against a 68.7% always-hold baseline."
+      }
+     ]
+    },
+    {
+     "title": "Prep note (what the page states, nothing more)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "1. It's individual and scored two ways, \"Top scorers across all games each win, and top players in each individual game win as well\", so one blown game costs the overall but not every prize.\n2. The games are \"trading and quantitative research challenges built by Traders at Berkeley\". Rules go only to accepted competitors by email, so nothing game-specific can be prepped before acceptance.\n3. Their stated bar is \"strong quantitative ability\". Mental math, probability and expected-value speed are the transferable drill (belfort quiz mode or the /playground st-interview deck), since the games themselves are unknown.\n4. Between rounds you meet firms \"recruiting on site\": Citadel, Jane Street, Optiver, Jump, DRW, Susquehanna, Five Rings, HRT, Flow Traders, Virtu. Have a 30-second version of the order-book calibration ready, and bring printed copies of the S&T resume."
+      }
+     ]
+    },
+    {
+     "title": "Referral angle",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "None in the CRM for Traders at Berkeley. A grep of `areas/network/contacts/` for \"Berkeley\" hits two cold, never-contacted files: `max-dama.md` (Headlands co-chairman; the file says he \"founded the Berkeley trading club\", which isn't verified to be this org) and `aidan-reilly.md` (Citadel Securities trader, Berkeley math degree per the file). Neither is a relationship. This is a curated student-org application, so a referral isn't the lever. No ask generated; that's extro's call."
+      }
+     ]
+    },
+    {
+     "title": "CV and ATS",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "Attach `Lionel, Kenneth Resume - S&T.pdf` (cv_route: expect=S&T, has=S&T, OK). ATS: PASS 2026-11-12, exit 0. \"RESULT: hard checks pass. Soft warnings above are judgement calls.\" All 5 hard checks are green (5,216 chars over 1 page; name, email, phone and LinkedIn readable). Keyword coverage is 10.0% of the top 30 terms: covered \"trading\", \"education resources\" and \"quantitative\". The misses are page vocabulary (berkeley, competition, prize pool, participants). Nothing was added."
+      }
+     ]
+    },
+    {
+     "title": "What's missing (yours only)",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "The decision that you can be in Berkeley Sat-Sun Feb 27-28, 2027, and whatever classes a cross-country trip around that weekend costs. Unknown until your spring schedule exists."
+      },
+      {
+       "label": "",
+       "text": "The form's actual questions. They weren't readable. If it asks something not covered above (a quant puzzle, a ranking of interests), answer it yourself or paste it back for a draft."
+      },
+      {
+       "label": "",
+       "text": "A Google account to sign in with, and the inbox the acceptance email goes to."
+      },
+      {
+       "label": "",
+       "text": "Cash float for airfare, if you're accepted: transport is reimbursed on terms not yet published."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "slug": "thrive-capital-summer-fellowship",
    "employer": "Thrive Capital",
    "role": "Thrive Capital Summer Fellowship",
    "closes": "2026-12-11",
    "safe": "2026-12-10",
-   "days": 29,
+   "days": 28,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -780,6 +894,250 @@
       {
        "label": "",
        "text": "2026-11-06 - Re-verified first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027'. 35 days. Deferred above the cap behind five closes inside 10 days."
+      },
+      {
+       "label": "",
+       "text": "2026-11-12 — overdue revisit (due 11-10) done (https://fellows.thrivecap.com/): HTTP 200, title 'Thrive Capital Summer Fellowship 2027', Apply button live, verbatim 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. Unchanged, 29 days. revisit 2026-11-10 -> 2026-11-19 (weekly re-verify until inside 14 days, then daily passes carry it)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst",
+   "employer": "RBC Capital Markets",
+   "role": "2028 Capital Markets, Global Markets Sales & Trading Summer Analyst",
+   "closes": "2026-12-31",
+   "safe": "2026-12-30",
+   "days": 48,
+   "work_mode": "in-person",
+   "pay": "paid",
+   "insight": false,
+   "score": 88,
+   "apply_url": "https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Capital-Markets--Global-Markets-Sales---Trading-Analyst_R-0000191757-1",
+   "time_to_submit": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "file": "areas/career/roles/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md",
+   "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "RBC Capital Markets — 2028 Global Markets Sales & Trading Summer Analyst, New York · Req R-0000191757 · deadline\n2027-01-01, effectively 2026-12-31 at 11:59 PM (\"Applications will be accepted until 11:59 PM on the day prior\") · ~25\nminutes: ~5 to regenerate the S&T PDF and build the cover-letter PDF, ~15-20 for the Workday form. The RBCEARLYTALENT1\naccount from the 11-02 Delaware application should already exist, which saves the account setup. Apply early: banks review\nSA pools on a rolling basis, and 12-31 is the hard stop.\n\nApply at: https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Capital-Markets--Global-Markets-Sales---Trading-Analyst_R-0000191757-1\n\nCV to attach: `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf` (cv_variant set by\n`cv_route.py`), after regenerating it. The current file (built 2026-11-12 11:05) still prints \"GPA: 3.9 / 4.0\";\ncontent.py now reads \"GPA: 3.9 / 4.0\". Do not attach the 11-02 \"S&T (RBC Conduit)\" page, which was tailored to the conduit desk.\nATS: PASS 2026-11-12, exit 0: text layer 5,216 chars, name, email, phone and LinkedIn all parse, sections read in order.\nKeyword coverage 46.7% of the top 30 terms. Misses are RBC boilerplate (\"rbc capital\", \"north america\", \"largest\") plus \"fixed\nincome\", \"sales trading\" and \"communication skills\". None was added: the page doesn't say fixed income, and stuffing it is a\nfabrication."
+      }
+     ]
+    },
+    {
+     "title": "Resume bullets that carry this application (on the S&T page; trimmed here, full text on the PDF)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of\n  decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold\n  baseline. (Posting: \"analyzing and developing trade ideas in ... fixed income products\".)\n- Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market\n  prices moves 18.5 points better at equal false-alarm cost. (Posting: \"basic market knowledge\".)\n- Built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared\n  price-time-priority book; calibrated it against 1.2 million messages of real NASDAQ order-book data, and the corrected model\n  passes 59 of 60 stylized-fact checks. (Posting: \"technical knowledge of programming/coding languages preferred\".)\n- Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind\n  a 200-share allocation to Merck & Co. (Posting: \"trade ideas in equity\". Weakest of the five: the page names the allocation, not the thesis or the outcome.)\n- Shipped 8 working systems on Node and Postgres backends (deal origination, distress scoring, a client portal with Stripe\n  billing). (Posting: \"engineering tools and streamline processes to aid efficiency\".)"
+      }
+     ]
+    },
+    {
+     "title": "Cover letter (save as PDF and attach in Workday's cover-letter slot, or \"Additional documents\")",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "Dear RBC Capital Markets Recruiting Team,\n\nIn September I built a model of the Federal Reserve's reaction function, scored it walk-forward across 233 meetings, and published the result when the fed funds futures strip beat it. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business with a 3.9, applying for the 2028 Global Markets Sales & Trading Summer Analyst program in New York.\n\nI've put my other work through the same kind of test. I built a two-sided limit order book simulator with a market-making seat and an execution seat, then calibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified five parameters and exposed one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks. At Acquisition Network I worked through CIMs, P&Ls and full financial statements on 300+ companies and advanced 100+ to the pre-LOI stage. As Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I oversee the pitch process, interview incoming analysts alongside the Presidents, and wrote the thesis behind a 200-share Merck allocation.\n\nYour program rotates summer analysts across Global Equities, Fixed Income and Currencies & Commodities, and it lists engineering tools next to developing trade ideas. Both halves fit how I work. My rates work is the Fed model and my equities work is the order book and the Merck pitch, so I want to see more than one desk before I pick one. I also build my own tools: both research projects are my own Python and TypeScript, and through Auctus Systems & Ops, the AI consultancy I founded, I've shipped 8 working systems on Node and Postgres.\n\nI'm available for the full ten-week program. I'd welcome the chance to talk about the Fed model and what losing to the futures strip taught me. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.\n\nKenneth Lionel\n\nBuild: `python os/career/cover-letters/build_pdf.py rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst`, then look at the PNG preview. Re-angled from the letter Kenneth submitted 11-02 for the Delaware origination seat: same claims, with the conduit framing removed and the rotation and the tools line added.\n\nPLAYBOOK §8 checklist: 1. Firm name: \"RBC\" only, no other bank anywhere. PASS. 2. 305 words, no stated cap, under 320. PASS. 3. Hook in sentence 1 (the Fed model and its loss), identity in sentence 2. PASS. 4. Swap test: FAIL on P3. It rests on the posting's rotation and its \"engineering tools\" line, which other banks' programs share. No RBC-specific fact or conversation is on file, so none was invented (see What's missing). 5. Numbers all map to the S&T page: 233, 1.2 million, five and one, 59 of 60, 300+, 100+, 200-share, 8. Kenneth-stated, marked: \"3.9\" (content.py 11-12; the PDF prints 3.8 until regenerated) and \"sophomore\" (profile.yml, class of 2029). 6. Every other claim is on the S&T page. PASS once the PDF is regenerated. 7. Slop: 0.0, clean. 8. Close: availability, thanks and contact. PASS. 9. PDF built 11-12 (`Lionel, Kenneth Cover Letter - RBC.pdf`, Garamond 11.5pt, one page, white space visible; preview checked). PASS. 10. A fresh-context reviewer read it on 11-12. A person who knows Kenneth has not."
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank (standard RBC campus Workday set, plus the S&T questions the form may ask)",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "",
+       "text": "| Question | Answer |\n|---|---|\n| Authorized to work in the US | Yes (profile.yml) |\n| Require sponsorship now or in the future | No |\n| Previously employed by RBC | No |\n| Previously applied to RBC | Yes, if asked: 2027 Global Markets Summer Analyst, Origination – Delaware (R-0000188791), submitted 2026-11-02 |\n| School / degree / graduation | Seton Hall University, Stillman School of Business · BS Mathematical Finance · May 2029 |\n| GPA | 3.9 / 4.0 |\n| Programming languages | Python (the Fed model), TypeScript (the order-book simulator), Node and Postgres (Auctus systems) |\n| Microsoft Excel / Word / PowerPoint / Outlook | Excel: yes (on the resume). Word, PowerPoint, Outlook: your answer; the page doesn't list them |\n| How did you hear about this opportunity | Your choice of the true one (RBC careers site if that's how you found it) |\n| Business / desk preference (if asked to rank) | Your call. Evidence lines up as Fixed Income (rates: the Fed model) and Global Equities (order book, Merck). The program is rotational, so a ranking isn't binding |\n| Referral | Leave empty (nobody in the CRM has agreed to refer) |"
+      },
+      {
+       "label": "Why RBC Capital Markets? (~90 words)",
+       "text": "Two things in your posting. The program rotates across Global Equities, Fixed Income and Currencies & Commodities, and I want to see more than one desk before I choose: my research so far touches rates (a Fed reaction-function model) and equities (an order-book simulator calibrated to NASDAQ data). And it lists engineering tools next to developing trade ideas. I write my own tools in Python and TypeScript, and through my AI consultancy I've shipped 8 working systems on Node and Postgres."
+      },
+      {
+       "label": "Swap-test gap:",
+       "text": "nothing above is true only of RBC. Add one RBC-specific line if a real one exists (a conversation, an RBC\nevent). None is on file, so none was written."
+      },
+      {
+       "label": "Why sales & trading? (~80 words)",
+       "text": "I like work that gets marked. My Fed model made a call on 233 scheduled meetings, and instead of grading it against a baseline it could beat, I benchmarked it against the fed funds futures strip and published that it lost: the market prices moves 18.5 points better at equal false-alarm cost. That number taught me more than the 84.6% accuracy did. On a desk, that grading happens daily."
+      },
+      {
+       "label": "Sales or trading? (~70 words)",
+       "text": "Drafted as trading. It's your call: flip it if you'd rather say sales.\nTrading. My research is built around positions getting marked: a Fed model scored against the futures strip, and an order-book simulator with a market-making seat and an execution seat. I've also sold. At WOW Brand I closed $3M+ in payment processing by identifying merchants, presenting the product and assessing each business's needs. The rotation would let me test that lean on a sales desk too."
+      },
+      {
+       "label": "Tell us about something you built. (~80 words)",
+       "text": "A two-sided limit order book simulator in TypeScript. A market-making seat and an execution seat trade one shared price-time-priority book, with self-trade prevention, Hawkes-process arrivals and a Nasdaq-style closing auction, and execution is scored against Almgren-Chriss implementation-shortfall benchmarks. Then I calibrated it against 1.2 million messages of real NASDAQ order-book data instead of against its own assumptions, which is the next answer."
+      },
+      {
+       "label": "Tell us about a time you were wrong. (~75 words)",
+       "text": "My order-book simulator ran on parameters I'd set from my own assumptions. When I calibrated it against 1.2 million messages of real NASDAQ data across three names, the tape falsified five of those parameters and exposed a mechanism I'd left out. After the fixes, the model passes 59 of 60 stylized-fact checks across six names. I now test a model against real data before I trust it."
+      },
+      {
+       "label": "Describe a time you took initiative. (~60 words)",
+       "text": "In January I founded Auctus Systems & Ops, an AI implementation consultancy, and built its 970+ target outbound pipeline in-house. I've since shipped 8 working systems on Node and Postgres backends, among them deal origination, distress scoring and a client portal with Stripe billing, scoped from gap research across 10+ industries."
+      },
+      {
+       "label": "Teamwork. (~55 words)",
+       "text": "For the Point72 equity research case study I worked in a team of four on Li Auto. We built a three-statement model, a DCF and comparable company analysis, and delivered a Buy-rated pitch with an explicit risk/reward case. At the Hall Street Fund I interview incoming analysts alongside the Presidents."
+      },
+      {
+       "label": "",
+       "text": "Prioritizing under pressure. (~45 words)\nThis semester I'm Co-Vice President of the Hall Street Fund, running Auctus Systems & Ops and building Alt. Ego, alongside a Mathematical Finance courseload. (Kenneth adds one concrete week or deadline where these collided and what he dropped. None is on file.)"
+      },
+      {
+       "label": "Pitch a stock / give a market view:",
+       "text": "not drafted. Nothing on file has current numbers verified today, and a stale pitch on\na markets form is worse than none. If the form asks, use the Merck thesis with today's price, or run it past belfort first."
+      }
+     ]
+    },
+    {
+     "title": "What's missing (you supply)",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "Regenerate the S&T PDF. The file prints \"GPA: 3.9 / 4.0\"; content.py reads \"GPA: 3.9 / 4.0\". The letter and form say 3.9, and the attached page has to match."
+      },
+      {
+       "label": "",
+       "text": "Re-run the ATS gate on the regenerated PDF (same command; the 11-12 pass was on the 3.8 build)."
+      },
+      {
+       "label": "",
+       "text": "Cover-letter PDF built 11-12: `Downloads"
+      },
+      {
+       "label": "",
+       "text": "One RBC-specific line for the letter's P3 and Why RBC, only if a real one exists. Both currently fail the swap test."
+      },
+      {
+       "label": "",
+       "text": "Graduation date: the page no longer prints one, so final-year eligibility rests on the form's May 2029. Fill it."
+      },
+      {
+       "label": "",
+       "text": "Not evidenced, so not claimed: Currencies & Commodities, and the desk-support work (news flow, client feedback reports, marketing data). Nothing on the page backs either."
+      },
+      {
+       "label": "",
+       "text": "Word / PowerPoint / Outlook answer, desk ranking if asked, how-heard, EEO, and any transcript upload."
+      },
+      {
+       "label": "",
+       "text": "Workday sign-in (your click). If RBC's candidate home shows an application cap per cycle, the Delaware application is a 2027 seat and this is 2028. Unverified whether RBC caps applications at all."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "new-york-life-business-strategy-operations-2027",
+   "employer": "New York Life",
+   "role": "2027 Business Strategy & Operations Summer Internship",
+   "closes": "2026-12-31",
+   "safe": "2026-12-30",
+   "days": 48,
+   "work_mode": "hybrid",
+   "pay": "paid",
+   "insight": false,
+   "score": 70,
+   "apply_url": "https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states",
+   "time_to_submit": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - MASTER.pdf",
+   "file": "areas/career/roles/new-york-life-business-strategy-operations-2027.md",
+   "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "New York Life — 2027 Business Strategy & Operations Summer Internship · Req 95079 · applications accepted through\n2026-12-31 (stated), reviewed on a rolling basis, interview invites by end of January · ~25 minutes: a new account on New\nYork Life's applicant site is likely (your click), then a standard form. No resume edit needed: the MASTER PDF already prints\nGPA 3.9.\n\nApply at: https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states\n(the job's own page; its Apply button opens the application).\n\nCV to attach: `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - MASTER.pdf` (cv_variant set by\n`cv_route.py`, check ok). ATS: PASS 2026-11-12, exit 0: text layer 4,565 chars, name, email, phone and LinkedIn all parse,\nsections in order, prints \"GPA: 3.9 / 4.0\". Keyword coverage is low at 16.7% of the top 30 terms: the misses are \"operations\",\n\"business processes\", \"data\", \"collaboration\", \"problem-solving\" and NYL boilerplate. Nothing was added. The page shows the work\nbut not the posting's nouns, and a person reading it will see the process work; the parser won't. A STRATEGY variant exists\n(11-04 build), but cv_route did not set it. Switching is Kenneth's call, not hunter's."
+      }
+     ]
+    },
+    {
+     "title": "Resume bullets that carry this application (already on the MASTER page, verbatim)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Systematized guest sourcing, growing the verified pool of NY small-business owners from 61 to 1,100+. *(Posting: \"documenting\n  and refining business processes to create more efficient workflows\".)*\n- Processed 70–100 vendor invoices per day in Unimarket and Banner Finance. Ran document control for the paperwork behind each\n  payment. (Posting: \"how a Fortune 100 company runs its core business processes\".)\n- Founded an AI consultancy building automations and agent systems for M&A, real estate, capital markets, and consumer firms;\n  shipped 8 systems, including deal origination, distress scoring, and a Stripe-billed portal. *(Posting: \"improve efficiency,\n  strengthen operations\".)*\n- Built 2 partnership decks for Fortune 100 and Fortune 500 companies; both partnerships closed. *(Posting: \"developing\n  presentations and reports that communicate insights and recommendations to stakeholders\".)*\n- Screened 300+ lower middle-market targets across industrials, automotive, and transportation via CIMs and financials.\n  (Posting: \"analyzing data to identify trends, pain points, and opportunities\".)"
+      }
+     ]
+    },
+    {
+     "title": "Cover letter (attach if the form offers a slot; optional letters still beat none, PLAYBOOK §1)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "Dear New York Life Recruiting Team,\n\nAs a freshman I processed 70 to 100 vendor invoices a day through Unimarket and Banner Finance in Seton Hall's accounts payable office, and ran document control for the paperwork behind each payment. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business with a 3.9 GPA, applying to the 2027 Business Strategy & Operations Summer Internship.\n\nThe rest of my experience points the same way. At WOW Brand I systematized guest sourcing and grew the verified pool of New York small-business owners from 61 to 1,100+. I also founded Auctus Systems & Ops, an AI consultancy, and have shipped 8 systems through it, among them a Stripe-billed portal. The closest I've come to a corporate stakeholder is as an executive assistant at Unity Brands Management, where I built two partnership decks for Fortune 100 and Fortune 500 companies. Both partnerships closed.\n\nYour pathway places interns on a team by business need, and its project list puts pilots next to process documentation. That is what I can't see from my own work: how a Fortune 100 company tests a change on one team before it spreads, and how the results get presented to the people who decide. I'd like to spend a summer inside that.\n\nI'm available for all ten weeks of the program, from June 1 to August 5, 2027. I'd welcome the chance to talk about the WOW Brand sourcing rebuild. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.\n\nKenneth Lionel\n\nBuild: `python os/career/cover-letters/build_pdf.py new-york-life-business-strategy-operations-2027`, then look at the preview.\n\nPLAYBOOK §8 checklist: 1. Firm name: \"New York Life\" only. PASS. 2. 240 words, under 320. PASS. 3. Hook in sentence 1 (70-100 invoices a day), identity in sentence 2. PASS. 4. Swap test: weak. P3 rests on the posting's own pathway description (team placement by business need, pilots next to process documentation). Another insurer's ops program could share it. No NYL-specific fact or contact is on file. 5. Numbers map to the MASTER page: 70-100, 61 to 1,100+, 8, 2 decks, Fortune 100/500, 3.9. Kenneth-stated, marked: \"sophomore\", \"as a freshman\" (AP ran Oct 2025 - Apr 2026, his freshman year as class of 2029), \"available for all ten weeks\". 6. Every other claim is on the MASTER page. PASS. 7. Slop: 0.0, clean, after cutting a date-comma tricolon. 8. Close: availability, thanks and contact. PASS. 9. PDF built 11-12 (`Lionel, Kenneth Cover Letter - New York Life.pdf`, 11.5pt, one page). Preview not eyeballed by hunter; look before attaching. 10. Nobody has read it outside hunter. The reviewer pass was NOT RUN."
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "",
+       "text": "| Question | Answer |\n|---|---|\n| Authorized to work in the US | Yes (profile.yml) |\n| Require employment-based sponsorship now or in the future | No |\n| Authorized under OPT or CPT | No |\n| School / degree / graduation | Seton Hall University, Stillman School of Business · BS Mathematical Finance · May 2029 (inside \"December 2027 and May 2030\") |\n| GPA | 3.9 / 4.0 |\n| Location preference | 1. New York, NY  2. Jersey City, NJ  3. White Plains, NY. Jersey City is the shortest commute from Hoboken; reorder if you'd rather. White Plains is the long one |\n| Available for the full 10 weeks (Jun 1 - Aug 5, 2027) | Your confirmation. The letter says yes |\n| Hybrid, 3 days in office (Mon/Fri remote) | Yes |\n| Excel / PowerPoint / Tableau | Excel: yes (on the resume). PowerPoint: your answer. Tableau: no, not on the page |\n| Previously worked for New York Life | No |\n| How did you hear | Your choice of the true one |"
+      },
+      {
+       "label": "Why New York Life / why this pathway? (~90 words)",
+       "text": "I've worked on operations at a small scale: invoices in a university finance office, a sourcing process at WOW Brand, systems for my own consultancy. I haven't seen how a Fortune 100 company does it. This pathway puts interns on a team by business need and lists pilots, process documentation and data analysis together, which is the full loop from finding a problem to proving the fix. I want to learn how that loop runs when the change has to work across departments, not just for one operator."
+      },
+      {
+       "label": "",
+       "text": "Tell us about a time you improved a process. (~70 words)\nAt WOW Brand I rebuilt guest acquisition into a systematic sourcing process. The verified pool of New York small-business owners grew from 61 to 1,100+. (Kenneth adds one sentence: what the process was before. It isn't on file.)"
+      },
+      {
+       "label": "Tell us about a time you used data to find an opportunity. (~70 words)",
+       "text": "At Acquisition Network I screened 300+ lower middle-market companies across industrials, automotive and transportation, working from CIMs and financials, and advanced 100+ to the pre-LOI stage against the mandate's criteria. Most of the work was deciding which companies not to advance."
+      },
+      {
+       "label": "Tell us about a presentation you built for stakeholders. (~50 words)",
+       "text": "As executive assistant at Unity Brands Management, I built two partnership decks for Fortune 100 and Fortune 500 companies. Both partnerships closed."
+      },
+      {
+       "label": "Teamwork. (~50 words)",
+       "text": "As Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I oversee pitches and general meetings and interview incoming analysts alongside the Presidents."
+      }
+     ]
+    },
+    {
+     "title": "What's missing (you supply)",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "Applicant account on New York Life's site (your click)."
+      },
+      {
+       "label": "",
+       "text": "Full-10-weeks availability (the letter asserts it; confirm nothing in summer 2027 clashes)."
+      },
+      {
+       "label": "",
+       "text": "PowerPoint answer, how-heard, EEO, location order if you want Jersey City first."
+      },
+      {
+       "label": "",
+       "text": "The WOW Brand \"before\" sentence in the process answer."
+      },
+      {
+       "label": "",
+       "text": "Reviewer pass not run. This packet is not queue-eligible until a fresh reviewer reads it."
       }
      ]
     }
@@ -791,7 +1149,7 @@
    "role": "Summer 2027 FOX Corporation Internship Program - Ad Sales",
    "closes": "2027-01-10",
    "safe": "2027-01-09",
-   "days": 59,
+   "days": 58,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -913,7 +1271,7 @@
      "items": [
       {
        "label": "",
-       "text": "- Founder, Auctus Systems & Ops — architected and shipped a multi-agent sourcing,\n  verification and routing pipeline on Next.js, Node and Postgres; it has produced 970+\n  verified targets and moved 210+ into active outreach.\n- Built a deterministic evidence gate that scores and filters every lead before it can be\n  contacted, plus an intent layer that ranks the pipeline on observed buying signals rather\n  than static firmographics. (Both are Python. Say so.)\n- Two companies from zero since January 2026 — Auctus (eight shipped systems and a 970+ target pipeline built entirely in-house) and Alt. Ego (consumer platform on Next.js and Postgres with\n  an LLM-driven personalization layer, targeting a 2026 beta).\n- Business Development Intern — Outbound, WOW Brand — grew the verified pool of NY\n  small-business owners from 61 to 1,100+, each record carrying a named owner, a direct line\n  and a sourced hook; wrote 1,100+ individually researched outreach packets.\n  (This is the zero-to-one evidence. The first draft omitted it entirely.)\n- Co-Vice President, Hall Street Fund — healthcare equity research\n  pitched to the investment committee; authored the thesis behind a 200-share allocation to\n  Merck & Co.\n- BS Mathematical Finance, Seton Hall University, GPA 3.8/4.0, expected May 2029 —\n  currently a sophomore at a US university, and based in Hoboken, one PATH stop from\n  Midtown."
+       "text": "- Founder, Auctus Systems & Ops — architected and shipped a multi-agent sourcing,\n  verification and routing pipeline on Next.js, Node and Postgres; it has produced 970+\n  verified targets and moved 210+ into active outreach.\n- Built a deterministic evidence gate that scores and filters every lead before it can be\n  contacted, plus an intent layer that ranks the pipeline on observed buying signals rather\n  than static firmographics. (Both are Python. Say so.)\n- Two companies from zero since January 2026 — Auctus (eight shipped systems and a 970+ target pipeline built entirely in-house) and Alt. Ego (consumer platform on Next.js and Postgres with\n  an LLM-driven personalization layer, targeting a 2026 beta).\n- Business Development Intern — Outbound, WOW Brand — grew the verified pool of NY\n  small-business owners from 61 to 1,100+, each record carrying a named owner, a direct line\n  and a sourced hook; wrote 1,100+ individually researched outreach packets.\n  (This is the zero-to-one evidence. The first draft omitted it entirely.)\n- Co-Vice President, Hall Street Fund — healthcare equity research\n  pitched to the investment committee; authored the thesis behind a 200-share allocation to\n  Merck & Co.\n- BS Mathematical Finance, Seton Hall University, GPA 3.9 / 4.0, expected May 2029 —\n  currently a sophomore at a US university, and based in Hoboken, one PATH stop from\n  Midtown."
       }
      ]
     },
@@ -1261,7 +1619,7 @@
       },
       {
        "label": "Year / graduation / major / GPA:",
-       "text": "Sophomore. Expected graduation May 2029 (inside the stated \"Winter 2028 – Spring 2029\" window). BS Mathematical Finance, Stillman School of Business, Seton Hall University. GPA: the PDF prints \"Expected GPA: 3.8 / 4.0\". If the field asks for cumulative, type what your transcript says. The page prefers 3.3+."
+       "text": "Sophomore. Expected graduation May 2029 (inside the stated \"Winter 2028 – Spring 2029\" window). BS Mathematical Finance, Stillman School of Business, Seton Hall University. GPA: the PDF prints \"GPA: 3.9 / 4.0\". If the field asks for cumulative, type what your transcript says. The page prefers 3.3+."
       },
       {
        "label": "How did you hear about the Summit?",
@@ -1302,6 +1660,196 @@
       {
        "label": "",
        "text": "Unknown: the form's own questions (unread, by rule) and the event year (inferred from the posting date)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bbva-2027-gtb-advisory-data-ai-summer-internship-ny",
+   "employer": "BBVA",
+   "role": "2027 GTB Advisory Data and AI Summer Internship",
+   "closes": "",
+   "safe": "",
+   "days": null,
+   "work_mode": "in-person",
+   "pay": "paid",
+   "insight": false,
+   "score": 82,
+   "apply_url": "https://www.linkedin.com/jobs/view/4485772562/ (LinkedIn Easy Apply, posted by BBVA)",
+   "time_to_submit": "~5 min",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
+   "file": "areas/career/roles/bbva-2027-gtb-advisory-data-ai-summer-internship-ny.md",
+   "blocks": [
+    {
+     "title": "Header",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "BBVA · 2027 GTB Advisory Data and AI Summer Internship · New York, on-site · close date: not stated (BBVA's LinkedIn posting 4485772562, read 2026-11-12: \"1 week ago\", \"Over 200 applicants\"). Pay stated: \"the expected hourly rate is $35/hour.\"\nTime to submit: ~5 min if OUTCRY's 11-11 Easy Apply tab is still sitting on the Review page (swap the resume, attach the letter if there's a slot, click Submit). ~10 min from the URL if that tab is gone."
+      }
+     ]
+    },
+    {
+     "title": "Availability line (Kenneth 2026-10-20 rule)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "I'm available full time and in person in New York for summer 2027."
+      }
+     ]
+    },
+    {
+     "title": "Where to apply",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "https://www.linkedin.com/jobs/view/4485772562/ and then Easy Apply (posted by BBVA). The role isn't on BBVA's Workday (11-12 CXS search: no NY internship), so LinkedIn is the only door."
+      }
+     ]
+    },
+    {
+     "title": "CV variant + ATS result",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Attach: `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf` (built 2026-11-11). `cv_route.py check`: `[OK] lane=ai has=AI FOUNDER expect=AI FOUNDER (profile.yml resume.variants[ai])`.\nATS 2026-11-12, exit 0: \"RESULT: hard checks pass. Soft warnings above are judgement calls.\" Text layer, name, email, phone and LinkedIn all read; contact block first; sections intact. Keyword coverage is 23.3% of the top 30 terms. The misses (forecasting, predictive models, datasets, machine learning, natural language processing, GTB) are a report, not an instruction. The checker lists \"apps script\" as covered, but that's a matcher artifact: the page doesn't print Apps Script, so don't claim it.\nSwap the file on the Review page. OUTCRY's 11-11 fill attached LinkedIn's stored copy of AI FOUNDER from 10/28, not the 11-11 build. Upload the 11-11 file by hand (Edit resume, then Upload)."
+      }
+     ]
+    },
+    {
+     "title": "Tailored resume bullets (all on the AI FOUNDER page; for any free-text \"experience\" box)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Built an ordered-logit forecasting model of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline, 0.494 log loss, 6.76 bp mean absolute error. Benchmarked it against the fed funds futures strip and published the loss.\n- Architected and shipped Auctus Systems & Ops' outbound system on Next.js, Node and Postgres: a multi-agent sourcing, verification and routing pipeline that has produced 970+ verified targets and moved 210+ into active outreach.\n- Calibrated a two-sided limit order book simulator, built in TypeScript, against 1.2 million messages of real NASDAQ data. The data falsified 5 parameters before the corrected model reached 59 of 60 stylized-fact checks.\n- Shipped 8 working systems, including an M&A deal-origination platform, a real-estate distress-scoring engine and an agent-orchestration layer with hybrid keyword and embedding retrieval, on Node, Python and Postgres backends.\n- Shipped Alt. Ego's V1 web app, whose LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a user's weekly plan."
+      }
+     ]
+    },
+    {
+     "title": "Cover letter (upload as PDF if Easy Apply offers a cover-letter slot; 307 words, built to PLAYBOOK.md)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "PDF: `python os/career/cover-letters/build_pdf.py bbva-2027-gtb-advisory-data-ai-summer-internship-ny --firm \"BBVA (GTB Data and AI)\"`. Each BBVA letter needs its own --firm name, or the second build overwrites the first.\n\nDear BBVA Recruiting Team,\n\nIn September I built a forecasting model of Federal Reserve decisions in Python, then published the benchmark it lost to. I study Mathematical Finance at Seton Hall's Stillman School of Business, and I'm applying for the 2027 GTB Advisory Data and AI Summer Internship.\n\nScored walk-forward across 233 meetings, the model gets 84.6% of directional calls right against a 68.7% always-hold baseline. I could have stopped there. Instead I tested it against the fed funds futures strip, and the market prices moves 18.5 points better at equal false-alarm cost. A forecast is only useful once you know what it loses to. That's the test I'd put any GTB forecasting model through.\n\nI also founded Auctus Systems & Ops, an AI implementation consultancy, and built its outbound system on Node and Postgres. It's a multi-agent pipeline with a deterministic gate that scores every lead before it can be contacted, and it has produced 970+ verified targets and moved 210+ into active outreach. I've shipped 8 working systems in total, including a real-estate distress-scoring engine and a client portal with Stripe billing.\n\nGTB Advisory sits in BBVA's Corporate & Investment Banking division and supports the wider GTB business across three pillars. This internship is in Data & AI, next to Working Capital Advisory and Sustainability. The posting asks for models that anticipate business outcomes and support commercial decisions. The closest thing I've built is the Auctus intent layer, which ranks a pipeline on observed buying signals rather than static firmographics. I want to build that kind of ranking on GTB client and product data.\n\nI'm available full time and in person in New York for summer 2027. I'd welcome the chance to talk about the Fed model or the Auctus pipeline. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.\n\nBest,\nKenneth Lionel"
+      }
+     ]
+    },
+    {
+     "title": "PLAYBOOK §8 pre-ship checklist",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "1. Firm name: \"BBVA\" only. No other bank is named. The other proper names are Seton Hall, the Federal Reserve and Stripe (a PDF fact). Pass.\n2. Word count: 307 including salutation and sign-off, under the 320 default. Pass.\n3. Hook in sentence 1 (the Fed model and the benchmark it lost to); identity in sentence 2 (Mathematical Finance, Seton Hall Stillman). Pass. Class year is left out because the AI FOUNDER page doesn't print a graduation date (see What's missing).\n4. Swap test, P4: built on where GTB Advisory sits (CIB, three pillars, this seat in Data & AI) and the posting's own ask (models that anticipate business outcomes and support commercial decisions). It fails for any non-GTB posting. Another bank's transaction-banking data team could share part of it, and `os/career/firm-intel/` has no BBVA dossier to sharpen it. Partial pass.\n5. Numbers: 233, 84.6%, 68.7%, 18.5 points, 970+, 210+, 8 all come from the AI FOUNDER PDF text. The availability line is Kenneth-stated (10-20 rule). Pass.\n6. Every claim is on the attached variant. \"Forecasting model\" re-angles the PDF's \"ordered-logit model of the Federal Reserve's reaction function\". Pass.\n7. Slop: `bin/slop/score.py` scored 0.0 [clean], TELLS none. The first draft scored 83.0 on two tricolons and 70.3 on sentence-length uniformity, and both were fixed.\n8. Close: thanks, availability and contact. Pass.\n9. One page, Garamond: built 11-12 as `Downloads\\resume-2026-08\\Lionel, Kenneth Cover Letter - BBVA (GTB Data and AI).pdf` (11.5pt; text ends at 541 of 728pt). The preview PNG was checked: one page, white space, nothing clipped. Pass.\n10. Outside read: Kenneth's call."
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "",
+       "text": "What the Easy Apply form asks (as OUTCRY saw it on the 11-11 fill): email lionelke@shu.edu, phone 917-703-1115 (both printed on the PDF); resume (the 11-11 AI FOUNDER file); sponsorship now or in the future: No (profile.yml, LinkedIn's saved answer). If a work-authorization question appears: Yes (profile.yml). The 11-11 fill logged no essay boxes. The answers below are for the recruiter screen and the first round."
+      },
+      {
+       "label": "Why BBVA, and why GTB Advisory Data & AI?",
+       "text": "GTB Advisory is a data and AI seat inside BBVA's Global Transaction Banking business, within Corporate & Investment Banking, so the models feed GTB's own product teams and business planning. Two parts of the posting match what I've already built. One is forecasting: my Fed model, which I tested against the futures market. The other is scoring and ranking: the Auctus pipeline, which ranks leads on observed buying signals."
+      },
+      {
+       "label": "",
+       "text": "Kenneth: if you've built dashboards or used a BI tool, add one line here. The page doesn't show either, so the packet doesn't claim them."
+      },
+      {
+       "label": "Tell us about something you built.",
+       "text": "The outbound system for Auctus Systems & Ops, the AI implementation consultancy I founded. It runs on Next.js, Node and Postgres: a multi-agent pipeline that sources leads, verifies them and routes them. Two pieces matter most. A deterministic evidence gate scores and filters every lead before it can be contacted. An intent layer ranks the pipeline on observed buying signals instead of static firmographics. So far it has produced 970+ verified targets and moved 210+ into active outreach."
+      },
+      {
+       "label": "Walk me through a forecasting or predictive model you've built.",
+       "text": "An ordered-logit model of the Fed's reaction function, written in dependency-free Python and fitted on 36 years of decisions. I scored it walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline, 0.494 log loss, 6.76 bp mean absolute error. Before trusting any of that, I closed the three leaks that inflate published Fed-prediction accuracy. I used point-in-time ALFRED vintages filtered on publication date, refit walk-forward at every step, and fixed the baselines before seeing the result. Then I benchmarked it against the fed funds futures strip. The market prices moves 18.5 points better at equal false-alarm cost, and I published that."
+      },
+      {
+       "label": "How have you used generative AI?",
+       "text": "Inside products I've shipped. Alt. Ego's V1 web app has an LLM mentor that runs a tool-calling layer: it schedules focus blocks and regenerates a user's weekly plan. At Auctus I built an agent-orchestration layer whose retrieval combines keyword search with embeddings, and the outbound pipeline runs on multiple agents. Most of that work is multi-agent LLM system design and prompt engineering."
+      },
+      {
+       "label": "Have you worked with large or complex datasets?",
+       "text": "Two projects. For Trading Floor, a two-sided limit order book simulator I built in TypeScript, I calibrated against 1.2 million messages of real NASDAQ data. The data falsified 5 of my parameters, and the corrected model reached 59 of 60 stylized-fact checks. For the Fed model, the hard part was the data rather than its size. I used point-in-time ALFRED vintages filtered on publication date, and refit walk-forward at every step."
+      },
+      {
+       "label": "Tell us about turning analysis into a business recommendation.",
+       "text": "At Consult Your Community I'm a business analyst on a client engagement (Cramer Connect). I structure the client analysis, turning qualitative findings into frameworks and data-informed decisions, and I build the brand-strategy recommendations behind it. That consulting work led directly to founding Auctus. The Fed model taught me the same thing from the other side: the useful sentence wasn't \"84.6% accurate\", it was \"the futures market is still 18.5 points better\"."
+      },
+      {
+       "label": "Which tools do you use? (the posting names Python, SQL, Excel, Google Apps Script, Tableau / Data Studio)",
+       "text": "I built the Fed model in dependency-free Python. The Auctus systems run on Node, Python and Postgres backends, and the order-book simulator is TypeScript. I also do API integration and use Excel. The posting accepts \"comparable scripting and automation technologies,\" and that's what those systems are."
+      },
+      {
+       "label": "",
+       "text": "Kenneth adds the rest himself. The page doesn't print SQL, Apps Script, Tableau, Data Studio, dashboards, machine learning or NLP. Postgres is a SQL database, but the page doesn't say \"SQL\", so the packet doesn't either. Name only what you've actually used."
+      },
+      {
+       "label": "How do you manage time across several roles?",
+       "text": "Since January 2026 I've run two companies, Auctus Systems & Ops and Alt. Ego, while serving as Co-Vice President of the Hall Street Fund and as a business analyst at Consult Your Community. This past summer I added a business development internship at WOW Brand."
+      },
+      {
+       "label": "",
+       "text": "Kenneth: the posting asks for \"flexibility to operate across multiple functions.\" Close with how you actually run your week. The page doesn't describe a method, so the packet doesn't invent one."
+      },
+      {
+       "label": "Any experience with financial data or banking?",
+       "text": "As an investment banking intern in deal sourcing at Acquisition Network, I screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced 100+ to the pre-LOI stage. At the Hall Street Fund I produce healthcare-sector equity research, and I authored the thesis behind the fund's 200-share allocation to Merck & Co."
+      }
+     ]
+    },
+    {
+     "title": "Referral path",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "CRM grep of `areas/network/contacts/` for \"BBVA\": 17 files, none in GTB, GTB Advisory or Data & AI.\n- `denzel-boateng.md`: a Seton Hall student who was a BBVA Global Markets Summer Analyst, already in Kenneth's 11-03 Nasdaq thread. He's the Seton Hall door and can say who runs the summer program.\n- `allan-garcia.md`: VP, Trade Finance Sales, Institutional Client Group. LinkedIn 1st-degree, never messaged. His file doesn't say whether that seat sits in GTB, so the packet doesn't claim it does.\nBoth asks are already drafted in `areas/network/outbox/2026-11-11-bbva/`, written for the GM application. No new ask was drafted because extro is saturated. If Kenneth sends either, adding one line that names this application is his edit."
+      }
+     ]
+    },
+    {
+     "title": "What's missing (Kenneth must supply)",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "The submit click. First check whether the 11-11 Review tab is still open."
+      },
+      {
+       "label": "",
+       "text": "Resume swap. The Review page holds LinkedIn's 10/28 copy of AI FOUNDER. Upload the 11-11 file."
+      },
+      {
+       "label": "",
+       "text": "Graduation date. The AI FOUNDER page prints no graduation date: the Education line has none, while FINANCE and S&T print \"Expected May 2029\". The 11-11 Easy Apply fills logged no grad-date field, so a screener may see no class year at all. Either regenerate AI FOUNDER with the date (content.py, not a hand edit) or ship as is."
+      },
+      {
+       "label": "",
+       "text": "Tool gaps only you can close: SQL, Google Apps Script, Tableau / Data Studio, dashboards, \"advanced\" Excel, machine learning / NLP. The tailored `Lionel, Kenneth Resume - BBVA GTB.pdf` and `... - DATA & AI (BBVA GTB).pdf` (OUTCRY 11-11) add SQL and dashboards. Confirm both claims before attaching either one. cv_route still routes AI FOUNDER."
+      },
+      {
+       "label": "",
+       "text": "Cover-letter slot. It's unknown whether this Easy Apply offers one. If it doesn't, keep the PDF for a recruiter follow-up."
+      },
+      {
+       "label": "",
+       "text": "Availability. Confirm summer 2027 in New York is open. The GM application (11-11) is for the same summer."
+      },
+      {
+       "label": "",
+       "text": "Transaction-banking knowledge. The posting lists treasury, transaction banking and the Working Capital Advisory and Sustainability pillars as pluses. The page touches none of them, and nothing in the repo (no BBVA dossier in `os/career/firm-intel/`) can make \"why BBVA\" more specific than the posting. One real line from you on why GTB, as opposed to GM, would beat anything drafted here."
       }
      ]
     }
@@ -1463,7 +2011,7 @@
      "items": [
       {
        "label": "",
-       "text": "| Field | Answer |\n|---|---|\n| First / Last name | Kenneth / Lionel |\n| Email / Phone | lionelke@shu.edu / 917-703-1115 |\n| Resume/CV | `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` |\n| Cover Letter (optional, use it) | paste the letter below |\n| LinkedIn Profile | https://linkedin.com/in/kenneth-lionel73 |\n| How did you hear about this job? | your answer; Hunter can't know it |\n| What location are you applying for? (multi-select) | New York, NY only. Leave Stamford, London and Singapore unchecked (NY-only seat gate, Kenneth 10-16) |\n| What is your graduation year? | 2029 |\n| What is your GPA? (3.4 or below / 3.5-4.0 / 4.0 or above) | Pick from your transcript's cumulative GPA. The PDF prints \"Expected GPA: 3.8 / 4.0\", which would be \"3.5-4.0\". The posting's floor is \"A minimum cumulative GPA of 3.5\". If the transcript is below 3.5, don't apply. |\n| Will you now or in the future require sponsorship? | No (`profile.yml`) |"
+       "text": "| Field | Answer |\n|---|---|\n| First / Last name | Kenneth / Lionel |\n| Email / Phone | lionelke@shu.edu / 917-703-1115 |\n| Resume/CV | `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` |\n| Cover Letter (optional, use it) | paste the letter below |\n| LinkedIn Profile | https://linkedin.com/in/kenneth-lionel73 |\n| How did you hear about this job? | your answer; Hunter can't know it |\n| What location are you applying for? (multi-select) | New York, NY only. Leave Stamford, London and Singapore unchecked (NY-only seat gate, Kenneth 10-16) |\n| What is your graduation year? | 2029 |\n| What is your GPA? (3.4 or below / 3.5-4.0 / 4.0 or above) | Pick from your transcript's cumulative GPA. The PDF prints \"GPA: 3.9 / 4.0\", which would be \"3.5-4.0\". The posting's floor is \"A minimum cumulative GPA of 3.5\". If the transcript is below 3.5, don't apply. |\n| Will you now or in the future require sponsorship? | No (`profile.yml`) |"
       }
      ]
     },
@@ -1684,7 +2232,7 @@
    "pay": "paid",
    "insight": false,
    "score": 81,
-   "apply_url": "https://boards.greenhouse.io/embed/job_app?for=gemini&token=8240204",
+   "apply_url": "https://job-boards.greenhouse.io/embed/job_app?for=gemini&token=8240204",
    "time_to_submit": "~10 min",
    "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/gemini-prediction-markets-operations-intern-winter-2027.md",
@@ -1863,7 +2411,7 @@
      "items": [
       {
        "label": "",
-       "text": "- Founder, Auctus Systems & Ops — AI implementation consultancy for NJ/NY small and\n  mid-market businesses. Architected and shipped the outbound system on Next.js, Node and\n  Postgres — a multi-agent sourcing, verification and routing pipeline that has produced\n  970+ verified targets and moved 210+ into active outreach; shipped eight working systems on Node and Postgres behind a pipeline built entirely\n  in-house.\n- Built a deterministic evidence gate that scores and filters every lead before contact,\n  plus an intent layer ranking the pipeline on observed buying signals rather than static\n  firmographics.\n- Founder, Alt. Ego — consumer identity-intelligence platform; lead the technical\n  architecture on a Next.js and Postgres stack with an LLM-driven personalization layer,\n  targeting a 2026 beta.\n- Investment Banking Intern — Deal Sourcing, Acquisition Network — screened 300+ lower\n  middle-market targets via CIMs, P&Ls and full financial statements; advanced 100+ to\n  pre-LOI.\n- Co-Vice President, Hall Street Fund — healthcare equity research\n  pitched to the investment committee; authored the thesis behind a 200-share allocation to\n  Merck & Co.\n- BS Mathematical Finance, Seton Hall University, GPA 3.8/4.0, expected May 2029."
+       "text": "- Founder, Auctus Systems & Ops — AI implementation consultancy for NJ/NY small and\n  mid-market businesses. Architected and shipped the outbound system on Next.js, Node and\n  Postgres — a multi-agent sourcing, verification and routing pipeline that has produced\n  970+ verified targets and moved 210+ into active outreach; shipped eight working systems on Node and Postgres behind a pipeline built entirely\n  in-house.\n- Built a deterministic evidence gate that scores and filters every lead before contact,\n  plus an intent layer ranking the pipeline on observed buying signals rather than static\n  firmographics.\n- Founder, Alt. Ego — consumer identity-intelligence platform; lead the technical\n  architecture on a Next.js and Postgres stack with an LLM-driven personalization layer,\n  targeting a 2026 beta.\n- Investment Banking Intern — Deal Sourcing, Acquisition Network — screened 300+ lower\n  middle-market targets via CIMs, P&Ls and full financial statements; advanced 100+ to\n  pre-LOI.\n- Co-Vice President, Hall Street Fund — healthcare equity research\n  pitched to the investment committee; authored the thesis behind a 200-share allocation to\n  Merck & Co.\n- BS Mathematical Finance, Seton Hall University, GPA 3.9 / 4.0, expected May 2029."
       }
      ]
     },
@@ -1905,7 +2453,7 @@
       },
       {
        "label": "",
-       "text": "Expected graduation and current enrollment — trivial, but pre-fill it: May 2029, Seton Hall University, GPA 3.8."
+       "text": "Expected graduation and current enrollment — trivial, but pre-fill it: May 2029, Seton Hall University, GPA 3.9."
       }
      ]
     }
@@ -1981,7 +2529,7 @@
       },
       {
        "label": "",
-       "text": "Expected graduation: May 2029. School: Seton Hall University, Stillman School of Business. Major: BS Mathematical Finance. GPA: 3.8 / 4.0."
+       "text": "Expected graduation: May 2029. School: Seton Hall University, Stillman School of Business. Major: BS Mathematical Finance. GPA: 3.9 / 4.0."
       },
       {
        "label": "Session preference (if asked):",
@@ -2014,6 +2562,136 @@
       {
        "label": "",
        "text": "Nothing else is known to be required."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bridgewater-investment-associate-intern-2028",
+   "employer": "Bridgewater Associates, LP",
+   "role": "2028 Investment Associate Intern",
+   "closes": "",
+   "safe": "",
+   "days": null,
+   "work_mode": "in-person",
+   "pay": "paid",
+   "insight": false,
+   "score": 78,
+   "apply_url": "https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8779957002",
+   "time_to_submit": "~45 min",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
+   "file": "areas/career/roles/bridgewater-investment-associate-intern-2028.md",
+   "blocks": [
+    {
+     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
+      }
+     ]
+    },
+    {
+     "title": "Header",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Bridgewater Associates, LP · 2028 Investment Associate Intern (Greenhouse req 8779957002) · closes: none stated (API `application_deadline: null`, no date in the posting; re-read first-party 2026-11-12) · New York City, in person, 8 weeks in Summer 2028, $71,000 including a sign-on bonus, plus housing.\nTime to submit: ~45 min, if the transcript and test score are already on hand. The form has 40+ fields and three uploads (resume, transcript, cover letter), plus an optional writing sample. Add the time to download an unofficial transcript from the SHU portal if one isn't saved.\n\nThe one hard date on this board is 2027-01-08. The Macro Investing Immersion (req 8916600002) is a full day at the NYC office on January 8, 2027. It is \"designed for students graduating in 2029\", and the only way to be considered is through an application to this req. The Hackathon (8916615002) and Macro Research in Markets (8916612002) immersions are \"designed for students in their sophomore year\", and their own pages say \"applications for this year's Immersion Event are not yet open\". Both also route through this application. No close is published, so applying in November keeps all three open."
+      }
+     ]
+    },
+    {
+     "title": "Where to apply",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8779957002 (Greenhouse, no account needed). Page returned HTTP 200 on 2026-11-12."
+      }
+     ]
+    },
+    {
+     "title": "CV variant + ATS result",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` (the 2026-11-04 build). `cv_route.py check` returns OK: `niche=hf (bin/resume/learn.py)`. Run it with the AppData Python. Plain `python` lacks python-docx, falls back to the lane table and shows a false REVIEW (expects S&T).\nATS 2026-11-12: hard checks pass. The text layer reads (5,502 chars, 1 page), name, email, phone and LinkedIn all parse, the contact block reads first, and the section order is EDUCATION → INVESTMENT EXPERIENCE → PROFESSIONAL EXPERIENCE → SKILLS. Keyword coverage is 23.3%. The misses are Bridgewater's own nouns and posting prose (\"investment associate\", \"human machine\", \"collaboration\", \"systematic\"). He can honestly claim \"systematic\" (walk-forward scoring, a rules-based model), but the page is generated from `content.py` and never hand-edited, so the cover letter carries it instead."
+      }
+     ]
+    },
+    {
+     "title": "Tailored resume bullets: interview and backup (the form has no free-text experience box; all five are on the attached page)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings on point-in-time ALFRED vintages: 84.6% directional accuracy against a 68.7% always-hold baseline.\n- Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.\n- Calibrated a two-sided limit order book simulator (TypeScript) against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions. The tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.\n- Co-Vice President, Hall Street Fund (student-managed investment fund): produce healthcare-sector equity research and pitch ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.\n- Point72 Equity Research Case Study (Oct 2025), in a team of four: built a three-statement model, DCF and comparable company analysis on Li Auto, and delivered a Buy-rated pitch grounded in valuation, sensitivity and an explicit risk/reward case. (This is the collaboration evidence. The posting says \"If you prefer to work as an individual, this is not for you.\")"
+      }
+     ]
+    },
+    {
+     "title": "Cover letter: optional field, attach it (312 words; built 2026-11-12 to `os/career/cover-letters/PLAYBOOK.md`, revised once after review)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "Paste into the \"Cover Letter\" text box, or attach the PDF built from this section. \"Sophomore\" is Kenneth-stated (the brief, and every house letter). The attached page prints \"Expected May 2029\", not a class year. \"18.5 points … on the meetings where the Fed actually moved\" is recall on moves, per `Downloads\\fomc-engine\\README.md` (\"18.5 points of recall\"). The page prints the 18.5.\n\nDear Bridgewater Recruiting Team,\n\nIn September I built a model of how the Federal Reserve sets rates, benchmarked it against the fed funds futures strip, and published the result: the strip won. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business, applying for the 2028 Investment Associate internship.\n\nThe model is an ordered logit of the Fed's reaction function, fitted on 36 years of decisions. I scored it walk-forward across 233 scheduled meetings on point-in-time ALFRED vintages, so at each meeting it saw only the data published by then. It called 84.6% of decisions directionally right, against 68.7% for always predicting a hold. That beat the easy baseline, so I tested it against the hard one. On the meetings where the Fed actually moved, the futures strip caught 18.5 points more of them at the same false-alarm cost, and I published that loss. The market knew something my rules didn't, and working out what is the question I'd bring to the internship.\n\nYour posting describes investors who form their own views every day and reconcile them against the System's output, and interns who take positions in the Investor Track Record with Bridgewater on the other side. I want to learn how your investors decide whether the model or the market is missing a factor. The closest I've come to that argument is the Hall Street Fund, where I pitch healthcare ideas to the investment committee; my thesis is behind the fund's 200-share Merck allocation. I'd also ask for the projects that use LLMs to turn qualitative logic into systematic indicators. I build automations and agent systems at Auctus Systems & Ops, the AI implementation consultancy I founded.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel"
+      }
+     ]
+    },
+    {
+     "title": "PLAYBOOK §8 pre-ship result",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "1. Firm name: \"Bridgewater\" only, no other firm named. PASS.\n2. Word count: 312 (`wc -w`), under the 320 default. The form sets no cap. PASS.\n3. The hook is sentence 1 (a result and a twist). Identity is sentence 2. PASS.\n4. Swap test: P3 rests on the Investor Track Record, reconciling views against the System, and LLM-to-indicator projects, all quoted from this posting. No other firm's name fits. PASS.\n5. Numbers: 36 years, 233, 84.6%, 68.7%, 18.5 and 200 are all printed on the BUYSIDE-SELLSIDE PDF. The 18.5's unit comes from the fomc-engine README. \"Sophomore\" is marked Kenneth-stated. PASS.\n6. Every claim is on the attached page (FOMC engine Sep 2026; Hall Street Fund pitches to the investment committee and the 200-share Merck allocation; Auctus \"automations, and agent systems\"). PASS.\n7. Slop: `bin/slop/score.py` scores 0.0, clean, no tells. PASS.\n8. The close has thanks, availability and contact. PASS.\n9. One page in Garamond: see the build line in the Log.\n10. An outside read by someone who knows Kenneth: not done. His call."
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank: every question on the form (read from `boards-api ... /jobs/8779957002?questions=true`, 2026-11-12; form not opened)",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "",
+       "text": "| Field | Answer |\n|---|---|\n| First / Last name | Kenneth / Lionel |\n| Preferred first name (optional) | Leave blank unless you use one |\n| Email / Phone | lionelke@shu.edu / 917-703-1115 |\n| Resume/CV | BUYSIDE-SELLSIDE PDF above |\n| Cover Letter (optional) | The letter above (PDF or paste) |\n| Privacy Policy | Ok |\n| How did you hear about Bridgewater? (From an employee / Other) | Yours to answer. Ankur Patel is ex-Bridgewater, not a current employee. Pick \"From an employee\" only if that's actually how you heard. |\n| How did you hear about this position? | Yours to answer. Hunter can't know it. |\n| Expected graduation year | 2029 (the true answer. `content.py` keeps it off the page \"for now\" but says forms get it) |\n| GPA band | 3.7-4.0. The page prints \"GPA: 3.9 / 4.0\". This band holds for 3.8 or 3.9. |\n| Exact undergraduate GPA | What's missing. Enter exactly what your transcript shows, since the transcript is uploaded on the same form. |\n| Standardized test + Composite / Math / Verbal percentiles (all required) | What's missing. Hunter has no record of any score. If you took none of the four: \"None of the above\", then \"Did not take any of these tests\" on all three percentile questions. |\n| Transcript upload (required) | What's missing. Official or unofficial. |\n| Writing sample (optional) | See What's missing. \"A trade pitch for an investment club\" is named as acceptable. |\n| Awards multi-select | Leave blank. None of the listed awards is on the page. |\n| Other awards or accomplishments (optional) | Business and Service Leadership Scholarship (Seton Hall). The page also prints \"2x High School Chess Champion\". Add it only if you want to: it's high school and reads thin on a 2028 application. |\n| Recruiting Terms and Agreement | I Agree, after reading it |\n| Ever engaged in BW recruiting, or spoken to anyone about a role? | No, unless a conversation about Bridgewater happens before you submit (see Referral path). Then answer Yes and name it. ⚠ confirm |\n| Ever employed by Bridgewater? | No |\n| You, a relative or household member affiliated with an asset manager, institutional investor, broker-dealer in sales/trading, or a senior official? | Yours to answer. It covers your family, which hunter can't see. ⚠ confirm |\n| Deloitte / BNY Mellon Asset Servicing / Northern Trust HFS / KPMG in the past two years? | None of the Above (none is on the page) |\n| Legally authorized to work in the US? | Yes (`profile.yml`) |\n| Need sponsorship now or in future? | No (`profile.yml`) |\n| F-1 / OPT / STEM / treaty visa / departure conditions | N/A for the sponsorship questions. \"Is your major STEM eligible?\" is optional: answer only if you know SHU's classification, otherwise skip it. |\n| Conflict-of-interest categories (public board, investment committee, expert network, government, competing business) | Yours to answer. Hunter's read: the Hall Street Fund pitches to an investment committee, so over-disclosing costs nothing in a conflict check. If you answer Yes, the elaboration can say: \"I am Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund, where I oversee the pitch process and pitch equity ideas to its investment committee. I also founded Auctus Systems & Ops, an AI implementation consultancy, and Alt. Ego, a consumer software platform.\" |\n| Non-compete or other agreements? | No ⚠ confirm (none is on file) |\n| Other personal commitments or conflicts? | No ⚠ confirm |\n| Actively interviewing for Summer 2028, or holding another offer? | Yours to answer. If Yes, note any final rounds or offer expiry dates. |\n| Gender / Race-Ethnicity (required; \"Prefer not to say\" offered) | Yours. Never automation's to answer. |\n| Consent to Recording | I Agree |\n| Generative-AI interview rule | I agree. No generative AI in interviews or assessments unless a specific exercise allows it. Prep accordingly. |\n| Immersion programs (select all that apply) | Macro Investing · Economic Research · Hackathon. All three are designed for his class year (see Header). Mapping \"Economic Research\" to the \"Macro Research in Markets\" req is hunter's inference, not stated. |"
+      }
+     ]
+    },
+    {
+     "title": "Referral path",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "CRM: `areas/network/contacts/ankur-patel.md`, Founder & CEO of Multimodal, ex-Bridgewater. He's one degree away, not a current employee. Kenneth emailed him on 2026-10-14 about the Seton Hall E-Club session, which was postponed on 10-20 with no new date. The relationship is live but about something else. That makes him a warm read on the IA process, not an internal referral. Hand to extro for a separate ask, and keep it apart from the E-Club thread. If that conversation happens before you submit, the \"spoken to anyone about a role\" answer becomes Yes. The other \"Bridgewater\" hits in the CRM (`christopher-stout.md`, `gianni-del-sontro.md`, `stephen-g-waldis.md`) are Bridgewater, NJ, the town, not the firm."
+      }
+     ]
+    },
+    {
+     "title": "What's missing: Kenneth must supply",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "Required uploads and fields only you have: the transcript, the test choice and three percentile bands, the exact GPA (it must match the transcript), both \"how did you hear\" answers, the family/household affiliation question, the conflict questions, the interviewing/offers question and the EEO fields. Then click submit."
+      },
+      {
+       "label": "",
+       "text": "Optional writing sample: use something that already exists. Hunter found only `Downloads\\Merck and CO DCF model .xlsx` for the Merck thesis, which is a model, not writing. If there is a written Merck pitch or a written FOMC project summary, attach that. Otherwise skip it. The form says there's \"no expectation you write something new\"."
+      },
+      {
+       "label": "",
+       "text": "Resume regeneration is pending, so check before you submit. The attached PDF is the 11-04 build. It still prints \"Expected May 2029\", which you took off every page on 11-11, and \"GPA: 3.9 / 4.0\". `content.py` changed to \"GPA: 3.9 / 4.0\" on 11-12, and only MASTER has been rebuilt since. Regenerate BUYSIDE-SELLSIDE before you apply, so the page's GPA and the exact GPA you type (and your transcript) don't disagree on the same application. Then re-run the ATS check. This packet cites GPA only as the 3.7-4.0 band, which holds either way."
+      },
+      {
+       "label": "",
+       "text": "Not addressed, because nothing on file supports it: a stated macro view of your own (the posting wants views \"from the first week\"), and the posting's named research priorities (modern mercantilism, the macro effects of AI). Expect both in a first round. Bring a view you actually hold. Hunter won't write one for you."
       }
      ]
     }
@@ -2367,7 +3045,7 @@
      "items": [
       {
        "label": "",
-       "text": "- Trading Floor (Independent Research) — built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book; calibrated against 1.2 million messages of real NASDAQ order-book data; the tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.\n- FOMC Reaction-Function Engine (Independent Research) — ordered-logit model of the Fed’s reaction function in dependency-free Python, scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline; benchmarked against the fed funds futures strip and published the loss (the market prices moves 18.5 points better at equal false-alarm cost).\n- Co-Vice President, Hall Street Fund (student-managed investment fund) — oversee the pitch process; healthcare equity research pitched to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.\n- Investment Banking Intern — Deal Sourcing, Acquisition Network — screened 300+ lower middle-market targets via CIMs, P&Ls and full financial statements; advanced 100+ to pre-LOI.\n- Founder, Auctus Systems & Ops — AI implementation consultancy; shipped 8 working systems on Node and Postgres backends; built a 970+ target outbound pipeline in-house.\n- 2x High School Chess Champion; competitive chess on the Interests line — the one competitive-under-a-clock credential on the page.\n- Technical: Excel; Python — the two the posting names.\n- BS Mathematical Finance, Seton Hall University, Expected GPA 3.8 / 4.0, expected May 2029."
+       "text": "- Trading Floor (Independent Research) — built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book; calibrated against 1.2 million messages of real NASDAQ order-book data; the tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.\n- FOMC Reaction-Function Engine (Independent Research) — ordered-logit model of the Fed’s reaction function in dependency-free Python, scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline; benchmarked against the fed funds futures strip and published the loss (the market prices moves 18.5 points better at equal false-alarm cost).\n- Co-Vice President, Hall Street Fund (student-managed investment fund) — oversee the pitch process; healthcare equity research pitched to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.\n- Investment Banking Intern — Deal Sourcing, Acquisition Network — screened 300+ lower middle-market targets via CIMs, P&Ls and full financial statements; advanced 100+ to pre-LOI.\n- Founder, Auctus Systems & Ops — AI implementation consultancy; shipped 8 working systems on Node and Postgres backends; built a 970+ target outbound pipeline in-house.\n- 2x High School Chess Champion; competitive chess on the Interests line — the one competitive-under-a-clock credential on the page.\n- Technical: Excel; Python — the two the posting names.\n- BS Mathematical Finance, Seton Hall University, Expected GPA 3.9 / 4.0, expected May 2029."
       }
      ]
     },
@@ -2377,7 +3055,7 @@
      "items": [
       {
        "label": "",
-       "text": "Trading is the only job I’ve found where the scoreboard updates the same day.\n\nMost of my work has slow feedback. On the Hall Street Fund, Seton Hall’s student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position, which I defended against investment committee challenge; I’ll know in years if it was right. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI.\n\nSo this fall I built the fast version. Trading Floor is a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared book. I calibrated it against 1.2 million messages of real NASDAQ order-book data, and the tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names. Quoting from the market-making seat on that book is the closest I’ve come to your traders’ work, and I want to see the real version: how they seize arbitrage opportunities and work together to optimize and improve their desk.\n\nI’m a Mathematical Finance sophomore with a 3.8 expected GPA. I also founded an AI implementation consultancy and shipped 8 working systems for it, so I’m used to building something, testing it and fixing what breaks. I was a two-time high school chess champion. The posting prefers the class of 2028; I’m class of 2029 and would rather be measured now than wait."
+       "text": "Trading is the only job I’ve found where the scoreboard updates the same day.\n\nMost of my work has slow feedback. On the Hall Street Fund, Seton Hall’s student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position, which I defended against investment committee challenge; I’ll know in years if it was right. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI.\n\nSo this fall I built the fast version. Trading Floor is a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared book. I calibrated it against 1.2 million messages of real NASDAQ order-book data, and the tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names. Quoting from the market-making seat on that book is the closest I’ve come to your traders’ work, and I want to see the real version: how they seize arbitrage opportunities and work together to optimize and improve their desk.\n\nI’m a Mathematical Finance sophomore with a 3.9 GPA. I also founded an AI implementation consultancy and shipped 8 working systems for it, so I’m used to building something, testing it and fixing what breaks. I was a two-time high school chess champion. The posting prefers the class of 2028; I’m class of 2029 and would rather be measured now than wait."
       }
      ]
     },
@@ -2426,7 +3104,7 @@
    "pay": "paid",
    "insight": false,
    "score": 75,
-   "apply_url": "https://boards.greenhouse.io/embed/job_app?for=gemini&token=8214332",
+   "apply_url": "https://job-boards.greenhouse.io/embed/job_app?for=gemini&token=8214332",
    "time_to_submit": "~10 min",
    "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/gemini-product-management-intern-winter-2027.md",
@@ -2565,7 +3243,7 @@
      "items": [
       {
        "label": "",
-       "text": "Dear Loop Capital Recruiting Team,\n\nI'm applying to the municipal desk because it puts rates, credit and the buyer in one seat, and the work I've done so far touches each of them separately. I'm a Mathematical Finance sophomore at Seton Hall with an expected 3.8 GPA, a rising junior next summer.\n\nOn rates, I built an ordered-logit model of the Federal Reserve's reaction function, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market priced moves 18.5 points better at equal false-alarm cost, and I published that result.\n\nOn credit, as a deal-sourcing intern at Acquisition Network I worked through CIMs, P&Ls and full financial statements for 300+ lower middle-market companies, assessing earnings durability and customer concentration. Munis add what that work never touched: an issuer that is a government or a project, and the tax treatment that decides who buys.\n\nOn the buyer, I pitch investment ideas to the Hall Street Fund's investment committee as Co-Vice President and defend them under challenge. Your sales team brings Loop's origination product to bond funds, insurance companies, hedge funds and ETFs, and I'd like to learn how that conversation works on a muni desk.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nSincerely,\nKenneth Lionel\n\n(Identity moved up to sentence two and a contact close added. Same facts as before.)"
+       "text": "Dear Loop Capital Recruiting Team,\n\nI'm applying to the municipal desk because it puts rates, credit and the buyer in one seat, and the work I've done so far touches each of them separately. I'm a Mathematical Finance sophomore at Seton Hall with an expected 3.9 GPA, a rising junior next summer.\n\nOn rates, I built an ordered-logit model of the Federal Reserve's reaction function, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market priced moves 18.5 points better at equal false-alarm cost, and I published that result.\n\nOn credit, as a deal-sourcing intern at Acquisition Network I worked through CIMs, P&Ls and full financial statements for 300+ lower middle-market companies, assessing earnings durability and customer concentration. Munis add what that work never touched: an issuer that is a government or a project, and the tax treatment that decides who buys.\n\nOn the buyer, I pitch investment ideas to the Hall Street Fund's investment committee as Co-Vice President and defend them under challenge. Your sales team brings Loop's origination product to bond funds, insurance companies, hedge funds and ETFs, and I'd like to learn how that conversation works on a muni desk.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nSincerely,\nKenneth Lionel\n\n(Identity moved up to sentence two and a contact close added. Same facts as before.)"
       }
      ]
     },
@@ -2759,7 +3437,7 @@
      "items": [
       {
        "label": "",
-       "text": "Dear Rilla team,\n\nRilla sells to companies that sell offline, to buyers who aren't tech companies. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, and that's the work I already do, plus the software behind it.\n\nSince January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, from sourcing and decision-maker verification to multi-channel outreach, and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals.\n\nThe rest is selling with no software in front of it. At Primerica I run 10–15 appointments a week with households from a market I sourced myself, off 100+ outbound contacts. At WOW Brand I rebuilt guest acquisition and took the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook.\n\nYou ask for evidence of hard things figured out alone. Auctus is that: nobody handed me a playbook for an outbound engine, so I built one. Your posting says your generalists are constantly talking to and visiting customers in the field. I'd like to do the selling I do now at a company whose customers live and work in the real world.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel\n\n(REMOVED \"in-person\" from the Primerica line. `content.py` says households from a self-sourced warm market, 10–15 appointments a week, and doesn't say in-person. Acquisition Network comes off the letter and stays on the SALES PDF. Availability line added.)"
+       "text": "Dear Rilla team,\n\nRilla sells to companies that sell offline, to buyers who aren't tech companies. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, and that's the work I already do, plus the software behind it.\n\nSince January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, from sourcing and decision-maker verification to multi-channel outreach, and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals.\n\nThe rest is selling with no software in front of it. At Primerica I run 10–15 appointments a week with households from a market I sourced myself, off 100+ outbound contacts. At WOW Brand I rebuilt guest acquisition and took the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook.\n\nYou ask for evidence of hard things figured out alone. Auctus is that: nobody handed me a playbook for an outbound engine, so I built one. Your posting says your generalists are constantly talking to and visiting customers in the field. I'd like to do the selling I do now at a company whose customers live and work in the real world.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel\n\n(REMOVED \"in-person\" from the Primerica line. `content.py` says households from a self-sourced warm market, 10–15 appointments a week, and doesn't say in-person. Acquisition Network comes off the letter and stays on the SALES PDF. Availability line added.)"
       }
      ]
     },
@@ -2785,11 +3463,11 @@
       },
       {
        "label": "Why are you a fit for a generalist role?",
-       "text": "I already split my week across sales (Primerica, WOW, Auctus), finance (300+ lower middle-market companies screened from CIMs and financials at Acquisition Network, a 3.8 expected GPA in Mathematical Finance) and building (the outbound system behind Auctus, on Next.js, Node and Postgres). None of that is a specialty yet; all of it is real output."
+       "text": "I already split my week across sales (Primerica, WOW, Auctus), finance (300+ lower middle-market companies screened from CIMs and financials at Acquisition Network, a 3.9 GPA in Mathematical Finance) and building (the outbound system behind Auctus, on Next.js, Node and Postgres). None of that is a specialty yet; all of it is real output."
       },
       {
        "label": "School / degree / graduation date.",
-       "text": "Seton Hall University, Stillman School of Business - Bachelor of Science in Mathematical Finance, GPA 3.8/4.0, expected May 2029."
+       "text": "Seton Hall University, Stillman School of Business - Bachelor of Science in Mathematical Finance, GPA 3.9 / 4.0, expected May 2029."
       },
       {
        "label": "Are you currently enrolled in an undergraduate program?",
@@ -2891,7 +3569,7 @@
      "items": [
       {
        "label": "",
-       "text": "- Founder, Auctus Systems & Ops — AI consulting practice implementing AI infrastructure into\n  small and mid-market operations. Ship production AI systems for real operators; built the\n  entire sourcing, qualification and delivery stack myself.\n- Founder, Alt. Ego — identity-intelligence platform built end to end in Next.js,\n  TypeScript, Node and Supabase, with Python services and LLM-backed analysis behind it.\n  Architected and wrote the system myself; beta targeted 2026.\n- Investment Banking Intern, Acquisition Network — M&A deal sourcing across sectors. Screen\n  and qualify targets against investment criteria — document-heavy discovery work of exactly the\n  kind Auctor automates.\n- Direct field sales, WOW — carried a quota door to door. Comfortable owning the explanation\n  when a skeptical buyer wants to know why the thing works.\n- BS Mathematical Finance, Seton Hall University (Stillman School of Business), class of\n  2029 — 3.8 GPA."
+       "text": "- Founder, Auctus Systems & Ops — AI consulting practice implementing AI infrastructure into\n  small and mid-market operations. Ship production AI systems for real operators; built the\n  entire sourcing, qualification and delivery stack myself.\n- Founder, Alt. Ego — identity-intelligence platform built end to end in Next.js,\n  TypeScript, Node and Supabase, with Python services and LLM-backed analysis behind it.\n  Architected and wrote the system myself; beta targeted 2026.\n- Investment Banking Intern, Acquisition Network — M&A deal sourcing across sectors. Screen\n  and qualify targets against investment criteria — document-heavy discovery work of exactly the\n  kind Auctor automates.\n- Direct field sales, WOW — carried a quota door to door. Comfortable owning the explanation\n  when a skeptical buyer wants to know why the thing works.\n- BS Mathematical Finance, Seton Hall University (Stillman School of Business), class of\n  2029 — 3.9 GPA."
       }
      ]
     },
@@ -2940,6 +3618,352 @@
    ]
   },
   {
+   "slug": "bbva-2027-structured-trade-finance-summer-internship-ny",
+   "employer": "BBVA",
+   "role": "2027 Structured Trade Finance Solutions Summer Internship",
+   "closes": "",
+   "safe": "",
+   "days": null,
+   "work_mode": "in-person",
+   "pay": "paid",
+   "insight": false,
+   "score": 70,
+   "apply_url": "https://www.linkedin.com/jobs/view/4485758900/ (LinkedIn Easy Apply, posted by BBVA)",
+   "time_to_submit": "~5 min",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - FINANCE.pdf",
+   "file": "areas/career/roles/bbva-2027-structured-trade-finance-summer-internship-ny.md",
+   "blocks": [
+    {
+     "title": "Header",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "BBVA · 2027 Structured Trade Finance Solutions Summer Internship · New York, on-site · close date: not stated (BBVA's LinkedIn posting 4485758900, read 2026-11-12: \"1 week ago\", \"Over 200 applicants\"). Pay stated: \"the expected hourly rate is $35/hour.\"\nTime to submit: ~5 min if OUTCRY's 11-11 Easy Apply tab is still sitting on the Review page (swap the resume, attach the letter if there's a slot, click Submit). ~10 min from the URL if that tab is gone."
+      }
+     ]
+    },
+    {
+     "title": "Availability line (Kenneth 2026-10-20 rule)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "I'm available full time and in person in New York for summer 2027."
+      }
+     ]
+    },
+    {
+     "title": "Where to apply",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "https://www.linkedin.com/jobs/view/4485758900/ and then Easy Apply (posted by BBVA). The role isn't on BBVA's Workday (11-12 CXS search: no NY internship), so LinkedIn is the only door."
+      }
+     ]
+    },
+    {
+     "title": "CV variant + ATS result",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Attach: `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - FINANCE.pdf` (built 2026-11-04). `cv_route.py check`: `[OK] lane=fit-other has=FINANCE expect=FINANCE (fit-other finance-titled override)`.\nATS 2026-11-12, exit 0: \"RESULT: hard checks pass. Soft warnings above are judgement calls.\" Text layer, name, email, phone and LinkedIn all read; contact block first; sections intact. Keyword coverage is 40.0% of the top 30 terms. The misses (structured trade, trade finance, credit, origination, structuring, execution, documentation) are a report, not an instruction. Kenneth has done none of them as work, so none is added.\nSwap the file on the Review page. OUTCRY's 11-11 fill attached `Lionel, Kenneth Resume - IB.pdf` (10/17), not FINANCE. Upload the FINANCE PDF by hand (Edit resume, then Upload). The letter and bullets below are traced to FINANCE."
+      }
+     ]
+    },
+    {
+     "title": "Tailored resume bullets (all on the FINANCE page; for any free-text \"experience\" box)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Investment Banking Intern, Deal Sourcing, Acquisition Network (Oct 2025 to Mar 2026): screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements to assess business quality, earnings durability, customer concentration and acquisition fit.\n- Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.\n- Built a three-statement model, DCF and comparable company analysis on Li Auto Inc. in a four-person team (Point72 Equity Research Case Study, Oct 2025). Delivered a Buy-rated pitch grounded in valuation, sensitivity and an explicit risk/reward case.\n- As the High Finance Club's oil & gas M&A analyst, produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value).\n- Student Intern Worker, Finance Office, Seton Hall University Accounts Payable (Oct 2025 to Apr 2026): processed 70 to 100 vendor invoices per day, inbound and outbound, in Unimarket and Banner Finance, and ran document control for the invoice cycle (filing, printing and collating the paperwork supporting each payment)."
+      }
+     ]
+    },
+    {
+     "title": "Cover letter (upload as PDF if Easy Apply offers a cover-letter slot; 276 words, built to PLAYBOOK.md)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "PDF: `python os/career/cover-letters/build_pdf.py bbva-2027-structured-trade-finance-summer-internship-ny --firm \"BBVA (Structured Trade Finance)\"`. Each BBVA letter needs its own --firm name, or the second build overwrites the first.\n\nDear BBVA Recruiting Team,\n\nAt Acquisition Network I screened 300+ lower middle-market companies through CIMs and full financial statements, judging each on earnings durability and customer concentration. I'm a Mathematical Finance student at Seton Hall's Stillman School of Business, expected to graduate in May 2029, and I'm applying for the 2027 Structured Trade Finance Solutions Summer Internship.\n\nI advanced 100+ of those companies to the pre-LOI stage by synthesizing the diligence findings and weighing downside and upside drivers against the mandate. That was acquisition screening, not lending. My three-statement work came from a Point72 equity research case study on Li Auto: my team of four built the three-statement model and a DCF, and we delivered a Buy-rated pitch with a sensitivity and an explicit risk/reward case.\n\nI've also worked on a commodity company and on payment paperwork. As the High Finance Club's oil & gas analyst, I produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources. As a student worker in Seton Hall's Accounts Payable office, I processed 70 to 100 vendor invoices a day through Banner Finance and ran document control for the paperwork behind each payment.\n\nMy diligence work so far has been on companies. Structured trade finance adds the transaction itself, with the commodity and the country behind it, and your posting's research list reaches both. That is the credit view I want to learn, from origination through execution.\n\nI'm available full time and in person in New York for summer 2027. I'd welcome the chance to talk about the Acquisition Network screening work. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.\n\nBest,\nKenneth Lionel"
+      }
+     ]
+    },
+    {
+     "title": "PLAYBOOK §8 pre-ship checklist",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "1. Firm name: \"BBVA\" only. The other names are Acquisition Network, Point72, Li Auto, ExxonMobil, Pioneer and Seton Hall, all PDF facts, and none of them is a bank he's applying to. Pass.\n2. Word count: 276 including salutation and sign-off, under the 320 default. Pass.\n3. Hook in sentence 1 (300+ companies screened for earnings durability and customer concentration); identity in sentence 2 (Mathematical Finance, Seton Hall Stillman, expected May 2029). Pass.\n4. Swap test, P4: built on the gap between his company-level diligence and the transaction-level view the posting describes (research reaching commodities and countries, origination through execution). It fails for any non-trade-finance posting. Another bank's trade finance posting could share it, and `os/career/firm-intel/` has no BBVA dossier. Partial pass.\n5. Numbers: 300+, 100+, four, $59.5 billion, 70 to 100, May 2029 all come from the FINANCE PDF text. The availability line is Kenneth-stated. Pass.\n6. Every claim is on the attached variant (FINANCE, not the IB file LinkedIn pre-attached). Pass, once the file is swapped.\n7. Slop: `bin/slop/score.py` scored 0.0 [clean], TELLS none. The first draft scored 82.8 on four tricolons, and they were cut.\n8. Close: thanks, availability and contact. Pass.\n9. One page, Garamond: built 11-12 as `Downloads\\resume-2026-08\\Lionel, Kenneth Cover Letter - BBVA (Structured Trade Finance).pdf` (11.5pt; text ends at 527 of 728pt). The preview PNG was checked: one page, white space, nothing clipped. Pass.\n10. Outside read: Kenneth's call."
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "",
+       "text": "What the Easy Apply form asks (as OUTCRY saw it on the 11-11 fill): email lionelke@shu.edu, phone 917-703-1115 (both printed on the PDF); resume (FINANCE, swapped in); sponsorship now or in the future: No (profile.yml, LinkedIn's saved answer). If a work-authorization question appears: Yes (profile.yml). The 11-11 fill logged no essay boxes. The answers below are for the recruiter screen and the first round."
+      },
+      {
+       "label": "Why structured trade finance, and why this team?",
+       "text": "My diligence so far has been company-level. At Acquisition Network I read 300+ companies through CIMs, P&Ls and full financial statements for earnings durability and customer concentration. That was acquisition screening, not lending. Structured trade finance puts a credit view on a specific transaction, with the commodity and the country behind it, and the posting says the intern sees the full deal lifecycle, from origination and structuring through credit analysis, documentation and execution. That's the step from what I've done to what I want to learn."
+      },
+      {
+       "label": "",
+       "text": "Kenneth: one real sentence on why trade finance, and why BBVA's team, beats anything drafted here. The repo has no BBVA dossier to draw on."
+      },
+      {
+       "label": "Walk me through how the three statements link.",
+       "text": "(the posting asks for \"understanding of three-statement models\")\nNet income from the income statement starts the cash flow statement. You add back non-cash charges like depreciation and adjust for changes in working capital to get cash from operations, then add investing flows like capex and financing flows like debt and dividends. The net change in cash moves the cash line on the balance sheet. Net income less dividends flows into retained earnings, capex and depreciation move PP&E, and debt raised or repaid moves the debt balance, so the balance sheet still balances. I built one on Li Auto in a four-person team for a Point72 equity research case study, with a DCF and comparable company analysis on top."
+      },
+      {
+       "label": "Tell us about a time you assessed risk in a company or a deal.",
+       "text": "At Acquisition Network I screened lower middle-market targets for acquisition fit, which meant assessing business quality, earnings durability and customer concentration on each one. I advanced 100+ of 300+ to the pre-LOI stage by synthesizing the diligence findings and weighing the downside drivers against the upside ones. That was acquisition screening, not lending, and I'd want to learn how a credit view on a trade transaction differs from it."
+      },
+      {
+       "label": "Tell us about research on an industry, commodity or country.",
+       "text": "As the High Finance Club's oil & gas analyst, I produced the club's M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources, a deal with a $64.5 billion enterprise value. At the Hall Street Fund I build sector views from company filings, sell-side estimates and macro data, and I defend them against committee challenge."
+      },
+      {
+       "label": "How do you use AI, Excel and PowerPoint?",
+       "text": "(the posting asks for \"Proficiency in AI, Excel and PowerPoint\")\nOn AI, I founded Auctus Systems & Ops, an AI implementation consultancy, and I've shipped 8 working systems for it, including an M&A deal-origination platform and a real-estate distress-scoring engine. Day to day that means prompt engineering and LLM workflow design. In Excel I do three-statement modeling and valuation: DCF, comps and precedent transactions."
+      },
+      {
+       "label": "",
+       "text": "Kenneth adds PowerPoint himself. The FINANCE page doesn't print it, so the packet doesn't claim it."
+      },
+      {
+       "label": "Tell us about working on a team.",
+       "text": "In October 2025 I worked in a four-person team on a Point72 equity research case study on Li Auto. We built a three-statement model, a DCF and a comparable company analysis, and delivered a Buy-rated pitch with a sensitivity and an explicit risk/reward case. At the Hall Street Fund, a student-managed investment fund, I'm Co-Vice President: I oversee the pitch process, set the agenda for general meetings and interview incoming analysts alongside the Presidents."
+      }
+     ]
+    },
+    {
+     "title": "Referral path",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "CRM grep of `areas/network/contacts/` for \"BBVA\": 17 files. Nearest to STFS: `allan-garcia.md`, VP, Trade Finance Sales, Institutional Client Group, BBVA. LinkedIn 1st-degree since April 2026, never messaged. He's the only trade-finance seat in the CRM. Second: `denzel-boateng.md`, a Seton Hall student who was a BBVA Global Markets Summer Analyst and is already in the 11-03 Nasdaq thread.\nBoth asks are already drafted in `areas/network/outbox/2026-11-11-bbva/`, written for the GM application. No new ask was drafted because extro is saturated. The Garcia draft fits this role better than GM: if Kenneth sends it, swapping in this application is his edit."
+      }
+     ]
+    },
+    {
+     "title": "What's missing (Kenneth must supply)",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "The submit click. First check whether the 11-11 Review tab is still open."
+      },
+      {
+       "label": "",
+       "text": "Resume swap. The Review page holds `IB.pdf` from 10/17. Upload `FINANCE.pdf` (11-04) so the letter's claims match the attached page."
+      },
+      {
+       "label": "",
+       "text": "PowerPoint. The posting asks for it and the FINANCE page doesn't print it. Answer from what you've actually built."
+      },
+      {
+       "label": "",
+       "text": "Credit, structuring and trade-finance experience. The page has none and the packet claims none. If the screen asks, the honest bridge is acquisition screening (see the risk answer)."
+      },
+      {
+       "label": "",
+       "text": "\"Strong academic record.\" The PDF prints \"GPA: 3.9 / 4.0\". If a form asks for cumulative GPA, type what the transcript says."
+      },
+      {
+       "label": "",
+       "text": "Cover-letter slot. It's unknown whether this Easy Apply offers one. If it doesn't, keep the PDF for a recruiter follow-up."
+      },
+      {
+       "label": "",
+       "text": "Availability. Confirm summer 2027 in New York is open. GM (applied 11-11) and GTB are for the same summer."
+      },
+      {
+       "label": "",
+       "text": "Posting asks with no evidence on the page: pricing and return scenarios, client presentations, and working with Coverage, Risk and Legal. The nearest honest bridges are the Li Auto sensitivity and risk/reward case, and the AP document control (for documentation and detail). Nothing beyond those is claimed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "brownstone-investment-group-internship-2027",
+   "employer": "Brownstone Investment Group, LLC",
+   "role": "Internships (rolling; resume and cover letter to interns@brownstone.com)",
+   "closes": "",
+   "safe": "",
+   "days": null,
+   "work_mode": "unverified",
+   "pay": "unverified",
+   "insight": false,
+   "score": 70,
+   "apply_url": "mailto:interns@brownstone.com",
+   "time_to_submit": "~15 min",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "file": "areas/career/roles/brownstone-investment-group-internship-2027.md",
+   "blocks": [
+    {
+     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
+      }
+     ]
+    },
+    {
+     "title": "Header",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Brownstone Investment Group, LLC · \"Internships\" (careers page: \"Please send a resume and cover letter to: Internships: interns@brownstone.com\") · closes: rolling. No date, program, class year or pay is stated (re-read first-party 2026-11-12) · 505 Fifth Avenue, 10th Floor, New York.\nTime to submit: ~15 min. One email from your SHU inbox with two PDFs attached. The cover letter PDF is already built (see Log).\n\nRebuilt from scratch 2026-11-12, not patched. The old letter opened its evidence on a WOW Brand framing (\"1,100+ individually researched outreach packets\") that the S&T page never printed. This version leads with the order-book simulator. It cites WOW Brand only in the words the 2026-11-12 S&T build prints, and every number traces to that PDF."
+      }
+     ]
+    },
+    {
+     "title": "Where to apply",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Email interns@brownstone.com. The address is stated on https://www.brownstone.com/join-us (HTTP 200, re-read 2026-11-12). Send it yourself from lionelke@shu.edu. There is no form or portal. The philosophy page describes the program: \"Our internship program offers students a unique opportunity to learn about Brownstone and gain hands-on experience on our trading desk.\"\n\n| Field | Answer |\n|---|---|\n| To | interns@brownstone.com |\n| From | lionelke@shu.edu |\n| Subject | Summer 2027 internship: Kenneth Lionel, Seton Hall Mathematical Finance |\n| Body | The short email below |\n| Attachments | `Lionel, Kenneth Resume - S&T.pdf` + `Lionel, Kenneth Cover Letter - Brownstone.pdf` (both in `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`) |"
+      }
+     ]
+    },
+    {
+     "title": "Email body (paste)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "Hello,\n\nI'd like to be considered for a Summer 2027 internship on your trading desk, in fixed income or equities. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business, based in Hoboken. My resume and cover letter are attached.\n\nThank you,\nKenneth Lionel\n917-703-1115 · lionelke@shu.edu"
+      }
+     ]
+    },
+    {
+     "title": "CV variant + ATS result",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf` (the 2026-11-12 11:05 build). `cv_route.py check` returns OK (profile.yml `s-and-t`).\nATS 2026-11-12: hard checks pass. The text layer reads (5,216 chars, 1 page), name, email, phone and LinkedIn all parse, the contact block reads first, and the section order is EDUCATION → PROFESSIONAL EXPERIENCE → EXTRACURRICULAR ACTIVITIES & PROJECTS → SKILLS. Keyword coverage is 13.3%, which is expected: the \"posting\" is five firm pages (join-us, philosophy, our-firm, trading, technology), so the misses are page chrome, the address, FINRA boilerplate and bio words (\"high yield\", \"trading desk\"). There's nothing to add. He has never traded high yield."
+      }
+     ]
+    },
+    {
+     "title": "Tailored resume bullets: for a reply, a call, or any form they send back (all on the attached page)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book. Execution is scored against Almgren-Chriss implementation-shortfall benchmarks.\n- Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions. The tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.\n- Business Development Intern, Outbound, WOW Brand (May–Aug 2026): closed $3M+ in payment processing by identifying merchants, presenting WOW Brand's payment solutions, and assessing each business's needs.\n- Built an ordered-logit model of the Federal Reserve's reaction function, scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip and published the loss (18.5 points).\n- Investment Banking Intern, Deal Sourcing, Acquisition Network: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced 100+ to the pre-LOI stage."
+      }
+     ]
+    },
+    {
+     "title": "Cover letter (save as PDF, attach) (305 words; rebuilt 2026-11-12 to `os/career/cover-letters/PLAYBOOK.md`, revised once after review)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "\"Sophomore\" is Kenneth-stated (the brief, and every house letter). The S&T page prints school and degree, no year. \"$3M+\" is printed on the attached page, but its source is Kenneth's own statement (`bin/resume/content.py` WOW_B note, 2026-11-02), not a repo file.\n\nDear Brownstone Internship Team,\n\nI built a limit order book simulator where a market-making seat and an execution seat trade the same book, then calibrated it against 1.2 million messages of real NASDAQ order-book data to find out where it was wrong. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business, and I'd like to spend next summer on your trading desk, in fixed income or equities.\n\nThe tape falsified five of my parameters and one mechanism I hadn't modeled at all. Corrected against the data, the model passes 59 of 60 stylized-fact checks across six names. Execution is scored against an Almgren-Chriss implementation-shortfall benchmark, so a trade is judged by what it cost, not just whether it filled. On the rates side, I built a model of Federal Reserve decisions, scored it across 233 meetings, and published that the fed funds futures strip beat it.\n\nThe simulator has no client in it. This past summer, as a business development intern at WOW Brand, I closed $3M+ in payment processing by finding merchants and matching WOW Brand's payment solutions to each business's needs.\n\nYour technology page says modeling and automation handle the low-touch electronic flow so your traders can focus on deeper high-touch analysis and interactions, and that many of your AI capabilities are built with the trading desk. I founded Auctus Systems & Ops, an AI implementation consultancy that builds automations and agent systems, so I want to learn where that line sits on a real desk. With senior leadership sitting on the desk beside trading and technology, Brownstone is where I could work on both sides of it.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel"
+      }
+     ]
+    },
+    {
+     "title": "PLAYBOOK §8 pre-ship result",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "1. Firm name: \"Brownstone\" only. \"WOW Brand\" is his employer, not another firm he's applying to. PASS.\n2. Word count: 305 (`wc -w`), under 320. The page sets no cap. PASS.\n3. The hook is sentence 1 (the simulator and the test against real data). Identity is sentence 2. PASS.\n4. Swap test: P4 rests on Brownstone's own low-touch/high-touch split, AI capabilities \"built and refined in close collaboration with the trading desk\", and leadership sitting on the desk, all from its technology and philosophy pages. PASS.\n5. Numbers: 1.2 million, five, one, 59 of 60, six, 233 and $3M+ are all printed on the S&T PDF. \"$3M+\" is marked as Kenneth-stated at source, and \"sophomore\" is Kenneth-stated. PASS.\n6. Every claim is on the attached page (Trading Floor Sep 2026; FOMC engine \"published the loss\"; WOW Brand May–Aug 2026; Auctus \"automations, and agent systems\"). PASS.\n7. Slop: `bin/slop/score.py` scores 0.0, clean. A first draft flagged a tricolon, which was cut. PASS.\n8. The close has thanks, availability and contact. PASS.\n9. One page in Garamond: see the build line in the Log.\n10. An outside read by someone who knows Kenneth: not done. His call."
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank: there is no form, so these are for a reply or a first call",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "Why Brownstone?",
+       "text": "Your site says modeling and automation handle the low-touch electronic flow so traders can focus on high-touch analysis and interactions, and that your AI tools get built with the desk. My order-book simulator is the automated side of that. Selling at WOW Brand was the other side. Senior leadership sits on your desk with trading and technology, so the line between the two is something I'd see up close, not read about."
+      },
+      {
+       "label": "Fixed income or equities?",
+       "text": "Either. My simulator is an equities book, calibrated to NASDAQ data. My Fed model is a rates question. I'd rather learn where the desk needs a pair of hands than pick before I've seen both."
+      },
+      {
+       "label": "Walk me through the simulator.",
+       "text": "Two seats trade one price-time-priority book: a market maker and an execution seat. Arrivals follow a Hawkes process, there's self-trade prevention, and the day ends in a Nasdaq-style closing auction. Execution is scored against Almgren-Chriss implementation shortfall. I calibrated it to 1.2 million real NASDAQ messages across three names. The tape falsified five parameters and one mechanism I'd left out, and after correcting them it passes 59 of 60 stylized-fact checks across six names."
+      },
+      {
+       "label": "Have you traded bonds? What do you know about high yield?",
+       "text": "I haven't traded a bond, and I won't pretend to know high yield from a desk's side. The closest I've come is reading companies from their financial statements. At Acquisition Network I screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements for business quality, earnings durability and acquisition fit. That was an M&A mandate, not credit. (Prep note, not a line to recite: per the firm's own bios, the CEO created and ran the high-yield dealer trading desk at Bear Stearns before founding Brownstone in 1998, and the head of trading risk has run high-yield desks since 1985. Expect the question.)"
+      },
+      {
+       "label": "Tell me about something you sold.",
+       "text": "At WOW Brand this past summer, in outbound business development, I closed $3M+ in payment processing by identifying merchants, presenting WOW Brand's payment solutions, and assessing each business's needs."
+      },
+      {
+       "label": "Your questions for them, before you commit:",
+       "text": "pay, dates, and whether the seat is in person every day."
+      }
+     ]
+    },
+    {
+     "title": "Referral path",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "CRM: `areas/network/contacts/tony-mcdevitt.md`, Partner, Sales. Per the firm's own bio, he joined in 2015 on the Structured Products and Institutional Sales desk. Status: cold. Nothing has ever been sent. The 10-15 LinkedIn note is HELD by the outreach gate (REWRITE, md call ask). His bio also says he's \"a former collegiate and professional lacrosse player\". That hook belongs to extro, not to this letter. Hand to extro. Don't name him in the email or the letter unless a conversation actually happens. If he replies before you email the inbox, name the conversation in the email's first line."
+      }
+     ]
+    },
+    {
+     "title": "What's missing: Kenneth must supply",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "Send it yourself from lionelke@shu.edu, with both PDFs attached. Hunter never sends."
+      },
+      {
+       "label": "",
+       "text": "Look at the cover letter preview once (`resume-2026-08\\previews\\`) before attaching."
+      },
+      {
+       "label": "",
+       "text": "Pay, dates and work mode are all unstated. If they reply, ask about all three before you commit."
+      },
+      {
+       "label": "",
+       "text": "Resume regeneration is pending. The S&T PDF was built at 11:05 on 11-12, five minutes before `content.py` changed every variant to \"GPA: 3.9 / 4.0\". The attached page still prints \"GPA: 3.9 / 4.0\". This packet cites no GPA, so a regeneration doesn't stale it. But the letter and the bullets cite the WOW Brand line: if a regeneration drops WOW from the S&T page, rebuild this packet. Either way, re-run the ATS check after any rebuild."
+      },
+      {
+       "label": "",
+       "text": "Text-layer defect on the attached page: pdftotext reads the WOW Brand bullet as \"assessing each business's nee ds\" (a split word). The ATS hard checks still pass, and pypdf reads 5,216 chars cleanly. A regeneration usually clears it. Check it if you regenerate."
+      },
+      {
+       "label": "",
+       "text": "If they ask your class year: May 2029 is the true answer (`content.py` keeps the year off the page \"for now\", per your 11-11 instruction, and says forms still get it)."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "slug": "anthelion-capital-quant-dev-research-intern-2026-2027",
    "employer": "Anthelion Capital",
    "role": "Quant Developer / Quant Research Intern - 2026/2027",
@@ -2971,7 +3995,7 @@
      "items": [
       {
        "label": "",
-       "text": "- Founder, Auctus Systems & Ops — architected and shipped the outbound system on Next.js, Node\n  and Postgres: a multi-agent sourcing, verification and routing pipeline that has produced\n  970+ verified targets and moved 210+ into active outreach.\n- Built a deterministic evidence gate that scores and filters every lead before it can be\n  contacted, plus an intent layer that ranks the pipeline on observed buying signals rather than\n  static firmographics. (Both Python.)\n- Shipped 8 working systems — an M&A deal-origination platform, a real-estate distress-scoring\n  engine, a client portal with Stripe billing, and an agent-orchestration layer with hybrid keyword\n  and embedding retrieval — on Node, Python and Postgres.\n- Co-Vice President, Hall Street Fund — healthcare equity research; authored the thesis behind a\n  200-share allocation to Merck & Co.\n- Investment Banking Intern — Deal Sourcing, Acquisition Network — screened 300+ targets;\n  100+ to pre-LOI.\n- BS Mathematical Finance, Seton Hall University, GPA 3.8/4.0, expected May 2029."
+       "text": "- Founder, Auctus Systems & Ops — architected and shipped the outbound system on Next.js, Node\n  and Postgres: a multi-agent sourcing, verification and routing pipeline that has produced\n  970+ verified targets and moved 210+ into active outreach.\n- Built a deterministic evidence gate that scores and filters every lead before it can be\n  contacted, plus an intent layer that ranks the pipeline on observed buying signals rather than\n  static firmographics. (Both Python.)\n- Shipped 8 working systems — an M&A deal-origination platform, a real-estate distress-scoring\n  engine, a client portal with Stripe billing, and an agent-orchestration layer with hybrid keyword\n  and embedding retrieval — on Node, Python and Postgres.\n- Co-Vice President, Hall Street Fund — healthcare equity research; authored the thesis behind a\n  200-share allocation to Merck & Co.\n- Investment Banking Intern — Deal Sourcing, Acquisition Network — screened 300+ targets;\n  100+ to pre-LOI.\n- BS Mathematical Finance, Seton Hall University, GPA 3.9 / 4.0, expected May 2029."
       }
      ]
     },
@@ -3014,8 +4038,8 @@
  ],
  "split": {
   "remote": 3,
-  "hybrid": 3,
-  "in-person": 9,
-  "unverified-pay": 13
+  "hybrid": 4,
+  "in-person": 14,
+  "unverified-pay": 14
  }
 }

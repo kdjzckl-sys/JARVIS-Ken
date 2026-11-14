@@ -11,7 +11,7 @@ apply_url: https://bwelcome.hr.bnpparibas/en_US/externalcareers/JobDetails?jobId
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/bnp-paribas-open-sophomore-opportunity-summit.md
-generated: 2026-11-12
+generated: 2026-11-13
 review: pending
 reviewed_on: ""
 submitted: ""

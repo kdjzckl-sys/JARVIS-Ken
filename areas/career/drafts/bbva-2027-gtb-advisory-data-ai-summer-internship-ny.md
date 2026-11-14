@@ -11,7 +11,7 @@ apply_url: https://www.linkedin.com/jobs/view/4485772562/ (LinkedIn Easy Apply, 
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/bbva-2027-gtb-advisory-data-ai-summer-internship-ny.md
-generated: 2026-11-12
+generated: 2026-11-13
 review: pending
 reviewed_on: ""
 submitted: ""

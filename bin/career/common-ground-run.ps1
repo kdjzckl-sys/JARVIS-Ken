@@ -13,6 +13,8 @@ $Lock = Join-Path $Dir ".run.lock"
 function Note($m) { Add-Content -Path $Log -Value ("{0}  {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm"), $m) -Encoding utf8 }
 
 if ($Tracker) {
+  # START line first: on 2026-11-13 a Windows restart killed the 16:17 catch-up run mid-build and left no trace.
+  Note "tracker rebuild START"
   $out = & py -3 os/career/st-workbook/build.py 2>&1 | Out-String
   Note ("tracker rebuild: " + (($out -split "`n" | Where-Object { $_ -match "wrote|inputs" }) -join " | ").Trim())
   exit 0

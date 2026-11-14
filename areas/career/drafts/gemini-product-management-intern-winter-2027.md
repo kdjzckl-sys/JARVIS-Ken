@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/embed/job_app?for=gemini&token=82143
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/gemini-product-management-intern-winter-2027.md
-generated: 2026-11-12
+generated: 2026-11-13
 review: approved
 reviewed_on: 2026-11-11
 submitted: yes

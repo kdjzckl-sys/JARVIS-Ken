@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 76
 closes: 2026-12-06
-days_left: 24
+days_left: 23
 apply_url: https://docs.google.com/forms/d/e/1FAIpQLSduW_v7cIvBFvkImfNs2jzSWnlc9pXykZYE4oukNb1S6KQpnw/viewform
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/traders-at-berkeley-berkeley-trading-competition-2027.md
-generated: 2026-11-12
+generated: 2026-11-13
 review: pending
 reviewed_on: ""
 submitted: ""

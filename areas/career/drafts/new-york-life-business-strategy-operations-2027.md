@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 70
 closes: 2026-12-31
-days_left: 49
+days_left: 48
 apply_url: https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states
 cv_variant: "MASTER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - MASTER.pdf"
 source_role_file: areas/career/roles/new-york-life-business-strategy-operations-2027.md
-generated: 2026-11-12
+generated: 2026-11-13
 review: pending
 reviewed_on: ""
 submitted: ""
