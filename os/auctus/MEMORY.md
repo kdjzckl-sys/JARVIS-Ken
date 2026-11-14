@@ -304,3 +304,8 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - deals.json is a dict: raw["deals"] is the list.
   - Scratch reader: thursday_calls.py pattern = split notes on " / ", keep segments with m/d dates, drop "SIGNAL" lines.
 - 2026-11-14: Site email is now lionelke@shu.edu (Kenneth, in ANVIL; site 47ee3ae). bin/newsletter/build.py lines 221 and 532 switched so Tuesday's rebuild can't revert it; images.py User-Agent left as is.
+- 2026-11-14: KENNETH: "yes draft the diagnostic page" (after liking threeventures.com/ai-readiness). Built and handed to ANVIL; NOT LIVE until Kenneth's go in ANVIL's tab.
+  - Files: os/auctus/site/diagnostic/content.html (body) + build_page.py (wraps the LIVE homepage shell, drops the homepage-only Calendly/#issues scripts, adds Service+FAQ JSON-LD) + test_page.py. Brief: os/auctus/routed/2026-11-14-site-diagnostic-page.md.
+  - Every fact comes from the close kit (01-diagnostic-offer.md, 02-agreement: 1.3 / 5.3 / 8.x / 9.1). No public price, matching the site. Three Ventures structure only.
+  - Live site 5d1fbfb verified 11-14: test_calc 25/25 (defaults read off the page), calendar follows calendly.page_height (939 -> 943), 6-link nav fits 1001-1180, / and /jarvis show 0 errors. calculator/section.html re-synced from live (live is the source).
+  - A Chromium "Target crashed" at about 1.0 GB free is memory; re-run above about 1.5 GB before calling it a bug.

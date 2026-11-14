@@ -1,9 +1,13 @@
-<!-- ===================== Revenue leak & time-savings calculator (2026-11-13) =====================
+<!-- SYNCED FROM LIVE auctussystemsops.com on 2026-11-14 (ANVIL's v2, commit 5d1fbfb). The live index.html is the source of truth; re-sync with this script after ANVIL ships calculator changes. -->
+<!-- ===================== Revenue leak & time-savings calculator (2026-11-13; any-leak / any-task lines 2026-11-14) =====================
      Kenneth, 11-13: "add a revenue leak & time saving calucator for the website".
-     Every figure is the visitor's own input or arithmetic on it; the math is printed under the result.
-     No benchmark is presented as fact, nothing is sent anywhere, no storage. The Book button opens Calendly
-     with utm_medium=calculator and the visitor's numbers in a1 (Calendly's first booking question;
-     ignored harmlessly if the event has no question). Source: JARVIS os/auctus/site/calculator/section.html -->
+     Kenneth, 11-14: "it should able to calculate anything in those two categories".
+     Leads gone cold is the fixed first leak. Visitors add a line for any other leak and any repeat task (12 of each at most).
+     Every figure is the visitor's own input or arithmetic on it, and the math is printed line by line under the result.
+     Names typed by a visitor reach the page only through textContent, never parsed as HTML. Nothing is stored or sent;
+     the Book button opens Calendly with utm_medium=calculator and a summary in a1 (Calendly's first booking question,
+     ignored harmlessly if the event has none). The defaults reproduce the first version's numbers
+     ($675,000 leak, $337,500 back, 1,075 h, $396,636; mid-market examples since 2026-11-14). First version: JARVIS os/auctus/site/calculator/section.html -->
 <style>
   #calculator .head { max-width: 860px; }
   .calc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
@@ -11,6 +15,7 @@
   .calc legend { font-family: var(--serif); font-variation-settings: "SOFT" 50, "opsz" 72; font-size: 26px; letter-spacing: -0.02em;
     line-height: 1.1; color: var(--paper); margin-bottom: var(--s1); padding: 0; }
   .calc .lede { font-size: var(--t-sm); color: var(--paper-faint); margin-bottom: var(--s3); }
+  .calc .grp { font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--paper-faint); margin: 0 0 4px; }
   .calc .f { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: var(--s2); align-items: center; padding: 14px 0;
     border-top: 1px solid var(--ink-rule); }
   .calc .f label { font-size: var(--t-md); line-height: 1.4; color: var(--paper); }
@@ -25,20 +30,41 @@
   .calc .rng { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: var(--s2); align-items: center; }
   .calc input[type=range] { width: 100%; height: 32px; accent-color: var(--green); background: transparent; }
   .calc output.pct { font-family: var(--mono); font-size: 16px; color: var(--signal); text-align: right; }
+  .calc .item { padding: 14px 0; border-top: 1px solid var(--ink-rule); }
+  .calc .item-h { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .calc .nm { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ink-rule);
+    background: var(--canvas); color: var(--paper); font: inherit; font-size: 16px; }
+  .calc .nm::placeholder, .calc .num input::placeholder { color: var(--paper-faint); }
+  .calc .rm { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--ink-rule); background: transparent;
+    color: var(--paper-dim); font: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+  .calc .rm:hover { color: var(--paper); border-color: var(--paper-faint); }
+  .calc .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px var(--s2); }
+  .calc .mini { display: grid; gap: 6px; align-content: start; min-width: 0; font-size: var(--t-sm); line-height: 1.35; color: var(--paper-dim); }
+  .calc .mini.wide { grid-column: 1 / -1; }
+  .calc .mini .num { display: block; }
+  .calc .rng-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
+  .calc .adds { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--ink-rule); }
+  .calc .add { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px dashed var(--ink-rule); background: transparent;
+    color: var(--paper-dim); font: inherit; font-size: var(--t-sm); cursor: pointer; }
+  .calc .add:hover { color: var(--paper); border-color: var(--signal); }
+  .calc .add:disabled { opacity: .4; cursor: not-allowed; }
+  .calc .nm:focus-visible, .calc .rm:focus-visible, .calc .add:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .calc .hint { font-size: var(--t-xs); color: var(--paper-faint); margin: 10px 0 0; line-height: 1.5; }
   .calc-out { position: sticky; top: calc(var(--nav-h) + 24px); border: 1px solid rgba(22, 179, 106, .35); border-radius: 18px;
     background: var(--panel-2); padding: var(--s4); box-shadow: 0 30px 80px -40px var(--glow); }
   .calc-out .lbl { font-size: var(--t-sm); color: var(--paper-faint); }
   .calc-total strong { display: block; font-family: var(--mono); font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.05;
-    letter-spacing: -0.04em; color: var(--signal); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    letter-spacing: -0.04em; color: var(--signal); margin: 6px 0 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .calc-total p { font-size: var(--t-sm); color: var(--paper-dim); margin: 0 0 var(--s3); }
   .calc-row { padding: var(--s2) 0; border-top: 1px solid var(--ink-rule); }
   .calc-row span { display: block; font-size: var(--t-sm); color: var(--paper-dim); }
   .calc-row strong { display: block; font-family: var(--mono); font-weight: 500; font-size: 26px; color: var(--paper);
-    letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 2px 0; }
+    letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 2px 0; overflow-wrap: anywhere; }
   .calc-row small { font-size: var(--t-xs); color: var(--paper-faint); }
   .calc-math { margin: var(--s2) 0 var(--s3); border-top: 1px solid var(--ink-rule); padding-top: var(--s2); }
   .calc-math summary { cursor: pointer; font-size: var(--t-sm); color: var(--paper-dim); min-height: 32px; }
-  .calc-math p { font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--paper-faint); margin: var(--s1) 0 0; }
+  .calc-math .m { font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--paper-faint); margin: var(--s1) 0 0; overflow-wrap: anywhere; }
+  .calc-math .m span { display: block; margin-top: 6px; }
   .calc-out .cta { width: 100%; }
   .calc-out .alt { display: block; text-align: center; margin-top: 12px; font-size: var(--t-sm); color: var(--paper-dim); }
   .calc-note { font-size: var(--t-xs); color: var(--paper-faint); margin: var(--s2) 0 0; line-height: 1.5; }
@@ -57,65 +83,80 @@
     <div class="head reveal">
       <p class="kicker">Calculator</p>
       <h2 id="calc-h" class="serif">What slow replies and busywork <em>cost you a year.</em></h2>
-      <p>Put in your own numbers. The defaults are only examples. The math runs in your browser, nothing is sent anywhere, and every formula is shown under the result.</p>
+      <p>Put in your own numbers; the defaults are only examples. Add a line for every place money leaks and every task your team repeats. The math runs in your browser, nothing is sent unless you book, and every formula is shown under the result.</p>
     </div>
     <div class="calc">
       <form class="calc-in reveal" id="calc-form" novalidate onsubmit="return false">
         <fieldset>
           <legend>Revenue leak</legend>
-          <p class="lede">Leads that wait too long go to whoever answers first.</p>
+          <p class="lede">Start with leads that go cold, then add any other place money slips away.</p>
+          <p class="grp">Leads that go cold</p>
           <div class="f">
             <label for="c-inq">New inquiries a month<small>Calls, forms, emails, referrals</small></label>
-            <div class="num"><input id="c-inq" type="number" inputmode="numeric" min="0" step="1" value="40"></div>
+            <div class="num"><input id="c-inq" type="number" inputmode="decimal" min="0" step="any" value="60"></div>
           </div>
           <div class="f">
             <label for="c-val">Average value of a new client<small>First-year revenue from one win</small></label>
-            <div class="num money"><input id="c-val" type="number" inputmode="numeric" min="0" step="100" value="5000"></div>
+            <div class="num money"><input id="c-val" type="number" inputmode="decimal" min="0" step="any" value="25000"></div>
           </div>
           <div class="f">
             <div class="rng">
               <label for="c-cold">Share that go cold before anyone answers</label>
-              <output class="pct" id="c-cold-o" for="c-cold">25%</output>
-              <input id="c-cold" type="range" min="0" max="100" step="1" value="25" aria-describedby="c-cold-o">
+              <output class="pct" id="c-cold-o" for="c-cold">15%</output>
+              <input id="c-cold" type="range" min="0" max="100" step="1" value="15" aria-describedby="c-cold-o">
             </div>
           </div>
           <div class="f">
             <div class="rng">
               <label for="c-close">Your close rate when you answer fast</label>
-              <output class="pct" id="c-close-o" for="c-close">20%</output>
-              <input id="c-close" type="range" min="0" max="100" step="1" value="20" aria-describedby="c-close-o">
+              <output class="pct" id="c-close-o" for="c-close">25%</output>
+              <input id="c-close" type="range" min="0" max="100" step="1" value="25" aria-describedby="c-close-o">
             </div>
           </div>
           <div class="f">
             <div class="rng">
               <label for="c-win">Share of those you could win back with instant replies</label>
               <output class="pct" id="c-win-o" for="c-win">50%</output>
-              <input id="c-win" type="range" min="0" max="100" step="5" value="50" aria-describedby="c-win-o">
+              <input id="c-win" type="range" min="0" max="100" step="1" value="50" aria-describedby="c-win-o">
             </div>
           </div>
+          <div class="list" id="c-leaks"></div>
+          <div class="adds" role="group" aria-label="Add another revenue leak">
+            <button type="button" class="add" data-add="leak" data-name="Missed calls">+ Missed calls</button>
+            <button type="button" class="add" data-add="leak" data-name="No-shows">+ No-shows</button>
+            <button type="button" class="add" data-add="leak" data-name="Unbilled work">+ Unbilled work</button>
+            <button type="button" class="add" data-add="leak" data-name="Clients who leave">+ Clients who leave</button>
+            <button type="button" class="add" data-add="leak" data-name="Slow quotes">+ Slow quotes</button>
+            <button type="button" class="add" data-add="leak" data-name="">+ Other leak</button>
+          </div>
+          <p class="hint">For each extra leak: how often it happens in a month, and what one of them costs you on average.</p>
         </fieldset>
         <fieldset>
           <legend>Time on repeat work</legend>
-          <p class="lede">Data entry, follow-ups, scheduling, the Monday report.</p>
-          <div class="f">
-            <label for="c-ppl">People who do that work</label>
-            <div class="num"><input id="c-ppl" type="number" inputmode="numeric" min="0" step="1" value="3"></div>
-          </div>
-          <div class="f">
-            <label for="c-hrs">Hours each spends on it a week</label>
-            <div class="num"><input id="c-hrs" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="10"></div>
-          </div>
-          <div class="f">
-            <label for="c-cost">Cost of an hour of their time<small>Wage plus taxes and benefits</small></label>
-            <div class="num money"><input id="c-cost" type="number" inputmode="numeric" min="0" step="1" value="40"></div>
-          </div>
-          <div class="f">
-            <div class="rng">
-              <label for="c-ai">Share of that work AI could take</label>
-              <output class="pct" id="c-ai-o" for="c-ai">40%</output>
-              <input id="c-ai" type="range" min="0" max="100" step="5" value="40" aria-describedby="c-ai-o">
+          <p class="lede">Any task your team repeats every week. One line per task.</p>
+          <div class="list" id="c-tasks">
+            <div class="item">
+              <div class="item-h">
+                <input class="nm" type="text" maxlength="40" value="Repeat admin work" aria-label="Task name" placeholder="The task, e.g. scheduling">
+                <button type="button" class="rm" aria-label="Remove this task">×</button>
+              </div>
+              <div class="mini-grid">
+                <label class="mini"><span>People who do it</span><span class="num"><input id="c-ppl" data-k="ppl" type="number" inputmode="decimal" min="0" step="any" value="8"></span></label>
+                <label class="mini"><span>Hours each a week</span><span class="num"><input id="c-hrs" data-k="hrs" type="number" inputmode="decimal" min="0" max="80" step="any" value="8"></span></label>
+                <label class="mini"><span>Cost of an hour</span><span class="num money"><input id="c-cost" data-k="cost" type="number" inputmode="decimal" min="0" step="any" value="55"></span></label>
+                <div class="mini wide"><div class="rng-top"><span>Share AI could take</span><output class="pct" id="c-ai-o">35%</output></div><input id="c-ai" data-k="ai" type="range" min="0" max="100" step="1" value="35" aria-label="Share of this task AI could take"></div>
+              </div>
             </div>
           </div>
+          <div class="adds" role="group" aria-label="Add another repeat task">
+            <button type="button" class="add" data-add="task" data-name="Data entry">+ Data entry</button>
+            <button type="button" class="add" data-add="task" data-name="Scheduling">+ Scheduling</button>
+            <button type="button" class="add" data-add="task" data-name="Follow-ups">+ Follow-ups</button>
+            <button type="button" class="add" data-add="task" data-name="Reporting">+ Reporting</button>
+            <button type="button" class="add" data-add="task" data-name="Quotes &amp; invoices">+ Quotes &amp; invoices</button>
+            <button type="button" class="add" data-add="task" data-name="">+ Other task</button>
+          </div>
+          <p class="hint">Cost of an hour is the wage plus taxes and benefits.</p>
         </fieldset>
       </form>
 
@@ -126,7 +167,7 @@
           <p>Revenue you could win back plus the value of the hours AI takes off your team.</p>
         </div>
         <div class="calc-row">
-          <span>Revenue leaking from leads that go cold</span>
+          <span>Revenue leaking</span>
           <strong id="c-leak">$0</strong>
           <small id="c-leak-x"></small>
         </div>
@@ -142,7 +183,7 @@
         </div>
         <details class="calc-math">
           <summary>How this is calculated</summary>
-          <p id="c-math"></p>
+          <div class="m" id="c-math"></div>
         </details>
         <a class="cta" id="c-book" href="https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=site-calc" target="_blank" rel="noopener noreferrer">Bring these numbers to a free call <span class="arr" aria-hidden="true"></span></a>
         <a class="alt" href="#book">Or pick a time on this page</a>
@@ -152,53 +193,151 @@
   </div>
 </section>
 
+<template id="t-leak">
+  <div class="item">
+    <div class="item-h">
+      <input class="nm" type="text" maxlength="40" aria-label="What leaks" placeholder="What leaks, e.g. late invoices">
+      <button type="button" class="rm" aria-label="Remove this leak">×</button>
+    </div>
+    <div class="mini-grid">
+      <label class="mini"><span>Times a month</span><span class="num"><input data-k="times" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></label>
+      <label class="mini"><span>Revenue lost each time</span><span class="num money"><input data-k="each" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></label>
+      <div class="mini wide"><div class="rng-top"><span>Share you could win back</span><output class="pct">50%</output></div><input data-k="win" type="range" min="0" max="100" step="1" value="50" aria-label="Share of this leak you could win back"></div>
+    </div>
+  </div>
+</template>
+
+<template id="t-task">
+  <div class="item">
+    <div class="item-h">
+      <input class="nm" type="text" maxlength="40" aria-label="Task name" placeholder="The task, e.g. payroll">
+      <button type="button" class="rm" aria-label="Remove this task">×</button>
+    </div>
+    <div class="mini-grid">
+      <label class="mini"><span>People who do it</span><span class="num"><input data-k="ppl" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></label>
+      <label class="mini"><span>Hours each a week</span><span class="num"><input data-k="hrs" type="number" inputmode="decimal" min="0" max="80" step="any" placeholder="0"></span></label>
+      <label class="mini"><span>Cost of an hour</span><span class="num money"><input data-k="cost" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></label>
+      <div class="mini wide"><div class="rng-top"><span>Share AI could take</span><output class="pct">35%</output></div><input data-k="ai" type="range" min="0" max="100" step="1" value="35" aria-label="Share of this task AI could take"></div>
+    </div>
+  </div>
+</template>
+
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var form = $('calc-form');
+  if (!form) return;
   var WEEKS = 48; // working weeks a year, stated in the math
+  var MAX_ROWS = 12;
+  var A1_MAX = 1200; // encoded length of the a1 summary; the whole booking URL stays under ~1,350 characters
   var BOOK = 'https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=site&utm_medium=calculator&utm_campaign=site-calc';
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   var n0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
   var n1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
-  function num(id, max) {
-    var v = parseFloat($(id).value);
+  function num(el, max) {
+    var v = el ? parseFloat(el.value) : 0;
     if (!isFinite(v) || v < 0) v = 0;
     return Math.min(v, max);
   }
-  function pct(id) { var v = num(id, 100); $(id + '-o').textContent = v + '%'; return v / 100; }
+  function pct(el) {
+    var v = num(el, 100);
+    var o = el && el.parentNode.querySelector('output.pct');
+    if (o) o.textContent = Math.round(v) + '%';
+    return v / 100;
+  }
+  function pc(x) { return Math.round(x * 100) + '%'; }
+  function field(row, key) { return row.querySelector('[data-k="' + key + '"]'); }
+  function label(row, fallback) { var s = Array.from(row.querySelector('.nm').value.trim()).slice(0, 40).join(''); return s || fallback; }
+  function enc(s) {
+    try { return encodeURIComponent(s); } catch (e) { return encodeURIComponent(s.replace(/[\uD800-\uDFFF]/g, '')); } // lone surrogate
+  }
+  function rows(id) { return Array.prototype.slice.call($(id).children); }
+
   function calc() {
-    var inq = num('c-inq', 100000), val = num('c-val', 100000000), cold = pct('c-cold'), close = pct('c-close'), win = pct('c-win');
-    var ppl = num('c-ppl', 10000), hrs = num('c-hrs', 80), cost = num('c-cost', 10000), ai = pct('c-ai');
-    var coldYr = inq * 12 * cold;
-    var lostClients = coldYr * close;
-    var leak = lostClients * val;
-    var back = leak * win;
-    var hrsWk = ppl * hrs * ai;
-    var hrsYr = hrsWk * WEEKS;
-    var timeVal = hrsYr * cost;
-    var total = back + timeVal;
+    var inq = num($('c-inq'), 1e6), val = num($('c-val'), 1e9);
+    var cold = pct($('c-cold')), close = pct($('c-close')), win = pct($('c-win'));
+    var coldYr = inq * 12 * cold, lostClients = coldYr * close;
+    var leadLeak = lostClients * val, leadBack = leadLeak * win;
+    var math = ['Leads gone cold = ' + n0.format(inq) + ' inquiries × 12 months × ' + pc(cold) + ' cold × ' + pc(close) + ' close × ' +
+      usd.format(val) + ' = ' + usd.format(leadLeak) + '; won back at ' + pc(win) + ' = ' + usd.format(leadBack)];
+
+    var otherLeak = 0, otherBack = 0, leakNames = [];
+    var leaks = rows('c-leaks');
+    leaks.forEach(function (r) {
+      var times = num(field(r, 'times'), 1e6), each = num(field(r, 'each'), 1e9), w = pct(field(r, 'win'));
+      var lost = times * 12 * each, b = lost * w, nm = label(r, 'Other leak');
+      otherLeak += lost; otherBack += b; leakNames.push(nm);
+      math.push(nm + ' = ' + n1.format(times) + ' a month × 12 months × ' + usd.format(each) + ' = ' + usd.format(lost) +
+        '; won back at ' + pc(w) + ' = ' + usd.format(b));
+    });
+
+    var hrsWk = 0, timeVal = 0, taskNames = [];
+    var tasks = rows('c-tasks');
+    tasks.forEach(function (r) {
+      var ppl = num(field(r, 'ppl'), 1e5), hrs = num(field(r, 'hrs'), 80), cost = num(field(r, 'cost'), 1e5), ai = pct(field(r, 'ai'));
+      var wk = ppl * hrs * ai, yr = wk * WEEKS, money = yr * cost, nm = label(r, 'Task');
+      hrsWk += wk; timeVal += money; taskNames.push(nm);
+      math.push(nm + ' = ' + n1.format(ppl) + ' people × ' + n1.format(hrs) + ' h/week × ' + pc(ai) + ' AI share × ' + WEEKS +
+        ' weeks = ' + n0.format(yr) + ' h × ' + usd.format(cost) + ' = ' + usd.format(money));
+    });
+
+    var leak = leadLeak + otherLeak, back = leadBack + otherBack, hrsYr = hrsWk * WEEKS, total = back + timeVal;
+    math.push('Upside = won back ' + usd.format(back) + ' + hours value ' + usd.format(timeVal) + ' = ' + usd.format(total));
+
     $('c-total').textContent = usd.format(total);
     $('c-leak').textContent = usd.format(leak);
-    $('c-leak-x').textContent = n0.format(coldYr) + ' cold leads a year, about ' + n1.format(lostClients) + ' clients you would have closed';
+    $('c-leak-x').textContent = n0.format(coldYr) + ' cold leads a year, about ' + n1.format(lostClients) + ' clients you would have closed' +
+      (leaks.length ? ', plus ' + leaks.length + (leaks.length === 1 ? ' other leak' : ' other leaks') + ' worth ' + usd.format(otherLeak) : '');
     $('c-back').textContent = usd.format(back);
-    $('c-back-x').textContent = 'About ' + n1.format(lostClients * win) + ' clients a year';
+    $('c-back-x').textContent = 'About ' + n1.format(lostClients * win) + ' clients a year' +
+      (leaks.length ? ', plus ' + usd.format(otherBack) + ' from other leaks' : '');
     $('c-hours').textContent = n0.format(hrsYr);
-    $('c-hours-x').textContent = n1.format(hrsWk) + ' hours a week, worth ' + usd.format(timeVal) + ' a year';
-    $('c-math').innerHTML =
-      'Leak = ' + n0.format(inq) + ' inquiries &times; 12 months &times; ' + Math.round(cold * 100) + '% cold &times; ' + Math.round(close * 100) + '% close &times; ' + usd.format(val) + ' = ' + usd.format(leak) + '<br>' +
-      'Won back = leak &times; ' + Math.round(win * 100) + '% = ' + usd.format(back) + '<br>' +
-      'Hours = ' + n0.format(ppl) + ' people &times; ' + n1.format(hrs) + ' h/week &times; ' + Math.round(ai * 100) + '% AI share &times; ' + WEEKS + ' weeks = ' + n0.format(hrsYr) + ' h<br>' +
-      'Hours value = ' + n0.format(hrsYr) + ' h &times; ' + usd.format(cost) + ' = ' + usd.format(timeVal) + '<br>' +
-      'Upside = won back + hours value = ' + usd.format(total);
-    var note = 'Calculator: ' + usd.format(leak) + '/yr leaking (' + n0.format(inq) + ' inquiries/mo, ' + Math.round(cold * 100) + '% cold, ' +
-      Math.round(close * 100) + '% close, ' + usd.format(val) + ' avg); ' + n1.format(hrsWk) + ' h/week of repeat work AI could take (' +
-      n0.format(ppl) + ' people x ' + n1.format(hrs) + ' h).';
-    $('c-book').href = BOOK + '&a1=' + encodeURIComponent(note);
+    $('c-hours-x').textContent = n1.format(hrsWk) + ' hours a week' + (tasks.length > 1 ? ' across ' + tasks.length + ' tasks' : '') +
+      ', worth ' + usd.format(timeVal) + ' a year';
+
+    var box = $('c-math');
+    box.textContent = '';
+    math.forEach(function (t) { var s = document.createElement('span'); s.textContent = t; box.appendChild(s); });
+
+    var note = 'Calculator: ' + usd.format(leak) + '/yr leaking (' + n0.format(inq) + ' inquiries/mo, ' + pc(cold) + ' cold, ' + pc(close) +
+      ' close, ' + usd.format(val) + ' avg' + (leakNames.length ? '; plus ' + leakNames.join(', ') : '') + '); ' + n1.format(hrsWk) +
+      ' h/week of repeat work AI could take' + (taskNames.length ? ' (' + taskNames.join(', ') + ')' : '') + '; upside ' + usd.format(total) + '/yr.';
+    // Keep the booking URL well under browser/Calendly limits however many lines are filled in.
+    // Trim by code point so a name with an emoji can never leave a lone surrogate (encodeURIComponent throws on one).
+    var chars = Array.from(note), a1 = enc(note);
+    while (a1.length > A1_MAX && chars.length) { chars = chars.slice(0, -12); a1 = enc(chars.join('') + '...'); }
+    $('c-book').href = BOOK + '&a1=' + a1;
   }
-  var form = $('calc-form');
-  if (!form) return;
+
+  function syncAdds() {
+    Array.prototype.forEach.call(form.querySelectorAll('.add'), function (b) {
+      b.disabled = $(b.getAttribute('data-add') === 'leak' ? 'c-leaks' : 'c-tasks').children.length >= MAX_ROWS;
+    });
+  }
+
+  form.addEventListener('click', function (e) {
+    var add = e.target.closest('.add'), rm = e.target.closest('.rm');
+    if (add && !add.disabled) {
+      var kind = add.getAttribute('data-add');
+      var list = $(kind === 'leak' ? 'c-leaks' : 'c-tasks');
+      if (list.children.length >= MAX_ROWS) return;
+      var row = $(kind === 'leak' ? 't-leak' : 't-task').content.firstElementChild.cloneNode(true);
+      var nm = add.getAttribute('data-name') || '';
+      row.querySelector('.nm').value = nm;
+      list.appendChild(row);
+      (nm ? row.querySelector('input[type=number]') : row.querySelector('.nm')).focus();
+      syncAdds(); calc();
+    } else if (rm) {
+      var item = rm.closest('.item'), kind2 = item.parentNode.id === 'c-leaks' ? 'leak' : 'task';
+      item.remove();
+      syncAdds(); calc();
+      var next = form.querySelector('.add[data-add="' + kind2 + '"]:not(:disabled)');
+      if (next) next.focus();
+    }
+  });
   form.addEventListener('input', calc);
   form.addEventListener('change', calc);
+  syncAdds();
   calc();
 })();
 </script>
