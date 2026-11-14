@@ -433,3 +433,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-14 13:07] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-14-esai-identity-intelligence.md (turns=37, cost=$2.9034)
 - [2026-11-14 13:10] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-11-14 13:11] clipping ingested (auto): **Agent MechSuits: Mechanistic Subspace Safety Steering for Multi-Turn CLI Agents**
+[2026-11-14 13:16] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-14-hunter-daily.md (turns=27, cost=$2.9196)

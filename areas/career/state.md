@@ -1,17 +1,67 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-13
-last_verified: 2026-11-13
-next_pass: 2026-11-14
+last_pass: 2026-11-14
+last_verified: 2026-11-14
+next_pass: 2026-11-15
 board_status: live
 roles_total: 318
 queue_live: 5
-queue_method: "2026-11-13 daily: same five, clock moved. DJ 11-13 (0d, Workday down tonight), Evercore ISI S&T + ER 11-15 (2d), SC 11-15 (2d, site maintenance), SIG 11259 11-16 ESTIMATED (3d). Outside the cap: Citi Markets S&T SA closes tonight (46). Next in line: RBC 2028 GM S&T SA (88, 2027-01-01)."
-sweep_status: "2026-11-13: 55 boards, 6330 postings, 3 net-new (Ramp + Robinhood boarded; Point72 QD is a host-variant duplicate). Drift 12: 6 Workday 521 maintenance, SC site maintenance, Citadel Securities 403, 3 login walls, Future Founders transient. Old Mission unreachable."
+queue_method: "2026-11-14 daily: Dow Jones CLOSED unsubmitted (11-13). Evercore ISI S&T + ER and Standard Chartered close 11-15 (1d, re-read first-party), SIG 11259 11-16 ESTIMATED (2d), Traders at Berkeley 12-06 (22d) moved into slot 5. Outside the cap: Citi Markets S&T SA still canApply past its 11-13 anticipated close (46); Broadridge 11-27 (13d, 52)."
+sweep_status: "2026-11-14: 55 boards, 6331 postings, 0 net-new. Drift 7, all resolved, none a closure (Belvedere 502 transient, Robinhood host redirect, Future Founders transient + now dated, Citadel 403 bot wall, Berkeley/MIT/Valiant login walls). Old Mission unreachable."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-14 (hunter daily, ~13:30 ET)
+
+**(0) Sweep (12:45).** 55 boards, 6,331 postings, **0 net-new**. Drift 7, none of it a closure:
+- Belvedere 502 was transient: the Lever API returned 200.
+- Citadel Securities 403 is the known bot wall.
+- Future Founders RemoteDisconnected was transient: the page returned 200 and is now dated (see A).
+- Robinhood MOVED is the Greenhouse host redirect: API 200, updated 11-13.
+- Berkeley, MIT and Valiant 401 are login walls (known).
+
+The Old Mission board was unreachable again. CV routing: 0 MISSING.
+
+**(A) Deadlines.** Re-read the queue first-party at ~13:10 ET:
+- **Dow Jones B2B Sales (82): CLOSED, not submitted.** The stated close 11-13 has passed. Req 55863 is gone from the live Workday list (4 postings under "Summer 2027 Internship", no B2B Sales req), and the job endpoint now returns 403. Status open -> closed.
+- **Evercore ISI 3260 + 3262 (Oleeo, HTTP 200):** *"close November 15, 2026"*. **1 day.**
+- **Standard Chartered 63952 (back from maintenance):** *"Posting End Date: 15/11/2026"*. **1 day.**
+- **SIG 11259:** still no stated close. Siblings 11148 and 11491 still *"Applications will close November 16, 2026"*. **2 days, ESTIMATED.**
+- **Citi Markets S&T SA (46, outside the cap):** still `canApply: true` a day past its *"Anticipated Posting Close Date: Nov 13, 2026"*. Revisit moved to 11-16.
+- **Broadridge Business Internship (52, outside the cap):** *"Application Deadline: November 27th"*, rolling review. **13 days.**
+- **Future Founders Fellowship (63, watch):** now dated first-party: *"Apply by December 6 for early decision or January 10 for regular decision."* closes = 12-06 (22 days). Still below 70 on the Chicago-retreat logistics, so no packet.
+
+Not re-read: Berkeley 12-06 (22d, Google Form), Thrive 12-11 (27d), RBC 2028 12-31 (47d).
+
+**(B) Sourced: 0.** Own-portal web pass across three lanes, every strong lead already on the board:
+- S&T sophomore insight: HSBC, TD Cowen, Wells Fargo, Daiwa, Natixis, Credit Agricole.
+- VC and founder fellowships with Dec-Feb deadlines.
+- AI-startup Summer 2027 ops/GTM seats.
+
+**Seen, not boarded (do not re-source):**
+- **Eulerity** (NYC AI marketing): "AI Intern - Office of CEO & Head of Product" and "Product Marketing Intern - AI & Automation". First-party on Greenhouse (4722871006, 4722805006). $18-20/hr, 15-30 hrs/wk in person, "Start Date: Immediate". Not a Summer 2027 seat, and the work (recruiting and sourcing, video content) uses none of his edge.
+- **2048 VC fellowship:** restricted to Boston schools, and the post is from the prior cycle.
+- **Georgetown Venture Fellows, Vanderbilt Summer Venture Immersion, Penn State Propel:** each limited to its own students.
+- **Honors Fund Venture Scout:** Oct 31 deadline has passed, no year stated.
+
+Unverified aggregator leads, not boarded: Pace FDE Intern (engineering seat) and Etched GTM Intern (no date or location shown).
+
+Kills: 0 role files. Dow Jones is an expiry, not a kill.
+
+**(C) Packets: 0 new.** No open 70+ role is without a packet. queue_query finds 9 dated qualifiers and 26 undated ones, all `packet: drafted`.
+
+Gates:
+- `cv_route check`: 0 MISSING.
+- `claims`: 0 packets cite a bullet the attached page lacks. It ran on the pinned interpreter; bare `python` prints "could not load bin/resume".
+- `prose`: flags 2 BBVA files. The GTB prose names "BBVA GTB" against frontmatter AI FOUNDER, and the STF prose names IB against frontmatter FINANCE. These were left for a human, because `--write` would rewrite packet prose, and both are undated and outside the queue.
+
+Reviewer still owed on Ramp, Robinhood and New York Life, all behind the cap.
+
+**Queue.** Evercore ISI S&T, Evercore ISI ER, Standard Chartered, SIG, and Traders at Berkeley (moved into slot 5 by close date). `queue_query --check` PASS. Deferred above the cap, all packeted: Thrive (12-11), RBC 2028 (12-31), NYL (12-31), Fox (01-10).
+
+**Throughput, said plainly.** 41 live packets: 37 pending review, 4 approved, 4 submitted. That is extro's drafts-not-sent shape. Another packet this weekend would add inventory, not applications. The only thing that moves the metric is the next 36 hours: Evercore x2 and Standard Chartered by tonight, SIG by Sunday night.
 
 ## Pass 2026-11-13 (hunter daily, 21:45 ET)
 
