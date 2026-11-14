@@ -6,6 +6,13 @@ dispatch). Mark each item `DONE <date>` in place once applied; never delete an i
 
 ## Open
 
+- **pull-forward 2026-11-13 (Kenneth, "ok continue" to OUTCRY's offer to move the 9 released or swapped doors to
+  2-3 a week from next week).** These are LinkedIn invites, not email, so the email throttle doesn't apply. Set
+  planned_first_touch = next_touch: kaleb-knighten 2026-11-16 (Mon), paul-schepel 11-18 (Wed), elina-cotler 11-20 (Fri),
+  asuka-nakamura 11-23 (Mon), jacob-furfine 11-25 (Wed; 11-26 is Thanksgiving), brendan-krebs 11-30 (Mon),
+  nicholas-brinkmann 12-01 (Tue), katelyn-igneri 12-04 (Fri), aidan-reilly 12-07 (Mon; keeps its prerequisite that the
+  jenny-xia and darius-grayer Citadel threads are closed). If a date clashes with another LinkedIn touch already
+  scheduled, move it to the next weekday. Keep the order. Add a dated log line in each file. Nothing sends.
 - DONE 2026-11-12. **door release 2026-11-12: kaleb-knighten.md** (Morgan Stanley; door adeel-quraish.md conversation logged 2026-10-06 (status active)): clear `blocked_by`, give it the next free `planned_first_touch` slot, and add a dated log line naming the rule. Applied by extro 2026-11-12: `blocked_by` cleared, planned_first_touch = next_touch = 2027-02-02, dated log line naming the rule.
 - DONE 2026-11-12. **door release 2026-11-12: paul-schepel.md** (BBVA Securities; door alejandro-cuadrado.md first touch 2026-10-12, 31 days, no reply): clear `blocked_by`, give it the next free `planned_first_touch` slot, and add a dated log line naming the rule. Applied by extro 2026-11-12: `blocked_by` cleared, planned_first_touch = next_touch = 2027-02-08, dated log line naming the rule.
 - DONE 2026-11-12. **door release 2026-11-12: aidan-reilly.md** (Citadel Securities LLC; door jordan-cila.md conversation logged 2026-11-03 (status replied)): clear `blocked_by`, give it the next free `planned_first_touch` slot, and add a dated log line naming the rule. Applied by extro 2026-11-12: `blocked_by` cleared, planned_first_touch = next_touch = 2027-02-16, dated log line naming the rule. The file had no draft (Hold section), so extro wrote one; send-time prerequisite names jenny-xia.md and darius-grayer.md, the other open Citadel Securities threads.
