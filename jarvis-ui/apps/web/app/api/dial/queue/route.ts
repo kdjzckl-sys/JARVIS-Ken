@@ -29,6 +29,7 @@ import { readDealsWithActivity, callAttemptsById, etToday } from "@/lib/deals";
 import { STAGE_VIEWS, buildQueue, callingWindow, pipelineKeyOrDefault } from "@/lib/dialer";
 import { readEnrichment } from "@/lib/enrichment";
 import { readDiagnosticFit } from "@/lib/diagnostic";
+import { readOpenToday } from "@/lib/openTodayServer";
 
 export const dynamic = "force-dynamic";
 
@@ -87,6 +88,9 @@ export async function GET(req: Request) {
     // The Cycle Diagnostic gate never writes deals.json either, so this read is
     // the ONLY path from a computed volume tier to the console.
     const diagnostic = await readDiagnosticFit();
+    // Open today (Kenneth 11-14): leads whose business is open now sort to the
+    // top. Today's file only, statuses re-derived against the ET clock.
+    const openToday = await readOpenToday();
     const phones = new Map(
       [...enriched].flatMap(([id, e]) =>
         e.phone ? [[id, { value: e.phone.value, confidence: e.phone.confidence }] as const] : [],
@@ -101,7 +105,7 @@ export async function GET(req: Request) {
       diagnosticTier,
       diagnosticOrder: Boolean(diagnosticTier),
       limit,
-    }, phones, diagnostic);
+    }, phones, diagnostic, openToday);
 
     // The unfiltered total matters on screen: if the queue is 12 long, the answer
     // to "more calls per hour" is a bigger list, not a faster console.
@@ -110,7 +114,7 @@ export async function GET(req: Request) {
     // is however many the active stage view can reach. Reported separately so
     // neither ever stands in for the other on screen.
     const all = buildQueue(file.deals, todayISO(), attempts, { includeCorporate },
-                           phones, diagnostic);
+                           phones, diagnostic, openToday);
     const totalEligible = all.length;
     const fromEnrichment = all.filter((t) => t.phoneSource === "enrichment").length;
     const totalInScope =
@@ -124,6 +128,7 @@ export async function GET(req: Request) {
               diagnosticTier },
             phones,
             diagnostic,
+            openToday,
           ).length;
 
     return Response.json({
@@ -138,6 +143,13 @@ export async function GET(req: Request) {
       stage: stageParam || null,
       fromEnrichment,
       diagnostic: diagnosticTier || null,
+      // Open-today counts over the cold work order. All zero = no ranking today
+      // (no file yet, or yesterday's), and the queue is in its old order.
+      openTodayCounts: all.reduce<Record<string, number>>((acc, t) => {
+        const s = t.openToday?.s || "unknown";
+        acc[s] = (acc[s] || 0) + 1;
+        return acc;
+      }, {}),
       // Tier counts over the COLD work order, so the console can show what the
       // book actually holds without a second round trip. Computed off `all`,
       // which is the same build the totals above come from.

@@ -86,6 +86,11 @@ export function PipelineClient({ initial }: { initial: Store }) {
    */
   const [callAttempts, setCallAttempts] = useState<Record<string, number>>({});
   /**
+   * lead id -> open-today status + badge (Kenneth 11-14: open businesses at the
+   * top). Same reader as the dial queue, so both surfaces agree on who is open.
+   */
+  const [openToday, setOpenToday] = useState<Record<string, { s: string; b: string | null }>>({});
+  /**
    * stage key -> dialable-now count, from the dial lane's own endpoint rather
    * than recomputed here. Recomputing it would put a second copy of the
    * eligibility rules (no phone / DNC / enterprise / corporate / dead number /
@@ -214,9 +219,11 @@ export function PipelineClient({ initial }: { initial: Store }) {
           pipelines?: Store;
           enrichedPhones?: Record<string, { phone: string; confidence: string }>;
           callAttempts?: Record<string, number>;
+          openToday?: Record<string, { s: string; b: string | null }>;
         };
         if (!cancelled && data.enrichedPhones) setEnrichedPhones(data.enrichedPhones);
         if (!cancelled && data.callAttempts) setCallAttempts(data.callAttempts);
+        if (!cancelled && data.openToday) setOpenToday(data.openToday);
         if (!cancelled && data.pipelines && !busy.current && !editing) {
           // Skip the merge when the board hasn't changed — preserves deal object
           // identity so memoized cards don't re-render on an idle poll.
@@ -579,6 +586,7 @@ export function PipelineClient({ initial }: { initial: Store }) {
             phoneByCompany={isAuctus ? phoneByCompany : undefined}
             enrichedPhones={isAuctus ? enrichedPhones : undefined}
             callAttempts={isAuctus ? callAttempts : undefined}
+            openToday={isAuctus ? openToday : undefined}
             dialableByStage={isAuctus ? dialableByStage : undefined}
             perLead={isAuctus ? outbound?.perLead : undefined}
             channelFilter={isAuctus ? channelFilter : null}

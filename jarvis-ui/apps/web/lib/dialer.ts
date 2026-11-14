@@ -37,6 +37,7 @@ import {
   type Priority,
 } from "@/config/pipelines";
 import { sortLeads } from "./leadOrder.mjs";
+import { openRank } from "./openToday.mjs";
 import { diagnosticRank, type DiagnosticFit } from "@/lib/diagnosticFit";
 
 /* ────────────────────────────── calling window ────────────────────────────── */
@@ -228,6 +229,13 @@ export interface CallTarget {
    * found no size signal. Absent on screen rather than guessed at.
    */
   diagnostic?: DiagnosticFit;
+  /**
+   * Open-today status + badge from lib/openTodayServer.ts, already re-derived
+   * against the ET clock. `s` is open-now | opens-later | likely-open |
+   * closed-today | closed-for-today; `b` is the card text ("Open now · closes
+   * 5pm", "Likely open (unverified)"). Absent = unknown hours, no badge.
+   */
+  openToday?: { s: string; b: string | null };
 }
 
 export interface QueueOptions {
@@ -332,6 +340,11 @@ export function buildQueue(
    * console works exactly as it did before.
    */
   diagnostic: Map<string, DiagnosticFit> = new Map(),
+  /**
+   * Open-today sidecar (lib/openTodayServer.ts): lead id -> live status + badge.
+   * Empty map (no file, stale day) = every lead "unknown" = the old order.
+   */
+  openToday: Map<string, { s: string; b: string | null }> = new Map(),
 ): CallTarget[] {
   const stages = PIPELINES.auctus.stages;
   const stageIndex = new Map(stages.map((s, i) => [s.key, i]));
@@ -404,6 +417,7 @@ export function buildQueue(
       tollFree: isTollFree(phone),
       sharesNumberWith: [],
       diagnostic: diagnostic.get(deal.id),
+      openToday: openToday.get(deal.id),
     });
   }
 
@@ -458,6 +472,9 @@ export function buildQueue(
     hasPhone: () => true,
     attemptsOf: (d) => attemptsById.get(d.id) ?? 0,
     rankOf: (d) => rowById.get(d.id)?.rank ?? 0,
+    // Open today goes to the top (Kenneth 11-14). Same tier, same comparator,
+    // as the board: see lib/leadOrder.mjs tier 1b.
+    openRankOf: (d) => openRank(openToday.get(d.id)),
   })
     .map((d) => rowById.get(d.id))
     .filter((t): t is CallTarget => Boolean(t));

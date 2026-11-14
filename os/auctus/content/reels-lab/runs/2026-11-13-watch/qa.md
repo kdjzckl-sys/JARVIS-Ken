@@ -1,10 +1,210 @@
 # QA: batch w1 reel specs (watch run 2026-11-13)
 
+Rolls, 2026-11-14. Two rounds. Round 2 (final) comes first, and round 1 is kept below as written. Per the lab README, a spec that still fails a gate in round 2 is **HELD, not rendered**.
+
+Draft-only. Nothing was voiced, rendered, posted, scheduled, liked, followed or DMed. Neither round opened an Instagram or TikTok page or watched a third-party video. Round 2's only network read was one logged-out GET of the Auctus homepage.
+
+## Round 2 (final): verdict
+
+| Spec | Verdict | Gates | Next |
+|---|---|---|---|
+| `w1-keel-inbox-decisions` | **PASS** | 7 of 7 (gate 7 under the lesson exception) | Render once renderer v2 ships `box` + `cut` |
+| `w1-diagnostic-best-deals` | **PASS** | 7 of 7 (gate 7 under the lesson exception) | Render once v2 ships `box`, `zoom` and `spot`. Export the CYCLE PDF before posting |
+| `w1-slow-reply-leak` | **HELD** | Fails 2 and 7 again, as in round 1. The other five pass | Don't render. TORQUE captures the calculator, and the swapped-in reel comes back as a w2 spec with a fresh QA. It doesn't get a third w1 round |
+
+**PASS clears the spec, not a render.** reel.py is still the 11-13 21:38 v1 build. It silently drops `box`, `zoom`, `spot`, `cut` and `captions`. A v1 render of either PASS spec would be a reel nobody QA'd:
+- The Keel hops would turn into identical stills crossfading into each other.
+- The diagnostic's punch-in and spotlight would turn into plain stills.
+
+Hold the render until v2 passes renderer-v2's backward-compat gate. Keel needs only build item 1 (`box`), so it can render first.
+
+## Fix round: asked vs applied
+
+All six round-1 fixes landed in commit d86e947d (12:30 ET). I diffed every spec against e4024cfb, and nothing else changed.
+
+| # | Spec | Round 1 asked | Applied | How I checked |
+|---|---|---|---|---|
+| 1 | keel | Scene 1 VO: "Your inbox and calendar, down to what needs you. Already drafted." | Yes, word for word. Caption line 1 and the claim were rewritten to match | Diff |
+| 2 | diagnostic | Shot 1 `kicker: "Sales cycle"` | Yes | reel.py line 336 takes the shot's kicker before the spec's. So the cover reads SALES CYCLE, not CYCLE DIAGNOSTIC |
+| 3 | diagnostic | VO 1: "best" becomes "fastest". VO 2: "On this synthetic sample, it's 31 days from lead to signed, at a 20% close rate." | Yes, both. The hypothesis and claims were updated too | `at: "31 days"` still resolves |
+| 4 | leak | Refresh three evidence strings and the line reference | Yes | Matches the live page (below) and `os/auctus/site/calculator/section.html` lines 257-260 exactly |
+| 5 | leak | Scene 3 VO: "Or measure it. Our diagnostic times..." | Yes | `at: "from lead to"` still resolves |
+| 6 | leak | Hold scene 2 until the calculator is captured, with the interim kicker "Slow replies" | Partly. The kicker and a `hold` field are in. The capture isn't: `screens/site/` doesn't exist, and assets.md doesn't list the calculator | `ls`, `grep` |
+
+Round 1 made one optional suggestion: change the Keel kicker from "KEEL" to "INBOX". It wasn't taken. It isn't a gate.
+
+## Round 2 gate matrix
+
+| Gate | slow-reply-leak | keel-inbox-decisions | diagnostic-best-deals |
+|---|---|---|---|
+| 1. Real evidence for every claim; no demo number shown as a result | PASS | PASS | PASS |
+| 2. Every shot is a real file in `screens/` | **FAIL**: 5 of 9 shots are text cards | PASS: 10 of 10 product shots | PASS: 7 of 7 |
+| 3. Spoken lines sound like a person | PASS | PASS | PASS (flattest rhythm in the batch; see below) |
+| 4. Hook lands in 1.5 s and stops a small-firm owner | PASS | PASS | PASS (narrowest audience of the three) |
+| 5. Positioning framing, no pricing, right CTA | PASS | PASS | PASS |
+| 6. `reel.py <spec> validate` | PASS | PASS | PASS |
+| 7. Only verified techniques | **FAIL**: arithmetic-cascade stand-in | PASS* | PASS* |
+
+\* As in round 1, both reels keep the comment-keyword CTA (les-00030 [MKT]) and cover text (les-00027). The watch run refuted both as techniques, but the lessons require them. The diagnostic's new "Sales cycle" kicker is cover text, so the same exception covers it.
+
+## w1-keel-inbox-decisions: PASS
+
+**Gate 1.** The VO no longer says "six".
+- The count appears only as the app's own boxed line, "Six decisions, already drafted.", under the chip "Real screen · demo account · sends simulated".
+- Scene 2, "Four replies you owe. One calendar clash. One invoice to chase.", reads as a reading of the screen: each count is boxed on the tab that shows it, as it's said.
+- "Twelve days" is the fixture's "12 days ago and nobody has replied", described as shown.
+
+**Gate 2.** All 10 product shots use `03`, `08` and `26` from `screens/keel/`. I redrew every crop and box on one contact sheet, and each box lands on its element:
+- the "Six decisions" heading;
+- Replies 4, Calendar 1 and Follow-ups 1;
+- the "Why it's here" block, then the "12 days ago" lines;
+- Approve, Hold and Kill;
+- the receipt's "Sent by Keel 0 ... It can't send."
+
+The `08` crop ends at y 387, above the y 600 toast. The Kill box was inferred from symmetry. It lands on Kill on the sheet, but confirm it on the first frame grab anyway.
+
+**Gate 3.** Contractions, second person, short spoken lines. Slop score 0.0, no tells. Sentence-length variation is 0.55 (b0's three reels run 0.57-0.98).
+
+**Gate 4.** Frame 0 reads KEEL / "What needs you, already drafted." over the real queue, with "Sends are simulated" in frame. "Inbox" is spoken at about 0.6-1.0 s (2.75 words a second from 0.25 s). Owing replies is a pain every small-firm owner has, so this would stop one.
+
+**Gate 5.** The caption carries the one-liner and the Difference line verbatim. The CTA is the free 20-minute call, link in the bio. The only dollar figure on screen is the fixture's "Invoice 1042, $4,800.00". That's demo data under the chip, not Auctus pricing.
+
+**Gates 6 and 7.** validate exits 0 with no WARN. Every effect is a `box`, with hard cuts between hops on the same screen (highlight hop). Estimated length is 25.9 s.
+
+## w1-diagnostic-best-deals: PASS
+
+**Gate 1.** "Fastest" now matches the method, which compares against the fastest quartile at each stage. VO 2 opens with "On this synthetic sample" and keeps 31 days and 20% together, per the report's own rule. Every quote re-matched in `tempo.html`, which hasn't changed since 11-13 20:36:
+- "lead → agreement_signed: 31d"
+- "Conversion of decided opportunities: 20% (81 signed, 326 died before signing)"
+- the Removable definition
+- "A 50% cut is not demonstrable from this data"
+- "Measured by survival curve over 94 opportunities"
+
+"tempo" appears 0 times in the page text; only the filename has it.
+
+**Gate 2.** All 7 product shots are `screens/reports/tempo.html`. The source and every selector are byte-identical to round 1, so I didn't re-run round 1's headless measurements, and they stand:
+- the zoom union is 318 × 96 CSS px (1.35x);
+- both spotlight rows resolve;
+- the box sits at y 5153, inside a window that starts at y 5096.
+
+**Gate 3: PASS, with one measurement on the record.** No lexical tells. The deterministic scorer (`bin/slop/score.py`) still rates the VO 93.3 "heavy", on one structural feature: sentence-length variation of 0.29 against a 0.45 threshold. On a plain sentence split it's 0.32, the lowest of the six reels (leak 0.61, keel 0.55, b0 0.57-0.98). Every scene is one sentence of 10-16 words.
+
+I don't fail it, for three reasons:
+- The sample is 62 words, under the scorer's 150-word floor, and its bands are marked "convention, not measured".
+- b0-keel-cant-send passed the on-box speech check and rendered, and it also scores "heavy" (74.1).
+- By ear, lines 1, 2 and 4 are talk. Line 3 is a verbatim read of the report's own sentence, and the spotlight puts those exact words on screen.
+
+**Optional polish (aston, no re-QA needed):** "**What's** removable is the gap between your median and your own best quartile." Both `spot.read` phrases and the `at` phrase stay intact as substrings. If aston takes it, re-voice scene 3 only and re-run `check` and `validate`.
+
+**Gate 4: PASS, narrowest of the three.** Frame 0 now reads SALES CYCLE / "Which days can you cut?". That names the object round 1 found missing.
+- Under it are the report title "Cycle Diagnostic — demo-brokerage" and the yellow SYNTHETIC banner. The anchor and layout are the same as b0-diagnostic-cycle's `cover.png`.
+- "Fastest deals" is spoken by about 1.3 s.
+
+Judged as the owner, it would stop an owner whose firm runs on deals with a lead-to-signed clock (inference: brokerages, title, agencies). It's weaker for an hourly-billing firm (law, accounting) that doesn't think in deals.
+
+The two biggest text blocks in the window are still the report title and "NOT A CASE STUDY". assets.md requires the banner, and it doubles as the trust signal this reel is about. It passes, but it's the hook w2 should challenge first.
+
+**Gate 5.** The caption carries the one-liner and the Proof posture line verbatim. The CTA is right and there's no pricing. The synthetic 41% stays on screen, unspoken, under the chip.
+
+**Gates 6 and 7.** validate exits 0 with no WARN. The reel uses all three survivors, one effect per shot:
+- `zoom` (punch-in);
+- `spot` with `captions: false` (spotlight read);
+- `box` with a hard cut (highlight hop).
+
+**Length.** About 27.4 s by word count. "31" and "20%" voice as about three extra words, so it lands around 28 s. That's inside les-00029's 30 s cap with about 2 s to spare, not the 3 s reels.md estimated. Read `report.json` after the render. If it runs over, trim pauses, never the word "synthetic".
+
+## w1-slow-reply-leak: HELD
+
+**Gates 2 and 7 fail for the same reason as round 1.**
+- Scene 2's five `card: "text"` shots aren't files in `screens/`.
+- Their line-by-line build is `arithmetic-cascade`. That technique's status is "new", it was never verified, and reels.md calls it "a stand-in, not a survivor".
+- The fix needed the calculator capture, which hasn't happened.
+
+This is the second failure, so the spec is held.
+
+**Everything else now passes.**
+- **Gate 1.** The refreshed evidence matches the live page. My GET at 17:35:23 GMT returned HTTP 200 with Last-Modified 17:06:59 GMT, the build the spec cites. It shows:
+  - defaults 60 / 25000 / 15 / 25 / 50;
+  - `<span>Revenue leaking</span>`;
+  - "Put in your own numbers; the defaults are only examples.";
+  - "every formula is shown under the result";
+  - four links to the free-20-minute-call Calendly event.
+
+  `section.html` lines 257-260 hold the formula exactly as cited.
+- **Gate 3.** The "Or measure it." hinge is in. VO slop score 0.0, sentence-length variation 0.61.
+- **Gate 4.** SLOW REPLIES / "What a slow reply costs you." With the new kicker, the hiring email underneath reads as a slow reply, not as revenue.
+- **Gate 5.** The one-liner and "What we do" are verbatim.
+- **Gate 6.** Exit 0.
+
+**Enforcement gap.** The spec's `hold` field is advisory: reel.py doesn't read it, as the field itself says. Today the hold rests only on this file and TORQUE's discipline. See cross-cutting item 2.
+
+**Unblock path, in order:**
+1. **TORQUE captures `screens/site/calculator.html`** per renderer-v2's "Calculator source", and lists it in assets.md.
+   - Capture the section only, because the landing page carries pricing.
+   - `.reveal` must be visible, and `<details class="calc-math" open>` must be set.
+   - Renderer-v2's check values are stale. The live defaults are 60 / $25,000 / 15% / 25% / 50%, which put `#c-leak` at $675,000 (60 × 12 × 0.15 × 0.25 × 25,000). Use that only as a frame-grab check, never on screen as a result.
+2. **aston swaps scene 2 for highlight hops on the four input rows.**
+   - The DOM order is inquiries (line 96), value (100), cold (106), close (113). Either the value hop jumps back up, or the VO is reordered to match.
+   - No zoom on the default `#c-leak` dollar figure.
+3. **The swapped reel is a new spec (w2)** and gets its own two QA rounds.
+
+Fallback: post the card version as an acknowledged off-rule test. That's Kenneth's call only, and it overrides this hold only if he makes it.
+
+## Cross-cutting (round 2)
+
+1. **Renderer v2 is the critical path for both passes.** Keel needs build item 1 (`box` + `cut`, about 3 h). The diagnostic needs all three, per renderer-v2's estimates: `box` 3 h, `zoom` 6 h, and `spot` 3 h after zoom. Run the backward-compat gate before the first line of v2 code: the b0 frame and caption hashes, plus `framemd5`.
+2. **Make `hold` a hard stop.** One guard in reel.py's `build` that refuses a spec with a non-empty `hold` turns a QA verdict into something the tool enforces. Owner: TORQUE, Class C.
+3. **techniques.json doesn't record the verification.**
+   - The three survivors still read `"status": "new"`.
+   - The nine refuted techniques read new, partial or built. For example, `comment-keyword-cta` reads "partial" and `two-tier-cover-kicker` reads "built".
+   - The word "refuted" appears 0 times in the file, though its own `about` says to retire an entry with a status and a reason.
+
+   The learn step reads this file. Until aston writes the verdicts in, w2 can pick a refuted technique off its stored status. Owner: aston, before w2.
+4. **The pattern labels overstate what's in the reels.**
+   - `chore-then-after` lists the refuted whip, before-after line and numbered beats.
+   - `result-first-then-how` lists the refuted cursor typing and motion-every-2s.
+   - The specs implement only the survivors, per `requires` and reels.md.
+
+   When the learn step scores these reels, it should credit the survivor-only variant, not the pattern's full list.
+5. **Still open from round 1, for Kenneth.**
+   - Which viewer the hook bar is judged against. The README says a small professional firm, positioning says mid-market, and the diagnostic's only report is a brokerage.
+   - "We" in the reels vs positioning's "I".
+   - The Instagram bio's Calendly and calculator tiles. Checking them needs an Instagram page, which is out of bounds for this step.
+   - This round's run brief still described Auctus as "for owner-run businesses". The positioning file records your 11-14 choice of mid-market, and gate 5 was judged against that file.
+6. **Before posting (not gates).**
+   - **CYCLE:** export the PDF with the banner intact and without "tempo" in the filename.
+   - **KEEL:** the give exists (`os/auctus/content/saas-video/2026-11-12-auctus-products-16x9.mp4`, 17.4 MB, 11-12).
+   - **LEAK:** the calculator is live.
+
+## What I checked in round 2, and how
+
+- **Fix round:** `git diff e4024cfb d86e947d` on the three specs.
+- **Validate:** `py -3.14 bin/auctus/reels/reel.py <spec> validate` on all three. Each exited 0 with no WARN or ERROR, with 1,094-1,108 MB free.
+- **Renderer-v2 spec rules, scripted this time** (round 1 did them by hand). 0 errors on all three. The script checked:
+  - one effect per shot, and none on cards;
+  - `sel`/`text` only on HTML;
+  - `cut` values;
+  - `captions` is a boolean;
+  - `zoom` fields;
+  - every `at` and `spot.read` phrase appears in its scene's VO.
+- **PNG geometry:** all 11 PNG shots (10 Keel, 1 leak) cropped, boxed and checked by eye on one contact sheet. The script is in the session scratchpad, not the repo.
+- **Sources unchanged since round 1:** reel.py (11-13 21:38), the Keel PNGs and `tempo.html` (11-13 20:36), and assets.md (11-13 20:59).
+- **Voice:** `bin/slop/score.py` on each VO and caption, with the three b0 VOs as a baseline, plus sentence-length variation per reel. The Keel and diagnostic captions score 0.0. The leak caption scores 78.9, on paragraph-length uniformity alone; captions aren't spoken lines.
+- **No copying:** every VO line and headline checked against the 67 watch-run files for shared 5-word runs. None found.
+- **Live site:** one logged-out GET of `https://auctussystemsops.com/`. I read only:
+  - the `<title>` ("AI consultancy for mid-market companies | Auctus Systems & Ops");
+  - the calculator's defaults, labels and intro line;
+  - the Calendly links.
+
+---
+
+## Round 1 (2026-11-14, as written)
+
 Rolls, 2026-11-14. This is the lab's QA step for the three `w1-*` specs in `os/auctus/content/reels-lab/specs/`, checked against the seven gates in the run brief. Draft-only: nothing was voiced, rendered, posted, scheduled, liked, followed or DMed. No Instagram or TikTok page was opened. The only network read was one logged-out GET of the Auctus homepage.
 
 **Context.** `w1-slow-reply-leak` is the distribution reel for the revenue-leak and time-savings calculator Kenneth asked for on the website. That calculator is live: `auctussystemsops.com` returned HTTP 200 with `Last-Modified: Sat, 14 Nov 2026 17:06:59 GMT` and `id="calculator"` present.
 
-## Verdict
+### Verdict
 
 | Spec | Verdict | Why, in one line | Fix owner |
 |---|---|---|---|
@@ -14,7 +214,7 @@ Rolls, 2026-11-14. This is the lab's QA step for the three `w1-*` specs in `os/a
 
 None of the three can render yet anyway. Renderer v2 (`box`, `zoom`, `spot`, `cut`) isn't built, and v1 silently drops those fields (reels.md pre-flight 1). These verdicts are about the specs.
 
-## Gate matrix
+### Gate matrix
 
 | Gate | slow-reply-leak | keel-inbox-decisions | diagnostic-best-deals |
 |---|---|---|---|
@@ -30,7 +230,7 @@ None of the three can render yet anyway. Renderer v2 (`box`, `zoom`, `spot`, `cu
 
 ---
 
-## w1-keel-inbox-decisions: FIX
+### w1-keel-inbox-decisions: FIX
 
 **Gate 1, FAIL. The hook presents a demo count as the viewer's outcome.**
 - Scene 1 VO: "Your inbox and calendar, down to six decisions." Six is the fixture account's count (`03-queue-first-card.png`: "Six decisions, already drafted."). Said in the second person, it promises that *your* inbox comes down to six. That's a demo number presented as a result, which assets.md bars.
@@ -53,7 +253,7 @@ None of the three can render yet anyway. Renderer v2 (`box`, `zoom`, `spot`, `cu
   The caption's "next open slot already picked" is on `07`: "3:00 pm is the next open slot on your calendar that day." The KEEL give, `saas-video/2026-11-12-auctus-products-16x9.mp4`, exists, and its script covers the reply, nudge, calendar move, receipt, lead engine and diagnostics.
 - **Hook (gate 4):** "What needs you, already drafted." goes over the queue at frame 0, and "inbox" is spoken by about 1 s. Inbox load is a small-firm owner's pain, so it stops one. Optional: the kicker "KEEL" is a product name the viewer doesn't know yet. "INBOX" would do the two-tier cover's job better.
 
-## w1-diagnostic-best-deals: FIX
+### w1-diagnostic-best-deals: FIX
 
 **Gate 4, FAIL. The cover doesn't say what the days are.**
 - Frame 0 reads CYCLE DIAGNOSTIC / "Which days can you cut?". It sits over the report's title, "Cycle Diagnostic — demo-brokerage", and a banner that fills most of the window: "SYNTHETIC — MECHANISM DEMO, NOT A CASE STUDY".
@@ -91,7 +291,7 @@ The selector does what reels.md says it does. The blockquote's `<p>` isn't a chi
 
 **Before posting:** the CYCLE give still needs the PDF export (reels.md pre-flight 4), with the banner intact and no "tempo" in the filename.
 
-## w1-slow-reply-leak: HOLD
+### w1-slow-reply-leak: HOLD
 
 **Gates 2 and 7, FAIL. The core of the reel isn't a real screen, and its motion isn't a verified technique.**
 - Scene 2's five shots are `card: "text"` shots (the formula built line by line). They use no file in `screens/`. b0-lead-engine-blank used text cards and assets.md bans mock UI, not type, but gate 2 asks for a real file on every shot.
@@ -129,7 +329,7 @@ The four field labels and the formula are unchanged, so "Four numbers tell you" 
 
 ---
 
-## Cross-cutting
+### Cross-cutting
 
 1. **Two refuted techniques are kept on lesson grounds (gate 7 exception).**
    - **Comment-keyword CTA.** The watch run refuted it on n = 1. It's kept because of les-00030 [MKT], which I checked in `bin/loops/lessons/aston-content.md`: n = 89, 5 accounts, 4/4 agree, save rate 1.76% vs 0.66%, "borrowed from other accounts, not our audience".
@@ -160,7 +360,7 @@ The four field labels and the formula are unchanged, so "Four numbers tell you" 
 5. **For Kenneth: "we".** The reels speak as "we" (b0 precedent). Positioning says the site keeps "I" and "don't claim a team". "We" for a company is conventional, and an AI voice saying "I" would be claiming to be you. Leave it unless you want it changed.
 6. **Still unverified:** the Instagram bio's Calendly tile and the planned calculator tile. Checking them needs an Instagram page, which is out of bounds for this step. Confirm by hand before the first w1 post (lab README).
 
-## What I checked, and how
+### What I checked, and how
 
 - I read the three specs, `reels.md`, `renderer-v2.md`, `playbook.md` (verification lines), `techniques.json`, `assets.md`, the positioning file and the lab README.
 - Validate: `py -3.14 bin/auctus/reels/reel.py <spec> validate` ran on all three. Each exited 0 with no WARN or ERROR lines. The loader re-created the empty, gitignored `renders/w1-*` folders.
@@ -169,7 +369,7 @@ The four field labels and the formula are unchanged, so "Four numbers tell you" 
 - Claims: against the screens, `tempo.html`, `os/auctus/gaas/cycle-models.json`, `os/auctus/site/calculator/section.html`, `os/auctus/content/saas-video/2026-11-12-script.md`, and the lesson ledger.
 - Live site: one logged-out GET of `https://auctussystemsops.com/`. It returned HTTP 200 from Vercel at Date 17:23:10 GMT (`Last-Modified` 17:06:59 GMT). I read only the `<title>`, the calculator's defaults, its labels and its intro line.
 
-## Fix round (one, per the lab README)
+### Fix round (one, per the lab README)
 
 | # | Spec | Change | Re-voice |
 |---|---|---|---|

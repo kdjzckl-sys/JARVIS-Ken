@@ -317,3 +317,10 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Agent pass (bosch, Google/Yelp/BBB listings): STAGED for Kenneth's ratification (os/auctus/2026-11-14-hours-lookup-loop-proposal.md, kill check 11-28).
   - Ranking code lives in jarvis-ui/apps/web/lib/leadOrder.mjs + dialer.ts (ANVIL's, not TORQUE's).
 - 2026-11-14: Kenneth "no refund" on /diagnostic: the 14-day refund (draft 5.3) stays off; ANVIL keeps "In full if you cancel before kickoff" until he says otherwise. Preview: TORQUE served it on 127.0.0.1:4012 after ANVIL's 4011 was killed for low RAM.
+- 2026-11-14: Reel watch-lab workflow wf_9e908fbc-d45 DONE (33 agents, 6.05M subagent tokens, ~15 h with stalls).
+  - Coverage: 50 scouted, 32 queued, 14 actually watched. 9 were refused by agents, 9 were RAM-busy (watch.py floor 600 MB).
+  - Survived verification: 3 of the top 12 techniques: punch-in-on-element, highlight-hop, spotlight-read (all effort M). 9 refuted (motion-every-2s, number-in-first-3s, comment-keyword CTA, etc.).
+  - Outputs in runs/2026-11-13-watch/: playbook.md, renderer-v2.md (build plan for box/zoom/spot), techniques.json.
+  - w1 specs: w1-keel-inbox-decisions PASS and w1-diagnostic-best-deals PASS, both waiting on renderer v2. w1-slow-reply-leak HELD: it needs a real calculator capture in screens/site/.
+  - LESSON (refusals): a user message that lands mid-workflow becomes the "relayed user request" the agents see, and they refuse steps outside it (9 refused, citing the calculator ask). Put Kenneth's ORIGINAL request verbatim in every workflow agent prompt, and say that later chat messages don't cancel it.
+  - LESSON (RAM): don't fan out watch agents under about 2 GB free; the shared lock plus the 600 MB floor starves them.

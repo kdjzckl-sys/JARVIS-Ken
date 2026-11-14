@@ -16,6 +16,8 @@ export interface OrderContext<T> {
   hasPhone: (d: T) => boolean;
   attemptsOf: (d: T) => number;
   rankOf: (d: T) => number;
+  /** Open-today rank (lib/openToday.mjs), lower first. Omit for the old order. */
+  openRankOf?: (d: T) => number;
 }
 
 export declare const PRIORITY_RANK: Record<string, number>;

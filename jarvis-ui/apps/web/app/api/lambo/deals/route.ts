@@ -11,6 +11,7 @@ import {
 import { ingestBmwLeads } from "@/lib/bmwIngest";
 import { isPipelineKey } from "@/config/pipelines";
 import { readEnrichment } from "@/lib/enrichment";
+import { readOpenToday } from "@/lib/openTodayServer";
 
 export const dynamic = "force-dynamic";
 
@@ -55,6 +56,7 @@ export async function GET(req: Request) {
       pipelines: { [pipeline]: file },
       enrichedPhones: await enrichedPhoneMap(),
       callAttempts: await attemptsMap(pipeline, file.deals),
+      openToday: pipeline === "auctus" ? await openTodayMap() : {},
     });
   }
   const all = await readAllDeals();
@@ -63,7 +65,23 @@ export async function GET(req: Request) {
     pipelines: all,
     enrichedPhones: await enrichedPhoneMap(),
     callAttempts: await attemptsMap("auctus", all.auctus?.deals ?? []),
+    openToday: await openTodayMap(),
   });
+}
+
+/**
+ * lead id -> {s: live open-today status, b: badge text}, Auctus leads only.
+ * Same reader as the dial queue (lib/openTodayServer.ts), so the board and the
+ * handset put the same leads at the top. Inside the ETag'd body on purpose:
+ * when a shop's hours tick it from "opens later" to "open now", the hash moves
+ * and the board's next 6 s poll re-sorts.
+ */
+async function openTodayMap(): Promise<Record<string, { s: string; b: string | null }>> {
+  try {
+    return Object.fromEntries(await readOpenToday());
+  } catch {
+    return {}; // no ranking today; the board keeps its old order
+  }
 }
 
 /**
