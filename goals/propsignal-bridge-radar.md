@@ -1333,6 +1333,34 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       deleted, not a repo change). Push, merge and send all untouched.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
+      **PARTIAL 2026-11-14 (stark):** lessons ledgers checked first -- `bin/loops/lessons/propsignal-bridge-radar.md`
+      and `stark-content.md` both still absent, nothing to apply. Pre-flight clear: RAM 1885 MB free (floor 1500,
+      ok); C: ~4.72 GB free, well clear. Confirmed worktree clean at `ff48042` on `feat/bridge-radar`; main checkout
+      at `Prop-Signal-AI` confirmed via `git branch --show-current` still on `goal/2026-10-28-masterpiece`, untouched.
+      Read the original funnel (`Prop-Signal-AI/docs/goal-2026-10-28/research/acris_maturity.py` + `audit.py`, both
+      in the MAIN checkout -- Kenneth's own 11-02 hand-off research, read-only) to confirm exactly what this item
+      must reproduce: monthly MTGE volume ($250k-$25M) -> private-lender share -> entity-borrower share (of
+      private) -> still-open share (of entity) -> named-via-HPD share (of still-open). Wrote `coverage_funnel.py`
+      (pure, no network/IO) with `classify_candidate()` (the cheap Master+Parties-only stage: private lender via
+      `lender_classify.classify_parties`, then -- only on a private hit, mirroring `bridge_signal.evaluate()`'s own
+      short-circuit order -- entity borrower via `bridge_signal._is_entity_borrower`) and `audit_candidate()` (the
+      expensive stage needing lot history + HPD: `still_open` via `loan_status.still_open`, then -- only when still
+      open -- `named_via_hpd` via `llc_to_person.trace().status == NAMED`), plus `summarize()` which rolls a list of
+      each into the full funnel dict, reporting `None` (never a fabricated 0%) on every zero-denominator rate.
+      Deliberately reuses the already-built, already-verified production modules (`lender_classify`, `bridge_signal`,
+      `loan_status`, `llc_to_person`) rather than re-deriving `acris_maturity.py`'s original ad hoc regex, so a
+      coverage report can never silently drift from what the live gate actually does. Verified myself:
+      `scripts/test_coverage_funnel.py` (both short-circuit clauses covered by a fixture + a load-bearing mutant,
+      plus the zero-denominator-is-None invariant and a full mixed-candidate-list funnel check) passes both as
+      `python -m scripts.test_coverage_funnel` and `python -m pytest scripts/test_coverage_funnel.py`; re-ran all
+      13 bridge-radar suites together via one `pytest` invocation -- all green. Committed on `feat/bridge-radar`
+      (`bda8f5d`, worktree only -- main checkout confirmed still on `goal/2026-10-28-masterpiece` before and after;
+      push, merge and send all untouched). **Leaving this item unchecked**: the live caller that fetches a real
+      month's ACRIS/HPD data (reusing `discover_bridge_signals.py`'s own `fetch_parties_by_doc` /
+      `fetch_bbl_by_doc` / `fetch_lot_documents` / `fetch_hpd_snapshot_safe`, same discipline as that script) and
+      writes the counts-only report to `docs/goal-2026-10-28/BRIDGE-RADAR.md` does not exist yet -- that is the
+      remainder of this item, a separate pass, the same split `bridge_discovery.py` (pure) drew from
+      `discover_bridge_signals.py` (the live caller) on checklist item 7.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
       any row from it goes to a hand-off.
 
