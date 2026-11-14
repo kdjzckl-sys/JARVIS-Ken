@@ -3,11 +3,8 @@
  "ready_first_touches": 25,
  "md_gate_held": 6,
  "small_firm_ready": 24,
- "followups_due_drafted": 16,
- "followups_due_undrafted": [
-  "deen-hussain",
-  "jenny-xia"
- ],
+ "followups_due_drafted": 18,
+ "followups_due_undrafted": [],
  "skipped": {
   "not verified": 24,
   "already sent": 17,
@@ -95,7 +92,6 @@
   "yelena-shulyatyeva"
  ],
  "short": [
-  "ready first touches 25 < floor 40",
-  "2 due follow-ups have no draft: deen-hussain, jenny-xia"
+  "ready first touches 25 < floor 40"
  ]
 }

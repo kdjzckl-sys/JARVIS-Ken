@@ -1,6 +1,7 @@
 ---
 name: Xiaozhuo (Jenny) Xia
 network: s-and-t
+crm: st
 tier: analyst
 entry: sourced
 role: Rates Trader
@@ -11,7 +12,7 @@ status: contacted
 sourced: 2026-10-28
 first_touch: 2026-10-28
 last_touch: 2026-10-28
-next_touch: 2026-11-04
+next_touch: 2026-11-16
 priority: high
 pirate_overlap: false
 email: ""
@@ -51,6 +52,7 @@ Once, on 2026-11-04 if there's no reply, in-thread, one line. Then stop.
 ## Touchpoints
 
 - 2026-10-28 - **First touch SENT** by Kenneth (LinkedIn DM, Theo template, asks Wed or Fri next week). Logged by JARVIS.
+- 2026-11-13 - Follow-up DRAFTED by extro, NOT sent. LinkedIn DM in the 10-28 thread (she was already a 1st-degree connection, so the thread is open; no connection note involved). Send Mon 2026-11-16 only if still no reply. Text: `areas/network/outbox/2026-11-13-followups/drafts.json`. It supersedes the 10-30 draft below, whose Fed-model claim is unverified (FOMC engine has not refreshed since 10-28). One follow-up, then stop.
 
 ## 2026-10-30 - follow-up draft (send Wed 2026-11-04 ONLY if no reply)
 

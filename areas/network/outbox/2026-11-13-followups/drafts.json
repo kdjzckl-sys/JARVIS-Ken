@@ -1,0 +1,24 @@
+[
+ {
+  "id": "deen-hussain",
+  "batch": "follow-up 1 of 1 (LinkedIn)",
+  "channel": "linkedin",
+  "to": "",
+  "level": "analyst",
+  "verdict": "LINKEDIN DM - reply in the 10-28 LinkedIn thread, not from a SEND.html card or Outlook",
+  "subject": "",
+  "note": "Send Mon 2026-11-16, only if no reply. In-thread LinkedIn DM (1st-degree connection, thread open since 10-28). Goldman door: if still silent on 11-18, madison-crutchfield.md takes the door. Supersedes the 11-04 connect draft (its Fed-model 90% claim is unverified; the FOMC engine has not refreshed since 10-28). File rule: one follow-up, then stop, so do not send a t2. After sending: py -3 os/career/outreach/followups.py --sent deen-hussain",
+  "body": "Hey Deen,\n\nBringing my note from the 28th back up with a narrower question: what does the rate vol desk look for in a summer analyst, and what should I be working on now to be ready for it?\n\nWould 15 minutes by phone on a Monday, Wednesday or Friday work, say Wednesday the 18th or Monday the 23rd? I can work around your schedule.\n\nBest,\nKenneth"
+ },
+ {
+  "id": "jenny-xia",
+  "batch": "follow-up 1 of 1 (LinkedIn)",
+  "channel": "linkedin",
+  "to": "",
+  "level": "analyst",
+  "verdict": "LINKEDIN DM - reply in the 10-28 LinkedIn thread, not from a SEND.html card or Outlook",
+  "subject": "",
+  "note": "Send Mon 2026-11-16, only if no reply. In-thread LinkedIn DM (1st-degree connection, thread open since 10-28). Firm is a FINRA match not confirmed on LinkedIn, so the draft does not name it. Supersedes the 10-30 draft in her file (its Fed-model claim is unverified; the FOMC engine has not refreshed since 10-28). One of the Citadel threads gating aidan-reilly.md (12-21); leave Reilly alone. File rule: one follow-up, then stop, so do not send a t2. After sending: py -3 os/career/outreach/followups.py --sent jenny-xia",
+  "body": "Hey Jenny,\n\nFollowing up on my message from the 28th. The one thing I'd most like to ask: do rates desks hire undergrads straight onto the desk, or was the MSCF the usual way in when you made the move?\n\nIf a call works, 15 minutes by phone on a Monday, Wednesday or Friday would be great, maybe Wednesday the 18th or Friday the 20th. Happy to work around your schedule.\n\nBest,\nKenneth"
+ }
+]
