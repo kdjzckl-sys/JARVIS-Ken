@@ -1622,4 +1622,30 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   mandate, not a one-time item). Nothing sent, queued, scheduled, or automated on any channel; no
   LinkedIn action of any kind. Kernel attention/knowledge files untouched. Files written:
   `derek-hafer.md`, `eric-timm.md`, `goals/network-outreach.md`, this file.
+- 2026-11-14 (goal-run, 3rd invocation today) — No checklist box open (12/12). Gate re-run
+  independently: `people=889/20 PASS (contacts=741 alumni=148), draftsToday=1/2 FAIL`, unchanged
+  from the 2nd invocation. Applied les-00100 (new today, never before exercised): swept the CRM
+  for a live calendar fuse (a deadline that invalidates a draft's ask) to check whether its date
+  and fallback ask are recorded in both the contact's own file and its per-draft line, and
+  whether any "if Kenneth sends N things" ranking orders by fuse date first. Found none live —
+  `grep "Hook expiry: 202"` across `contacts/*.md` returns only expired or future dates, no case
+  due this week: `kimberly-russell.md` (fuse 2026-10-29, FIX Americas) and `stephen-liberatore.md`
+  (fuse 2026-09-25, FIASI panel) both already converted to a fallback "call ask" draft on
+  2026-10-15 once their event fuse passed — correctly gated `HELD` on the outreach gate
+  (unratified md call ask), not a live fuse case; the only forward-dated fuses on file
+  (`janaki-haddad.md` 2027-06-23, `katherine-lombardi.md` 2026-12-01, `petter-kolm.md`
+  2026-12-05, `tucker-silva.md` 2026-12-19) are all weeks to months out, nothing ranked against
+  another item this pass. Today's send sheet (`connect/today.md`) carries no calendar-fused item
+  at all, so the "order by fuse date not reply probability" rule had nothing to apply to. Checked
+  one real stale-flag separately: item #3 on today's sheet, `li:jenny-xia` → `ask_for_intro` via
+  `jordan-cila`, is already correctly declined in `jenny-xia.md`'s own 2026-10-30 touchpoint
+  ("Kenneth already DM'd Jenny directly on 10-28, so an intro ask would be redundant") — a
+  follow-up is already drafted and scheduled 2026-11-16, not a gap. **A genuine verification pass
+  with a documented negative result on the newest lesson, plus confirmation of one stale
+  generated flag already correctly resolved in-file** — not a new checklist box (none open) and
+  not a new draft (`draftsToday` still 1/2, unchanged — no contact was forced into a draft to
+  move the number). Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn
+  action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains
+  Kenneth's action (send from the staged backlog) or a second genuine first-touch draft from a
+  dedicated sourcing pass. Files written: `goals/network-outreach.md` (this addendum), this file.
 <!-- draft-count: 1 -->

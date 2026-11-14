@@ -1,0 +1,95 @@
+{
+  "id": "w1-keel-inbox-decisions",
+  "batch": "w1",
+  "pattern": "chore-then-after",
+  "hypothesis": "Showing an owner's open loops as a short list of drafted decisions, each lit as it's named, holds the first 3 seconds better than b0's can't-send curiosity hook on the same product.",
+  "metric": "3-second holds per 1k reach",
+  "source_script": "os/auctus/content/reels-lab/runs/2026-11-13-watch/reels.md (Apply step, 2026-11-14)",
+  "requires": ["box"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Keel",
+  "chip": "Real screen · demo account · sends simulated",
+  "scenes": [
+    {
+      "vo": "Your inbox and calendar, down to six decisions. Already drafted.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 0, 390, 299],
+          "headline": "What needs you, already drafted.",
+          "box": [12, 194, 256, 84] }
+      ]
+    },
+    {
+      "vo": "Four replies you owe. One calendar clash. One invoice to chase.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 410, 390, 290],
+          "headline": "Still open in your head.",
+          "box": [26, 462, 84, 32] },
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 410, 390, 290],
+          "headline": "Still open in your head.",
+          "box": [119, 462, 96, 32], "cut": "hard", "at": "One calendar" },
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 410, 390, 290],
+          "headline": "Still open in your head.",
+          "box": [224, 462, 108, 32], "cut": "hard", "at": "One invoice" }
+      ]
+    },
+    {
+      "vo": "Each one says why it's there, like an invoice nobody's answered in twelve days.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/08-card-nudge.png", "crop": [0, 88, 390, 299],
+          "headline": "Each one says why.",
+          "box": [28, 226, 308, 100] },
+        { "src": "os/auctus/content/reels-lab/screens/keel/08-card-nudge.png", "crop": [0, 88, 390, 299],
+          "headline": "Twelve days. No reply.",
+          "box": [28, 279, 308, 47], "cut": "hard", "at": "twelve days" }
+      ]
+    },
+    {
+      "vo": "You approve, hold, or kill. Nothing goes out on its own.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 534, 390, 299],
+          "headline": "You approve, hold, or kill.",
+          "box": [32, 780, 326, 48] },
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 534, 390, 299],
+          "headline": "You approve, hold, or kill.",
+          "box": [200, 722, 158, 48], "cut": "hard", "at": "hold" },
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 534, 390, 299],
+          "headline": "You approve, hold, or kill.",
+          "box": [32, 722, 158, 48], "cut": "hard", "at": "or kill" },
+        { "src": "os/auctus/content/reels-lab/screens/keel/26-receipt.png", "crop": [0, 470, 390, 299],
+          "headline": "It can't send. You do.",
+          "box": [12, 637, 366, 48], "at": "Nothing goes out" }
+      ]
+    },
+    {
+      "vo": "Comment KEEL for the full demo. Free twenty-minute call, link's in the bio.",
+      "shots": [ { "card": "end" } ]
+    }
+  ],
+  "end": { "headline": "Comment KEEL for the full demo.", "cta": "Free 20-minute call", "sub": "Link in bio" },
+  "caption": "Your inbox and calendar, down to six decisions. Already drafted.\n\nKeel reads your mail and calendar and drafts what needs you: the replies you owe, the meeting that clashes with the next open slot already picked, the invoice nobody has answered. Each card says why it's there. You approve, hold, or kill each one. Its Google access is read-only, so nothing goes out until you press send.\n\nComment KEEL and we'll send you the full 75-second demo: the reply, the invoice nudge, the calendar move and the weekly receipt, plus the lead engine and the diagnostics.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. A consultancy that builds, not one that hands you a deck. Real screens, demo account, sends simulated. Free 20-minute call, link in bio.",
+  "claims": [
+    { "claim": "Your inbox and calendar, down to six decisions. Already drafted. / What needs you, already drafted.",
+      "evidence": "03-queue-first-card.png: \"Six decisions, already drafted.\" and \"Keel read your mail and calendar and drafted the 6 that need a yes from you.\" Six is the fixture account's count (demo data, chip on), not a result." },
+    { "claim": "Four replies you owe. One calendar clash. One invoice to chase.",
+      "evidence": "03 tab bar: Replies 4, Calendar 1, Follow-ups 1 (fixture). The follow-up is \"Nudge Contoso Outfitters on Invoice 1042\" (03, 08). The calendar card is 07: \"Dentist at 10:30 am overlaps Design review at 11:00 am\"." },
+    { "claim": "Still open in your head (headline)",
+      "evidence": "03: the app's own label above the tab bar, \"Still open in your head\"." },
+    { "claim": "Each one says why it's there",
+      "evidence": "Cards 07, 08 and 09 each carry a \"Why it's here\" section." },
+    { "claim": "An invoice nobody's answered in twelve days",
+      "evidence": "08-card-nudge.png: \"You sent \"Invoice 1042, $4,800.00\" on Monday, October 26. That was 12 days ago and nobody has replied.\" Fixture data, described as shown." },
+    { "claim": "You approve, hold, or kill",
+      "evidence": "03 card action bar: Kill, Hold, Approve." },
+    { "claim": "Nothing goes out on its own / It can't send. You do.",
+      "evidence": "26-receipt.png: \"Sent by Keel 0. Keel's Google access is read-only. It can't send.\" and \"Opened in Gmail: Drafts you approved. Gmail opened them; you pressed send.\" 03: \"Nothing goes out until you approve it.\"" },
+    { "claim": "Comment KEEL for the full demo (spoken and end card); caption: 75 seconds, reply, invoice nudge, calendar move, weekly receipt, lead engine, diagnostics",
+      "evidence": "os/auctus/content/saas-video/2026-11-12-auctus-products-16x9.mp4, 74.7 s, claim-checked script os/auctus/content/saas-video/2026-11-12-script.md (scenes 2-6). Kenneth sends it by hand; nothing is automated. Lesson les-00030 [MKT]." },
+    { "claim": "Reads your mail and calendar; read-only Google access (caption)",
+      "evidence": "03 and 26 copy, as above; same claims as b0-keel-cant-send." },
+    { "claim": "AI consultancy for mid-market companies; a consultancy that builds, not one that hands you a deck (caption)",
+      "evidence": "os/auctus/positioning/2026-11-13-ai-consultancy.md core lines, copied verbatim." },
+    { "claim": "Free 20-minute call",
+      "evidence": "Calendly event free-20-minute-call; the live site's calculator Book button links to calendly.com/kenneth-lionel73/free-20-minute-call (seen 2026-11-14)." }
+  ]
+}

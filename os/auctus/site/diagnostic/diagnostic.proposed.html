@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Diagnostic: what AI is worth in one workflow | Auctus Systems &amp; Ops</title>
+<meta name="description" content="A one-week, fixed-fee AI Diagnostic for mid-market companies. One workflow, measured from your own records, with a ranked plan and a fixed price on the first build." />
+<link rel="canonical" href="https://auctussystemsops.com/diagnostic" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0d0d0b" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0b'/%3E%3Cg fill='%2316b36a'%3E%3Crect x='17' y='38' width='8' height='12' rx='2'/%3E%3Crect x='28' y='28' width='8' height='22' rx='2'/%3E%3Crect x='39' y='16' width='8' height='34' rx='2'/%3E%3C/g%3E%3C/svg%3E" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Auctus Systems &amp; Ops" />
+<meta property="og:title" content="The Diagnostic: what AI is worth in one workflow | Auctus Systems &amp; Ops" />
+<meta property="og:description" content="A one-week, fixed-fee AI Diagnostic for mid-market companies. One workflow, measured from your own records, with a ranked plan and a fixed price on the first build." />
+<meta property="og:url" content="https://auctussystemsops.com/diagnostic" />
+<meta property="og:image" content="https://auctussystemsops.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Auctus Systems &amp; Ops. Take back the hours. Grow the top line." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Diagnostic: what AI is worth in one workflow | Auctus Systems &amp; Ops" />
+<meta name="twitter:description" content="A one-week, fixed-fee AI Diagnostic for mid-market companies. One workflow, measured from your own records, with a ranked plan and a fixed price on the first build." />
+<meta name="twitter:image" content="https://auctussystemsops.com/og-image.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://assets.calendly.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,50;1,9..144,400..500,50&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script defer src="/_vercel/insights/script.js"></script>
+
+<!--
+  ============================================================================
+  DOMAIN: auctussystemsops.com, registered at Cloudflare 2026-08-23.
+  The apex is canonical; www redirects to it. This file is the page at "/"
+  (it was /book until 2026-10-13; vercel.json rewrites /book here so booking
+  links and their utm_* / ?via= params keep working).
+  This page DEFINES the site-level JSON-LD entities: #org, #kenneth, #site.
+  Every insights/ and newsletter/ page cites https://auctussystemsops.com/#kenneth
+  as author, so those nodes must live on whatever file serves "/". If the
+  canonical host ever changes, every page, robots.txt and sitemap.xml move
+  together or the OG cards and the JSON-LD @ids disagree with the served URL.
+  The previous homepage is kept in the repo as overview.html for the record; /overview redirects to / (no public pricing, 2026-10-17).
+
+  2026-10-16 redesign (spec: JARVIS os/auctus/site/2026-10-16-landing-prompt.md v2).
+  Positioning: AI consultancy (2026-11-13; was growth operator), any industry, US-wide, Tri-State primary.
+  2026-11-13: #calculator (revenue leak + time savings) added; source JARVIS os/auctus/site/calculator/.
+  2026-11-14: the calculator takes any leak and any repeat task, one line each; this file is now its source.
+  2026-11-14: JARVIS lives on /jarvis/ (Kenneth: "it shouldn't be on the main page"); reached from Free banner slide 4, the top nav and the footer.
+  Palette (spec v3 override): the old site's dark scheme (Ink / Cream / Signal
+  Green, from article.css at 18aa6d4) turned up: bigger display type, one green
+  hero glow, luminous green CTA, green mono numerals, lifting cards. Signal Green
+  never sits on Paper; the one Paper section (the close) uses Ledger Green.
+  Self-contained: no longer loads /article.css.
+  v2 polish (same day): 8pt spacing + type scale tokens, slim glass nav that
+  morphs to Ink over Ink bands, scroll-progress hairline, spring easing,
+  staggered reveals, damped hero parallax, drawn step connector. Every motion
+  is off under prefers-reduced-motion; glass is opaque under
+  prefers-reduced-transparency. Scored by JARVIS os/auctus/site/learn/.
+  Booking link source of truth: JARVIS bin/auctus/booking.py BOOK_BASE.
+  ============================================================================
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://auctussystemsops.com/diagnostic#page",
+      "url": "https://auctussystemsops.com/diagnostic",
+      "name": "The Diagnostic",
+      "isPartOf": {
+        "@id": "https://auctussystemsops.com/#site"
+      },
+      "about": {
+        "@id": "https://auctussystemsops.com/diagnostic#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://auctussystemsops.com/diagnostic#service",
+      "name": "The Diagnostic",
+      "serviceType": "AI consulting assessment",
+      "provider": {
+        "@id": "https://auctussystemsops.com/#org"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "description": "A one-week, fixed-fee AI Diagnostic for mid-market companies. One workflow, measured from your own records, with a ranked plan and a fixed price on the first build."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://auctussystemsops.com/diagnostic#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's a fixed fee, quoted on the free call before you commit to anything, and credited in full against a build you start within 30 days. The first three clients get it at 50% off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if our records are messy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Messy is fine. Send the last 30 days of the workflow exactly as it lives today, in whatever form it exists."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need access to our systems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "View access to the system the workflow runs in, or a screen-share if you'd rather. Nothing is installed or changed during the Diagnostic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after the readout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You decide. If the first build is worth it, its price is already fixed in the plan and the Diagnostic fee comes off it. If not, you keep the map, the model and the plan, and can use them with anyone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who does the work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kenneth Lionel, the founder. The person who runs the Diagnostic is the person who would build what it recommends."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  /* Metric-matched fallback so the Fraunces swap doesn't reflow the hero (measured:
+     Georgia at 90% wraps identically at 375/768/1440). ch caps are in em for the
+     same reason: ch follows whichever font is loaded. */
+  @font-face { font-family: 'Fraunces Fallback'; src: local('Georgia'); size-adjust: 90%; }
+  :root {
+    /* Dark ground: the old site's scheme (spec v3). Ratios measured, see learn/. */
+    --canvas: #0d0d0b;     /* Ink */
+    --panel: #15140f;      /* elevation 1: cards, alternate bands */
+    --panel-2: #1d1c16;    /* elevation 2: card hover, calendar frame */
+    --type: #ece7da;       /* Cream */
+    --type-dim: #b4b09f;   /* cream-dim */
+    --type-faint: #8a8778; /* cream-faint */
+    --link: #16b36a;       /* Signal Green */
+    --green: #16b36a;      /* accent + CTA fill (Ink text) */
+    --green-hover: #1abc6f;
+    --glow: rgba(22, 179, 106, .35);
+    --rule: #2a2823;
+    /* Ink-band aliases (the newsletter + booking bands sit one elevation up). */
+    --ink: #0d0d0b;
+    --ink-2: #15140f;
+    --ink-rule: #2a2823;
+    --paper: #ece7da;
+    --paper-dim: #b4b09f;
+    --paper-faint: #8a8778;
+    --signal: #16b36a;
+    /* The one Paper section: Ledger Green only, never Signal Green. */
+    --ledger: #0d6f3f;
+    --ledger-hover: #0a5c34;
+    --max: 1180px;
+    --serif: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+    --sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    /* 8pt rhythm (4pt half-step for tight gaps). */
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
+    /* Type scale (Apple marketing steps). */
+    --t-xs: 12px; --t-sm: 14px; --t-md: 15px; --t-body: 17px; --t-lg: 19px;
+    --nav-h: 56px;
+    /* Springs as CSS linear(): smooth ~500ms no bounce, snappy ~280ms ~10% bounce.
+       Fallback curves first; the @supports block below swaps in the springs. */
+    --ease-smooth: cubic-bezier(.22, .61, .36, 1); --dur-smooth: 600ms;
+    --ease-snappy: cubic-bezier(.34, 1.3, .64, 1); --dur-snappy: 280ms;
+  }
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root {
+      --ease-smooth: linear(0, 0.0037, 0.0142, 0.031, 0.0534, 0.0804, 0.1108, 0.1438, 0.1784, 0.2135, 0.2484, 0.3145, 0.3746, 0.4283, 0.4755, 0.5562, 0.6215, 0.6726, 0.7112, 0.7735, 0.8196, 0.854, 0.8793, 0.9185, 0.9458, 0.9647, 0.9779, 0.9921, 1);
+      --ease-snappy: linear(0, 0.012, 0.049, 0.107, 0.185, 0.278, 0.383, 0.493, 0.601, 0.702, 0.791, 0.865, 0.924, 0.967, 0.995, 1.013, 1.019, 1.016, 1.009, 1.003, 1);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--canvas); color: var(--type); font-family: var(--sans); font-size: var(--t-body); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: var(--link); }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  .ink :focus-visible { outline-color: var(--signal); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--s3); }
+  ::selection { background: var(--green); color: var(--ink); }
+  .skip-link { position: absolute; left: -9999px; top: var(--s1); background: var(--green); color: var(--ink); padding: 12px var(--s2); border-radius: 8px; z-index: 100; font-weight: 500; text-decoration: none; }
+  .skip-link:focus { left: var(--s2); }
+
+  /* Section labels: quiet sentence-case Instrument Sans (masterpiece pass). Mono is
+     kept for real data only: the hero line, issue numbers, dates, step numerals. */
+  .kicker { font-family: var(--sans); font-size: var(--t-sm); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--green); }
+  .ink .kicker { color: var(--signal); }
+  .serif { font-family: var(--serif); font-variation-settings: "SOFT" 50, "opsz" 144; font-weight: 400; letter-spacing: -0.028em; line-height: 1.04; }
+  .serif em { font-style: italic; color: var(--signal); }
+
+  /* Buttons */
+  /* Buttons: respond on press (scale on :active, snappy spring back), never block input. */
+  .cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); min-height: 48px; padding: 12px var(--s3); border-radius: 999px; background: var(--green); color: var(--ink); border: 1px solid var(--green); font-weight: 500; font-size: var(--t-md); letter-spacing: -0.005em; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; box-shadow: 0 0 0 0 transparent, 0 6px 24px -8px var(--glow); transition: background-color .2s ease, border-color .2s ease, box-shadow .3s ease, transform var(--dur-snappy) var(--ease-snappy); }
+  /* Luminous on hover: a soft green halo, no new hue. */
+  .cta:hover { background: var(--green-hover); border-color: var(--green-hover); box-shadow: 0 0 0 6px rgba(22, 179, 106, .14), 0 10px 40px -6px var(--glow); }
+  .cta:active { transform: scale(.96); transition-duration: 90ms; }
+  .cta.ghost { background: transparent; color: var(--type); border-color: rgba(236, 231, 218, .32); box-shadow: none; font-weight: 500; }
+  .cta.ghost:hover { color: var(--signal); border-color: var(--signal); background: rgba(22, 179, 106, .06); box-shadow: none; }
+  /* Arrows are drawn in CSS so they never reach screen readers or text extraction. */
+  .cta .arr { position: relative; top: -1px; transition: transform var(--dur-snappy) var(--ease-snappy); }
+  .cta .arr::before { content: "\2192"; }
+  .cta:hover .arr { transform: translateX(3px); }
+
+  /* Nav: slim glass bar (chrome only). Over an Ink band it morphs to Ink glass
+     (toggled by the script); opaque under reduced transparency. The logo is
+     Signal Green on Paper, so it always sits on an Ink tile. */
+  nav.top { position: sticky; top: 0; z-index: 50; background: rgba(13, 13, 11, .72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(236, 231, 218, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); transition: background-color .35s ease, border-color .35s ease; }
+  nav.top.on-ink { background: rgba(21, 20, 15, .78); border-bottom-color: rgba(236, 231, 218, .1); }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); height: var(--nav-h); }
+  /* The logo is Signal Green + Paper, drawn for dark: it sits straight on Ink. */
+  .logo-tile { display: inline-flex; align-items: center; min-height: 44px; border-radius: 10px; padding: 6px 0; }
+  .logo-tile img { height: 34px; width: auto; display: block; }
+  .navlinks { display: flex; gap: var(--s1); }
+  .navlinks a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-size: var(--t-sm); color: var(--type-dim); border-radius: 8px; transition: color .2s ease; }
+  .navlinks a:hover { color: var(--type); }
+  nav.top.on-ink .navlinks a { color: var(--paper-dim); }
+  nav.top.on-ink .navlinks a:hover { color: var(--paper); }
+  nav.top .cta { min-height: 44px; padding: 8px 20px; font-size: var(--t-sm); }
+  nav.top.on-ink .cta { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+  nav.top.on-ink :focus-visible { outline-color: var(--signal); }
+  /* Scroll-progress hairline: a state readout, not an animation (scaleX only). */
+  .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--signal); box-shadow: 0 0 12px var(--glow); transform-origin: 0 50%; transform: scaleX(0); }
+  @media (prefers-reduced-transparency: reduce) {
+    nav.top { background: var(--canvas); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    nav.top.on-ink { background: var(--panel); }
+  }
+
+  /* Hero */
+  /* Hero: one idea. The inner block drifts with damped scroll progress (script). */
+  .hero { padding: var(--s8) 0 var(--s7); border-bottom: 1px solid var(--rule); overflow: clip; position: relative; isolation: isolate; }
+  /* The page's only decorative gradient: one restrained green glow, static. */
+  .hero::before { content: ""; position: absolute; z-index: -1; width: min(860px, 100vw); aspect-ratio: 1; left: 62%; top: 34%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(22, 179, 106, .18), rgba(22, 179, 106, .05) 55%, transparent 72%); pointer-events: none; }
+  .hero .kicker { font-family: var(--mono); font-size: var(--t-xs); font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
+  .hero .kicker { margin-bottom: var(--s4); }
+  .hero h1 { font-size: clamp(52px, 9.4vw, 132px); line-height: .98; letter-spacing: -0.038em; max-width: 7.67em; text-wrap: balance; }
+  .hero h1 em { display: block; text-shadow: 0 0 48px rgba(22, 179, 106, .28); }
+  .hero .sub { margin-top: var(--s4); font-size: clamp(var(--t-body), 1.6vw, 21px); line-height: 1.6; color: var(--type-dim); max-width: 36em; text-wrap: pretty; }
+  [data-drift] { will-change: transform; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-top: var(--s5); }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: var(--s6); border-top: 1px solid var(--rule); }
+  .facts div { padding: var(--s3) var(--s3) 0 0; font-size: var(--t-sm); color: var(--type-faint); }
+  .facts div + div { padding-left: var(--s3); border-left: 1px solid var(--rule); }
+  .facts strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--type); letter-spacing: -0.02em; margin-bottom: 4px; }
+  .facts div:first-child strong { color: var(--signal); }
+
+  /* Sections: one idea each, generous air. */
+  section.band { padding: clamp(88px, 8.5vw, 120px) 0; border-bottom: 1px solid var(--rule); position: relative; }
+  .head { max-width: 820px; margin-bottom: var(--s6); }
+  #how .head { max-width: 980px; }
+  .head h2 { font-size: clamp(36px, 4.6vw, 60px); margin-top: var(--s2); text-wrap: balance; }
+  .head p { margin-top: var(--s3); font-size: var(--t-lg); line-height: 1.6; color: var(--type-dim); max-width: 38em; text-wrap: pretty; }
+  main section[id] { scroll-margin-top: calc(var(--nav-h) + var(--s2)); }
+  .anchor-alias { position: absolute; top: 0; left: 0; height: 0; scroll-margin-top: calc(var(--nav-h) + var(--s2)); }
+
+  /* Elevated bands: "How it works", the newsletter and booking sit one step up
+     from the Ink ground, with a green hairline on top, so sections read apart. */
+  section#how, section.ink { background: var(--panel); border-top: 1px solid rgba(22, 179, 106, .28); }
+  section.ink { color: var(--paper); border-bottom: 0; }
+  section.ink a { color: var(--signal); }
+  section.ink a.cta { color: var(--ink); }
+  section.ink a.cta.ghost { color: var(--type); }
+  section.ink .head p { color: var(--paper-dim); }
+
+  /* What we install */
+  .install { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+  .card { position: relative; padding: var(--s4) var(--s4) var(--s1) 0; display: flex; flex-direction: column; }
+  .card + .card { padding-left: var(--s4); border-left: 1px solid var(--rule); }
+  /* Hover: a green hairline draws across the column top. Transform only. */
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--signal); box-shadow: 0 0 14px var(--glow); transform-origin: 0 50%; transform: scaleX(0); transition: transform var(--dur-smooth) var(--ease-smooth); }
+  .card:hover::before { transform: scaleX(1); }
+  /* Lift: one elevation step up, green hairline, a faint green floor shadow. */
+  .card .moves { font-size: var(--t-sm); font-weight: 500; color: var(--green); margin-bottom: 0; }
+  .card h3 { font-family: var(--serif); font-variation-settings: "SOFT" 50, "opsz" 72; font-weight: 400; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; margin: var(--s2) 0; }
+  .card p { font-size: var(--t-md); line-height: 1.6; color: var(--type-dim); margin-bottom: var(--s3); }
+  .card .eg { margin-top: auto; padding-top: var(--s3); border-top: 1px solid var(--rule); font-size: var(--t-sm); color: var(--type-faint); margin-bottom: 0; }
+  .stance { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: var(--s5); margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--rule); }
+  .stance h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.8vw, 40px); letter-spacing: -0.02em; line-height: 1.1; }
+  .stance p { font-size: var(--t-body); line-height: 1.65; color: var(--type-dim); }
+  .stance p + p { margin-top: var(--s2); }
+
+  /* How it works. The top rule is a progress connector: it draws left to right as
+     the section scrolls through (script sets --p). Default --p:1 = fully drawn, so
+     no-JS and reduced-motion see the finished line. */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--rule); counter-reset: step; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--signal); box-shadow: 0 0 14px var(--glow); transform-origin: 0 50%; transform: scaleX(var(--p, 1)); }
+  .step { padding: var(--s4) var(--s3) var(--s1) 0; counter-increment: step; }
+  .step + .step { padding-left: var(--s3); border-left: 1px solid var(--rule); }
+  /* Large green mono numerals: step numbers and the prices. */
+  .step::before { content: "0" counter(step); display: block; font-family: var(--mono); font-weight: 500; font-size: 32px; line-height: 1; letter-spacing: -0.04em; color: var(--signal); margin-bottom: var(--s3); }
+  .step h3 { font-size: var(--t-lg); font-weight: 500; line-height: 1.3; }
+  .step .price { font-family: var(--serif); font-variation-settings: "SOFT" 50, "opsz" 72; font-weight: 400; font-size: 36px; line-height: 1.05; margin: var(--s2) 0 var(--s1); letter-spacing: -0.02em; color: var(--signal); }
+  .step .terms { font-size: var(--t-sm); color: var(--type-faint); margin-bottom: var(--s2); }
+  .step p.desc { font-size: var(--t-md); line-height: 1.6; color: var(--type-dim); }
+  .note { margin-top: var(--s5); font-size: var(--t-md); line-height: 1.65; color: var(--type-dim); max-width: 46em; }
+
+  /* Where we work */
+  .where { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--panel); }
+  .where > div { padding: var(--s5) var(--s4); }
+  .where > div + div { border-left: 1px solid var(--rule); }
+  .where .label { font-size: var(--t-sm); font-weight: 500; color: var(--type-faint); }
+  .where .primary .label { color: var(--green); }
+  .where h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.025em; line-height: 1.06; margin: 12px 0 16px; }
+  .where p { font-size: 16px; color: var(--type-dim); line-height: 1.65; max-width: 30em; }
+  .states { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .states span { font-size: 13px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--type); }
+  .where .primary .states span { border-color: var(--green); color: var(--green); }
+
+  /* Newsletter (Ink) */
+  .nl { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 56px; align-items: start; }
+  .nl-side h2 { font-size: clamp(36px, 4.8vw, 62px); margin: 16px 0 20px; }
+  .nl-side p { font-size: 16.5px; line-height: 1.68; color: var(--paper-dim); }
+  .nl-side p + p { margin-top: 14px; }
+  /* min-height reserves the list's box so a later refresh from the hub can't
+     shift the page (CLS). */
+  .issues { list-style: none; border-top: 1px solid var(--ink-rule); min-height: 420px; }
+  .issues li { border-bottom: 1px solid var(--ink-rule); }
+  section.ink .issues a { display: grid; grid-template-columns: 112px minmax(0, 1fr) 24px; gap: 18px; align-items: start; padding: 24px 6px; text-decoration: none; color: var(--paper); transition: background .2s ease; }
+  section.ink .issues a:hover { background: var(--panel-2); }
+  .issues .meta { font-family: var(--mono); font-size: 12.5px; color: var(--paper-faint); line-height: 1.5; }
+  .issues .meta b { display: block; color: var(--signal); font-weight: 500; }
+  .issues h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; line-height: 1.22; letter-spacing: -0.015em; }
+  .issues p { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--paper-dim); }
+  .issues .go { color: var(--paper-faint); font-size: 18px; line-height: 1; margin-top: 6px; transition: transform .2s ease, color .2s ease; }
+  .issues .go::before, .all-issues::after { content: "\2192"; }
+  .all-issues::after { margin-left: 8px; }
+  .issues a:hover .go { color: var(--signal); transform: translateX(3px); }
+  .all-issues { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s2); font-size: var(--t-md); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Booking (Ink) */
+  section.ink.book { border-top: 1px solid var(--ink-rule); }
+  .book-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 56px; align-items: start; }
+  .book-side h2 { font-size: clamp(36px, 4.8vw, 62px); margin: 16px 0 20px; }
+  .book-side p { font-size: 16.5px; line-height: 1.68; color: var(--paper-dim); }
+  .book-side p + p { margin-top: 14px; }
+  .book-side dl { margin-top: 28px; border-top: 1px solid var(--ink-rule); }
+  .book-side dl div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--ink-rule); }
+  .book-side dt { font-size: 14px; color: var(--paper-faint); }
+  .book-side dd { font-size: 15px; color: var(--paper); }
+  .cal-frame { border: 1px solid var(--ink-rule); border-radius: 18px; overflow: hidden; background: var(--panel-2); position: relative; }
+  .cal-frame.loaded { min-height: 720px; }
+  /* The widget sits above the fallback: once Calendly's iframe paints it covers
+     the fallback, and if it never loads the fallback link shows through. */
+  .calendly-inline-widget { min-width: 300px; height: 0; position: relative; z-index: 1; }
+  .cal-frame.loaded .calendly-inline-widget { height: 720px; }
+  .cal-frame.loaded .cal-fallback { display: none; }
+  .cal-fallback { padding: var(--s5) var(--s4); color: var(--paper-dim); }
+  .cal-fallback .cal-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); padding-bottom: var(--s3); border-bottom: 1px solid var(--ink-rule); }
+  .cal-fallback .cal-top strong { font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: -0.02em; color: var(--paper); }
+  .cal-fallback .cal-top span { font-size: var(--t-sm); color: var(--paper-faint); }
+  .cal-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); padding: var(--s4) 0; }
+  .cal-days h3 { font-size: var(--t-md); font-weight: 500; color: var(--paper); margin-bottom: var(--s2); }
+  .cal-days ul { list-style: none; display: grid; gap: 10px; }
+  .cal-days li { height: 44px; display: flex; align-items: center; padding: 0 var(--s2); border: 1px solid var(--ink-rule); border-radius: 999px; background: var(--panel); font-size: var(--t-sm); color: var(--paper-faint); }
+  .cal-status { margin-top: var(--s1); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--ink-rule); font-size: var(--t-sm); color: var(--paper-faint); }
+  .cal-alt { margin-top: var(--s3); font-size: var(--t-sm); line-height: 1.5; color: var(--paper-faint); }
+  .cal-alt a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* Who */
+  #principal .head { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: end; }
+  #principal .head p { margin-top: 0; }
+  .who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+  .who > div { padding: 32px 32px 8px 0; }
+  .who > div + div { padding-left: 32px; border-left: 1px solid var(--rule); }
+  .who h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; letter-spacing: -0.015em; margin-bottom: 12px; }
+  .who p { font-size: 15.5px; line-height: 1.68; color: var(--type-dim); }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s6); align-items: start; }
+  .faq-grid .head { margin-bottom: 0; }
+  .faq { border-top: 1px solid var(--rule); }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary { list-style: none; cursor: pointer; padding: var(--s3) 44px var(--s3) 0; font-size: var(--t-lg); font-weight: 500; position: relative; min-height: 48px; border-radius: 4px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 6px; top: 19px; font-size: 26px; color: var(--green); font-weight: 400; transition: transform var(--dur-snappy) var(--ease-snappy); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding: 0 44px 24px 0; font-size: 16px; line-height: 1.7; color: var(--type-dim); max-width: 44em; }
+
+  /* Close */
+  /* The one Paper section: maximum contrast for the last ask. Ledger Green only
+     here; Signal Green never sits on Paper (2.2:1). */
+  .close { padding: clamp(96px, 9vw, 128px) 0; text-align: center; background: var(--paper); color: var(--ink); }
+  .close .kicker { color: var(--ledger); }
+  .close h2 { font-size: clamp(40px, 6.4vw, 88px); line-height: 1; letter-spacing: -0.035em; max-width: 10.6em; margin: 0 auto; text-wrap: balance; }
+  .close .serif em { color: var(--ledger); }
+  .close p { margin: 22px auto 0; color: #3d3b33; font-size: 17.5px; max-width: 34em; line-height: 1.65; }
+  .close .actions { justify-content: center; }
+  .close .cta { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: 0 10px 30px -12px rgba(13, 13, 11, .5); }
+  .close .cta:hover { background: var(--ledger); border-color: var(--ledger); color: #fff; box-shadow: 0 0 0 6px rgba(13, 111, 63, .14), 0 12px 36px -10px rgba(13, 111, 63, .5); }
+  .close :focus-visible { outline-color: var(--ledger); }
+
+  /* Footer */
+  footer { padding: 52px 0 60px; }
+  footer .logo-tile img { height: 36px; }
+  footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 48px; align-items: start; }
+  footer .tagline { margin-top: 14px; font-size: 14px; color: var(--type-faint); }
+  footer .mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s1); font-size: var(--t-md); }
+  .fnav { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+  .fnav a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-sm); color: var(--type-dim); text-decoration: none; }
+  .fnav a:hover { color: var(--type); }
+  .copy { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--type-faint); }
+
+  /* Reveal: visible by default; only scripted, motion-OK browsers fade in. */
+  /* Lead + followers: siblings stagger by --i (set by script, 70ms apart), spring
+     settle, transform/opacity only. */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-smooth) var(--ease-smooth), transform var(--dur-smooth) var(--ease-smooth); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1000px) {
+    .book-wrap, .nl, .where, .install, .stance, .faq-grid, #principal .head { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    #principal .head { gap: var(--s3); }
+    .install { gap: 0; }
+    .card, .card + .card { padding: var(--s4) 0 var(--s3); border-left: 0; }
+    .card + .card { border-top: 1px solid var(--rule); }
+    .where { gap: 0; }
+    .where > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step:nth-child(3) { padding-left: 0; border-left: 0; }
+    .step:nth-child(n+3) { border-top: 1px solid var(--rule); padding-top: 28px; margin-top: 12px; }
+    .who { grid-template-columns: minmax(0, 1fr); }
+    .who > div, .who > div + div { padding: 26px 0 20px; border-left: 0; }
+    .who > div + div { border-top: 1px solid var(--rule); }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .navlinks { display: none; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 var(--s2); }
+    .hero { padding: var(--s6) 0 var(--s6); }
+    .hero .kicker { margin-bottom: var(--s3); }
+    .facts { margin-top: var(--s5); }
+    section.band { padding: 64px 0; }
+    .head { margin-bottom: var(--s5); }
+    .stance { margin-top: var(--s6); }
+    .close { padding: 80px 0; }
+    .where > div { padding: var(--s4) var(--s3); }
+    .issues { min-height: 0; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .step, .step + .step { padding: var(--s3) 0 var(--s2); border-left: 0; margin-top: 0; }
+    .step + .step { border-top: 1px solid var(--rule); }
+    .cal-frame.loaded .calendly-inline-widget { height: 1040px; }
+    .cal-frame.loaded { min-height: 1040px; }
+    .cal-fallback { padding: var(--s4) var(--s3); }
+    .cal-days { gap: var(--s3); }
+    .actions .cta { width: 100%; }
+    .logo-tile img { height: 30px; }
+    .issues a, section.ink .issues a { grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 12px; }
+    .issues .meta { grid-column: 1 / -1; display: flex; gap: 10px; }
+    .issues .meta b { display: inline; }
+    footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+    [data-drift] { transform: none !important; will-change: auto; }
+    .steps::before { transform: none; }
+    .cta:active { transform: none; }
+    .card::before { transition: none; }
+  }
+
+  /* Free-resources bar (Kenneth 10-18: "a header popup that shows the free courses
+     and it should be rotating"). One strip above the nav; scrolls away, the nav
+     stays sticky. Height is fixed so rotation never shifts layout. WCAG 2.2.2:
+     auto-rotation pauses on hover/focus/hidden tab, has a visible pause control,
+     and never auto-rotates under prefers-reduced-motion. */
+  .promo { position: relative; z-index: 51; background: var(--panel); border-bottom: 1px solid var(--rule); color: var(--type); }
+  .promo[hidden] { display: none; }
+  .promo .wrap { display: flex; align-items: center; gap: var(--s2); height: 44px; }
+  .promo-tag { flex: none; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: var(--green); border-radius: 999px; padding: 4px 10px; line-height: 1; }
+  .promo-view { position: relative; flex: 1 1 auto; min-width: 0; height: 44px; }
+  .promo-slide { position: absolute; inset: 0; display: flex; align-items: center; margin: 0; opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity var(--dur-smooth) var(--ease-smooth), transform var(--dur-smooth) var(--ease-smooth), visibility 0s linear var(--dur-smooth); }
+  .promo-slide.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-smooth) var(--ease-smooth), transform var(--dur-smooth) var(--ease-smooth), visibility 0s; }
+  .promo-slide a { display: flex; align-items: center; gap: var(--s1); min-width: 0; min-height: 44px; color: var(--type); text-decoration: none; font-size: var(--t-sm); }
+  .promo-slide a b { font-weight: 600; color: var(--type); white-space: nowrap; }
+  .promo-slide a span { color: var(--type-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .promo-slide a i { font-style: normal; color: var(--green); flex: none; transition: transform var(--dur-snappy) var(--ease-snappy); }
+  .promo-slide a:hover b, .promo-slide a:focus-visible b { color: var(--green); }
+  .promo-slide a:hover i { transform: translateX(3px); }
+  .promo-ctrl { flex: none; display: flex; align-items: center; gap: 4px; }
+  .promo-ctrl[hidden] { display: none; }
+  .promo-btn { width: 36px; height: 36px; display: inline-grid; place-items: center; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--type-dim); cursor: pointer; padding: 0; }
+  .promo-btn:hover { color: var(--type); border-color: var(--rule); }
+  .promo-btn:focus-visible, .promo-slide a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+  .promo-btn svg { width: 14px; height: 14px; }
+  .promo-count { font-family: var(--mono); font-size: 11px; color: var(--type-faint); min-width: 30px; text-align: center; }
+  @media (max-width: 640px) {
+    .promo .wrap { gap: var(--s1); }
+    .promo-slide a span { display: none; }
+    .promo-count { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .promo-slide, .promo-slide.is-on { transition: none; transform: none; }
+  }
+
+  /* Masthead (Kenneth 10-18: "I want the header to move as you scroll down").
+     The Free bar and the nav travel together as one sticky unit and condense over
+     the first 160px of scroll: bar 44->36, nav 56->48, logo -12%, shadow fades in.
+     Driven by --hp from the page's existing smoothed rAF scroll loop. Scroll-linked
+     (it follows the user's own scroll), so it stays on under reduced motion. */
+  .masthead { position: sticky; top: 0; z-index: 50; --hp: 0;
+    box-shadow: 0 14px 34px -22px rgba(0, 0, 0, calc(.95 * var(--hp))); }
+  .masthead nav.top { position: relative; top: auto; }
+  .masthead nav.top .wrap { height: calc(var(--nav-h) - 8px * var(--hp)); }
+  .masthead .promo .wrap, .masthead .promo-view { height: calc(44px - 8px * var(--hp)); }
+  .masthead .promo-slide a { min-height: calc(44px - 8px * var(--hp)); }
+  .masthead .promo { background: var(--panel); }
+  .masthead .logo-tile img { transform: scale(calc(1 - .12 * var(--hp))); transform-origin: left center; }
+  main section[id], .anchor-alias { scroll-margin-top: calc(var(--nav-h) + 36px + var(--s2)); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="masthead" id="masthead">
+<aside class="promo" id="promo" aria-label="Free resources" aria-roledescription="carousel">
+  <div class="wrap">
+    <span class="promo-tag">Free</span>
+    <div class="promo-view" id="promo-view" aria-live="off">
+      <p class="promo-slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 4"><a href="/course/"><b>The Operator's Stack</b><span>A free course on running your week with Claude, Codex or Gemini.</span><i aria-hidden="true">&rarr;</i></a></p>
+      <p class="promo-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><a href="/tuesday-test/"><b>The Tuesday Test</b><span>Find what eats your week in twenty minutes, on paper.</span><i aria-hidden="true">&rarr;</i></a></p>
+      <p class="promo-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><a href="/newsletter/"><b>The Bottleneck</b><span>A Tuesday read on where operations lose hours. Every figure sourced.</span><i aria-hidden="true">&rarr;</i></a></p>
+      <p class="promo-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><a href="/jarvis/"><b>JARVIS</b><span>The AI operating system I run my work on, and how to build yours. Free PDF.</span><i aria-hidden="true">&rarr;</i></a></p>
+    </div>
+    <div class="promo-ctrl" id="promo-ctrl" hidden>
+      <span class="promo-count" id="promo-count" aria-hidden="true">1/4</span>
+      <button class="promo-btn" id="promo-next" type="button" aria-label="Next free resource"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="promo-btn" id="promo-close" type="button" aria-label="Dismiss free resources bar"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</aside>
+<script>
+  /* Hide before first paint for a visitor who dismissed it, so there's no layout jump. */
+  try { if (localStorage.getItem('auctus-promo') === 'dismissed-v2') document.getElementById('promo').hidden = true; } catch (e) {}
+</script>
+<nav class="top" aria-label="Primary">
+  <div class="wrap">
+    <a class="logo-tile" href="/" aria-label="Auctus Systems and Ops, home"><img src="/logo.svg" width="339" height="154" decoding="async" alt="Auctus Systems &amp; Ops"></a>
+    <div class="navlinks">
+      <a href="/#calculator">Calculator</a>
+      <a href="/#services">What we install</a>
+      <a href="/#how">How it works</a>
+      <a href="/course/">Course</a>
+      <a href="/jarvis/">JARVIS</a>
+      <a href="/#newsletter">Newsletter</a>
+    </div>
+    <a href="/#book" class="cta">Book a call</a>
+  </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</nav>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- /diagnostic page body (2026-11-14). Kenneth: "yes draft the diagnostic page" (after liking threeventures.com/ai-readiness).
+     Every fact comes from the close kit: os/auctus/csuite/2026-10-19-hour/close-kit/01-diagnostic-offer.md and
+     02-diagnostic-agreement-DRAFT.txt (scope 1.3, refund 5.3, data 8.1-8.3, ownership 9.1). Structure borrowed from the
+     Three Ventures page (at-a-glance strip, named deliverables, who-it's-for, engagement card); none of its copy or its
+     unsourced statistics. Mid-market positioning: os/auctus/positioning/2026-11-13-ai-consultancy.md. Site voice: "I". -->
+<style>
+  .dx-week { width: 100%; border-collapse: collapse; font-size: var(--t-md); }
+  .dx-week th { text-align: left; font-family: var(--mono); font-size: var(--t-xs); font-weight: 500; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--type-faint); padding: 0 var(--s2) var(--s2) 0; border-bottom: 1px solid var(--rule); }
+  .dx-week td { padding: var(--s2) var(--s2) var(--s2) 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--type-dim); line-height: 1.55; }
+  .dx-week td:first-child { white-space: nowrap; font-family: var(--mono); color: var(--signal); width: 120px; }
+  .dx-week td strong { display: block; color: var(--type); font-weight: 500; margin-bottom: 2px; }
+  .dx-note { margin-top: var(--s3); font-size: var(--t-sm); color: var(--type-faint); max-width: 46em; }
+  .dx-fit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s5); }
+  .dx-fit li { padding: var(--s3) 0 var(--s3) 34px; border-top: 1px solid var(--rule); position: relative; color: var(--type-dim); line-height: 1.55; }
+  .dx-fit li::before { content: ""; position: absolute; left: 0; top: calc(var(--s3) + 8px); width: 14px; height: 14px; border-radius: 4px; background: var(--signal); box-shadow: 0 0 12px var(--glow); }
+  .dx-fit li strong { color: var(--type); font-weight: 500; }
+  .dx-terms { border: 1px solid var(--ink-rule); border-radius: 18px; background: var(--panel-2); padding: var(--s4); }
+  .dx-terms h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -0.02em; margin-bottom: var(--s2); color: var(--paper); }
+  .dx-terms dl { margin: 0; }
+  .dx-terms dl div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s2); padding: 14px 0; border-top: 1px solid var(--ink-rule); }
+  .dx-terms dt { font-size: var(--t-sm); color: var(--paper-faint); }
+  .dx-terms dd { margin: 0; font-size: var(--t-md); color: var(--paper); line-height: 1.5; }
+  .dx-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+  .dx-split .head { margin-bottom: 0; }
+  @media (max-width: 1000px) {
+    .dx-fit, .dx-split { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  }
+  @media (max-width: 720px) {
+    .dx-week thead { display: none; }
+    .dx-week tr { display: block; padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
+    .dx-week td { display: block; border: 0; padding: 4px 0; width: auto; }
+    .dx-terms dl div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">The Diagnostic &middot; AI consultancy for mid-market companies</p>
+    <h1 class="serif" data-drift="-64">Measure what AI is worth <em>before you build anything.</em></h1>
+    <p class="sub" data-drift="-32">One workflow, one week, one fixed fee. You pick the work that eats the most hours or loses the most revenue. I measure it from your own records, show you which fixes are worth paying for, and put a fixed price on the first one.</p>
+    <div class="actions">
+      <a class="cta" href="https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=site&amp;utm_medium=diagnostic-page&amp;utm_campaign=site-diagnostic" target="_blank" rel="noopener noreferrer">Book a free 20-min call <span class="arr" aria-hidden="true"></span></a>
+      <a class="cta ghost" href="/#calculator">Run your numbers first</a>
+    </div>
+    <div class="facts" data-drift="-12">
+      <div><strong>1 week</strong>Kickoff to readout</div>
+      <div><strong>Fixed fee</strong>Set before kickoff</div>
+      <div><strong>~3&frac12; hours</strong>Of your team&rsquo;s time</div>
+      <div><strong>Credited</strong>In full to the build</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Why measure first</p>
+      <h2 id="why-h" class="serif">Most companies are ready to try AI. Few know where it pays.</h2>
+      <p>The gap is rarely the technology. It&rsquo;s that nobody has measured the work the technology is meant to replace.</p>
+    </div>
+    <div class="install">
+      <article class="card reveal">
+        <p class="moves">No baseline</p>
+        <h3>Nobody has timed the work</h3>
+        <p>The hours live in people&rsquo;s heads and across five tools. Without a baseline, every AI pitch is a guess and every result is an anecdote.</p>
+        <p class="eg">The workflow map fixes this by day 3.</p>
+      </article>
+      <article class="card reveal">
+        <p class="moves">Wrong incentive</p>
+        <h3>Vendors price the tool, not the outcome</h3>
+        <p>A software vendor sells what it sells. You need an independent view of which fix moves your number, whoever ends up building it.</p>
+        <p class="eg">You own the plan and can take it to any vendor.</p>
+      </article>
+      <article class="card reveal">
+        <p class="moves">No owner</p>
+        <h3>The pilot has no number to hit</h3>
+        <p>Pilots stall after the demo when nobody owns a result. The Diagnostic starts from one figure you already track and prices every fix against it.</p>
+        <p class="eg">Every figure traces to your own records.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band ink" id="deliverables" aria-labelledby="get-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">What you get</p>
+      <h2 id="get-h" class="serif">Three deliverables. All yours, whether or not we work together.</h2>
+      <p>Each one lands in your client portal on a fixed day. You can use them internally or with any other vendor.</p>
+    </div>
+    <div class="install">
+      <article class="card reveal">
+        <p class="moves">By day 3</p>
+        <h3>The workflow map</h3>
+        <p>Every step of the workflow as it runs today: who owns it, which tool it lives in, and how many hours it takes.</p>
+        <p class="eg">You read it and tell me where it&rsquo;s wrong.</p>
+      </article>
+      <article class="card reveal">
+        <p class="moves">By day 6</p>
+        <h3>The upside model</h3>
+        <p>Each fix worth making, the hours or dollars it would recover per month, and what it costs to build. Every figure traces to one of your records or to an assumption written next to it.</p>
+        <p class="eg">No black-box percentages.</p>
+      </article>
+      <article class="card reveal">
+        <p class="moves">At the readout</p>
+        <h3>The ranked plan</h3>
+        <p>The fixes in order of payback, with scope and a fixed price for the first build, walked through on a 45-minute call.</p>
+        <p class="eg">Bring whoever signs off on spend.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="week" aria-labelledby="week-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">The week</p>
+      <h2 id="week-h" class="serif">Seven days, from kickoff to readout.</h2>
+    </div>
+    <div class="reveal">
+      <table class="dx-week">
+        <thead><tr><th scope="col">Day</th><th scope="col">What happens</th><th scope="col">What I need from you</th></tr></thead>
+        <tbody>
+          <tr><td>Day 1</td><td><strong>Kickoff</strong>A 45-minute call. We confirm the workflow and what &ldquo;fixed&rdquo; would mean.</td><td>The last 30 days of the workflow&rsquo;s records, messy is fine, and view access to the system or a screen-share.</td></tr>
+          <tr><td>Day 2</td><td><strong>Watch it run</strong>90 minutes with the person who does the work. I time each step as they do it.</td><td>That person&rsquo;s 90 minutes.</td></tr>
+          <tr><td>Day 3</td><td><strong>The map</strong>The workflow map goes into your portal.</td><td>About 15 minutes to read it and correct it.</td></tr>
+          <tr><td>Days 4&ndash;5</td><td><strong>The math</strong>I price each fix against your records.</td><td>Answers to follow-up questions within one business day.</td></tr>
+          <tr><td>Day 6</td><td><strong>The numbers</strong>The upside model goes into your portal: each fix, what it recovers, what it costs.</td><td>Read it before the readout.</td></tr>
+          <tr><td>Day 7</td><td><strong>Readout</strong>A 45-minute call: the ranked plan and the fixed price for the first build.</td><td>45 minutes, with whoever signs off on spend.</td></tr>
+        </tbody>
+      </table>
+      <p class="dx-note">Calls run Monday to Friday from noon to 5pm and Saturday from 3 to 5pm Eastern. The readout lands in the first call window on or after day 7. In New York, New Jersey and Connecticut, the kickoff and readout can happen at your office.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fit" aria-labelledby="fit-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Who it&rsquo;s for</p>
+      <h2 id="fit-h" class="serif">Built for mid-market companies weighing a real AI spend.</h2>
+      <p>Any industry qualifies. The repetition matters more than the sector.</p>
+    </div>
+    <ul class="dx-fit reveal">
+      <li><strong>Companies doing roughly $10M and up</strong> where one workflow visibly eats hours: intake, scheduling, follow-ups, reporting, quoting.</li>
+      <li><strong>Leadership teams weighing an AI tool or vendor</strong> who want an independent number before they commit.</li>
+      <li><strong>Owner-led and PE-backed companies</strong> that want a measured baseline before a larger technology spend.</li>
+      <li><strong>Teams that tried an AI tool that didn&rsquo;t stick</strong> and want to know why before trying again.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="terms" aria-labelledby="terms-h">
+  <div class="wrap dx-split">
+    <div class="head reveal">
+      <p class="kicker">What it isn&rsquo;t</p>
+      <h2 id="terms-h" class="serif">A measurement, not a promise.</h2>
+      <p>It doesn&rsquo;t fix anything yet. It tells you whether fixing the workflow is worth more than it costs, with the math shown. There&rsquo;s no promised percentage, because nobody can honestly tell you the saving before measuring it. And it isn&rsquo;t legal, tax, accounting or investment advice.</p>
+      <p>Your data stays yours. I work from your business records and screen-shares, not your customers&rsquo; personal information. Where a record holds customer data, I review it by screen-share and don&rsquo;t take a copy, and nothing with customer data goes into a third-party AI service. I delete the copies I hold within 30 days of the readout, unless you start a build that needs them.</p>
+    </div>
+    <div class="dx-terms reveal">
+      <h3>Engagement details</h3>
+      <dl>
+        <div><dt>Duration</dt><dd>7 days, kickoff to readout</dd></div>
+        <div><dt>Fee</dt><dd>Fixed, quoted on the free call before you commit. The first three clients get 50% off.</dd></div>
+        <div><dt>Credit</dt><dd>In full against a build you start within 30 days of the readout</dd></div>
+        <div><dt>Your time</dt><dd>About 3&frac12; hours across the week</dd></div>
+        <div><dt>Access</dt><dd>View access to the system, or a screen-share. Nothing is installed or changed.</dd></div>
+        <div><dt>Refund</dt><dd>In full if you cancel before kickoff, or if the three deliverables aren&rsquo;t in your portal within 14 days</dd></div>
+        <div><dt>Ongoing commitment</dt><dd>None</dd></div>
+        <div><dt>Who does the work</dt><dd>Kenneth Lionel, who would also build what it recommends</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div class="head reveal">
+      <h2 id="faq-h" class="serif">Questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What does it cost?</summary>
+        <p>It&rsquo;s a fixed fee, quoted on the free call before you commit to anything, and credited in full against a build you start within 30 days. The first three clients get it at 50% off.</p>
+      </details>
+      <details>
+        <summary>What if our records are messy?</summary>
+        <p>Messy is fine. Send the last 30 days of the workflow exactly as it lives today, in whatever form it exists.</p>
+      </details>
+      <details>
+        <summary>Do you need access to our systems?</summary>
+        <p>View access to the system the workflow runs in, or a screen-share if you&rsquo;d rather. Nothing is installed or changed during the Diagnostic.</p>
+      </details>
+      <details>
+        <summary>What happens after the readout?</summary>
+        <p>You decide. If the first build is worth it, its price is already fixed in the plan and the Diagnostic fee comes off it. If not, you keep the map, the model and the plan, and can use them with anyone.</p>
+      </details>
+      <details>
+        <summary>Who does the work?</summary>
+        <p>Kenneth Lionel, the founder. The person who runs the Diagnostic is the person who would build what it recommends.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap reveal">
+    <h2 id="close-h" class="serif">Start with the free call. <em>Bring the workflow that costs the most.</em></h2>
+    <p>Twenty minutes. If there&rsquo;s something worth measuring, we scope the Diagnostic on the call. If there isn&rsquo;t, I&rsquo;ll say so.</p>
+    <div class="actions">
+      <a class="cta" href="https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=site&amp;utm_medium=diagnostic-page&amp;utm_campaign=site-diagnostic-close" target="_blank" rel="noopener noreferrer">Book a free 20-min call <span class="arr" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo-tile" href="/" aria-label="Auctus Systems and Ops, home"><img src="/logo.svg" width="339" height="154" loading="lazy" decoding="async" alt="Auctus Systems &amp; Ops"></a>
+      <p class="tagline">AI consultancy. Tri-State first, nationwide remote.</p>
+      <a class="mail" href="mailto:lionelke@shu.edu">lionelke@shu.edu</a>
+    </div>
+    <div class="fnav">
+      <a href="/#calculator">Calculator</a>
+      <a href="/jarvis/">JARVIS</a>
+      <a href="/#services">What we install</a>
+      <a href="/#how">How it works</a>
+      <a href="/course/">Course</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/insights/">Insights</a>
+      <a href="/#contact">Contact</a>
+      <a href="/portal">Client login</a>
+    </div>
+    <div class="copy">&copy; 2026 Auctus Systems &amp; Ops &middot; auctussystemsops.com</div>
+  </div>
+</footer>
+
+<script>
+
+
+
+
+/* Nav theme morph: the glass bar turns Ink while an Ink band sits under it.
+   A state change, not motion, so it runs under reduced motion too. */
+(function () {
+  var nav = document.querySelector('nav.top');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var under = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); });
+    nav.classList.toggle('on-ink', under.size > 0);
+  }, { rootMargin: '0px 0px -' + Math.max(0, window.innerHeight - ((document.getElementById('masthead') || nav).offsetHeight || 56)) + 'px 0px' });
+  document.querySelectorAll('section.ink').forEach(function (s) { io.observe(s); });
+})();
+
+/* Reveal on scroll, lead + followers. Skipped under reduced motion; content is
+   never hidden without JS because the hiding rule is scoped to .js. */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var groups = new Map();
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    var k = el.parentElement, n = groups.get(k) || 0;
+    el.style.setProperty('--i', Math.min(n, 4)); groups.set(k, n + 1);
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+
+/* Continuous scroll-progress motion. One rAF loop lerps a SHADOW scroll value
+   toward the real scrollY (damping 0.1) and drives: the nav progress hairline,
+   the hero's multi-rate drift, and the How-it-works connector line. It never
+   touches native scroll (no preventDefault, no scroll-jacking), only animates
+   transform, and sleeps once settled. Off entirely under reduced motion: the
+   hairline then tracks scroll 1:1 with no smoothing, nothing drifts. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('progress');
+  var head = document.getElementById('masthead');
+  var hero = document.querySelector('.hero');
+  var drift = Array.prototype.slice.call(document.querySelectorAll('[data-drift]'));
+  var steps = document.querySelector('.steps');
+  var target = window.scrollY, shown = target, running = false;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function paint(y) {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max) : 0).toFixed(4) + ')';
+    if (head) head.style.setProperty('--hp', clamp(y / 160).toFixed(3));
+    if (reduce) return;
+    if (hero) {
+      var p = clamp(y / Math.max(1, hero.offsetHeight));
+      drift.forEach(function (el) {
+        el.style.transform = 'translate3d(0,' + (p * parseFloat(el.getAttribute('data-drift'))).toFixed(2) + 'px,0)';
+      });
+    }
+    if (steps) {
+      var top = steps.getBoundingClientRect().top + y;
+      var q = clamp((y + window.innerHeight * 0.85 - top) / (window.innerHeight * 0.5));
+      steps.style.setProperty('--p', q.toFixed(3));
+    }
+  }
+  function tick() {
+    shown += (target - shown) * (reduce ? 1 : 0.1);
+    if (Math.abs(target - shown) < 0.5) shown = target;
+    paint(shown);
+    if (shown !== target) requestAnimationFrame(tick); else running = false;
+  }
+  function wake() { target = window.scrollY; if (!running) { running = true; requestAnimationFrame(tick); } }
+  window.addEventListener('scroll', wake, { passive: true });
+  window.addEventListener('resize', wake, { passive: true });
+  paint(shown);
+})();
+</script>
+<script>
+/* Free-resources bar rotation. Auto-advances every 6s; pauses on hover, keyboard
+   focus inside the bar, and a hidden tab. Kenneth 10-18: it always moves on its own (also under
+   prefers-reduced-motion, where the swap is instant) and has no play/pause button.
+   WCAG 2.2.2 is still met: hover and keyboard focus pause it, and the close
+   button hides it ("pause, stop, or hide"). */
+(function () {
+  var bar = document.getElementById('promo');
+  if (!bar || bar.hidden) return;
+  var slides = bar.querySelectorAll('.promo-slide');
+  var view = document.getElementById('promo-view');
+  var ctrl = document.getElementById('promo-ctrl');
+  var nextBtn = document.getElementById('promo-next');
+  var closeBtn = document.getElementById('promo-close');
+  var count = document.getElementById('promo-count');
+  var i = 0, timer = null, hover = false, focusIn = false;
+  ctrl.hidden = false;
+
+  function show(n, announce) {
+    slides[i].classList.remove('is-on');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('is-on');
+    count.textContent = (i + 1) + '/' + slides.length;
+    view.setAttribute('aria-live', announce ? 'polite' : 'off');
+  }
+  function running() { return !hover && !focusIn && !document.hidden; }
+  function tick() { stop(); if (running()) timer = setTimeout(function () { show(i + 1, false); tick(); }, 6000); }
+  function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+
+  nextBtn.addEventListener('click', function () { show(i + 1, true); tick(); });
+  closeBtn.addEventListener('click', function () {
+    stop(); bar.hidden = true;
+    try { localStorage.setItem('auctus-promo', 'dismissed-v2'); } catch (e) {}
+    var main = document.getElementById('main'); if (main) main.focus({ preventScroll: true });
+  });
+  bar.addEventListener('mouseenter', function () { hover = true; stop(); });
+  bar.addEventListener('mouseleave', function () { hover = false; tick(); });
+  bar.addEventListener('focusin', function () { focusIn = true; stop(); });
+  bar.addEventListener('focusout', function (e) { if (!bar.contains(e.relatedTarget)) { focusIn = false; tick(); } });
+  document.addEventListener('visibilitychange', tick);
+  tick();
+})();
+</script>
+</body>
+</html>

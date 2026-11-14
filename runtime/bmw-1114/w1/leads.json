@@ -1,0 +1,179 @@
+{
+ "leads": [
+  {
+   "company": "ADM Tronics Unlimited, Inc.",
+   "industry": "Contract manufacturing: electronics, water-based chemicals, FDA-registered medical devices",
+   "hq_city": "Northvale",
+   "hq_state": "NJ",
+   "revenue_band": "$1M-$5M (FY2026 revenue $3.35M, FYE 2026-03-31)",
+   "headcount": "~30 (stockanalysis.com; another aggregator 27; not from 10-K)",
+   "decision_maker_name": "Andre' DiMino",
+   "title": "President, CEO, CFO and Director",
+   "phone": "201-767-6040",
+   "phone_confidence": "main-line",
+   "phone_source": "Form D issuerPhoneNumber; matches stockanalysis.com company profile",
+   "linkedin_url": "",
+   "email": "",
+   "email_confidence": "",
+   "signal": "Form D: $1.55M of $5.4M sold, first sale 2026-10-26, filed 2026-11-04 (private placement; capital raise). FY2026 results released 2026-07-10 (revenue +5%, small net loss).",
+   "signal_date": "2026-11-04",
+   "signal_source": "https://www.sec.gov/Archives/edgar/data/849401/000084940126000003/primary_doc.xml",
+   "dm_sources": [
+    "https://www.sec.gov/Archives/edgar/data/849401/000084940126000003/primary_doc.xml",
+    "https://stockanalysis.com/stocks/admt/company"
+   ],
+   "fit": 4,
+   "signal_score": 3,
+   "reachability": 4,
+   "notes": "Dedupe CLEAR. One person holds CEO+CFO+President so he is the buyer. Headcount third-party only (flagged). No in-house AI team found. Publicly traded OTCQB microcap, ops-heavy (3 segments, contract mfg, regulatory). Email not published; blank."
+  },
+  {
+   "company": "CORE X Partners LLC (cold-chain storage and logistics; Form D filed with affiliate CORE X SRS Regional LLC)",
+   "industry": "Cold-chain storage / logistics",
+   "hq_city": "Mt. Laurel",
+   "hq_state": "NJ",
+   "revenue_band": "unknown",
+   "headcount": "UNCONFIRMED: third-party estimates range 16 to ~150 (Datanyze 16, ZoomInfo 11-50, Village 149, Prospeo 101-200); 8 facilities across CA/UT/IN/MI/KY/TX/PA/MA",
+   "decision_maker_name": "Tom Casey",
+   "title": "Co-Founder and CEO (company site); Form D lists him as Chief Investment Officer / Vice President",
+   "phone": "800-759-8585",
+   "phone_confidence": "main-line",
+   "phone_source": "corexpartners.com who-we-are page (Form D phone 866-246-1198 is a second main line)",
+   "linkedin_url": "",
+   "email": "",
+   "email_confidence": "",
+   "signal": "Two Form Ds: CORE X SRS Regional LLC $10,574,977 sold, and CORE X Partners LLC $3,524,992 sold, both first sale 2026-10-05, filed 2026-10-20. Acquisitive roll-up (RLS Partners rebrand 2023).",
+   "signal_date": "2026-10-20",
+   "signal_source": "https://www.sec.gov/Archives/edgar/data/2144437/000214443726000001/primary_doc.xml",
+   "dm_sources": [
+    "https://www.corexpartners.com/about-us/who-we-are",
+    "https://www.sec.gov/Archives/edgar/data/2144437/000214443726000001/primary_doc.xml"
+   ],
+   "fit": 3,
+   "signal_score": 3,
+   "reachability": 3,
+   "notes": "Dedupe CLEAR. Alternate seat: Tim Cox, COO (company site, single-source). CAVEATS: HQ is a NJ corporate office but warehouse ops are out of state; headcount unconfirmed; title conflict CEO vs CIO across sources; PE-style roll-up with in-house tech VP (Ken McMenamy). Ship as lower-confidence. Not a software company. Email blank."
+  },
+  {
+   "company": "MEND Nutrition Inc.",
+   "industry": "Clinical/medical nutrition and digital health (food-as-medicine; healthcare/CPG)",
+   "hq_city": "Long Island City (Form D) / New York (profiles)",
+   "hq_state": "NY",
+   "revenue_band": "unknown (Form D: decline to disclose)",
+   "headcount": "17-22 (Built In NYC listings, undated)",
+   "decision_maker_name": "Paul Roscoe",
+   "title": "Chief Executive Officer",
+   "phone": "917-488-9897",
+   "phone_confidence": "main-line",
+   "phone_source": "Form D issuerPhoneNumber only (no second source)",
+   "linkedin_url": "",
+   "email": "",
+   "email_confidence": "",
+   "signal": "Form D: $1.5M of $3.0M sold, first sale 2026-10-09, filed 2026-10-19. New CEO appointed 2025-04-21 (founder Eziah Syed moved to Chief of Growth & Innovation) = leadership change.",
+   "signal_date": "2026-10-19",
+   "signal_source": "https://www.sec.gov/Archives/edgar/data/1781547/000178154726000002/primary_doc.xml",
+   "dm_sources": [
+    "https://www.sec.gov/Archives/edgar/data/1781547/000178154726000002/primary_doc.xml",
+    "https://mend.me/blogs/the-blog/mend-appoints-acclaimed-digital-health-leader-paul-roscoe-as-ceo-founder-eziah-syed-to-focus-on-growth-and-innovation"
+   ],
+   "fit": 3,
+   "signal_score": 4,
+   "reachability": 3,
+   "notes": "Dedupe CLEAR. Alternates: Helene Rutledge (President), Chris Gusty (COO) per MarketScreener (older, single-source). Concerns: Form D address is a PMB/mailbox style (#3144), so HQ/ops footprint thin; headcount small and undated; product is partly digital health. Phone is a Form D number only. Email blank."
+  }
+ ],
+ "cuts": [
+  {
+   "company": "Less Noise More Signal Inc.",
+   "reason": "media/software-style startup, Millburn NJ, no ops-heavy fit"
+  },
+  {
+   "company": "Eagle Family Foods Group Management Holdings",
+   "reason": "Kelso PE management holdco; operating company not NJ/NY"
+  },
+  {
+   "company": "ELK Holdco, LLC",
+   "reason": "resolves to ELLKAY (healthcare data/software, ~190 emp): software, in-house engineering, anti-ICP"
+  },
+  {
+   "company": "Cowboy Parent LLC",
+   "reason": "PE sponsor vehicle (545 Madison); operating company unresolved"
+  },
+  {
+   "company": "Enthos Circular Feed Technologies",
+   "reason": "tech/biotech feed ingredient, engineering-heavy; near-miss last month"
+  },
+  {
+   "company": "Longplay Media Inc.",
+   "reason": "media, tiny"
+  },
+  {
+   "company": "Prime Delta Corp.",
+   "reason": "Canadian phone (514), shell-like Wall St address; unresolved"
+  },
+  {
+   "company": "Axe Topco, Inc.",
+   "reason": "Permira holdco; unresolved/enterprise"
+  },
+  {
+   "company": "Kite Topco Inc.",
+   "reason": "PE holdco; enterprise"
+  },
+  {
+   "company": "Sky Holdco Corp",
+   "reason": "Permira holdco; enterprise"
+  },
+  {
+   "company": "CORE X SRS Regional LLC",
+   "reason": "financing vehicle; merged into CORE X Partners lead"
+  },
+  {
+   "company": "SG QC Holdings, LLC",
+   "reason": "PE-style acquisition vehicle (SG = Craven holdco); operating target and HQ unresolved"
+  },
+  {
+   "company": "Upright Education, Inc.",
+   "reason": "edtech startup, VT phone"
+  },
+  {
+   "company": "LC Ventures Holdings LLC",
+   "reason": "tiny member-managed LLC; no ops-heavy fit found"
+  },
+  {
+   "company": "MOCEAN Holdings Corp",
+   "reason": "unresearched; 2-person early-stage, cannot verify headcount"
+  },
+  {
+   "company": "RarePh8, Inc.",
+   "reason": "Albany early-stage, no verifiable headcount or ops fit"
+  },
+  {
+   "company": "Brown, Brown & Brown, Inc.",
+   "reason": "celebrity-owned entertainment entity"
+  },
+  {
+   "company": "Energetic Events, Inc.",
+   "reason": "apartment address, sole founder, no web footprint, headcount <10"
+  },
+  {
+   "company": "R0 Intermediate Holdings, LLC",
+   "reason": "PE-style intermediate holdco; no operating company resolved"
+  },
+  {
+   "company": "Defiance Hospitality, Inc.",
+   "reason": "residential address, sole officer, <10 headcount"
+  },
+  {
+   "company": "Flor de Azar, Inc.",
+   "reason": "apartment address, single founder, no web footprint"
+  },
+  {
+   "company": "Parallel Distribution, Inc.",
+   "reason": "apartment address, POA signer, no web footprint"
+  },
+  {
+   "company": "NBO Pharma Inc.",
+   "reason": "pre-revenue pharma dev from residential address"
+  }
+ ]
+}

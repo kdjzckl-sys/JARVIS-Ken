@@ -1,0 +1,81 @@
+{
+  "id": "w1-diagnostic-best-deals",
+  "batch": "w1",
+  "pattern": "result-first-then-how",
+  "hypothesis": "Telling an owner that their own best deals already show the days they can cut holds attention longer than b0's 'how long does a deal take' question on the same report.",
+  "metric": "average watch time",
+  "source_script": "os/auctus/content/reels-lab/runs/2026-11-13-watch/reels.md (Apply step, 2026-11-14)",
+  "requires": ["zoom", "spot", "box"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Cycle Diagnostic",
+  "chip": "Real report · synthetic data",
+  "scenes": [
+    {
+      "vo": "Your best deals already show which days you can cut.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "Cycle Diagnostic",
+          "headline": "Which days can you cut?" }
+      ]
+    },
+    {
+      "vo": "This synthetic sample: 31 days from lead to signed, at a 20% close rate.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "1. What your cycle actually is",
+          "headline": "Lead to signed, measured." },
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "1. What your cycle actually is",
+          "headline": "Lead to signed, measured.", "at": "31 days",
+          "zoom": { "to": { "sel": "main > p:nth-of-type(2), main > p:nth-of-type(3)", "pad": 8 }, "ease": "out", "dur": 0.45 } }
+      ]
+    },
+    {
+      "vo": "Removable is the gap between your median and your own best quartile.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "Removable is the gap",
+          "headline": "Days you've already hit.",
+          "spot": { "text": "Removable is the gap", "row": 1, "read": "Removable is the gap between your" },
+          "captions": false },
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "Removable is the gap",
+          "headline": "Days you've already hit.", "at": "median and your", "cut": "hard",
+          "spot": { "text": "Removable is the gap", "row": 2, "read": "median and your own best quartile" },
+          "captions": false }
+      ]
+    },
+    {
+      "vo": "And if the cut you want isn't in your data, it says so.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "41% reduction",
+          "headline": "It says what it can't prove." },
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "41% reduction",
+          "headline": "It says what it can't prove.", "at": "isn't in your data", "cut": "hard",
+          "box": { "text": "A 50% cut is not demonstrable", "pad": 6 } }
+      ]
+    },
+    {
+      "vo": "Comment CYCLE for the sample report. Free twenty-minute call, link's in the bio.",
+      "shots": [ { "card": "end" } ]
+    }
+  ],
+  "end": { "headline": "Comment CYCLE for the sample report.", "cta": "Free 20-minute call", "sub": "Link in bio" },
+  "caption": "Your best deals already show which days you can cut.\n\nSend us your CRM export. The Cycle Diagnostic times every stage and finds the gap between your median and your own best quartile at that stage. That gap is the removable time: days your team has already hit on its own deals. The cycle is always quoted next to the close rate, and if the cut you want isn't in the data, the report says so.\n\nThen we build against those days and re-run the same curve every month.\n\nComment CYCLE and we'll send you the full sample report: the stage table, the removable days, the build list, and the three conditions that void a result. Synthetic data, real report.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Every install is tied to a number you already track. Free 20-minute call, link in bio.",
+  "claims": [
+    { "claim": "Your best deals already show which days you can cut / Days you've already hit",
+      "evidence": "Report section 2 (tempo.html = os/auctus/gaas/clients/demo-brokerage/report-client.md): \"Removable is the gap between your median and your own best quartile at that same stage... It is time your operation has already demonstrated it can hit, on your own deals.\" A statement of the method, not a result." },
+    { "claim": "This synthetic sample: 31 days from lead to signed, at a 20% close rate",
+      "evidence": "Report section 1: \"lead → agreement_signed: 31d\" and \"Conversion of decided opportunities: 20% (81 signed, 326 died before signing)\". Synthetic seed 20260916. Spoken as a synthetic sample, never as a result. Both numbers are quoted together, per the report's own rule (\"Those two numbers are quoted together and always will be\"). SYNTHETIC banner in the first shot; chip on every shot." },
+    { "claim": "Removable is the gap between your median and your own best quartile (spotlight read)",
+      "evidence": "Verbatim, report section 2. At 430 px, rendered row 1 is \"Removable is the gap between your\" and row 2 is \"median and your own best quartile at that\" (measured 2026-11-14)." },
+    { "claim": "If the cut you want isn't in your data, it says so / It says what it can't prove",
+      "evidence": "Report section 4: \"A 50% cut is not demonstrable from this data. The entitlement analysis supports 41%. Selling the difference means selling days the operation has never once hit.\" The 41% on screen is synthetic and isn't spoken." },
+    { "claim": "Lead to signed, measured (headline)",
+      "evidence": "Report section 1: \"Measured by survival curve over 94 opportunities\"." },
+    { "claim": "Comment CYCLE for the sample report (spoken and end card)",
+      "evidence": "The report exists (screens/reports/tempo.html, banner \"SYNTHETIC — MECHANISM DEMO, NOT A CASE STUDY\"). NEEDS EXPORT before posting: a PDF with the banner intact, filename without the internal codename. Kenneth sends it by hand. Lesson les-00030 [MKT]." },
+    { "claim": "Send us your CRM export; we build against those days and re-run the same curve every month; three conditions void a result (caption)",
+      "evidence": "b0-diagnostic-cycle claim (CRM export). Report section 3 (\"What we would build\") and section 5: \"The same survival curve, re-run monthly... Three conditions void the result and we will say so unprompted\"." },
+    { "claim": "AI consultancy for mid-market companies; every install is tied to a number you already track (caption)",
+      "evidence": "os/auctus/positioning/2026-11-13-ai-consultancy.md core lines, copied verbatim." },
+    { "claim": "Free 20-minute call",
+      "evidence": "Calendly event free-20-minute-call; the live site's calculator Book button links to calendly.com/kenneth-lionel73/free-20-minute-call (seen 2026-11-14)." }
+  ]
+}

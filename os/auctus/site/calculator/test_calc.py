@@ -62,12 +62,20 @@ with sync_playwright() as p:
         pg.wait_for_timeout(1200)
         if tag == "desktop":
             expect("kicker", pg.locator(".hero .kicker").inner_text().strip().upper(), "AI CONSULTANCY · TRI-STATE FIRST, NATIONWIDE")
-            expect("title", pg.title(), "AI consultancy for owner-run businesses | Auctus Systems & Ops")
-            # defaults: 40 inq, 25% cold, 20% close, $5,000, 50% back; 3 ppl x 10 h x 40% x 48 wk x $40
-            expect("default leak", pg.locator("#c-leak").inner_text(), "$120,000")       # 40*12*.25*.2*5000
-            expect("default back", pg.locator("#c-back").inner_text(), "$60,000")
-            expect("default hours", pg.locator("#c-hours").inner_text(), "576")          # 3*10*.4*48
-            expect("default total", pg.locator("#c-total").inner_text(), "$83,040")      # 60000 + 576*40
+            expect("title says mid-market", "mid-market companies" in pg.title(), True)
+            # defaults: read the page's own default inputs, then check its math (defaults changed 11-14; any set passes)
+            v = pg.evaluate("""() => Object.fromEntries(['c-inq','c-val','c-cold','c-close','c-win','c-ppl','c-hrs','c-cost','c-ai']
+                               .map(id => [id, parseFloat(document.getElementById(id).value)]))""")
+            leak = v["c-inq"] * 12 * v["c-cold"] / 100 * v["c-close"] / 100 * v["c-val"]
+            back = leak * v["c-win"] / 100
+            hrs = v["c-ppl"] * v["c-hrs"] * v["c-ai"] / 100 * 48
+            total = back + hrs * v["c-cost"]
+            usd = lambda x: f"${round(x):,}"
+            print("   defaults read off the page:", v)
+            expect("default leak", pg.locator("#c-leak").inner_text(), usd(leak))
+            expect("default back", pg.locator("#c-back").inner_text(), usd(back))
+            expect("default hours", pg.locator("#c-hours").inner_text(), f"{round(hrs):,}")
+            expect("default total", pg.locator("#c-total").inner_text(), usd(total))
             if pg.locator("#c-leaks").count():   # calculator v2 (ANVIL a355444): any leak, any repeat task
                 pg.locator('button.add[data-add="leak"][data-name="Missed calls"]').click()
                 line = pg.locator("#c-leaks .item").last
@@ -77,12 +85,12 @@ with sync_playwright() as p:
                     line.locator(f'[data-k="{k}"]').fill(v) if line.locator(f'[data-k="{k}"]').get_attribute("type") != "range" \
                         else line.locator(f'[data-k="{k}"]').evaluate(f"e => {{ e.value = {v}; e.dispatchEvent(new Event('input', {{bubbles: true}})); }}")
                 pg.wait_for_timeout(100)
-                expect("v2 leak +missed calls", pg.locator("#c-leak").inner_text(), "$192,000")   # 120000 + 20*12*300
-                expect("v2 back", pg.locator("#c-back").inner_text(), "$96,000")                  # 60000 + 72000*.5
-                expect("v2 total", pg.locator("#c-total").inner_text(), "$119,040")               # 96000 + 23040
+                expect("v2 leak +missed calls", pg.locator("#c-leak").inner_text(), usd(leak + 20 * 12 * 300))
+                expect("v2 back", pg.locator("#c-back").inner_text(), usd(back + 72000 * 0.5))
+                expect("v2 total", pg.locator("#c-total").inner_text(), usd(total + 36000))
                 line.locator(".rm").click()
                 pg.wait_for_timeout(100)
-                expect("v2 remove restores", pg.locator("#c-total").inner_text(), "$83,040")
+                expect("v2 remove restores", pg.locator("#c-total").inner_text(), usd(total))
                 btn = pg.locator('button.add[data-add="task"]').first
                 for _ in range(15):
                     if btn.is_disabled():

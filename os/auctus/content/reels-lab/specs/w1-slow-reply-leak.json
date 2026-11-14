@@ -1,0 +1,85 @@
+{
+  "id": "w1-slow-reply-leak",
+  "batch": "w1",
+  "pattern": "money-question-cascade",
+  "hypothesis": "Asking an owner to price their own slow replies, with the four inputs on screen, earns more saves than a product demo, because the reel is a formula they can come back to.",
+  "metric": "saves per 1k reach",
+  "source_script": "os/auctus/content/reels-lab/runs/2026-11-13-watch/reels.md (Apply step, 2026-11-14)",
+  "requires": ["box"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Revenue leak",
+  "chip": "Real screen · demo account",
+  "scenes": [
+    {
+      "vo": "What does a slow reply cost you? Four numbers tell you.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/09-card-reply.png", "crop": [0, 92, 390, 299],
+          "headline": "What a slow reply costs you.",
+          "box": [29, 205, 328, 47] }
+      ]
+    },
+    {
+      "vo": "Inquiries a month. The share that go cold before anyone answers. Your close rate. A new client's value. Times twelve. That's your leak.",
+      "shots": [
+        { "card": "text", "kicker": "The leak formula", "chip": "",
+          "headline": "Four numbers. All yours.",
+          "lines": ["Inquiries a month"] },
+        { "card": "text", "kicker": "The leak formula", "chip": "",
+          "headline": "Four numbers. All yours.",
+          "lines": ["Inquiries a month", "× share that go cold"],
+          "cut": "hard", "at": "The share" },
+        { "card": "text", "kicker": "The leak formula", "chip": "",
+          "headline": "Four numbers. All yours.",
+          "lines": ["Inquiries a month", "× share that go cold", "× your close rate"],
+          "cut": "hard", "at": "Your close rate" },
+        { "card": "text", "kicker": "The leak formula", "chip": "",
+          "headline": "Four numbers. All yours.",
+          "lines": ["Inquiries a month", "× share that go cold", "× your close rate", "× value of a new client"],
+          "cut": "hard", "at": "A new client's" },
+        { "card": "text", "kicker": "The leak formula", "chip": "",
+          "headline": "× 12 months = your leak.",
+          "lines": ["Inquiries a month", "× share that go cold", "× your close rate", "× value of a new client"],
+          "cut": "hard", "at": "Times twelve" }
+      ]
+    },
+    {
+      "vo": "Our diagnostic times the real wait in your CRM, from lead to first real conversation.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "Cycle Diagnostic",
+          "kicker": "Cycle Diagnostic", "chip": "Real report · synthetic data",
+          "headline": "Or measure it in your CRM." },
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "2. Where the days sit", "x": 44, "w": 512,
+          "kicker": "Cycle Diagnostic", "chip": "Real report · synthetic data",
+          "headline": "Lead to a real conversation.", "at": "from lead to",
+          "box": { "sel": "main > table:nth-of-type(1) tbody tr:nth-child(1)", "pad": 4 } }
+      ]
+    },
+    {
+      "vo": "Comment LEAK for the calculator. Free twenty-minute call, link's in the bio.",
+      "shots": [ { "card": "end" } ]
+    }
+  ],
+  "end": { "headline": "Comment LEAK for the calculator.", "cta": "Free 20-minute call", "sub": "Link in bio" },
+  "caption": "What does a slow reply cost you? Four numbers tell you: your inquiries a month, the share that go cold before anyone answers, your close rate, and what a new client is worth. Multiply across twelve months. That's the leak.\n\nThe calculator on auctussystemsops.com runs it on your own numbers and shows every formula under the result. Comment LEAK and we'll DM you the link.\n\nWant it measured instead of estimated? Our Cycle Diagnostic times the real wait in your CRM, from a lead coming in to the first real conversation.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. We find where AI saves your team hours and recovers lost revenue, build it into the tools you already use, and measure the result. Real screens: demo account and synthetic report data. Free 20-minute call, link in bio.",
+  "claims": [
+    { "claim": "On screen (boxed): a message that has waited six days for a reply",
+      "evidence": "09-card-reply.png, Keel fixture account: \"Why it's here: Sam wrote 6 days ago (\"Design exercise\") and has not had a reply.\" Demo data, chip on. The VO calls it a slow reply only; it never calls it a lead or a lost sale." },
+    { "claim": "Four numbers price a slow reply: inquiries a month, share that go cold before anyone answers, close rate, value of a new client, times twelve months = the leak",
+      "evidence": "Live calculator, https://auctussystemsops.com/ section id=\"calculator\" (fetched logged-out 2026-11-14, Last-Modified 16:39 GMT): leak = inquiries x 12 x cold share x close rate x average value of a new client, shown as \"Revenue leaking from leads that go cold\". Field labels: \"New inquiries a month\", \"Share that go cold before anyone answers\", \"Your close rate when you answer fast\", \"Average value of a new client\". Source: os/auctus/site/calculator/section.html lines 172-174." },
+    { "claim": "Four numbers. All yours. (no number is stated as a fact about the viewer)",
+      "evidence": "The cards show the formula only, no values. The calculator's own copy: \"Put in your own numbers. The defaults are only examples.\" Its prefilled 25%, 20% and 50% are never spoken or shown." },
+    { "claim": "Comment LEAK for the calculator (spoken and end-card headline)",
+      "evidence": "The calculator is live at auctussystemsops.com/#calculator (verified 2026-11-14). Kenneth answers keyword comments by hand; nothing is automated. Lesson les-00030 [MKT]." },
+    { "claim": "Our diagnostic times the real wait in your CRM, from lead to first real conversation",
+      "evidence": "Cycle Diagnostic stage model, os/auctus/gaas/cycle-models.json: stage \"Lead captured\" (next: contacted); \"Two-way contact: The human answered. A voicemail is not contact.\" demo-brokerage analysis.json: stage lead -> next contacted, median dwell 4.0 d. The diagnostic reads a CRM export (b0-diagnostic-cycle claim)." },
+    { "claim": "On screen: the Lead captured row (4d median, 2d best quartile, 2d removable)",
+      "evidence": "tempo.html section 2, synthetic seed 20260916. The SYNTHETIC banner is in the first report shot, the chip says synthetic on both report shots, and the VO quotes no figure from it." },
+    { "claim": "Shows every formula under the result (caption)",
+      "evidence": "Live calculator copy: \"every formula is shown under the result\"; details element \"How this is calculated\" (#c-math)." },
+    { "claim": "AI consultancy for mid-market companies; find, build, measure (caption)",
+      "evidence": "os/auctus/positioning/2026-11-13-ai-consultancy.md core lines, copied verbatim." },
+    { "claim": "Free 20-minute call",
+      "evidence": "Calendly event free-20-minute-call; the live calculator's Book button links to calendly.com/kenneth-lionel73/free-20-minute-call (seen 2026-11-14)." }
+  ]
+}
