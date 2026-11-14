@@ -3318,5 +3318,175 @@
   "status": "no-hours",
   "note": "3 page(s) read, no posted hours",
   "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "access-homes-realty": {
+  "site": "https://www.accessnjhomes.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "corcoran-sawyer-smith-former-liberty-realty": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "howard-hanna-rand-realty-hoboken": {
+  "site": "https://randrealty.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "howard-hanna-rand-realty-journal-square": {
+  "site": "https://randrealty.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "christies-international-real-estate-group-hoboken": {
+  "site": "https://www.christiesrealestategroup.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "prominent-properties-sothebys-hoboken": {
+  "site": "https://www.prominentproperties.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "keller-williams-city-life-jc-realty": {
+  "site": "https://locations.kw.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "weichert-realtors-hoboken": {
+  "site": "https://www.weichert.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "weichert-realtors-bayonne": {
+  "site": "https://www.weichert.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "coldwell-banker-realty-jersey-city": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "berkshire-hathaway-homeservices-hudson-river-properties": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-pinto-group-compass": {
+  "site": "https://thepintorealestategroup.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hudson-place-realty-now-corcoran-ss": {
+  "site": "https://homes.hudsonplacerealty.com",
+  "status": "error",
+  "note": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "provident-legacy-realtors": {
+  "site": "https://providentlegacyrealtors.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "vri-homes-bayonne-office": {
+  "site": "https://vrihomes.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "exit-on-the-hudson-realty": {
+  "site": "https://www.exitonthehudson.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-property-shop-inc": {
+  "site": "https://thepropshopinc.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "homevest-realty": {
+  "site": "https://www.hvrealty.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "realty-express-labarbera": {
+  "site": "https://www.realtyexpresslabarbera.com",
+  "status": "error",
+  "note": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "madison-adams-real-estate": {
+  "site": "https://www.madisonadams.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "exit-elite-realty-group": {
+  "site": "https://www.eliterealtyharrison.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "century-21-innovative-realty-jc": {
+  "site": "https://www.century21.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "re-max-villa-realtors-jc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "re-max-villa-north-bergen": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "re-max-select-hoboken": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "re-max-select-secaucus": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "re-max-signature-homes": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "halo-realty-hoboken-branch": {
+  "site": "https://halorealty.us",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jc-nb-property-owners": {
+  "site": "https://www.yellowpages.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "historic-downtown-property-management": {
+  "site": "https://historicdowntownpm.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "arc-property-management": {
+  "site": "https://www.arc-propertymgmt.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
  }
 }

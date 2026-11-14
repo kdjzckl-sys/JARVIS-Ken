@@ -1,4 +1,15 @@
-# Proposal: a daily agent pass that finds business hours for pipeline leads (needs Kenneth's ratification)
+# Proposal: a daily agent pass that finds business hours for pipeline leads
+
+**RATIFIED by Kenneth on 2026-11-14, in TORQUE's session:** "yes to the hours lookup loop".
+
+- **Ready on TORQUE's side:**
+  - `bin/enrich/hours_queue.py`: today's 60 leads.
+  - `os/auctus/loops/auctus-hours-lookup.prompt.md`: the loop prompt, with the rules verbatim.
+  - `bin/enrich/record_hours.py`: the fail-closed write path.
+  - `areas/auctus/enrich/hours-lookups.jsonl`: the lookup log.
+- **Still to do outside TORQUE's walls:**
+  - JARVIS adds the `auctus-hours-lookup` workload to `routing/policy.json`.
+  - ANVIL installs the loop config and the schedule.
 
 **Kenneth, 11-14:** "keep this as a loop for the agents to do everyday".
 

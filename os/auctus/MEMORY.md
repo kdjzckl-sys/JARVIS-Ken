@@ -324,3 +324,7 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - w1 specs: w1-keel-inbox-decisions PASS and w1-diagnostic-best-deals PASS, both waiting on renderer v2. w1-slow-reply-leak HELD: it needs a real calculator capture in screens/site/.
   - LESSON (refusals): a user message that lands mid-workflow becomes the "relayed user request" the agents see, and they refuse steps outside it (9 refused, citing the calculator ask). Put Kenneth's ORIGINAL request verbatim in every workflow agent prompt, and say that later chat messages don't cancel it.
   - LESSON (RAM): don't fan out watch agents under about 2 GB free; the shared lock plus the 600 MB floor starves them.
+- 2026-11-14: KENNETH RATIFIED the hours-lookup agent loop: "yes to the hours lookup loop".
+  - TORQUE side ready: bin/enrich/hours_queue.py (next 60), os/auctus/loops/auctus-hours-lookup.prompt.md (verbatim rules), record_hours.py, hours-lookups.jsonl log.
+  - Install routed to ANVIL (os/auctus/routed/2026-11-14-hours-lookup-loop-install.md). The kernel step (routing/policy.json workload auctus-hours-lookup) is JARVIS's pen. Kill check 11-28.
+  - ANVIL's open-today wiring (board/dial badges, tier above R/Y/G) is built: tsc 0, 43/43 tests. Waiting on Kenneth's go to rebuild the cockpit and to install the 07:00 task.
