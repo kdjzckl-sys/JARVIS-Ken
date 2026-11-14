@@ -307,3 +307,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-12 14:27 | sourced 1 / packets 7 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 7 -->
   [daily] Queue unchanged, clock moved: DJ 1d / EVR ISI S&T + ER 3d / SC 3d / SIG 4d est. All closes re-read first-party; nothing moved. 16 drift resolved, 9 revisits actioned (NYL promoted; RBC Sophomore Insights killed; Nasdaq IA + DB Develop + Bridgewater 2027 closed). Sourced RBC 2028 GM S&T SA (88, his own cycle, closes 2027-01-01). 7 packets (RBC 2028, BBVA GTB, BBVA STF, Bridgewater 2028, Berkeley, Brownstone rebuild, NYL); reviewer on 6, NYL not reviewed. Resume drift: content.py went to GPA 3.9 at 11:10, so all 7 base PDFs were regenerated and 24 packets aligned; 11 tailored PDFs still print 3.8. No open >=70 role without a packet. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-12-hunter-daily.md
+
+- 2026-11-13 21:45 | sourced 2 / packets 2 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 2 -->
+  [daily] Same five, clock moved: DJ 0d (closes tonight; Workday 521 maintenance platform-wide) / EVR ISI S&T + ER 2d (re-read Oleeo) / SC 2d (site maintenance; 11-12 read stands) / SIG 3d est. Sourced Ramp Risk Strategy Intern (78, AI FOUNDER) + Robinhood Corp Finance Intern S2027 (71, FINANCE, class year unstated); Point72 QD = duplicate. 2 packets, ATS pass, reviewer NOT run (RAM). Brief: JARVIS/wiki/raw/agents/hunter/2026-11-13-hunter-daily.md

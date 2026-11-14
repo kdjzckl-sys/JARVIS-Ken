@@ -43,7 +43,9 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | S&T | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
 | rolling | rolling | Lazard Asset Management LLC - 2027 Portfolio Manager Summer Internship | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [lazard-am-portfolio-manager-summer-internship-2027](lazard-am-portfolio-manager-summer-internship-2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
+| rolling | rolling | Ramp - Risk Strategy Intern | yes | 78 | AI FOUNDER | pending | no | [ramp-risk-strategy-intern](ramp-risk-strategy-intern.md) |
 | rolling | rolling | Flow Traders - Quantitative Trading Intern Summer 2027 | yes | 75 | S&T | pending | no | [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md) |
+| rolling | rolling | Robinhood Markets, Inc. - Corporate Finance Intern (Summer 2027) | unclear | 71 | FINANCE | pending | no | [robinhood-corporate-finance-intern-s2027](robinhood-corporate-finance-intern-s2027.md) |
 | rolling | rolling | Brownstone Investment Group, LLC - Internships (rolling; resume and cover letter to interns@bro | yes | 70 | S&T | pending | no | [brownstone-investment-group-internship-2027](brownstone-investment-group-internship-2027.md) |
 | rolling | rolling | Capula Investment Management - 2027 Trading and Research Summer Internship | no | 43 | BUYSIDE-SELLSIDE | pending | no | [capula-2027-trading-and-research-summer-internship](capula-2027-trading-and-research-summer-internship.md) |
 

@@ -7,6 +7,8 @@ term: Summer 2027
 class_years: "stated: none (Robinhood's other Summer 2027 seats state 'expected graduation date of Winter 2027/Summer 2028' - see robinhood-summer-2027-internships.md)"
 eligible: unclear
 location: New York, NY; in person at least 3 days per week
+seat: nyc
+seat_note: "Posting location verbatim: 'New York, NY'; 'based in our New York office, with in-person attendance expected at least 3 days per week'."
 opens: 2026-11-13
 closes: rolling
 date_confidence: stated

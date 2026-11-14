@@ -7,6 +7,8 @@ term: Summer 2027 (posting says "a 12-week summer internship"; year inferred fro
 class_years: "stated: graduating December 2027 or later"
 eligible: yes
 location: New York, NY (HQ), in person
+seat: nyc
+seat_note: "Posting location verbatim: 'New York, NY (HQ)'; 'a 12-week summer internship based in New York City'."
 opens: 2026-11-13
 closes: rolling
 date_confidence: stated

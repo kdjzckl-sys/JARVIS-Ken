@@ -1,13 +1,13 @@
 ---
 area: career
 owner: hunter
-generated: "2026-11-12 ~14:40 ET (hunter daily). Same five; every close re-read first-party today. Base resume PDFs regenerated at GPA 3.9 and every open packet aligned."
+generated: "2026-11-13 ~21:45 ET (hunter daily). Same five, clock moved. Evercore x2 and SIG re-read first-party 11-13 21:35 ET; Dow Jones, Citi (Workday 521) and Standard Chartered (site maintenance) could not be re-read and carry their 11-12 reads."
 method: packets extracted VERBATIM from the ## Packet section of each role file by the 2026-11-12 hunter pass. Order = close date. SIG 11259 carries an ESTIMATED close, labelled.
 cap: 5
 ---
 # Apply queue
 
-**Five live items. Packets inline and complete. All five close within 4 days, ordered by close date.**
+**Five live items. Packets inline and complete. All five close by 11-16; Dow Jones closes at the end of 11-13. Ordered by close date.**
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
@@ -19,27 +19,29 @@ sig-discovery-program
 ```
 
 ---
-# THE COUNTDOWN - 2026-11-12 (Thursday)
+# THE COUNTDOWN - 2026-11-13 (Friday, 21:45 ET)
 
-Days are counted from **Thursday 11-12**. Where a packet's own wording differs, this table wins. Every close below was re-read on the employer's own page today (Dow Jones and Citi via Workday CXS, Evercore ISI x2 via Oleeo, Standard Chartered, SIG via careers.sig.com/api).
+Days are counted from **Friday 11-13**. Where a packet's own wording differs, this table wins. Re-read 11-13 21:35 ET: Evercore ISI x2 on Oleeo ("close November 15, 2026", HTTP 200) and SIG via careers.sig.com/api (siblings still "Applications will close November 16, 2026"). **Not re-readable at 11-13 21:35 ET:** every Workday tenant (Dow Jones, Citi and four others) returns HTTP 521 with Workday's maintenance page, and jobs.standardchartered.com serves "Site Maintenance" on every path. Those are platform outages, not closures, so their 11-12 first-party reads stand.
 
 | # | Role | Close | Last safe evening | Days | Mode | Pay | Attach | Time |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | 2026-11-13 (stated, rolling review) | Thu 11-12 (today) | **1** | hybrid | paid ($28.00/hr stated) | SALES | ~20 min |
-| 2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **3** | in-person | paid (stated) | S&T | see packet |
-| 3 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **3** | in-person | paid ($115,000 base stated) | BUYSIDE-SELLSIDE | see packet |
-| 4 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 (stated, "Posting End Date: 15/11/2026") | Sat 11-14 | **3** | in-person | unpaid insight (exempt) | S&T | ~15 min |
-| 5 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; siblings 11148 + 11491 state 11-16) | Sun 11-15 | **4** | on-site | insight | S&T | ~15 min |
+| 1 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | 2026-11-13 (stated, rolling review) | Fri 11-13 by midnight ET, if Workday returns | **0** | hybrid | paid ($28.00/hr stated) | SALES | ~20 min |
+| 2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **2** | in-person | paid (stated) | S&T | see packet |
+| 3 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **2** | in-person | paid ($115,000 base stated) | BUYSIDE-SELLSIDE | see packet |
+| 4 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 (stated, "Posting End Date: 15/11/2026") | Sat 11-14 | **2** | in-person | unpaid insight (exempt) | S&T | ~15 min |
+| 5 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; siblings 11148 + 11491 state 11-16) | Sun 11-15 | **3** | on-site | insight | S&T | ~15 min |
 
-**Resume changed today. Read this before attaching anything.** Kenneth set every variant to "GPA: 3.9 / 4.0" this morning (bin/resume/content.py) and dropped "Expected May 2029" from the page. Forms that ask for the grad date still get May 2029. Only MASTER had been rebuilt. Hunter regenerated all seven base PDFs with `fit.py` at 14:23; each prints "GPA: 3.9 / 4.0", one page. Every open packet's GPA line now reads 3.9. **Attach the base variant named in the table.** These tailored PDFs still print 3.8, so don't attach them until they're regenerated: Lionel, Kenneth Resume - BBVA GTB.pdf; Lionel, Kenneth Resume - BUYSIDE-SELLSIDE (PE).pdf; Lionel, Kenneth Resume - CAPITAL MARKETS (BNP Paribas).pdf; Lionel, Kenneth Resume - DATA & AI (BBVA GTB).pdf; Lionel, Kenneth Resume - IB (Scotiabank).pdf; Lionel, Kenneth Resume - MARKETS (Bank of China).pdf; Lionel, Kenneth Resume - S&T (Evercore ISI).pdf; Lionel, Kenneth Resume - S&T (RBC Conduit).pdf; Lionel, Kenneth Resume - S&T (RBC GM 2028).pdf; Lionel, Kenneth Resume - S&T (Trillium).pdf; Lionel, Kenneth Resume - STRATEGY.pdf.
+**Friday 11-13, 21:45 ET.** Dow Jones closes at the end of 11-13, and its Workday is down for maintenance (HTTP 521 at 21:35 ET). If it comes back before midnight, req 55863 takes ~20 min with the packet below. If it doesn't, don't count on the rolling req still being up tomorrow; hunter will re-read it on the next pass. **Saturday is the real deadline for three items:** Evercore ISI S&T + ER (close Sun 11-15) and Standard Chartered (Posting End 15/11). Do SC first thing: if its req page still 404s once the site is back, it was pulled. **SIG** is Sunday, estimated.
 
-**Outside the cap, closes first: Citi Markets Sales & Trading Summer Analyst 2027** (score 46, class-year miss, packet drafted). Re-read first-party today: *"Anticipated Posting Close Date: Nov 13, 2026"*, canApply true. Role file: `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`.
+**Resume changed 11-12. Read this before attaching anything.** Kenneth set every variant to "GPA: 3.9 / 4.0" this morning (bin/resume/content.py) and dropped "Expected May 2029" from the page. Forms that ask for the grad date still get May 2029. Only MASTER had been rebuilt. Hunter regenerated all seven base PDFs with `fit.py` at 14:23; each prints "GPA: 3.9 / 4.0", one page. Every open packet's GPA line now reads 3.9. **Attach the base variant named in the table.** These tailored PDFs still print 3.8, so don't attach them until they're regenerated: Lionel, Kenneth Resume - BBVA GTB.pdf; Lionel, Kenneth Resume - BUYSIDE-SELLSIDE (PE).pdf; Lionel, Kenneth Resume - CAPITAL MARKETS (BNP Paribas).pdf; Lionel, Kenneth Resume - DATA & AI (BBVA GTB).pdf; Lionel, Kenneth Resume - IB (Scotiabank).pdf; Lionel, Kenneth Resume - MARKETS (Bank of China).pdf; Lionel, Kenneth Resume - S&T (Evercore ISI).pdf; Lionel, Kenneth Resume - S&T (RBC Conduit).pdf; Lionel, Kenneth Resume - S&T (RBC GM 2028).pdf; Lionel, Kenneth Resume - S&T (Trillium).pdf; Lionel, Kenneth Resume - STRATEGY.pdf.
 
-**New today, and the most important item on the board after these five: RBC Capital Markets, 2028 Capital Markets, Global Markets Sales & Trading Summer Analyst, New York (88).** Eligibility, verbatim: *"entering the final year upon completion of the program"*. That is Summer 2028, class of 2029: **his own flagship cycle, not a rehearsal**. "Application Deadline: 2027-01-01" (stated), $110,000 stated. The packet is drafted, ATS passed, and the reviewer ran. It takes slot 1 once these five close (all by 11-16). Built from the RBC packet he submitted on 11-02. Role file: `areas/career/roles/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md`.
+**Outside the cap, closes first: Citi Markets Sales & Trading Summer Analyst 2027** (score 46, class-year miss, packet drafted). Last read first-party 11-12: *"Anticipated Posting Close Date: Nov 13, 2026"*, canApply true. That date is 11-13, and Workday was in maintenance at 21:35 ET. Role file: `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`.
+
+**Added 11-12, and the most important item on the board after these five: RBC Capital Markets, 2028 Capital Markets, Global Markets Sales & Trading Summer Analyst, New York (88).** Eligibility, verbatim: *"entering the final year upon completion of the program"*. That is Summer 2028, class of 2029: **his own flagship cycle, not a rehearsal**. "Application Deadline: 2027-01-01" (stated), $110,000 stated. The packet is drafted, ATS passed, and the reviewer ran. It takes slot 1 once these five close (all by 11-16). Built from the RBC packet he submitted on 11-02. Role file: `areas/career/roles/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md`.
 
 **Deferred above the cap, dated, all packeted:** Traders at Berkeley Trading Competition (76, "Apply by December 6, 2026 at 11:59 PM PST", individual entry, in person at Berkeley Feb 27-28, 2027; reviewed). Thrive Capital Summer Fellowship (84, "Application Deadline December 11, 2026"). New York Life Business Strategy & Operations 2027 (70, "accepted through December 31st, 2026"; reviewer not yet run). RBC 2028 S&T (88, 2027-01-01). Fox Ad Sales (73, "General Application Deadline: Sunday, January 10, 2027").
 
-**Undated, packeted 70+, placed behind the dated items:** packets built today for BBVA GTB Advisory Data & AI (82), BBVA Structured Trade Finance (70), Bridgewater Investment Associate Intern 2028 (78, ~45 min: transcript and test bands are his to supply), and Brownstone (70, rebuilt from scratch). BBVA states no limit on applications, and the 11-11 Global Markets submission doesn't block these. Both BBVA packets name the PDF to swap in on the Review page he left open on 11-11. The rest of the undated board is unchanged: Quadrillion 91, Graham 89, Loop Taxable 87, BNP Summit 83, Tudor 82, Lazard AM 82.
+**Undated, packeted 70+, placed behind the dated items:** packets built 11-12 for BBVA GTB Advisory Data & AI (82), BBVA Structured Trade Finance (70), Bridgewater Investment Associate Intern 2028 (78, ~45 min: transcript and test bands are his to supply), and Brownstone (70, rebuilt from scratch). BBVA states no limit on applications, and the 11-11 Global Markets submission doesn't block these. Both BBVA packets name the PDF to swap in on the Review page he left open on 11-11. The rest of the undated board is unchanged: Quadrillion 91, Graham 89, Loop Taxable 87, BNP Summit 83, Tudor 82, Lazard AM 82. **New 11-13, packeted, reviewer not yet run:** Ramp Risk Strategy Intern (78, NYC, "$8K per month", rolling, AI FOUNDER, ~20 min; role file `areas/career/roles/ramp-risk-strategy-intern.md`) and Robinhood Corporate Finance Intern (Summer 2027) (71, NYC, "$33 - $33 USD" hourly, rolling, FINANCE, ~15 min; the posting states no class year, but Robinhood's sibling Summer 2027 seats screen for 2028, and the form's outside-activity disclosure is yours to confirm; role file `areas/career/roles/robinhood-corporate-finance-intern-s2027.md`).
 
 ---
 

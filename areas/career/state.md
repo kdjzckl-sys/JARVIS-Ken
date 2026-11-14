@@ -1,17 +1,53 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-12
-last_verified: 2026-11-12
-next_pass: 2026-11-13
+last_pass: 2026-11-13
+last_verified: 2026-11-13
+next_pass: 2026-11-14
 board_status: live
-roles_total: 316
+roles_total: 318
 queue_live: 5
-queue_method: "2026-11-12 daily: same five, every close re-read first-party today. DJ 11-13 (1d), Evercore ISI S&T + ER 11-15 (3d), SC 11-15 (3d), SIG 11259 11-16 ESTIMATED (4d). Outside the cap: Citi Markets S&T SA 11-13 est (46). Next in line: RBC 2028 GM S&T SA (88, 2027-01-01, his own cycle)."
-sweep_status: "2026-11-12 12:10: 55 boards, 6315 postings, 0 net-new. Drift 16, all resolved this pass. Old Mission unreachable."
+queue_method: "2026-11-13 daily: same five, clock moved. DJ 11-13 (0d, Workday down tonight), Evercore ISI S&T + ER 11-15 (2d), SC 11-15 (2d, site maintenance), SIG 11259 11-16 ESTIMATED (3d). Outside the cap: Citi Markets S&T SA closes tonight (46). Next in line: RBC 2028 GM S&T SA (88, 2027-01-01)."
+sweep_status: "2026-11-13: 55 boards, 6330 postings, 3 net-new (Ramp + Robinhood boarded; Point72 QD is a host-variant duplicate). Drift 12: 6 Workday 521 maintenance, SC site maintenance, Citadel Securities 403, 3 login walls, Future Founders transient. Old Mission unreachable."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-13 (hunter daily, 21:45 ET)
+
+**(0) Sweep.** 55 boards, 6,330 postings, **3 net-new**:
+- Ramp Risk Strategy Intern: boarded.
+- Robinhood Corporate Finance Intern (Summer 2027): boarded.
+- Point72 Quantitative Developer Intern: gh_jid 7609197002 is already on the board (watch 46). The sweep saw it on the other Greenhouse host. Not new; logged.
+
+Drift 12, none of it a closure:
+- 6 are Workday tenants returning HTTP 521, Workday's own maintenance page, platform-wide at 21:35 ET: Dow Jones, Citi, Blackstone BXPE, Broadridge, State Street, Houlihan.
+- Standard Chartered 404 is the whole jobs.standardchartered.com site in "Site Maintenance" (root, sitemap and RSS all down).
+- Citadel Securities 403 is a bot wall.
+- Berkeley, MIT and Valiant 401 are login walls.
+- Future Founders is transient.
+- Old Mission board unreachable.
+
+**(A) Deadlines.** Queue first:
+- **Dow Jones closes TONIGHT (0 days).** It couldn't be re-read because Workday is down. Stated close 11-13 per the 11-12 read.
+- Evercore ISI 3260 and 3262 re-read on Oleeo: "close November 15, 2026" (**2 days**).
+- Standard Chartered: "Posting End Date: 15/11/2026" per the 11-12 read (**2 days**). Its site is in maintenance tonight. If the req 404s after the site returns, it was pulled.
+- SIG 11259: still no stated close; siblings still "November 16, 2026" (**3 days, ESTIMATED**).
+- Outside the cap, Citi Markets S&T SA's anticipated close is tonight. Workday is down.
+
+Nothing else on the board is within 14 days: Berkeley 12-06 (23d), Thrive 12-11 (28d). Not re-read tonight.
+
+**(B) Sourced: 2.** Both came from the sweep. No own-portal web search this pass: it was a late Friday run on a box under its RAM floor.
+- Ramp, "Risk Strategy Intern", NYC HQ, "$8K per month", "graduating December 2027 or later" (eligible). Scored **78**, lane ai.
+- Robinhood, "Corporate Finance Intern (Summer 2027)", NYC, $33/hr, no class year stated (eligible: unclear, since the sibling seats screen for 2028). Scored **71**, lane corp-dev.
+
+Kills: 0 new.
+
+**(C) Packets: 2.** Ramp is on AI FOUNDER and Robinhood on FINANCE. ATS hard checks pass on both (exit 0). Both use only bullets printed verbatim on the attached page. Both carry a PLAYBOOK §8 checklist, and the swap test passes. The Robinhood form has a broker-dealer outside-activity disclosure: hunter drafted the answer (Auctus and Alt. Ego), and Kenneth must confirm it. The **reviewer was NOT run** on either, because the box is under its RAM floor. Ramp, Robinhood and New York Life all owe a reviewer pass before they're queue-eligible. All three sit behind the cap anyway.
+
+**No open role scoring 70+ is without a packet.** All three that a first scan flagged (Baird 76, Dow Jones 82, RBC 2028 88) read `packet: drafted` when grepped directly. The scan was splitting frontmatter on a `---` inside a field value.
+
+**Queue.** The same five, with the countdown restated for Friday. Packets are untouched and verbatim. Once these five close (all by 11-16), RBC 2028 GM S&T (88) takes slot 1.
 
 ## Pass 2026-11-12 (hunter daily)
 
