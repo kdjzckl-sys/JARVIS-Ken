@@ -1,123 +1,64 @@
 ---
 area: career
 owner: hunter
-generated: "2026-11-13 ~21:45 ET (hunter daily). Same five, clock moved. Evercore x2 and SIG re-read first-party 11-13 21:35 ET; Dow Jones, Citi (Workday 521) and Standard Chartered (site maintenance) could not be re-read and carry their 11-12 reads."
-method: packets extracted VERBATIM from the ## Packet section of each role file by the 2026-11-12 hunter pass. Order = close date. SIG 11259 carries an ESTIMATED close, labelled.
+generated: "2026-11-14 ~13:30 ET (hunter daily). Dow Jones closed: its stated close was 11-13 and req 55863 is gone from the live Workday list. Evercore ISI x2 and Standard Chartered were re-read first-party 11-14 ~13:10 ET and all three still close 11-15. SIG siblings still state 11-16. Traders at Berkeley moves into slot 5."
+method: packets 1-4 carried VERBATIM from the 2026-11-13 queue, which extracted them verbatim from each role file's ## Packet section. Packet 5 extracted VERBATIM from areas/career/roles/traders-at-berkeley-berkeley-trading-competition-2027.md ## Packet. Order = close date (bin/career/queue_query.py). SIG 11259 carries an ESTIMATED close, labelled.
 cap: 5
 ---
 # Apply queue
 
-**Five live items. Packets inline and complete. All five close by 11-16; Dow Jones closes at the end of 11-13. Ordered by close date.**
+**Five live items, packets inline and complete. Three close TOMORROW (Evercore ISI x2 and Standard Chartered, 11-15) and SIG closes Monday (11-16, estimated). Today, Saturday, is the last safe evening for the first three. Ordered by close date.**
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
-dow-jones-b2b-sales-intern-s2027
 evercore-isi-equities-sales-trading-2028
 evercore-isi-equity-research-2028
 standard-chartered-insight-program
 sig-discovery-program
+traders-at-berkeley-berkeley-trading-competition-2027
 ```
 
 ---
-# THE COUNTDOWN - 2026-11-13 (Friday, 21:45 ET)
+# THE COUNTDOWN - 2026-11-14 (Saturday, ~13:30 ET)
 
-Days are counted from **Friday 11-13**. Where a packet's own wording differs, this table wins. Re-read 11-13 21:35 ET: Evercore ISI x2 on Oleeo ("close November 15, 2026", HTTP 200) and SIG via careers.sig.com/api (siblings still "Applications will close November 16, 2026"). **Not re-readable at 11-13 21:35 ET:** every Workday tenant (Dow Jones, Citi and four others) returns HTTP 521 with Workday's maintenance page, and jobs.standardchartered.com serves "Site Maintenance" on every path. Those are platform outages, not closures, so their 11-12 first-party reads stand.
+Days are counted from **Saturday 11-14**. Where a packet's own wording differs, this table wins. First-party re-reads at 11-14 ~13:10 ET:
+- **Evercore ISI 3260 and 3262 (Oleeo, both HTTP 200):** *"Applications open September 9, 2026, and close November 15, 2026"*.
+- **Standard Chartered 63952 (HTTP 200, site back from the 11-13 maintenance):** *"Posting End Date: 15/11/2026"*.
+- **SIG (careers.sig.com/api):** 11259 still states no close. Siblings 11148 and 11491 still read *"Applications will close November 16, 2026"*.
+- **Berkeley:** not re-read (Google Form). Last read 11-12: *"Apply by December 6, 2026 at 11:59 PM PST"*.
 
 | # | Role | Close | Last safe evening | Days | Mode | Pay | Attach | Time |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | 2026-11-13 (stated, rolling review) | Fri 11-13 by midnight ET, if Workday returns | **0** | hybrid | paid ($28.00/hr stated) | SALES | ~20 min |
-| 2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **2** | in-person | paid (stated) | S&T | see packet |
-| 3 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **2** | in-person | paid ($115,000 base stated) | BUYSIDE-SELLSIDE | see packet |
-| 4 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 (stated, "Posting End Date: 15/11/2026") | Sat 11-14 | **2** | in-person | unpaid insight (exempt) | S&T | ~15 min |
-| 5 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; siblings 11148 + 11491 state 11-16) | Sun 11-15 | **3** | on-site | insight | S&T | ~15 min |
+| 1 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 (stated) | **TODAY, Sat 11-14** | **1** | in-person | paid (stated) | S&T | see packet |
+| 2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York | 2026-11-15 (stated) | **TODAY, Sat 11-14** | **1** | in-person | paid ($115,000 base stated) | BUYSIDE-SELLSIDE | see packet |
+| 3 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 (stated, "Posting End Date: 15/11/2026") | **TODAY, Sat 11-14** | **1** | in-person | unpaid insight (exempt) | S&T | ~15 min |
+| 4 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; siblings 11148 + 11491 state 11-16) | Sun 11-15 | **2** | on-site | insight | S&T | ~15 min |
+| 5 | Traders at Berkeley - Berkeley Trading Competition (BTC 2027) | 2026-12-06 11:59 PM PST (stated) | Sat 12-05 | **22** | in person at Berkeley, Feb 27-28, 2027 | competition | S&T | ~15-20 min (form not readable; see packet) |
 
-**Friday 11-13, 21:45 ET.** Dow Jones closes at the end of 11-13, and its Workday is down for maintenance (HTTP 521 at 21:35 ET). If it comes back before midnight, req 55863 takes ~20 min with the packet below. If it doesn't, don't count on the rolling req still being up tomorrow; hunter will re-read it on the next pass. **Saturday is the real deadline for three items:** Evercore ISI S&T + ER (close Sun 11-15) and Standard Chartered (Posting End 15/11). Do SC first thing: if its req page still 404s once the site is back, it was pulled. **SIG** is Sunday, estimated.
+**Evercore is two applications, not one.** The posting caps students at two, and these are his two picks (OUTCRY, 11-02).
 
-**Resume changed 11-12. Read this before attaching anything.** Kenneth set every variant to "GPA: 3.9 / 4.0" this morning (bin/resume/content.py) and dropped "Expected May 2029" from the page. Forms that ask for the grad date still get May 2029. Only MASTER had been rebuilt. Hunter regenerated all seven base PDFs with `fit.py` at 14:23; each prints "GPA: 3.9 / 4.0", one page. Every open packet's GPA line now reads 3.9. **Attach the base variant named in the table.** These tailored PDFs still print 3.8, so don't attach them until they're regenerated: Lionel, Kenneth Resume - BBVA GTB.pdf; Lionel, Kenneth Resume - BUYSIDE-SELLSIDE (PE).pdf; Lionel, Kenneth Resume - CAPITAL MARKETS (BNP Paribas).pdf; Lionel, Kenneth Resume - DATA & AI (BBVA GTB).pdf; Lionel, Kenneth Resume - IB (Scotiabank).pdf; Lionel, Kenneth Resume - MARKETS (Bank of China).pdf; Lionel, Kenneth Resume - S&T (Evercore ISI).pdf; Lionel, Kenneth Resume - S&T (RBC Conduit).pdf; Lionel, Kenneth Resume - S&T (RBC GM 2028).pdf; Lionel, Kenneth Resume - S&T (Trillium).pdf; Lionel, Kenneth Resume - STRATEGY.pdf.
+**Dow Jones closed unsubmitted.** Its stated close was 11-13. At 13:10 ET on 11-14 the live Workday list (4 postings under "Summer 2027 Internship") no longer carried req 55863 or any B2B Sales req, and the job endpoint returned 403. The role file is set to `closed`. Today's slot 5 goes to Berkeley by close date.
 
-**Outside the cap, closes first: Citi Markets Sales & Trading Summer Analyst 2027** (score 46, class-year miss, packet drafted). Last read first-party 11-12: *"Anticipated Posting Close Date: Nov 13, 2026"*, canApply true. That date is 11-13, and Workday was in maintenance at 21:35 ET. Role file: `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`.
+**Outside the cap and still open after its own date: Citi Markets Sales & Trading Summer Analyst 2027** (score 46, class-year miss, packet drafted). Re-read 11-14 at 13:10 ET: `canApply: true`, and the page still reads *"Anticipated Posting Close Date: Nov 13, 2026"*. It can come down any hour. The eligibility line, verbatim, is *"graduating in Fall 2027 or Spring 2028"*, which is not his year, so applying means asking for an exception. The packet is in `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`.
 
-**Added 11-12, and the most important item on the board after these five: RBC Capital Markets, 2028 Capital Markets, Global Markets Sales & Trading Summer Analyst, New York (88).** Eligibility, verbatim: *"entering the final year upon completion of the program"*. That is Summer 2028, class of 2029: **his own flagship cycle, not a rehearsal**. "Application Deadline: 2027-01-01" (stated), $110,000 stated. The packet is drafted, ATS passed, and the reviewer ran. It takes slot 1 once these five close (all by 11-16). Built from the RBC packet he submitted on 11-02. Role file: `areas/career/roles/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md`.
+**Also outside the cap, inside 14 days: Broadridge Summer 2027 Business Internship** (score 52, packet drafted). Board close is 11-27 (**13 days**). Role file: `areas/career/roles/broadridge-business-internship-summer-2027.md`.
 
-**Deferred above the cap, dated, all packeted:** Traders at Berkeley Trading Competition (76, "Apply by December 6, 2026 at 11:59 PM PST", individual entry, in person at Berkeley Feb 27-28, 2027; reviewed). Thrive Capital Summer Fellowship (84, "Application Deadline December 11, 2026"). New York Life Business Strategy & Operations 2027 (70, "accepted through December 31st, 2026"; reviewer not yet run). RBC 2028 S&T (88, 2027-01-01). Fox Ad Sales (73, "General Application Deadline: Sunday, January 10, 2027").
+**How the queue refills after Monday.** Once the four 11-15/11-16 items drain, slots refill by close date:
+- Berkeley, 12-06 (already slot 5)
+- Thrive Capital Summer Fellowship (84), *"Application Deadline December 11, 2026"*, 27 days
+- **RBC 2028 Capital Markets Global Markets S&T Summer Analyst (88)**, 12-31 per the role file, 47 days. This one is his own flagship cycle (*"entering the final year upon completion of the program"*) and the most important item on the board after this weekend.
+- New York Life Business Strategy & Operations (70), 12-31, 47 days. Reviewer not yet run.
+- Fox Ad Sales Intern (73), 2027-01-10, 57 days
 
-**Undated, packeted 70+, placed behind the dated items:** packets built 11-12 for BBVA GTB Advisory Data & AI (82), BBVA Structured Trade Finance (70), Bridgewater Investment Associate Intern 2028 (78, ~45 min: transcript and test bands are his to supply), and Brownstone (70, rebuilt from scratch). BBVA states no limit on applications, and the 11-11 Global Markets submission doesn't block these. Both BBVA packets name the PDF to swap in on the Review page he left open on 11-11. The rest of the undated board is unchanged: Quadrillion 91, Graham 89, Loop Taxable 87, BNP Summit 83, Tudor 82, Lazard AM 82. **New 11-13, packeted, reviewer not yet run:** Ramp Risk Strategy Intern (78, NYC, "$8K per month", rolling, AI FOUNDER, ~20 min; role file `areas/career/roles/ramp-risk-strategy-intern.md`) and Robinhood Corporate Finance Intern (Summer 2027) (71, NYC, "$33 - $33 USD" hourly, rolling, FINANCE, ~15 min; the posting states no class year, but Robinhood's sibling Summer 2027 seats screen for 2028, and the form's outside-activity disclosure is yours to confirm; role file `areas/career/roles/robinhood-corporate-finance-intern-s2027.md`).
+All five are packeted.
 
----
+**Newly dated, watch only, no packet: Future Founders Fellowship (63).** Read first-party 11-14: *"Apply by December 6 for early decision or January 10 for regular decision."* It stays below 70 on the logistics: two in-person Chicago retreats a year plus weekly fixed-time Tuesday sessions.
 
-## 1. Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern
-
-**Closes 2026-11-13 (stated). Attach: SALES. Apply: https://dowjones.wd1.myworkdayjobs.com/Dow_Jones_Career/job/NYC---1211-Ave-of-the-Americas/Summer-2027-Internship-Program---B2B-Sales-Intern_Job_Req_55863**
-
-
-### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
-The posting fixes the summer: *"You must be available to work full-time, in-office during this period"* (June 7 – August 13, 2027). Last line of the cover letter: *"I'm available full time and in office June 7 to August 13, 2027."*
-
-**Dow Jones & Company — Summer 2027 Internship Program – B2B Sales Intern, New York (hybrid). Closes: November 13, 2026, "reviewed on a rolling basis."** Read first-party 2026-11-05 on Dow Jones's own Workday (`dowjones.wd1.myworkdayjobs.com`, CXS API HTTP 200). Pay: *"Base Pay Range: $28.00 - $28.00."*
-**Time to submit: ~20 minutes.** That covers Workday account creation (his click, not automation), contact and education fields, the resume upload, and the cover letter saved as a PDF if the form takes one.
-
-**Where to apply:** https://dowjones.wd1.myworkdayjobs.com/Dow_Jones_Career/job/NYC---1211-Ave-of-the-Americas/Summer-2027-Internship-Program---B2B-Sales-Intern_Job_Req_55863
-**Pick one requisition.** Five identical-titled reqs went up on 2026-11-02. 55863 and 55864 read *"Business Area: Dow Jones - Risk Sales"*, and 55865, 55866 and 55867 read *"Business Area: Dow Jones - Risk"*. Apply to **55863** (Risk Sales). The posting doesn't say whether Dow Jones penalizes multiple applications, so don't file five.
-
-**Form answers (profile.yml / the SALES PDF):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · Expected graduation **May 2029** · GPA **3.9 / 4.0 (expected, as printed on the PDF)**, but type what your transcript says if the field asks for cumulative · Sponsorship now or future: **No** · How did you hear: Dow Jones careers site · EEO self-identification: **his to enter**.
-
-### Resume bullets — all on the SALES PDF, in the read order a sales screener wants
-
-- **Financial Services Representative – Life Insurance Pre-Licensing, Primerica** (Aug 2026 – Present). Generates his own appointment flow at **100+ outbound contacts per week** and runs **10–15 appointments per week**, while completing state life insurance pre-licensing.
-- **Business Development Intern – Outbound, WOW Brand** (May – Aug 2026). Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from **61 to 1,100+**. Built the process behind **1,100+** individually researched outreach packets (an invite email plus a call script for each), replacing the generic-template motion the team ran by hand.
-- **Founder, Auctus Systems & Ops** (Jan 2026 – Present). Built the outbound engine end to end, producing **970+ verified NJ/NY targets** and advancing **210+** into active outreach. Owns every stage of the sale: positioning, pricing, cold email sequences and call scripts, discovery calls, and proposals. Has carried self-sourced leads through to proposal.
-- **Investment Banking Intern – Deal Sourcing, Acquisition Network** (Oct 2025 – Mar 2026). Screened **300+** lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced **100+** to the pre-LOI stage.
-
-### Cover letter — paste, or save as PDF and upload (283 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
-
-*Before you paste: the third paragraph says Dow Jones publishes the Wall Street Journal and Barron's, which is public fact. The posting never says what Risk Sales sells, so the letter doesn't claim to know. If you've looked at the Risk & Compliance product pages, one line about what you saw there would strengthen it.*
-
-> Dear Dow Jones Recruiting Team,
->
-> Most of my week is outbound: finding the right person, earning the first conversation, and following up until something moves. I'm a Mathematical Finance sophomore at Seton Hall, and I'm applying for the Summer 2027 B2B Sales internship on the Risk Sales team (req 55863).
->
-> Since August I've worked as a financial services representative at Primerica, where I generate my own appointment flow at 100+ outbound contacts a week and run 10–15 appointments. This past summer, as a business development intern at WOW Brand, I rebuilt guest acquisition from manual prospecting into a sourcing process and grew the verified pool of New York small-business owners from 61 to 1,100+. Every record had a named owner, a direct line and a reason to call.
->
-> I also founded Auctus Systems & Ops, an AI implementation consultancy, and built its outbound engine myself, with 970+ verified NJ/NY targets and 210+ in active outreach. I own every stage of the sale after that, from pricing to proposal. Running it alongside Primerica and my seat as Co-Vice President of the Hall Street Fund, I'm used to managing several projects without someone setting my week.
->
-> Dow Jones would be a different sale from anything I've done. You publish the Wall Street Journal and Barron's, so the name is trusted before the call starts, and the job is turning that trust into a meeting. The posting puts interns right alongside your sales reps on live campaigns. That's what I want: to learn how a team selling to sophisticated buyers runs its pipeline, and to bring my own prospecting habits to it.
->
-> I'm available full time and in office June 7 to August 13, 2027. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
->
-> Kenneth Lionel
-
-### Short-answer bank — for the form's free-text boxes and the first phone screen
-
-**Why Dow Jones / why this internship?**
-> Finding future opportunities is the part of this job I've practised most. I built a 970+ target pipeline from scratch for my own consultancy, and I generate my own appointment flow at Primerica. But Primerica sells to households, and my consultancy is a one-person sales team. I want to learn the B2B version of the sale inside an established sales organization, where campaigns are planned and the pipeline is reviewed by people who have run it for years.
-
-**Tell us about a time you handled rejection / sold something hard.**
-> At Primerica I make 100+ outbound contacts a week to run 10–15 appointments, so most of my week is people saying no or not picking up. When the ratio slips, I check the list before I touch the script. That habit comes from WOW Brand this summer, before Primerica: the team had been prospecting by hand with generic templates, and I built the process behind 1,100+ individually researched outreach packets, each an invite email plus a call script built on a sourced detail about that owner's business. Every call opens on something specific to that person, and I keep calling.
-
-**The posting asks for "a high level of initiative and ability to work in a team." Give an example of each.**
-> Initiative: I founded Auctus Systems & Ops and built its outbound engine myself, from sourcing 970+ verified NJ/NY targets to running discovery calls and writing proposals. I run it alongside a Primerica role and an officer seat at the student-managed fund, without a manager setting my week. Team: as Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I interview incoming analysts alongside the Presidents, and I run the fund's pitch process, general meetings, speaker events, office visits and networking nights.
-
-**Previous relevant internship or part-time work** *(the posting's own requirement)*
-> Business Development Intern – Outbound, WOW Brand (May – Aug 2026); Financial Services Representative, Primerica (Aug 2026 – present); Investment Banking Intern – Deal Sourcing, Acquisition Network (Oct 2025 – Mar 2026).
-
-**Walk me through how you'd prospect a new account.** *(phone screen)*
-> I start with the record rather than the pitch: a named decision-maker, a direct line, and one specific fact about their business. That rule is what took WOW Brand's pool from 61 to 1,100+ owners. Then comes one message built on that fact, plus a call script that opens with it. Then I count. At Primerica, 100+ contacts turn into 10–15 appointments a week, and that ratio tells me whether the list or the message is the problem.
-
-### CV variant + ATS verdict
-**Attach:** `Lionel, Kenneth Resume - SALES.pdf` from `C:\Users\lionelke\Downloads\resume-2026-08\` (`cv_variant: SALES`). Every bullet and number above is printed on that page.
-**ATS 2026-11-05: exit 0, hard checks PASS** (SALES PDF vs the live 55863 text). Keyword coverage is 20.0% of the top 30 terms. That number is a report, not an instruction: add nothing that is not on the page.
-
-### What's missing — you must supply
-0. **Two gaps the reviewer found that only you can close.** (a) The posting asks for *"Competency with the Microsoft Suite (Excel, Word, and PowerPoint)"*, and the SALES PDF prints Excel only. If the form asks, answer from what you actually use. (b) It asks for *"motivated by results"* and *"sell to customers"*, and the page has no closed sale. Auctus stops at "through to proposal". If you have a real booked meeting or close you can name, it's the strongest line you could add to the rejection answer. If you don't, leave it out.
-1. **The Workday account** (email and password). Creating it is your click, by rule.
-2. **The requisition choice.** 55863 is recommended (Risk Sales). Don't file all five.
-3. **Transcript GPA.** If the form asks for cumulative GPA, type what the transcript says. The PDF prints "GPA: 3.9 / 4.0".
-4. **Any form question beyond the bank above.** The Workday application flow sits behind the account wall, so its questions were not read.
-5. **The pay unit.** The posting prints "$28.00 - $28.00" with no unit beside it. Hourly is the likely reading, but it is unconfirmed.
+**26 undated packeted qualifiers (70+) sit behind the dated items.** They can't be sorted by deadline, so they aren't auto-queued. The top of that list: Quadrillion Labs SWE (91), Graham Capital (89), Loop Capital Taxable S&T (87), BNP Paribas Sophomore Summit (83), BBVA GTB Advisory Data & AI (82), Lazard AM PM (82), Tudor Revenue Infrastructure (82).
 
 ---
 
-## 2. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York
+## 1. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York
 
 **Closes 2026-11-15 (stated). Attach: S&T. Apply: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB**
 
@@ -321,7 +262,7 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 
 ---
 
-## 3. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York
+## 2. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York
 
 **Closes 2026-11-15 (None). Attach: BUYSIDE-SELLSIDE. Apply: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3262-2028-Equities-Equity-Research-Summer-Intern-Program-New-York/en-GB**
 
@@ -371,7 +312,7 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 
 ---
 
-## 4. Standard Chartered Bank - Spring Insight Programme 2027 - US
+## 3. Standard Chartered Bank - Spring Insight Programme 2027 - US
 
 **Closes 2026-11-15 (stated). Attach: S&T. Apply: https://jobs.standardchartered.com/job/Spring-Insight-Programme-2027-US/63952-en_GB**
 
@@ -434,7 +375,7 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 
 ---
 
-## 5. Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site)
+## 4. Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site)
 
 **Closes 2026-11-16 (estimated). Attach: S&T. Apply: https://careers-sig.icims.com/jobs/11259/login**
 
@@ -524,3 +465,63 @@ Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Exec
 - **A correction to carry:** the 11259 text read 2026-10-01 does not mention Summer 2028 internships. The packet does not claim the program is a pipeline into one, and no answer should.
 
 ---
+
+---
+
+## 5. Traders at Berkeley - Berkeley Trading Competition (BTC 2027)
+
+**Traders at Berkeley · "Berkeley Trading Competition" (BTC 2027) · "Apply by December 6, 2026 at 11:59 PM PST" (a Sunday, 24 days from 2026-11-12) · Time to submit: about 15-20 minutes if the form is contact fields, a resume upload and one or two short answers. The form could not be read, so that is an estimate, not a count.**
+
+**Apply at:** https://docs.google.com/forms/d/e/1FAIpQLSduW_v7cIvBFvkImfNs2jzSWnlc9pXykZYE4oukNb1S6KQpnw/viewform (the "Apply for BTC 2027" button on https://traders.studentorg.berkeley.edu/competition/). Without a Google sign-in it returns HTTP 401, so its questions were not read. You sign in with your own Google account. Hunter doesn't sign in or fill it. The page's other Google Form is its "Subscribe to our mailing list" link, not the application.
+
+**What the page says, re-read 2026-11-12 (HTTP 200):**
+- Who: *"Open to all US-based undergraduate and graduate students interested in quantitative trading, targeting quantitative fields but built to welcome newcomers with no trading experience."* FAQ: *"targeting underclassmen. You don't need prior trading or finance experience; we're looking for strong quantitative ability."* No class-year or graduation-date gate.
+- Individual, not a team: *"The competition is an individual event and each participant needs to sign up separately. Final scoring and prizes will be awarded based on individual performance."*
+- When and where: *"February 27–28, 2027 · UC Berkeley"*, a Saturday and Sunday, *"150+ In-person participants"*. No virtual option is stated.
+- Format: *"Two days of live trading and research. Competitors face a series of trading and quantitative research challenges built by Traders at Berkeley, alongside networking sessions with our industry sponsors."*
+- Cost: no entry fee stated. *"Breakfast and lunch are served each day."*
+- Selection: *"Accepted participants are notified within a few weeks of the deadline."*
+
+**Travel, plainly.** It's in person in Berkeley, CA, a cross-country trip from Hoboken. *"Traders at Berkeley covers transportation and accommodation for traveling participants"*, and the FAQ adds *"Accommodation will be handled by Traders at Berkeley. Details about transportation reimbursement will be released to accepted participants. Participants should wait until acceptance emails are sent out before booking flights and transportation."* So lodging is handled. Transport is *reimbursement*, and its terms and any cap aren't published, which means you may front the fare. Nothing here assumes you go: applying commits you to nothing until acceptance, and whether you can be in California that weekend is your call. Your spring 2027 schedule isn't known here.
+
+### Form answers (from `Lionel, Kenneth Resume - S&T.pdf` unless marked)
+- Name: Kenneth Lionel
+- Email: lionelke@shu.edu. The acceptance and the rules both arrive by email (*"Competition specifics go to accepted participants by email"*), so use an inbox you read daily.
+- Phone: 917-703-1115
+- LinkedIn: linkedin.com/in/kenneth-lionel73
+- Location (US-based): Hoboken, NJ
+- School: Seton Hall University, Stillman School of Business
+- Level: Undergraduate
+- Year: Sophomore *(from your profile; the PDF doesn't print a year)*
+- Major: B.S. Mathematical Finance
+- Expected graduation: May 2029 *(from your profile; the PDF doesn't print a date)*
+- GPA, if asked: the PDF prints *"GPA: 3.9 / 4.0"*. Enter exactly that. If the box only takes a number, decide first which figure is current: the form may want a cumulative GPA, and the PDF labels 3.8 as expected.
+- Resume upload: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
+- How did you hear about BTC: yours to answer. (Hunter found it on the Traders at Berkeley competition page on 2026-11-08.)
+- Travel needed / where from: only once you've decided you can go. If so: traveling from Hoboken, NJ (Newark/NYC airports).
+
+The form was never read, so the two answers below are written for the two questions an application like this usually asks. They are not the form's wording. Adapt each one to whatever it actually asks, and keep every number as written.
+
+### Likely question: why do you want to compete? (136 words)
+I want a test I can't design myself. In the last few months I've built two market models and checked both against data I didn't control. My limit order book simulator met 1.2 million real NASDAQ order-book messages, and the tape falsified 5 of my parameters. My Fed policy model was benchmarked against the fed funds futures strip, and I published that the market beat it. Both times the data taught me more than the build did. Your trading and quantitative research challenges are that kind of test, live, in a 150-plus field, with each game scored on its own as well as overall. That's how I like to compete: I'm a 2x high school chess champion. And I'd rather meet the firms on your floor with work they can question than with a resume line.
+
+### Likely question: describe your trading or quantitative experience (114 words)
+Two independent builds, both scored against real data rather than their own assumptions. The first is a two-sided limit order book in TypeScript: a market-making seat and an execution seat share one price-time-priority book, with self-trade prevention, Hawkes-process arrivals and a Nasdaq-style closing auction, and execution is scored against Almgren-Chriss implementation shortfall. After I calibrated it to NASDAQ ITCH data, the corrected model passes 59 of 60 stylized-fact checks across six names. The second is an ordered-logit model of Federal Reserve policy decisions, written in dependency-free Python and fitted on 36 years of decisions. Scored walk-forward across 233 scheduled meetings on point-in-time ALFRED vintages, it reaches 84.6% directional accuracy against a 68.7% always-hold baseline.
+
+### Prep note (what the page states, nothing more)
+1. It's individual and scored two ways, *"Top scorers across all games each win, and top players in each individual game win as well"*, so one blown game costs the overall but not every prize.
+2. The games are *"trading and quantitative research challenges built by Traders at Berkeley"*. Rules go only to accepted competitors by email, so nothing game-specific can be prepped before acceptance.
+3. Their stated bar is *"strong quantitative ability"*. Mental math, probability and expected-value speed are the transferable drill (belfort quiz mode or the /playground st-interview deck), since the games themselves are unknown.
+4. Between rounds you meet firms *"recruiting on site"*: Citadel, Jane Street, Optiver, Jump, DRW, Susquehanna, Five Rings, HRT, Flow Traders, Virtu. Have a 30-second version of the order-book calibration ready, and bring printed copies of the S&T resume.
+
+### Referral angle
+None in the CRM for Traders at Berkeley. A grep of `areas/network/contacts/` for "Berkeley" hits two cold, never-contacted files: `max-dama.md` (Headlands co-chairman; the file says he "founded the Berkeley trading club", which isn't verified to be this org) and `aidan-reilly.md` (Citadel Securities trader, Berkeley math degree per the file). Neither is a relationship. This is a curated student-org application, so a referral isn't the lever. No ask generated; that's extro's call.
+
+### CV and ATS
+Attach `Lionel, Kenneth Resume - S&T.pdf` (cv_route: expect=S&T, has=S&T, OK). **ATS: PASS 2026-11-12, exit 0. "RESULT: hard checks pass. Soft warnings above are judgement calls."** All 5 hard checks are green (5,216 chars over 1 page; name, email, phone and LinkedIn readable). Keyword coverage is 10.0% of the top 30 terms: covered "trading", "education resources" and "quantitative". The misses are page vocabulary (berkeley, competition, prize pool, participants). Nothing was added.
+
+### What's missing (yours only)
+1. **The decision that you can be in Berkeley Sat-Sun Feb 27-28, 2027**, and whatever classes a cross-country trip around that weekend costs. Unknown until your spring schedule exists.
+2. **The form's actual questions.** They weren't readable. If it asks something not covered above (a quant puzzle, a ranking of interests), answer it yourself or paste it back for a draft.
+3. **A Google account to sign in with**, and the inbox the acceptance email goes to.
+4. **Cash float for airfare**, if you're accepted: transport is reimbursed on terms not yet published.

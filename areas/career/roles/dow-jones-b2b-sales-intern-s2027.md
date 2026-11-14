@@ -2,7 +2,8 @@
 employer: Dow Jones & Company
 role: "Summer 2027 Internship Program – B2B Sales Intern"
 lane: sales
-status: open
+status: closed
+closed_on: 2026-11-14
 term: Summer 2027 (June 7, 2027 – August 13, 2027)
 class_years: "\"Graduating in Dec 2027 – July 2029 (U.S.)\" · \"Completed at least two years of school, working toward a bachelor's degree\""
 eligible: yes
@@ -32,7 +33,7 @@ ats: "pass (2026-11-05) - exit 0, SALES PDF vs live 55863 text; 20.0% coverage"
 reviewed: 2026-11-07
 sourced: 2026-11-05
 applied: ""
-revisit: 2026-11-13
+revisit: ""
 ---
 
 # Dow Jones & Company — Summer 2027 Internship Program – B2B Sales Intern
@@ -123,3 +124,4 @@ The posting fixes the summer: *"You must be available to work full-time, in-offi
 - 2026-11-12 — 13:45 deadline re-verify (Workday CXS JSON, https://dowjones.wd1.myworkdayjobs.com/wday/cxs/dowjones/Dow_Jones_Career/job/NYC---1211-Ave-of-the-Americas/Summer-2027-Internship-Program---B2B-Sales-Intern_Job_Req_55863): HTTP 200, canApply true, 'Posted 10 Days Ago', verbatim 'Application Deadline: November 13, 2026'. Unchanged from the morning read. Closes tomorrow.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-13 21:40 (hunter daily): **closes TODAY (0 days).** Re-read attempt at 21:35 ET: every Workday tenant (Dow Jones wd1, Citi wd5, Blackstone, Broadridge, State Street, Houlihan) returns HTTP 521 with Workday's maintenance page. That's a platform outage, not a closure. The stated close stays 2026-11-13; the last read with the date on it was 11-12 ("Application Deadline: November 13, 2026", CXS 200). If Workday comes back before midnight ET, he can still file req 55863. If it doesn't, the rolling req may stay up past the stated date, but hunter won't call that before it's read. Not applied.
+- 2026-11-14 13:10 ET (hunter daily): CLOSED. The stated close 2026-11-13 has passed. The live Workday list (CXS POST, searchText 'Summer 2027 Internship', total 4) no longer carries 55863 or any B2B Sales Intern req, and the CXS job GET now returns 403. Not submitted. Status open -> closed.

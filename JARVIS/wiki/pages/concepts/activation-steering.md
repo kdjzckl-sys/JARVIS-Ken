@@ -2,8 +2,8 @@
 title: Activation Steering
 type: concept
 created: 2026-08-25
-last_updated: 2026-11-11
-sources: [2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o, 2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents]
+last_updated: 2026-11-14
+sources: [2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o, 2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents, 2026-11-14-agent-mechsuits-mechanistic-subspace-safety-steering-for-mul]
 tags: [alignment, activation-steering, safety, mechanistic-interpretability, runtime-defense]
 status: stub
 ---
@@ -61,6 +61,24 @@ This is the same residual-stream principle as honesty/refusal steering — a lin
 
 See [[agent-drift]] for the named failure-mode taxonomy.
 
+## Agent MechSuits: Multi-Turn CLI Safety Enforcement (arXiv:2606.22673v3)
+
+Fourth source extends activation steering from alignment recovery and agent-trajectory calibration into **proactive safety enforcement** for multi-turn CLI agents.
+
+Agent MechSuits (Mechanistic Subspace Intervention and Steering) detects harmful execution states from **step-level hidden representations** and mitigates unsafe behavior by intervening in a **10-dimensional subspace within a single layer**. This is a more surgical intervention than TACT's projection-based drift correction: 10 dimensions vs. a full residual-stream projection, in one layer rather than a layer-selected sweep.
+
+The key advance over prior mechanistic interpretability work: prior methods operated on single-turn or jailbreak-style QA; Agent MechSuits operates on evolving multi-turn execution trajectories where risk dynamics shift step by step. This required the MAS benchmark — 194 annotated multi-turn CLI trajectories across LLaMA-3.1-8B, Qwen-2.5-7B, and Gemma-2-9B — to train and evaluate the step-level safety probes.
+
+Preliminary evidence for **lookahead risk anticipation**: the probe may detect unsafe future execution states before they produce overt harmful actions.
+
+Position in the activation-steering family:
+- Source 1 (arXiv:2604.08169v3): honesty direction recovery in a static aligned model
+- Source 2 (arXiv:2606.13720v2): refusal direction, DiM vs. INLP methods
+- Source 3 (arXiv:2605.05980v3, TACT): agent drift calibration (overthinking/overacting) in coding agents
+- **Source 4 (arXiv:2606.22673v3, Agent MechSuits): harmful-action prevention in multi-turn CLI agents — safety enforcement, not just alignment recovery**
+
+See [[mas-benchmark]] for the evaluation dataset introduced by this paper.
+
 ## Connections
 
 - [[jarvis]] — model-internal safety layer; relevant to all agent dispatches, especially under adversarial prompts, emergent misalignment, or fine-tuning pressure
@@ -74,3 +92,5 @@ See [[agent-drift]] for the named failure-mode taxonomy.
 - [[containment-verification]] — orthogonal safety layer; framework-boundary formal proof vs. model-internal activation intervention
 - [[iterative-nullspace-projection]] — competing method family to DiM; two intervention variants (nullspace projection, counterfactual flipping)
 - [[concept-absence-encoding]] — geometric finding from the DiM/INLP comparison: absence of a concept ≠ opposite of a concept in activation space
+- [[mas-benchmark]] — evaluation dataset introduced by Agent MechSuits; 194 annotated multi-turn CLI safety trajectories
+- [[2026-11-14-agent-mechsuits-mechanistic-subspace-safety-steering-for-mul]] — fourth source; multi-turn CLI safety enforcement via 10-dimensional subspace intervention

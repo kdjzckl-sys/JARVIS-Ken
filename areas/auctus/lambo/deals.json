@@ -17065,7 +17065,7 @@
       "id": "alliance-community-healthcare",
       "title": "Alliance Community Healthcare",
       "subtitle": "Marilyn Cintron Â· Chief Executive Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -17073,8 +17073,8 @@
       "priority": null,
       "qual": {
         "fit": 42,
-        "intent": 0,
-        "score": 42,
+        "intent": 1,
+        "score": 43,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -17088,9 +17088,9 @@
       "channels": {
         "email": "first.last@alliancech.org"
       },
-      "notes": "CEO has been with org ~30 years Ã¢â‚¬â€ long sales cycle but high follow-through if she buys. UCLA Anderson healthcare-exec trained. No named COO surfaced from public sources. Â· Signal: 19000+ patients / 58000+ visits annually; founded 1963 (60+ years); 30-year CEO tenure Â· src: alliancech.org + NJ DOH FQHC list Â· BMW fit 5 / signal 2 / reach 4 Â· Jersey City, NJ",
+      "notes": "CEO has been with org ~30 years Ã¢â‚¬â€ long sales cycle but high follow-through if she buys. UCLA Anderson healthcare-exec trained. No named COO surfaced from public sources. Â· Signal: 19000+ patients / 58000+ visits annually; founded 1963 (60+ years); 30-year CEO tenure Â· src: alliancech.org + NJ DOH FQHC list Â· BMW fit 5 / signal 2 / reach 4 Â· Jersey City, NJ \n\n11/13: Left voicemail ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-11-14"
     },
     {
       "id": "chemed-health-center",

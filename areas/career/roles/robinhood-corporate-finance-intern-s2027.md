@@ -103,3 +103,4 @@ I founded Auctus Systems & Ops to do exactly that for operators. It builds custo
 
 ## Log
 - 2026-11-13 — sourced (sweep net-new 11-13). Read first-party via the Greenhouse API (HTTP 200, updated_at 2026-11-13T16:14-05:00): title "Corporate Finance Intern (Summer 2027)", New York, "$33 – $33 USD" Zone 1, in office 3+ days a week. Full text has no class-year or degree line; the question list (13 items) has no cover-letter field. Scored 71 and packeted. ATS pass on FINANCE (exit 0). CRM: none. reviewer: NOT RUN (RAM floor), so it isn't queue-eligible until reviewed. It sits behind the cap regardless.
+- 2026-11-14 13:10 ET (hunter daily): sweep flagged MOVED. Greenhouse API HTTP 200, title unchanged 'Corporate Finance Intern (Summer 2027)', updated_at 2026-11-13T16:14:12-05:00; the move is the boards.greenhouse.io host redirect. No change.

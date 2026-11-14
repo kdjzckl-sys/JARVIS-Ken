@@ -31,7 +31,7 @@ ats: "pass (2026-11-08) — hard checks pass (5,704 chars); 40.0% keyword covera
 reviewed: ""
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-11-13
+revisit: 2026-11-16
 ---
 
 # Citi — Markets - Sales and Trading, Summer Analyst, New York City - US, 2027
@@ -192,3 +192,4 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - 2026-11-12 — YAML repair: `score_note` was an unquoted value containing ': ' ('Anticipated Posting Close Date: Nov 13, 2026'), which made the whole frontmatter fail to parse (present in HEAD before this pass). Wrapped the value in single quotes; text unchanged.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-13 21:40 (hunter daily): anticipated close is TODAY. Workday wd5 returns 521 maintenance at 21:35 ET, platform-wide, so it can't be re-read tonight. Still outside the cap (46, class-year miss). Not applied.
+- 2026-11-14 13:10 ET (hunter daily): STILL TAKING APPLICATIONS past its anticipated close. Workday CXS HTTP 200, canApply True, 'Posted 8 Days Ago', body still reads 'Anticipated Posting Close Date: Nov 13, 2026'. Can come down any hour. Eligibility unchanged, verbatim: 'graduating in Fall 2027 or Spring 2028'. Score 46, outside the cap.

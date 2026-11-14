@@ -6,7 +6,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-13 | -1 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | yes | 82 | SALES | pending | no | [dow-jones-b2b-sales-intern-s2027](dow-jones-b2b-sales-intern-s2027.md) |
 | 2026-11-13 | -1 | Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - | no | 46 | S&T | pending | no | [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md) |
 | 2026-11-15 | 1 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
 | 2026-11-15 | 1 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New Y | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [evercore-isi-equity-research-2028](evercore-isi-equity-research-2028.md) |
@@ -89,6 +88,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md)
 - [deutsche-bank-virtual-insight-series](deutsche-bank-virtual-insight-series.md)
 - [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md)
+- [dow-jones-b2b-sales-intern-s2027](dow-jones-b2b-sales-intern-s2027.md)
 - [dv-trading-fo-trading-analyst-intern-s2027](dv-trading-fo-trading-analyst-intern-s2027.md)
 - [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md)
 - [five-rings-link](five-rings-link.md)

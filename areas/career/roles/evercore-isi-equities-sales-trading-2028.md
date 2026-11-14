@@ -34,7 +34,7 @@ reviewed: 2026-10-27
 sourced: 2026-09-08
 applied: ""
 revisit: ""
-last_verified: 2026-11-12
+last_verified: 2026-11-14
 ---
 
 # Evercore ISI — Equities: Sales & Trading Summer Intern Program (2028 cycle)
@@ -452,3 +452,4 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-13 21:40 (hunter daily): re-read first-party on evercore.tal.net opp 3260, HTTP 200, verbatim "Applications open September 9, 2026, and close November 15, 2026". **2 days.** Last safe evening is Sat 11-14. Not applied.
+- 2026-11-14 13:10 ET (hunter daily): re-read first-party on Oleeo (opp 3260, HTTP 200): 'Applications open September 9, 2026, and close November 15, 2026'. 1 day.
