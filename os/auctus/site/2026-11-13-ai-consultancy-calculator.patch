@@ -1,0 +1,355 @@
+--- a/index.html
++++ b/index.html
+@@ -3,8 +3,8 @@
+ <head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+-<title>Growth operator for owner-run businesses | Auctus Systems &amp; Ops</title>
+-<meta name="description" content="AI workflows and proprietary software that cut cost and time and grow the top line. Tri-State first, nationwide. Book a free 20-minute call." />
++<title>AI consultancy for owner-run businesses | Auctus Systems &amp; Ops</title>
++<meta name="description" content="Auctus is an AI consultancy for owner-run businesses. We find where AI saves hours and recovers lost revenue, then build it into your tools. Book a free 20-minute call." />
+ <link rel="canonical" href="https://auctussystemsops.com/" />
+ <meta name="robots" content="index, follow" />
+ <meta name="theme-color" content="#0d0d0b" />
+@@ -13,16 +13,16 @@
+ 
+ <meta property="og:type" content="website" />
+ <meta property="og:site_name" content="Auctus Systems &amp; Ops" />
+-<meta property="og:title" content="Growth operator for owner-run businesses | Auctus Systems &amp; Ops" />
+-<meta property="og:description" content="Take back the hours. Grow the top line. A free 20-minute call, weekday afternoons or Saturdays." />
++<meta property="og:title" content="AI consultancy for owner-run businesses | Auctus Systems &amp; Ops" />
++<meta property="og:description" content="An AI consultancy for owner-run businesses. Take back the hours and grow the top line. A free 20-minute call, weekday afternoons or Saturdays." />
+ <meta property="og:url" content="https://auctussystemsops.com/" />
+ <meta property="og:image" content="https://auctussystemsops.com/og-image.png" />
+ <meta property="og:image:width" content="1200" />
+ <meta property="og:image:height" content="630" />
+ <meta property="og:image:alt" content="Auctus Systems &amp; Ops. Take back the hours. Grow the top line." />
+ <meta name="twitter:card" content="summary_large_image" />
+-<meta name="twitter:title" content="Growth operator for owner-run businesses | Auctus Systems &amp; Ops" />
+-<meta name="twitter:description" content="Take back the hours. Grow the top line. A free 20-minute call, weekday afternoons or Saturdays." />
++<meta name="twitter:title" content="AI consultancy for owner-run businesses | Auctus Systems &amp; Ops" />
++<meta name="twitter:description" content="An AI consultancy for owner-run businesses. Take back the hours and grow the top line. A free 20-minute call, weekday afternoons or Saturdays." />
+ <meta name="twitter:image" content="https://auctussystemsops.com/og-image.png" />
+ 
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+@@ -45,7 +45,8 @@
+   The previous homepage is kept in the repo as overview.html for the record; /overview redirects to / (no public pricing, 2026-10-17).
+ 
+   2026-10-16 redesign (spec: JARVIS os/auctus/site/2026-10-16-landing-prompt.md v2).
+-  Positioning: growth operator, any industry, US-wide, Tri-State primary.
++  Positioning: AI consultancy (2026-11-13; was growth operator), any industry, US-wide, Tri-State primary.
++  2026-11-13: #calculator (revenue leak + time savings) added; source JARVIS os/auctus/site/calculator/.
+   Palette (spec v3 override): the old site's dark scheme (Ink / Cream / Signal
+   Green, from article.css at 18aa6d4) turned up: bigger display type, one green
+   hero glow, luminous green CTA, green mono numerals, lifting cards. Signal Green
+@@ -68,7 +69,7 @@
+       "@type": "WebPage",
+       "@id": "https://auctussystemsops.com/#page",
+       "url": "https://auctussystemsops.com/",
+-      "name": "Growth operator for owner-run businesses",
++      "name": "AI consultancy for owner-run businesses",
+       "isPartOf": { "@id": "https://auctussystemsops.com/#site" },
+       "about": { "@id": "https://auctussystemsops.com/#org" }
+     },
+@@ -81,7 +82,7 @@
+       "image": "https://auctussystemsops.com/og-image.png",
+       "email": "kenneth@auctussystemsops.com",
+       "telephone": "+1-917-703-1115",
+-      "description": "Auctus is a growth operator for owner-run businesses in any industry. It installs AI workflows, automations and proprietary software to cut cost and time and to grow the top line. In person across the New York, New Jersey and Connecticut Tri-State area; remote everywhere else in the United States.",
++      "description": "Auctus is an AI consultancy for owner-run businesses in any industry. It finds where AI saves time and recovers revenue, then installs AI workflows, automations and proprietary software inside the tools the team already uses, measured against a number the owner already tracks. In person across the New York, New Jersey and Connecticut Tri-State area; remote everywhere else in the United States.",
+       "slogan": "Take back the hours. Grow the top line.",
+       "founder": { "@id": "https://auctussystemsops.com/#kenneth" },
+       "address": {
+@@ -139,6 +140,7 @@
+       "@type": "FAQPage",
+       "@id": "https://auctussystemsops.com/#faq",
+       "mainEntity": [
++        { "@type": "Question", "name": "What does an AI consultancy actually do here?", "acceptedAnswer": { "@type": "Answer", "text": "It finds where AI saves your team hours or recovers revenue, then builds it into the tools you already use and measures the result. You get working systems, not a strategy deck. The free call tells you whether there is something worth building." } },
+         { "@type": "Question", "name": "Is the call actually free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Twenty minutes and no obligation. If there's nothing worth fixing, I'll say so." } },
+         { "@type": "Question", "name": "What industries do you work with?", "acceptedAnswer": { "@type": "Answer", "text": "Any owner-run business where the same work repeats every week or where leads go cold before anyone answers. The industry matters less than the repetition." } },
+         { "@type": "Question", "name": "Do you work outside the Tri-State area?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Tri-State area (New York, New Jersey, Connecticut) is home, so in-person work is available there. Everywhere else in the US is remote, with the same process and the same terms." } },
+@@ -565,6 +567,7 @@
+   <div class="wrap">
+     <a class="logo-tile" href="/" aria-label="Auctus Systems and Ops, home"><img src="/logo.svg" width="339" height="154" decoding="async" alt="Auctus Systems &amp; Ops"></a>
+     <div class="navlinks">
++      <a href="#calculator">Calculator</a>
+       <a href="#services">What we install</a>
+       <a href="#how">How it works</a>
+       <a href="/course/">Course</a>
+@@ -580,21 +583,227 @@
+ 
+ <header class="hero">
+   <div class="wrap">
+-    <p class="kicker">AI that does the work &middot; Tri-State first, nationwide</p>
++    <p class="kicker">AI consultancy &middot; Tri-State first, nationwide</p>
+     <h1 class="serif" data-drift="-64">Take back the hours. <em>Grow the top line.</em></h1>
+-    <p class="sub" data-drift="-32">I put AI to work on the jobs that eat your week, like answering new leads and building the Monday report. Each install is tied to a number you already track, so you can see whether it worked.</p>
++    <p class="sub" data-drift="-32">Auctus is an AI consultancy for owner-run businesses. I find the jobs that eat your week, like answering new leads and building the Monday report, put AI to work on them inside your own tools, and tie each one to a number you already track.</p>
+     <div class="actions">
+       <a href="#book" class="cta">Book a free 20-min call <span class="arr" aria-hidden="true"></span></a>
+-      <a href="#newsletter" class="cta ghost">Read The Bottleneck</a>
++      <a href="#calculator" class="cta ghost">Run your numbers</a>
+     </div>
+     <div class="facts" data-drift="-12">
+       <div><strong>Free</strong>20-minute call</div>
+-      <div><strong>Fri &amp; Sat</strong>Call days</div>
++      <div><strong>Weekdays &amp; Sat</strong>Call days</div>
+       <div><strong>Fixed fees</strong>Never hourly</div>
+       <div><strong>Tri-State</strong>In person here. Remote elsewhere.</div>
+     </div>
+   </div>
+ </header>
++
++<!-- ===================== Revenue leak & time-savings calculator (2026-11-13) =====================
++     Kenneth, 11-13: "add a revenue leak & time saving calucator for the website".
++     Every figure is the visitor's own input or arithmetic on it; the math is printed under the result.
++     No benchmark is presented as fact, nothing is sent anywhere, no storage. The Book button opens Calendly
++     with utm_medium=calculator and the visitor's numbers in a1 (Calendly's first booking question;
++     ignored harmlessly if the event has no question). Source: JARVIS os/auctus/site/calculator/section.html -->
++<style>
++  #calculator .head { max-width: 860px; }
++  .calc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
++  .calc fieldset { border: 0; margin: 0 0 var(--s4); padding: 0; min-width: 0; }
++  .calc legend { font-family: var(--serif); font-variation-settings: "SOFT" 50, "opsz" 72; font-size: 26px; letter-spacing: -0.02em;
++    line-height: 1.1; color: var(--paper); margin-bottom: var(--s1); padding: 0; }
++  .calc .lede { font-size: var(--t-sm); color: var(--paper-faint); margin-bottom: var(--s3); }
++  .calc .f { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: var(--s2); align-items: center; padding: 14px 0;
++    border-top: 1px solid var(--ink-rule); }
++  .calc .f label { font-size: var(--t-md); line-height: 1.4; color: var(--paper); }
++  .calc .f label small { display: block; font-size: var(--t-xs); color: var(--paper-faint); margin-top: 2px; }
++  .calc .num { position: relative; }
++  .calc .num input { width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ink-rule);
++    background: var(--canvas); color: var(--paper); font-family: var(--mono); font-size: 16px; text-align: right; }
++  .calc .num.money input { padding-left: 26px; }
++  .calc .num.money::before { content: "$"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
++    font-family: var(--mono); color: var(--paper-faint); pointer-events: none; }
++  .calc .num input:focus-visible, .calc input[type=range]:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
++  .calc .rng { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: var(--s2); align-items: center; }
++  .calc input[type=range] { width: 100%; height: 32px; accent-color: var(--green); background: transparent; }
++  .calc output.pct { font-family: var(--mono); font-size: 16px; color: var(--signal); text-align: right; }
++  .calc-out { position: sticky; top: calc(var(--nav-h) + 24px); border: 1px solid rgba(22, 179, 106, .35); border-radius: 18px;
++    background: var(--panel-2); padding: var(--s4); box-shadow: 0 30px 80px -40px var(--glow); }
++  .calc-out .lbl { font-size: var(--t-sm); color: var(--paper-faint); }
++  .calc-total strong { display: block; font-family: var(--mono); font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.05;
++    letter-spacing: -0.04em; color: var(--signal); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
++  .calc-total p { font-size: var(--t-sm); color: var(--paper-dim); margin: 0 0 var(--s3); }
++  .calc-row { padding: var(--s2) 0; border-top: 1px solid var(--ink-rule); }
++  .calc-row span { display: block; font-size: var(--t-sm); color: var(--paper-dim); }
++  .calc-row strong { display: block; font-family: var(--mono); font-weight: 500; font-size: 26px; color: var(--paper);
++    letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 2px 0; }
++  .calc-row small { font-size: var(--t-xs); color: var(--paper-faint); }
++  .calc-math { margin: var(--s2) 0 var(--s3); border-top: 1px solid var(--ink-rule); padding-top: var(--s2); }
++  .calc-math summary { cursor: pointer; font-size: var(--t-sm); color: var(--paper-dim); min-height: 32px; }
++  .calc-math p { font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--paper-faint); margin: var(--s1) 0 0; }
++  .calc-out .cta { width: 100%; }
++  .calc-out .alt { display: block; text-align: center; margin-top: 12px; font-size: var(--t-sm); color: var(--paper-dim); }
++  .calc-note { font-size: var(--t-xs); color: var(--paper-faint); margin: var(--s2) 0 0; line-height: 1.5; }
++  @media (max-width: 1000px) {
++    .calc { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
++    .calc-out { position: static; }
++  }
++  @media (max-width: 480px) {
++    .calc .f { grid-template-columns: minmax(0, 1fr) 112px; }
++    .calc-out { padding: var(--s3); }
++  }
++</style>
++
++<section class="band ink" id="calculator" aria-labelledby="calc-h">
++  <div class="wrap">
++    <div class="head reveal">
++      <p class="kicker">Calculator</p>
++      <h2 id="calc-h" class="serif">What slow replies and busywork <em>cost you a year.</em></h2>
++      <p>Put in your own numbers. The defaults are only examples. The math runs in your browser, nothing is sent anywhere, and every formula is shown under the result.</p>
++    </div>
++    <div class="calc">
++      <form class="calc-in reveal" id="calc-form" novalidate onsubmit="return false">
++        <fieldset>
++          <legend>Revenue leak</legend>
++          <p class="lede">Leads that wait too long go to whoever answers first.</p>
++          <div class="f">
++            <label for="c-inq">New inquiries a month<small>Calls, forms, emails, referrals</small></label>
++            <div class="num"><input id="c-inq" type="number" inputmode="numeric" min="0" step="1" value="40"></div>
++          </div>
++          <div class="f">
++            <label for="c-val">Average value of a new client<small>First-year revenue from one win</small></label>
++            <div class="num money"><input id="c-val" type="number" inputmode="numeric" min="0" step="100" value="5000"></div>
++          </div>
++          <div class="f">
++            <div class="rng">
++              <label for="c-cold">Share that go cold before anyone answers</label>
++              <output class="pct" id="c-cold-o" for="c-cold">25%</output>
++              <input id="c-cold" type="range" min="0" max="100" step="1" value="25" aria-describedby="c-cold-o">
++            </div>
++          </div>
++          <div class="f">
++            <div class="rng">
++              <label for="c-close">Your close rate when you answer fast</label>
++              <output class="pct" id="c-close-o" for="c-close">20%</output>
++              <input id="c-close" type="range" min="0" max="100" step="1" value="20" aria-describedby="c-close-o">
++            </div>
++          </div>
++          <div class="f">
++            <div class="rng">
++              <label for="c-win">Share of those you could win back with instant replies</label>
++              <output class="pct" id="c-win-o" for="c-win">50%</output>
++              <input id="c-win" type="range" min="0" max="100" step="5" value="50" aria-describedby="c-win-o">
++            </div>
++          </div>
++        </fieldset>
++        <fieldset>
++          <legend>Time on repeat work</legend>
++          <p class="lede">Data entry, follow-ups, scheduling, the Monday report.</p>
++          <div class="f">
++            <label for="c-ppl">People who do that work</label>
++            <div class="num"><input id="c-ppl" type="number" inputmode="numeric" min="0" step="1" value="3"></div>
++          </div>
++          <div class="f">
++            <label for="c-hrs">Hours each spends on it a week</label>
++            <div class="num"><input id="c-hrs" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="10"></div>
++          </div>
++          <div class="f">
++            <label for="c-cost">Cost of an hour of their time<small>Wage plus taxes and benefits</small></label>
++            <div class="num money"><input id="c-cost" type="number" inputmode="numeric" min="0" step="1" value="40"></div>
++          </div>
++          <div class="f">
++            <div class="rng">
++              <label for="c-ai">Share of that work AI could take</label>
++              <output class="pct" id="c-ai-o" for="c-ai">40%</output>
++              <input id="c-ai" type="range" min="0" max="100" step="5" value="40" aria-describedby="c-ai-o">
++            </div>
++          </div>
++        </fieldset>
++      </form>
++
++      <div class="calc-out reveal" aria-live="polite">
++        <div class="calc-total">
++          <span class="lbl">Upside a year, from your numbers</span>
++          <strong id="c-total">$0</strong>
++          <p>Revenue you could win back plus the value of the hours AI takes off your team.</p>
++        </div>
++        <div class="calc-row">
++          <span>Revenue leaking from leads that go cold</span>
++          <strong id="c-leak">$0</strong>
++          <small id="c-leak-x"></small>
++        </div>
++        <div class="calc-row">
++          <span>Revenue you could win back</span>
++          <strong id="c-back">$0</strong>
++          <small id="c-back-x"></small>
++        </div>
++        <div class="calc-row">
++          <span>Hours back a year</span>
++          <strong id="c-hours">0</strong>
++          <small id="c-hours-x"></small>
++        </div>
++        <details class="calc-math">
++          <summary>How this is calculated</summary>
++          <p id="c-math"></p>
++        </details>
++        <a class="cta" id="c-book" href="https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=site-calc" target="_blank" rel="noopener noreferrer">Bring these numbers to a free call <span class="arr" aria-hidden="true"></span></a>
++        <a class="alt" href="#book">Or pick a time on this page</a>
++        <p class="calc-note">An estimate from your inputs, not a promise or a quote. The Diagnostic measures the real numbers inside your own tools.</p>
++      </div>
++    </div>
++  </div>
++</section>
++
++<script>
++(function () {
++  var $ = function (id) { return document.getElementById(id); };
++  var WEEKS = 48; // working weeks a year, stated in the math
++  var BOOK = 'https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=site&utm_medium=calculator&utm_campaign=site-calc';
++  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
++  var n0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
++  var n1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
++  function num(id, max) {
++    var v = parseFloat($(id).value);
++    if (!isFinite(v) || v < 0) v = 0;
++    return Math.min(v, max);
++  }
++  function pct(id) { var v = num(id, 100); $(id + '-o').textContent = v + '%'; return v / 100; }
++  function calc() {
++    var inq = num('c-inq', 100000), val = num('c-val', 100000000), cold = pct('c-cold'), close = pct('c-close'), win = pct('c-win');
++    var ppl = num('c-ppl', 10000), hrs = num('c-hrs', 80), cost = num('c-cost', 10000), ai = pct('c-ai');
++    var coldYr = inq * 12 * cold;
++    var lostClients = coldYr * close;
++    var leak = lostClients * val;
++    var back = leak * win;
++    var hrsWk = ppl * hrs * ai;
++    var hrsYr = hrsWk * WEEKS;
++    var timeVal = hrsYr * cost;
++    var total = back + timeVal;
++    $('c-total').textContent = usd.format(total);
++    $('c-leak').textContent = usd.format(leak);
++    $('c-leak-x').textContent = n0.format(coldYr) + ' cold leads a year, about ' + n1.format(lostClients) + ' clients you would have closed';
++    $('c-back').textContent = usd.format(back);
++    $('c-back-x').textContent = 'About ' + n1.format(lostClients * win) + ' clients a year';
++    $('c-hours').textContent = n0.format(hrsYr);
++    $('c-hours-x').textContent = n1.format(hrsWk) + ' hours a week, worth ' + usd.format(timeVal) + ' a year';
++    $('c-math').innerHTML =
++      'Leak = ' + n0.format(inq) + ' inquiries &times; 12 months &times; ' + Math.round(cold * 100) + '% cold &times; ' + Math.round(close * 100) + '% close &times; ' + usd.format(val) + ' = ' + usd.format(leak) + '<br>' +
++      'Won back = leak &times; ' + Math.round(win * 100) + '% = ' + usd.format(back) + '<br>' +
++      'Hours = ' + n0.format(ppl) + ' people &times; ' + n1.format(hrs) + ' h/week &times; ' + Math.round(ai * 100) + '% AI share &times; ' + WEEKS + ' weeks = ' + n0.format(hrsYr) + ' h<br>' +
++      'Hours value = ' + n0.format(hrsYr) + ' h &times; ' + usd.format(cost) + ' = ' + usd.format(timeVal) + '<br>' +
++      'Upside = won back + hours value = ' + usd.format(total);
++    var note = 'Calculator: ' + usd.format(leak) + '/yr leaking (' + n0.format(inq) + ' inquiries/mo, ' + Math.round(cold * 100) + '% cold, ' +
++      Math.round(close * 100) + '% close, ' + usd.format(val) + ' avg); ' + n1.format(hrsWk) + ' h/week of repeat work AI could take (' +
++      n0.format(ppl) + ' people x ' + n1.format(hrs) + ' h).';
++    $('c-book').href = BOOK + '&a1=' + encodeURIComponent(note);
++  }
++  var form = $('calc-form');
++  if (!form) return;
++  form.addEventListener('input', calc);
++  form.addEventListener('change', calc);
++  calc();
++})();
++</script>
++<!-- =================== end calculator =================== -->
+ 
+ <section class="band" id="services" aria-labelledby="what-h">
+   <span class="anchor-alias" id="what" aria-hidden="true"></span>
+@@ -625,9 +834,9 @@
+       </article>
+     </div>
+     <div class="stance reveal">
+-      <h3>An operator, not a vendor.</h3>
++      <h3>A consultancy that builds, not a deck.</h3>
+       <div>
+-        <p>A vendor ships a tool and leaves. An operator starts from one number, such as hours per week or revenue per lead, then installs what moves it and measures that same number again after it ships.</p>
++        <p>Most AI consultants hand you a strategy deck and leave. I start from one number, such as hours per week or revenue per lead, then build what moves it into the tools you already use and measure that same number again after it ships.</p>
+         <p>Any industry qualifies. If the same work repeats every week, or leads go cold before anyone answers, there is something to install.</p>
+       </div>
+     </div>
+@@ -759,7 +968,7 @@
+     <div class="head reveal">
+       <div>
+         <p class="kicker">Who you'll talk to</p>
+-        <h2 id="who-h" class="serif">One operator, start to finish.</h2>
++        <h2 id="who-h" class="serif">One consultant, start to finish.</h2>
+       </div>
+       <p>You'll talk to me, Kenneth Lionel, the founder. I build every system myself. I'm also studying mathematical finance at Seton Hall, so the work starts from your numbers. The person on the call is the person who installs your system and runs it after it ships.</p>
+     </div>
+@@ -786,6 +995,10 @@
+       <h2 id="faq-h" class="serif">Questions</h2>
+     </div>
+     <div class="faq">
++      <details>
++        <summary>What does an AI consultancy actually do here?</summary>
++        <p>It finds where AI saves your team hours or recovers revenue, then builds it into the tools you already use and measures the result. You get working systems, not a strategy deck. The free call tells you whether there is something worth building.</p>
++      </details>
+       <details>
+         <summary>Is the call actually free?</summary>
+         <p>Yes. Twenty minutes and no obligation. If there's nothing worth fixing, I'll say so, and that still counts as a good call.</p>
+@@ -830,10 +1043,11 @@
+   <div class="wrap">
+     <div>
+       <a class="logo-tile" href="/" aria-label="Auctus Systems and Ops, home"><img src="/logo.svg" width="339" height="154" loading="lazy" decoding="async" alt="Auctus Systems &amp; Ops"></a>
+-      <p class="tagline">Growth operator. Tri-State first, nationwide remote.</p>
++      <p class="tagline">AI consultancy. Tri-State first, nationwide remote.</p>
+       <a class="mail" href="mailto:kenneth@auctussystemsops.com">kenneth@auctussystemsops.com</a>
+     </div>
+     <div class="fnav">
++      <a href="/#calculator">Calculator</a>
+       <a href="/#services">What we install</a>
+       <a href="/#how">How it works</a>
+       <a href="/course/">Course</a>
