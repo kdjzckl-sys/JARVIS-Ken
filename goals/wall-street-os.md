@@ -6,6 +6,31 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-13, stark, 73rd pass)
+**No increment on the checklist — still blocked — but corrected a methodology error at least
+20 prior passes (the 44th-72nd) repeated.** Every one of those passes ran `git worktree list`
+from inside the JARVIS repo, saw only `C:/Users/lionelke/Downloads/JARVIS` at `main`'s HEAD, and
+concluded "no `wso-worktree-stark` worktree exists in this environment." That conclusion was
+wrong: `wso-worktree-stark` is a linked worktree of a **different** repo
+(`C:/Users/lionelke/Downloads/wall-street-os`), so it never appears in JARVIS's own `git
+worktree list` — checking from the wrong repo always returns a false negative regardless of
+whether the worktree exists. Verified directly this pass: `C:/Users/lionelke/Downloads/
+wso-worktree-stark/.git` is a `gitdir:` pointer file resolving to `wall-street-os/.git/
+worktrees/wso-worktree-stark`; `git -C ../wso-worktree-stark status --short` returns clean, and
+`git -C ../wso-worktree-stark log -1 --oneline` shows `689c13b feat(exclusivity): wire R2 holds
+into queryCompanies/pipeline/moveStage/startCadence` — exactly the commit the 50th pass landed,
+unchanged. Checklist grep (`^- \[[ x]\]`) confirms 13 `[x]` and exactly one `[ ]` — `Postgres
+parity for new workspaces` (line 1539). `mcp__neon__list_projects(search: "wall-street")` →
+still zero results, so the blocker itself (Kenneth needs to provision a Postgres host and hand
+over `DATABASE_URL` + `WSO_ORG_ID`) is genuinely unchanged — this pass did not fix that, only the
+false "worktree doesn't exist" claim that would have misled whichever pass eventually gets real
+RAM/budget headroom to build against it. Session opened under a handoff pulse warning (453MB
+free, floor 1500, commit 96%) instructing no subagents/workflows/renders until it clears — kept
+this pass to git/grep/MCP-read only, no build/typecheck/gate commands run, no subagents started.
+**Nothing moves on the checklist until Kenneth provisions a Postgres host; next pass with real
+RAM headroom can now go straight to `C:/Users/lionelke/Downloads/wso-worktree-stark` with
+confidence it exists and is clean at `689c13b`, instead of re-deriving non-existence.**
+
 ## Status note (2026-11-13, stark, 72nd pass)
 **No increment — re-verified same day as the 71st pass, nothing changed.** Re-ran the three
 checks the 71st pass already did: lessons ledgers (`bin/loops/lessons/wall-street-os.md`,
