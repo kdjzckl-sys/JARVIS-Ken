@@ -8393,5 +8393,2351 @@
   "status": "blocked",
   "note": "HTTP 403",
   "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "castleoak-securities-lp": {
+  "site": "https://www.castleoaklp.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "brean-capital-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "wallachbeth-capital-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "alexander-capital-lp": {
+  "site": "https://files.brokercheck.finra.org",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "brighton-securities-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "truarc-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "behrman-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "brightstar-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "one-rock-capital-partners": {
+  "site": "https://www.onerock.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "park-madison-partners-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "liontree-advisors-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "midocean-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sentinel-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "swander-pace-capital": {
+  "site": "https://spcap.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "cortec-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "harvest-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "court-square-capital-partners": {
+  "site": "https://www.vcaonline.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "vestar-capital-partners": {
+  "site": "https://www.vestarcapital.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ardea-partners-lp": {
+  "site": "https://www.ardeapartners.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "young-partners-llc": {
+  "site": "https://www.youngandpartners.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "finpro-inc-dba-finpro-capital-advisors": {
+  "site": "https://www.finpro.us",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "xtellus-capital-partners-inc": {
+  "site": "https://xtelluscapital.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rose-co-capital-advisors-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "merger-acquisition-services-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jett-capital-advisors-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "corinthian-partners-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "pickwick-capital-partners-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "westwood-capital-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "american-capital-partners-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "trilantic-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "partners-realty-group": {
+  "site": "https://njhomepartners.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rise-real-estate": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jersey-property-group-realty": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "raritan-bay-realty": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "meyer-real-estate-agency-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "nelson-realtors": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bogota-savings-bank-bogota-financial-corp": {
+  "site": "https://njbiz.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "esquire-financial-holdings-inc-esquire-bank-na": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "onepoint-bfg-wealth-partners-fka-bleakley-financial-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bcb-bancorp-inc-bcb-community-bank": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "marshall-sterling-insurance": {
+  "site": "https://marshallsterling.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hanover-bancorp-inc-hanover-bank": {
+  "site": "https://hanoverbank.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": [
+    [
+     "09:00",
+     "13:00"
+    ]
+   ],
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://hanoverbank.com/find-a-branch/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sterlingrisk-insurance": {
+  "site": "https://www.insurancejournal.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "summit-financial-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lawley": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ponce-financial-group-inc-ponce-bank": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "americu-credit-union": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "otterstedt-insurance-agency": {
+  "site": "https://www.otterstedt.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "carver-federal-savings-bank-carver-bancorp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-bank-of-greene-county-greene-county-bancorp": {
+  "site": "https://www.thebankofgreenecounty.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "sat": [
+    [
+     "08:30",
+     "13:00"
+    ]
+   ],
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.bankofgreene.com/locations/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "unity-bank-unity-bancorp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "fleetwood-realty": {
+  "site": "https://fleetwoodrealty.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "double-c-realty": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "shaw-properties": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dalling-dalling-real-estate-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jane-mosello-real-estate": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "john-j-lease-realtors-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "joncar-realty-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "artisan-realty-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kfortuna-all-aspects-realty": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "berardi-realty": {
+  "site": "https://berardirealty.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "first-flag-realty-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mcniff-real-estate-ltd": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "amodio-real-estate-and-properties-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "connie-francisco-real-estate-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "impact-real-estate-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "harlem-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "j-m-realty-services-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "cobble-hill-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "choice-new-york-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kaled-management-corporation": {
+  "site": "https://kaled.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ra-cohen-associates-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sunrise-real-estate-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "gumley-haft": {
+  "site": "https://gumleyhaft.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "matthew-adam-properties": {
+  "site": "https://matthewadam.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "blue-owl-management-llc": {
+  "site": "https://blueowlglobal.com",
+  "status": "blocked",
+  "note": "HTTP 429",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dawning-real-estate-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dome-property-management-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hertz-herson-cpa-llp": {
+  "site": "https://hertzherson.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lutz-selig-zeronda-cpas-llp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "wei-wei-co-llp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "baratz-associates": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "wojeski-company-cpas-pc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hfco-haefele-flanagan-co-pc": {
+  "site": "https://www.accountingtoday.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "firley-moran-freer-eassa-cpa-pc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rbsm-llp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dimarco-abiusi-pascarella-cpas-pc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "peretz-resnick-mitgang-marcus-llp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "curchin-group-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kvlsm-llp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rand-feuer-klein-rfk-insurance": {
+  "site": "https://www.rfkinsurance.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "allan-m-block-agency-inc-allan-block-insurance": {
+  "site": "https://ambins.com first-party",
+  "status": "error",
+  "note": "URL can't contain control characters. 'ambins.com first-party' (found at least ' ')",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bogle-agency-insurance": {
+  "site": "https://bogleagency.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "oliver-le-soden-agency-corp": {
+  "site": "https://dashboard.idealtraits.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jwi-group-inc-fka-joseph-wasiczko-agency": {
+  "site": "https://www.jwigroup.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "benson-thomson-agency-inc": {
+  "site": "https://bensonthomson.com (first initial + last)",
+  "status": "error",
+  "note": "URL can't contain control characters. 'bensonthomson.com (first initial + last)' (found at least ' ')",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "merwin-paolazzi-insurance-agency": {
+  "site": "https://merwinpaolazzi.com)",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "eidman-agency-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mauser-tobin-co-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "john-c-conklin-agency-conklin-kraft": {
+  "site": "https://conklinandkraft.com)",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "generazio-associates-inc": {
+  "site": "https://generazio.com published)",
+  "status": "error",
+  "note": "URL can't contain control characters. 'generazio.com published)' (found at least ' ')",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "gonzalez-company-insurance-agency": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "edward-r-defeo-agency-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-commercial-agency-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-coyle-group-of-new-york-inc": {
+  "site": "https://thecoylegroup.com first-party (generic); dm pattern unknown",
+  "status": "error",
+  "note": "URL can't contain control characters. 'thecoylegroup.com first-party (generic); dm pattern unknown' (found at least ' ')",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "puharic-and-associates-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "newbrook-insurance-agency": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lafontaine-budd-inc": {
+  "site": "https://lfbinc.com)",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "carlstan-insurance-agency": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "robert-lloyd-coutts-sons": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-town-agency-inc": {
+  "site": "https://thetownagency.com (generic)",
+  "status": "error",
+  "note": "URL can't contain control characters. 'thetownagency.com (generic)' (found at least ' ')",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mill-point-capital": {
+  "site": "https://www.millpoint.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sagewind-capital": {
+  "site": "https://www.executivebiz.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "centre-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "madison-river-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "everside-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "coalesce-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "avance-investment-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "grant-avenue-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "greylion-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "regal-healthcare-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "achieve-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "zmc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "stella-point-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "staple-street-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "long-ridge-equity-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "statewide-abstract-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "abstracts-incorporated": {
+  "site": "https://www.nyslta.org",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "core-title-services-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "landstar-title-agency-inc": {
+  "site": "https://www.nyslta.org",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-mortgage-place-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "spano-abstract-service-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "benchmark-title-agency-llc": {
+  "site": "https://www.benchmarkta.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "frontier-abstract-research-services": {
+  "site": "https://www.frontierabstract.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "arlington-financial": {
+  "site": "https://www.arlingtonfinancial.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "maple-tree-funding": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "aamtrust-mortgage": {
+  "site": "https://www.nyamb.org",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "americana-mortgage-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "regal-title-agency": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dml-mortgage-enterprises-inc": {
+  "site": "https://www.dmlmortgage.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "par-east-mortgage-co-inc": {
+  "site": "https://www.pareast.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dominus-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lonetree-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "astara-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bridge-growth-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dunes-point-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "topspin-consumer-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "new-state-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "radial-equity-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ccmp-growth-advisors": {
+  "site": "https://www.ccmpgrowth.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kain-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "otro-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "two-roads-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "westrock-insurance-agency": {
+  "site": "https://www.westrockinsurance.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "waldorf-risk-solutions": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "blue-lion-insurance-advisors-llc": {
+  "site": "https://blinsuranceadvisors.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "insurox-group-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dc-ranieri-insurance-agency": {
+  "site": "https://www.dcranieri.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "strategic-insurance-partners-sip": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "integrated-coverage-group": {
+  "site": "https://www.linxnetworking.org",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "stira-pharmaceuticals-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "acuitive-technologies-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "orbit-international-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "edible-garden-ag-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "stripes-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "aec-advisors": {
+  "site": "https://aecadvisors.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "berkshire-global-advisors": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "republic-capital-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mts-health-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "consonance-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "opengate-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-beekman-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "broad-sky-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sciens-water": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ascend-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "presti-naegele-accounting-advisory-services": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "eos-accountants-llp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "schultheis-panettieri-llp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bkc-cpas-pc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ursb-bancorp-inc-united-roosevelt-savings-bank": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rhinebeck-bancorp-inc-rhinebeck-bank": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "coastline-wealth-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "garden-savings-federal-credit-union": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "simon-quick-advisors-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "first-new-york-federal-credit-union": {
+  "site": "https://firstnewyork.org",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "seneca-bancorp-inc-seneca-savings-bank-na": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "prelude-growth-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "fasten-halberstam-llp": {
+  "site": "https://fhllp.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "watsonrice-llp": {
+  "site": "https://watsonrice.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mspc-certified-public-accountants-and-advisors-pc": {
+  "site": "https://mspc.cpa",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ddk-company-llp": {
+  "site": "https://ddkcpas.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mayer-rispler-co-pc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rogoff-company-pc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "desantis-kiefer-shall-sarcone-llp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rln-us-llp": {
+  "site": "https://www.accountingtoday.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lanzo-plumbing-sewer-llc": {
+  "site": "https://lanzoplumbingandsewer.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "gladiator-services-llc-fka-jd-hodges-plumbing-mechanical": {
+  "site": "https://www.gladiatorservicestoday.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "tue": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "wed": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "thu": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "fri": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "sat": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "sun": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ]
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://www.gladiatorservicestoday.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "maccabi-plumbing-heating": {
+  "site": "https://maccabiplumbing.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "tue": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "wed": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "thu": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "fri": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "sat": null,
+   "sun": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ]
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://maccabiplumbing.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "alexander-plumbing-heating-air-conditioning-co-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "h-hofmeister-co-inc-plumbing-heating-ac-sewer": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rupcoe-plumbing-heating-air-conditioning": {
+  "site": "https://www.rupcoeplumbing.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "tue": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "wed": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "thu": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "fri": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "sat": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "sun": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ]
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://www.rupcoeplumbing.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dawson-mechanical-contracting-llc": {
+  "site": "https://dawsonmechanical.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bobby-van-plumbing-heating-cooling": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "allure-plumbing-and-heating-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jeffrey-burke-plumbing-heating-llc": {
+  "site": "https://jeffburkeplumbing.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "tue": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "wed": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "thu": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "fri": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "sat": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "sun": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ]
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://jeffburkeplumbing.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "houdini-plumbing-service-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "force-plumbing-heating-llc": {
+  "site": "https://www.forceplumbingandheating.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "tue": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "wed": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "thu": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "fri": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "sat": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ],
+   "sun": [
+    [
+     "00:00",
+     "23:59"
+    ]
+   ]
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://www.forceplumbingandheating.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "flood-watch-plumbing": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "william-travisano-plumbing-and-heating-llc": {
+  "site": "https://wtplumbingheating.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "sat": [
+    [
+     "08:00",
+     "13:00"
+    ]
+   ],
+   "sun": []
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://wtplumbingheating.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "curcio-plumbing-heating": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "pipe-fitters-plumbing-heating-cooling-llc": {
+  "site": "https://pipefittersplumbing.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "07:00",
+     "16:00"
+    ]
+   ],
+   "tue": [
+    [
+     "07:00",
+     "16:00"
+    ]
+   ],
+   "wed": [
+    [
+     "07:00",
+     "16:00"
+    ]
+   ],
+   "thu": [
+    [
+     "07:00",
+     "16:00"
+    ]
+   ],
+   "fri": [
+    [
+     "07:00",
+     "16:00"
+    ]
+   ],
+   "sat": [
+    [
+     "07:00",
+     "14:00"
+    ]
+   ],
+   "sun": []
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.pipefittersplumbing.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "continental-plumbers-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "master-group-hvac-master-group-heating-cooling-plumbing": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tm-adams-inc": {
+  "site": "https://tmadams.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "above-and-beyond-plumbing-and-heating-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "margo-plumbing-heating-cooling-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rylee-home-services": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "regional-plumbing-and-heating-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "avatar-securities-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "t3-trading-group-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "samuel-a-ramirez-company-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rosenblatt-securities-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "seaport-global-securities-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "roosevelt-cross-incorporated": {
+  "site": "https://www.roosevelt-cross.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "blaylock-van-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "seven-points-capital-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "telsey-advisory-group-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sidoti-company-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "cjs-securities-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "gordon-haskett-capital-corporation": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tigress-financial-partners-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "chimera-securities-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "magone-company-pc": {
+  "site": "https://www.magoneadvisors.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ef-hutton-co-llc": {
+  "site": "https://efhutton.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "watermill-institutional-trading-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "acs-execution-services-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mastropiero-plumbing-heating-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ra-nichols-home-services-ra-nichols-plumbing-heating-cooling": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "anton-plumbing-heating-cooling-anton-hvac-mechanical-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bill-leary-air-conditioning-heating": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "windheim-plumbing-heating-co-econo-rooter": {
+  "site": "https://windheimplumbing.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": [],
+   "sun": []
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://windheimplumbing.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "h-b-service-plumbing-and-heating-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "cool-heatings-hvac-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "v-a-air-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "c-d-cooling-heating-co-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "morin-plumbing-heating-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "air-heat-specialists-of-nj": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "residential-air-systems-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "wickersheim-sons-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "edna-mashaal-realty-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "nextstopny-next-stop-ny": {
+  "site": "https://nextstopny.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "silversons-realty-llc": {
+  "site": "https://silversons.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "homes-by-mara-realty": {
+  "site": "https://homesbymara.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-bouklis-group-inc": {
+  "site": "https://www.bouklisgroup.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "station-cities": {
+  "site": "https://stationcities.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "john-savoretti-realty": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "si-premiere-properties": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tag-financial-institutions-group": {
+  "site": "https://tagfingroup.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "northern-edge-advisors": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "safanad": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "four-points-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "delos-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kuehne-company": {
+  "site": "https://www.kuehnecompany.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dg3-diversified-global-graphics-group": {
+  "site": "https://dg3.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "i-halper-paper-supplies": {
+  "site": "https://www.ihalper.com",
+  "status": "blocked",
+  "note": "HTTP 429",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "eastern-millwork": {
+  "site": "https://easternmillwork.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "national-packaging-services-nps": {
+  "site": "https://natpack.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "liberty-science-center": {
+  "site": "https://lsc.org",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "white-toque": {
+  "site": "https://www.whitetoque.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "debragga": {
+  "site": "https://www.debragga.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "heliflite": {
+  "site": "https://www.heliflite.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "anadata": {
+  "site": "https://www.anadata.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "allegro-sanitation": {
+  "site": "https://www.allegrosanitation.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "soltage": {
+  "site": "https://www.soltage.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bayonne-dry-dock-repair": {
+  "site": "https://www.bayonnedrydock.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hudson-river-moving-storage": {
+  "site": "https://www.hudsonrivermoving.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "general-glass-international-ggi": {
+  "site": "https://www.generalglass.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "p-b-intermodal": {
+  "site": "https://www.pbintermodal.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "langer-transport": {
+  "site": "https://www.langertransport.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rainforest-distribution": {
+  "site": "https://www.rainforestdistribution.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.rainforestdistribution.com/contact-us/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "showfab-showman-fabricators": {
+  "site": "https://showfab.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "headzup": {
+  "site": "https://www.headzup.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.headzup.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "yama-seafood": {
+  "site": "https://www.yamaseafood.com",
+  "status": "ok",
+  "weekly": {
+   "mon": null,
+   "tue": null,
+   "wed": null,
+   "thu": null,
+   "fri": null,
+   "sat": [],
+   "sun": []
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.yamaseafood.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "chasan-lamparello-mallon-cappuzzo": {
+  "site": "https://www.chasanlaw.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bokara-rug-company": {
+  "site": "https://bokara.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dykes-lumber-company": {
+  "site": "https://www.dykeslumber.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "pat-lafrieda-meat-purveyors": {
+  "site": "https://www.lafrieda.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hudson-county-motors": {
+  "site": "https://www.volvotrucks.us",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "uncommon-carrier": {
+  "site": "https://uncommoncarrier.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "michael-aram": {
+  "site": "https://michaelaram.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mac-products": {
+  "site": "https://www.macproducts.net",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rajbhog-foods": {
+  "site": "https://www.rajbhog.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "vericon-construction": {
+  "site": "https://vericon.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "versa-products": {
+  "site": "https://www.versa-valves.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "armistead-mechanical": {
+  "site": "https://www.armisteadmechanical.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "vrh-construction": {
+  "site": "https://www.vrhconstruction.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "maxlite": {
+  "site": "https://www.maxlite.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "peckar-abramson": {
+  "site": "https://www.pecklaw.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "wilentz-goldman-spitzer": {
+  "site": "https://www.wilentz.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "burgess-steel": {
+  "site": "https://burgesssteel.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "07:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "07:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "07:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "07:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "07:00",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://burgesssteel.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "allen-flavors": {
+  "site": "https://www.allenflavors.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "07:00",
+     "15:30"
+    ]
+   ],
+   "tue": [
+    [
+     "07:00",
+     "15:30"
+    ]
+   ],
+   "wed": [
+    [
+     "07:00",
+     "15:30"
+    ]
+   ],
+   "thu": [
+    [
+     "07:00",
+     "15:30"
+    ]
+   ],
+   "fri": [
+    [
+     "07:00",
+     "15:30"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.allenflavors.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "depasquale-salon-systems": {
+  "site": "https://www.depasqualesalonsystems.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tucs-cleaning-service": {
+  "site": "https://www.tucscleaning.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "verrex": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "major-products": {
+  "site": "https://majorproducts.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hillmann-consulting": {
+  "site": "https://www.hillmannconsulting.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "comrise": {
+  "site": "https://comrise.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "woodmont-properties": {
+  "site": "https://www.woodmontproperties.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jordano-electric": {
+  "site": "https://jordanoelectric.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tanis-concrete": {
+  "site": "https://www.tanisconcrete.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "unique-photo": {
+  "site": "https://www.uniquephoto.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "10:00",
+     "18:00"
+    ],
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "tue": [
+    [
+     "10:00",
+     "18:00"
+    ],
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "wed": [
+    [
+     "10:00",
+     "18:00"
+    ],
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "thu": [
+    [
+     "10:00",
+     "19:00"
+    ],
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "fri": [
+    [
+     "10:00",
+     "19:00"
+    ],
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "sat": [
+    [
+     "10:00",
+     "17:00"
+    ],
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "sun": [
+    [
+     "10:00",
+     "16:00"
+    ],
+    [
+     "10:00",
+     "16:00"
+    ]
+   ]
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://www.uniquephoto.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "coyne-pr": {
+  "site": "https://www.coynepr.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sciame-construction": {
+  "site": "https://sciame.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "barr-barr": {
+  "site": "https://www.barrandbarr.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kleinfeld-bridal": {
+  "site": "https://kleinfeldbridal.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [],
+   "tue": [
+    [
+     "10:30",
+     "17:30"
+    ]
+   ],
+   "wed": [
+    [
+     "10:00",
+     "17:45"
+    ]
+   ],
+   "thu": [
+    [
+     "10:00",
+     "17:15"
+    ]
+   ],
+   "fri": [
+    [
+     "09:30",
+     "18:30"
+    ]
+   ],
+   "sat": [
+    [
+     "09:15",
+     "18:30"
+    ]
+   ],
+   "sun": [
+    [
+     "09:15",
+     "18:30"
+    ]
+   ]
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://kleinfeldbridal.com/pages/store-hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "robert-am-stern-architects-ramsa": {
+  "site": "https://www.ramsa.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "park-pictures": {
+  "site": "https://parkpictures.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "crossmedia": {
+  "site": "https://www.xmedia.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "nemo-tile-stone": {
+  "site": "https://nemotile.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "seward-kissel": {
+  "site": "https://www.sewkis.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "juice-generation": {
+  "site": "https://www.juicegeneration.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ],
+   "tue": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ],
+   "wed": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ],
+   "thu": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ],
+   "fri": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ],
+   "sat": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "sun": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ]
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.juicegeneration.com/locations",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tpg-architecture": {
+  "site": "https://www.tpgarchitecture.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "time-equities": {
+  "site": "https://timeequities.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sharp-decisions": {
+  "site": "https://sharpdecisions.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "chelsea-lighting": {
+  "site": "https://www.chelsealighting.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "wb-wood": {
+  "site": "https://wbwood.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "levelup-hcs": {
+  "site": "https://www.leveluphcs.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "icon-interiors": {
+  "site": "https://iconinteriors.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
  }
 }

@@ -1,40 +1,19 @@
 {
  "date": "2026-11-14",
  "weekday": "sat",
- "et_time": "12:51",
+ "et_time": "13:00",
  "utc_offset": -5,
- "generated_at": "2026-11-14T17:51:21+00:00",
+ "generated_at": "2026-11-14T18:00:43+00:00",
  "rule": "open now (closing soonest) > opens later today > hours unknown > closed today; contacted before sourced",
  "callable_counts": {
-  "open-now": 14,
-  "likely-open": 410,
-  "unknown": 797,
-  "closed-today": 2
+  "open-now": 21,
+  "likely-open": 405,
+  "unknown": 787,
+  "closed-for-today": 5,
+  "closed-today": 5
  },
- "hours_coverage": "33 of 1539 leads",
+ "hours_coverage": "63 of 1539 leads",
  "leads": [
-  {
-   "id": "keller-williams-park-views-secaucus-mc",
-   "title": "Keller Williams Park Views (Secaucus MC)",
-   "stage": "contacted",
-   "phone": "201-939-0050",
-   "status": "open-now",
-   "hours_today": "08:00-13:00",
-   "hours_source": "https://www.kwparkviews.com/offices",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "municipal-credit-union-mcu",
-   "title": "Municipal Credit Union (MCU)",
-   "stage": "contacted",
-   "phone": "(212) 238-3300",
-   "status": "open-now",
-   "hours_today": "09:00-13:00",
-   "hours_source": "https://www.nymcu.org/branch-and-atm-locations",
-   "confidence": "medium",
-   "why": null
-  },
   {
    "id": "mortgage-xpress-llc",
    "title": "Mortgage Xpress LLC",
@@ -54,6 +33,17 @@
    "status": "open-now",
    "hours_today": "10:00-14:00",
    "hours_source": "https://www.goldmortgage.com/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "elite-motorsports",
+   "title": "Elite Motorsports",
+   "stage": "sourced",
+   "phone": "631-775-6634",
+   "status": "open-now",
+   "hours_today": "09:00-14:00",
+   "hours_source": "https://elitemotorsport.net/",
    "confidence": "medium",
    "why": null
   },
@@ -80,9 +70,64 @@
    "why": null
   },
   {
+   "id": "hudson-realty-group-page",
+   "title": "Hudson Realty Group - Page",
+   "stage": "sourced",
+   "phone": "201-478-6714",
+   "status": "open-now",
+   "hours_today": "10:00-15:00",
+   "hours_source": "https://hudsonrealtygroup.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "hudson-realty-group-sullivan-beier",
+   "title": "Hudson Realty Group - Sullivan-Beier",
+   "stage": "sourced",
+   "phone": "201-478-6714",
+   "status": "open-now",
+   "hours_today": "10:00-15:00",
+   "hours_source": "https://hudsonrealtygroup.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "hudson-realty-group-bhs",
+   "title": "Hudson Realty Group (BHS)",
+   "stage": "sourced",
+   "phone": "201-478-6714",
+   "status": "open-now",
+   "hours_today": "10:00-15:00",
+   "hours_source": "https://hudsonrealtygroup.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
    "id": "keller-williams-city-life-realty-hoboken",
    "title": "Keller Williams City Life Realty Hoboken",
    "stage": "contacted",
+   "phone": "201-659-8600",
+   "status": "open-now",
+   "hours_today": "10:00-16:00",
+   "hours_source": "https://kwcitylifehoboken.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "alliance-community-healthcare",
+   "title": "Alliance Community Healthcare",
+   "stage": "sourced",
+   "phone": null,
+   "status": "open-now",
+   "hours_today": "09:00-16:00",
+   "hours_source": "https://alliancech.org/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "kw-city-life-hoboken-second-team",
+   "title": "KW City Life Hoboken second team",
+   "stage": "sourced",
    "phone": "201-659-8600",
    "status": "open-now",
    "hours_today": "10:00-16:00",
@@ -135,10 +180,32 @@
    "why": null
   },
   {
+   "id": "jill-guzman-realty-inc",
+   "title": "Jill Guzman Realty Inc.",
+   "stage": "sourced",
+   "phone": "(908) 353-6611",
+   "status": "open-now",
+   "hours_today": "11:00-17:00",
+   "hours_source": "https://jillguzmanrealty.com/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "newark-community-health-centers-inc",
+   "title": "Newark Community Health Centers, Inc.",
+   "stage": "sourced",
+   "phone": null,
+   "status": "open-now",
+   "hours_today": "09:00-17:00",
+   "hours_source": "https://www.nchcfqhc.org/locations/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "coldwell-banker-realty-hoboken",
    "title": "Coldwell Banker Realty - Hoboken",
    "stage": "contacted",
-   "phone": "201-798-3300",
+   "phone": "973-495-6038",
    "status": "open-now",
    "hours_today": "08:00-18:00",
    "hours_source": "https://www.thejillbiggsgroup.com/",
@@ -165,6 +232,39 @@
    "hours_today": "08:00-18:00",
    "hours_source": "https://www.thejillbiggsgroup.com/",
    "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "fresh-details",
+   "title": "Fresh Details",
+   "stage": "sourced",
+   "phone": "845-393-1116",
+   "status": "open-now",
+   "hours_today": "08:00-18:00",
+   "hours_source": "https://freshdetails.net/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "le-botaniste-corp",
+   "title": "Le Botaniste Corp.",
+   "stage": "sourced",
+   "phone": "(646) 870-7770",
+   "status": "open-now",
+   "hours_today": "11:00-21:00",
+   "hours_source": "https://lebotaniste.us/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "bathhouse",
+   "title": "Bathhouse",
+   "stage": "sourced",
+   "phone": "(929) 489-2284",
+   "status": "open-now",
+   "hours_today": "08:00-23:30",
+   "hours_source": "https://bathhouse.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -204,7 +304,7 @@
    "id": "bohemia-realty-group",
    "title": "Bohemia Realty Group",
    "stage": "contacted",
-   "phone": "(212) 663-6215",
+   "phone": "917-496-5154",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -215,7 +315,7 @@
    "id": "mirador-real-estate",
    "title": "Mirador Real Estate",
    "stage": "contacted",
-   "phone": "(212) 248-3333",
+   "phone": "347-657-3416",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -237,7 +337,7 @@
    "id": "coleman-real-estate",
    "title": "Coleman Real Estate",
    "stage": "contacted",
-   "phone": "212-677-4040",
+   "phone": "917-494-7209",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -292,7 +392,7 @@
    "id": "on-track-realty",
    "title": "On Track Realty",
    "stage": "contacted",
-   "phone": "(732) 549-9000",
+   "phone": "732-261-7650",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -325,7 +425,7 @@
    "id": "defelice-realty-group-llc",
    "title": "DeFelice Realty Group LLC",
    "stage": "contacted",
-   "phone": "(732) 920-0900",
+   "phone": "732-400-4821",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -369,7 +469,7 @@
    "id": "hauss-dwell-real-estate",
    "title": "Hauss & Dwell Real Estate",
    "stage": "contacted",
-   "phone": "201-877-5815",
+   "phone": "551-372-0078",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -380,7 +480,7 @@
    "id": "hudson-digs-realty-llc",
    "title": "Hudson Digs Realty LLC",
    "stage": "contacted",
-   "phone": "703-217-1659",
+   "phone": "201-749-2056",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -424,7 +524,7 @@
    "id": "mid-realty-inc",
    "title": "Mid-Realty Inc",
    "stage": "contacted",
-   "phone": "201-991-5719",
+   "phone": "201-602-7222",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -2547,7 +2647,7 @@
    "id": "trompeter-real-estate-serhant",
    "title": "Trompeter Real Estate (SERHANT)",
    "stage": "sourced",
-   "phone": "201-431-7677",
+   "phone": "917-355-1329",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -2569,7 +2669,7 @@
    "id": "century-21-viewpoint-realty",
    "title": "Century 21 Viewpoint Realty",
    "stage": "sourced",
-   "phone": "201-332-6300",
+   "phone": "201-888-6632",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -2723,7 +2823,7 @@
    "id": "vri-homes-bayonne-office",
    "title": "VRI Homes - Bayonne office",
    "stage": "sourced",
-   "phone": "732-264-9511",
+   "phone": "800-531-2885",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -2778,7 +2878,7 @@
    "id": "exit-elite-realty-group",
    "title": "Exit Elite Realty Group",
    "stage": "sourced",
-   "phone": "973-268-4000",
+   "phone": "973-715-4254",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -2993,17 +3093,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "hudson-valley-property-management-inc-hoboken-page",
-   "title": "Hudson Valley Property Management Inc (Hoboken page)",
-   "stage": "sourced",
-   "phone": "(914) 222-1183",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "pegasus-properties",
@@ -3483,17 +3572,6 @@
    "title": "Laura Kellett Realty LLC",
    "stage": "sourced",
    "phone": "(201) 766-3522",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "jill-guzman-realty-inc",
-   "title": "Jill Guzman Realty Inc.",
-   "stage": "sourced",
-   "phone": "(908) 353-6611",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -4172,28 +4250,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "hudson-realty-group-page",
-   "title": "Hudson Realty Group - Page",
-   "stage": "sourced",
-   "phone": "201-478-6714",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "hudson-realty-group-sullivan-beier",
-   "title": "Hudson Realty Group - Sullivan-Beier",
-   "stage": "sourced",
-   "phone": "201-478-6714",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realty"
-  },
-  {
    "id": "howard-hanna-rand-realty-jc-downtown",
    "title": "Howard Hanna Rand Realty - JC Downtown",
    "stage": "sourced",
@@ -4341,17 +4397,6 @@
    "title": "Howard Hanna Rand Realty - Jersey City",
    "stage": "sourced",
    "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "hudson-realty-group-bhs",
-   "title": "Hudson Realty Group (BHS)",
-   "stage": "sourced",
-   "phone": "201-478-6714",
    "status": "likely-open",
    "hours_today": null,
    "hours_source": null,
@@ -5704,7 +5749,7 @@
    "id": "level-group",
    "title": "Level Group",
    "stage": "contacted",
-   "phone": "212-994-9965",
+   "phone": "917-604-6034",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -5726,7 +5771,7 @@
    "id": "exr",
    "title": "EXR",
    "stage": "contacted",
-   "phone": "212-991-8983",
+   "phone": "603-787-5205",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -5814,7 +5859,7 @@
    "id": "coastal-title-agency-inc",
    "title": "Coastal Title Agency Inc",
    "stage": "contacted",
-   "phone": "(732) 431-1099",
+   "phone": "908-216-7885",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -5924,7 +5969,7 @@
    "id": "bond-street-mortgage-llc",
    "title": "Bond Street Mortgage LLC",
    "stage": "contacted",
-   "phone": "(201) 740-6363",
+   "phone": "201-523-0026",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -6320,7 +6365,7 @@
    "id": "independence-search-abstract-co-inc",
    "title": "Independence Search & Abstract Co. Inc.",
    "stage": "contacted",
-   "phone": "732-431-1223",
+   "phone": "732-299-2787",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -6474,7 +6519,7 @@
    "id": "quintessential-mortgage-group-llc",
    "title": "Quintessential Mortgage Group LLC",
    "stage": "contacted",
-   "phone": "(914) 368-7122",
+   "phone": "862-213-5084",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -7241,6 +7286,17 @@
    "why": null
   },
   {
+   "id": "north-star-title-agency-llc",
+   "title": "North Star Title Agency LLC",
+   "stage": "contacted",
+   "phone": "(732) 589-7250 x101",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "oishii-farm-corporation",
    "title": "Oishii Farm Corporation",
    "stage": "contacted",
@@ -7289,6 +7345,17 @@
    "title": "Conroy (Commerical Lending)",
    "stage": "proposal",
    "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "einhorn-barbarito-frost-botwinick-nunn-musmanno-pc",
+   "title": "Einhorn, Barbarito, Frost, Botwinick, Nunn & Musmanno, P.C.",
+   "stage": "contacted",
+   "phone": "973-586-4915",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -8545,8 +8612,8 @@
    "phone": "(732) 978-9390",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://tpgmanagement.net/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -8655,8 +8722,8 @@
    "phone": "(201) 791-4200",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://firstjerseytitle.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -9106,8 +9173,8 @@
    "phone": "(732) 460-1920",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://thejordangroup.net/contact-us/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -9128,8 +9195,8 @@
    "phone": "(856) 596-6550",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://nationaltitle.net/contact-us/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -9159,17 +9226,6 @@
    "title": "True Value Title LLC",
    "stage": "sourced",
    "phone": "(973) 218-6519",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "rw-schrader-title-agency-llc",
-   "title": "R.W. Schrader Title Agency LLC",
-   "stage": "sourced",
-   "phone": "(732) 475-6190",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9257,7 +9313,7 @@
    "id": "union-title-company-llc",
    "title": "Union Title Company LLC",
    "stage": "sourced",
-   "phone": "856-514-2263",
+   "phone": "856-812-3942",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9291,17 +9347,6 @@
    "title": "Raymond P Marzulli Co Inc",
    "stage": "sourced",
    "phone": "(973) 743-2300",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "newark-community-health-centers-inc",
-   "title": "Newark Community Health Centers, Inc.",
-   "stage": "sourced",
-   "phone": null,
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9348,30 +9393,8 @@
    "phone": null,
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "alliance-community-healthcare",
-   "title": "Alliance Community Healthcare",
-   "stage": "sourced",
-   "phone": null,
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "chemed-health-center",
-   "title": "CHEMED Health Center",
-   "stage": "sourced",
-   "phone": null,
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://saintjameshealth.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -9434,17 +9457,6 @@
    "title": "Deluxe Detailing NYC",
    "stage": "sourced",
    "phone": "516-712-7104",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "elite-motorsports",
-   "title": "Elite Motorsports",
-   "stage": "sourced",
-   "phone": "631-775-6634",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9540,17 +9552,6 @@
    "why": null
   },
   {
-   "id": "ks-detailing-ceramic-coating",
-   "title": "KS Detailing & Ceramic Coating",
-   "stage": "sourced",
-   "phone": "516-260-0555",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "yp-auto-detail",
    "title": "YP Auto Detail",
    "stage": "sourced",
@@ -9566,17 +9567,6 @@
    "title": "Perry's Auto Detailing",
    "stage": "sourced",
    "phone": "845-242-5135",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "fresh-details",
-   "title": "Fresh Details",
-   "stage": "sourced",
-   "phone": "845-393-1116",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9645,8 +9635,8 @@
    "phone": null,
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.nystatemls.com/feedback.html",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -9678,8 +9668,8 @@
    "phone": "732-590-1010",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://verisresidential.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -9689,8 +9679,8 @@
    "phone": "201-716-3080",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://pegasuspartnersllc.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -9830,17 +9820,6 @@
    "title": "Trompeter Cell (Mark direct)",
    "stage": "sourced",
    "phone": "917-355-1329",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "kw-city-life-hoboken-second-team",
-   "title": "KW City Life Hoboken second team",
-   "stage": "sourced",
-   "phone": "201-659-8600",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -11960,17 +11939,6 @@
    "why": null
   },
   {
-   "id": "north-star-title-agency-llc",
-   "title": "North Star Title Agency LLC",
-   "stage": "sourced",
-   "phone": "(732) 589-7250 x101",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "cb-title-group-llc",
    "title": "CB Title Group LLC",
    "stage": "sourced",
@@ -12032,8 +12000,8 @@
    "phone": "(856) 484-5284",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://spireabstract.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -12109,8 +12077,8 @@
    "phone": "(609) 587-7545",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://capitaltitleagent.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -12184,17 +12152,6 @@
    "title": "Vintage Title Services LLC",
    "stage": "sourced",
    "phone": "(732) 967-6590",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "cortes-hay-title-agency-inc",
-   "title": "Cortes & Hay Title Agency Inc",
-   "stage": "sourced",
-   "phone": "(908) 782-8850",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -12604,19 +12561,8 @@
    "phone": "845-398-3000",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "bathhouse",
-   "title": "Bathhouse",
-   "stage": "sourced",
-   "phone": "(929) 489-2284",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://cfdnyinc.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -12648,8 +12594,8 @@
    "phone": "(585) 271-7300",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://sydor.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -12767,17 +12713,6 @@
    "title": "Blue Stripes, Inc. (Blue Stripes Urban Cacao)",
    "stage": "sourced",
    "phone": "(917) 265-8737",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "le-botaniste-corp",
-   "title": "Le Botaniste Corp.",
-   "stage": "sourced",
-   "phone": "(646) 870-7770",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -13929,17 +13864,6 @@
    "why": null
   },
   {
-   "id": "hanover-bancorp-inc-hanover-bank",
-   "title": "Hanover Bancorp, Inc. (Hanover Bank)",
-   "stage": "sourced",
-   "phone": "(516) 548-8500",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "sterlingrisk-insurance",
    "title": "SterlingRisk Insurance",
    "stage": "sourced",
@@ -14010,17 +13934,6 @@
    "title": "Carver Federal Savings Bank (Carver Bancorp)",
    "stage": "sourced",
    "phone": "1-855-217-3373",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "the-bank-of-greene-county-greene-county-bancorp",
-   "title": "The Bank of Greene County (Greene County Bancorp)",
-   "stage": "sourced",
-   "phone": "518-943-2600",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -16833,17 +16746,6 @@
    "why": null
   },
   {
-   "id": "einhorn-barbarito-frost-botwinick-nunn-musmanno-pc",
-   "title": "Einhorn, Barbarito, Frost, Botwinick, Nunn & Musmanno, P.C.",
-   "stage": "sourced",
-   "phone": "973-586-4915",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "everflow-supplies",
    "title": "Everflow Supplies",
    "stage": "sourced",
@@ -16921,6 +16823,17 @@
    "why": null
   },
   {
+   "id": "keller-williams-park-views-secaucus-mc",
+   "title": "Keller Williams Park Views (Secaucus MC)",
+   "stage": "contacted",
+   "phone": "201-939-0050",
+   "status": "closed-for-today",
+   "hours_today": "08:00-13:00",
+   "hours_source": "https://www.kwparkviews.com/offices",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "leconte-realty-corporation",
    "title": "LeConte Realty Corporation",
    "stage": "contacted",
@@ -16932,6 +16845,17 @@
    "why": null
   },
   {
+   "id": "municipal-credit-union-mcu",
+   "title": "Municipal Credit Union (MCU)",
+   "stage": "contacted",
+   "phone": "(212) 238-3300",
+   "status": "closed-for-today",
+   "hours_today": "09:00-13:00",
+   "hours_source": "https://www.nymcu.org/branch-and-atm-locations",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "unmb-home-loans-inc",
    "title": "UNMB Home Loans Inc.",
    "stage": "sourced",
@@ -16939,6 +16863,83 @@
    "status": "closed-today",
    "hours_today": null,
    "hours_source": "https://www.unmb.com/contact-us/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "hudson-valley-property-management-inc-hoboken-page",
+   "title": "Hudson Valley Property Management Inc (Hoboken page)",
+   "stage": "sourced",
+   "phone": "(914) 222-1183",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://www.hudsonvalleypropertymanagementinc.com/contact",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "rw-schrader-title-agency-llc",
+   "title": "R.W. Schrader Title Agency LLC",
+   "stage": "sourced",
+   "phone": "(732) 475-6190",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://rwstitle.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "chemed-health-center",
+   "title": "CHEMED Health Center",
+   "stage": "sourced",
+   "phone": null,
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://www.chemedhealth.org/contact?location=madison",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "ks-detailing-ceramic-coating",
+   "title": "KS Detailing & Ceramic Coating",
+   "stage": "sourced",
+   "phone": "516-260-0555",
+   "status": "closed-for-today",
+   "hours_today": "09:00-13:00",
+   "hours_source": "https://www.ksdetailing.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "cortes-hay-title-agency-inc",
+   "title": "Cortes & Hay Title Agency Inc",
+   "stage": "sourced",
+   "phone": "(908) 782-8850",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://cortesandhay.com/contact/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "hanover-bancorp-inc-hanover-bank",
+   "title": "Hanover Bancorp, Inc. (Hanover Bank)",
+   "stage": "sourced",
+   "phone": "(516) 548-8500",
+   "status": "closed-for-today",
+   "hours_today": "09:00-13:00",
+   "hours_source": "https://hanoverbank.com/find-a-branch/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "the-bank-of-greene-county-greene-county-bancorp",
+   "title": "The Bank of Greene County (Greene County Bancorp)",
+   "stage": "sourced",
+   "phone": "518-943-2600",
+   "status": "closed-for-today",
+   "hours_today": "08:30-13:00",
+   "hours_source": "https://www.bankofgreene.com/locations/",
    "confidence": "medium",
    "why": null
   }
