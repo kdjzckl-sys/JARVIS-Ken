@@ -2528,3 +2528,40 @@ Ongoing ambiguities carried forward (not new):
 - **Brown Harris Stevens NJ - Hoboken**: conflicting log entries 2026-11-06. Net stage unknown; 83d since real contact (2026-08-20). Call Richard Woodhold 551-655-4130 to confirm pulse or log terminal.
 - 2026-11-13 19:43 | [Context from JARVIS/wiki/raw/agents/chairman/2026-11-13-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-11
+
+
+---
+## 2026-11-13 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 22 explicit next_touch dates overdue. Ranked by stage value x days overdue, capped at 10. Entries 1-2 are highest-value (proposal stage). Entries 8-10 are stale callback tier (71-77d overdue, same names for many consecutive sweeps) — recommend log terminal outcome or switch channel rather than another call instruction.
+
+1. **Stanton Company REALTORS** (proposal, 6d overdue) — Trial UNSIGNED since 11-01. Richard Stanton (917) 536-8257. Open items: written trial terms (10 leads free + monthly fee range), lead definition, ACV confirmation (3k-10k/mo not settled). Call today.
+2. **Conroy (Commercial Lending)** (proposal, 6d overdue) — Authority blank; deal NOT advanceable. Kill check 2026-11-17 (4 days). 4 blocking facts unresolved: (1) company name/entity, (2) geography/scope, (3) lead definition, (4) exclusivity terms. No action possible without a name.
+3. **EFK Group** (meeting, 73d since Randy meeting) — No next_touch set; stage restored to meeting by Kenneth 11-06. 73d cold. Randy Morales 609-393-5838. Kenneth must decide: advance to proposal or disqualify clean.
+4. **KeyVest LLC** (contacted, 1d overdue) — Thomas Santoro 732-597-1840. Long Branch Ord O-16-26 CO angle (Keel Phase-0 conversation).
+5. **Carollo Management** (contacted, 28d overdue) — Anthony Carollo 718-366-6636. HPD lapse + multi-borough PM compliance angle.
+6. **TKR Property Services, Inc.** (contacted, 21d overdue) — Howard Mandel (718) 788-7900. MDL s.325 compliance angle. Email sent 10-19.
+7. **Ed Ryan Real Estate Group** (contacted, 52d overdue) — 631-647-4100. Hot (fit 44 / intent 45). Navigate to signing DM; qualify budget + timeline.
+8-10 (stale callback tier — recommend decide not call): **Blue Wolf Capital Partners** (77d), **Stone-Goff Partners** (77d), **Atlantic Westchester** (77d). These plus 11 more (Thalle, MidCap, CSG, Levitt-Fuirst, Clarion, Tompkins, Murphy Brothers, Thompson & Bender, Garnett Station, A Neumann, O'Neill Logistics — all 71-77d overdue) have appeared unchanged across consecutive sweeps. Decide: log terminal outcome or switch channel.
+
+Stale callback tier (14 names, 71-77d overdue): recommend close-lost or channel-switch on each in the next pipeline session, not another call instruction.
+
+---
+
+**Stale deals** — thresholds applied: Proposal >7d = stale; Meeting >14d = stale; Contacted >14d = stale.
+
+- **Proposal (3 of 4):** Stanton (6d since 11-07 next_touch, trial unsigned), Conroy (6d, kill check 11-17), Brown Harris Stevens NJ (notes say close-lost 10-11 but still at proposal stage in board — may need stage correction). Sawyer Smith (Corcoran) downgraded proposal to sourced on 2026-11-12; a second Sawyer Smith DQ row exists in Lost from 11-13 merge — deals.json has a duplicate; flag for cleanup.
+- **Meeting (1):** EFK Group — 73d since Randy meeting; Kenneth restored stage 11-06 but no activity since. Cold by any threshold.
+- **Contacted (220+):** 220 stale per board regeneration. Worst: Platinum Forbes Global Properties, Hauss & Dwell, Coldwell Banker Realty-Hoboken, MIG Real Estate — all 136d stale (last touch 2026-06-30). Health Centers (Henry J. Austin, Zufall Health, Engel & Volkers Hoboken) — 25d stale. All Island Property Options, Blue Island Homes, Mission Realty — 86d stale (email sent to All Island today 11-13, fresh touch logged).
+
+---
+
+**Signal changes** — from log entries 2026-11-12 to 2026-11-13:
+
+1. **TLC Loans (Trinity Lending Company)** — log 2026-11-12: "Update: Already has it in place, not interested." Explicit rejection, unlogged close. Recommend: log close-lost now.
+2. **Jamie Pavlis Real Estate, Inc.** — log 2026-11-12: "Not interested, looking to retire, possible of something in next year or 2." Near-terminal; principal is exiting business. Recommend: 12-month nurture tag or close-lost.
+3. **Sawyer Smith (Corcoran)** — log 2026-11-12: stage downgraded proposal to sourced via /pipeline board. Board still shows two Sawyer Smith rows (proposal + lost); likely a dupe from 11-13 merge. Needs deals.json cleanup.
+4. **EFK Group** — log 2026-11-13: qual.reason cleared; stage = meeting live per Kenneth 11-06 reversal. 73d cold since Randy meeting; no reply received. STAGE QUESTION open.
+5. **Conroy (Commercial Lending)** — log 2026-11-13: kill check date confirmed as 2026-11-17 (4 days). 4 blocking facts still unresolved.
+
+No new inbound replies or objections in inbox (empty except README).
