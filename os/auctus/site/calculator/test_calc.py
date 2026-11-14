@@ -68,6 +68,32 @@ with sync_playwright() as p:
             expect("default back", pg.locator("#c-back").inner_text(), "$60,000")
             expect("default hours", pg.locator("#c-hours").inner_text(), "576")          # 3*10*.4*48
             expect("default total", pg.locator("#c-total").inner_text(), "$83,040")      # 60000 + 576*40
+            if pg.locator("#c-leaks").count():   # calculator v2 (ANVIL a355444): any leak, any repeat task
+                pg.locator('button.add[data-add="leak"][data-name="Missed calls"]').click()
+                line = pg.locator("#c-leaks .item").last
+                expect("v2 new line named", line.locator(".nm").input_value() if line.locator(".nm").evaluate("e => 'value' in e")
+                       else line.locator(".nm").inner_text().strip(), "Missed calls")
+                for k, v in (("times", "20"), ("each", "300"), ("win", "50")):
+                    line.locator(f'[data-k="{k}"]').fill(v) if line.locator(f'[data-k="{k}"]').get_attribute("type") != "range" \
+                        else line.locator(f'[data-k="{k}"]').evaluate(f"e => {{ e.value = {v}; e.dispatchEvent(new Event('input', {{bubbles: true}})); }}")
+                pg.wait_for_timeout(100)
+                expect("v2 leak +missed calls", pg.locator("#c-leak").inner_text(), "$192,000")   # 120000 + 20*12*300
+                expect("v2 back", pg.locator("#c-back").inner_text(), "$96,000")                  # 60000 + 72000*.5
+                expect("v2 total", pg.locator("#c-total").inner_text(), "$119,040")               # 96000 + 23040
+                line.locator(".rm").click()
+                pg.wait_for_timeout(100)
+                expect("v2 remove restores", pg.locator("#c-total").inner_text(), "$83,040")
+                btn = pg.locator('button.add[data-add="task"]').first
+                for _ in range(15):
+                    if btn.is_disabled():
+                        break
+                    btn.click()
+                expect("v2 task cap 12", pg.locator("#c-tasks .item").count(), 12)
+                expect("v2 add disabled at cap", btn.is_disabled(), True)
+                href = pg.locator("#c-book").get_attribute("href")
+                expect("v2 booking url under 1,400 chars", len(href) <= 1400, True)
+                pg.reload(wait_until="domcontentloaded")
+                pg.wait_for_timeout(800)
             # custom inputs
             pg.fill("#c-inq", "100"); pg.fill("#c-val", "12000")
             pg.evaluate("""() => { const s = (id, v) => { const e = document.getElementById(id); e.value = v;
