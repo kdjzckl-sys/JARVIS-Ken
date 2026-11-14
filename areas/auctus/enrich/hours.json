@@ -513,5 +513,780 @@
   "status": "no-hours",
   "note": "2 page(s) read, no posted hours",
   "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hauss-dwell-real-estate": {
+  "site": "https://jobtoday.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hudson-digs-realty-llc": {
+  "site": "https://hudsondigsrealty.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "exit-realty-urban-living": {
+  "site": "https://www.dexsellsre.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lifestyle-international-realty-llc": {
+  "site": "https://jointhelifestylefamily.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "group-twenty-six-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "keller-williams-park-views-secaucus-mc": {
+  "site": "https://www.kwparkviews.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "06:00",
+     "22:00"
+    ]
+   ],
+   "tue": [
+    [
+     "06:00",
+     "22:00"
+    ]
+   ],
+   "wed": [
+    [
+     "06:00",
+     "22:00"
+    ]
+   ],
+   "thu": [
+    [
+     "06:00",
+     "22:00"
+    ]
+   ],
+   "fri": [
+    [
+     "06:00",
+     "22:00"
+    ]
+   ],
+   "sat": [
+    [
+     "08:00",
+     "13:00"
+    ]
+   ],
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.kwparkviews.com/offices",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "costanza-realtors-inc": {
+  "site": "https://www.costanzarealtors.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mid-realty-inc": {
+  "site": "https://midrealty.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rosa-agency-inc-neno-rosa": {
+  "site": "https://www.rosaagency.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jcity-realty-llc": {
+  "site": "https://jcityrealty.com",
+  "status": "error",
+  "note": "HTTP Error 500: Internal Server Error",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "joseph-a-del-forno-inc": {
+  "site": "https://www.delfornorealestate.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bsg-management-company": {
+  "site": "https://bsgmanagement.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "boyne-realty": {
+  "site": "https://boynerealtyjc.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "triumph-group-real-estate": {
+  "site": "https://www.triumphbrokerage.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "re-max-1st-advantage-dekanski-home-selling-team": {
+  "site": "https://dekanski.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "michael-cervelli-real-estate-llc-north-bergen-brokerage-offi": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "smart-realty-inc": {
+  "site": "https://smart-realty.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "coccia-realty-inc-better-homes-gardens": {
+  "site": "https://cocciarealty.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "san-philip-real-estate-agency-inc": {
+  "site": "https://www.realty.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "r-fiore-real-estate-llc": {
+  "site": "https://www.rfiore.com",
+  "status": "error",
+  "note": "HTTP Error 404: Not Found",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "elysian-realty": {
+  "site": "https://elysianrealty.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "riverfront-realty-corp": {
+  "site": "https://riverfrontrealty.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "great-realty": {
+  "site": "https://greatrealty1.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "scarpato-real-estate": {
+  "site": "https://scarpatorealestate.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "twill-realty-llc": {
+  "site": "https://www.realty.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "swensen-heights-realty-inc": {
+  "site": "https://hudson.rdeskbw.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ruiz-realty-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tcs-management": {
+  "site": "https://www.tcsmgt.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.tcsmgt.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "fortune-title-agency": {
+  "site": "https://fortunetitle.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "first-bergen-title-agency": {
+  "site": "https://sanzari.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "brown-harris-stevens-nj-hoboken": {
+  "site": "https://www.nystatemls.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.nystatemls.com/feedback.html",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "coldwell-banker-realty-hoboken": {
+  "site": "https://www.thejillbiggsgroup.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "tue": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "wed": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "thu": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "fri": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "sat": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "sun": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ]
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://www.thejillbiggsgroup.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "keller-williams-city-life-realty-hoboken": {
+  "site": "https://kwcitylifehoboken.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": [
+    [
+     "10:00",
+     "16:00"
+    ]
+   ],
+   "sun": []
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://kwcitylifehoboken.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "engel-volkers-hoboken-jersey-city": {
+  "site": "https://evrealestate.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "team-francesco-christies-international-real-estate-group-hob": {
+  "site": "https://teamfrancesco.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "century-21-semiao-associates-kearny": {
+  "site": "https://www.century21semiao.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kislak-company": {
+  "site": "https://kislakrealty.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tverdov-housing": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "national-integrity-title-agency": {
+  "site": "https://nationalintegritytitle.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "harper-management": {
+  "site": "https://harpermgt.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mig-real-estate": {
+  "site": "https://mig.properties",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "damario-management-inc": {
+  "site": "https://damarioproperties.net",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tower-management-service-lp": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "atlantic-management-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "city-standard-data-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "scott-title-services-llc": {
+  "site": "https://towntitle.us",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "southern-united-title-agency-llc": {
+  "site": "https://southernunitedtitle.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1081)>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "salem-oak-title-agency-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mid-state-abstract-company": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "homestead-title-agency-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "enterprise-search-abstract-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "accutrack-title-research": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "golden-mortgage-corporation": {
+  "site": "https://goldmortgage.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "sat": [
+    [
+     "10:00",
+     "14:00"
+    ]
+   ],
+   "sun": []
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.goldmortgage.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "platinum-abstract-company-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ams-mortgage-services-inc": {
+  "site": "https://amsmtg.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "independence-search-abstract-co-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "afrm-title-abstract-llc": {
+  "site": "https://afrmtitle.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "presidential-title-agency-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bmg-abstracting-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "myny-real-estate": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-agency-rutherford": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "unify-real-estate-team": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "power-realty-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tarvin-realtors": {
+  "site": "https://tarvinrealtors.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rho-residential": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "realty-executives-elite-homes": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "smith-hanten-properties-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "brick-mortar-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "accord-real-estate-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "salmon-real-estate": {
+  "site": "https://salmonrealestate.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "spiralny": {
+  "site": "https://spiralny.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "exit-realty-lucky-associates": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "greater-realty-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "stanton-company-realtors": {
+  "site": "https://stantonrealtors.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "christina-gibbons-group": {
+  "site": "https://christinagibbonsgroup.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bertelsen-realty-management-co": {
+  "site": "https://bertelsenrealty.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sknj-realty-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "nicholas-real-estate-agency": {
+  "site": "https://nicholasrealestate.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "vera-nechama-realty-v-and-n-group": {
+  "site": "https://vera-nechama.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lattimer-realty": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "daunno-realty-services-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "davis-realtors-davis-realty-group": {
+  "site": "https://davisrealtors.net",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "pollock-properties-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "kza-realty-group-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "prestige-title-agency-inc": {
+  "site": "https://www.prestigetitle.net",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "08:30",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://prestigetitle.net/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sutton-property-management": {
+  "site": "https://suttoneg.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "prime-mortgage-company": {
+  "site": "https://www.primemtgusa.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "passaic-valley-title-service-inc": {
+  "site": "https://www.nj-title-insurance.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "title-agency-of-new-jersey-inc": {
+  "site": "https://www.taofnj.net",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hometown-title-agency-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "quintessential-mortgage-group-llc": {
+  "site": "https://qmgllc.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "investment-title": {
+  "site": "https://investmenttitle.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tlc-loans-trinity-lending-company": {
+  "site": "https://tlc-loans.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "henry-j-austin-health-center": {
+  "site": "https://henryjaustin.org",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
  }
 }

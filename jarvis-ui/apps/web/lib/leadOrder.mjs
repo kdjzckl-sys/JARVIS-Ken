@@ -61,6 +61,15 @@ export const QUAL_LED_STAGES = new Set(["sourced", "contacted"]);
  *
  * Tiers, in order, each one a real question:
  *   1. disqualified        -> dead, never above a live lead
+ *   1b. open today         -> Kenneth 2026-11-14: "all the leads in the pipeline
+ *                             where the business is open today put them at the
+ *                             top of the list". open-now > opens-later >
+ *                             likely-open (unverified) > unknown > closed today,
+ *                             from lib/openToday.mjs. Optional: a caller that
+ *                             passes no `openRankOf` (or a stale-day file, which
+ *                             the server reader empties) gets every lead as
+ *                             "unknown", a no-op, and the old order exactly.
+ *                             R/Y/G and everything below still order WITHIN it.
  *   2. manual priority     -> Kenneth's R/Y/G. Beats every computed signal,
  *                             because it is the one input the machine did not
  *                             produce. This is the tier the dial queue was
@@ -82,13 +91,19 @@ export const QUAL_LED_STAGES = new Set(["sourced", "contacted"]);
  * @param {(d: any) => boolean} ctx.hasPhone
  * @param {(d: any) => number}  ctx.attemptsOf
  * @param {(d: any) => number}  ctx.rankOf     work-rank (autoPriorityScore)
+ * @param {(d: any) => number}  [ctx.openRankOf] open-today rank, lower first
  */
 export function compareLeads(a, b, ctx) {
-  const { hasPhone, attemptsOf, rankOf } = ctx;
+  const { hasPhone, attemptsOf, rankOf, openRankOf } = ctx;
 
   const da = a.qual?.disqualified ? 1 : 0;
   const db = b.qual?.disqualified ? 1 : 0;
   if (da !== db) return da - db;
+
+  if (openRankOf) {
+    const od = openRankOf(a) - openRankOf(b);
+    if (od !== 0) return od;
+  }
 
   const pr = priorityRankOf(a.priority) - priorityRankOf(b.priority);
   if (pr !== 0) return pr;
@@ -143,6 +158,7 @@ export function sortLeads(leads, ctx) {
     hasPhone: once(ctx.hasPhone),
     attemptsOf: once(ctx.attemptsOf),
     rankOf: once(ctx.rankOf),
+    openRankOf: ctx.openRankOf ? once(ctx.openRankOf) : undefined,
   };
   return [...leads].sort((a, b) => compareLeads(a, b, memo));
 }
