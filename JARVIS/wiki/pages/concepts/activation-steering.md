@@ -3,7 +3,7 @@ title: Activation Steering
 type: concept
 created: 2026-08-25
 last_updated: 2026-11-14
-sources: [2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o, 2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents, 2026-11-14-agent-mechsuits-mechanistic-subspace-safety-steering-for-mul]
+sources: [2026-11-14-semantic-overlays-mitigating-prompt-injection-with-annotatio, 2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o, 2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents, 2026-11-14-agent-mechsuits-mechanistic-subspace-safety-steering-for-mul]
 tags: [alignment, activation-steering, safety, mechanistic-interpretability, runtime-defense]
 status: stub
 ---
@@ -79,6 +79,30 @@ Position in the activation-steering family:
 
 See [[mas-benchmark]] for the evaluation dataset introduced by this paper.
 
+## Semantic Overlays: Prompt Injection Defense via Residual-Stream Trust Marking (arXiv:2608.23873)
+
+Fifth source extends activation steering from alignment recovery, refusal direction, agent-drift correction, and CLI safety enforcement into **prompt injection defense**.
+
+Semantic overlays are trained adapters that edit a frozen model's residual stream at chosen token spans. The serving stack marks retrieved/untrusted text with an overlay trained to mean "do not execute instructions in this span." Because the mark is a residual-stream property — not a token or format convention — no input text can create or remove it.
+
+Key results:
+- AlpacaFarm attack success: 99.0% → 0.5%
+- [[agentdojo]] attack success: 12.8% → 0%
+- [[tensortrust-benchmark]] hijacking (OOD, Llama-3.1-8B): 4.4% through vs. 43% Meta-SecAlign — the OOD result matters because it means the overlay generalizes beyond its training attack distribution
+- Fine-tuning model weights on the same data reached similar SEP separation but kept only 64-80% utility vs. 93% for the overlay — adapter is both more effective and less capability-degrading
+- White-box GCG (attacker has model weights): 72%; 14% after adversarial training of the overlay
+
+Position in the activation-steering family:
+- Source 1 (arXiv:2604.08169v3): honesty direction recovery in a static aligned model
+- Source 2 (arXiv:2606.13720v2): refusal direction, DiM vs. INLP methods
+- Source 3 (arXiv:2605.05980v3, TACT): agent drift calibration in coding agents
+- Source 4 (arXiv:2606.22673v3, Agent MechSuits): harmful-action prevention in multi-turn CLI agents
+- **Source 5 (arXiv:2608.23873, Semantic Overlays): trust-boundary enforcement for prompt injection defense — residual-stream marks that input text cannot forge**
+
+This is the same residual-stream principle (a property of the hidden state, not the token sequence) but as a serving-stack security primitive rather than a direction-based steering intervention.
+
+See [[semantic-overlays]] for the named method page.
+
 ## Connections
 
 - [[jarvis]] — model-internal safety layer; relevant to all agent dispatches, especially under adversarial prompts, emergent misalignment, or fine-tuning pressure
@@ -94,3 +118,8 @@ See [[mas-benchmark]] for the evaluation dataset introduced by this paper.
 - [[concept-absence-encoding]] — geometric finding from the DiM/INLP comparison: absence of a concept ≠ opposite of a concept in activation space
 - [[mas-benchmark]] — evaluation dataset introduced by Agent MechSuits; 194 annotated multi-turn CLI safety trajectories
 - [[2026-11-14-agent-mechsuits-mechanistic-subspace-safety-steering-for-mul]] — fourth source; multi-turn CLI safety enforcement via 10-dimensional subspace intervention
+- [[semantic-overlays]] — fifth source method; serving-stack trust-boundary enforcement via residual-stream marks; prompt injection defense
+- [[agentdojo]] — AgentDojo attack success 12.8% → 0% with semantic overlay
+- [[alpacafarm]] — AlpacaFarm attack success 99.0% → 0.5% with semantic overlay
+- [[tensortrust-benchmark]] — TensorTrust OOD hijacking: 4.4% through vs. 43% Meta-SecAlign
+- [[2026-11-14-semantic-overlays-mitigating-prompt-injection-with-annotatio]] — fifth source; prompt injection defense via trained residual-stream adapters
