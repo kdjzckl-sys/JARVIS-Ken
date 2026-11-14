@@ -45,7 +45,7 @@
     }
   ],
   "end": { "headline": "Run it on your own numbers.", "cta": "Free 20-minute call", "sub": "Link in bio" },
-  "caption": "How long does a deal really take at your firm? Your CRM already knows.\n\nSend your CRM export and we'll show the days per stage, and which ones your own best deals prove you can cut. Send your debt schedule and we'll price what each Fed move costs you. No forecast, just exposure.\n\nReal report output, synthetic data. Free 20-minute call, link in bio.",
+  "caption": "How long does a deal really take at your firm? Your CRM already knows.\n\nSend your CRM export and we'll show the days per stage, and which ones your own best deals prove you can cut. Send your debt schedule and we'll price what each Fed move costs you. No forecast, just exposure.\n\nAuctus Systems & Ops is an AI consultancy for owner-run businesses. Real report output, synthetic data. Free 20-minute call, link in bio.",
   "claims": [
     { "claim": "From a CRM export: how long a deal takes, stage by stage",
       "evidence": "Tempo report (os/auctus/gaas/clients/demo-brokerage/report-client.md): \"2. Where the days sit\" table, median per stage." },

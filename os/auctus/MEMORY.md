@@ -272,3 +272,20 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Assembled with ffmpeg; Remotion was out at about 1 GB free RAM.
 - 2026-11-12: Gemini TTS talk voice failure modes: it read a whole line twice (scene 5), and "kill. Keel can't" transcribed as "Kill can't send". Always transcribe VO with faster-whisper before mixing (jarvis-voice venv python, base.en cached; about 5 min per batch under memory pressure). Free tier is about 10 TTS calls a day per model.
 - 2026-11-12: Rev Engine Enterprise (saas-lead-gen-enterprise) local demo now WITHHOLDS every phone, email and DM: the late-Oct provenance gate needs sources the synthetic seed lacks. Its sidebar shows "Monthly quota 50,000 verified leads / mo". Never film it uncropped; it cannot demo verified leads until the seed carries provenance.
+- 2026-11-13: KENNETH: "frame the website and instagram and everything else Auctus as an AI consultancy".
+  - Positioning source: os/auctus/positioning/2026-11-13-ai-consultancy.md. Only the category changes; offer, prices and voice ("I") stay.
+  - Surfaces:
+    - DONE: the Outlook "Auctus" signature.
+    - DONE: 120 drafts (send 1-4 = 61, hold = 59): footer + "an AI consultancy in Hoboken" identity line. Rollback in os/auctus/outbound/2026-11-13-ai-consultancy/rollback-*.json.
+    - DONE: 5 draft generators (email-them/build.py is the live one).
+    - DONE: reel end card ("Auctus Systems & Ops · AI consultancy"); b0 captions.
+    - PENDING: b0 MP4s need re-rendering for the new end card (frames build) once RAM clears.
+    - IG and LinkedIn: copy is in the brief; Kenneth pastes it by hand.
+  - Site: os/auctus/site/build_patch.py does the copy plus the #calculator section and fixes the stale hero "Fri & Sat". ANVIL committed it as a2c3cd2 on branch site/ai-consultancy-calc.
+    - NOT PUSHED: ANVIL needs Kenneth's own go in ANVIL's tab (relayed authority doesn't count for a public push).
+- 2026-11-13: KENNETH: "add a revenue leak & time saving calucator for the website". os/auctus/site/calculator/section.html; the browser test test_calc.py passes 16/16.
+  - Every figure is a visitor input; the formulas are shown. The Book button carries the numbers to Calendly in a1. 48 working weeks a year.
+- 2026-11-13: KENNETH asked for a "large workflow" that watches videos to learn eye-popping reels. Running as wf_9e908fbc-d45; reusable copy at os/auctus/workflows/auctus-reel-watch-lab.js.
+  - The "eyes": bin/auctus/reels/watch.py uses yt-dlp 2026.10.26, SHA-verified, at %LOCALAPPDATA%/jarvis/tools/yt-dlp/.
+  - Output per video: transcript (with whisper word timing for short videos), a 0-3 s hook filmstrip, one frame per shot, cuts per 10 s, wpm and LUFS.
+  - Videos are deleted after each run; watch/ is gitignored. A lock serializes concurrent watch jobs.
