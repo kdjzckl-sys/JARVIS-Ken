@@ -1409,6 +1409,22 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       `python -m scripts.build_coverage_report --month <a real recent month>` for real against live ACRIS/HPD data,
       confirm `docs/goal-2026-10-28/BRIDGE-RADAR.md` is written with counts only (no name anywhere in it), and only
       then check this item off.
+      **HELD 2026-11-14 (stark, next pass):** lessons ledgers checked first -- `bin/loops/lessons/propsignal-bridge-radar.md`
+      and `stark-content.md` both still absent, nothing to apply. Standing pre-flight before the planned commit +
+      live run: `py -3 -I bin/agents/ram-floor.py --check` reported 1176 MB free against the 1500 MB floor --
+      BELOW (this session's own handoff pulse separately flagged the thread itself critical: 927 MB free, floor
+      1500, commit 87%). Confirmed worktree unchanged via `git status --short` in
+      `C:\Users\lionelke\Downloads\propsignal-worktree-bridge`: exactly the same two untracked, already
+      self-test- and pytest-verified files from the prior pass (`scripts/build_coverage_report.py`,
+      `scripts/test_build_coverage_report.py`), still on `feat/bridge-radar`; main checkout at `Prop-Signal-AI`
+      confirmed still on `goal/2026-10-28-masterpiece` via `git branch --show-current`. Per this goal's own
+      established discipline (every prior RAM-below-floor reading has held regardless of how light the pending
+      step looked -- see the six HELD passes under checklist item 4 and the 2026-11-06 HELD pass under checklist
+      item 7), held rather than committing or starting the live ACRIS/HPD network run. Did not touch any file
+      under the worktree. **Item stays unchecked.** Not re-running on a timer; only on a signal that RAM has
+      actually recovered above 1500 MB -- then: commit the two pending files, run
+      `python -m scripts.build_coverage_report --month <a real recent month>` for real, confirm
+      `docs/goal-2026-10-28/BRIDGE-RADAR.md` is written with counts only, and only then check this item off.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
       any row from it goes to a hand-off.
 
