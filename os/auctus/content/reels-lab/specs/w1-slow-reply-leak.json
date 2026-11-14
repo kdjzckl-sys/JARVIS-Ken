@@ -10,11 +10,13 @@
   "bed": true,
   "kicker": "Revenue leak",
   "chip": "Real screen · demo account",
+  "hold": "HOLD (QA 2026-11-14, gates 2 and 7; runs/2026-11-13-watch/qa.md). Do not render. Scene 2's five text cards are not real screens, and their line-by-line build is the unverified arithmetic-cascade technique. Unblock: (1) TORQUE captures the live calculator to screens/site/calculator.html (.reveal visible, <details open>) and lists it in assets.md. (2) aston runs the reels.md swap-in as highlight-hops on that file, with three changes: add a 4th hop on .f:has(#c-val) at 'A new client's'; do not zoom on the default #c-leak figure ($675,000 on the current 60 / $25,000 / 15% / 25% defaults) on 'That's your leak', so zoom to #c-math row 1 instead, or label it as example inputs; and update renderer-v2's stale frame-grab check values. Fallback, Kenneth's call only: keep the cards and relabel the beat as unverified v1 motion. reel.py does not read this field.",
   "scenes": [
     {
       "vo": "What does a slow reply cost you? Four numbers tell you.",
       "shots": [
         { "src": "os/auctus/content/reels-lab/screens/keel/09-card-reply.png", "crop": [0, 92, 390, 299],
+          "kicker": "Slow replies",
           "headline": "What a slow reply costs you.",
           "box": [29, 205, 328, 47] }
       ]
@@ -44,7 +46,7 @@
       ]
     },
     {
-      "vo": "Our diagnostic times the real wait in your CRM, from lead to first real conversation.",
+      "vo": "Or measure it. Our diagnostic times the real wait in your CRM, from lead to first conversation.",
       "shots": [
         { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "Cycle Diagnostic",
           "kicker": "Cycle Diagnostic", "chip": "Real report · synthetic data",
@@ -66,12 +68,12 @@
     { "claim": "On screen (boxed): a message that has waited six days for a reply",
       "evidence": "09-card-reply.png, Keel fixture account: \"Why it's here: Sam wrote 6 days ago (\"Design exercise\") and has not had a reply.\" Demo data, chip on. The VO calls it a slow reply only; it never calls it a lead or a lost sale." },
     { "claim": "Four numbers price a slow reply: inquiries a month, share that go cold before anyone answers, close rate, value of a new client, times twelve months = the leak",
-      "evidence": "Live calculator, https://auctussystemsops.com/ section id=\"calculator\" (fetched logged-out 2026-11-14, Last-Modified 16:39 GMT): leak = inquiries x 12 x cold share x close rate x average value of a new client, shown as \"Revenue leaking from leads that go cold\". Field labels: \"New inquiries a month\", \"Share that go cold before anyone answers\", \"Your close rate when you answer fast\", \"Average value of a new client\". Source: os/auctus/site/calculator/section.html lines 172-174." },
+      "evidence": "Live calculator, https://auctussystemsops.com/ section id=\"calculator\" (re-fetched logged-out 2026-11-14 17:27:50 GMT, HTTP 200, Last-Modified 17:06:59 GMT): leak = inquiries x 12 x cold share x close rate x average value of a new client, shown in the output row labelled \"Revenue leaking\" (the input group above it is labelled \"Leads that go cold\"). Field labels: \"New inquiries a month\", \"Share that go cold before anyone answers\", \"Your close rate when you answer fast\", \"Average value of a new client\". Source: os/auctus/site/calculator/section.html lines 257-260 (inputs read at 257-258; formula at 259-260: coldYr = inq * 12 * cold, lostClients = coldYr * close, leadLeak = lostClients * val)." },
     { "claim": "Four numbers. All yours. (no number is stated as a fact about the viewer)",
-      "evidence": "The cards show the formula only, no values. The calculator's own copy: \"Put in your own numbers. The defaults are only examples.\" Its prefilled 25%, 20% and 50% are never spoken or shown." },
+      "evidence": "The cards show the formula only, no values. The calculator's own copy (live 17:06:59 GMT build): \"Put in your own numbers; the defaults are only examples.\" Its prefilled values (60 inquiries a month, $25,000 client value, 15% cold, 25% close, 50% win-back) are never spoken or shown." },
     { "claim": "Comment LEAK for the calculator (spoken and end-card headline)",
-      "evidence": "The calculator is live at auctussystemsops.com/#calculator (verified 2026-11-14). Kenneth answers keyword comments by hand; nothing is automated. Lesson les-00030 [MKT]." },
-    { "claim": "Our diagnostic times the real wait in your CRM, from lead to first real conversation",
+      "evidence": "The calculator is live at auctussystemsops.com/#calculator (verified 2026-11-14; id=\"calculator\" present on the 17:06:59 GMT build). Kenneth answers keyword comments by hand; nothing is automated. Lesson les-00030 [MKT]." },
+    { "claim": "Or measure it. Our diagnostic times the real wait in your CRM, from lead to first conversation",
       "evidence": "Cycle Diagnostic stage model, os/auctus/gaas/cycle-models.json: stage \"Lead captured\" (next: contacted); \"Two-way contact: The human answered. A voicemail is not contact.\" demo-brokerage analysis.json: stage lead -> next contacted, median dwell 4.0 d. The diagnostic reads a CRM export (b0-diagnostic-cycle claim)." },
     { "claim": "On screen: the Lead captured row (4d median, 2d best quartile, 2d removable)",
       "evidence": "tempo.html section 2, synthetic seed 20260916. The SYNTHETIC banner is in the first report shot, the chip says synthetic on both report shots, and the VO quotes no figure from it." },

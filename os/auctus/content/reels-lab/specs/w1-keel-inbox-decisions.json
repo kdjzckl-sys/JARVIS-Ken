@@ -12,7 +12,7 @@
   "chip": "Real screen · demo account · sends simulated",
   "scenes": [
     {
-      "vo": "Your inbox and calendar, down to six decisions. Already drafted.",
+      "vo": "Your inbox and calendar, down to what needs you. Already drafted.",
       "shots": [
         { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 0, 390, 299],
           "headline": "What needs you, already drafted.",
@@ -67,10 +67,10 @@
     }
   ],
   "end": { "headline": "Comment KEEL for the full demo.", "cta": "Free 20-minute call", "sub": "Link in bio" },
-  "caption": "Your inbox and calendar, down to six decisions. Already drafted.\n\nKeel reads your mail and calendar and drafts what needs you: the replies you owe, the meeting that clashes with the next open slot already picked, the invoice nobody has answered. Each card says why it's there. You approve, hold, or kill each one. Its Google access is read-only, so nothing goes out until you press send.\n\nComment KEEL and we'll send you the full 75-second demo: the reply, the invoice nudge, the calendar move and the weekly receipt, plus the lead engine and the diagnostics.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. A consultancy that builds, not one that hands you a deck. Real screens, demo account, sends simulated. Free 20-minute call, link in bio.",
+  "caption": "Your inbox and calendar, down to what needs you. Already drafted.\n\nKeel reads your mail and calendar and drafts what needs you: the replies you owe, the meeting that clashes with the next open slot already picked, the invoice nobody has answered. Each card says why it's there. You approve, hold, or kill each one. Its Google access is read-only, so nothing goes out until you press send.\n\nComment KEEL and we'll send you the full 75-second demo: the reply, the invoice nudge, the calendar move and the weekly receipt, plus the lead engine and the diagnostics.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. A consultancy that builds, not one that hands you a deck. Real screens, demo account, sends simulated. Free 20-minute call, link in bio.",
   "claims": [
-    { "claim": "Your inbox and calendar, down to six decisions. Already drafted. / What needs you, already drafted.",
-      "evidence": "03-queue-first-card.png: \"Six decisions, already drafted.\" and \"Keel read your mail and calendar and drafted the 6 that need a yes from you.\" Six is the fixture account's count (demo data, chip on), not a result." },
+    { "claim": "Your inbox and calendar, down to what needs you. Already drafted. (VO and caption line 1) / What needs you, already drafted. (headline) / boxed on screen: \"Six decisions, already drafted.\"",
+      "evidence": "03-queue-first-card.png: \"Six decisions, already drafted.\" and \"Keel read your mail and calendar and drafted the 6 that need a yes from you.\" Six is the fixture account's count (demo data, chip on), not a result. QA 2026-11-14 (gate 1): the count is never spoken and never put to the viewer in the second person; it appears only as the app's own boxed text under the demo-account chip." },
     { "claim": "Four replies you owe. One calendar clash. One invoice to chase.",
       "evidence": "03 tab bar: Replies 4, Calendar 1, Follow-ups 1 (fixture). The follow-up is \"Nudge Contoso Outfitters on Invoice 1042\" (03, 08). The calendar card is 07: \"Dentist at 10:30 am overlaps Design review at 11:00 am\"." },
     { "claim": "Still open in your head (headline)",
