@@ -531,8 +531,16 @@ export default function PhoneDialer() {
               Suppressed while searching — search cuts across stages, so a
               heading there would label a block that is not a block.
             */
-            const newBlock = !counts.searching && (i === 0 || shown[i - 1].stage !== lead.stage);
-            const label = stageRows.find((r) => r.key === lead.stage)?.label ?? lead.stage;
+            // Verified open-today leads lead the list across stages (lib/dialer.ts
+            // "OPEN TODAY OUTRANKS THE STAGE GROUPING"), so that block gets its own
+            // headings rather than claiming to be the column's order.
+            const openBlk = (l: CallTarget) =>
+              l.openToday?.s === "open-now" || l.openToday?.s === "opens-later" ? 1 : 0;
+            const newBlock =
+              !counts.searching &&
+              (i === 0 || shown[i - 1].stage !== lead.stage || openBlk(shown[i - 1]) !== openBlk(lead));
+            const stageLabel = stageRows.find((r) => r.key === lead.stage)?.label ?? lead.stage;
+            const label = openBlk(lead) ? `Open today · ${stageLabel}` : stageLabel;
             return (
               <li
                 key={lead.id}
@@ -545,7 +553,9 @@ export default function PhoneDialer() {
                   <div className="sticky top-0 z-10 border-y border-slate-800 bg-slate-900/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400 backdrop-blur">
                     {label}
                     <span className="ml-1.5 font-normal normal-case tracking-normal text-slate-600">
-                      · same order as the {label} column
+                      {openBlk(lead)
+                        ? "· posted hours, ahead of the stage order"
+                        : `· same order as the ${stageLabel} column`}
                     </span>
                   </div>
                 )}

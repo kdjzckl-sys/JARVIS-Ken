@@ -568,11 +568,26 @@ export function buildQueue(
    * The sort is stable, so this preserves the comparator's order within each
    * stage rather than re-deciding it.
    */
+  /*
+   * OPEN TODAY OUTRANKS THE STAGE GROUPING (Kenneth 11-14: "where the business
+   * is open today put them at the top of the list"). The board has one column per
+   * stage, so "top" there means the top of each column, and the comparator already
+   * does that. The dial list is ONE sequence, and grouping by stage alone left an
+   * open-now Contacted lead below a thousand Sourced rows. So VERIFIED open-today
+   * leads (open now / opens later, from posted hours) come first across stages,
+   * still grouped by stage inside that block, and the rest of the book follows in
+   * the old stage grouping. "Likely open" is a weekend guess and does NOT jump the
+   * stage grouping; it leads within its stage, as on the board. With no open-today
+   * file every lead is in the second block, which is byte-for-byte the old order.
+   */
+  const openFirst = (t: CallTarget) => (openRank(t.openToday) <= 1 ? 0 : 1);
   const grouped =
     opts.groupByStage === false
       ? viewed
       : [...viewed].sort(
-          (a, b) => (stageIndex.get(a.stage) ?? 99) - (stageIndex.get(b.stage) ?? 99),
+          (a, b) =>
+            openFirst(a) - openFirst(b) ||
+            (stageIndex.get(a.stage) ?? 99) - (stageIndex.get(b.stage) ?? 99),
         );
 
   return opts.limit ? grouped.slice(0, opts.limit) : grouped;
