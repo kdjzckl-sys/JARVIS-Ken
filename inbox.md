@@ -458,3 +458,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-14 11:05] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
 [2026-11-14 11:06] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.95, turns=10, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-14T10-58-48.log)
 [2026-11-14 11:07] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-14T10-58-51.log) (turns=15, cost=$0.856)
+[2026-11-14 11:12] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-14-ucc-lien-type-filter-delta.md (turns=23, cost=$1.962)
