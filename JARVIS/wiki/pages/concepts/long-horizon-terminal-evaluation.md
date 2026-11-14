@@ -3,10 +3,10 @@ title: Long-Horizon Terminal Evaluation
 type: concept
 created: 2026-10-15
 last_updated: 2026-10-15
-sources: [2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip, 2026-11-05-civbench-a-long-horizon-benchmark-for-tool-mediated-agents-i]
+sources: [2026-11-14-world-model-collapse-as-a-phase-transition, 2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip, 2026-11-05-civbench-a-long-horizon-benchmark-for-tool-mediated-agents-i]
 tags: [ai-evaluation, benchmarking, long-horizon, dense-rewards, terminal-agents]
 status: stub
-last_updated: 2026-11-05
+last_updated: 2026-11-14
 ---
 
 # Long-Horizon Terminal Evaluation
@@ -33,9 +33,15 @@ See [[rocketagent]], [[hierarchical-planning]].
 
 A game-simulation long-horizon benchmark rather than a terminal execution benchmark. Civilization VI as the environment; 76 MCP tools; episodes spanning 300+ turns; partial observability. CivBench introduces two metrics that prior long-horizon benchmarks (including Long-Horizon-Terminal-Bench and RocketAgent) do not measure: **PMR** (whether agents proactively query available strategic state) and **RAG@10** (whether agents execute their own stated near-term commitments within 10 turns). Both failures occur "despite tool access and explicit guidance" — framed as deviations under instruction. See [[civbench]]. (arXiv:2609.02459v2, abstract only)
 
+## World-model collapse: phase diagram for task-stress (2026-11-14)
+
+A structural complement to benchmark-based evaluation: arXiv:2606.31399v3 uses a deterministic task family (true world state known at every step) to characterize *when* agents fail rather than *how often*. The phase diagram — low-stress / sharp transition band / high-stress — gives a testable model of where a deployed agent sits relative to its failure threshold. The sharp-transition finding is relevant to practical deployment: adding a single task step near the critical boundary collapses behavior; the same addition far from the boundary is benign. Mechanism: agents act from a corrupted world model (not a correct model with bad action selection), which is a distinct failure mode from what Long-Horizon-Terminal-Bench, RocketAgent, and CivBench measure.
+
+(2026-11-14-world-model-collapse-as-a-phase-transition; abstract only)
+
 ## Connections
 
-[[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]], [[mcp-agent-evaluation]], [[civbench]]
+[[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]], [[mcp-agent-evaluation]], [[civbench]], [[world-models]]
 
 # TODO: source needed
 

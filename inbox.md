@@ -439,3 +439,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-14 13:22] clipping ingested (auto): **Semantic Overlays: Mitigating Prompt Injection with Annotations Beyond Tokens and Steering Vectors**
 [2026-11-14 13:32] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-14-extro-daily.md (turns=31, cost=$2.8145)
 - [2026-11-14 13:30] clipping ingested (auto): **UMER: Unifying Embedding and Ranking via Pair-Aware Discriminative Reasoning for Universal Multimodal Retrieval**
+[2026-11-14 13:38] pirate FAILED — API max_turns: max_turns
+- [2026-11-14 13:38] clipping ingested (auto): **World-Model Collapse as a Phase Transition**

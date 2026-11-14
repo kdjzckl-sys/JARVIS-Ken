@@ -2,8 +2,8 @@
 title: World Models
 type: concept
 created: 2026-10-19
-last_updated: 2026-11-05
-sources: [2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital, 2026-11-05-baba-in-wonderland-online-self-supervised-dynamics-discovery, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin]
+last_updated: 2026-11-14
+sources: [2026-11-14-world-model-collapse-as-a-phase-transition, 2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital, 2026-11-05-baba-in-wonderland-online-self-supervised-dynamics-discovery, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin]
 tags: [world-models, planning, deep-learning, jepa, agents]
 status: stub
 ---
@@ -56,6 +56,20 @@ The RL-GUI survey (arXiv:2604.27955v2) identifies this as an emerging trend that
 **Position in variants table**: a fifth variant alongside code-based, text-based, JEPA-based, and executable/program-based. Founding source for this axis: abstract only — no specific architecture named; the claim is trend-level, not method-specific.
 
 (2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital)
+
+## World-model collapse as a phase transition (2026-11-14)
+
+A deterministic-task study (arXiv:2606.31399v3) asks whether long-horizon language agents show a phase transition in their ability to maintain an accurate world-state representation. Grid search over six parameters (state size, state dependency, horizon, number of available actions, observation mode, frequency of state changes) produces a three-region phase diagram: low-stress (consistent success), narrow transition band (sharp drop), high-stress (consistent failure).
+
+**load-bearing**: "Stronger models reach the critical boundary later but do not eliminate the sharp transition" — collapse is a structural property of long-horizon agent architectures, not a capability gap fixed by scaling.
+
+Mechanism: the agent loses track of the true world *before* its actions become invalid — it acts from a corrupted world model, not from a correct world model with bad action selection. This is a distinct failure mode from poor action selection over a correct model.
+
+Structural position: a sixth variant in the variants table alongside JEPA, text-based, executable/program-based, GUI-I/O, and code-based. It operates at the measurement level — a phase diagram that characterizes when *any* world model type collapses — rather than proposing a new architecture.
+
+Design rule for JARVIS/Auctus: adding steps or expanding scope in a deployed long-horizon agent can cause sudden failure (not graceful degradation) if it crosses a critical task-parameter threshold. The transition is sharp: a small addition near the boundary collapses behavior; the same addition far from the boundary is benign.
+
+(2026-11-14-world-model-collapse-as-a-phase-transition; abstract only)
 
 ## TODO: source needed
 
