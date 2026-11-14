@@ -60,13 +60,9 @@ Effective date: the date Client pays the payment link or signs this agreement, w
 4.3 Client is under no obligation to buy a build.
 
 
-5. CANCELLATION AND REFUNDS
+5. NO REFUNDS
 
-5.1 Client may cancel by email at any time before the kickoff call and receive a full refund.
-
-5.2 After kickoff, the fee is not refundable, except under 5.3.
-
-5.3 If Auctus does not deliver the three items in 1.3 within 14 calendar days of kickoff, for reasons that are not Client's delay under 2.4, Client may cancel by email and Auctus will refund the full fee.
+5.1 The fee is not refundable, whether Client cancels before or after the kickoff call.
 
 
 6. NO GUARANTEED RESULTS

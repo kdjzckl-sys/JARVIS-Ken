@@ -37,7 +37,7 @@ Duplicate the matching Gmail draft, put in their address, first name and kickoff
 
 **1:00. Walk them through it.**
 
-> "The agreement's attached: seven days, what you get each day, and the refund terms. The link under it is a Stripe checkout, card or bank, $1,250. Take a minute with the agreement first. I'll stay on."
+> "The agreement's attached: seven days and what you get each day. The link under it is a Stripe checkout, card or bank, $1,250. Take a minute with the agreement first. I'll stay on."
 
 Then **stop talking**. Don't fill the silence with a justification or a discount.
 
@@ -55,7 +55,7 @@ Then **stop talking**. Don't fill the silence with a justification or a discount
 >
 > [First name],
 >
-> The agreement is attached. It covers the seven days, what you get each day, and the refund terms.
+> The agreement is attached. It covers the seven days and what you get each day.
 >
 > Once you've read it, this is the payment link: [link]. It's $[1,250 or 2,499], card or bank, through Stripe.
 >
