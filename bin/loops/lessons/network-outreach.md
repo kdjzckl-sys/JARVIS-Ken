@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md.best.bak|21133|20260906010100 -->
+<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
 ## Lessons (newest first)
 - [les-00099] helpful=0 harmful=0 seen=2026-11-13 [2026-11-13] A brief that states a count of the CRM's overdue or sendable contacts must re-derive that set with a sweep run on the send-date calendar, not on the sourcing date, and must report how many of the "overdue" are first-touch dates that merely passed (no prior contact ever sent), so the draft type (first touch vs. re-engagement) is chosen from the sweep result, not from the lane label. Evidence: the 09-05 pass swept `next_touch <= 2026-09-05` across all 168 files (23 due, 22 unblocked, 1 `blocked_by`), noted that `first_touch` is empty on all 168, and concluded the 22 "overdue" were passed planned-first-touch dates, not quiet contacts, so every draft was a first touch and "following up on my note" would have fabricated a prior contact.
 - [les-00098] helpful=0 harmful=0 seen=2026-11-12 [2026-11-12] Every new draft in a brief must carry a deterministic, per-draft "Prerequisites" line, and any send-time check Kenneth must do by hand (e.g., "confirm 'MacKay Shields' on the profile before sending") must be named there, so the draft can't ship against an unverified profile fact.
