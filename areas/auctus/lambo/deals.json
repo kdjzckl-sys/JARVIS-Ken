@@ -38656,7 +38656,7 @@
       "id": "fleetwood-realty",
       "title": "Fleetwood Realty",
       "subtitle": "Linda Rose · Principal Broker / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -38681,9 +38681,9 @@
         "phone": "(914) 447-2975",
         "linkedin": "https://www.linkedin.com/in/linda-rose-31908a21/"
       },
-      "notes": "Cell and email are both printed next to 'LINDA ROSE Principal Broker' on fleetwoodrealty.com. Office (914) 664-5000. 19 W Grand St, Mount Vernon NY 10552. NY DOS: Fleetwood Realty LLC broker licence 49RO0945226 in her name. Owned since May 2000 and established 1988. The office is in ZIP 10552 (the covered ZIP is 10550), so the firm's Mount Vernon rental book, not its office, is what's exposed. · Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The firm lists its own rental complexes (Lindenview Terrace) and Linda Rose ran co-op conversions of rental buildings in lower Westchester. (2026-08-12) · BMW fit 5 / signal 4 / reach 5 · Mount Vernon, NY · SIGNAL CHECK 2026-11-12 STRONG (local regulatory deadline): NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + d",
+      "notes": "Cell and email are both printed next to 'LINDA ROSE Principal Broker' on fleetwoodrealty.com. Office (914) 664-5000. 19 W Grand St, Mount Vernon NY 10552. NY DOS: Fleetwood Realty LLC broker licence 49RO0945226 in her name. Owned since May 2000 and established 1988. The office is in ZIP 10552 (the covered ZIP is 10550), so the firm's Mount Vernon rental book, not its office, is what's exposed. · Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The firm lists its own rental complexes (Lindenview Terrace) and Linda Rose ran co-op conversions of rental buildings in lower Westchester. (2026-08-12) · BMW fit 5 / signal 4 / reach 5 · Mount Vernon, NY · SIGNAL CHECK 2026-11-12 STRONG (local regulatory deadline): NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + d \n\n11/13: not interested",
       "created": "2026-09-29",
-      "updated": "2026-09-29"
+      "updated": "2026-11-14"
     },
     {
       "id": "double-c-realty",
@@ -43366,10 +43366,10 @@
       "id": "rupcoe-plumbing-heating-air-conditioning",
       "title": "RupCoe Plumbing, Heating & Air Conditioning",
       "subtitle": "James (Jim) Coyle · President (co-founder; VP Thomas Ruperto)",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
-      "next_touch": "",
+      "next_touch": "2026-11-18",
       "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
       "priority": null,
       "qual": {
@@ -43391,7 +43391,7 @@
       },
       "notes": "Middlesex. Owner 2 sources: BBB + Bradford White (15 employees). BBB licenses 36BI00724400 / 19HC00302900; which founder holds them is unconfirmed. HIGH GATEKEEPER: BBB office manager Lisa Boehm, and the site advertises 'Phones Answered 24/7' on 888-888-5555 (not dialable under Tri-State rule). Ruperto email tom@rupcoe.com appears on an apprenticeship listing only, so unverified and not shipped. Careers copy is near-identical to Jeffrey Burke's (template vendor). · Signal: Careers page: 'now hiring experienced plumbers and HVAC technicians' (no office role, undated; footer 2026) · src: https://www.rupcoeplumbing.com/careers · BMW fit 4 / signal 2 / reach 2 · South Plainfield, NJ",
       "created": "2026-10-21",
-      "updated": "2026-10-21"
+      "updated": "2026-11-14"
     },
     {
       "id": "dawson-mechanical-contracting-llc",
@@ -43554,10 +43554,10 @@
       "id": "force-plumbing-heating-llc",
       "title": "Force Plumbing & Heating LLC",
       "subtitle": "Joseph Zanghi · Co-owner (with Ali Zanghi)",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
-      "next_touch": "",
+      "next_touch": "2026-11-18",
       "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
       "priority": null,
       "qual": {
@@ -43577,9 +43577,9 @@
       "channels": {
         "phone": "732-850-5720"
       },
-      "notes": "Monmouth. single-source owner (Patch 2020-10-30; the site names no owners). Site licenses: Master Plumber 12626, HVACR 19HC00331500 (holder unconfirmed). GATEKEEPER: site says every call is answered personally by a team member. (no email found) · Signal: Careers page 'now hiring' (no titles, undated) · src: https://www.forceplumbingandheating.com/careers · BMW fit 3 / signal 2 / reach 2 · Hazlet, NJ",
+      "notes": "Monmouth. single-source owner (Patch 2020-10-30; the site names no owners). Site licenses: Master Plumber 12626, HVACR 19HC00331500 (holder unconfirmed). GATEKEEPER: site says every call is answered personally by a team member. (no email found) · Signal: Careers page 'now hiring' (no titles, undated) · src: https://www.forceplumbingandheating.com/careers · BMW fit 3 / signal 2 / reach 2 · Hazlet, NJ \n\n11/13: left info, will call back \n",
       "created": "2026-10-21",
-      "updated": "2026-10-21"
+      "updated": "2026-11-14"
     },
     {
       "id": "flood-watch-plumbing",

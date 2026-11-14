@@ -1,46 +1,37 @@
-# Markets read — 2026-11-14 midday
+# Markets read — 2026-11-14 pre-close
 
-_As of 11:42 ET. NYSE closed (Saturday). Last confirmed prints: Friday Nov 13 close._
+_As of 14:00 ET. NYSE closed (Saturday). Last confirmed prints: Friday Nov 13 close._
 
-## Tape
+**Fed-meeting odds (ZQ futures via engine, quote 2026-11-13; current range 3.75–4.00%; EFFR 10-day median 3.88%):**
+- **Dec 9, 2026:** hike 100% / hold 0% / cut 0% this meeting; most likely +25bp to 4.00–4.25% (p=92.9%); cumulative vs 3.75–4.00%: higher 100% (SOFR options cross-check: 98.4% — gap 1.6pp, in line)
+- **Jan 27, 2027:** hike 69% / hold 31% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 100% (SOFR options: 92.7% — gap 7.3pp, within 10pp); most likely 4.25–4.50%
+- **Mar 17, 2027:** hike 66% / hold 34% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 100% (no SOFR options data for this meeting); most likely 4.50–4.75%
+- **Apr 28, 2027:** hike 34% / hold 66% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 100% (no SOFR options data); most likely 4.50–4.75%
 
-Three events defined the week: (1) Oct CPI +0.4% headline / +0.3% core (Nov 10, Tue) locked the Dec 9 hike at ~86-95% and printed the first back-to-back above-consensus core reads in four months; (2) NVDA -5.5% (Nov 12, Wed) on Jensen Huang's forced exit + DOJ probe, triggering a succession-vacuum rotation into AMD/AVGO +5.5%; (3) 10Y broke through the 5.00% psychological ceiling to 5.10% intraday and held — then extended to 5.15% by Friday close. The result into the weekend: S&P 7,561.67 (-0.40% Fri, -0.4% WoW approx), Nasdaq 25,136.27 (-0.91% Fri), Dow 52,347.55 (+0.10% Fri), VIX 19.30 (+3.2%). Dollar strong at DXY 103.41. Gold $3,886 — the weekly decline from $4,000+ is the cleanest tell: real yields at 5.15% are compressing gold, not a fear bid. WTI $88.56 / Brent $95.84 — oil slight dip, Nov CPI energy fuse still live. The tape going into Monday is: rates-led risk-off, tech distribution (NVDA succession vacuum), value holding relative (Dow +0.10% Friday vs Nasdaq -0.91%), dollar in a bull run on US rate premium.
-
-## Moves that matter
-
-- **10Y UST** 5.15% (+5bps from Wed's 5.10% breakout): The 5% ceiling has become a floor. 30Y at 5.48%. 2Y unconfirmed from Friday but estimated ~4.78-4.80% (derived from prior 2s10s +34-40bp corridor) → 2s10s ~+35-37bps (computed: 5.15% − 4.78% = +37bps). This is structural repricing, not a spike. (Yahoo Finance / Fri Nov 13 close; 2Y estimate derived from prior H.15 prints.)
-
-- **NVDA** $161.01 (−3.12% Fri; −5.5% Wed close): Huang exit + DOJ probe is an overhang the market hasn't cleared. No CEO successor named as of Friday. The stock is trading as a headline binary, not on fundamentals. AMD $534.06 (-10.95% at some point this week per Yahoo movers) and AVGO held as rotation beneficiaries — but that is a valuation catch, not a structural view. If successor named and credible, NVDA +8-12% gap.
-
-- **Gold** $3,886.30 (+0.03% Fri, but ~-3-5% WoW): Real yields at 5.15% 10Y are suppressing the inflation hedge bid. Gold declining alongside equities is a deleveraging signal (margin collateral unwind), not complacency. Same pattern as Oct 30 and Oct 15.
-
-- **DXY** 103.41 (−0.00% Fri): Dollar strength is a function of US rate premium (10Y 5.15% vs G10 peers). Keeps USD/JPY pinned at 159.69 and EUR/USD at 1.10. Rate-carry trade alive — any surprise softening in US data would be a sharp DXY reversal.
-
-- **MRK** $147.76 (+0.58% Fri): Only watchlist green on Friday — consistent with defensive rotation out of AI/tech. BLK/LLY/GEV individual closes not available from this pull.
-
-- **WTI** $88.56 (−0.20%) / **Brent** $95.84 (+0.02%): Oil flat to slightly lower. Keeps Nov CPI energy component lit (BLS energy weight ~6-7%). Needed below $80 WTI to be disinflationary — not there.
-
-- **Copper** $6.09/lb (−1.70% Fri): Industrial metals weakness is the global-growth tell. Copper rolling over at 5.15% 10Y confirms credit-tightening transmission.
-
-## AI-infra basket
-
-NVDA's leadership vacuum is the basket's single risk variable heading into Monday. AMD/AVGO absorbed the rotation trade but those are catch-up bets, not fundamental upgrades. The Moratorium Act (AI Data Center moratorium from the Dem sweep) remains the structural ceiling on power/grid names (GEV, VST, CEG) — their rally thesis depended on US federal AI buildout permitting, and that's now in legislative limbo. Dec 9 hike at 100% adds duration compression across the whole basket: data-center REITs (DLR, EQIX) face the same 50-100bp cap-rate repricing headwind. No new basket catalysts until the NVDA succession news or any FOMC-adjacent Warsh commentary.
-
-## Deals & IPOs
-
-Nothing material confirmed from this weekend pull. Prior M&A signal: Anthropic S-1 (Goldman/MS) filed Oct 26 — no pricing date confirmed. That is the AI-valuation multiple anchor for the season.
-
-## The sensitivity
-
-**NVDA CEO successor announcement** is the Monday binary. Named and credible (prior NVDA executive, insider) → NVDA +8-12% gap, basket relief (+3-5% AI-infra names, VIX -8-10%). Anonymous/external/delayed → another -5-8% leg down, Nasdaq -1.5-2%.
-
-The rate flip: **10Y sustained above 5.20%** (11bps away, any hot Fedspeak or strong data print) → real-estate/REIT basket -4-6%, AI capex multiples compress further, basket -4-5% incremental. 10Y sub-5.00% (requires significant soft data) → basket +6-10% relief, but Dec 9 hike is 100% priced regardless.
+Secondhand aggregators quoted ~88–90% Dec 9 hike (unverified secondhand) — 10+ pp below engine's 100%. Engine is source of record; discrepancy flagged.
 
 ---
 
-**Fed-meeting odds** (ZQ futures via engine, as_of 2026-11-14, quote_date 2026-11-13, stale: false):
+## Tape
 
-- Dec 9, 2026: **hike 100%** (25bp 92.9% / 50bp 7.1%) / hold 0% / cut 0% this meeting; cumulative vs 375-400: higher 100%; most likely: 400-425. SOFR options 98.4% (gap 1.6pp — in-line). ZQ futures via engine.
-- Jan 27, 2027: **hike 69% / hold 31%** / cut 0% this meeting; cumulative vs 375-400: higher 100%; most likely: 425-450. SOFR options 92.7% (gap 7.3pp — in-line). ZQ futures via engine.
-- Mar 17, 2027: **hike 66% / hold 34%** / cut 0% this meeting; cumulative vs 375-400: higher 100%; most likely: 450-475. SOFR options 88.4% vs futures 100% — **11.6pp gap, instruments disagree**; Atlanta Fed SOFR-options report_date 2026-11-12. ZQ futures via engine.
-- Apr 28, 2027: **hike 34% / hold 66%** / cut 0% this meeting; cumulative vs 375-400: higher 100%; most likely: 450-475. SOFR options not available for this window. ZQ futures via engine.
+The week snapped a four-week losing streak (S&P ~+2.5% WoW to ~7,562, Dow ~+2.1% WoW to ~52,320 — USPress.News Nov 13, accessed ~14:00 ET Nov 14) but the dominant story heading into Monday is Jensen Huang's resignation as NVIDIA CEO effective November 12 (SEC 8-K confirmed), landing into a macro backdrop that is hawkish-locked: Oct CPI printed +0.4% MoM headline / +0.3% MoM core (above +0.3%/+0.2% consensus — BLS Nov 10 + CNBC Nov 10), Oct NFP came in +165K vs +65K consensus (CNBC, accessed ~14:00 ET Nov 14), and Oct PPI landed slightly below consensus Friday (Nov 13). That triple drove the 10Y to ~5.15–5.17% (+5bps Friday — CNBC + Goodman-Macro Nov 13 ~14:00 ET), Brent to $96.08/bbl (Trading Economics Nov 13 ~14:00 ET), and December 9 hike odds to 100% priced per ZQ futures (engine above). Friday's equity tape was risk-offered on the chip side: NVDA closed $162.85 (–2.01% — eToro/MarketBeat Nov 13), AMD reversed –8.8% (search aggregators Nov 13), pulling the SOX –3.4% despite index-level weekly gains. Gold fell ~2.5% Friday as 10Y pressed 5% (Rio Times Online Nov 13 "10-Year Tops 5% as Gold Drops 2.5%"; exact gold level unsourced). Monday open is a governance-certainty read on NVDA colliding with a 10Y that is one strong print away from 5.20%.
+
+## Moves that matter
+
+- **NVDA $162.85 (–2.01%):** Jensen Huang out as CEO Nov 12 (SEC 8-K); CFO Colette Kress interim, Harvey C. Jones named first-ever Board Chair. Longest weekly losing streak since Oct 2012. This is a governance/product-roadmap read, not a valuation event yet — hyperscaler contract certainty is the question. (eToro/MarketBeat Nov 13 ~14:00 ET)
+- **AMD –8.8% Friday:** Reversed the Nov 9 +11% gap; no fresh catalyst beyond risk-off. Silicon is bifurcated, not uniform — confirm whether a Monday bid materializes or the reversal extends. (search aggregators Nov 13 ~14:00 ET)
+- **10Y ~5.15–5.17% (+5bps Friday):** Oct CPI core +0.3% MoM is the proximate driver. 2Y estimated ~4.60% (AdvisorPerspectives Nov 6 snapshot extrapolated — exact Nov 13 close unsourced); computed 2s10s: 10Y 5.165% − 2Y est 4.60% = **+55–57bps** (arithmetic shown; 2Y is an estimate, treat as approximate). Bear-steepener character since Oct 28 hold. (CNBC Nov 13 + Goodman-Macro Nov 13 ~14:00 ET)
+- **Brent $96.08 (+0.27%):** Mid-$90s bid held; WTI estimated ~$91–92 derived (Brent-WTI spread ~$4–5; WTI direct unsourced). Energy sector +4.5% WoW — CEG/VST/GEV specific Nov 13 closes unsourced. (Trading Economics / Investing.com Nov 13 ~14:00 ET)
+- **Gold ~–2.5% Friday:** 10Y at 5% trigger drove the safe-haven unwind; gold level unsourced (Rio Times Online Nov 13 ~14:00 ET). Structurally gold vs. 10Y is the rates-vs-fiscal hedge trade — watch Monday.
+
+## AI-infra basket
+
+Silicon is the fault line. NVDA governance void + AMD –8.8% reversal + SOX –3.4% Friday. Power/grid names (CEG, VST, GEV) are unsourced for Friday closes but energy sector +4.5% WoW suggests the power lane held. No basket-wide catalyst this weekend. NVDA leadership — whether Huang returns or Kress is confirmed — is the binary that unlocks or extends the semiconductor drawdown on Monday open.
+
+## Deals & IPOs
+
+Nothing material sourced this run. Energy sector week strength could mask deal flow — confirm Monday open wire.
+
+## The sensitivity
+
+**10Y breaks 5.20%+ on Monday open** → AI basket –4–6%, silicon (NVDA/AMD) leg down extends, GEV/CEG/VST partially cushioned. This triggers if any Fed official delivers weekend commentary that is more hawkish than the 100%-priced Dec 9 hike implies, or if Monday opens with additional inflationary data. Inverse: Warsh weekend signal framing Dec 9 as a "close call" → 10Y retreats toward 5.00–5.05% → relief bid in silicon, NVDA governance discount narrows.

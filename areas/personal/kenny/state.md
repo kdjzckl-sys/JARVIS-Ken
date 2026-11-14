@@ -481,3 +481,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-13 18:15 | podcast read: 54th stale pull — operator-control repricing (Venice/NVDA parallel), regulatory displacement (Binance/GEV), claim-on-cashflow at 5.10% 10Y | slug: markets-podcast
 - 2026-11-14 18:15 | podcast read: 55th stale pull — Spotify index ceiling Jul 6 2026 unchanged; structural reads held (claim-on-cashflow, operator-control repricing, regulatory displacement at 10Y 5.10%) | slug: markets-podcast
 - 2026-11-14 11:42 | midday read: week closes on triple-shock — Oct CPI hot/NVDA Huang exit/10Y 5.15% breakout; S&P 7,561.67 -0.40%/Nasdaq -0.91%/VIX 19.30; NVDA succession vacuum is Monday binary | slug: markets-midday
+
+- 2026-11-14 14:00 | preclose read: NVDA CEO void + 10Y 5.15% hawkish lock — Dec 9 hike 100%; silicon -2-8.8% Fri, energy +4.5% wk, Monday open is a governance binary | slug: markets-preclose
