@@ -6,6 +6,27 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-13, stark, 74th pass)
+**No increment — re-verified, still blocked, unchanged from the 73rd pass.** Checklist grep
+(`^- \[[ x]\]`) confirms 13 checked, exactly one unchecked — `Postgres parity for new workspaces`
+(goals/wall-street-os.md:1564). Checked the worktree from the correct repo this time (per the
+73rd pass's methodology fix — `wso-worktree-stark` is a linked worktree of `wall-street-os`, not
+JARVIS, so it never shows in JARVIS's own `git worktree list`): `git -C
+../wso-worktree-stark status --short` returns clean, `git -C ../wso-worktree-stark log -1
+--oneline` shows `689c13b feat(exclusivity): wire R2 holds into
+queryCompanies/pipeline/moveStage/startCadence` on `feat/accounts-connectors` — unchanged since
+the 50th pass's commit. `mcp__neon__list_projects(search: "wall-street")` → still zero results.
+The blocker is unchanged and genuinely external: Kenneth needs to provision a Postgres host
+(new Neon/Supabase project, or reuse an existing one) and hand over `DATABASE_URL` +
+`WSO_ORG_ID` before migration 0008 (composite PKs across the six `wso_*` tables) can be written
+and run against a real branch. Lessons ledgers named in the brief
+(`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`) still do not exist
+at those paths — `ls bin/loops/lessons/` lists the same 22 files, neither name among them; only
+`stark-ui.md` exists and its two lessons (library-adoption evidence discipline) don't bear on
+this blocker. Kept this pass to git/grep/MCP-read only — no build/typecheck/gate commands run,
+no subagents started, since there is nothing to build against a database that doesn't exist.
+**Nothing moves on the checklist until Kenneth provisions a Postgres host.**
+
 ## Status note (2026-11-13, stark, 73rd pass)
 **No increment on the checklist — still blocked — but corrected a methodology error at least
 20 prior passes (the 44th-72nd) repeated.** Every one of those passes ran `git worktree list`
