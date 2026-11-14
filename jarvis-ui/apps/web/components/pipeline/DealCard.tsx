@@ -17,6 +17,7 @@ import type { LeadVerdict } from "@/lib/outbound-engine.mjs";
 import { VerificationDots } from "./VerificationDots";
 import { RoutedChips } from "./RoutedChips";
 import { LAMBO_COLOR } from "./channels";
+import { OPEN_COLOR } from "@/lib/openToday.mjs";
 
 const PRIORITY_OPTIONS: Array<"green" | "yellow" | "red"> = ["green", "yellow", "red"];
 
@@ -150,6 +151,7 @@ function DealCardImpl({
   showOutbound = false,
   dim = false,
   onReply,
+  openBadge,
 }: {
   deal: Deal;
   config: PipelineConfig;
@@ -167,6 +169,8 @@ function DealCardImpl({
   dim?: boolean;
   /** reply → lambo (Contacted cards only). */
   onReply?: (deal: Deal) => void;
+  /** Open-today status + badge text (lib/openTodayServer.ts). Absent = hours unknown. */
+  openBadge?: { s: string; b: string | null };
 }) {
   const today = todayStr();
   const acv = fmtAcv(deal.acv);
@@ -272,6 +276,23 @@ function DealCardImpl({
                   <span className="text-[var(--text-faint)]">no phone</span>
                 )}
               </div>
+            ) : null}
+            {openBadge?.b ? (
+              <span
+                className="mt-0.5 inline-block rounded px-1 py-px text-[9.5px] font-medium leading-tight"
+                style={{
+                  color: OPEN_COLOR[openBadge.s] ?? "var(--text-faint)",
+                  background: `color-mix(in srgb, ${OPEN_COLOR[openBadge.s] ?? "#9ca3af"} 13%, transparent)`,
+                  border: openBadge.s === "likely-open" ? "1px dashed currentColor" : "1px solid transparent",
+                }}
+                title={
+                  openBadge.s === "likely-open"
+                    ? "No posted hours. Weekend norm for this industry, so it sorts below verified hours."
+                    : "From the business's own posted hours, checked against the ET clock."
+                }
+              >
+                {openBadge.b}
+              </span>
             ) : null}
           </div>
         </div>
@@ -411,6 +432,8 @@ export const DealCard = memo(DealCardImpl, (p, n) => {
     p.interactive === n.interactive &&
     p.phone?.phone === n.phone?.phone &&
     p.phone?.confidence === n.phone?.confidence &&
+    p.openBadge?.s === n.openBadge?.s &&
+    p.openBadge?.b === n.openBadge?.b &&
     sameVerdict(p.verdict, n.verdict)
   );
 });

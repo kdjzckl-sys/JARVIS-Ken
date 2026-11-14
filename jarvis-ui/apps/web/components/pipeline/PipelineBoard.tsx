@@ -15,6 +15,7 @@ import {
 // no longer imported here because the comparator owns that tier now — importing
 // it back is how the two orders would start to drift again.
 import { sortLeads } from "@/lib/leadOrder.mjs";
+import { openRank } from "@/lib/openToday.mjs";
 import { fmtMoney } from "@/lib/pipelineStats.mjs";
 
 /** Does a lead's verdict match the active channel filter? spark = the follow-up flag. */
@@ -77,12 +78,14 @@ function sortDeals(
   _stageIndex: number,
   hasPhone: (d: Deal) => boolean,
   attemptsOf: (d: Deal) => number,
+  openRankOf?: (d: Deal) => number,
 ): Deal[] {
   const today = todayStr();
   return sortLeads(deals, {
     hasPhone,
     attemptsOf,
     rankOf: (d) => autoPriorityScore(d, today),
+    openRankOf,
   });
 }
 
@@ -147,6 +150,7 @@ export function PipelineBoard({
   phoneByCompany,
   enrichedPhones,
   callAttempts,
+  openToday,
   dialableByStage,
   perLead,
   channelFilter,
@@ -164,6 +168,11 @@ export function PipelineBoard({
   enrichedPhones?: Record<string, { phone: string; confidence: string }>;
   /** lead id -> logged call attempts, from the same log the dial lane reads. */
   callAttempts?: Record<string, number>;
+  /**
+   * lead id -> open-today status + badge, the same map the dial queue sorts by.
+   * Kenneth 11-14: leads open today go to the top of each column.
+   */
+  openToday?: Record<string, { s: string; b: string | null }>;
   /**
    * stage key -> how many of that column can be DIALED right now, from
    * /api/dial/stages. The column count and this differ by 334 across the two
@@ -220,15 +229,16 @@ export function PipelineBoard({
     // phone" card and a bottom-sorted card always agree.
     const hasPhone = (d: Deal) => phoneFor(d) !== null;
     const attemptsOf = (d: Deal) => callAttempts?.[d.id] ?? 0;
+    const openRankOf = openToday ? (d: Deal) => openRank(openToday[d.id]) : undefined;
     const byStage: Record<string, Deal[]> = {};
     for (const s of config.stages) byStage[s.key] = [];
     for (const d of deals) byStage[d.stage]?.push(d);
     const out: Record<string, Deal[]> = {};
     config.stages.forEach((s, idx) => {
-      out[s.key] = sortDeals(byStage[s.key], idx, hasPhone, attemptsOf);
+      out[s.key] = sortDeals(byStage[s.key], idx, hasPhone, attemptsOf, openRankOf);
     });
     return out;
-  }, [deals, config.stages, phoneFor, callAttempts]);
+  }, [deals, config.stages, phoneFor, callAttempts, openToday]);
 
   return (
     <div className="flex h-full gap-3 overflow-x-auto pb-2">
@@ -336,6 +346,7 @@ export function PipelineBoard({
                   showOutbound={outboundZone}
                   dim={channelFilter ? !matchesChannel(perLead?.[d.id], channelFilter) : false}
                   onReply={stage.key === "contacted" ? onReply : undefined}
+                  openBadge={openToday?.[d.id]}
                 />
               ))}
               {shownCards.length < col.length ? (

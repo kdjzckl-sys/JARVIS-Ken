@@ -33,6 +33,15 @@ export const OPEN_RANK = Object.freeze({
 });
 export const OPEN_UNKNOWN = 3;
 
+/** Badge colour per status. likely-open is deliberately grey: a guess, not a green light. */
+export const OPEN_COLOR = Object.freeze({
+  "open-now": "#34d399",
+  "opens-later": "#38bdf8",
+  "likely-open": "#9ca3af",
+  "closed-today": "#fb7185",
+  "closed-for-today": "#fb7185",
+});
+
 /** @param {{ s?: string } | null | undefined} entry */
 export function openRank(entry) {
   if (!entry || !entry.s) return OPEN_UNKNOWN;
