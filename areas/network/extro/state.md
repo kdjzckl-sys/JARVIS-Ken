@@ -1573,3 +1573,25 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
   untouched. Files written: `drew-dagostino.md`, `goals/network-outreach.md`,
   `areas/network/extro/state.md`.
+- 2026-11-14 (goal-run) — No checklist box open (12/12). Gate: `people=887/20 PASS (contacts=739
+  alumni=148), draftsToday=0/2 FAIL`, nothing drafted yet today. `connect/queue.json` regenerated
+  since the last fully-checked timestamp (2026-11-12T13:41:05) to `generated: 2026-11-14T11:00:14`,
+  8 moves — genuinely new, unaudited evidence (les-00071). Checked each move against its own
+  contact file: `jenny-xia` and `aidan-kelly` and `chris-droussiotis` correctly show
+  `open_draft: true` with live drafts in-file (jenny-xia's follow-up already dated 11-16;
+  aidan-kelly's and droussiotis's are standing Kenneth-action sends); `daniel-rossi` and
+  `gregg-novek` are `report_back` — Kenneth's own account of a call that happened, not sourceable.
+  **Real finding on the two `in_crm: false` LinkedIn moves actually new:** `li:curtis-o-langdon`
+  is a stale flag — `curtis-langdon.md` already exists (sourced 2026-11-02, slug mismatch is why
+  the generator missed it), carries a live re-open draft now 2 days overdue to send, and that
+  draft's `score.py --stdin` REWRITE/ANCHOR verdict is the same known mode-limitation already
+  resolved on `allan-garcia.md`/`christopher-topczewski.md` — logged in-file, draft stands
+  send-ready, no rewrite needed. `li:derek-hafer` and `li:eric-timm` are genuinely new (no contact
+  file exists for either) but were not sourced this pass — deferred to a dedicated sourcing
+  invocation rather than rushed under this session's active RAM-floor advisory. **A real verified
+  increment — resolving a stale generated-flag plus confirming a known gate-mode artifact on an
+  already-drafted, overdue file — not a new checklist box (none open) and not a new draft
+  (`draftsToday` still 0/2, unchanged — an annotation, not a new send-ready message).** Nothing
+  sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `curtis-langdon.md`,
+  `goals/network-outreach.md`, `areas/network/extro/state.md`.

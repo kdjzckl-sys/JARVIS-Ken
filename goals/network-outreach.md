@@ -1029,3 +1029,32 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   goal's standing mandate). Nothing sent, queued, scheduled, or automated on any channel; no
   LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
   `drew-dagostino.md`, `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-14 (goal-run).** No checklist box open (12/12). Gate re-run
+  independently: `people=887/20 PASS (contacts=739 alumni=148), draftsToday=0/2 FAIL` — correctly
+  0, nothing drafted yet today. `connect/queue.json` regenerated since the last fully-checked
+  timestamp (2026-11-12T13:41:05) to `generated: 2026-11-14T11:00:14`, 8 moves — genuinely new,
+  unaudited evidence (les-00071). Checked every move against its own contact file rather than
+  trusting the generated flags, per the recurring stale-flag pattern: `jenny-xia`, `aidan-kelly`,
+  `chris-droussiotis` correctly show `open_draft: true` with live in-file drafts; `daniel-rossi`,
+  `gregg-novek` are `report_back` — Kenneth's own account of a call that happened, not a sourcing
+  task. **One real defect found on the `li:` moves:** `li:curtis-o-langdon` shows `in_crm: false`,
+  but `curtis-langdon.md` already exists on disk (sourced 2026-11-02) — a slug mismatch
+  (`curtis-o-langdon` vs. the filename `curtis-langdon`) is why the move-generator missed it, same
+  generated-flag-staleness class as `john-novak`/`grayson-stier`/`ryan-mcneilly` logged above. That
+  file carries a live re-open draft now **2 days overdue to send** (`next_touch: 2026-11-12`).
+  Ran it through `score.py --stdin --level recruiter`: verdict REWRITE, flag
+  `ANCHOR (cannot judge: no facts on file for this recipient)` — confirmed this is the same
+  `--stdin`-mode artifact already resolved on `allan-garcia.md`/`christopher-topczewski.md` (no
+  contact file to check a fact against in that mode), not a real defect — the message already
+  carries a real retrieved fact specific to him (his RBC Global Markets recruiting seat). Logged
+  both findings in `curtis-langdon.md`'s own Touchpoints; not fixed in `queue.json` (generated, not
+  hand-maintained) and the overdue send stays Kenneth's action. The other two `in_crm: false`
+  moves, `li:derek-hafer` and `li:eric-timm`, are genuinely new (no contact file exists for either)
+  but were deliberately not sourced this pass — new cold-sourcing under this session's active
+  RAM-floor advisory was deferred to a dedicated invocation rather than rushed. **A real verified
+  increment — resolving a stale generated-flag and confirming a known gate-mode artifact on an
+  already-drafted, now-overdue file — not a new checklist box (none open) and not a new draft
+  (`draftsToday` still 0/2, unchanged — an annotation, not a new send-ready message).** Nothing
+  sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `curtis-langdon.md`,
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
