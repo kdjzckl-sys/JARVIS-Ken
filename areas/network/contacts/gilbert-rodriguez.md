@@ -11,7 +11,7 @@ sourced: 2026-10-21
 first_touch: 2026-02-26
 planned_first_touch: ""
 last_touch: 2026-02-26
-next_touch: 2026-10-31
+next_touch: 2026-11-18
 priority: medium
 pirate_overlap: false
 linkedin: "https://www.linkedin.com/in/gilbert-rodriguez-698b221b4"
@@ -54,6 +54,7 @@ source_urls:
 
 - 2026-02-26: Kenneth's own cold open (consulting pitch, asked for a call). No reply on record.
 - 2026-10-21: Entered from the `connect/queue.json` 2026-10-21 09:31 generation (`li:gilbert-rodriguez`, `in_crm: false`), hook "knows someone at JPMorganChase... a question to them, not an intro." Verified the real row via `bin/network/linkedin_graph.py firm "jpmorgan"`/`gap --csv` rather than trusting the queue's name-derived slug (`les-00019`/`les-00030`). Follow-up drafted above. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Wed 2026-11-18.
 
 ## Notes
 

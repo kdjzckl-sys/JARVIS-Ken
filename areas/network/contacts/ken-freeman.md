@@ -12,7 +12,7 @@ sourced: 2026-08-04
 first_touch: 2026-10-27
 planned_first_touch: 2026-10-23
 last_touch: 2026-10-27
-next_touch: 2026-10-23
+next_touch: 2026-11-18
 priority: high
 pirate_overlap: false
 email: ken.freeman@rutgers.edu
@@ -222,6 +222,7 @@ He is the contact where lateness costs the most.
 - 2026-08-04 — Sourced by extro from Rutgers Business School's own Road to Wall Street page, seat continuity cross-checked against RBS's own 2019 news item. **Gated on address retrieval. No contact.**
 - 2026-08-05 — **Gate lifted.** RBS faculty page retrieved (adds "Assistant Professor of Professional Practice, Finance & Economics"); his own company site `theroadtowallstreet.com` retrieved and publishes a LinkedIn URL, an email, and two creator handles. Channel set to LinkedIn, draft written, staged 2026-09-15. Still no contact.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-15 -> 2026-10-23. Gate: SEND. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Wed 2026-11-18.
 
 ## Notes
 

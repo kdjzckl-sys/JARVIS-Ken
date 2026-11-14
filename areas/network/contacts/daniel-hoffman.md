@@ -13,7 +13,7 @@ sourced: 2026-10-04
 first_touch: 2026-03-14
 planned_first_touch: ""
 last_touch: 2026-03-14
-next_touch: 2026-11-04
+next_touch: 2026-11-20
 priority: low
 pirate_overlap: false
 email: ""
@@ -41,6 +41,7 @@ queued_at: "2026-10-04"
 ## Touchpoints
 - 2026-03-14 — Kenneth's formal opener (old template, ~150 words). No reply.
 - 2026-10-04 — Entered from the connect queue (move: linkedin_note). Second touch drafted, send 2026-11-04. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Fri 2026-11-20.
 
 ## Draft — LinkedIn message (same thread, send 2026-11-04)
 

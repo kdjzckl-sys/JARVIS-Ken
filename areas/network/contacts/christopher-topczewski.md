@@ -12,7 +12,7 @@ status: warm-dormant
 sourced: 2026-10-13
 first_touch: 2026-03-17
 last_touch: 2026-03-17
-next_touch: 2026-11-09
+next_touch: 2026-11-17
 priority: medium
 pirate_overlap: false
 email: ""
@@ -57,3 +57,4 @@ deal-sourcing work: the shared-work hook is real.
 - 2026-10-13 (retry) | draft rewritten to offer concrete slots instead of asking him to pick a time; superseded text kept in the brief.
 - 2026-11-06 | connect queue report_back: thread re-read (3 msgs, last 03-17), so the 10-27 draft never went out. Same text, call days moved to Tue 11/17 / Thu 11/19, send Mon 11-09. Gate vp MASS 7 / SIGNAL 59, only flag the stdin ANCHOR. Nothing sent (extro-daily).
 - 2026-11-07 (goal-run) — Resolved the unexplained `--stdin` ANCHOR flag left open above, same ambiguity class already closed on `allan-garcia.md`: read `os/career/outreach/score.py:389-394` directly — `anchor_judgeable` is false under `--stdin` because that mode has no contact file to check a fact against, so the flag reads "(cannot judge: no facts on file for this recipient)," not a hard fail. Checked whether this draft actually needs a third-party anchor fact it is missing: it does not — the message's anchor is the shared prior conversation itself (Kenneth's six-word answer, Topczewski's own question) plus the real Acquisition Network / Mystic Capital Advisors Group shared-work parallel already named in "Why he is on the gone-quiet ledger" above, not a retrieved external stat. No fact was missed; nothing to add or verify. Confirmed send-ready as scored.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Tue 2026-11-17.

@@ -13,7 +13,7 @@ sourced: 2026-10-05
 first_touch: 2026-08-09
 planned_first_touch: ""
 last_touch: 2026-08-10
-next_touch: 2026-10-22
+next_touch: 2026-11-19
 priority: medium
 pirate_overlap: false
 email: ""
@@ -55,6 +55,7 @@ The queue issued him as `report_back`, but he gave no advice, so there's nothing
 - 2026-09-12: Dropped with the Primerica August cohort (no phone handoff, no agreed time).
 - 2026-10-05: Entered from the connect queue (`li:grayson-stier`, move report_back, re-cut as a reset). Draft in `connect/drafts/2026-10-05.md`, send Wed 2026-10-07. Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): the 10-10 question-only note now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 10-12 -> 10-22 (JPM warm threads staggered: Rizzo 10-15, Rossi 10-16, Nelson 10-20, Stier 10-22). Gate analyst: SEND. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Thu 2026-11-19.
 
 ## Notes
 - His school isn't on file. Don't assert one.

@@ -11,7 +11,7 @@ status: warm-lapsed
 sourced: 2026-09-17
 first_touch: 2025-11-24
 last_touch: 2026-02-28
-next_touch: 2026-10-15
+next_touch: 2026-11-16
 priority: high
 pirate_overlap: true
 email: ""
@@ -179,6 +179,7 @@ returned zero from this box.)*
 - 2026-10-02 — Gone-quiet ledger: class (a), Kenneth owes the move (he cancelled the agreed 2025-11-28 call and never sent the promised times). **Overdue since 09-28 and absent from the 10-01 send sheet.** Re-dated to **2026-10-08**, the first warm JPMorgan door; cold JPM notes (hart 10-16, dimauro 10-22, kewlani 10-29) should wait behind the warm ones. Draft unchanged. Nothing sent.
 - 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. No admissible source names him with an address.
 - 2026-10-15 — Call-push re-engage (OUTCRY dispatch): new in-thread draft owns the 2025-11-28 cancellation and ends in a 10-minute call ask (Tue 10/20 or Wed 10/21 after the close). Dispatch overrides the earlier "question first, let him re-offer" call: Kenneth's stated goal is a call. Both older drafts retired, not deleted. Send 10-08 -> 10-15. Gate vp: SEND. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Mon 2026-11-16.
 
 ## Notes
 

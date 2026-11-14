@@ -12,7 +12,7 @@ status: warm-lapsed
 sourced: 2026-10-13
 first_touch: 2026-03-17
 last_touch: 2026-03-17
-next_touch: 2026-10-22
+next_touch: 2026-11-19
 priority: medium
 pirate_overlap: true   # pirate alumni/unverified.md lists an "Anders Opitz", Stillman '20, 2020 CFA Research Challenge championship team, with firm and title NOT PUBLISHED. Same person is LIKELY (rare name, '20 fits an associate seat) but NOT confirmed.
 email: ""
@@ -59,3 +59,4 @@ Pre-send: profile still shows Regions; if it shows Seton Hall, Kenneth may add "
 - 2026-03-17 | cold note -> reply in 21 min offering call/lunch -> Kenneth promised times, never sent.
 - 2026-10-13 | extro gone-quiet ledger: file created, close-the-loop drafted for 10-22.
 - 2026-10-13 (retry) | draft rewritten to offer concrete slots instead of asking him to pick a time; superseded text kept in the brief.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Thu 2026-11-19.

@@ -12,7 +12,7 @@ sourced: 2026-07-31
 first_touch: 2026-10-14
 planned_first_touch: 2026-10-26
 last_touch: 2026-10-14
-next_touch: 2026-10-26
+next_touch: 2026-11-16
 priority: high
 pirate_overlap: false
 email: phil.mackintosh@nasdaq.com
@@ -94,6 +94,7 @@ to the cheapest possible request.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0; nasdaq.com author page timed out. Firstname.Lastname@Nasdaq.com reconfirmed (David.Lurie@, Ato.Garrett@, Nasdaq release 2025-09-29).
 - 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). CONFIRMED phil.mackintosh@nasdaq.com: his own author line, Journal of Investing 33(1), DOI 10.3905/joi.2023.1.290 (2023-11-10 online / 2024-01-02 issue). The 10-05 send was Google-blocked outbound, not refused by Nasdaq. Send only under the resend plan rules.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-08 -> 2026-10-26. Gate: REWRITE (HELD: md call ask). Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Mon 2026-11-16.
 
 ## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-08)
 

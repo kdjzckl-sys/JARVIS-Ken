@@ -14,7 +14,7 @@ sourced: 2026-11-02
 first_touch: 2026-03-17
 planned_first_touch: ""
 last_touch: 2026-03-17
-next_touch: 2026-11-12
+next_touch: 2026-11-19
 priority: high
 pirate_overlap: false
 blocked_by: ""
@@ -48,6 +48,7 @@ He controls the RBC Global Markets funnel directly. One recruiter who recognizes
 - 2026-03-17 — Kenneth's only message: the old formal template ("Mr. Langdon... coffee near your headquarters"). No reply.
 - 2026-11-02 — Entered by extro (Part A). Re-open drafted in `connect/drafts/2026-11-02.md`, send Thu 11-12 (after ken-maruri's RBC touch on 11-04). Nothing sent.
 - 2026-11-14 — **Two findings, goal-run.** (1) Today's `connect/queue.json` (generated 2026-11-14T11:00:14) flags `li:curtis-o-langdon` as `in_crm: false` — stale, same class of generated-flag bug as `john-novak`/`grayson-stier`/`ryan-mcneilly` above: this file already exists, the slug (`curtis-o-langdon`) just doesn't match the filename (`curtis-langdon.md`), so the move-generator's name match missed it. Not fixed in `queue.json` (generated, not hand-maintained); flagged here so a future pass doesn't re-source this person as new. (2) The 11-02 re-open draft's `next_touch: 2026-11-12` is now **2 days overdue to send** — Kenneth's action, not a file fix. Re-ran the draft through `score.py --stdin --level recruiter`: verdict REWRITE, MASS 5 / SIGNAL 59, flag `ANCHOR (cannot judge: no facts on file for this recipient)`. Confirmed this is the known `--stdin`-mode limitation already resolved on `allan-garcia.md`/`christopher-topczewski.md` (the mode has no contact file to check a fact against) — the message does carry a real, person-specific, retrieved fact ("You lead Global Markets recruiting at RBC," from the LinkedIn export), so REWRITE is a mode artifact, not a real defect. Draft stands as-is, ready to send; no rewrite performed.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Thu 2026-11-19.
 
 ## Notes
 - The export lists a personal email address for him. It isn't recorded here and isn't a channel: the `s-and-t` lane runs on LinkedIn, and a personal address isn't a cold-email target.

@@ -12,7 +12,7 @@ sourced: 2026-09-18
 first_touch: 2026-03-17
 planned_first_touch: ""   # superseded: the first touch already happened 2026-03-17
 last_touch: 2026-03-17
-next_touch: 2026-10-15
+next_touch: 2026-11-17
 priority: high
 pirate_overlap: true   # pirate alumni/pipeline.md Draft AC (Nov 4 panel ask, written cold). Handoff noted 2026-10-13.
 email: ""
@@ -133,6 +133,7 @@ move the easy one. Resolve the program route first; the message follows from it.
 - 2026-09-18 — Sourced from the Stillman School of Business Executive Mentorship Program roster on Seton Hall's own domain. Five-field gate cleared. Entered routed-to-program rather than blocked-on-channel, staged 2026-12-01. Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): close-the-loop keeps the in-person offer (Thu 10/29 8:30am or Wed 11/4 5pm) and adds a 10-minute phone call at the same times; trimmed to 66 words and the Acquisition Network line dropped (it read as current; AcqNet is past). Old draft retired, not deleted. Send 10-23 -> 10-16. Gate associate: SEND. Nothing sent.
 - 2026-10-15 — Pulled forward from 2026-10-16 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Tue 2026-11-17.
 
 ## Notes
 

@@ -11,7 +11,7 @@ status: spoke
 sourced: 2026-09-17
 first_touch: 2025-12-02
 last_touch: 2026-01-06
-next_touch: 2026-10-19
+next_touch: 2026-11-16
 priority: high
 pirate_overlap: true
 email: ""
@@ -298,6 +298,7 @@ Kenneth's own guess is how the ask dies.
 - 2026-10-02 — Gone-quiet ledger: class (a), Kenneth owes the move (he self-deferred after the 01-06 call). Found **missing from the 10-01 send sheet** while overdue since 09-28. Moved AHEAD of ryan-mcneilly.md as the first door into 437 Madison: send **2026-10-05**. The 09-25 rewrite sends as written. Nothing sent.
 - 2026-10-15 — Call-push re-engage (OUTCRY dispatch): in-thread draft ends in a 10-minute call ask (Thu 10/22 or Tue 10/27, around 2). Older drafts retired, not deleted; the "I'm applying through the portal regardless" clause is dropped (no requisition, not applied). Send 10-05 -> 10-19, four days behind Ryan McNeilly. Gate md: REWRITE on the call ask only, which levels.json unlocks after a reply (he called Kenneth 2026-01-06). Nothing sent.
 - 2026-11-10 — Coffee pass: HELD, no ask written. FINRA BrokerCheck CRD 2819423 re-checked live: Active, Santander US Capital Markets, NY branch; fi-desk.com (early 2026) confirms the FX sales title. MD call-ask gate holds: no coffee or call ask as the opener. The 10-15 call-ask draft (send 10-19) has no logged send, so the thread still stands at the 2026-01-06 call. Next touch is a report-back with no time ask (Hall Street Fund co-VP, the FOMC work). The Seton Hall alum tie has no second source, so it stays out of any message. Still the one Santander door, ahead of ryan-mcneilly.md. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Mon 2026-11-16.
 
 ## 437 Madison sweep, 2026-09-18 — what was found and deliberately NOT entered
 

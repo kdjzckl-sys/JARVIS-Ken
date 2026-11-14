@@ -13,7 +13,7 @@ sourced: 2026-10-02
 first_touch: 2026-03-05
 planned_first_touch: ""
 last_touch: 2026-03-31
-next_touch: 2026-11-04
+next_touch: 2026-11-18
 priority: high
 pirate_overlap: false
 email: ""
@@ -48,6 +48,7 @@ He is the only person in Kenneth's export who actually **dialed Kenneth's phone*
 - 2026-10-02 — Entered by extro from the gone-quiet ledger (warm thread that was outside the CRM). Re-open drafted below for 2026-10-23. Nothing sent.
 - 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-04 draft already asks for a call (Tue 10/27 at 7:30, his own after-7 window); text unchanged. Send 10-23 -> 10-20. Nothing sent.
 - 2026-11-02 — Queue re-served `report_back`. The 10-04 live send (send 10-23, call Tue 10/27) was never sent and its days had passed. Superseded by the text in `connect/drafts/2026-11-02.md`: send Wed 11-04, call Tue 11/10 at 7:30 (his own after-7 window). Report-back content = what Kenneth did since (co-VP, FOMC model); no advice claimed. next_touch 10-20 -> 11-04. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Wed 2026-11-18.
 
 ## Draft - re-open (LinkedIn, existing thread, send 2026-10-23)
 

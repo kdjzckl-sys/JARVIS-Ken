@@ -13,7 +13,7 @@ sourced: 2026-10-02
 first_touch: 2026-04-07
 planned_first_touch: ""
 last_touch: 2026-04-07
-next_touch: 2026-10-16
+next_touch: 2026-11-20
 priority: medium
 pirate_overlap: false
 email: ""
@@ -44,6 +44,7 @@ Jane Street is the reference point for quant-trading recruiting. A current or ju
 ## Touchpoints
 - 2026-04-07 — Kenneth sent a long formal first note ("I hope this message finds you well... brief call"). No reply (`linkedin_graph.py thread "Taig Singh"`, 1 message).
 - 2026-10-02 — Entered from the connect queue (`li:taig-singh`, linkedin_note). In-thread note drafted in `areas/network/connect/drafts/2026-10-02.md`, send 2026-10-16. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Fri 2026-11-20.
 
 ## Draft — in-thread LinkedIn note (send 2026-10-16)
 

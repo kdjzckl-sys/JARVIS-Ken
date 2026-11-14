@@ -13,7 +13,7 @@ sourced: 2026-10-02
 first_touch: 2026-02-09
 planned_first_touch: ""
 last_touch: 2026-03-01
-next_touch: 2026-10-15
+next_touch: 2026-11-18
 priority: high
 pirate_overlap: false
 email: ""
@@ -47,6 +47,7 @@ A self-described mentor who answered Kenneth in four minutes, volunteered his nu
 - 2026-10-02 — Entered by extro from the gone-quiet ledger (warm thread that was outside the CRM). Re-open drafted below for 2026-10-26. Nothing sent.
 - 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-04 draft already asks for a call (Thu 10/29 at 4); text unchanged. Send 10-26 -> 10-19. Nothing sent.
 - 2026-10-15 — Pulled forward from 2026-10-19 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Wed 2026-11-18.
 
 ## Draft - re-open (LinkedIn, existing thread, send 2026-10-26)
 

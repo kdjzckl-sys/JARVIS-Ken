@@ -49,6 +49,7 @@ A Director at Morgan Stanley who already gave Kenneth time. She is not on a desk
 - 2026-03-03 — She offered Fri 3/6 1:30-2:00 ET; Kenneth chose Zoom.
 - 2026-03-06 — Zoom link sent; her last message: "Meeting running over will join shortly." Nothing after on either side.
 - 2026-11-02 — Entered by extro (Part A, from the export gap: the REPLIED thread that never made the CRM; earlier queues used her only as a `li:michelle-tong` routing hook for michael-carswell). Re-open drafted in `connect/drafts/2026-11-02.md`, send Mon 11-16. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Mon 2026-11-16.
 
 ## Notes
 - **Pre-send check:** the thread never confirms the 3/6 call actually ran (she was joining late; Kenneth's camera was off). If it didn't happen, change the first sentence to "You offered me a Zoom on March 6..." before sending.

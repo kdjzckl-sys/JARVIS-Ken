@@ -12,7 +12,7 @@ status: warm-dormant
 sourced: 2026-10-13
 first_touch: 2026-03-05
 last_touch: 2026-03-18
-next_touch: 2026-10-26
+next_touch: 2026-11-20
 priority: medium
 pirate_overlap: false
 email: ""
@@ -64,3 +64,4 @@ Pre-send: her profile still shows EY-Parthenon, or rewrite the firm line.
 
 - 2026-03-05 | cold note -> 03-10 her window -> 03-13 missed Zoom -> Kenneth's slot list -> booked in 3 min -> call 03-17 12:30 ET -> "Take care!" 03-18.
 - 2026-10-13 (retry) | file created from Kenneth's export; slot-specific report-back drafted for 10-26.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Fri 2026-11-20.

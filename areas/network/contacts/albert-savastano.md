@@ -11,7 +11,7 @@ status: met-in-person
 sourced: 2026-09-17
 first_touch: 2026-03-17
 last_touch: 2026-03-19
-next_touch: 2026-10-15
+next_touch: 2026-11-16
 priority: high
 pirate_overlap: true
 email: ""
@@ -206,6 +206,7 @@ student who pings him twice for a one-line answer has misread what he already sp
 - 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-10 report-back already asked for a call, on a now-dead Thu 10-15. Re-issued with two days (Tue 10/20 or Wed 10/21 at 4) and trimmed to 79 words ("You said afternoons work" cut; 4pm still honours it). Old drafts retired, not deleted. Send 10-12 -> 10-16. Gate vp: SEND. Peña / Sadineni / Posner intro asks stay frozen until he replies. Nothing sent.
 - 2026-10-15 — Pulled forward from 2026-10-16 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
 - 2026-11-10 — Call-ask re-dated by extro (daily pass) to Tue 11/17 or Wed 11/18 at 4, in connect/drafts/2026-11-10.md Part B. Text otherwise unchanged. Still the blocker for the ashok-kumar-muthusamy, claudia-scheuren and Peña intro asks. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Mon 2026-11-16.
 
 ## Notes
 

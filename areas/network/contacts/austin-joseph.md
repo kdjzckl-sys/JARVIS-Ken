@@ -13,7 +13,7 @@ sourced: 2026-10-10
 first_touch: 2025-12-02
 planned_first_touch: ""
 last_touch: 2025-12-02
-next_touch: 2026-10-13
+next_touch: 2026-11-19
 priority: medium
 pirate_overlap: false
 email: ""
@@ -57,3 +57,4 @@ Live text: `areas/network/connect/drafts/2026-10-10.md` section `li:austin-josep
 
 - 2025-12-02 — LinkedIn connection established; Kenneth sent the formal template. No reply.
 - 2026-10-10 — Entered into the CRM from the connect queue; seat-question draft written. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Thu 2026-11-19.

@@ -13,7 +13,7 @@ sourced: 2026-10-02
 first_touch: 2026-03-11
 planned_first_touch: ""
 last_touch: 2026-03-12
-next_touch: 2026-11-03
+next_touch: 2026-11-19
 priority: high
 pirate_overlap: false
 email: ""
@@ -47,6 +47,7 @@ He already gave Kenneth time once, the same day Kenneth asked. An execution-sale
 - 2026-10-02 — Entered by extro (part B) from the gone-quiet ledger. Re-open drafted below. Nothing sent.
 - 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-04 draft already asked for a call, but on a dead date (Tue 10-13). Re-issued with two days (Thu 10/22 or Tue 10/27, after the close) and "at Matrix Executions" added, because the gate scored the old text ANCHOR hard-fail in file mode. Old draft retired, not deleted. Send 10-06 -> 10-19. Gate analyst: SEND. Nothing sent.
 - 2026-10-15 — Pulled forward from 2026-10-19 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Thu 2026-11-19.
 
 ## Draft (retired 2026-11-01, superseded by connect/drafts/2026-11-01.md) — re-open (LinkedIn, existing thread, send 2026-10-19)
 

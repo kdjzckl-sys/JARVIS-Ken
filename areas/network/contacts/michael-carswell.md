@@ -13,7 +13,7 @@ sourced: 2026-10-04
 first_touch: 2026-08-15
 planned_first_touch: ""
 last_touch: 2026-08-15
-next_touch: 2026-11-10
+next_touch: 2026-11-18
 priority: medium
 pirate_overlap: false
 email: ""
@@ -49,6 +49,7 @@ He's a Seton Hall '26 grad at Morgan Stanley in NYC who says SHU alumni walked h
 - 2026-10-04: Entered from the connect queue (move: linkedin_note, give: fomc). Draft below, send 2026-10-14. Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): the reset now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 10-14 -> 10-20 (MS: Adeel follow-up 10-15 first). Gate analyst: SEND. Nothing sent.
 - 2026-11-02 — Queue re-served `linkedin_note`. The 10-15 call-ask (send 10-20, call Tue 10/27 or Thu 10/29) was never sent and its days had passed. Superseded by the text in `connect/drafts/2026-11-02.md`: send Tue 11-10 (after daniel-hoffman's MS touch on 11-04), call Wed 11/11 or Thu 11/12. michelle-tong (MS) follows on 11-16. next_touch 10-20 -> 11-10. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Wed 2026-11-18.
 
 ## Draft (retired 2026-10-15, superseded by the call-ask draft below): LinkedIn message (existing thread, send Wed 2026-10-14)
 

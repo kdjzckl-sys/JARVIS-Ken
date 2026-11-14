@@ -13,7 +13,7 @@ sourced: 2026-10-30
 first_touch: "2026-04-13"
 planned_first_touch: 2026-11-05
 last_touch: "2026-04-13"
-next_touch: 2026-11-05
+next_touch: 2026-11-17
 priority: medium
 pirate_overlap: false
 email: ""
@@ -45,6 +45,7 @@ Seat is as of the 09-06 export. Before sending, Kenneth glances at the profile: 
 
 - 2026-04-13 - Kenneth's opener (formal: 'Hi Mr. Harrel, I hope this message finds you well...', coffee near HQ or a call). No reply. The opener called Kenneth 'a fellow Seton Hall student'; a Seton Hall link for Mark is NOT verified anywhere in the CRM and is not used.
 - 2026-10-30 - Entered by extro from the connect queue (`li:mark-harrel`, linkedin_note). Draft below and in `connect/drafts/2026-10-30.md`. Nothing sent.
+- 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Tue 2026-11-17.
 
 ## Draft - 2026-10-30 (LinkedIn in-thread DM, send 2026-11-05)
 
