@@ -479,3 +479,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-12 16:31 | close read: NVDA -5.5% Huang exit+DOJ probe, Oct CPI +0.4%/+0.3% core locks Dec9 hike 86-95%, 10Y 5.10% +10bp breaks threshold, WTI $89 +2.9% reloads Nov CPI, AMD+AVGO +5.5% rotation — triple-shock close | slug: markets-close
 - 2026-11-12 18:15 | podcast read: 53rd consecutive stale pull — Spotify index ceiling Jul 6 2026 unchanged; structural read: claim-on-cashflow + regulatory displacement framing held from prior batch | slug: markets-podcast
 - 2026-11-13 18:15 | podcast read: 54th stale pull — operator-control repricing (Venice/NVDA parallel), regulatory displacement (Binance/GEV), claim-on-cashflow at 5.10% 10Y | slug: markets-podcast
+- 2026-11-14 18:15 | podcast read: 55th stale pull — Spotify index ceiling Jul 6 2026 unchanged; structural reads held (claim-on-cashflow, operator-control repricing, regulatory displacement at 10Y 5.10%) | slug: markets-podcast
