@@ -12,7 +12,7 @@
 
 **First frame (0.0 s).** A dim room lit purple and blue, with a TV glowing cyan behind. The presenter, in glasses and a grey hoodie, is cropped at the eyes by the top edge, because the subject is the phone. He swings a blue phone toward the lens: it is tilted at 0.0 s and upright, filling the centre, by 0.5 s. Focus sits on the phone and his face is soft.
 
-**First words (00:00.2).** "like me you may think that to get hundreds of millions of views on your YouTube shorts you need crazy complex editing". He states the belief he's about to overturn.
+**First words (00:00.2).** "like me you may think that..." He opens on the belief he's about to overturn: that hundreds of millions of Shorts views need "crazy complex editing" (00:03.1).
 
 **First 1.5 s.** Phone into lens, then held still. There's no cut and no text yet. At 2.0 s a small badge appears to the right of the phone: the YouTube Shorts logo, a green up-arrow and "57M views". At 3.0 s the same badge reads "80M views", so a view counter is ticking up, toward the 84M he names at 00:23. It lands as he says "hundreds of millions of views".
 

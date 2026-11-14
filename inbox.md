@@ -455,3 +455,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-13 21:29] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-13T21-25-42.log) (turns=12, cost=$0.9323)
 [2026-11-13 21:46] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-13-hunter-daily.md (turns=30, cost=$3.0229)
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-14): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+[2026-11-14 11:05] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
+[2026-11-14 11:06] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.95, turns=10, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-14T10-58-48.log)

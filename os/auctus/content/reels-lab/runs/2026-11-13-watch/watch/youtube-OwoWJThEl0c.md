@@ -21,12 +21,14 @@
 |---|---|---|
 | 00:00.0 | Shot 1: wide stage, Askins pointing into the crowd | "KP, how much money do you make?" |
 | 00:00.5 | Kicker pops in at the top ("AGENCY OWNERS: / STOP DOING EVERYTHING.") | — |
+| 00:01.25 | Same shot | About 0.75 s of near-silence after the question (-64 to -78 dBFS) |
 | 00:01.9 | Same shot | He sharpens it to this year's income |
 | 00:04.97 | **Shot 2:** an audience member at a stand mic, glasses and a tan blazer, phone in hand. Caption "THIS **YEAR?**" with the key word in light blue, not yellow. No kicker visible in this still. | KP: "a little less than 200" |
 | 00:10.0 | — | "Okay." The next transcribed line after KP's answer starts here |
 | 00:10.54 | **Shot 3:** a different, tighter camera. Askins in side profile against a saturated blue panel, mic up. Caption "OKAY, SO IF **WE** TAKE". Held for 21.5 s to the end | "200 K divided by 50 weeks" |
 | 00:15.1 | Same | "four grand a week, five days or 800 bucks a day" |
 | 00:20.0 | Same | "eight hours, you make a hundred bucks an hour." |
+| 00:23.25 | Same | About 0.75 s of near-silence before the rule (-72 to -81 dBFS) |
 | 00:24.0 | Same | The rule: anything that doesn't make you $100 in that hour... |
 | 00:27.8 | Same | "...you should delegate and get rid of." |
 | 00:32.0 | End | No spoken CTA |
@@ -35,7 +37,7 @@
 
 **Motion moves.** No zoom, pan or whip in the hook frames. The only change in scale is the cut at 10.54 s to a closer camera angle, which lands on "Okay, so if we take", right as the maths starts. Shots 2 and 3 have one still each, so a slow push-in inside them can't be ruled out. There is no screen recording, cursor, mask or highlight box.
 
-**Audio.** Live room sound with two voices: Askins on a handheld mic and KP on a stand mic. The pace is 168 wpm. The level is quiet at -25.8 LUFS. Music and SFX can't be checked, because watch.py deletes the audio and the transcript holds only speech.
+**Audio.** Two voices: Askins on a handheld mic and KP on a stand mic. The pace is 168 wpm and the master is quiet at -25.8 LUFS. Levels were measured on a separate audio-only fetch on 2026-11-14 (0.25 s RMS windows, file deleted after). Between phrases the level drops to about -64 to -82 dBFS, for example at 1.25-2.0 s, 8.0-8.5 s and 23.25-24.0 s. So there's no music bed and no crowd noise under the gaps: the dialogue was gated or cut clean, even though it's a live room. Levels alone can't rule out an SFX inside the speech.
 
 **CTA.** None on screen or spoken. The video ends on the rule. The description carries five promo links (his streaming platform, a lead vendor, coaching, live events, merch).
 
@@ -55,6 +57,8 @@
    *Replicable: yes.* A crop or zoompan (or a Playwright CSS scale) onto the cascade panel at the first "divided by".
 7. **The rule as the close [00:24.0 to 00:30].** The number becomes a filter: anything under your hourly gets delegated. The viewer leaves with a test to run on tomorrow's to-do list, and it pays off the kicker.
    *Replicable: yes.* An end card with the viewer's own threshold ("Under $X/hr → hand it off") feeds the time-savings half of the calculator.
+8. **Two measured silences [00:01.25 to 00:02.0] and [00:23.25 to 00:24.0].** About 0.75 s of near-silence comes after the money question, which leaves the viewer room to answer it in their head. Another 0.75 s comes right before the rule, so the rule lands as its own beat. This is the same pause rule the Validation tutorial teaches at 02:08.
+   *Replicable: yes.* Insert `anullsrc` gaps (or `adelay`) into the host TTS track at those two points while the cursor blinks in the empty income field, then again before the end card.
 
 ## Rules taught (stated by the creator, not verified)
 
