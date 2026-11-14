@@ -3488,5 +3488,640 @@
   "status": "no-hours",
   "note": "2 page(s) read, no posted hours",
   "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "6th-borough-property-management": {
+  "site": "https://www.6thboroughpm.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "gold-coast-property-maintenance": {
+  "site": "https://goldcpm.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "08:00",
+     "19:00"
+    ]
+   ],
+   "tue": [
+    [
+     "08:00",
+     "19:00"
+    ]
+   ],
+   "wed": [
+    [
+     "08:00",
+     "19:00"
+    ]
+   ],
+   "thu": [
+    [
+     "08:00",
+     "19:00"
+    ]
+   ],
+   "fri": [
+    [
+     "08:00",
+     "19:00"
+    ]
+   ],
+   "sat": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "sun": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ]
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.goldcpm.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dvora-life-jersey-city": {
+  "site": "https://www.dvoralife.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "two-rivers-title-company-llc": {
+  "site": "https://tworiverstitle.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "able-title-agency-llc": {
+  "site": "https://able-title.com",
+  "status": "error",
+  "note": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "primetime-title-agency-llc": {
+  "site": "https://primetimetitle.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sunnyside-title-agency": {
+  "site": "https://sunnysidetitle.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "old-republic-title-hoboken": {
+  "site": "https://www.oldrepublictitle.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "landmark-title-agency-inc": {
+  "site": "https://www.landmarktitleagency.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hudson-united-title-services": {
+  "site": "https://randrealty.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "zwiren-title-agency-inc": {
+  "site": "https://www.zwirentitle.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "9:00 ",
+     "5:00 "
+    ]
+   ],
+   "tue": [
+    [
+     "9:00 ",
+     "5:00 "
+    ]
+   ],
+   "wed": [
+    [
+     "9:00 ",
+     "5:00 "
+    ]
+   ],
+   "thu": [
+    [
+     "9:00 ",
+     "5:00 "
+    ]
+   ],
+   "fri": [
+    [
+     "9:00 ",
+     "5:00 "
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://www.zwirentitle.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "vested-land-services-llc": {
+  "site": "https://vested.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "beacon-title-services-agency": {
+  "site": "https://njlta.org",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "heritage-financial-corporation": {
+  "site": "https://www.getheritageloans.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "luxury-mortgage-corp": {
+  "site": "https://luxurymortgage.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "forward-mortgage-llc": {
+  "site": "https://forwardmtg.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "fort-funding-corp": {
+  "site": "https://www.fortfunding.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ],
+    [
+     "09:00",
+     "16:59"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://www.fortfunding.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "first-alliance-home-mortgage": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "fm-home-loans-rutherford": {
+  "site": "https://www.fmm.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "greenway-mortgage-funding-corp": {
+  "site": "https://greenwaymortgage.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "mortgage-world-bankers-inc-nj-branch": {
+  "site": "https://www.mwbankers.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "tristar-mortgage-corp": {
+  "site": "https://www.tristarmortgage.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "nj-lenders-corp-hoboken": {
+  "site": "https://hoboken.njlenders.com",
+  "status": "error",
+  "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "crosscountry-mortgage-hoboken": {
+  "site": "https://crosscountrymortgage.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "loandepot-hoboken": {
+  "site": "https://www.loandepot.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "05:00",
+     "19:00"
+    ]
+   ],
+   "tue": [
+    [
+     "05:00",
+     "19:00"
+    ]
+   ],
+   "wed": [
+    [
+     "05:00",
+     "19:00"
+    ]
+   ],
+   "thu": [
+    [
+     "05:00",
+     "19:00"
+    ]
+   ],
+   "fri": [
+    [
+     "05:00",
+     "19:00"
+    ]
+   ],
+   "sat": [
+    [
+     "08:00",
+     "15:00"
+    ]
+   ],
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.loandepot.com/contact/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "american-federal-mortgage": {
+  "site": "https://www.americanfedmortgage.com",
+  "status": "blocked",
+  "note": "robots.txt disallows",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "alpine-mortgage-services": {
+  "site": "https://www.alpinebanker.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sun": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ]
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://www.alpinebanker.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "provident-bank-hoboken-mortgage": {
+  "site": "https://locations.provident.bank",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bellagio-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "exit-on-the-hudson-realty-annette-cell": {
+  "site": "https://www.exitonthehudson.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "brick-street-realty-nj-llc": {
+  "site": "https://hudson.rdeskbw.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-jill-biggs-group-coldwell-banker": {
+  "site": "https://www.thejillbiggsgroup.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "tue": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "wed": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "thu": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "fri": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "sat": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "sun": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ]
+  },
+  "method": "jsonld",
+  "confidence": "high",
+  "source": "https://www.thejillbiggsgroup.com/",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "atlantic-management-group-llc": {
+  "site": "https://atlanticmanagementgroupllc.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hudson-place-1979-boutique-sisti": {
+  "site": "https://homes.hudsonplacerealty.com",
+  "status": "error",
+  "note": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "citizens-bank-mortgage-hoboken": {
+  "site": "https://locations.citizensbank.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "rate-guaranteed-rate-hoboken": {
+  "site": "https://www.rate.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "avalon-cove-apartments-avalonbay": {
+  "site": "https://www.avaloncommunities.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "wells-fargo-home-mortgage-hoboken": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "chase-home-lending-jc": {
+  "site": "https://homelendingadvisor.chase.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "epire-development": {
+  "site": "https://epire.nyc",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "advance-realty-investors": {
+  "site": "https://advancere.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lcor-inc-charlie-at-hoboken-connect": {
+  "site": "https://www.lcor.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "sjp-properties-hoboken-waterfront": {
+  "site": "https://sjpproperties.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "better-homes-realty-nj-corp": {
+  "site": "https://www.betterhomesnewjersey.com",
+  "status": "error",
+  "note": "<urlopen error [Errno 11001] getaddrinfo failed>",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "dvora-175-second-jc": {
+  "site": "https://www.apartments.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "jc-brokerage-sutherlin-group-compass": {
+  "site": "https://sutherlingroup.com",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "the-agency-hoboken": {
+  "site": "https://www.theagencyre.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "bayonne-crossing-apartments": {
+  "site": "https://www.qualityurbanproperties.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "hampshire-real-estate-companies": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "ironstate-development": {
+  "site": "https://ironstatedevelopment.wordpress.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "lg-realty-property-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:50:43+00:00"
+ },
+ "jsq-realty": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:50:43+00:00"
+ },
+ "awaye-realty-management-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-14T17:50:43+00:00"
  }
 }

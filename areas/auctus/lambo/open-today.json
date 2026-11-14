@@ -1,16 +1,172 @@
 {
  "date": "2026-11-14",
  "weekday": "sat",
- "et_time": "12:36",
+ "et_time": "12:50",
  "utc_offset": -5,
- "generated_at": "2026-11-14T17:36:45+00:00",
+ "generated_at": "2026-11-14T17:50:44+00:00",
  "rule": "open now (closing soonest) > opens later today > hours unknown > closed today; contacted before sourced",
  "callable_counts": {
-  "likely-open": 417,
-  "unknown": 806
+  "open-now": 14,
+  "likely-open": 410,
+  "unknown": 797,
+  "closed-today": 2
  },
- "hours_coverage": "1 of 1539 leads",
+ "hours_coverage": "33 of 1539 leads",
  "leads": [
+  {
+   "id": "keller-williams-park-views-secaucus-mc",
+   "title": "Keller Williams Park Views (Secaucus MC)",
+   "stage": "contacted",
+   "phone": "201-939-0050",
+   "status": "open-now",
+   "hours_today": "08:00-13:00",
+   "hours_source": "https://www.kwparkviews.com/offices",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "municipal-credit-union-mcu",
+   "title": "Municipal Credit Union (MCU)",
+   "stage": "contacted",
+   "phone": "(212) 238-3300",
+   "status": "open-now",
+   "hours_today": "09:00-13:00",
+   "hours_source": "https://www.nymcu.org/branch-and-atm-locations",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "mortgage-xpress-llc",
+   "title": "Mortgage Xpress LLC",
+   "stage": "contacted",
+   "phone": "(973) 363-3630",
+   "status": "open-now",
+   "hours_today": "10:00-14:00",
+   "hours_source": "https://www.mtgxpress.com/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "golden-mortgage-corporation",
+   "title": "Golden Mortgage Corporation",
+   "stage": "contacted",
+   "phone": "908-722-9217",
+   "status": "open-now",
+   "hours_today": "10:00-14:00",
+   "hours_source": "https://www.goldmortgage.com/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "hudson-realty-group-bhs-nj",
+   "title": "Hudson Realty Group (BHS NJ)",
+   "stage": "sourced",
+   "phone": "201-478-6714",
+   "status": "open-now",
+   "hours_today": "10:00-15:00",
+   "hours_source": "https://hudsonrealtygroup.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "loandepot-hoboken",
+   "title": "loanDepot Hoboken",
+   "stage": "sourced",
+   "phone": "201-796-6441",
+   "status": "open-now",
+   "hours_today": "08:00-15:00",
+   "hours_source": "https://www.loandepot.com/contact/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "keller-williams-city-life-realty-hoboken",
+   "title": "Keller Williams City Life Realty Hoboken",
+   "stage": "contacted",
+   "phone": "201-659-8600",
+   "status": "open-now",
+   "hours_today": "10:00-16:00",
+   "hours_source": "https://kwcitylifehoboken.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "brokers-3-realtors-inc",
+   "title": "Brokers 3 Realtors Inc",
+   "stage": "contacted",
+   "phone": "(732) 741-8600",
+   "status": "open-now",
+   "hours_today": "09:00-17:00",
+   "hours_source": "https://brokers3.com/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "petra-best-realty-llc",
+   "title": "Petra Best Realty LLC",
+   "stage": "contacted",
+   "phone": "732-841-7029",
+   "status": "open-now",
+   "hours_today": "09:00-17:00",
+   "hours_source": "https://petrabestrealty.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "abacus-avenue-property-management-llc",
+   "title": "Abacus Avenue Property Management LLC",
+   "stage": "sourced",
+   "phone": "201-793-8000",
+   "status": "open-now",
+   "hours_today": "09:00-17:00",
+   "hours_source": "https://abacusavenuepropertymanagement.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "alpine-mortgage-services",
+   "title": "Alpine Mortgage Services",
+   "stage": "sourced",
+   "phone": "201-488-8809",
+   "status": "open-now",
+   "hours_today": "09:00-17:00",
+   "hours_source": "https://www.alpinebanker.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "coldwell-banker-realty-hoboken",
+   "title": "Coldwell Banker Realty - Hoboken",
+   "stage": "contacted",
+   "phone": "201-798-3300",
+   "status": "open-now",
+   "hours_today": "08:00-18:00",
+   "hours_source": "https://www.thejillbiggsgroup.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "gold-coast-property-maintenance",
+   "title": "Gold Coast Property Maintenance",
+   "stage": "sourced",
+   "phone": "551-689-9582",
+   "status": "open-now",
+   "hours_today": "08:00-18:00",
+   "hours_source": "https://www.goldcpm.com/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "the-jill-biggs-group-coldwell-banker",
+   "title": "The Jill Biggs Group (Coldwell Banker)",
+   "stage": "sourced",
+   "phone": "201-798-3300",
+   "status": "open-now",
+   "hours_today": "08:00-18:00",
+   "hours_source": "https://www.thejillbiggsgroup.com/",
+   "confidence": "high",
+   "why": null
+  },
   {
    "id": "core-real-estate",
    "title": "CORE Real Estate",
@@ -120,17 +276,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "brokers-3-realtors-inc",
-   "title": "Brokers 3 Realtors Inc",
-   "stage": "contacted",
-   "phone": "(732) 741-8600",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realtors"
   },
   {
    "id": "hallmark-realtors",
@@ -452,28 +597,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "coldwell-banker-realty-hoboken",
-   "title": "Coldwell Banker Realty - Hoboken",
-   "stage": "contacted",
-   "phone": "201-798-3300",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "keller-williams-city-life-realty-hoboken",
-   "title": "Keller Williams City Life Realty Hoboken",
-   "stage": "contacted",
-   "phone": "201-659-8600",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realty"
-  },
-  {
    "id": "team-francesco-christies-international-real-estate-group-hob",
    "title": "Team Francesco / Christie's International Real Estate Group Hoboken",
    "stage": "contacted",
@@ -766,8 +889,8 @@
    "phone": "585-506-9430",
    "status": "likely-open",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.zonaproperties.com/contact/",
+   "confidence": "medium",
    "why": "industry norm, unverified: properties"
   },
   {
@@ -1123,17 +1246,6 @@
    "why": "industry norm, unverified: real estate"
   },
   {
-   "id": "petra-best-realty-llc",
-   "title": "Petra Best Realty LLC",
-   "stage": "contacted",
-   "phone": "732-841-7029",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realty"
-  },
-  {
    "id": "driftwood-real-estate-group",
    "title": "Driftwood Real Estate Group",
    "stage": "contacted",
@@ -1143,17 +1255,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "leconte-realty-corporation",
-   "title": "LeConte Realty Corporation",
-   "stage": "contacted",
-   "phone": "201-288-2000",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realty"
   },
   {
    "id": "landmark-hospitality",
@@ -1184,8 +1285,8 @@
    "phone": "914-636-6100",
    "status": "likely-open",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://librett.com/",
+   "confidence": "high",
    "why": "industry norm, unverified: real estate"
   },
   {
@@ -1481,8 +1582,8 @@
    "phone": "(201) 300-4777",
    "status": "likely-open",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://forsalejerseycity.com/",
+   "confidence": "medium",
    "why": "industry norm, unverified: realtors"
   },
   {
@@ -2344,17 +2445,6 @@
    "why": "industry norm, unverified: property management"
   },
   {
-   "id": "abacus-avenue-property-management-llc",
-   "title": "Abacus Avenue Property Management LLC",
-   "stage": "sourced",
-   "phone": "201-793-8000",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "quality-urban-properties-inc",
    "title": "Quality Urban Properties Inc",
    "stage": "sourced",
@@ -2474,17 +2564,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "hudson-realty-group-bhs-nj",
-   "title": "Hudson Realty Group (BHS NJ)",
-   "stage": "sourced",
-   "phone": "201-478-6714",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: realty"
   },
   {
    "id": "century-21-viewpoint-realty",
@@ -5705,19 +5784,8 @@
    "phone": "(973) 453-2472",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "mortgage-xpress-llc",
-   "title": "Mortgage Xpress LLC",
-   "stage": "contacted",
-   "phone": "(973) 363-3630",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://brightwireloans.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -5804,8 +5872,8 @@
    "phone": "(732) 431-1099",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.atlanticcoastabstract.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -5963,17 +6031,6 @@
    "why": null
   },
   {
-   "id": "keller-williams-park-views-secaucus-mc",
-   "title": "Keller Williams Park Views (Secaucus MC)",
-   "stage": "contacted",
-   "phone": "201-939-0050",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "rosa-agency-inc-neno-rosa",
    "title": "Rosa Agency Inc (Neno-Rosa)",
    "stage": "contacted",
@@ -6024,8 +6081,8 @@
    "phone": "(888) 827-6485",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.tcsmgt.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -6057,8 +6114,8 @@
    "phone": "201-478-6700",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.nystatemls.com/feedback.html",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -6238,17 +6295,6 @@
    "why": null
   },
   {
-   "id": "golden-mortgage-corporation",
-   "title": "Golden Mortgage Corporation",
-   "stage": "contacted",
-   "phone": "908-722-9217",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "platinum-abstract-company-llc",
    "title": "Platinum Abstract Company LLC",
    "stage": "contacted",
@@ -6376,8 +6422,8 @@
    "phone": "(973) 239-0101",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://prestigetitle.net/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -6673,8 +6719,8 @@
    "phone": "212-722-6547",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://midcapadvisors.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -6783,8 +6829,8 @@
    "phone": "(914) 304-4033",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://brightenergyservices.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -7078,17 +7124,6 @@
    "title": "Wiss & Company LLP",
    "stage": "contacted",
    "phone": "(973) 994-9400",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "municipal-credit-union-mcu",
-   "title": "Municipal Credit Union (MCU)",
-   "stage": "contacted",
-   "phone": "(212) 238-3300",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -7553,8 +7588,8 @@
    "phone": null,
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.mdsquaredpropertygroup.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -7564,8 +7599,8 @@
    "phone": null,
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.mdsquaredpropertygroup.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -7586,8 +7621,8 @@
    "phone": null,
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://loneeaglemanagement.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -7639,17 +7674,6 @@
    "title": "All Ways Lending",
    "stage": "sourced",
    "phone": null,
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "unmb-home-loans-inc",
-   "title": "UNMB Home Loans Inc.",
-   "stage": "sourced",
-   "phone": "(201) 368-1200",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -7949,8 +7973,8 @@
    "phone": "732-590-1010",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://verisresidential.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -8097,17 +8121,6 @@
    "why": null
   },
   {
-   "id": "gold-coast-property-maintenance",
-   "title": "Gold Coast Property Maintenance",
-   "stage": "sourced",
-   "phone": "551-689-9582",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "dvora-life-jersey-city",
    "title": "DVORA Life Jersey City",
    "stage": "sourced",
@@ -8202,8 +8215,8 @@
    "phone": "855-994-7365",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.zwirentitle.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -8268,8 +8281,8 @@
    "phone": "877-228-4404",
    "status": "unknown",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
+   "hours_source": "https://www.fortfunding.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -8350,17 +8363,6 @@
    "why": null
   },
   {
-   "id": "loandepot-hoboken",
-   "title": "loanDepot Hoboken",
-   "stage": "sourced",
-   "phone": "201-796-6441",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "american-federal-mortgage",
    "title": "American Federal Mortgage",
    "stage": "sourced",
@@ -8372,32 +8374,10 @@
    "why": null
   },
   {
-   "id": "alpine-mortgage-services",
-   "title": "Alpine Mortgage Services",
-   "stage": "sourced",
-   "phone": "201-488-8809",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
    "id": "provident-bank-hoboken-mortgage",
    "title": "Provident Bank Hoboken Mortgage",
    "stage": "sourced",
    "phone": "201-659-4311",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": null
-  },
-  {
-   "id": "the-jill-biggs-group-coldwell-banker",
-   "title": "The Jill Biggs Group (Coldwell Banker)",
-   "stage": "sourced",
-   "phone": "201-798-3300",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -16938,6 +16918,28 @@
    "hours_today": null,
    "hours_source": null,
    "confidence": null,
+   "why": null
+  },
+  {
+   "id": "leconte-realty-corporation",
+   "title": "LeConte Realty Corporation",
+   "stage": "contacted",
+   "phone": "201-288-2000",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://leconterealty.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "unmb-home-loans-inc",
+   "title": "UNMB Home Loans Inc.",
+   "stage": "sourced",
+   "phone": "(201) 368-1200",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://www.unmb.com/contact-us/",
+   "confidence": "medium",
    "why": null
   }
  ]
