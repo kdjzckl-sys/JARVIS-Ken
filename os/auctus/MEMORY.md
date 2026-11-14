@@ -309,3 +309,11 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Every fact comes from the close kit (01-diagnostic-offer.md, 02-agreement: 1.3 / 5.3 / 8.x / 9.1). No public price, matching the site. Three Ventures structure only.
   - Live site 5d1fbfb verified 11-14: test_calc 25/25 (defaults read off the page), calendar follows calendly.page_height (939 -> 943), 6-link nav fits 1001-1180, / and /jarvis show 0 errors. calculator/section.html re-synced from live (live is the source).
   - A Chromium "Target crashed" at about 1.0 GB free is memory; re-run above about 1.5 GB before calling it a bug.
+- 2026-11-14: KENNETH: "all the leads in the pipeline where the business is open today put them at the top of the list and keep this as a loop for the agents to do everyday".
+  - BUILT (Class C): bin/enrich/hours.py (own website, robots honored, sidecar areas/auctus/enrich/hours.json), bin/enrich/record_hours.py (fail-closed agent write path), bin/auctus/open_today.py (-> areas/auctus/lambo/open-today.json).
+    - Rank: open-now > opens-later > likely-open (weekend industry norm, labelled unverified) > unknown > closed.
+  - Own websites rarely post hours: 1 of 12 NYC brokerages in the first test.
+  - Routed: board/dial wiring + daily 07:00 ET task to ANVIL (os/auctus/routed/2026-11-14-open-today-ranking.md).
+  - Agent pass (bosch, Google/Yelp/BBB listings): STAGED for Kenneth's ratification (os/auctus/2026-11-14-hours-lookup-loop-proposal.md, kill check 11-28).
+  - Ranking code lives in jarvis-ui/apps/web/lib/leadOrder.mjs + dialer.ts (ANVIL's, not TORQUE's).
+- 2026-11-14: Kenneth "no refund" on /diagnostic: the 14-day refund (draft 5.3) stays off; ANVIL keeps "In full if you cancel before kickoff" until he says otherwise. Preview: TORQUE served it on 127.0.0.1:4012 after ANVIL's 4011 was killed for low RAM.
