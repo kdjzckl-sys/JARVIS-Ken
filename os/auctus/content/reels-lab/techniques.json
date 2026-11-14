@@ -1,0 +1,707 @@
+{
+  "about": "Technique library for eye-popping Auctus reels: faceless, real product screens, host voice, no pricing. Merge new runs into `techniques` by id; never delete an entry, retire it with a status and a reason.",
+  "updated": "2026-11-14",
+  "runs": ["runs/2026-11-13-watch"],
+  "counting": {
+    "examples": "How many of the 10 watched example videos show it (seen or heard, with a timestamp in the breakdown).",
+    "tutorials": "How many of the 4 watched tutorials teach it or visibly use it in their own edit.",
+    "examples_watched": ["DwGtVdllKRo", "XoafiS2iXEo", "rbvsItHn1YQ", "yszR2LFRqv0", "OwoWJThEl0c", "wx3i_p8nvU4", "nm0rAOWyGtE", "qb10PdKMizM", "VlUvrs0eknA", "tiktok-7656899979834920212"],
+    "tutorials_watched": ["CHwrHuEf3Jk", "ciAywjey0cY", "7jHXoPGnA4c", "ln1c3HkLTC0"],
+    "reach_tiers": "Proxy = views / channel subscribers, both as displayed logged-out in watch.json. top (>= 0.45x): DwGtVdllKRo 0.97x, XoafiS2iXEo 0.54x, rbvsItHn1YQ 0.50x. mid (0.15-0.30x): yszR2LFRqv0 0.29x, OwoWJThEl0c 0.20x, wx3i_p8nvU4 0.17x. low (< 0.05x): nm0rAOWyGtE 0.031x, qb10PdKMizM 0.029x, VlUvrs0eknA 0.019x. tiktok-7656899979834920212: followers not visible; engagement outlier at 253 comments on 31,400 views (0.81%). The account-median multiples in the run brief (Zapier ~97x, Framer ~16x, Askins most-viewed Short) were not re-checked and are not used here.",
+    "caveats": "n = 10 examples. Faces and channel size confound reach. watch.py deletes audio after transcribing, so no SFX or music claim could be checked in any example."
+  },
+  "techniques": [
+    {
+      "id": "motion-every-2s",
+      "name": "Something changes on screen every 2 seconds",
+      "what": "No screen sits still for more than about 2 s: every hold gets a push, a punch-in, a highlight, a cursor move or a cut.",
+      "mechanism": "Motion onset triggers the orienting response. A faceless reel has no face to carry a static hold, so each change has to reset attention.",
+      "evidence": [
+        "yszR2LFRqv0 (mid) 00:01.0-00:33.0: watch.json counts 4 shots, but the frame changes every 1-2 s (push 01.0, glides 01.5-04.5, punch-ins 10.0 / 17.0, typing 19-22, cut back 25.33, zoom 30.0)",
+        "DwGtVdllKRo (top): about 10 picture changes in 21 s, plus a highlight hop about once a second at 10-16 s",
+        "tiktok-7656899979834920212: 7.04 cuts per 10 s, 4 cuts in the first 3 s",
+        "rbvsItHn1YQ (top): face/screen A/B every 1.3-3.4 s; pans and spotlight reads inside the screen beats (26.1-41.1 s); longest shot 7.26 s",
+        "Same-channel contrast: wx3i_p8nvU4 (mid) holds one static table for 14.1 s (from 11.4) and 20.4 s (from 33.0) and drew 9,392 views; rbvsItHn1YQ drew 26,831",
+        "Low-tier contrast: qb10PdKMizM 0.49 cuts per 10 s with takes of 51.8 s and 33.5 s; VlUvrs0eknA holds 13.8 s from 0:32.3",
+        "Tutorials: CHwrHuEf3Jk 06:26 keyframe a scale/position move on most stills; ciAywjey0cY median shot 2.43 s, eased zooms 12:06"
+      ],
+      "examples": 4,
+      "tutorials": 2,
+      "in_low_tier": false,
+      "implement": "reel.py gives each shot one still plus a 2% centre push, so b0's 4-6 s shots read as static. Add a motion budget to `validate`: warn on any span over 2.5 s with no zoom, box, rec or cut event. Meet it by splitting a long VO line into several `at`-timed shots of the same screen with different crops or boxes, using the zoom and box fields below.",
+      "effort": "M",
+      "compatible": true,
+      "priority": 92,
+      "status": "new"
+    },
+    {
+      "id": "punch-in-on-element",
+      "name": "Punch in on the field being talked about",
+      "what": "The frame crops in on the one panel, field or number being named, then pulls back for context.",
+      "mechanism": "It makes the text legible on a phone, and the motion onset sends the eye to the right place. Going from detail to overview and back reads as structure.",
+      "evidence": [
+        "yszR2LFRqv0 00:10.0 and 00:17.0 punch-ins to the From/To panels; pull-back 00:16.0",
+        "DwGtVdllKRo 0:06.0 punch-in to a tighter crop with a cursor click",
+        "rbvsItHn1YQ 0:12.1-0:14.8 slow push into one plan column; 0:18.5 composer zoomed until the prompt text is huge",
+        "wx3i_p8nvU4 0:57.2 punch-in on the '$80 2x' cell",
+        "XoafiS2iXEo 0:12.3 jump reframe after the cutaway",
+        "Not seen in qb10PdKMizM, nm0rAOWyGtE or VlUvrs0eknA (low tier)",
+        "Tutorials: CHwrHuEf3Jk 07:05.1 zoom into the recording on the value; ciAywjey0cY 00:00-00:02 cursor-led push, 12:06 eased zooms"
+      ],
+      "examples": 5,
+      "tutorials": 2,
+      "in_low_tier": false,
+      "implement": "New per-shot `zoom: {from:[x,y,w,h], to:[x,y,w,h], ease:'inout'}` in source pixels. In `frames`, keep the top band (kicker, chip, headline) as a static layer and render the window content separately at 2-3x (HTML sources already capture at DPR 2.5). In `build`, animate an ffmpeg `crop` with eased x/y/w/h expressions on the window layer, scale it to 900 wide and overlay it at y 560. Get boxes from Playwright `locator.boundingBox()` on HTML sources (tempo.html, rates.html, the calculator section once it's captured).",
+      "effort": "M",
+      "compatible": true,
+      "priority": 88,
+      "status": "new"
+    },
+    {
+      "id": "highlight-hop",
+      "name": "Highlight that hops to each item as it's said",
+      "what": "An outline box or colour state jumps to each step, row or field the moment the voice names it.",
+      "mechanism": "Audio-visual sync puts the eye where the ear already is, and a spoken list becomes one visual beat per item without hard cuts.",
+      "evidence": [
+        "DwGtVdllKRo 0:10-0:16: an orange box hops to each of five Zap steps about once a second, with the canvas scrolling so the active step stays at the same height",
+        "rbvsItHn1YQ 0:14.8 highlighter swipe on the vendor's line; 0:26.1-0:41.1 spotlight reads",
+        "wx3i_p8nvU4 11.4 / 33.0 colour-coded revenue, cost and profit cells (static, no hop)",
+        "Not seen in the low tier",
+        "Tutorials: CHwrHuEf3Jk 08:53.9 blur the background as the key object enters; ciAywjey0cY 12:35.5 crosshair on the focus point"
+      ],
+      "examples": 3,
+      "tutorials": 2,
+      "in_low_tier": false,
+      "implement": "New per-shot `box: [x,y,w,h]` (source px), drawn in `frames` as a 6 px Signal Green #16B36A rounded outline over the window image, plus `cut: 'hard'` so a hop switches instantly instead of using reel.py's 0.25 s fade. A hop is several shots of the same src and crop, each with its own `box` and `at` phrase; `at` timing already exists. Targets: Keel queue cards, report sections, calculator rows.",
+      "effort": "M",
+      "compatible": true,
+      "priority": 84,
+      "status": "new"
+    },
+    {
+      "id": "pain-artifact-on-screen",
+      "name": "Show the chore, not just say it",
+      "what": "The real screen of the tedious job sits behind the line that names it, within about 1 s.",
+      "mechanism": "Recognition. The owner sees their own chore before the fix, which is an avoidance frame and makes the cost concrete.",
+      "evidence": [
+        "DwGtVdllKRo 0:00.8-0:02.2 a zoomed lead spreadsheet behind 'I used to dread logging leads'",
+        "rbvsItHn1YQ 0:03.6-0:08.8 a 1,000-row sheet scrolls past while captions name each column",
+        "tiktok-7656899979834920212 00:02.4-00:04.6 seven fiddly UI screens in 2.2 s on 'what used to take me 10 hours'",
+        "wx3i_p8nvU4 4.2-8.5 one stock shot per named pain (stock isn't allowed here)",
+        "Tutorial: ln1c3HkLTC0 0.88-5.25 a 'preview' montage of the before state"
+      ],
+      "examples": 4,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "Today: a still of a real screen as scene 1's shot under the hook line, e.g. screens/leadgen/leads-table.png (blurred, cropped to the company and contact fields) or Keel queue 03. Better: a scroll capture, either Playwright `mouse.wheel` on an HTML source or a tall PNG with an animated crop y. Never stage a mess no real screen shows. Any 'before' surface not in assets.md is NEEDS CAPTURE.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 80,
+      "status": "partial"
+    },
+    {
+      "id": "cursor-live-typing",
+      "name": "Visible cursor and live typing on the real UI",
+      "what": "A cursor moves, clicks and types digits into a real field, and the screen visibly reacts.",
+      "mechanism": "It shows the product is live and working, and every keystroke is a small visible event.",
+      "evidence": [
+        "yszR2LFRqv0 00:03.0 click on the 'Ticker Wrapper' row; 00:19-00:22 Offset X typed 10, then 1000, then -1000 in a focused field",
+        "DwGtVdllKRo 0:06.0 cursor clicks 'Create Zap'",
+        "rbvsItHn1YQ 6.5-7.5 hand cursor taps a column header; 31-34 arrow cursor on the prompt",
+        "tiktok-7656899979834920212 00:03.1 widget drag; 00:13.3 cursor over the structure tree",
+        "The low tier has no screen recordings at all, so this is confounded with 'uses screens'",
+        "Tutorial: ciAywjey0cY 00:00-00:02 cursor-led push into a dashboard"
+      ],
+      "examples": 4,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "New shot type `rec`: a Playwright action list (click a selector, type with a delay, wheel) recorded with `recordVideo` on an HTML source at phone width, DPR 2.5. Inject a CSS cursor element that follows mousemove, because Playwright video has no OS cursor. Trim the clip and overlay it into the window box in `build`. For the calculator: type an example value into 'New inquiries a month' (#c-inq) digit by digit and let #c-leak update, labelled 'example inputs'.",
+      "effort": "L",
+      "compatible": true,
+      "priority": 76,
+      "status": "new"
+    },
+    {
+      "id": "whip-into-the-after",
+      "name": "Whip transition from the problem to the fix",
+      "what": "A fast blur-smear or slide moves the viewer from the 'before' screen to the 'after' screen.",
+      "mechanism": "A pattern interrupt that marks a state change. The motion says 'now it's different' without words.",
+      "evidence": [
+        "DwGtVdllKRo 0:02.2 horizontal motion-blur whip on 'now it's'",
+        "tiktok-7656899979834920212 ~00:02.0 whip after the red X",
+        "rbvsItHn1YQ 0:51.5 whip into the payoff table",
+        "XoafiS2iXEo 0:23.5 a 0.1 s smear on 'better yet'",
+        "yszR2LFRqv0 00:01.0 horizontal push from the result into the editor",
+        "Not seen in qb10PdKMizM, nm0rAOWyGtE or VlUvrs0eknA (low tier); all three top-tier examples use it",
+        "Tutorial: CHwrHuEf3Jk 07:29 plain slide-ins with ease"
+      ],
+      "examples": 5,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "Per-shot `transition: 'whip' | 'slide' | 'cut' | 'fade'` mapped to ffmpeg `xfade=transition=hblur:duration=0.18`, `slideleft` (0.2 s), a near-zero cut, or today's `fade` 0.25 s. Fade stays the default, so v1 specs render the same. Use it once or twice per reel: on the before-to-after hinge and into the payoff.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 74,
+      "status": "new"
+    },
+    {
+      "id": "before-after-line-one",
+      "name": "Before and after in the first sentence, second person",
+      "what": "Sentence one names the chore the owner does today and what changes, in 'you' form.",
+      "mechanism": "Contrast plus an avoidance frame. The viewer recognises the chore first and then wants the gap closed.",
+      "evidence": [
+        "DwGtVdllKRo 00:00.0 'I used to dread logging leads, now it's all automated'",
+        "tiktok-7656899979834920212 00:00.0 'Stop manually designing WordPress websites', then 10 hours to 'like maybe 20 minutes' by 00:04.6",
+        "Not seen in the low tier",
+        "Tutorial: ln1c3HkLTC0 00:05.3 names what's missing before showing the fix"
+      ],
+      "examples": 2,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "Script rule for scene 1, 12 words at most: '[You do X by hand.] [Here's X done before you open it.]' The host voice never says 'I used to': an AI voice would be claiming an experience it didn't have. The 'after' must be a real product property (Keel drafts and can't send) or the viewer's own number, never an invented time saving.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 70,
+      "status": "new"
+    },
+    {
+      "id": "numbered-beats",
+      "name": "Say the count, then one screen per item",
+      "what": "The voice promises a count ('three things') and each item gets its own screen beat.",
+      "mechanism": "An open loop. A stated count promises closure, and visible progress keeps people watching to the last item.",
+      "evidence": [
+        "rbvsItHn1YQ 00:15.4 'do three things', items at 18.7 / 31.3 / 37.9",
+        "DwGtVdllKRo 0:09.6-0:18.3 a five-step chain named step by step",
+        "tiktok-7656899979834920212 steps 1-3 at 08.7 / 10.6 / 12.6",
+        "XoafiS2iXEo 00:32.4 a cost triple: salary, bonus, benefits",
+        "VlUvrs0eknA 0:11.1 'first red flag', 0:15.5 the second, 0:38.6 the reveal (low tier)",
+        "Tutorials: CHwrHuEf3Jk 01:26.9 'seven key steps'; ln1c3HkLTC0 0:37-2:01 four chapter cards; 7jHXoPGnA4c 16:22 five steps"
+      ],
+      "examples": 5,
+      "tutorials": 3,
+      "in_low_tier": true,
+      "implement": "VO structure plus a counter in the chip slot. Per-shot `chip` already exists, so set it to '1 of 3', '2 of 3', '3 of 3'. Three items at most in 16-30 s.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 68,
+      "status": "partial"
+    },
+    {
+      "id": "comment-keyword-cta",
+      "name": "Comment-keyword CTA with an itemized give",
+      "what": "The close asks viewers to comment one word unique to the reel, and says exactly what they'll get.",
+      "mechanism": "A low-effort commitment plus reciprocity. Listing what's in the give lets the viewer judge the reply's value before they make it.",
+      "evidence": [
+        "tiktok-7656899979834920212 00:24.1 'comment WordPress' for the links and a start video: 253 comments on 31,400 views (0.81%), the highest comment rate in the run",
+        "No other example ends on an ask that works on Instagram: wx3i_p8nvU4 57.2 and rbvsItHn1YQ 52.5 point a 'FULL EPISODE' arrow at a YouTube feature; qb10PdKMizM, nm0rAOWyGtE, VlUvrs0eknA and XoafiS2iXEo have none",
+        "Backed by [MKT] les-00030 (n=89, 5 accounts, save rate 1.76% vs 0.66%)"
+      ],
+      "examples": 1,
+      "tutorials": 0,
+      "in_low_tier": false,
+      "implement": "Last VO scene: 'Comment LEAK and I'll send you [the exact give].' The keyword is unique to the reel. The end card (`card: end`) keeps 'Free 20-minute call / Link in bio' per the lab README. Kenneth answers comments by hand and nothing auto-DMs. The give must already exist, e.g. the calculator link (bio tile 2 in the positioning file).",
+      "effort": "S",
+      "compatible": true,
+      "priority": 65,
+      "status": "partial"
+    },
+    {
+      "id": "spotlight-read",
+      "name": "Spotlight read: one sharp line, the rest blurred",
+      "what": "UI text is enlarged and every line is blurred except the one being read, which the frame pans along with the voice.",
+      "mechanism": "It forces the eye onto the exact words being said and turns a static block of text into motion.",
+      "evidence": [
+        "rbvsItHn1YQ 0:26.1-0:29.3, 0:31.2-0:36.5 and 0:37.8-0:41.1: three spotlight reads, with the burned caption dropped while they run",
+        "Tutorial: CHwrHuEf3Jk 08:53.9 keyframed background blur on the key object"
+      ],
+      "examples": 1,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "New per-shot `spot: [x,y,w,h]`. In `frames`, composite a `filter: blur(10px)` copy of the window with a sharp crop of the line band. In `build`, pan the crop x with `t`. Add `captions: false` for that shot. Use it on a Keel draft sentence, a report finding, or the calculator's formula line (#c-math).",
+      "effort": "M",
+      "compatible": true,
+      "priority": 64,
+      "status": "new"
+    },
+    {
+      "id": "number-in-first-3s",
+      "name": "A concrete number in the first 3 seconds",
+      "what": "A dollar figure, an hour count or a volume is spoken or on screen within about 3 s.",
+      "mechanism": "Numbers register fast and invite self-comparison, and the size filters in the right reader.",
+      "evidence": [
+        "OwoWJThEl0c 00:00.0 'how much money do you make?'",
+        "qb10PdKMizM 00:00.0 '$1.2M pool' in yellow, held 3 s or more (low tier)",
+        "DwGtVdllKRo 0.0 cover 'Just 5 mins?'",
+        "tiktok-7656899979834920212 00:02.6 '10 hours'",
+        "rbvsItHn1YQ 00:03.6 'a thousand transactions' (just past 3 s)",
+        "Absent in XoafiS2iXEo (top tier, no numbers at all), VlUvrs0eknA, nm0rAOWyGtE and yszR2LFRqv0",
+        "Tutorial: CHwrHuEf3Jk 00:02.0 a ticking view counter"
+      ],
+      "examples": 5,
+      "tutorials": 1,
+      "in_low_tier": true,
+      "implement": "The cover headline carries the number. It must be the viewer's own input, an 'example input', a demo figure with the chip on, or a quoted rule (the les-00042 kind). It is never a result. With the calculator, type an example value on screen in the first second.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 62,
+      "status": "partial"
+    },
+    {
+      "id": "two-tier-cover-kicker",
+      "name": "Two-tier cover: small audience label over a big promise",
+      "what": "Frame 0 carries a small label naming who it's for or the topic, over a large line with the command, number or promise.",
+      "mechanism": "Scrollers decide on the label at a glance, and naming the reader pulls in the right one.",
+      "evidence": [
+        "OwoWJThEl0c 00:00.5 'AGENCY OWNERS:' over 'STOP DOING EVERYTHING.'",
+        "DwGtVdllKRo 0.0-0.5 cover 'Just 5 mins?' with 'SO EASY!'",
+        "rbvsItHn1YQ 0.5 'DATA ANALYSIS' label box",
+        "wx3i_p8nvU4 0.5 'MAKE IT SIMPLE!' label",
+        "VlUvrs0eknA 0.5 location tag plus headline lower-third (low tier)",
+        "Table stakes: it appears in every tier here. The real backing is [MKT] les-00027 (n=365, 1.33x)"
+      ],
+      "examples": 5,
+      "tutorials": 0,
+      "in_low_tier": true,
+      "implement": "Already built: reel.py's kicker (y 300, green caps) and headline (y 356, Fraunces). Use the kicker for the trade ('TITLE OFFICES', 'GC OWNERS') and the headline for the number or command, and keep the disclosure chip. The first shot's frame is cover.png, so its headline is the cover.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 60,
+      "status": "built"
+    },
+    {
+      "id": "result-first-cold-open",
+      "name": "Show the finished result first, then how",
+      "what": "Frame 0 is the finished, moving output, and the reel then pushes into the tool that made it.",
+      "mechanism": "It creates desire and opens a loop: the viewer sees what they'd get and stays for the how.",
+      "evidence": [
+        "yszR2LFRqv0 00:00.0-00:01.0 the finished ticker is already moving; push into the editor at 01.0; bookend back at 25.33",
+        "DwGtVdllKRo 0.0 the cover shows the three-tool flow, the shape of the outcome",
+        "Tutorial: 7jHXoPGnA4c 00:43.8 'that entire intro... was edited with' the tool: output first, then the reveal"
+      ],
+      "examples": 2,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "First shot is the real output for 1-1.5 s: a report section (tempo.html with its SYNTHETIC banner) or the calculator's filled result on example inputs (NEEDS CAPTURE). Then `transition: 'slide'` into the input screen. Pairs with bookend-callback-close.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 58,
+      "status": "partial"
+    },
+    {
+      "id": "arithmetic-cascade",
+      "name": "Do the math live, one row at a time",
+      "what": "A big number is worked down step by step (a year to a month, or income to an hourly rate) as the voice says each step.",
+      "mechanism": "The viewer computes along and checks it in their head. Shrinking an annual figure to a monthly or hourly one makes it something they can put a price on.",
+      "evidence": [
+        "OwoWJThEl0c 00:10.4-00:22: 200K / 50 weeks, then 4K, then 800 a day, then 100 an hour, in one held take",
+        "qb10PdKMizM 02:04.5 '$100,000 a month' from the annual (low tier)",
+        "wx3i_p8nvU4 0:33.0-0:53.4 the table worked column by column (static card)",
+        "Caveat: every example carries the math on a face or a static card, and none is top tier. Faceless, it only works with the motion techniques.",
+        "Tutorial: CHwrHuEf3Jk 00:02.0 a ticking counter"
+      ],
+      "examples": 3,
+      "tutorials": 1,
+      "in_low_tier": true,
+      "implement": "Each step is its own `at`-timed shot of the same screen, with a `box` on the new row (highlight-hop), or a `card: text` that gains one row per shot. Calculator: #c-inq, then #c-leak, then per month. A count-up needs an HTML card with a JS counter captured per frame (M). Every figure is a labelled example input, and the formula (#c-math) is shown so anyone can check it.",
+      "effort": "M",
+      "compatible": true,
+      "priority": 56,
+      "status": "new"
+    },
+    {
+      "id": "audience-qualifier-first-words",
+      "name": "Name the viewer in the first five words",
+      "what": "The first words name the trade or role ('If you're a lawyer', 'Agency owners').",
+      "mechanism": "Self-relevance: the named viewer stops, and everyone else filters themselves out.",
+      "evidence": [
+        "XoafiS2iXEo 00:00.0 'If you're a lawyer...' (top tier, on a talking head with no other visual pops)",
+        "OwoWJThEl0c 00:00.5 kicker 'AGENCY OWNERS:'",
+        "wx3i_p8nvU4 00:02.3 'running an accounting firm'",
+        "qb10PdKMizM 00:00.0 '$1.2 million pool service... in Raleigh' (low tier)",
+        "nm0rAOWyGtE 00:00.0 'I sell student housing software' (low tier)",
+        "Mixed across tiers"
+      ],
+      "examples": 5,
+      "tutorials": 0,
+      "in_low_tier": true,
+      "implement": "Scene 1 VO opens on the trade ('If you run a title office,') and the kicker repeats it. One trade per reel. Under the lab's one-change rule, the trade can be the challenger variable.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 55,
+      "status": "built"
+    },
+    {
+      "id": "short-caption-chunks",
+      "name": "Short caption chunks with one accent word",
+      "what": "Captions of 2-4 words swap in step with the voice, with the key word in an accent colour.",
+      "mechanism": "Viewers with the sound off still get every word, and a short chunk reads in one glance.",
+      "evidence": [
+        "2-4 word chunks in 8 of the 9 captioned examples (OwoWJThEl0c, DwGtVdllKRo, tiktok-7656899979834920212, rbvsItHn1YQ, wx3i_p8nvU4, XoafiS2iXEo, qb10PdKMizM, nm0rAOWyGtE); yszR2LFRqv0 runs 3-6",
+        "Keyword accent in OwoWJThEl0c, rbvsItHn1YQ, wx3i_p8nvU4, XoafiS2iXEo, qb10PdKMizM and nm0rAOWyGtE",
+        "VlUvrs0eknA has no captions",
+        "Hygiene: as common in the low tier as the top",
+        "Tutorials: CHwrHuEf3Jk 13:21 three or four words per caption; 7jHXoPGnA4c 02:52 a word-highlighted claim line"
+      ],
+      "examples": 9,
+      "tutorials": 2,
+      "in_low_tier": true,
+      "implement": "reel.py `cap_chunks` uses maxw=7; set it to 4. Add a per-word ASS `\\k` (or a colour override on the spoken word) from the asr.json word times that `check` already writes. Accent with Signal Green #16B36A to stay on palette. Keep captions at y 1330, clear of Instagram's lower UI.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 54,
+      "status": "partial"
+    },
+    {
+      "id": "evidence-cut-on-the-noun",
+      "name": "Cut to the proof on the word that names it",
+      "what": "The screen that proves a claim appears on the exact word that names it.",
+      "mechanism": "The proof arrives with the claim, so the viewer believes it without being asked to.",
+      "evidence": [
+        "VlUvrs0eknA 0:14.3 license, 0:17.8 tax bill, 0:29.1 email (low tier)",
+        "qb10PdKMizM 00:23.7 the one angle change lands on 'What's your close rate' (low tier)",
+        "OwoWJThEl0c 00:10.54 tighter angle on 'Okay, so if we take'",
+        "wx3i_p8nvU4 1.0 background swap on 'math'",
+        "rbvsItHn1YQ: the face says a clause and the next screen proves it",
+        "Tutorial: 7jHXoPGnA4c 01:51 transcribe first so graphics land on the exact word"
+      ],
+      "examples": 5,
+      "tutorials": 1,
+      "in_low_tier": true,
+      "implement": "Already built: a shot's `at` phrase starts it on the transcript word time. Spec rule: every claim word gets an `at`.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 52,
+      "status": "built"
+    },
+    {
+      "id": "source-line-highlight",
+      "name": "Answer the doubt with a highlighted line from a real screen",
+      "what": "When the obvious objection comes up, a highlighter lands on the real on-screen line that settles it.",
+      "mechanism": "It gives credibility at the moment of doubt. A visible source beats an assertion.",
+      "evidence": [
+        "rbvsItHn1YQ 0:14.8 yellow highlighter on the plan-page line that excludes team data from training, on 'I got no qualms about security'"
+      ],
+      "examples": 1,
+      "tutorials": 0,
+      "in_low_tier": false,
+      "implement": "`box` with `fill: 'highlight'`: a translucent bar whose width grows over 6-8 frames. Auctus uses: Keel's 'Sends are simulated' header, or the draft-only state when the voice says it can't send; a report's SYNTHETIC banner.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 50,
+      "status": "new"
+    },
+    {
+      "id": "verdict-stamp",
+      "name": "Stamp a verdict on the old way",
+      "what": "A red X, or a single word such as 'WRONG', is stamped over the current method.",
+      "mechanism": "A pattern interrupt and a reversal that read at a glance.",
+      "evidence": [
+        "tiktok-7656899979834920212 00:01.0 red X over the template grid",
+        "wx3i_p8nvU4 30.8 'WRONG' alone on screen after the myth",
+        "Tutorials: CHwrHuEf3Jk 09:44 a 'fail' stamp overlay; ciAywjey0cY 13:11 one word on black"
+      ],
+      "examples": 2,
+      "tutorials": 2,
+      "in_low_tier": false,
+      "implement": "Per-shot `stamp: {text | icon, at}`: an overlay PNG (a house-drawn X, or a Fraunces word in a box) scaled 70 -> 110 -> 100% over about 6 frames, via ffmpeg `overlay` with `enable` and a scale expression, or ASS `\\t`. It sits over a real 'before' screen or a text card, never over a third-party product's screen.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 48,
+      "status": "new"
+    },
+    {
+      "id": "question-then-pause",
+      "name": "Ask the money question, then leave a beat of silence",
+      "what": "The voice asks the viewer a question and leaves about 0.75 s of silence. Every other pause is trimmed.",
+      "mechanism": "The generation effect: the viewer answers in their head, so the number that follows is about them.",
+      "evidence": [
+        "OwoWJThEl0c 00:01.25-00:02.0 near-silence after the money question; 00:23.25-00:24.0 again before the rule",
+        "Contrast: yszR2LFRqv0 trims every gap to a breath (wall-to-wall voice)",
+        "Tutorial: CHwrHuEf3Jk 02:08.6-02:38.6 pause after a question; 02:18.3 the pause shown as a flat waveform"
+      ],
+      "examples": 1,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "Give the question its own scene with `pause_after: 0.75`. reel.py's GAP between scenes is 0.30 s, and a per-scene override only shifts `starts`. Keep the screen pushing during the gap so the picture still moves.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 46,
+      "status": "new"
+    },
+    {
+      "id": "bookend-callback-close",
+      "name": "End where you started",
+      "what": "The last beat returns to the opening screen or line, in its changed state.",
+      "mechanism": "It closes the opening loop, and on autoplay the end runs into the start and invites a rewatch.",
+      "evidence": [
+        "yszR2LFRqv0 00:25.33 hard cut back to the frame-0 page, scrolled both ways",
+        "wx3i_p8nvU4 53.5 callback to the myth",
+        "nm0rAOWyGtE 01:23.0 callback laugh line (low tier)",
+        "Tutorials: CHwrHuEf3Jk 10:52 loop the last frame into the first; ciAywjey0cY story bookends 00:31 and 19:03"
+      ],
+      "examples": 3,
+      "tutorials": 2,
+      "in_low_tier": true,
+      "implement": "Reuse scene 1's src and crop as the second-to-last shot, in its changed state (filled vs empty, or highlighted). The VO echoes the opening line. No new code.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 42,
+      "status": "built"
+    },
+    {
+      "id": "key-word-pop",
+      "name": "Pop on the key word",
+      "what": "The key number or a small icon scales in with an overshoot on the word it belongs to.",
+      "mechanism": "A motion onset on the one word that matters.",
+      "evidence": [
+        "DwGtVdllKRo 0:04.0 alarm-clock sticker on 'FIVE MINUTES'",
+        "yszR2LFRqv0 00:29.3 emoji pop on the payoff line",
+        "Tutorial: ciAywjey0cY 13:38-13:50 the 70 -> 110 -> 100% pop (7 frames up, 5 to settle, at 60 fps)"
+      ],
+      "examples": 2,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "ASS `{\\fscx70\\fscy70\\t(0,117,\\fscx110\\fscy110)\\t(117,200,\\fscx100\\fscy100)}` on the caption chunk that holds the number, or an overlay PNG with a scale expression. Use a house-drawn check or stamp; no emoji for an ops buyer.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 42,
+      "status": "new"
+    },
+    {
+      "id": "hard-cut-montage",
+      "name": "Sub-second hard-cut montage of the chore",
+      "what": "Several real screens of the tedious job flash past in 0.1-0.6 s hard cuts.",
+      "mechanism": "The rhythm says 'fiddly and endless' without words, and works as a pattern interrupt.",
+      "evidence": [
+        "tiktok-7656899979834920212 00:02.4-00:04.6 seven cuts in 2.2 s",
+        "wx3i_p8nvU4 4.2-8.5 a 0.7 / 1.0 / 2.5 s run (stock)",
+        "Tutorials: ln1c3HkLTC0 0.88-5.25 eight preview shots of about 0.6 s; 7jHXoPGnA4c 00:12.2-00:27.2 a cut ladder halving from 2.84 s to 0.23 s on a ~0.465 s beat grid; ciAywjey0cY 12:33-12:38 sub-half-second clusters"
+      ],
+      "examples": 2,
+      "tutorials": 3,
+      "in_low_tier": false,
+      "implement": "Needs `cut: 'hard'`, plus a `montage` block that lifts reel.py's 0.6 s minimum between shot starts and keys shots to a beat grid instead of `at` phrases. The bigger limit is content: only real Auctus screens from assets.md, and there are about a dozen today.",
+      "effort": "M",
+      "compatible": true,
+      "priority": 40,
+      "status": "new"
+    },
+    {
+      "id": "voice-on-frame-one",
+      "name": "Voice on frame one, no greeting",
+      "what": "The first word lands at 0.0-0.25 s, with no name, logo sting or intro.",
+      "mechanism": "There's nothing to scroll past before the claim starts.",
+      "evidence": [
+        "First word at 0.0 s in all 10 examples (watch.json)",
+        "ln1c3HkLTC0 holds the self-introduction until 18.7 s",
+        "Contrast: ciAywjey0cY says nothing until 2.8 s (long-form)",
+        "Hygiene: present in the low tier as much as the top"
+      ],
+      "examples": 10,
+      "tutorials": 1,
+      "in_low_tier": true,
+      "implement": "Built: reel.py LEAD = 0.25 s. Keep scene 1 free of 'Hi' and 'Auctus here'.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 38,
+      "status": "built"
+    },
+    {
+      "id": "sfx-four-layer",
+      "name": "Four-layer sound design under the voice",
+      "what": "Ambience, whooshes on moves, a riser and a hit on the reveal, and clicks on UI actions, all mixed under the voice.",
+      "mechanism": "Sound tells the eye where to look and makes still screens feel physical.",
+      "evidence": [
+        "Tutorials only: ln1c3HkLTC0 00:24.1-02:55 four layers in order; ciAywjey0cY 16:04-16:54 whoosh, riser and impact; CHwrHuEf3Jk 11:47-12:20 six SFX in the reference Short; 7jHXoPGnA4c 16:06 sync music and SFX",
+        "Unverified in every example: watch.py deletes the audio after transcribing, so no breakdown could hear SFX"
+      ],
+      "examples": 0,
+      "tutorials": 4,
+      "in_low_tier": false,
+      "implement": "An `sfx` pass in `build`, with cues from data reel.py already has: a whoosh 0.1 s before each transition at bounds[i], a tick per highlight shot, and a hit on the payoff `at` word. Each cue is `adelay`ed and `amix`ed well under the VO, before loudnorm. Needs a licensed or CC0 SFX set, which TORQUE sources. Verify first: rerun watch with the audio kept on the 3 top-tier examples.",
+      "effort": "M",
+      "compatible": true,
+      "priority": 34,
+      "status": "new"
+    },
+    {
+      "id": "split-seam",
+      "name": "Split screen with the caption on the seam",
+      "what": "Two panels are stacked (before over after, or question over answer), with the caption on the line between them.",
+      "mechanism": "Contrast in one frame, with the caption sitting where the eye moves between the halves.",
+      "evidence": [
+        "tiktok-7656899979834920212 00:00.0 screen over face, caption on the seam",
+        "nm0rAOWyGtE 00:00.0 two-camera stack (low tier)",
+        "Tutorial: CHwrHuEf3Jk 00:26.0 the reference next to a watcher"
+      ],
+      "examples": 2,
+      "tutorials": 1,
+      "in_low_tier": true,
+      "implement": "New `layout: 'split'`: two windows about 330 px high each inside y 560-1250, with the caption moved to the seam. Half height hurts legibility, so use it for one 2-3 s contrast beat only.",
+      "effort": "M",
+      "compatible": true,
+      "priority": 32,
+      "status": "new"
+    },
+    {
+      "id": "branded-frame-safe-zone",
+      "name": "One branded frame, UI floating, bottom kept clear",
+      "what": "Every shot sits in the same branded frame, with the product window floating on it and the platform's UI zone left empty.",
+      "mechanism": "Series recognition and legibility. Nothing important sits under Instagram's buttons.",
+      "evidence": [
+        "yszR2LFRqv0 gradient backdrop with floating rounded windows",
+        "rbvsItHn1YQ and wx3i_p8nvU4 the same lime-stripe template with a blank bottom band",
+        "Tutorial: ciAywjey0cY 00:00 windows on a muted green backdrop"
+      ],
+      "examples": 3,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "Built: Ink background, a rounded window at y 560-1250, nothing below about 1,450, and the right column kept clear. Keep it.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 30,
+      "status": "built"
+    },
+    {
+      "id": "one-input-three-styles",
+      "name": "Same script, three treatments",
+      "what": "One script is rendered in three edit styles to test the style alone.",
+      "mechanism": "A controlled test (only the edit changes), not an attention device.",
+      "evidence": [
+        "7jHXoPGnA4c 10:40-14:50 one clip edited as a whiteboard, a course and a fast short-form cut"
+      ],
+      "examples": 0,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "Three specs that share scenes and VO (reuse with `vo_file`) and differ only in their zoom, box and transition fields. Fits the lab's one-change-at-a-time rule.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 28,
+      "status": "new"
+    },
+    {
+      "id": "loop-seam",
+      "name": "Loop seam into the opening",
+      "what": "The last line runs straight back into the first frame, so autoplay rewatches.",
+      "mechanism": "Rewatches inflate watch time and the loop hides the end.",
+      "evidence": [
+        "DwGtVdllKRo 00:20.0-00:21 ends mid-sentence on 'If you think that's cool.'",
+        "Tutorial: CHwrHuEf3Jk 10:52-11:43 how to build the loop"
+      ],
+      "examples": 1,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "Append scene 1's first 1-1.5 s after the last shot. It conflicts with the comment-keyword close, and les-00030 wins, so only test it in a reel without a spoken CTA.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 22,
+      "status": "new"
+    },
+    {
+      "id": "flash-dip",
+      "name": "One-frame flash before the turn",
+      "what": "A 0.1 s dip to white or a warm light leak marks a section change.",
+      "mechanism": "A reset beat that punctuates the turn.",
+      "evidence": [
+        "VlUvrs0eknA 0:49.7 single-frame dip to white (low tier)",
+        "Tutorials: CHwrHuEf3Jk 01:38.3 / 11:59.8 / 12:52.1 light leaks; ciAywjey0cY 14:51 light leaks for transitions"
+      ],
+      "examples": 1,
+      "tutorials": 2,
+      "in_low_tier": true,
+      "implement": "`transition: 'flash'` mapped to ffmpeg `xfade=transition=fadewhite:duration=0.12`. At most once per reel.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 18,
+      "status": "new"
+    },
+    {
+      "id": "perspective-tilt",
+      "name": "Perspective tilt on a screen",
+      "what": "A screen is shown tilted in 3D for a beat.",
+      "mechanism": "A shape change that reads as motion.",
+      "evidence": [
+        "DwGtVdllKRo 0:07-0:08 the form tilted in perspective"
+      ],
+      "examples": 1,
+      "tutorials": 0,
+      "in_low_tier": false,
+      "implement": "A CSS 3D transform on the window in `frames`, or ffmpeg `perspective`.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 16,
+      "status": "new"
+    },
+    {
+      "id": "glass-card-anchor",
+      "name": "Frosted card anchored to the element",
+      "what": "A frosted label card slides in beside the element it names.",
+      "mechanism": "The backing keeps the label legible over any UI, and the anchor ties it to the thing named.",
+      "evidence": [
+        "7jHXoPGnA4c 02:16-02:48: his walkthrough of the intro edit (not visible in the sampled frames)"
+      ],
+      "examples": 0,
+      "tutorials": 1,
+      "in_low_tier": false,
+      "implement": "An HTML card with backdrop-filter placed from a boundingBox, rendered in `frames`.",
+      "effort": "M",
+      "compatible": true,
+      "priority": 14,
+      "status": "new"
+    },
+    {
+      "id": "redaction-authenticity",
+      "name": "Redaction bars as a sign of a real document",
+      "what": "Black bars over personal fields signal that the document is real.",
+      "mechanism": "Redaction reads as authenticity.",
+      "evidence": [
+        "VlUvrs0eknA 0:14.3 / 0:17.8 / 0:29.1 (low tier)"
+      ],
+      "examples": 1,
+      "tutorials": 0,
+      "in_low_tier": true,
+      "implement": "The lead-engine screens are already blurred. Never redact demo data to make it look real; the demo or SYNTHETIC chip stays on.",
+      "effort": "S",
+      "compatible": true,
+      "priority": 10,
+      "status": "built"
+    },
+    {
+      "id": "face-reaction-beat",
+      "name": "Face reaction on the hinge",
+      "what": "A person's reaction or gesture lands the turn.",
+      "mechanism": "Faces and eyes carry emotion.",
+      "evidence": [
+        "tiktok-7656899979834920212 00:04.6 a half-wince on 'like maybe'",
+        "nm0rAOWyGtE 00:53.9 hands on head on 'it's a rush issue'",
+        "rbvsItHn1YQ 0:48.7 black-and-white deadpan sip"
+      ],
+      "examples": 3,
+      "tutorials": 0,
+      "in_low_tier": true,
+      "implement": "Doesn't port: Auctus reels are faceless (les-00028). Faceless stand-in: a hard cut to one full-frame word card, or to the result field held for about 1.5 s.",
+      "effort": "S",
+      "compatible": false,
+      "priority": 4,
+      "status": "does-not-port"
+    },
+    {
+      "id": "stock-cutaway-per-noun",
+      "name": "Stock cutaway on each abstract noun",
+      "what": "A stock clip illustrates each abstract word.",
+      "mechanism": "It gives each idea a picture.",
+      "evidence": [
+        "XoafiS2iXEo 7.3 / 37.4 / 54.8 stock brains, light streaks and charts",
+        "wx3i_p8nvU4 4.2-8.5 stock shot per pain"
+      ],
+      "examples": 2,
+      "tutorials": 0,
+      "in_low_tier": false,
+      "implement": "Not allowed: assets.md permits real product UI only. Stand-in: cut to a different real screen on the noun (evidence-cut-on-the-noun).",
+      "effort": "S",
+      "compatible": false,
+      "priority": 3,
+      "status": "does-not-port"
+    }
+  ]
+}

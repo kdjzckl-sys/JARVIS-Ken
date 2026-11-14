@@ -121,7 +121,7 @@ IDENT = ["I'm Kenneth Lionel and I run Auctus Systems & Ops, an AI consultancy i
          "Kenneth Lionel here, founder of Auctus Systems & Ops, an AI consultancy in Hoboken.",
          "This is Kenneth Lionel from Auctus Systems & Ops, an AI consultancy in Hoboken."]
 OLD_FOOT = 'Auctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030'
-NEW_FOOT = NL.join(['Kenneth Lionel', 'Founder, Auctus Systems & Ops', 'AI consultancy for small and mid-market firms',
+NEW_FOOT = NL.join(['Kenneth Lionel', 'Founder, Auctus Systems & Ops', 'AI consultancy for mid-market companies',
                     'auctussystemsops.com', '923 Garden St, Apt 2, Hoboken, NJ 07030'])
 DT = re.compile(r'((?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) at (?:noon|\d{1,2}(?::\d{2})?\s?(?:am|pm)?))')
 URL = re.compile(r'https://calendly\.com/\S+')

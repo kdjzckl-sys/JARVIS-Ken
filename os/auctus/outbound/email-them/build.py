@@ -47,7 +47,7 @@ NICK = {"richard": ["dick", "rick", "rich"], "robert": ["bob", "rob"], "william"
         "james": ["jim", "jimmy"], "steven": ["steve"], "stephen": ["steve"], "michael": ["mike"],
         "thomas": ["tom"], "joseph": ["joe"], "elizabeth": ["liz", "beth"], "katherine": ["kate", "kathy"]}
 CAL = "https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outlook&utm_content=followup"
-SIG = NL.join(["--", "Kenneth Lionel", "Founder, Auctus Systems & Ops", "AI consultancy for small and mid-market firms",
+SIG = NL.join(["--", "Kenneth Lionel", "Founder, Auctus Systems & Ops", "AI consultancy for mid-market companies",
                "auctussystemsops.com", "923 Garden St, Apt 2, Hoboken, NJ 07030",
                "If you'd rather not hear from me, reply and I won't email again."])
 

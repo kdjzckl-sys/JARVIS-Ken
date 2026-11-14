@@ -9,8 +9,9 @@ param([switch]$Apply)
 # Rollback: rollback-<stamp>.json holds every changed draft's EntryID and old body.
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$footOld = 'AI operations for small and mid-market firms'
-$footNew = 'AI consultancy for small and mid-market firms'
+# 2026-11-14: Kenneth chose "mid-market" (targeting $10M+ firms), so both earlier footers move to the new line.
+$footOlds = @('AI operations for small and mid-market firms', 'AI consultancy for small and mid-market firms')
+$footNew = 'AI consultancy for mid-market companies'
 $ident = @(
   @('I run Auctus Systems & Ops in Hoboken.', 'I run Auctus Systems & Ops, an AI consultancy in Hoboken.'),
   @('founder of Auctus Systems & Ops in Hoboken.', 'founder of Auctus Systems & Ops, an AI consultancy in Hoboken.'),
@@ -39,7 +40,7 @@ foreach ($f in $folders) {
     if ($isTop -and $it.Categories -ne 'Auctus outreach') { continue }
     $b = [string]$it.Body
     $nb = $b
-    if ($nb.Contains($footOld)) { $nb = $nb.Replace($footOld, $footNew); $stats.foot++ }
+    foreach ($fo in $footOlds) { if ($nb.Contains($fo)) { $nb = $nb.Replace($fo, $footNew); $stats.foot++ } }
     foreach ($pair in $ident) {
       if ($nb.Contains($pair[0]) -and -not $nb.Contains($pair[1])) {
         $try = $nb.Replace($pair[0], $pair[1])

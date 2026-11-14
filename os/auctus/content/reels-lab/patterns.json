@@ -1,1 +1,296 @@
-[]
+[
+  {
+    "id": "chore-then-after",
+    "name": "Name the chore, show it, whip to the fix",
+    "rank": 1,
+    "hook_type": "before/after in sentence one (second person) over the real pain screen",
+    "example_hook": "You write every scheduling reply yourself. Here, the reply's already drafted.",
+    "length_s": "21-28 (cap 30, les-00029)",
+    "beats": [
+      "0.0-0.5 s: cover. Kicker = the trade; headline = the chore in 7 words or fewer; the window already shows the real 'before' screen",
+      "0.25-3.0 s: hook line naming the chore; punch-in toward the field being named by 0.5 s",
+      "~3.0 s: whip (hblur) to the Auctus screen",
+      "3.0-16 s: name what it does, then 3 steps, each lit by a highlight hop on the word that names it",
+      "16-20 s: the one property or number that matters, with a pop and the reel's longest hold (2.5 s or less)",
+      "20-24 s: callback to the opening screen in its changed state",
+      "24-27.5 s: comment-keyword CTA; end card with the free 20-minute call"
+    ],
+    "on_screen_text": "Cover kicker plus headline (les-00027). Captions in 2-4 word chunks, accent on the key noun. Disclosure chip on every product shot.",
+    "audio": "Host voice in talk style, pauses trimmed, quiet bed. No first-person 'I used to': the host never claims an experience.",
+    "cta": "Comment a keyword unique to the reel for an itemized give (les-00030); end card: Free 20-minute call, link in bio.",
+    "best_fit": "Keel (inbox and calendar drafts) or the lead engine (leads table)",
+    "techniques": ["two-tier-cover-kicker", "pain-artifact-on-screen", "before-after-line-one", "punch-in-on-element", "whip-into-the-after", "highlight-hop", "numbered-beats", "key-word-pop", "bookend-callback-close", "comment-keyword-cta", "motion-every-2s"],
+    "evidence": {
+      "count": 2,
+      "reels": [
+        {"id": "DwGtVdllKRo", "url": "https://www.youtube.com/shorts/DwGtVdllKRo", "numbers": "76,102 views, 597 likes, 7 comments, channel 78,300 followers, 21 s, uploaded 2025-07-02 (logged out)", "what": "Dreaded chore named in sentence one, lead sheet on screen by 0.8 s, whip at 2.2 s, highlight hops through five steps at 10-16 s. Top reach tier (0.97x views/followers)."},
+        {"id": "tiktok-7656899979834920212", "url": "https://www.tiktok.com/@jonocatliff/video/7656899979834920212", "numbers": "31,400 views, 1,085 likes, 253 comments, followers not visible, 27.0 s, posted 2026-06-29 (logged out)", "what": "'Stop manually...' at 0.0, red X at 1.0, pain montage at 2.4-4.6, three steps, comment-keyword CTA at 24.1. Highest comment rate in the run (0.81%)."}
+      ]
+    },
+    "evidence_strength": "Strongest in the run for a faceless screen reel. Both are screen-led; the faces in both get replaced by motion on real screens.",
+    "status": "untested",
+    "results": [],
+    "source": "runs/2026-11-13-watch",
+    "added": "2026-11-14"
+  },
+  {
+    "id": "three-things-on-real-data",
+    "name": "Topic label, the volume shown, three things, the output",
+    "rank": 2,
+    "hook_type": "topic label by 0.5 s, then the size of the job shown by scrolling a real table",
+    "example_hook": "This is a lead list. Three things on it you'd normally look up by hand.",
+    "length_s": "24-30",
+    "beats": [
+      "0.0-0.5 s: cover. Kicker = topic; headline = the job",
+      "0.25-4 s: a real table scrolls while the voice names its columns (the volume felt, not just said)",
+      "4-6 s: 'three things', with the chip set to '1 of 3'",
+      "6-20 s: each thing gets a spotlight read or a highlight hop on its field, about 4 s each",
+      "20-23 s: whip into the output screen; hold on it with a push",
+      "23-27 s: comment-keyword CTA; end card"
+    ],
+    "on_screen_text": "Topic kicker. Captions drop out during spotlight reads, because the enlarged UI text is the caption.",
+    "audio": "Host voice at a conversational pace, wall to wall.",
+    "cta": "Comment keyword plus the free 20-minute call on the end card.",
+    "best_fit": "Lead engine (leads-table.png, lead-record.png, blurred fields) or diagnostics (tempo, rates)",
+    "techniques": ["two-tier-cover-kicker", "pain-artifact-on-screen", "numbered-beats", "spotlight-read", "highlight-hop", "cursor-live-typing", "whip-into-the-after", "source-line-highlight"],
+    "evidence": {
+      "count": 1,
+      "reels": [
+        {"id": "rbvsItHn1YQ", "url": "https://www.youtube.com/shorts/rbvsItHn1YQ", "numbers": "26,831 views, 511 likes, 22 comments, channel 54,100 followers, 54 s, uploaded 2025-06-14 (logged out)", "what": "Label at 0.5 s, a 1,000-row sheet scrolled at 3.6-8.8 s, 'three things' at 15.4 s, spotlight reads at 26-41 s, whip into the output at 51.5 s. Drew about 2.9x the views of the same channel's static-card reel (wx3i_p8nvU4, 9,392)."}
+      ]
+    },
+    "evidence_strength": "One reel, but it is the only same-channel comparison in the run: same creator, same template, screen-led with motion vs a static card.",
+    "status": "untested",
+    "results": [],
+    "source": "runs/2026-11-13-watch",
+    "added": "2026-11-14"
+  },
+  {
+    "id": "result-first-then-how",
+    "name": "The finished result first, then how it was made",
+    "rank": 3,
+    "hook_type": "result-first cold open on a moving output",
+    "example_hook": "Here's where the days in a sales cycle actually go. Synthetic data, real report.",
+    "length_s": "24-30",
+    "beats": [
+      "0.0-1.5 s: the finished output on screen (report section with its SYNTHETIC banner, or the calculator result on example inputs)",
+      "1.5 s: slide transition into the input screen",
+      "1.5-18 s: three steps, each with a punch-in on the field, cursor and typing where a `rec` shot exists",
+      "18-22 s: hard cut back to the opening result, changed (one input different, output updated)",
+      "22-25 s: zoom on the product's own heading",
+      "25-28 s: comment-keyword CTA; end card"
+    ],
+    "on_screen_text": "Cover headline over the result (Framer's cover had none; add it per les-00027). Pill or box captions, 3-4 words.",
+    "audio": "Host voice, pauses trimmed.",
+    "cta": "Comment keyword plus the free 20-minute call on the end card.",
+    "best_fit": "Diagnostics (tempo.html, rates.html); the calculator once it's captured",
+    "techniques": ["result-first-cold-open", "punch-in-on-element", "cursor-live-typing", "bookend-callback-close", "motion-every-2s", "two-tier-cover-kicker"],
+    "evidence": {
+      "count": 1,
+      "reels": [
+        {"id": "yszR2LFRqv0", "url": "https://www.youtube.com/shorts/yszR2LFRqv0", "numbers": "103,906 views, 1,782 likes, comments not visible, channel 360,000 subscribers, 33 s, uploaded 2023-12-13 (logged out, 2026-11-14)", "what": "A moving result on frame 0, a push into the editor at 1.0 s, punch-ins at 10.0 / 17.0 s, live typing at 19-22 s, a cut back to the result at 25.33 s. Faceless, the closest match to Auctus's format."},
+        {"id": "7jHXoPGnA4c", "url": "https://www.youtube.com/watch?v=7jHXoPGnA4c", "numbers": "321,422 views, 5,092 likes, 241 comments, channel 1,130,000 subscribers (tutorial, logged out, 2026-11-14)", "what": "Tutorial. Its own intro is output first, with the reveal at 00:43.8."}
+      ]
+    },
+    "evidence_strength": "One faceless example (mid tier) plus a tutorial that uses it in its own edit.",
+    "status": "untested",
+    "results": [],
+    "source": "runs/2026-11-13-watch",
+    "added": "2026-11-14"
+  },
+  {
+    "id": "money-question-cascade",
+    "name": "Ask the money question, then do the math live",
+    "rank": 4,
+    "hook_type": "a question about the viewer's own number, then a planned pause",
+    "example_hook": "How many new inquiries do you get a month? Hold that number.",
+    "length_s": "24-30",
+    "beats": [
+      "0.0-0.5 s: cover. Kicker = the trade; headline = the question",
+      "0.25-2.0 s: the question; about 0.75 s of silence while the empty field pushes in",
+      "2.0-6 s: an example input typed into the real field, labelled 'example inputs'",
+      "6-18 s: the cascade, one output row boxed per spoken step (lost per month, per year, hours per week)",
+      "18-21 s: the formula line shown (spotlight read), so the math is checkable",
+      "21-24 s: a rule the owner can use: 'put your own numbers in'",
+      "24-28 s: comment-keyword CTA; end card"
+    ],
+    "on_screen_text": "Every number on screen is an example input or the formula's output on example inputs, labelled. Never 'you're losing'.",
+    "audio": "One planned pause after the question; everything else trimmed.",
+    "cta": "Comment keyword for the calculator link (bio tile 2) plus the free 20-minute call on the end card.",
+    "best_fit": "The website revenue-leak and time-savings calculator (NEEDS CAPTURE; the section is os/auctus/site/calculator/section.html, not yet in assets.md). Fallback: diagnostics (rates).",
+    "techniques": ["question-then-pause", "number-in-first-3s", "cursor-live-typing", "arithmetic-cascade", "highlight-hop", "spotlight-read", "motion-every-2s"],
+    "evidence": {
+      "count": 3,
+      "reels": [
+        {"id": "OwoWJThEl0c", "url": "https://www.youtube.com/shorts/OwoWJThEl0c", "numbers": "32,449 views, 438 likes, 16 comments, channel 159,000 subscribers, 32 s, uploaded 2026-11-10 (logged out)", "what": "Money question at 0.0, 0.75 s silence at 1.25 s, a division cascade at 10.4-22 s, the rule as the close at 24 s."},
+        {"id": "wx3i_p8nvU4", "url": "https://www.youtube.com/shorts/wx3i_p8nvU4", "numbers": "9,392 views, 154 likes, 1 comment, channel 54,100 subscribers, 59.0 s, uploaded 2025-04-23 (logged out)", "what": "A worked table, but static for 14.1 s and 20.4 s; the payoff punch-in comes only at 57.2 s."},
+        {"id": "qb10PdKMizM", "url": "https://www.youtube.com/shorts/qb10PdKMizM", "numbers": "136,269 views, 3,809 likes, 41 comments, channel 4,640,000 subscribers, 144 s, uploaded 2026-08-15 (logged out)", "what": "Revenue as the first word, annual turned monthly at 02:04.5. Low reach for its channel (0.029x)."}
+      ]
+    },
+    "evidence_strength": "Mid and low tiers only, and every version is carried by a face or a static card. Faceless, it has to borrow the motion techniques. It's the natural calculator reel, so test it, but don't make it the champion on this evidence.",
+    "status": "untested",
+    "results": [],
+    "source": "runs/2026-11-13-watch",
+    "added": "2026-11-14"
+  },
+  {
+    "id": "trade-callout-contrast",
+    "name": "Name the trade, then one sharp contrast",
+    "rank": 5,
+    "hook_type": "audience qualifier as the first words",
+    "example_hook": "If you run a title office, here's an assistant that can't send a single email.",
+    "length_s": "20-28",
+    "beats": [
+      "0.0-0.5 s: cover. Kicker = the trade; headline = the contrast",
+      "0.25-3 s: 'If you run a [trade],' plus the contrast",
+      "3-18 s: the real screen that proves the contrast, with a highlight on the proving line (source-line-highlight)",
+      "18-23 s: what that means for the firm, in one sentence",
+      "23-27 s: comment-keyword CTA; end card"
+    ],
+    "on_screen_text": "The kicker repeats the trade. Don't hook on the word 'AI'; name the mechanism.",
+    "audio": "Host voice, even pace.",
+    "cta": "Comment keyword plus the free 20-minute call on the end card.",
+    "best_fit": "Keel (title and settlement is its vertical)",
+    "techniques": ["audience-qualifier-first-words", "two-tier-cover-kicker", "source-line-highlight", "evidence-cut-on-the-noun", "comment-keyword-cta"],
+    "evidence": {
+      "count": 1,
+      "reels": [
+        {"id": "XoafiS2iXEo", "url": "https://www.youtube.com/shorts/XoafiS2iXEo", "numbers": "18,982 views, 619 likes, 41 comments, channel 35,000 subscribers, 60.0 s, uploaded 2023-01-09 (logged out)", "what": "'If you're a lawyer' at 0.0 carries a plain talking head into the top reach tier (0.54x). Port only the qualifier, not the face, the stock clips or the 'AI' hook."}
+      ]
+    },
+    "evidence_strength": "One reel, top tier, but it's a talking head (les-00028 rules the format out), so only the opener transfers.",
+    "status": "untested",
+    "results": [],
+    "source": "runs/2026-11-13-watch",
+    "added": "2026-11-14"
+  },
+  {
+    "id": "myth-wrong-math",
+    "name": "Name the belief, stamp it wrong, show the math",
+    "rank": 6,
+    "hook_type": "a common belief quoted, then a reversal",
+    "example_hook": "'If they're serious, they'll call back.' Run your own numbers before you bet on that.",
+    "length_s": "22-30",
+    "beats": [
+      "0.0-3 s: the belief, quoted on a text card",
+      "3-4 s: a verdict stamp (one word), popped",
+      "4-18 s: the simple math on the real screen, worked one row at a time",
+      "18-22 s: punch-in on the answer cell",
+      "22-25 s: callback to the belief",
+      "25-28 s: comment-keyword CTA; end card"
+    ],
+    "on_screen_text": "The belief goes in quotes and is never attributed to a real person or a statistic. All math is on example inputs.",
+    "audio": "Host voice; the stamp gets its own beat.",
+    "cta": "Comment keyword plus the free 20-minute call on the end card.",
+    "best_fit": "Calculator (NEEDS CAPTURE) or diagnostics (rates)",
+    "techniques": ["verdict-stamp", "arithmetic-cascade", "punch-in-on-element", "bookend-callback-close", "key-word-pop"],
+    "evidence": {
+      "count": 1,
+      "reels": [
+        {"id": "wx3i_p8nvU4", "url": "https://www.youtube.com/shorts/wx3i_p8nvU4", "numbers": "9,392 views, 154 likes, 1 comment, channel 54,100 subscribers (logged out)", "what": "The 'double your prices' saying at 27.6 s, 'WRONG' at 30.8 s, a callback at 53.5 s. Mid-low tier; its static card holds are the likely drag."},
+        {"id": "CHwrHuEf3Jk", "url": "https://www.youtube.com/watch?v=CHwrHuEf3Jk", "numbers": "10,623 views, 444 likes, 57 comments, channel 81,000 subscribers (tutorial, logged out)", "what": "Tutorial. Opens on the belief it overturns (00:00.2)."}
+      ]
+    },
+    "evidence_strength": "Weak: one mid-tier example plus a tutorial hook.",
+    "status": "untested",
+    "results": [],
+    "source": "runs/2026-11-13-watch",
+    "added": "2026-11-14"
+  },
+  {
+    "id": "leak-as-offer",
+    "name": "Frame the leak as an offer they'd take",
+    "rank": 7,
+    "hook_type": "business size first, then one diagnostic question",
+    "example_hook": "If someone paid you to answer every lead fast, you'd say yes. Here's how to price it in your own numbers.",
+    "length_s": "24-30",
+    "beats": [
+      "0.0-3 s: the size of the business (example input) and the trade",
+      "3-7 s: one diagnostic question (how fast is the first reply?)",
+      "7-15 s: pull the thread from symptom to cause to root, one real screen per step",
+      "15-20 s: the offer line, then 'that's already on the table', run on the viewer's own inputs",
+      "20-24 s: annual turned monthly",
+      "24-28 s: comment-keyword CTA; end card"
+    ],
+    "on_screen_text": "No claim that conversion doubles: that's the creator's estimate, unsourced. Targets are the viewer's input.",
+    "audio": "Host voice.",
+    "cta": "Comment keyword plus the free 20-minute call on the end card.",
+    "best_fit": "Calculator revenue-leak half (NEEDS CAPTURE); lead engine",
+    "techniques": ["number-in-first-3s", "evidence-cut-on-the-noun", "arithmetic-cascade", "highlight-hop"],
+    "evidence": {
+      "count": 1,
+      "reels": [
+        {"id": "qb10PdKMizM", "url": "https://www.youtube.com/shorts/qb10PdKMizM", "numbers": "136,269 views, 3,809 likes, 41 comments, channel 4,640,000 subscribers (logged out)", "what": "Diagnostic question at 23.7 s, pulling the thread at 01:08.7, the offer at 01:53.9-02:09.3, monthly at 02:04.5. Low tier for its channel (0.029x), and visually static."}
+      ]
+    },
+    "evidence_strength": "Weak: one low-tier reel, carried by the creator's authority.",
+    "status": "untested",
+    "results": [],
+    "source": "runs/2026-11-13-watch",
+    "added": "2026-11-14"
+  },
+  {
+    "id": "one-question-verdict",
+    "name": "The owner's dilemma, one question, a quick verdict",
+    "rank": 8,
+    "hook_type": "a dilemma posed as a question card",
+    "example_hook": "Thinking of hiring for the admin pile? Answer one question first.",
+    "length_s": "20-28",
+    "beats": [
+      "0.0-3 s: the dilemma as a text card over the real screen that answers it (no invented owner)",
+      "3-7 s: one yes/no diagnostic question",
+      "7-12 s: the verdict",
+      "12-13 s: a one-word reframe card",
+      "13-22 s: the cost of the gap on the calculator's time half, on example inputs",
+      "22-26 s: comment-keyword CTA; end card"
+    ],
+    "on_screen_text": "Any 'owner question' is either real (permissioned, anonymized) or labelled as a composite.",
+    "audio": "Host voice.",
+    "cta": "Comment keyword plus the free 20-minute call on the end card.",
+    "best_fit": "Calculator time half (NEEDS CAPTURE); the Diagnostic",
+    "techniques": ["split-seam", "evidence-cut-on-the-noun", "verdict-stamp", "arithmetic-cascade"],
+    "evidence": {
+      "count": 1,
+      "reels": [
+        {"id": "nm0rAOWyGtE", "url": "https://www.youtube.com/shorts/nm0rAOWyGtE", "numbers": "144,885 views, 3,285 likes, 20 comments, channel 4,640,000 subscribers (logged out)", "what": "Two-camera stack at 0.0, one diagnostic question at 36.5 s, the verdict by about 49 s, the reframe at 53.9 s. Low tier (0.031x), 87 s."}
+      ]
+    },
+    "evidence_strength": "Weak: one low-tier reel, and 87 s long.",
+    "status": "untested",
+    "results": [],
+    "source": "runs/2026-11-13-watch",
+    "added": "2026-11-14"
+  },
+  {
+    "id": "clue-clue-reveal",
+    "name": "Clue, clue, reveal",
+    "rank": 9,
+    "hook_type": "topic label by 0.5 s, then an escalating countdown",
+    "example_hook": "Three lines in the rule your closing checklist skips.",
+    "length_s": "24-30",
+    "beats": [
+      "0.0-0.5 s: topic label",
+      "0.5-6 s: clue 1, with the quoted rule text on screen on the word that names it",
+      "6-12 s: clue 2",
+      "12-20 s: the reveal, held longest, with a push",
+      "20-24 s: a peer question ('how many offices would catch that?')",
+      "24-28 s: comment-keyword CTA; end card"
+    ],
+    "on_screen_text": "Only quoted rules or cited public events. Auctus has no fraud case of its own, and Keel doesn't detect fraud, so never imply it does.",
+    "audio": "Host voice, tight against the cuts.",
+    "cta": "Comment keyword plus the free 20-minute call on the end card.",
+    "best_fit": "Keel (title and settlement), on the quoted-rule format of les-00035 to les-00042",
+    "techniques": ["numbered-beats", "evidence-cut-on-the-noun", "source-line-highlight", "two-tier-cover-kicker"],
+    "evidence": {
+      "count": 1,
+      "reels": [
+        {"id": "VlUvrs0eknA", "url": "https://www.youtube.com/shorts/VlUvrs0eknA", "numbers": "12,306 views, 575 likes, 14 comments, channel 633,000 followers, 54 s, uploaded 2024-09-24 (logged out)", "what": "Label at 0.5 s, red flags at 11.1 / 15.5 s, a 13.8 s reveal hold at 32.3 s, a peer question at 44.2 s. Lowest reach tier in the run (0.019x)."}
+      ]
+    },
+    "evidence_strength": "Weakest: one low-tier local-news reel. Its fit is the vertical, not the numbers.",
+    "status": "untested",
+    "results": [],
+    "source": "runs/2026-11-13-watch",
+    "added": "2026-11-14"
+  }
+]

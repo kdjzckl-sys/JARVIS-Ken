@@ -2,9 +2,11 @@
 
 Kenneth, 11-13: "frame the website and instagram and everything else Auctus as an AI consultancy".
 
+Kenneth, 11-14: "since I'm targeting higher revenue clients should we be AI consultancy for owner-run businesses". Asked which line to use, he chose **"mid-market"**, the standard term for $10M-$1B companies. "Owner-run businesses" read small. Every line below uses mid-market.
+
 **What changes.** The category, nothing else.
 - **Before:** "Growth operator for owner-run businesses" (site), and "AI operations for small and mid-market firms" (signature and email footer).
-- **After:** **"an AI consultancy for owner-run businesses."**
+- **After:** **"an AI consultancy for mid-market companies."**
 
 **What doesn't change.**
 - The offer: free call, Diagnostic, fixed-fee build, optional run.
@@ -19,19 +21,19 @@ Kenneth, 11-13: "frame the website and instagram and everything else Auctus as a
 | Use | Line |
 |---|---|
 | Category | AI consultancy |
-| One-liner | Auctus Systems & Ops is an AI consultancy for owner-run businesses. |
+| One-liner | Auctus Systems & Ops is an AI consultancy for mid-market companies. |
 | What we do | We find where AI saves your team hours and recovers lost revenue, build it into the tools you already use, and measure the result. |
 | Difference | A consultancy that builds, not one that hands you a deck. |
 | Proof posture | Every install is tied to a number you already track. |
-| Short descriptor (signature, footers) | AI consultancy for small and mid-market firms |
+| Short descriptor (signature, footers) | AI consultancy for mid-market companies |
 | Email identity line | I run Auctus Systems & Ops, an AI consultancy in Hoboken. |
 | CTA | Free 20-minute call |
 
 ## Per surface
 
 **Website** (auctussystemsops.com). Patch: `os/auctus/site/`. ANVIL applies and pushes it.
-- `<title>`, og:title and JSON-LD WebPage name: "AI consultancy for owner-run businesses | Auctus Systems & Ops".
-- Meta description: "Auctus is an AI consultancy for owner-run businesses. We find where AI saves hours and recovers revenue, then build it into your tools. Book a free 20-minute call."
+- `<title>`, og:title and JSON-LD WebPage name: "AI consultancy for mid-market companies | Auctus Systems & Ops".
+- Meta description: "Auctus is an AI consultancy for mid-market companies. We find where AI saves hours and recovers revenue, then build it into your tools. Book a free 20-minute call."
 - Hero kicker: "AI consultancy · Tri-State first, nationwide". The H1 stays ("Take back the hours. Grow the top line."). The sub opens with the category.
 - Stance block: "A consultancy that builds, not a deck."
 - Principal: "One consultant, start to finish."
@@ -44,7 +46,7 @@ Kenneth, 11-13: "frame the website and instagram and everything else Auctus as a
 - **Name field** (searchable): `Auctus | AI Consultancy`
 - **Bio:**
   ```
-  AI consultancy for owner-run businesses.
+  AI consultancy for mid-market companies.
   We find where AI saves hours and recovers lost revenue, then build it into your tools.
   Free 20-min call ↓
   ```
@@ -53,15 +55,15 @@ Kenneth, 11-13: "frame the website and instagram and everything else Auctus as a
   - Tile 2: "Revenue leak calculator" → `https://auctussystemsops.com/?utm_source=instagram&utm_medium=bio#calculator` (the UTM goes before the `#`, or analytics never sees it)
   - Delete the dead Calendly tile.
 - **Category:** "Business consultant" (Instagram's closest category).
-- **Reels:** the end card reads "Auctus Systems & Ops · AI consultancy". Captions close with "AI consultancy for owner-run businesses" where it fits.
+- **Reels:** the end card reads "Auctus Systems & Ops · AI consultancy". Captions close with "AI consultancy for mid-market companies" where it fits.
 
 **LinkedIn.** Kenneth pastes these himself (no automation).
-- **Kenneth's headline:** "Founder, Auctus Systems & Ops · AI consultancy for owner-run businesses · Math Finance, Seton Hall"
-- **Company page tagline:** "AI consultancy for owner-run and mid-market businesses"
+- **Kenneth's headline:** "Founder, Auctus Systems & Ops · AI consultancy for mid-market companies · Math Finance, Seton Hall"
+- **Company page tagline:** "AI consultancy for mid-market companies"
 - **Company page about**, first line: "Auctus Systems & Ops is an AI consultancy. We find where AI saves your team hours and recovers lost revenue, build it into the tools you already use, and measure the result."
 
 **Email.**
-- Outlook signature `Auctus.htm` / `.txt`, line 3: "AI consultancy for small and mid-market firms".
+- Outlook signature `Auctus.htm` / `.txt`, line 3: "AI consultancy for mid-market companies".
 - Unsent Auctus drafts: the same footer line.
 - The identity line becomes "Auctus Systems & Ops, an AI consultancy in Hoboken". Only drafts that still match the old text are touched, and each must pass the 120-word voice check.
 

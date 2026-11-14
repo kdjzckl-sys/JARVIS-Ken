@@ -38,7 +38,7 @@
     }
   ],
   "end": { "headline": "Want a pipeline built that way?", "cta": "Free 20-minute call", "sub": "Link in bio" },
-  "caption": "A lead list that hides the phone number, on purpose.\n\nIf we can't source a number or a decision-maker, the engine doesn't show one. And we only call a company with a dated reason to talk: a new office, an acquisition, an ops hire.\n\nAuctus Systems & Ops is an AI consultancy for owner-run businesses. Real screens, seeded demo data. Free 20-minute call, link in bio.",
+  "caption": "A lead list that hides the phone number, on purpose.\n\nIf we can't source a number or a decision-maker, the engine doesn't show one. And we only call a company with a dated reason to talk: a new office, an acquisition, an ops hire.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Real screens, seeded demo data. Free 20-minute call, link in bio.",
   "claims": [
     { "claim": "Won't show a phone number or decision-maker it can't source",
       "evidence": "Lead-gen app: phone and email render \"unverified\" without a published source; the lead record reads \"LinkedIn: withheld (owner not verified)\" (lib/leads/csv.ts withheld_reason gate). Same rule in the live engine: bin/enrich/record_email.py refuses a write without --source." },
