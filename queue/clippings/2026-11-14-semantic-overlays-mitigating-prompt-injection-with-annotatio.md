@@ -2,7 +2,7 @@
 source_id: 2026-11-14-semantic-overlays-mitigating-prompt-injection-with-annotatio
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-14-semantic-overlays-mitigating-prompt-injection-with-annotatio.md
 queued: 2026-11-14 13:22:15
-status: pending
+status: ingested
 ---
 
 # Brief: Semantic Overlays - Residual Stream Defense Against Prompt Injection

@@ -436,3 +436,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-14 13:16] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-14-hunter-daily.md (turns=27, cost=$2.9196)
 - [2026-11-14 13:16] clipping ingested (auto): **Chronocooked: A Benchmark for Interval Timing in Reinforcement Learning Agents**
 [2026-11-14 13:28] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-14-mobility-global-clears-its-gate-and-the-companion-laws-close-in.md (turns=34, cost=$3.4894)
+- [2026-11-14 13:22] clipping ingested (auto): **Semantic Overlays: Mitigating Prompt Injection with Annotations Beyond Tokens and Steering Vectors**
