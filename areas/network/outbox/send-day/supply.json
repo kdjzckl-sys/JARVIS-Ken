@@ -1,12 +1,15 @@
 {
- "date": "2026-10-30",
+ "date": "2026-11-16",
  "ready_first_touches": 25,
  "md_gate_held": 6,
  "small_firm_ready": 24,
- "followups_due_drafted": 10,
- "followups_due_undrafted": [],
+ "followups_due_drafted": 16,
+ "followups_due_undrafted": [
+  "deen-hussain",
+  "jenny-xia"
+ ],
  "skipped": {
-  "not verified": 20,
+  "not verified": 24,
   "already sent": 17,
   "dead address": 2,
   "REWRITE: ask doesn't name Mon/Wed/Fri": 4,
@@ -92,6 +95,7 @@
   "yelena-shulyatyeva"
  ],
  "short": [
-  "ready first touches 25 < floor 40"
+  "ready first touches 25 < floor 40",
+  "2 due follow-ups have no draft: deen-hussain, jenny-xia"
  ]
 }
