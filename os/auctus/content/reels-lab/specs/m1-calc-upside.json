@@ -1,0 +1,85 @@
+{
+  "id": "m1-calc-upside",
+  "batch": "m1",
+  "pattern": "money-question-cascade",
+  "hypothesis": "A $10M+ owner who sees the leak math run on a live calculator, then learns the numbers ride along to the call, books from the bio more often than one shown a product demo.",
+  "metric": "link taps per 1,000 reach (bio), then calls booked",
+  "source_script": "Kenneth 2026-11-14: \"create reels that will bring in more appointments where people will be able to sign immediately ICP: business with 10MM+ and with a lot of cash flow, people looking to implement AI into their business\"",
+  "requires": ["box", "zoom", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "For $10M+ companies",
+  "chip": "Live site · example inputs",
+  "scenes": [
+    {
+      "vo": "Running a company past $10 million? Here's what slow replies are costing you.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/site/calculator-430.png", "crop": [0, 200, 1290, 989],
+          "headline": "What slow replies cost you.", "box": {"name": "title", "pad": 4} }
+      ]
+    },
+    {
+      "vo": "Put in your inquiries, what a new client's worth, and how many go cold.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/site/calculator-430.png", "crop": [0, 1690, 1290, 989],
+          "kicker": "Your numbers", "headline": "Your numbers, not ours.", "box": {"name": "inq", "pad": 2} },
+        { "src": "os/auctus/content/reels-lab/screens/site/calculator-430.png", "crop": [0, 1690, 1290, 989],
+          "kicker": "Your numbers", "headline": "Your numbers, not ours.", "box": {"name": "val", "pad": 2},
+          "cut": "hard", "at": "what a new" },
+        { "src": "os/auctus/content/reels-lab/screens/site/calculator-430.png", "crop": [0, 1690, 1290, 989],
+          "kicker": "Your numbers", "headline": "Your numbers, not ours.", "box": {"name": "cold", "pad": 2},
+          "cut": "hard", "at": "how many go cold" }
+      ]
+    },
+    {
+      "vo": "On these example inputs, $675,000 a year leaks out.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/site/calculator-430.png", "crop": [0, 5560, 1290, 989],
+          "kicker": "Example inputs", "headline": "The leak, a year.", "cut": "whip" },
+        { "src": "os/auctus/content/reels-lab/screens/site/calculator-430.png", "crop": [0, 5560, 1290, 989],
+          "kicker": "Example inputs", "headline": "The leak, a year.", "at": "$675,000",
+          "zoom": { "to": [123, 6070, 700, 330], "ease": "out", "dur": 0.45 } }
+      ]
+    },
+    {
+      "vo": "Every formula is on screen, so you can check it.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/site/calculator-430.png", "crop": [0, 7300, 1290, 989],
+          "kicker": "Checkable", "headline": "Every formula, shown.", "box": {"name": "math", "pad": 4} }
+      ]
+    },
+    {
+      "vo": "Hit the green button, and your numbers come with you to the call.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/site/calculator-430.png", "crop": [0, 7300, 1290, 989],
+          "kicker": "Then book", "headline": "Your numbers come with you.", "box": {"name": "book", "pad": 6},
+          "cut": "hard" }
+      ]
+    },
+    {
+      "vo": "Free twenty-minute call. First button in our bio.",
+      "shots": [ { "card": "end" } ]
+    }
+  ],
+  "end": { "headline": "Run your numbers. Then pick a time.", "cta": "Free 20-minute call", "sub": "Link in bio · first button" },
+  "caption": "Running a company past $10M? Slow replies and repeat busywork are line items. You just don't see them on the P&L.\n\nThe calculator on our site does the math in your browser: inquiries a month, what a new client is worth, how many go cold, your close rate, and the hours your team spends on repeat work. The defaults are only examples. Every formula is shown under the result.\n\nThen hit the green button and your numbers come with you to the call.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Every install is tied to a number you already track.\n\nBook the free 20-minute call: first button at the link in bio. Calculator is the second.",
+  "linkedin": "Running a company past $10M? Slow replies and repeat busywork are line items. You just don't see them on the P&L.\n\nThe calculator on our site does the math in your browser: inquiries a month, what a new client is worth, how many go cold, your close rate, and the hours your team spends on repeat work. The defaults are only examples, and every formula is shown under the result.\n\nRun your own numbers: https://auctussystemsops.com/?utm_source=linkedin&utm_medium=video&utm_campaign=li-reels&utm_content=m1-calc-upside#calculator\n\nThe green button at the bottom carries them into a free 20-minute call. Or pick a time directly:",
+  "claims": [
+    { "claim": "Calculator screens (all window shots)",
+      "evidence": "Live auctussystemsops.com #calculator, captured logged out 2026-11-14 by bin/auctus/reels/capture_site.py at 430 px, DPR 3 (screens/site/calculator-430.png + .boxes.json). Third-party requests blocked. Inputs are the page's own defaults: 60 / $25,000 / 15% / 25% / 50%; 8 people / 8 h / $55 / 35%." },
+    { "claim": "Running a company past $10 million (hook, kicker 'For $10M+ companies')",
+      "evidence": "Audience qualifier only (Kenneth's ICP, 11-12 and 11-14). Makes no claim about the viewer." },
+    { "claim": "Put in your inquiries, what a new client's worth, and how many go cold",
+      "evidence": "Field labels on the live page: 'New inquiries a month', 'Average value of a new client', 'Share that go cold before anyone answers'. Boxed in that order on the words." },
+    { "claim": "On these example inputs, $675,000 a year leaks out",
+      "evidence": "Live page output #c-leak = '$675,000' under 'Revenue leaking' (capture meta values). Formula on the page: 60 inquiries x 12 months x 15% cold x 25% close x $25,000 = $675,000. Spoken as 'these example inputs'; the page itself says 'the defaults are only examples'. Never said as the viewer's number." },
+    { "claim": "Every formula is on screen, so you can check it",
+      "evidence": "'How this is calculated' (#c-math) is on the page; capture opened it. Page copy: 'every formula is shown under the result'." },
+    { "claim": "Hit the green button. Your numbers come with you to the call",
+      "evidence": "#c-book reads 'Bring these numbers to a free call'; the page script sets its href to the Calendly free-20-minute-call link with the numbers summarised in a1 (Calendly's first booking question). Verified in calculator/section.html lines 232-309 and on prod 11-14 (test_calc 25/25)." },
+    { "claim": "Free twenty-minute call. First button in our bio",
+      "evidence": "Linktree linktr.ee/AuctusSystemsandOps read logged out 2026-11-14: position 0 = 'Book a free 20-minute call' -> calendly.com/kenneth-lionel73/free-20-minute-call; position 1 = the calculator." },
+    { "claim": "AI consultancy for mid-market companies; every install is tied to a number you already track (caption)",
+      "evidence": "os/auctus/positioning/2026-11-13-ai-consultancy.md core lines, verbatim." }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "m1-ai-zero-return",
+  "batch": "m1",
+  "pattern": "cited-stat-then-method",
+  "hypothesis": "A cited third-party number about AI spend that returned nothing stops a cash-rich buyer who is about to spend on AI, and the measure-first offer gives him a reason to book now rather than later.",
+  "metric": "3-second holds, then link taps per 1,000 reach",
+  "source_script": "Kenneth 2026-11-14: \"create reels that will bring in more appointments where people will be able to sign immediately ICP: business with 10MM+ and with a lot of cash flow, people looking to implement AI into their business\"",
+  "requires": ["zoom", "cut", "stat", "quote"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Before you buy AI",
+  "chip": "Source on screen",
+  "scenes": [
+    {
+      "vo": "MIT's 2025 report found 95% of companies got zero return from generative AI.",
+      "shots": [
+        { "card": "stat", "big": "95%", "label": "of organizations got zero return from generative AI.",
+          "source": "MIT NANDA, \"The GenAI Divide: State of AI in Business 2025\"" }
+      ]
+    },
+    {
+      "vo": "The ones that do get a return hold their vendors to business metrics.",
+      "shots": [
+        { "card": "quote", "kicker": "What the 5% do", "quote": "…and hold vendors accountable to business metrics.",
+          "em": "business metrics", "source": "MIT NANDA, \"The GenAI Divide\", 2025", "cut": "whip" }
+      ]
+    },
+    {
+      "vo": "So we start from a number you already track, and measure it before anything gets built.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "Cycle Diagnostic",
+          "kicker": "Measure first", "chip": "Real report · synthetic data", "headline": "A number you already track." },
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "1. What your cycle actually is",
+          "kicker": "Measure first", "chip": "Real report · synthetic data", "headline": "Measured before we build.",
+          "at": "and measure it",
+          "zoom": { "to": { "text": "agreement_signed", "row": 1, "pad": 8 }, "ease": "out", "dur": 0.45 } }
+      ]
+    },
+    {
+      "vo": "One week. Fixed fee. And you keep the plan, whether we build it or not.",
+      "shots": [
+        { "card": "text", "kicker": "The Diagnostic", "headline": "Then you decide.", "lines": ["One week"] },
+        { "card": "text", "kicker": "The Diagnostic", "headline": "Then you decide.", "lines": ["One week", "Fixed fee"],
+          "cut": "hard", "at": "Fixed fee" },
+        { "card": "text", "kicker": "The Diagnostic", "headline": "Then you decide.",
+          "lines": ["One week", "Fixed fee", "You keep the plan"], "cut": "hard", "at": "you keep" }
+      ]
+    },
+    {
+      "vo": "Past $10 million and ready to put AI to work? Book the free twenty-minute call. First button in our bio.",
+      "shots": [ { "card": "end" } ]
+    }
+  ],
+  "end": { "headline": "Measure before you buy.", "cta": "Free 20-minute call", "sub": "Link in bio · first button" },
+  "caption": "MIT's 2025 report on enterprise AI (\"The GenAI Divide\") found 95% of organizations got zero return from their generative AI spend. The companies that did get a return held their vendors accountable to business metrics.\n\nThat's the whole method. We start from one number you already track, measure the work behind it from your own records, and price each fix against it before anything gets built.\n\nThe Diagnostic: one week, a fixed fee, and you keep the map, the model and the plan whether we build it or not.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Book the free 20-minute call: first button at the link in bio.",
+  "linkedin": "MIT's 2025 report on enterprise AI (\"The GenAI Divide\") found 95% of organizations got zero return from their generative AI spend. The ones that did held their vendors accountable to business metrics.\n\nThat's the method. Start from one number you already track, measure the work behind it from your own records, and price each fix against it before anything gets built.\n\nOur Diagnostic: one week, a fixed fee, and you keep the map, the model and the plan whether we build it or not.\n\nIf you're past $10M and ready to put AI to work, pick a time for a free 20-minute call:",
+  "claims": [
+    { "claim": "MIT's 2025 report found 95% of companies got zero return from generative AI (stat card: '95% of organizations got zero return from generative AI')",
+      "evidence": "MIT Media Lab Project NANDA, \"The GenAI Divide: State of AI in Business 2025\" (July 2025). The Register, 2025-08-18: \"95 percent of enterprise organizations have gotten zero return from their AI efforts\" (theregister.com/2025/08/18/generative_ai_zero_return_95_percent/). Virtualization Review, 2025-08-19: \"95% of organizations are seeing no business return\" on $30-40B of generative AI spend. Both read 2026-11-14. The primary PDF was NOT read; the card names the report, not a page number. Spoken 'companies', card says 'organizations' (the report's word)." },
+    { "claim": "The ones that do get a return hold their vendors to business metrics (quote card)",
+      "evidence": "Report text quoted in The Register 2025-08-18: \"They demand deep customization, drive adoption from the front lines, and hold vendors accountable to business metrics\" (of the companies that bridge the divide). The card quotes the last clause only, with a leading ellipsis. Under 15 words." },
+    { "claim": "We start from a number you already track, and measure it before anything gets built",
+      "evidence": "Diagnostic offer (os/auctus/csuite/2026-10-19-hour/close-kit/01-diagnostic-offer.md) and the positioning proof line 'Every install is tied to a number you already track.' The report on screen is the Cycle Diagnostic, synthetic seed; the SYNTHETIC banner is in the first shot and the chip says synthetic data." },
+    { "claim": "One week. Fixed fee. You keep the plan, whether we build it or not",
+      "evidence": "01-diagnostic-offer.md line 5: 'One week. Fixed fee. Credited to the build.' and line 32: 'If you don't build, you keep the map, the model and the plan.' No price is spoken or shown (reels rule)." },
+    { "claim": "Free twenty-minute call. First button in our bio",
+      "evidence": "Linktree read logged out 2026-11-14: position 0 = 'Book a free 20-minute call' -> calendly.com/kenneth-lionel73/free-20-minute-call." }
+  ]
+}

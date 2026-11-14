@@ -45,6 +45,12 @@ CAP_Y = 1330                      # caption box centre: under the window, above 
 LEAD, GAP, TAIL, XF = 0.25, 0.30, 1.6, 0.25
 PUSH = 0.02                       # slow push-in per shot (2%)
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,64}$")
+# v2 (2026-11-14, from runs/2026-11-13-watch/renderer-v2.md): box = highlight hop, cut = how a shot is entered,
+# zoom = punch-in on a 3x window layer. Every field is optional; a spec without them renders byte for byte as v1.
+CUTS = {"fade": ("fade", XF), "whip": ("smoothleft", 0.2), "hard": (None, 0.0)}
+K = 3                             # zoom layer resolution, x the window
+EASE = {"linear": "{p}", "inout": "(1-cos(PI*{p}))/2", "out": "(1-pow(1-{p},3))", "in": "pow({p},3)"}
+CARDS = ("end", "text", "stat", "quote")
 
 
 # ---------------------------------------------------------------- helpers
@@ -106,6 +112,7 @@ CRITICAL = {"free", "keel", "keels", "auctus", "not", "never", "cant", "wont", "
 
 def toks(text: str):
     """Tokens for script-vs-transcript comparison: hyphens split ("twenty-minute" == "20 minute")."""
+    text = re.sub(r"(\d)\s*,\s*(?=\d{3}\b)", r"\1", text)   # ASR splits "$675,000" as "$675 ,000"
     return [t for t in (norm(w) for w in re.split(r"[\s\-]+", text)) if t]
 
 
@@ -141,11 +148,32 @@ def validate(spec):
         for sj, sh in enumerate(shots):
             st = f"{tag} shot {sj + 1}"
             card = sh.get("card")
+            cut = sh.get("cut")
+            if cut is not None and cut not in CUTS:
+                errs.append(f"{st}: cut must be one of {sorted(CUTS)}")
+            if cut and si == 0 and sj == 0:
+                warns.append(f"{st}: cut on the reel's first shot is ignored")
+            if card and (sh.get("box") or sh.get("zoom")):
+                errs.append(f"{st}: box and zoom work on screen shots, not cards")
+            if sh.get("box") and sh.get("zoom"):
+                errs.append(f"{st}: one effect per shot: box or zoom, not both")
+            if sh.get("zoom"):
+                z = sh["zoom"]
+                if not isinstance(z, dict) or "to" not in z:
+                    errs.append(f"{st}: zoom needs a 'to' box (or \"full\")")
+                elif z.get("ease", "inout") not in EASE:
+                    errs.append(f"{st}: zoom ease must be one of {sorted(EASE)}")
             if card == "end":
                 has_end = True
             elif card == "text":
                 if not sh.get("lines"):
                     errs.append(f"{st}: text card needs lines")
+            elif card == "stat":
+                if not (sh.get("big") and sh.get("label") and sh.get("source")):
+                    errs.append(f"{st}: stat card needs big, label and source")
+            elif card == "quote":
+                if not (sh.get("quote") and sh.get("source")):
+                    errs.append(f"{st}: quote card needs quote and source")
             elif card:
                 errs.append(f"{st}: unknown card '{card}'")
             else:
@@ -290,6 +318,96 @@ ANCHOR_JS = """(t) => {
 }"""
 
 
+BOX_JS = """([sel, text, row, ry0, ry1]) => {
+  // ry0/ry1: the shot's visible band in page CSS px; a text match outside it is skipped (the same words often
+  // appear again further down the page, e.g. a table cell repeating a heading's term)
+  const inBand = e => { if (ry0 == null) return true; const r = e.getBoundingClientRect();
+    return r.bottom + scrollY > ry0 && r.top + scrollY < ry1; };
+  let els = [];
+  if (sel) els = [...document.querySelectorAll(sel)];
+  else {
+    let best = null;
+    for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,p,li,th,td,blockquote,div,span,strong,b,em,label,output,summary'))
+      if ((e.textContent || '').includes(text) && inBand(e) && (!best || e.textContent.length < best.textContent.length)) best = e;
+    if (best) els = [best];
+  }
+  els = els.filter(e => e.getClientRects().length);
+  if (!els.length) return null;
+  let rs = els.map(e => e.getBoundingClientRect());
+  if (row) {
+    const rg = document.createRange(); rg.selectNodeContents(els[0]);
+    const rows = [];
+    for (const q of rg.getClientRects()) {
+      if (q.width < 1) continue;
+      const o = rows.find(o => Math.abs(o.top - q.top) < 3);
+      if (o) { o.left = Math.min(o.left, q.left); o.right = Math.max(o.right, q.right); o.bottom = Math.max(o.bottom, q.bottom); }
+      else rows.push({top: q.top, left: q.left, right: q.right, bottom: q.bottom});
+    }
+    rows.sort((a, b) => a.top - b.top);
+    const o = rows[row - 1]; if (!o) return null;
+    rs = [o];
+  }
+  const L = Math.min(...rs.map(r => r.left)), T = Math.min(...rs.map(r => r.top));
+  const R = Math.max(...rs.map(r => r.right)), B = Math.max(...rs.map(r => r.bottom));
+  return [L + scrollX, T + scrollY, R - L, B - T];
+}"""
+
+HOP_CSS = (".hop{position:absolute;box-sizing:border-box;border:6px solid var(--green);border-radius:14px;"
+           "box-shadow:0 0 0 2px rgba(13,13,11,.55),0 0 28px rgba(22,179,106,.45)}")
+
+
+def resolve_box(b, src: Path, hpg, dpr, band=(None, None)):
+    """A spec box -> [x, y, w, h] in captured px (image px for a PNG; CSS px x dpr for HTML), plus pad in output px.
+    Forms: [x, y, w, h] in source units; {"name": n} from the PNG's <stem>.boxes.json (capture_site.py);
+    {"sel": css} / {"text": anchor} (+ "row": n) on HTML sources."""
+    pad = 6.0
+    if isinstance(b, dict):
+        pad = float(b.get("pad", pad))
+        if "name" in b:
+            side = src.with_suffix(".boxes.json")
+            if not side.exists():
+                raise SystemExit(f"frames: box name {b['name']!r} needs {side.name} next to {src.name}")
+            r = json.loads(side.read_text(encoding="utf-8"))["boxes"].get(b["name"])
+            if not r:
+                raise SystemExit(f"frames: no box {b['name']!r} in {side.name}")
+            return [float(v) for v in r], pad
+        if hpg is None:
+            raise SystemExit(f"frames: sel/text boxes need an HTML source, not {src.name}")
+        r = hpg.evaluate(BOX_JS, [b.get("sel"), b.get("text"), b.get("row"), band[0], band[1]])
+        if not r:
+            raise SystemExit(f"frames: box not found or not visible in {src.name}: {b!r}")
+        return [v * dpr for v in r], pad
+    u = dpr if hpg is not None else 1.0
+    return [float(v) * u for v in b], pad
+
+
+def fit_zoom(bw, win_h):
+    """A window-px box -> a layer-px box at the window's aspect, never tighter than 3x, clamped inside the layer."""
+    lw, lh = WIN_W * K, win_h * K
+    if bw == "full":
+        return [0.0, 0.0, float(lw), float(lh)]
+    cx, cy = (bw[0] + bw[2] / 2) * K, (bw[1] + bw[3] / 2) * K
+    w, h = bw[2] * K, bw[3] * K
+    a = WIN_W / win_h
+    w, h = (h * a, h) if w / max(h, 1) < a else (w, w / a)
+    w = max(w, WIN_W * K / 3)
+    w = min(w, lw)
+    h = w / a
+    if h > lh:
+        h, w = lh, lh * a
+    return [min(max(cx - w / 2, 0), lw - w), min(max(cy - h / 2, 0), lh - h), w, h]
+
+
+STAT_CSS = """.stat{position:absolute;left:%dpx;width:%dpx;top:%dpx}
+.stat .big{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:300px;line-height:.9;color:var(--green);
+  letter-spacing:-.03em;margin:0 0 34px}
+.stat .lbl{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:64px;line-height:1.12;margin:0 0 40px}
+.stat .src{font-size:28px;line-height:1.4;color:var(--muted);border-top:1px solid rgba(236,231,218,.18);padding-top:24px}
+.quote .q{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:76px;line-height:1.12;margin:0 0 40px}
+.quote .q:before{content:'\\201C';display:block;color:var(--green);font-size:200px;line-height:.7;height:110px}
+.quote .q em{font-style:normal;color:var(--green)}""" % (WIN_X, WIN_W, WIN_TOP - 10)
+
+
 def top_html(kicker, chip, headline, hl_max=170):
     k = f"<div class=kicker>{esc(kicker)}</div>" if kicker else "<div></div>"
     c = f"<div class=chip>{esc(chip)}</div>" if chip else ""
@@ -321,7 +439,7 @@ def stage_frames(spec, out, floor):
 
     gate("frames", floor)
     fr = out / "frames"
-    for old in fr.glob("[0-9][0-9]*.png"):
+    for old in [*fr.glob("[0-9][0-9]*.png"), *fr.glob("[0-9][0-9]-layer.json")]:
         old.unlink()
     chip0, kick0 = spec.get("chip"), spec.get("kicker")
     shots = flat_shots(spec)
@@ -353,6 +471,18 @@ def stage_frames(spec, out, floor):
                 items = "".join(f"<li>{esc(x)}</li>" for x in sh["lines"])
                 body = top_html(kicker, chip, headline) + f"<div class='win card' style='top:{WIN_TOP + 40}px'><ul>{items}</ul></div>"
                 doc = page_doc(body)
+            elif card == "stat":
+                body = top_html(kicker, chip, headline) + (
+                    f"<div class=stat><p class=big>{esc(sh['big'])}</p><p class=lbl>{esc(sh['label'])}</p>"
+                    f"<div class=src>{esc(sh['source'])}</div></div>")
+                doc = page_doc(body, STAT_CSS)
+            elif card == "quote":
+                q = esc(sh["quote"])
+                if sh.get("em"):
+                    q = q.replace(esc(sh["em"]), f"<em>{esc(sh['em'])}</em>", 1)
+                body = top_html(kicker, chip, headline) + (
+                    f"<div class='stat quote'><p class=q>{q}</p><div class=src>{esc(sh['source'])}</div></div>")
+                doc = page_doc(body, STAT_CSS)
             else:
                 src = rp(sh["src"])
                 if src.suffix.lower() in (".html", ".htm"):
@@ -388,9 +518,76 @@ def stage_frames(spec, out, floor):
                 srcpng = fr / f"{n:02d}-src.png"
                 big.save(srcpng)
                 top = WIN_TOP + round((WIN_MAX_H - win_h) * 0.35)
-                body = top_html(kicker, chip, headline) + \
-                    f"<div class=win style='top:{top}px;height:{win_h}px'><img src='{srcpng.as_uri()}'></div>"
-                doc = page_doc(body)
+                is_html = src.suffix.lower() in (".html", ".htm")
+                bpg, bdpr = (hpg, dpr) if is_html else (None, 1.0)
+                band = (y / bdpr, (y + win_h / scale) / bdpr) if is_html else (None, None)
+
+                def to_win(r, x=x, y=y, scale=scale):
+                    return [(r[0] - x) * scale, (r[1] - y) * scale, r[2] * scale, r[3] * scale]
+
+                hop, extra = "", ""
+                if sh.get("box"):
+                    r, pad = resolve_box(sh["box"], src, bpg, bdpr, band)
+                    l, t, bw_, bh_ = to_win(r)
+                    ix = max(0.0, min(l + bw_, WIN_W) - max(l, 0.0)) * max(0.0, min(t + bh_, win_h) - max(t, 0.0))
+                    if ix < 0.5 * bw_ * bh_:
+                        raise SystemExit(f"frames: shot {n:02d} box is mostly outside the window: {sh['box']!r}")
+                    if ix < bw_ * bh_ - 1:
+                        print(f"WARN shot {n:02d}: box is partly outside the window and will be clipped")
+                    e = pad + 6
+                    hop = (f"<div class=hop style='left:{l - e:.1f}px;top:{t - e:.1f}px;"
+                           f"width:{bw_ + 2 * e:.1f}px;height:{bh_ + 2 * e:.1f}px'></div>")
+                    extra = HOP_CSS
+                if sh.get("zoom"):
+                    z = sh["zoom"]
+
+                    def zbox(spec_b):
+                        if spec_b == "full":
+                            return fit_zoom("full", win_h)
+                        r, pad = resolve_box(spec_b, src, bpg, bdpr, band)
+                        l, t, bw_, bh_ = to_win(r)
+                        ix = max(0.0, min(l + bw_, WIN_W) - max(l, 0.0)) * max(0.0, min(t + bh_, win_h) - max(t, 0.0))
+                        if ix < 0.5 * bw_ * bh_:
+                            raise SystemExit(f"frames: shot {n:02d} zoom target is mostly outside the window: {spec_b!r}")
+                        return fit_zoom([l - pad, t - pad, bw_ + 2 * pad, bh_ + 2 * pad], win_h)
+
+                    zfrom, zto = zbox(z.get("from", "full")), zbox(z["to"])
+                    if zto[2] * zto[3] > 0 and not is_html:
+                        mag = scale * WIN_W * K / zto[2]
+                        if mag > 2.5:
+                            print(f"WARN shot {n:02d}: zoom magnifies the PNG {mag:.1f}x per source px; text may go soft")
+                    lw, lh = WIN_W * K, win_h * K
+                    if is_html:
+                        w_css = cw / dpr
+                        lctx = b.new_context(viewport={"width": vw, "height": 932}, device_scale_factor=WIN_W * K / w_css)
+                        lpg = lctx.new_page()
+                        lpg.goto(src.as_uri())
+                        lpg.evaluate("document.fonts.ready.then(() => true)")
+                        lpg.wait_for_timeout(250)
+                        raw = fr / f"{n:02d}-layer-raw.png"
+                        lpg.screenshot(path=str(raw), full_page=True,
+                                       clip={"x": x / dpr, "y": y / dpr, "width": w_css, "height": win_h * w_css / WIN_W})
+                        lctx.close()
+                        layer = Image.open(raw).convert("RGB").resize((lw, lh), Image.LANCZOS)
+                        raw.unlink()
+                    else:
+                        layer = im.convert("RGB").crop((int(x), int(y), int(x + cw), int(y + win_h / scale))) \
+                            .resize((lw, lh), Image.LANCZOS)
+                    layer.save(fr / f"{n:02d}-win.png")
+                    from PIL import ImageDraw
+                    mask = Image.new("L", (WIN_W, win_h), 0)
+                    ImageDraw.Draw(mask).rounded_rectangle((0, 0, WIN_W - 1, win_h - 1), radius=24, fill=255)
+                    mask.save(fr / f"{n:02d}-mask.png")
+                    (fr / f"{n:02d}-layer.json").write_text(json.dumps(
+                        {"kind": "zoom", "k": K, "top": top, "win_h": win_h, "from": [round(v, 2) for v in zfrom],
+                         "to": [round(v, 2) for v in zto], "ease": z.get("ease", "inout"), "dur": z.get("dur", 0.5),
+                         "delay": z.get("delay", 0), "drift": z.get("drift", 0.03)}), encoding="utf-8")
+                    body = top_html(kicker, chip, headline) + f"<div class=win style='top:{top}px;height:{win_h}px'></div>"
+                    doc = page_doc(body)
+                else:
+                    body = top_html(kicker, chip, headline) + \
+                        f"<div class=win style='top:{top}px;height:{win_h}px'><img src='{srcpng.as_uri()}'>{hop}</div>"
+                    doc = page_doc(body, extra)
             f = fr / f"{n:02d}.html"
             f.write_text(doc, encoding="utf-8")
             canvas.goto(f.as_uri())
@@ -398,7 +595,18 @@ def stage_frames(spec, out, floor):
             canvas.wait_for_timeout(120)
             size = canvas.evaluate(FIT_JS)
             png = fr / f"{n:02d}.png"
-            canvas.screenshot(path=str(png))
+            if sh.get("zoom") and not card:
+                plate_p = fr / f"{n:02d}-plate.png"
+                canvas.screenshot(path=str(plate_p))
+                lay = json.loads((fr / f"{n:02d}-layer.json").read_text(encoding="utf-8"))
+                fx, fy, fw, fh = lay["from"]
+                first = Image.open(fr / f"{n:02d}-win.png").resize((WIN_W, lay["win_h"]), Image.LANCZOS,
+                                                                   box=(fx, fy, fx + fw, fy + fh))
+                plate = Image.open(plate_p).convert("RGB")
+                plate.paste(first, (WIN_X + 2, lay["top"] + 2), Image.open(fr / f"{n:02d}-mask.png"))
+                plate.save(png)
+            else:
+                canvas.screenshot(path=str(png))
             made.append(png)
             label = card or Path(str(sh.get("src", ""))).name
             print(f"frame {n:02d} scene {si + 1}.{sj + 1} {label}  headline {size:.0f}px  {headline}")
@@ -520,24 +728,73 @@ def stage_build(spec, out, floor, force):
             words, tt = timed[si]
             k = find_phrase([norm(w) for w in words], sh["at"])
             s0 = starts[si] + tt[k][0] - 0.08
-        sstart.append(round(max(s0, sstart[-1] + 0.6 if sstart else 0.0), 3))
+        cuts_n = "fade" if n == 0 else sh.get("cut", "fade")
+        floor_gap = 0.25 if cuts_n == "hard" else 0.6
+        sstart.append(round(max(s0, sstart[-1] + floor_gap if sstart else 0.0), 3))
+        if n and sstart[-1] > s0 + 0.05:
+            print(f"WARN shot {n:02d} starts {sstart[-1] - s0:.2f} s after its cue (min gap)")
     bounds = sstart + [END]
+    cuts = ["fade"] + [sh.get("cut", "fade") for _, _, sh in shots[1:]]
+
+    # hop groups: consecutive shots on the same screen joined by hard cuts share ONE continuous push (no snap-back)
+    def screen_key(sh):
+        if sh.get("zoom"):
+            return None
+        if sh.get("card"):
+            return ("card", sh["card"]) if sh["card"] != "end" else None
+        return tuple(json.dumps(sh.get(k), sort_keys=True) for k in ("src", "crop", "anchor", "x", "y", "w", "h", "vw", "dpr", "pad"))
+
+    group = list(range(len(shots)))
+    for n in range(1, len(shots)):
+        kp, kn = screen_key(shots[n - 1][2]), screen_key(shots[n][2])
+        if cuts[n] == "hard" and kn is not None and kn == kp:
+            group[n] = group[n - 1]
 
     # pass 1: one clip per shot
     clips = []
     for n, (si, sj, sh) in enumerate(shots):
-        L = bounds[n + 1] - bounds[n] + (XF if n < len(shots) - 1 else 0)
+        L = bounds[n + 1] - bounds[n] + (XF if n < len(shots) - 1 and cuts[n + 1] != "hard" else 0)
         nf = int(round(L * FPS))
+        clip = out / "clips" / f"{n:02d}.mp4"
+        if sh.get("zoom") and not sh.get("card"):
+            fr = out / "frames"
+            lay = json.loads((fr / f"{n:02d}-layer.json").read_text(encoding="utf-8"))
+            a, b2 = lay["from"], lay["to"]
+            dr = float(lay.get("drift", 0.03))
+            c = [b2[0] + b2[2] * dr / 2, b2[1] + b2[3] * dr / 2, b2[2] * (1 - dr)]
+            f0 = round(float(lay.get("delay", 0)) * FPS)
+            fn = nf - f0 if lay.get("dur") == "shot" else max(1, round(float(lay.get("dur", 0.5)) * FPS))
+            rest = max(1, nf - f0 - fn)
+            e1 = EASE[lay["ease"]].format(p=f"clip((on-{f0})/{fn},0,1)")
+            e2 = f"clip((on-{f0 + fn})/{rest},0,1)"
+            BX, BY, BW = [f"({a[i]:.2f}+({b2[i] - a[i]:.2f})*{e1}+({c[i] - b2[i]:.2f})*{e2})" for i in range(3)]
+            fgz = (f"[1:v]format=rgb24,zoompan=z='iw/{BW}':x='{BX}':y='{BY}':d=1:s={WIN_W}x{lay['win_h']}:fps={FPS}[w];"
+                   f"[2:v]format=gray[m];[w][m]alphamerge[wa];"
+                   f"[0:v][wa]overlay=x={WIN_X + 2}:y={lay['top'] + 2}:shortest=1,format=yuv420p[v]")
+            ins = []
+            for f_ in (f"{n:02d}-plate.png", f"{n:02d}-win.png", f"{n:02d}-mask.png"):
+                ins += ["-loop", "1", "-framerate", FPS, "-t", f"{L:.3f}", "-i", fr / f_]
+            run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-threads", "2", *ins, "-filter_complex", fgz,
+                 "-map", "[v]", "-frames:v", nf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "14",
+                 "-pix_fmt", "yuv420p", clip])
+            clips.append(clip)
+            print(f"clip {n:02d} start {bounds[n]:6.2f}  len {L:5.2f}  zoom")
+            continue
         still = sh.get("card") == "end" or spec.get("motion") == "still"
-        z = "1" if still else f"1+{PUSH}*on/{nf}"
+        g = [i for i in range(len(shots)) if group[i] == group[n]]
+        if len(g) > 1 and not still:
+            G0, G1 = bounds[g[0]], bounds[g[-1] + 1]
+            ga, gb = (bounds[n] - G0) / (G1 - G0), (bounds[n + 1] - G0) / (G1 - G0)
+            z = f"1+{PUSH}*({ga:.5f}+{gb - ga:.5f}*on/{nf})"
+        else:
+            z = "1" if still else f"1+{PUSH}*on/{nf}"
         vf = (f"scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
               f":d=1:s={W}x{H}:fps={FPS},format=yuv420p")
-        clip = out / "clips" / f"{n:02d}.mp4"
         run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-threads", "2", "-loop", "1", "-framerate", FPS,
              "-t", f"{L:.3f}", "-i", frames[n], "-vf", vf, "-frames:v", nf, "-c:v", "libx264", "-preset", "veryfast",
              "-crf", "14", "-pix_fmt", "yuv420p", clip])
         clips.append(clip)
-        print(f"clip {n:02d} start {bounds[n]:6.2f}  len {L:5.2f}")
+        print(f"clip {n:02d} start {bounds[n]:6.2f}  len {L:5.2f}" + (f"  {cuts[n]}" if cuts[n] != "fade" else ""))
 
     # captions, timed to the speech
     ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "",
@@ -573,9 +830,16 @@ def stage_build(spec, out, floor, force):
     if use_bed:
         cmd += ["-stream_loop", "-1", "-i", BED]
     nv = len(clips)
-    fg, prev = [], "[0:v]"
+    hard = any(c == "hard" for c in cuts[1:])
+    fg = [f"[{i}:v]fps={FPS},settb=AVTB[n{i}]" for i in range(nv)] if hard else []
+    prev = "[n0]" if hard else "[0:v]"
     for i in range(1, nv):
-        fg.append(f"{prev}[{i}:v]xfade=transition=fade:duration={XF}:offset={bounds[i]:.3f}[v{i}]")
+        cur = f"[n{i}]" if hard else f"[{i}:v]"
+        if cuts[i] == "hard":
+            fg.append(f"{prev}{cur}concat=n=2:v=1:a=0[v{i}]")
+        else:
+            tr, d = CUTS[cuts[i]]
+            fg.append(f"{prev}{cur}xfade=transition={tr}:duration={d}:offset={bounds[i]:.3f}[v{i}]")
         prev = f"[v{i}]"
     fg.append(f"{prev}subtitles=captions.ass,format=yuv420p[vout]")
     labs = []
@@ -629,6 +893,12 @@ def stage_build(spec, out, floor, force):
             f"After posting: python os/auctus/inbound/inbound.py posted {spec['id']}",
             f"At 72 h: add a row for {spec['id']} to os/auctus/content/reels-lab/results.csv"]
     (out / "post.txt").write_text("\n".join(post) + "\n", encoding="utf-8")
+    if spec.get("linkedin"):
+        # LinkedIn posts carry a clickable link, so the booking link goes in the post itself, one tap, per-reel UTM.
+        li_link = f"{CALENDLY}?utm_source=linkedin&utm_medium=video&utm_campaign=li-reels&utm_content={spec['id']}"
+        li = [f"LINKEDIN {spec['id']}  -- post by hand as a native video; nothing posts on its own (no LinkedIn automation)",
+              f"Video: {final}", "", "Post text:", spec["linkedin"].strip(), li_link]
+        (out / "linkedin.txt").write_text("\n".join(li) + "\n", encoding="utf-8")
     print(json.dumps(checks))
     print(f"{'PASS' if ok else 'FAIL'}  {final}")
     if not ok:

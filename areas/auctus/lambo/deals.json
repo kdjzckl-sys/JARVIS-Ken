@@ -9603,7 +9603,7 @@
       "id": "gold-coast-property-maintenance",
       "title": "Gold Coast Property Maintenance",
       "subtitle": "Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -9611,8 +9611,8 @@
       "priority": null,
       "qual": {
         "fit": 0,
-        "intent": 0,
-        "score": 0,
+        "intent": 2,
+        "score": 2,
         "band": "cold",
         "checklist": {
           "budget": false,
@@ -9627,9 +9627,9 @@
         "email": "Service@goldcpm.com",
         "phone": "551-689-9582"
       },
-      "notes": "Multi-decade HOA service | phone_source: company website + Yelp Â· Signal: Hudson rent-leveling exposure Â· src: https://goldcpm.com/ Â· Union City NJ 07087, NJ",
+      "notes": "Multi-decade HOA service | phone_source: company website + Yelp Â· Signal: Hudson rent-leveling exposure Â· src: https://goldcpm.com/ Â· Union City NJ 07087, NJ\n\nemail him, left voicemail 11/13",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-11-14"
     },
     {
       "id": "dvora-life-jersey-city",

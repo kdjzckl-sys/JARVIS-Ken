@@ -1,0 +1,75 @@
+{
+  "id": "m1-builder-on-call",
+  "batch": "m1",
+  "pattern": "proof-montage",
+  "hypothesis": "A mid-market buyer who has sat through vendor demos books faster when the first call is with the person who built three real systems on screen, not a sales rep.",
+  "metric": "link taps per 1,000 reach (bio), then calls booked",
+  "source_script": "Kenneth 2026-11-14: \"create reels that will bring in more appointments where people will be able to sign immediately ICP: business with 10MM+ and with a lot of cash flow, people looking to implement AI into their business\"",
+  "requires": ["box", "zoom", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "AI consultancy",
+  "chip": "Real screens · demo data",
+  "scenes": [
+    {
+      "vo": "On our first call, you talk to the person who actually builds your system.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 0, 390, 299],
+          "headline": "You talk to the builder." }
+      ]
+    },
+    {
+      "vo": "Like this assistant. It drafts the replies, and nothing goes out until you approve it.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 186, 390, 299],
+          "kicker": "Built: an assistant", "chip": "Real screen · demo account", "headline": "It drafts. You approve." },
+        { "src": "os/auctus/content/reels-lab/screens/keel/03-queue-first-card.png", "crop": [0, 534, 390, 299],
+          "kicker": "Built: an assistant", "chip": "Real screen · demo account", "headline": "Nothing sends without you.",
+          "box": [32, 780, 326, 48], "at": "nothing goes out" }
+      ]
+    },
+    {
+      "vo": "Or this lead engine. If it can't source a phone number, it won't show you one.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/leadgen/leads-table.png", "crop": [700, 440, 470, 336],
+          "kicker": "Built: a lead engine", "chip": "Real screen · seeded demo data", "headline": "No source, no number.",
+          "cut": "whip" },
+        { "src": "os/auctus/content/reels-lab/screens/leadgen/leads-table.png", "crop": [700, 440, 470, 336],
+          "kicker": "Built: a lead engine", "chip": "Real screen · seeded demo data", "headline": "No source, no number.",
+          "box": [998, 508, 130, 268], "cut": "hard", "at": "won't show you one" }
+      ]
+    },
+    {
+      "vo": "Or this report. It times every stage of your sales cycle from a CRM export.",
+      "shots": [
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "Cycle Diagnostic",
+          "kicker": "Built: a diagnostic", "chip": "Real report · synthetic data", "headline": "Every stage, timed.",
+          "cut": "whip" },
+        { "src": "os/auctus/content/reels-lab/screens/reports/tempo.html", "anchor": "2. Where the days sit",
+          "kicker": "Built: a diagnostic", "chip": "Real report · synthetic data", "headline": "Every stage, timed.",
+          "at": "every stage" }
+      ]
+    },
+    {
+      "vo": "Running a company past $10 million? Book the free twenty-minute call. First button in our bio.",
+      "shots": [ { "card": "end" } ]
+    }
+  ],
+  "end": { "headline": "Talk to the builder.", "cta": "Free 20-minute call", "sub": "Link in bio · first button" },
+  "caption": "On our first call, you talk to the person who builds your system. Not a sales rep.\n\nThree things on screen, all built here:\nAn assistant that drafts your replies, and nothing goes out until you approve it.\nA lead engine that won't show a phone number it can't source.\nA report that times every stage of your sales cycle from a CRM export.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. We find where AI saves your team hours and recovers lost revenue, build it into the tools you already use, and measure the result.\n\nRunning a company past $10M? Book the free 20-minute call: first button at the link in bio.",
+  "linkedin": "On our first call, you talk to the person who builds your system. Not a sales rep.\n\nThree things on screen, all built here:\n- an assistant that drafts your replies, where nothing goes out until you approve it\n- a lead engine that won't show a phone number it can't source\n- a report that times every stage of your sales cycle from a CRM export\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. We find where AI saves your team hours and recovers lost revenue, build it into the tools you already use, and measure the result.\n\nRunning a company past $10M? Pick a time for a free 20-minute call:",
+  "claims": [
+    { "claim": "On our first call, you talk to the person who builds your system. Not a sales rep",
+      "evidence": "Positioning line cleared 2026-10-21 (aston GTM, positioning.md s5): 'the person on your first call is the one who builds it'. Site principal block: 'One consultant, start to finish.' Kenneth takes every free call himself." },
+    { "claim": "It drafts the replies, and nothing goes out until you approve it",
+      "evidence": "Keel queue (03-queue-first-card): 'Keel read your mail and calendar and drafted the 6 that need a yes from you.' and 'Nothing goes out until you approve it.' Box = the Approve button (measured, renderer-v2.md). Demo account; chip says so." },
+    { "claim": "If it can't source a phone number, it won't show you one",
+      "evidence": "Lead-gen app: phone renders 'unverified' without a published source (b0-lead-engine-blank claim; lib/leads/csv.ts). Box = the PHONE column, every row 'unverified'. Seeded demo data; chip says so." },
+    { "claim": "It times every stage of your sales cycle from a CRM export",
+      "evidence": "Tempo report (os/auctus/gaas/clients/demo-brokerage/report-client.md): '2. Where the days sit' stage table, 'Measured by survival curve over 94 opportunities'. Synthetic seed; SYNTHETIC banner in the first shot; chip says synthetic." },
+    { "claim": "Built here (caption: 'all built here')",
+      "evidence": "Keel (keel-app repo), the lead engine (SaaS Lead-Gen Enterprise) and the GaaS reports are Kenneth's own builds under Auctus (JARVIS memory index)." },
+    { "claim": "Free twenty-minute call. First button in our bio",
+      "evidence": "Linktree read logged out 2026-11-14: position 0 = 'Book a free 20-minute call' -> calendly.com/kenneth-lionel73/free-20-minute-call." }
+  ]
+}
