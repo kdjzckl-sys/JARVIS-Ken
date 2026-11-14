@@ -1,5 +1,8 @@
 # LinkedIn post — the FOMC reaction-function engine
 
+> **SUPERSEDED 2026-11-13 by os/career/posts/2026-11-13-fomc-december.md.** This version calls the Oct 28 meeting as
+> upcoming (the Fed held; the model said hike at 79.7%) and quotes the 09-16 scorecard. Do not post it.
+
 Written 2026-09-18. Artifact: `Downloads/fomc-engine` → github.com/kdjzckl-sys/fomc-engine.
 Decision that made it showable: `decisions/2026-09-18-fomc-extracted-standalone.md`.
 Every number below was read out of `engine/models/backtest.json` (trained 2026-09-18, walk-forward
