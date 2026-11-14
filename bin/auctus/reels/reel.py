@@ -338,7 +338,8 @@ def stage_frames(spec, out, floor):
             card = sh.get("card")
             if card == "end":
                 e = spec["end"]
-                body = (f"<div class=end><div class=rule></div><div class=brand>Auctus Systems &amp; Ops</div>"
+                brand = esc(e.get("brand", "Auctus Systems & Ops · AI consultancy"))   # positioning 2026-11-13
+                body = (f"<div class=end><div class=rule></div><div class=brand>{brand}</div>"
                         f"<h1 id=hl data-max=300>{esc(e.get('headline'))}</h1><p class=cta>{esc(e.get('cta'))}</p>"
                         f"<p class=sub>{esc(e.get('sub'))}</p><div class=url>auctussystemsops.com</div></div>")
                 doc = page_doc(body, f""".end{{position:absolute;left:{WIN_X}px;width:{WIN_W}px;top:620px}}

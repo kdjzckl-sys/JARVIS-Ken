@@ -64,7 +64,7 @@ for i, c in enumerate(el):
     subject = sub
     ident = [
         'Kenneth Lionel here. I run Auctus Systems & Ops in Hoboken, and we set up AI that takes busywork off teams like yours.',
-        "I'm Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken. We build AI tools that handle the repetitive work on small teams.",
+        "I'm Kenneth Lionel, founder of Auctus Systems & Ops, an AI consultancy in Hoboken. We build AI tools that handle the repetitive work on small teams.",
         'My name is Kenneth Lionel and I run Auctus Systems & Ops, an AI operations firm in Hoboken.',
     ][v]
     ask = [

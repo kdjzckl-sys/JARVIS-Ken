@@ -1,0 +1,101 @@
+"""Browser test for the site patch: serves a temp copy of the site with index.proposed.html, then checks
+the calculator math against hand-computed values, the a1 booking prefill, console errors, and takes screenshots.
+
+  py -3.14 os/auctus/site/calculator/test_calc.py <scratch_dir>
+"""
+import http.server
+import shutil
+import socketserver
+import sys
+import threading
+from functools import partial
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+from playwright.sync_api import sync_playwright
+
+SITE = Path("C:/Users/lionelke/Downloads/Auctus Website New")
+HERE = Path(__file__).resolve().parent
+OUT = Path(sys.argv[1])
+ROOT = OUT / "site"
+if ROOT.exists():
+    shutil.rmtree(ROOT)
+shutil.copytree(SITE, ROOT, ignore=shutil.ignore_patterns(".git", "*.pdf"))
+shutil.copyfile(HERE.parent / "index.proposed.html", ROOT / "index.html")
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+srv = socketserver.TCPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+port = srv.server_address[1]
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{port}/"
+
+fails = []
+
+
+def expect(name, got, want):
+    ok = got == want
+    print(f"{'PASS' if ok else 'FAIL'} {name}: {got!r}" + ("" if ok else f" (want {want!r})"))
+    if not ok:
+        fails.append(name)
+
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    errs = []
+    for vw, vh, tag in ((1280, 900, "desktop"), (390, 844, "mobile")):
+        pg = b.new_page(viewport={"width": vw, "height": vh}, device_scale_factor=1)
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "Failed to load resource" not in m.text else None)
+        pg.on("response", lambda r: errs.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+        pg.goto(url, wait_until="domcontentloaded")
+        pg.wait_for_timeout(1200)
+        if tag == "desktop":
+            expect("kicker", pg.locator(".hero .kicker").inner_text().strip().upper(), "AI CONSULTANCY · TRI-STATE FIRST, NATIONWIDE")
+            expect("title", pg.title(), "AI consultancy for owner-run businesses | Auctus Systems & Ops")
+            # defaults: 40 inq, 25% cold, 20% close, $5,000, 50% back; 3 ppl x 10 h x 40% x 48 wk x $40
+            expect("default leak", pg.locator("#c-leak").inner_text(), "$120,000")       # 40*12*.25*.2*5000
+            expect("default back", pg.locator("#c-back").inner_text(), "$60,000")
+            expect("default hours", pg.locator("#c-hours").inner_text(), "576")          # 3*10*.4*48
+            expect("default total", pg.locator("#c-total").inner_text(), "$83,040")      # 60000 + 576*40
+            # custom inputs
+            pg.fill("#c-inq", "100"); pg.fill("#c-val", "12000")
+            pg.evaluate("""() => { const s = (id, v) => { const e = document.getElementById(id); e.value = v;
+                e.dispatchEvent(new Event('input', {bubbles: true})); };
+                s('c-cold', 30); s('c-close', 25); s('c-win', 60); s('c-ai', 50); }""")
+            pg.fill("#c-ppl", "5"); pg.fill("#c-hrs", "12"); pg.fill("#c-cost", "55")
+            pg.wait_for_timeout(100)
+            expect("custom leak", pg.locator("#c-leak").inner_text(), "$1,080,000")     # 100*12*.3*.25*12000
+            expect("custom back", pg.locator("#c-back").inner_text(), "$648,000")
+            expect("custom hours", pg.locator("#c-hours").inner_text(), "1,440")        # 5*12*.5*48
+            expect("custom total", pg.locator("#c-total").inner_text(), "$727,200")     # 648000 + 1440*55
+            pg.fill("#c-inq", "-5")
+            pg.wait_for_timeout(50)
+            expect("negative input clamps", pg.locator("#c-leak").inner_text(), "$0")
+            pg.fill("#c-inq", "100")
+            href = pg.locator("#c-book").get_attribute("href")
+            q = parse_qs(urlparse(href).query)
+            expect("book utm", q.get("utm_medium", [""])[0], "calculator")
+            expect("a1 prefill", q.get("a1", [""])[0][:30], "Calculator: $1,080,000/yr leak")
+            expect("nav link", pg.locator('nav.top a[href="#calculator"]').count(), 1)
+        pg.locator("#calculator").scroll_into_view_if_needed()
+        pg.wait_for_timeout(900)
+        pg.screenshot(path=str(OUT / f"calc-{tag}.png"), full_page=False)
+        if tag == "mobile":
+            sw = pg.evaluate("document.documentElement.scrollWidth")
+            expect("no horizontal scroll at 390", sw <= 390, True)
+            el = pg.locator(".calc-out")
+            el.scroll_into_view_if_needed()
+            pg.wait_for_timeout(700)
+            pg.screenshot(path=str(OUT / "calc-mobile-out.png"))
+        pg.close()
+    real = [e for e in errs if "calendly" not in e.lower() and "_vercel" not in e and "favicon" not in e.lower()]
+    expect("console/page errors", real, [])
+    b.close()
+srv.shutdown()
+print("ALL PASS" if not fails else f"FAILED: {fails}")
+sys.exit(1 if fails else 0)

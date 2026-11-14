@@ -117,11 +117,11 @@ HOLD = {'ksherlock@archerlaw.com': 'goes to an IP/data attorney; the signal is a
 # softened signal line (the old one pointed at customer complaints)
 LINE_OVERRIDE = {'doug@lanzoplumbingandsewer.com': "I saw a couple of reviews mention slow callbacks, which happens when everyone's out on jobs."}
 
-IDENT = ["I'm Kenneth Lionel and I run Auctus Systems & Ops in Hoboken.",
-         "Kenneth Lionel here, founder of Auctus Systems & Ops in Hoboken.",
-         "This is Kenneth Lionel from Auctus Systems & Ops in Hoboken."]
+IDENT = ["I'm Kenneth Lionel and I run Auctus Systems & Ops, an AI consultancy in Hoboken.",
+         "Kenneth Lionel here, founder of Auctus Systems & Ops, an AI consultancy in Hoboken.",
+         "This is Kenneth Lionel from Auctus Systems & Ops, an AI consultancy in Hoboken."]
 OLD_FOOT = 'Auctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030'
-NEW_FOOT = NL.join(['Kenneth Lionel', 'Founder, Auctus Systems & Ops', 'AI operations for small and mid-market firms',
+NEW_FOOT = NL.join(['Kenneth Lionel', 'Founder, Auctus Systems & Ops', 'AI consultancy for small and mid-market firms',
                     'auctussystemsops.com', '923 Garden St, Apt 2, Hoboken, NJ 07030'])
 DT = re.compile(r'((?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) at (?:noon|\d{1,2}(?::\d{2})?\s?(?:am|pm)?))')
 URL = re.compile(r'https://calendly\.com/\S+')

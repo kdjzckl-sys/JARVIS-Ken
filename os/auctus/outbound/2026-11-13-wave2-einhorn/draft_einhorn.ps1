@@ -8,11 +8,11 @@ $to = 'gbotwinick@einhornlawyers.com'
 $subject = 'After the Aronsohn Weiner combination'
 $nl = "`r`n"
 $body = "Hi Gary," + $nl + $nl +
-  "I'm Kenneth Lionel and I run Auctus Systems & Ops in Hoboken. I saw Aronsohn Weiner joined the firm in July, along with the Hackensack office. " +
+  "I'm Kenneth Lionel and I run Auctus Systems & Ops, an AI consultancy in Hoboken. I saw Aronsohn Weiner joined the firm in July, along with the Hackensack office. " +
   "The slow part after a combination is usually two sets of files and staff re-keying the same client data, and that's exactly what we set AI up to do." + $nl + $nl +
   "Do you have 20 minutes on Friday at 2pm? If not, any open time is here: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outlook&utm_content=law" + $nl + $nl +
   "Best," + $nl + "Kenneth" + $nl + $nl + "--" + $nl +
-  "Kenneth Lionel" + $nl + "Founder, Auctus Systems & Ops" + $nl + "AI operations for small and mid-market firms" + $nl +
+  "Kenneth Lionel" + $nl + "Founder, Auctus Systems & Ops" + $nl + "AI consultancy for small and mid-market firms" + $nl +
   "auctussystemsops.com" + $nl + "923 Garden St, Apt 2, Hoboken, NJ 07030" + $nl +
   "If you'd rather not hear from me, reply and I won't email again."
 $ns = (New-Object -ComObject Outlook.Application).GetNamespace('MAPI')

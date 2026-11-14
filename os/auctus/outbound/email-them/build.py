@@ -47,7 +47,7 @@ NICK = {"richard": ["dick", "rick", "rich"], "robert": ["bob", "rob"], "william"
         "james": ["jim", "jimmy"], "steven": ["steve"], "stephen": ["steve"], "michael": ["mike"],
         "thomas": ["tom"], "joseph": ["joe"], "elizabeth": ["liz", "beth"], "katherine": ["kate", "kathy"]}
 CAL = "https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outlook&utm_content=followup"
-SIG = NL.join(["--", "Kenneth Lionel", "Founder, Auctus Systems & Ops", "AI operations for small and mid-market firms",
+SIG = NL.join(["--", "Kenneth Lionel", "Founder, Auctus Systems & Ops", "AI consultancy for small and mid-market firms",
                "auctussystemsops.com", "923 Garden St, Apt 2, Hoboken, NJ 07030",
                "If you'd rather not hear from me, reply and I won't email again."])
 
@@ -269,7 +269,7 @@ def compose(deal: dict, seg: str, to: str) -> tuple[str, str, list]:
         line = next((v for rx, v in VERTICAL if rx.search(hay)), VERTICAL[-1][1])
         flags.append("generic value line (no LINE entry): read before sending")
     subj = SUBJECT.get(deal["id"]) or ("Following up on my voicemail" if VOICEMAIL.search(seg) else "Following up on my call")
-    body = NL.join([hi, "", f"Kenneth Lionel here, founder of Auctus Systems & Ops in Hoboken. {call_line(seg)} {line}",
+    body = NL.join([hi, "", f"Kenneth Lionel here, founder of Auctus Systems & Ops, an AI consultancy in Hoboken. {call_line(seg)} {line}",
                     # Calendly is Mon-Fri 12-5 + Sat 3-5 ET since 2026-11-12 (Fri/Sat-only is superseded):
                     # every bookable slot is an afternoon, so the ask names no day.
                     "", f"Do you have 20 minutes one afternoon this week? Any open time is here: {CAL}",
