@@ -1,55 +1,54 @@
 [auctus · board mode]
 
-_Generated 2026-11-12 by `bin/lambo-board.py` from deals.json (updated 2026-11-12, 1530 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-11-13 by `bin/lambo-board.py` from deals.json (updated 2026-11-13, 1536 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
-* **sourced**: 1273
-* **contacted**: 251
-* **proposal**: 5
+* **sourced**: 1268
+* **contacted**: 262
+* **proposal**: 4
+* **lost**: 1
 * **meeting**: 1
 
-Active (workable): **257** · Sourced backlog (not yet contacted): **1273**
+Active (workable): **267** · Sourced backlog (not yet contacted): **1268**
 
 ## ⚠ Needs Action
-* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **76d overdue**. Work / contact
-* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **76d overdue**. Work / contact
-* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **76d overdue**. Work / contact
-* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **74d overdue**. Work / contact
-* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **73d overdue**. Work / contact
-* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **73d overdue**. Work / contact
-* **CSG Partners, LLC** — *contacted*, next_touch 2026-09-01 is **72d overdue**. Work / contact
-* **Levitt-Fuirst Associates, Ltd.** — *contacted*, next_touch 2026-09-01 is **72d overdue**. Work / contact
-* **Thalle Industries, Inc.** — *contacted*, next_touch 2026-09-01 is **72d overdue**. Work / contact
-* **Clarion Capital Partners, LLC** — *contacted*, next_touch 2026-09-02 is **71d overdue**. Work / contact
-* **Tompkins Excavating Corp.** — *contacted*, next_touch 2026-09-02 is **71d overdue**. Work / contact
-* **Murphy Brothers Contracting, Inc.** — *contacted*, next_touch 2026-09-02 is **71d overdue**. Work / contact
-* **Thompson & Bender** — *contacted*, next_touch 2026-09-03 is **70d overdue**. Work / contact
-* **Garnett Station Partners** — *contacted*, next_touch 2026-09-03 is **70d overdue**. Work / contact
-* **A Neumann & Associates, LLC** — *contacted*, next_touch 2026-09-03 is **70d overdue**. Work / contact
-* **Librett Real Estate Group** — *contacted*, next_touch 2026-09-08 is **65d overdue**. Dial Steve Librett 914-636-6100 - NYS Lead Rental Registry HQ ZIP signal (decays today) - Keel Phase-0 operator conversation Day 7
-* **Ed Ryan Real Estate Group** — *contacted*, next_touch 2026-09-22 is **51d overdue**. COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline; score 89 hot
-* **Carollo Management** — *contacted*, next_touch 2026-10-16 is **27d overdue**. CALL: Anthony Carollo 718-366-6636 -- HPD lapse opener; multi-borough PM firm; compliance risk angle. Was overdue 2026-10-08.
-* **TKR Property Services, Inc.** — *contacted*, next_touch 2026-10-23 is **20d overdue**. CALL: Howard Mandel (718) 788-7900 -- MDL s.325 compliance angle. Email sent 10-19 (howard@tkrmgmt.com). HPD urgency window expired 10-20; rent-recovery bar still live.
-* **Stanton Company REALTORS** — *proposal*, next_touch 2026-11-07 is **5d overdue**. Run the 10-lead trial; set and quote the monthly fee in writing (disclosed pilot, written scope)
-* **Conroy** — *proposal*, next_touch 2026-11-07 is **5d overdue**. Get company name + DM from Kenneth. Confirm delivery capability (50k leads/mo on current hardware) BEFORE any formal quote. No signature without compute or deposit/month-1 up front.
-* **Sawyer Smith (Corcoran)** — *proposal*, next_touch 2026-11-07 is **5d overdue**. Get company name + contact from Kenneth. No scope goes out without a name.
-* **Unnamed Commercial Lending Client** — *proposal*, next_touch 2026-11-07 is **5d overdue**. Get: (1) client name + contact, (2) written delivery spec, (3) deposit / month-1 scope before signing — hardware gap blocks full delivery
-* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **85 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **85 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **85 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Henry J. Austin Health Center** — *contacted*, warm (fit 50 / intent 10), **24 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
-* **Zufall Health Center** — *contacted*, warm (fit 48 / intent 10), **24 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
-* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **135 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **135 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **135 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **135 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Engel & Volkers Hoboken / Jersey City** — *contacted*, warm (fit 50 / intent 7), **24 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
-* _…and **220** more stale active deals (up to 135d), ranked below. None has a next_touch booked._
+* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **77d overdue**. Work / contact
+* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **77d overdue**. Work / contact
+* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **77d overdue**. Work / contact
+* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **75d overdue**. Work / contact
+* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **74d overdue**. Work / contact
+* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **74d overdue**. Work / contact
+* **CSG Partners, LLC** — *contacted*, next_touch 2026-09-01 is **73d overdue**. Work / contact
+* **Levitt-Fuirst Associates, Ltd.** — *contacted*, next_touch 2026-09-01 is **73d overdue**. Work / contact
+* **Thalle Industries, Inc.** — *contacted*, next_touch 2026-09-01 is **73d overdue**. Work / contact
+* **Clarion Capital Partners, LLC** — *contacted*, next_touch 2026-09-02 is **72d overdue**. Work / contact
+* **Tompkins Excavating Corp.** — *contacted*, next_touch 2026-09-02 is **72d overdue**. Work / contact
+* **Murphy Brothers Contracting, Inc.** — *contacted*, next_touch 2026-09-02 is **72d overdue**. Work / contact
+* **Thompson & Bender** — *contacted*, next_touch 2026-09-03 is **71d overdue**. Work / contact
+* **Garnett Station Partners** — *contacted*, next_touch 2026-09-03 is **71d overdue**. Work / contact
+* **A Neumann & Associates, LLC** — *contacted*, next_touch 2026-09-03 is **71d overdue**. Work / contact
+* **Librett Real Estate Group** — *contacted*, next_touch 2026-09-08 is **66d overdue**. Dial Steve Librett 914-636-6100 - NYS Lead Rental Registry HQ ZIP signal (decays today) - Keel Phase-0 operator conversation Day 7
+* **Ed Ryan Real Estate Group** — *contacted*, next_touch 2026-09-22 is **52d overdue**. COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline; score 89 hot
+* **Carollo Management** — *contacted*, next_touch 2026-10-16 is **28d overdue**. CALL: Anthony Carollo 718-366-6636 -- HPD lapse opener; multi-borough PM firm; compliance risk angle. Was overdue 2026-10-08.
+* **TKR Property Services, Inc.** — *contacted*, next_touch 2026-10-23 is **21d overdue**. CALL: Howard Mandel (718) 788-7900 -- MDL s.325 compliance angle. Email sent 10-19 (howard@tkrmgmt.com). HPD urgency window expired 10-20; rent-recovery bar still live.
+* **Sawyer Smith (Corcoran)** — *proposal*, next_touch 2026-11-07 is **6d overdue**. Get company name + contact from Kenneth. No scope goes out without a name.
+* **KeyVest LLC** — *contacted*, next_touch 2026-11-12 is **1d overdue**. Dial Thomas Santoro 732-597-1840 - Long Branch Ord O-16-26 CO angle (decays today) - Keel Phase-0 operator conversation Day 7
+* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **86 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **86 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **86 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Henry J. Austin Health Center** — *contacted*, warm (fit 50 / intent 10), **25 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
+* **Zufall Health Center** — *contacted*, warm (fit 48 / intent 10), **25 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
+* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **136 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **136 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **136 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **136 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Engel & Volkers Hoboken / Jersey City** — *contacted*, warm (fit 50 / intent 7), **25 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
+* _…and **220** more stale active deals (up to 136d), ranked below. None has a next_touch booked._
 
-## Sourced backlog (1273)
+## Sourced backlog (1268)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.
 
-## Contacted (251)
+## Contacted (262)
 * **Ed Ryan Real Estate Group** — hot (fit 44 / intent 45) · phone 631-647-4100
 * **All Island Property Options** — hot (fit 44 / intent 32) · phone 631-565-7899
 * **Blue Island Homes** — warm (fit 50 / intent 16 via expansion) · phone (646) 678-2875
@@ -71,19 +70,24 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Orange Key Realty** — warm (fit 50 / intent 5 via bmw_signal_note) · phone 732-742-2570
 * **EXIT Realty Urban Living** — warm (fit 48 / intent 6 via hiring_ops) · email success@joinexitrealtyurbanliving.com · phone 201-954-0292
 * **Joseph A. Del Forno Inc** — warm (fit 50 / intent 4 via bmw_signal_note) · email info@delfornorealestate.com · phone 201-432-7000
+* **Team Francesco / Christie's International Real Estate Group Hoboken** — warm (fit 50 / intent 4) · email francesco@teamfrancesco.com
+* **Kislak Company** — warm (fit 50 / intent 4) · email davis.briones@kislakrealty.com
 * **Lette Management Group** — warm (fit 44 / intent 10) · email leads@lettegrp.com · phone 518-952-0991
 * **Action Title Research LLC** — warm (fit 48 / intent 5 via bmw_signal_note) · email firstinitiallastname@actiontitleresearch.com · phone (201) 288-0010
+* **First Bergen Title Agency** — warm (fit 48 / intent 5) · email ameccia@firstbergentitle.com
 * **D'Amario Management Inc.** — warm (fit 48 / intent 5 via bmw_signal_note) · email office@damarioproperties.net · phone 973-345-7117
 * **Scott Title Services LLC** — warm (fit 48 / intent 5 via bmw_signal_note) · phone 732-842-9900
 * **Kleier Residential** — warm (fit 46 / intent 6 via hiring_ops) · email firstname@kleiers.com · phone 212-970-3200
 * **City Standard Data Inc.** — warm (fit 48 / intent 4 via bmw_signal_note) · phone 732-318-9565
 * **Salmon Real Estate** — warm (fit 48 / intent 4 via bmw_signal_note) · email christine@salmonrealestate.com · phone 917-417-9450
+* **TLC Loans (Trinity Lending Company)** — warm (fit 48 / intent 4) · email JFornino@tlc-loans.com
 * **Joyce Realty Corp** — warm (fit 48 / intent 4 via bmw_signal_note) · phone 914-393-0100
 * **The Modlin Group** — warm (fit 48 / intent 3 via bmw_signal_note) · email firstname@modlingroup.com · phone 212-586-3821
 * **Bohemia Realty Group** — warm (fit 46 / intent 5 via bmw_signal_note) · email firstname@bohemiarealtygroup.com · phone 917-496-5154
 * **Costanza Realtors Inc** — warm (fit 48 / intent 3 via bmw_signal_note) · email info@costanzarealtors.com · phone 201-339-1300
 * **Rosa Agency Inc (Neno-Rosa)** — warm (fit 48 / intent 3 via bmw_signal_note) · email info@rosaagency.com · phone 201-997-7860
 * **JCity Realty LLC** — warm (fit 48 / intent 3 via bmw_signal_note) · email natalie@jcityrealty.com · phone 201-714-7777
+* **Fortune Title Agency** — warm (fit 48 / intent 3) · email nicole@fortunetitle.com
 * **Keller Williams City Life Realty Hoboken** — warm (fit 48 / intent 3 via bmw_signal_note) · email paige.wilgocki@kw.com · phone 201-659-8600
 * **National Integrity Title Agency** — warm (fit 46 / intent 5 via bmw_signal_note) · email firstname@nationalintegritytitle.com · phone (856) 427-4343
 * **Realty Executives Elite Homes** — warm (fit 48 / intent 3 via bmw_signal_note) · phone 862-228-0554
@@ -106,6 +110,12 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **MIG Real Estate (Marin Investment Group)** — warm (fit 46 / intent 4 via bmw_signal_note) · email info@mig.properties · phone 973-771-5170
 * **Librett Real Estate Group** — warm (fit 50 / intent 0) · email Steve@Librett.com · phone 914-636-6100
 * **KeyVest LLC** — warm (fit 50 / intent 0) · phone 732-597-1840
+* **Eclipse Specialty & Emergency Pet Care (EVMS Holdco, LLC)** — warm (fit 50 / intent 0) · email @eclipsevetcare.com · phone (862) 404-0991
+* **Oishii Farm Corporation** — warm (fit 50 / intent 0) · email @oishii.com · phone 908-800-2437
+* **Jamie Pavlis Real Estate, Inc.** — warm (fit 50 / intent 0) · email jpavlis732@aol.com · phone 732-778-4558
+* **Cornell Pace Inc.** — warm (fit 50 / intent 0) · email cvasquez@cornellpace.com · phone 914-380-8220
+* **GenNx360 Capital Partners** — warm (fit 50 / intent 0) · phone 212-257-6782
+* **Silvera Realty Co.** — warm (fit 50 / intent 0) · email esther@silverarealtyco.com · phone (347) 697-0010
 * **Group Twenty Six LLC** — warm (fit 46 / intent 3 via bmw_signal_note) · email info@grouptwentysix.com · phone 201-969-2626
 * **BSG Management Company** — warm (fit 46 / intent 3 via bmw_signal_note) · email info@bsgmanagement.com · phone 201-869-1155
 * **Power Realty Group** — warm (fit 44 / intent 5 via bmw_signal_note) · email bmorgenweck@gmail.com · phone (201) 546-0040
@@ -302,13 +312,11 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Carolinas Dynamic Realty** — cold (fit 0 / intent 12)
 * **Victor Capital Partners** — cold (fit 0 / intent 0) · phone (212) 202-3340
 
-## Proposal (5)
+## Proposal (4)
 * **Stanton Company REALTORS** — hot (fit 44 / intent 50) · email info@stantonrealtors.com · phone (917) 536-8257
-  * REOPENED 2026-11-01 (Kenneth, relayed by OUTCRY): active trial offer, UNSIGNED. Terms as Kenneth stated them: 10 free leads first, then a monthly fee. Fee not settled: he said $3k/mo, then 'not fully determined, lets say 5-10k monthly' for Stanton + 2 other realtors. Nothing paid; ledger untouched. acv field below is the Aug figure, not a new quote. Kenneth 11-01: Stanton NEVER PAID on the 08-24 close (verbal close, never converted); no fee quoted yet (estimate only). Open: have the trial terms been put to him yet. || CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ
-* **Unnamed Commercial Lending Client** — hot (fit 40 / intent 45)
-  * UNNAMED — Kenneth must provide company name + contact before deal can advance (Authority box blank = not advanceable). Quoted: $35-50k/mo for 50,000 business-needs-capital leads/month, sourced from SEC filings + web signals. Client HAS heard the price (Kenneth, 11-01). HIGH-INTENT / PARTIAL-FIT: Authority unknown — time sink risk if not resolved fast. HARD BLOCKER: cannot deliver at this volume on current hardware (Kenneth 11-01). Required before signing: written delivery spec + deposit / month-1 scope to fund compute. No contract without a name. Source: os/auctus/2026-11-01-hot-pipeline.md
-* **Conroy** — cold (fit 0 / intent 32)
-  * UNSIGNED. NO DEPOSIT. 50k biz-capital leads/mo discussed at 5-50k/mo (~/usr/bin/bash.70-1.00/lead). Client heard number verbally 2026-11-01. No company name, no DM, no signed agreement. DELIVERY BLOCK: Kenneth 11-01 — cannot deliver on current hardware; do not sign or countersign before compute exists or client puts deposit/month-1 down. Fit=0: cannot score without company identity. Intent=32: client initiated with specific scope and heard a price, but nothing locked. No phone. See os/auctus/2026-11-01-hot-pipeline.md. Log row 2026-11-02.
+  * REOPENED 2026-11-01 (Kenneth, relayed by OUTCRY): active trial offer, UNSIGNED. Terms as Kenneth stated them: 10 free leads first, then a monthly fee. Fee not settled: he said $3k/mo, then 'not fully determined, lets say 5-10k monthly' for Stanton + 2 other realtors. Nothing paid; ledger untouched. acv field below is the Aug figure, not a new quote. Kenneth 11-01: Stanton NEVER PAID on the 08-24 close (verbal close, never converted); no fee quoted yet (estimate only). Open: have the trial terms been put to him yet. || CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ | 2026-11-13 board sweep: OVERDUE (was 11-07, 6 days). Trial is UNSIGNED — nothing put to Richard Stanton in writing. Need: (1) written trial terms (10 leads free, then monthly fee range), (2) lead definition (what counts as a lead?), (3) ACV confirmation (k or -10k/mo). Call (917) 536-8257 today. | 2026-11-13 board sweep: OVERDUE (was 11-07, 6 days). Trial UNSIGNED. Need: (1) written trial terms (10 leads free, then monthly fee range), (2) lead definition (what counts as a lead?), (3) ACV confirmation (k or -10k/mo). Call (917) 536-8257 today.
+* **Conroy (Commerical Lending)** — hot (fit 40 / intent 45)
+  * UNNAMED — Kenneth must provide company name + contact before deal can advance (Authority box blank = not advanceable). Quoted: $35-50k/mo for 50,000 business-needs-capital leads/month, sourced from SEC filings + web signals. Client HAS heard the price (Kenneth, 11-01). HIGH-INTENT / PARTIAL-FIT: Authority unknown — time sink risk if not resolved fast. HARD BLOCKER: cannot deliver at this volume on current hardware (Kenneth 11-01). Required before signing: written delivery spec + deposit / month-1 scope to fund compute. No contract without a name. Source: os/auctus/2026-11-01-hot-pipeline.md | 2026-11-13 board sweep: OVERDUE (was 11-07, 6 days). Kill check 2026-11-17 (4 days). 4 missing facts required in writing: (1) company name/entity, (2) geography/scope, (3) lead definition (business-needs-capital — what criteria?), (4) exclusivity terms. Authority still blank — deal is NOT advanceable without a named company + contact. | 2026-11-13 board sweep: OVERDUE (was 11-07, 6 days). Kill check 2026-11-17 (4 days). 4 missing facts required in writing: (1) company name/entity, (2) geography/scope, (3) lead definition (business-needs-capital -- what criteria?), (4) exclusivity terms. Authority still blank -- deal is NOT advanceable without a named company + contact.
 * **Brown Harris Stevens NJ - Hoboken** — cold (fit 7 / intent 22) · email maria.oblow@bhsusa.com · phone 201-478-6700
   * Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ 
 
@@ -320,10 +328,14 @@ Nick Gk, Maria wasn't there yet; he'll pass my number to her.
 * **Sawyer Smith (Corcoran)** — cold (fit 0 / intent 20)
   * UNNAMED. UNSIGNED. Kenneth verbal 2026-11-01: one of two unnamed realtors offered the same 10-free-leads Stanton pilot (10 leads free, then monthly fee range -10k/mo not set). Fit=0: cannot score without company identity. Intent=20: heard the offer verbally same session as Stanton. No phone. See os/auctus/2026-11-01-hot-pipeline.md.
 
+## Lost (1)
+* **Sawyer Smith (Corcoran)** — DQ (fit 0 / intent 32)
+  * UNSIGNED. NO DEPOSIT. 50k biz-capital leads/mo discussed at 5-50k/mo (~/usr/bin/bash.70-1.00/lead). Client heard number verbally 2026-11-01. No company name, no DM, no signed agreement. DELIVERY BLOCK: Kenneth 11-01 — cannot deliver on current hardware; do not sign or countersign before compute exists or client puts deposit/month-1 down. Fit=0: cannot score without company identity. Intent=32: client initiated with specific scope and heard a price, but nothing locked. No phone. See os/auctus/2026-11-01-hot-pipeline.md. Log row 2026-11-02. | DUPE-MERGED 2026-11-13: same deal as Conroy (unnamed-commercial-lending-client-nov2026). Disqualified and closed. | DUPE-MERGED 2026-11-13: same deal as Conroy (unnamed-commercial-lending-client-nov2026). Disqualified and closed.
+
 ## Meeting (1)
 * **EFK Group** — hot (fit 48 / intent 35) · email hello@efkgroup.com · phone 609-393-5838
   * 80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, 
 
 Meeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29. · 10-02 REOPEN: Stage restored to meeting — 09-29 close was presumptive (no actual no received). Final call attempt today. · 10-04 DISPATCH: 32d since 09-02 meeting with Randy; call scripts issued; call Randy Morales 609-393-5838 — get meeting outcome, advance to proposal + Eleanor. · 10-04 DISPATCH: 32d since 09-02 meeting; call scripts issued; call Randy Morales 609-393-5838.
 
-2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study). | 10-06 DISPATCH: 34d since meeting, 1d overdue. Scripts issued. Call Randy 609-393-5838 today — design-partner angle. Advance to proposal or log close-lost. · 10-08 DISPATCH: 36d since 09-02 meeting, 2d overdue. Call Randy 609-393-5838 — design-partner angle. Advance to proposal or log close-lost. · 10-11 CLOSE-LOST: 39d since 09-02 meeting with Randy (Head of AI); no outcome received after multiple dispatch attempts; past cold threshold per Kenneth 10-11.
+2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study). | 10-06 DISPATCH: 34d since meeting, 1d overdue. Scripts issued. Call Randy 609-393-5838 today — design-partner angle. Advance to proposal or log close-lost. · 10-08 DISPATCH: 36d since 09-02 meeting, 2d overdue. Call Randy 609-393-5838 — design-partner angle. Advance to proposal or log close-lost. · 10-11 CLOSE-LOST: 39d since 09-02 meeting with Randy (Head of AI); no outcome received after multiple dispatch attempts; past cold threshold per Kenneth 10-11. | 2026-11-13 board sweep: qual.reason cleared (stale Closed-lost from 10-11; Kenneth restored to meeting 11-06). Stage = meeting is live per board. 73d since Randy meeting; no reply received. STAGE QUESTION: Kenneth needs to confirm — advance to proposal or disqualify clean. | 2026-11-13 board sweep: qual.reason cleared (stale Closed-lost from 10-11; Kenneth restored to meeting 11-06). Stage = meeting is live per board. 73d since Randy meeting; no reply received. STAGE QUESTION: Kenneth needs to confirm -- advance to proposal or disqualify clean.

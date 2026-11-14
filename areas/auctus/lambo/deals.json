@@ -15345,7 +15345,7 @@
       "stage": "proposal",
       "acv": 3000,
       "next_action": "Run the 10-lead trial; set and quote the monthly fee in writing (disclosed pilot, written scope)",
-      "next_touch": "2026-11-07",
+      "next_touch": "2026-11-13",
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
       "priority": null,
       "qual": {
@@ -15366,9 +15366,9 @@
         "email": "info@stantonrealtors.com",
         "phone": "(917) 536-8257"
       },
-      "notes": "REOPENED 2026-11-01 (Kenneth, relayed by OUTCRY): active trial offer, UNSIGNED. Terms as Kenneth stated them: 10 free leads first, then a monthly fee. Fee not settled: he said $3k/mo, then 'not fully determined, lets say 5-10k monthly' for Stanton + 2 other realtors. Nothing paid; ledger untouched. acv field below is the Aug figure, not a new quote. Kenneth 11-01: Stanton NEVER PAID on the 08-24 close (verbal close, never converted); no fee quoted yet (estimate only). Open: have the trial terms been put to him yet. || CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ",
+      "notes": "REOPENED 2026-11-01 (Kenneth, relayed by OUTCRY): active trial offer, UNSIGNED. Terms as Kenneth stated them: 10 free leads first, then a monthly fee. Fee not settled: he said $3k/mo, then 'not fully determined, lets say 5-10k monthly' for Stanton + 2 other realtors. Nothing paid; ledger untouched. acv field below is the Aug figure, not a new quote. Kenneth 11-01: Stanton NEVER PAID on the 08-24 close (verbal close, never converted); no fee quoted yet (estimate only). Open: have the trial terms been put to him yet. || CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ | 2026-11-13 board sweep: OVERDUE (was 11-07, 6 days). Trial is UNSIGNED — nothing put to Richard Stanton in writing. Need: (1) written trial terms (10 leads free, then monthly fee range), (2) lead definition (what counts as a lead?), (3) ACV confirmation (k or -10k/mo). Call (917) 536-8257 today. | 2026-11-13 board sweep: OVERDUE (was 11-07, 6 days). Trial UNSIGNED. Need: (1) written trial terms (10 leads free, then monthly fee range), (2) lead definition (what counts as a lead?), (3) ACV confirmation (k or -10k/mo). Call (917) 536-8257 today.",
       "created": "2026-06-30",
-      "updated": "2026-11-05"
+      "updated": "2026-11-13"
     },
     {
       "id": "christina-gibbons-group",
@@ -26713,15 +26713,15 @@
           "timeline": false
         },
         "disqualified": false,
-        "reason": "Closed-lost 2026-10-11: 39d stale after meeting with Randy (Head of AI). Past cold threshold per Kenneth decision."
+        "reason": ""
       },
       "channels": {
         "email": "hello@efkgroup.com",
         "phone": "609-393-5838"
       },
-      "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29. · 10-02 REOPEN: Stage restored to meeting — 09-29 close was presumptive (no actual no received). Final call attempt today. · 10-04 DISPATCH: 32d since 09-02 meeting with Randy; call scripts issued; call Randy Morales 609-393-5838 — get meeting outcome, advance to proposal + Eleanor. · 10-04 DISPATCH: 32d since 09-02 meeting; call scripts issued; call Randy Morales 609-393-5838.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study). | 10-06 DISPATCH: 34d since meeting, 1d overdue. Scripts issued. Call Randy 609-393-5838 today — design-partner angle. Advance to proposal or log close-lost. · 10-08 DISPATCH: 36d since 09-02 meeting, 2d overdue. Call Randy 609-393-5838 — design-partner angle. Advance to proposal or log close-lost. · 10-11 CLOSE-LOST: 39d since 09-02 meeting with Randy (Head of AI); no outcome received after multiple dispatch attempts; past cold threshold per Kenneth 10-11.",
+      "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29. · 10-02 REOPEN: Stage restored to meeting — 09-29 close was presumptive (no actual no received). Final call attempt today. · 10-04 DISPATCH: 32d since 09-02 meeting with Randy; call scripts issued; call Randy Morales 609-393-5838 — get meeting outcome, advance to proposal + Eleanor. · 10-04 DISPATCH: 32d since 09-02 meeting; call scripts issued; call Randy Morales 609-393-5838.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study). | 10-06 DISPATCH: 34d since meeting, 1d overdue. Scripts issued. Call Randy 609-393-5838 today — design-partner angle. Advance to proposal or log close-lost. · 10-08 DISPATCH: 36d since 09-02 meeting, 2d overdue. Call Randy 609-393-5838 — design-partner angle. Advance to proposal or log close-lost. · 10-11 CLOSE-LOST: 39d since 09-02 meeting with Randy (Head of AI); no outcome received after multiple dispatch attempts; past cold threshold per Kenneth 10-11. | 2026-11-13 board sweep: qual.reason cleared (stale Closed-lost from 10-11; Kenneth restored to meeting 11-06). Stage = meeting is live per board. 73d since Randy meeting; no reply received. STAGE QUESTION: Kenneth needs to confirm — advance to proposal or disqualify clean. | 2026-11-13 board sweep: qual.reason cleared (stale Closed-lost from 10-11; Kenneth restored to meeting 11-06). Stage = meeting is live per board. 73d since Randy meeting; no reply received. STAGE QUESTION: Kenneth needs to confirm -- advance to proposal or disqualify clean.",
       "created": "2026-08-28",
-      "updated": "2026-11-06"
+      "updated": "2026-11-13"
     },
     {
       "id": "oneill-logistics",
@@ -44492,7 +44492,7 @@
       "id": "unnamed-commercial-capital-lender",
       "title": "Sawyer Smith (Corcoran)",
       "subtitle": "[DM unknown — no company identified]",
-      "stage": "proposal",
+      "stage": "lost",
       "acv": null,
       "next_action": "Get company name + DM from Kenneth. Confirm delivery capability (50k leads/mo on current hardware) BEFORE any formal quote. No signature without compute or deposit/month-1 up front.",
       "next_touch": "2026-11-07",
@@ -44509,12 +44509,12 @@
           "need": true,
           "timeline": false
         },
-        "disqualified": false,
-        "reason": ""
+        "disqualified": true,
+        "reason": "Dupe of unnamed-commercial-lending-client-nov2026 (Conroy) -- merged 2026-11-13. Both describe same 50k biz-capital leads deal verbally quoted 2026-11-01."
       },
-      "notes": "UNSIGNED. NO DEPOSIT. 50k biz-capital leads/mo discussed at 5-50k/mo (~/usr/bin/bash.70-1.00/lead). Client heard number verbally 2026-11-01. No company name, no DM, no signed agreement. DELIVERY BLOCK: Kenneth 11-01 — cannot deliver on current hardware; do not sign or countersign before compute exists or client puts deposit/month-1 down. Fit=0: cannot score without company identity. Intent=32: client initiated with specific scope and heard a price, but nothing locked. No phone. See os/auctus/2026-11-01-hot-pipeline.md. Log row 2026-11-02.",
+      "notes": "UNSIGNED. NO DEPOSIT. 50k biz-capital leads/mo discussed at 5-50k/mo (~/usr/bin/bash.70-1.00/lead). Client heard number verbally 2026-11-01. No company name, no DM, no signed agreement. DELIVERY BLOCK: Kenneth 11-01 — cannot deliver on current hardware; do not sign or countersign before compute exists or client puts deposit/month-1 down. Fit=0: cannot score without company identity. Intent=32: client initiated with specific scope and heard a price, but nothing locked. No phone. See os/auctus/2026-11-01-hot-pipeline.md. Log row 2026-11-02. | DUPE-MERGED 2026-11-13: same deal as Conroy (unnamed-commercial-lending-client-nov2026). Disqualified and closed. | DUPE-MERGED 2026-11-13: same deal as Conroy (unnamed-commercial-lending-client-nov2026). Disqualified and closed.",
       "created": "2026-11-03",
-      "updated": "2026-11-12"
+      "updated": "2026-11-13"
     },
     {
       "id": "mastropiero-plumbing-heating-corp",
@@ -45375,7 +45375,7 @@
       "stage": "proposal",
       "acv": null,
       "next_action": "Get: (1) client name + contact, (2) written delivery spec, (3) deposit / month-1 scope before signing — hardware gap blocks full delivery",
-      "next_touch": "2026-11-07",
+      "next_touch": "2026-11-17",
       "source": "kenneth",
       "priority": "green",
       "qual": {
@@ -45392,9 +45392,9 @@
         "disqualified": false,
         "reason": ""
       },
-      "notes": "UNNAMED — Kenneth must provide company name + contact before deal can advance (Authority box blank = not advanceable). Quoted: $35-50k/mo for 50,000 business-needs-capital leads/month, sourced from SEC filings + web signals. Client HAS heard the price (Kenneth, 11-01). HIGH-INTENT / PARTIAL-FIT: Authority unknown — time sink risk if not resolved fast. HARD BLOCKER: cannot deliver at this volume on current hardware (Kenneth 11-01). Required before signing: written delivery spec + deposit / month-1 scope to fund compute. No contract without a name. Source: os/auctus/2026-11-01-hot-pipeline.md",
+      "notes": "UNNAMED — Kenneth must provide company name + contact before deal can advance (Authority box blank = not advanceable). Quoted: $35-50k/mo for 50,000 business-needs-capital leads/month, sourced from SEC filings + web signals. Client HAS heard the price (Kenneth, 11-01). HIGH-INTENT / PARTIAL-FIT: Authority unknown — time sink risk if not resolved fast. HARD BLOCKER: cannot deliver at this volume on current hardware (Kenneth 11-01). Required before signing: written delivery spec + deposit / month-1 scope to fund compute. No contract without a name. Source: os/auctus/2026-11-01-hot-pipeline.md | 2026-11-13 board sweep: OVERDUE (was 11-07, 6 days). Kill check 2026-11-17 (4 days). 4 missing facts required in writing: (1) company name/entity, (2) geography/scope, (3) lead definition (business-needs-capital — what criteria?), (4) exclusivity terms. Authority still blank — deal is NOT advanceable without a named company + contact. | 2026-11-13 board sweep: OVERDUE (was 11-07, 6 days). Kill check 2026-11-17 (4 days). 4 missing facts required in writing: (1) company name/entity, (2) geography/scope, (3) lead definition (business-needs-capital -- what criteria?), (4) exclusivity terms. Authority still blank -- deal is NOT advanceable without a named company + contact.",
       "created": "2026-11-07",
-      "updated": "2026-11-12"
+      "updated": "2026-11-13"
     },
     {
       "id": "kuehne-company",

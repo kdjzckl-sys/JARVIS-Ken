@@ -2526,3 +2526,5 @@ Blue Wolf Capital Partners (76d), Stone-Goff Partners (76d — NOTE: cruise draf
 Ongoing ambiguities carried forward (not new):
 - **EFK Group**: log 2026-11-06 "stage-change,lost,meeting" vs deals.json stage=meeting. Board inflated by 1. 6th sweep; needs manual deals.json correction.
 - **Brown Harris Stevens NJ - Hoboken**: conflicting log entries 2026-11-06. Net stage unknown; 83d since real contact (2026-08-20). Call Richard Woodhold 551-655-4130 to confirm pulse or log terminal.
+- 2026-11-13 19:43 | [Context from JARVIS/wiki/raw/agents/chairman/2026-11-13-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-11
