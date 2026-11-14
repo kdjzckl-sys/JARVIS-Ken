@@ -11,7 +11,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-10-14  # in person; every email draft below is RETIRED
 last_touch: ""
-next_touch: 2026-10-14  # IN-PERSON office-hours visit (connect queue 2026-10-02, office_hours). Not a send.
+next_touch: 2026-11-16  # in-person walk-in, re-dated by extro-daily 2026-11-14
 priority: high
 pirate_overlap: false
 # Channel block
@@ -421,3 +421,7 @@ Faculty: Instructor of Finance, Department of Finance. Source: https://www.shu.e
 - https://www.shu.edu/profiles/droussch.html | Instructor of Finance; published email | retrieved 2026-09-17 by extro, not re-fetched 2026-10-30
 - https://sps.columbia.edu/person/chris-droussiotis | career (SMBC, banks, Kinisis), books | retrieved 2026-07-28 by extro, not re-fetched 2026-10-30
 - `os/career/unity-nasdaq-sponsors/2026-10-07-sponsor-targets.md` | listed as a Journey guest on the Unity role page
+
+## 2026-11-14 - open_draft review (extro-daily). Re-dated, no second card.
+
+The 10-04 card stays live. The 11-04 walk-in passed with no touchpoint. Mon 11-16: call (973) 761-9222 for his hours, walk in at the first one that week. If his answer on advising Unity Trendsetters (asked 11-03) is pending, open with that; the course question goes second. auctus_build stays declined. Nothing sent.

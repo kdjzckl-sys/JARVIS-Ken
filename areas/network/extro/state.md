@@ -1649,3 +1649,7 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   Kenneth's action (send from the staged backlog) or a second genuine first-touch draft from a
   dedicated sourcing pass. Files written: `goals/network-outreach.md` (this addendum), this file.
 <!-- draft-count: 1 -->
+
+- 2026-11-14 13:31 | sourced 0 / drafted 5 | slug: extro-daily
+  Queue: 8 moves worked (5 drafted or fixed in place, 3 pointers/holds), 23 followups already staged. Part A 0 (gate: no seat/title on W&L Citi pair; Irineo would be 100% md). Part B 1 of 2 (frank-hreshko). Drafts: connect/drafts/2026-11-14.md. Nothing sent.
+<!-- draft-count: 5 -->

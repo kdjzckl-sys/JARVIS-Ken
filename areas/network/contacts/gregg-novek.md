@@ -101,3 +101,4 @@ In-thread LinkedIn. **Send Tue 2026-11-03.** Ask: Thu 11/5 at 4 (phone only, he 
 
 - 72 words, 394 characters. Gate `--level analyst`: MASS 7 / SIGNAL 69, SEND.
 - 2026-10-30 - Rewritten by extro (connect queue `report_back`). Nothing sent. After sending: `py -3 bin/network/mark_sent.py gregg-novek`.
+- 2026-11-14 (extro-daily) - FOLLOWUPS.md section 12 is the ONE live text (send Wed 11-18); FOMC-model report-back line added there. The 2026-10-30 section above is SUPERSEDED. Nothing sent.

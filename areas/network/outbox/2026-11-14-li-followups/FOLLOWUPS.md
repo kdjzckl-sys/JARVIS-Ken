@@ -111,14 +111,14 @@ Kenneth
 - **Send:** Tue 2026-11-17 via LinkedIn, reply in thread
 - **Call proposed:** Mon 2026-11-23 4:00 pm ET
 - **Check before sending:** This is your third message in a row in the thread: if silent by 2026-12-08, park until January 2027 (file rule). Sarah Hart sits in the same JPM group and is an HSF alum too: do not mention either to the other.
-- 344 characters, slop 0.0 (clean), send_day lint PASS
+- 344 characters, slop 0.0 (clean), send_day lint PASS. **Revised 2026-11-14 (extro-daily):** report-back line restored (co-VP); re-gated in connect/drafts/2026-11-14.md
 
 ```
 Hey Daniel,
 
 You offered me a Wednesday call last November and sent your number, and I never made the call. I'd like to fix that.
 
-What I'd still like to hear is how running the Hall Street Fund carried over once you got to JPMorgan. Would 15 minutes on a Monday, Wednesday or Friday work? Monday the 23rd at 4 is open on my end.
+Since then I've become co-VP of the Hall Street Fund, so what I'd most like to hear is how running it carried over into Global Finance & Business Management at JPMorgan. Would a call on a Monday, Wednesday or Friday work? Monday the 23rd at 4 is open on my end.
 
 Best,
 Kenneth
@@ -227,12 +227,12 @@ Kenneth
 - **Send:** Wed 2026-11-18 via LinkedIn, reply in thread
 - **Call proposed:** Wed 2026-11-25 4:00 pm ET
 - **Check before sending:** Phone only (he is outside the NY area). Not the same person as john-novak; the two messages share no sentence.
-- 383 characters, slop 0.0 (clean), send_day lint PASS
+- 383 characters, slop 0.0 (clean), send_day lint PASS. **Revised 2026-11-14 (extro-daily):** report-back line added (FOMC model); re-gated in connect/drafts/2026-11-14.md
 
 ```
 Hey Gregg,
 
-Back in March you said next week was fine, whatever worked, and I never set the time. You'd mentioned you mentor students, so I'm taking you up on it: where does credit data at S&P Global meet the people trading the bonds?
+Back in March you said next week was fine, whatever worked, and I never set the time. Since then I've built a public model that forecasts the Fed's next rate decision. You'd mentioned you mentor students, so I'm taking you up on it: where does credit data at S&P Global meet the people trading the bonds?
 
 Could we find 15 minutes by phone on a Monday, Wednesday or Friday? Wednesday the 25th at 4 is open for me, and I'm glad to move it.
 

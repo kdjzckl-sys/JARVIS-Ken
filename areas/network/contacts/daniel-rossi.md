@@ -72,3 +72,4 @@ In-thread LinkedIn. **Send Mon 2026-11-02.** Ask: Wed 11/4 after 2. Follow-up: N
 
 - 59 words, 317 characters. Gate `--level analyst`: MASS 31 / SIGNAL 69, SEND.
 - 2026-10-30 - Rewritten by extro (connect queue `report_back`). Nothing sent. After sending: `py -3 bin/network/mark_sent.py daniel-rossi`.
+- 2026-11-14 (extro-daily) - FOLLOWUPS.md section 6 is the ONE live text (send Tue 11-17); report-back line restored there. The 2026-10-30 section above is SUPERSEDED, do not send it. Nothing sent.

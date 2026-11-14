@@ -52,3 +52,4 @@ first_touch_mailbox: outlook
 - Call Fri 11-06 15:00 ET. Card: os/career/calls/2026-11-06-jordan-cila-call-card.md.
 - OPEN: who dials and on what number. Maggie's note names no medium. If no invite lands by Thu 11-05, Kenneth asks Maggie in the same thread.
 - After the call: same-day thank-you, then `mark_reply` is already done; log the call in Touchpoints.
+- 2026-11-14 (extro-daily) - Intro ask for jenny-xia drafted (connect/drafts/2026-11-14.md). Separate email, only after he answers the 11-12 thank-you, which is still in SHU Drafts and two days late. Nothing sent.

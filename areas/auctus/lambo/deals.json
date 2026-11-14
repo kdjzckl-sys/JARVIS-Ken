@@ -16205,7 +16205,7 @@
       "id": "jill-guzman-realty-inc",
       "title": "Jill Guzman Realty Inc.",
       "subtitle": "Jill Guzman Â· Owner / Broker of Record",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -16213,8 +16213,8 @@
       "priority": null,
       "qual": {
         "fit": 14,
-        "intent": 0,
-        "score": 14,
+        "intent": 4,
+        "score": 18,
         "band": "cold",
         "checklist": {
           "budget": false,
@@ -16230,9 +16230,9 @@
         "phone": "(908) 353-6611",
         "linkedin": "linkedin.com/in/jill-guzman-007b67175"
       },
-      "notes": "4 Â· Signal: name-only (no signal) - 30-yr Union County independent (multifamily-heavy Elizabeth (rent-control municipality); rent-control segment tailwind) Â· BMW fit 0 / signal 5 / reach 2 Â· Elizabeth, NJ",
+      "notes": "4 Â· Signal: name-only (no signal) - 30-yr Union County independent (multifamily-heavy Elizabeth (rent-control municipality); rent-control segment tailwind) Â· BMW fit 0 / signal 5 / reach 2 Â· Elizabeth, NJ\n\n11/14: Not interested",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-11-14"
     },
     {
       "id": "wright-bros-real-estate-inc",

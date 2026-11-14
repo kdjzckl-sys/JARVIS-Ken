@@ -46,7 +46,7 @@ Senior seat, real desk-specific hook (not a generic title), already connected, n
 ## Draft (first touch)
 **Channel:** LinkedIn DM (1st-degree, never messaged). Leads with his seat, not with Kenneth's model -- per the standing actionability-gate convention (joe-meyers.md rewrite: lead with the recipient's seat, mention Kenneth's work briefly and non-centrally, never a decaying numeric claim). 324 characters / 53 words (machine-counted, Python `len()`/`split()`).
 
-> Derek, we connected back in January but I never followed up. I'm a Seton Hall sophomore in Math Finance, building an FOMC reaction-function model (ordered logit, walk-forward across 36 years) on the side. What's it actually like running macro credit alongside systematic trading, do the two desks talk? Open to a short call.
+> Hey Derek, we connected back in January but I never followed up. I'm a Seton Hall sophomore in Math Finance, building an FOMC reaction-function model (ordered logit, walk-forward across 36 years) on the side. What's it actually like running macro credit alongside systematic trading, do the two desks talk? Open to a short call.
 
 **Send:** Mon 2026-11-23 (next_touch sweep across contacts/*.md: 11-23 carries 3 existing touches, none the same firm/desk -- no collision, no lookalike per les-00076). **Pre-send:** NONE -- the model description is a stable methodological fact (ordered logit, 36-year walk-forward), not a decaying output number, so nothing needs re-running before send. **Follow-up trigger:** silent 7 business days = one in-thread note with new information, then stop (no earlier than 2027-02-01, re-open only on a new BofA macro/systematic hire or desk news).
 

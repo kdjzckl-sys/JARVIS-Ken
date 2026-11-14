@@ -12,7 +12,7 @@ sourced: 2026-09-08
 first_touch: ""
 planned_first_touch: 2026-10-22
 last_touch: ""
-next_touch: 2026-10-22
+next_touch: 2026-11-17
 priority: high
 pirate_overlap: false
 email: ""
@@ -259,3 +259,12 @@ Hey Aidan, I'm Kenneth, a Seton Hall sophomore in Math Finance and co-VP of the 
 ```
 
 *Length (len()):* 280 characters, 55 words.
+
+## 2026-11-14 - open_draft review (extro-daily). LIVE. Supersedes the 2026-10-30 text.
+
+Same note with the dated call days removed, so it cannot go stale again. Send Tue 2026-11-17. All three before-sending checks still apply.
+
+```
+Hey Aidan, I'm Kenneth, a Seton Hall sophomore in Math Finance and co-VP of the Hall Street Fund. At the April 2025 Buccino panel you were asked how students get a foot in the door. Two years into Goldman, would your answer change? Could I hear it by phone one Tuesday or Thursday?
+```
+

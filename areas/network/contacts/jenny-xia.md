@@ -62,3 +62,4 @@ The connect queue asked for `ask_for_intro` via jordan-cila. **Held:** Kenneth a
 
 - 46 words, 241 characters. Gate `--level analyst`: MASS 35 / SIGNAL 61, SEND.
 - 2026-10-30 - Drafted by extro. Nothing sent.
+- 2026-11-14 (extro-daily) - Recommendation: SKIP the 11-16 cold follow-up; route through Jordan Cila instead (named double-opt-in intro ask drafted in connect/drafts/2026-11-14.md section jenny-xia, sent only after Jordan answers the 11-12 thank-you, and only after Kenneth confirms on her LinkedIn that she is on rates at Citadel Securities). Kenneth decides. Nothing sent.

@@ -11,7 +11,7 @@ status: warm-dormant
 sourced: 2026-10-13
 first_touch: 2026-02-26
 last_touch: 2026-03-04
-next_touch: 2026-10-19
+next_touch: 2026-11-16
 priority: medium
 pirate_overlap: false
 email: ""
@@ -65,3 +65,7 @@ Dropped from the 10-13 text: "after four decades in consulting and search". That
 - 2026-10-13 | extro gone-quiet ledger: file created, report-back drafted for 10-23.
 - 2026-10-13 (retry) | draft rewritten to offer concrete slots instead of asking him to pick a time; superseded text kept in the brief.
 - 2026-10-19 | extro (CMO seat, Auctus power hour): the only CRM contact who qualified for the network-25 booking ask. Free-call draft offers Fri 10/23 12:00 or Sat 10/24 11:00, and the 10-13 draft is superseded. `crm: auctus` added. Nothing sent.
+
+## Draft (current, 2026-11-14, extro-daily). LIVE. Supersedes the 2026-10-19 draft (its 10/23 and 10/24 slots are dead).
+
+LinkedIn, existing thread. Send Mon 2026-11-16. Text in connect/drafts/2026-11-14.md section frank-hreshko. Slots Thu 11/19 1:00 or Tue 11/24 1:00 ET. Follow-up: silent 10 business days = one line with something new, then stop until 2027-02. Nothing sent.
