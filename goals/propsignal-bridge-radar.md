@@ -1558,6 +1558,29 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       commit + one script run, and this thread's own handoff pulse is flagging DANGER of being killed -- this
       box needs real headroom freed, or the handoff lifeboat armed (`py -3 os/forge/keeper/handoff.py arm self`),
       before this item can close.
+      **HELD 2026-11-15 (stark, next pass):** lessons ledgers checked first -- `bin/loops/lessons/propsignal-bridge-radar.md`
+      and `stark-content.md` both still absent (confirmed via `Read`, file-not-found both), nothing to apply.
+      Standing pre-flight before the planned commit + live run: direct `py -3 -I bin/agents/ram-floor.py --check`
+      reported 1369 MB free against the 1500 MB floor -- BELOW (this session's own handoff pulse separately
+      flagged 2004 MB free, floor 1500, commit 92%, battery 80% -- the direct check again came back worse than
+      the pulse, consistent with this item's recurring pattern). Confirmed worktree unchanged via `git status
+      --short` in `C:\Users\lionelke\Downloads\propsignal-worktree-bridge`: exactly the same two untracked,
+      already self-test- and pytest-verified files from every prior pass (`scripts/build_coverage_report.py`,
+      `scripts/test_build_coverage_report.py`), still on `feat/bridge-radar`; main checkout at `Prop-Signal-AI`
+      confirmed still on `goal/2026-10-28-masterpiece` via `git branch --show-current`. Same established
+      discipline applied again (every prior below-floor reading has held, regardless of how light the pending
+      step looked): held rather than committing or starting the live ACRIS/HPD network run, and did not start
+      any subagent this pass per this session's own low-memory guidance. Did not touch any file under the
+      worktree. **Item stays unchecked.** This is now ten consecutive RAM-blocked passes on the same two
+      pending files. Not re-running on a timer; only on a signal that RAM has actually recovered above 1500 MB
+      -- then: commit the two pending files, run `python -m scripts.build_coverage_report --month <a real
+      recent month>` for real, confirm `docs/goal-2026-10-28/BRIDGE-RADAR.md` is written with counts only, and
+      only then check this item off. Kenneth: ten holds in a row on RAM alone now for the same two-file commit
+      + one script run -- this is the single largest stall in this goal's history; the box needs real headroom
+      freed, or the handoff lifeboat armed (`py -3 os/forge/keeper/handoff.py arm self`), before this item can
+      close. Given the pattern (direct checks consistently coming in 300-600 MB worse than the pulse reading),
+      it may be worth checking what else on this box is consuming RAM between the pulse and the direct check,
+      not just waiting for a lower-pressure moment.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
       any row from it goes to a hand-off.
 
