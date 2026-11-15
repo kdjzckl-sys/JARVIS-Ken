@@ -55,6 +55,7 @@ The full skill lifecycle (three complementary layers):
 | Create/Refine/Select (flow-based) | R²Flow ([[flow-based-agent-training]]) | Training-time |
 | Revise artifacts | SkillRevise (this concept) | Post-hoc |
 | Route at inference | Gavel ([[frozen-llm-skill-routing]]) | Inference-time |
+| Graph repair + rollback | GraphSkillAA ([[2026-11-14-graphskillaa-attribution-guided-skill-graph-updating-with-ta]]) | Post-hoc |
 | Fleet governance | Library Drift ([[library-drift-governance]]) | Ongoing |
 
 SkillMaster source: [[2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]]. R²Flow source: [[2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol]].
