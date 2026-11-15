@@ -116,7 +116,10 @@ _CLAUDE_ONLY_AGENTS = frozenset(
      "aston", "bmw", "bolt", "bugatti", "extro", "ferrari", "ford", "kenny", "lambo",
      "mercedes", "nissan", "structuro", "ultron", "vision",
      # New agents 2026-11-15 (no Hermes profiles): forge fan-out leaves + coursework.
-     "scout", "worker", "checker", "dean"}
+     "scout", "worker", "checker", "dean",
+     # Pre-existing drift found 2026-11-15 by test_agent_roster_consistency: shipped as agent
+     # defs with no Hermes profile and on neither list, so a bus dispatch died "Unknown agent".
+     "gordon", "eng-seat"}
 )
 
 # Per-agent tool grants for the claude engine. Default is read-only — pure
@@ -332,7 +335,7 @@ def claude_timeout_for(codename: str) -> int:
 def _bus_concurrency() -> int:
     """Concurrent claude -p sessions the bus allows: tiers.json fanout.bus_claude_concurrency,
     clamped to 1..4, default 1. Read once at daemon start. The way to run MANY agents is
-    in-process fan-out (one session, N subagents via the Agent tool, near-zero extra RAM),
+    in-process fan-out (one session, N subagents via the Agent tool, gated by the ram-floor.py hook),
     not more processes."""
     try:
         p = Path(__file__).resolve().parents[2] / "bin" / "agents" / "tiers.json"

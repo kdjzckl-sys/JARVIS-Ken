@@ -1,0 +1,33 @@
+{
+  "_generated": "bin/agents/homes.py from bin/agents/tiers.json -- do not hand-edit",
+  "agent": "clipper",
+  "os": "kernel",
+  "owner": "KERNEL",
+  "tier": "produce",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "why": "ingest/skip calls on clippings",
+  "home": "os/kernel/agents/clipper",
+  "memory": "os/kernel/agents/clipper/MEMORY.md",
+  "definition": ".claude/agents/clipper.md",
+  "fanout": true,
+  "spawn_targets": [
+    "scout",
+    "worker",
+    "checker",
+    "chairman",
+    "nissan",
+    "inbox-processor",
+    "hermes-mail"
+  ],
+  "connector_groups": [
+    "vault"
+  ],
+  "connector_tools": [
+    "mcp__jarvis__get_area_state",
+    "mcp__jarvis__list_briefs",
+    "mcp__jarvis__read_compass",
+    "mcp__jarvis__read_vault_file",
+    "mcp__jarvis__search_vault"
+  ]
+}

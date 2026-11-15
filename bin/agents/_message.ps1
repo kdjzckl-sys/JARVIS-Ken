@@ -53,7 +53,9 @@ $script:_ClaudeOnlyAgents = @(
     # plus the new forge leaves and dean. MUST stay in sync with _CLAUDE_ONLY_AGENTS in subagent_client.py.
     "aston", "bmw", "bolt", "bugatti", "extro", "ferrari", "ford", "kenny", "lambo",
     "mercedes", "nissan", "structuro", "ultron", "vision",
-    "scout", "worker", "checker", "dean"
+    "scout", "worker", "checker", "dean",
+    # Pre-existing drift found 2026-11-15 (gordon, eng-seat were on neither list).
+    "gordon", "eng-seat"
 )
 
 function _Get-MsgId {

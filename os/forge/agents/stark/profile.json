@@ -1,0 +1,50 @@
+{
+  "_generated": "bin/agents/homes.py from bin/agents/tiers.json -- do not hand-edit",
+  "agent": "stark",
+  "os": "forge",
+  "owner": "ANVIL",
+  "tier": "build",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "why": "the builder: ships production code end to end",
+  "home": "os/forge/agents/stark",
+  "memory": "os/forge/agents/stark/MEMORY.md",
+  "definition": ".claude/agents/stark.md",
+  "fanout": true,
+  "spawn_targets": [
+    "scout",
+    "worker",
+    "checker",
+    "ultron",
+    "vision",
+    "pitch-seat",
+    "eng-seat"
+  ],
+  "connector_groups": [
+    "vault",
+    "supabase_read",
+    "neon_read",
+    "vercel_read"
+  ],
+  "connector_tools": [
+    "mcp__claude_ai_Supabase__get_advisors",
+    "mcp__claude_ai_Supabase__get_logs",
+    "mcp__claude_ai_Supabase__list_migrations",
+    "mcp__claude_ai_Supabase__list_tables",
+    "mcp__claude_ai_Supabase__search_docs",
+    "mcp__jarvis__get_area_state",
+    "mcp__jarvis__list_briefs",
+    "mcp__jarvis__read_compass",
+    "mcp__jarvis__read_vault_file",
+    "mcp__jarvis__search_vault",
+    "mcp__neon__describe_table_schema",
+    "mcp__neon__explain_sql_statement",
+    "mcp__neon__get_database_tables",
+    "mcp__neon__list_slow_queries",
+    "mcp__neon__search_docs",
+    "mcp__vercel__vercel_deployment_logs",
+    "mcp__vercel__vercel_get_deployment",
+    "mcp__vercel__vercel_list_deployments",
+    "mcp__vercel__vercel_runtime_logs"
+  ]
+}

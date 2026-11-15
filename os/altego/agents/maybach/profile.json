@@ -1,0 +1,33 @@
+{
+  "_generated": "bin/agents/homes.py from bin/agents/tiers.json -- do not hand-edit",
+  "agent": "maybach",
+  "os": "altego",
+  "owner": "PRISM",
+  "tier": "think",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "why": "chief of staff: synthesis + QA over the Alt. Ego workers",
+  "home": "os/altego/agents/maybach",
+  "memory": "os/altego/agents/maybach/MEMORY.md",
+  "definition": ".claude/agents/maybach.md",
+  "fanout": true,
+  "spawn_targets": [
+    "scout",
+    "worker",
+    "checker",
+    "bugatti",
+    "ferrari",
+    "midas",
+    "pagani"
+  ],
+  "connector_groups": [
+    "vault"
+  ],
+  "connector_tools": [
+    "mcp__jarvis__get_area_state",
+    "mcp__jarvis__list_briefs",
+    "mcp__jarvis__read_compass",
+    "mcp__jarvis__read_vault_file",
+    "mcp__jarvis__search_vault"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "_generated": "bin/agents/homes.py from bin/agents/tiers.json -- do not hand-edit",
+  "agent": "gordon",
+  "os": "career",
+  "owner": "OUTCRY",
+  "tier": "think",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "why": "model files that must tie; independent recompute",
+  "home": "os/career/agents/gordon",
+  "memory": "os/career/agents/gordon/MEMORY.md",
+  "definition": ".claude/agents/gordon.md",
+  "fanout": true,
+  "spawn_targets": [
+    "scout",
+    "worker",
+    "checker",
+    "hunter",
+    "extro",
+    "pirate",
+    "belfort",
+    "kenny",
+    "dean"
+  ],
+  "connector_groups": [
+    "vault"
+  ],
+  "connector_tools": [
+    "mcp__jarvis__get_area_state",
+    "mcp__jarvis__list_briefs",
+    "mcp__jarvis__read_compass",
+    "mcp__jarvis__read_vault_file",
+    "mcp__jarvis__search_vault"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "_generated": "bin/agents/homes.py from bin/agents/tiers.json -- do not hand-edit",
+  "agent": "dean",
+  "os": "career",
+  "owner": "OUTCRY",
+  "tier": "produce",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "why": "coursework in Kenneth's class voice",
+  "home": "os/career/agents/dean",
+  "memory": "os/career/agents/dean/MEMORY.md",
+  "definition": ".claude/agents/dean.md",
+  "fanout": true,
+  "spawn_targets": [
+    "scout",
+    "worker",
+    "checker",
+    "hunter",
+    "extro",
+    "pirate",
+    "belfort",
+    "kenny",
+    "gordon"
+  ],
+  "connector_groups": [
+    "vault"
+  ],
+  "connector_tools": [
+    "mcp__jarvis__get_area_state",
+    "mcp__jarvis__list_briefs",
+    "mcp__jarvis__read_compass",
+    "mcp__jarvis__read_vault_file",
+    "mcp__jarvis__search_vault"
+  ]
+}

@@ -16,7 +16,7 @@
     "in_process": {
       "how": "Agent tool. Works only when the agent runs as the MAIN THREAD (claude -p --agent / claude --agent / spawn.py), never when it was itself invoked as a subagent: Claude Code subagents cannot spawn subagents.",
       "max_parallel_per_wave": 8,
-      "ram": "near zero: subagents share the parent's process",
+      "ram": "far cheaper than a process, not free: on 10-27 a 223-agent workflow launched at ~1 GB free and the low-memory reaper killed 4 seats. bin/agents/ram-floor.py (PreToolUse hook on Agent|Task|Workflow) gates every launch at the floor in ram-floor.json; waves of <= max_parallel_per_wave keep a fan-out under it.",
       "spawn_targets": "own OS roster + the forge leaves (scout, worker, checker). Work owned by another OS is ROUTED (bin/agents/route.py), never spawned."
     },
     "out_of_process": {

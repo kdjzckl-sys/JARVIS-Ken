@@ -1,0 +1,25 @@
+{
+  "_generated": "bin/agents/homes.py from bin/agents/tiers.json -- do not hand-edit",
+  "agent": "inbox-processor",
+  "os": "kernel",
+  "owner": "KERNEL",
+  "tier": "fast",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "why": "classify + route inbox.md",
+  "home": "os/kernel/agents/inbox-processor",
+  "memory": "os/kernel/agents/inbox-processor/MEMORY.md",
+  "definition": ".claude/agents/inbox-processor.md",
+  "fanout": false,
+  "spawn_targets": [],
+  "connector_groups": [
+    "vault"
+  ],
+  "connector_tools": [
+    "mcp__jarvis__get_area_state",
+    "mcp__jarvis__list_briefs",
+    "mcp__jarvis__read_compass",
+    "mcp__jarvis__read_vault_file",
+    "mcp__jarvis__search_vault"
+  ]
+}

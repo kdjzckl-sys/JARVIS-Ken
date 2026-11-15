@@ -1,0 +1,35 @@
+{
+  "_generated": "bin/agents/homes.py from bin/agents/tiers.json -- do not hand-edit",
+  "agent": "extro",
+  "os": "career",
+  "owner": "OUTCRY",
+  "tier": "produce",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "why": "1:1 relationship drafts",
+  "home": "os/career/agents/extro",
+  "memory": "os/career/agents/extro/MEMORY.md",
+  "definition": ".claude/agents/extro.md",
+  "fanout": true,
+  "spawn_targets": [
+    "scout",
+    "worker",
+    "checker",
+    "hunter",
+    "pirate",
+    "belfort",
+    "kenny",
+    "gordon",
+    "dean"
+  ],
+  "connector_groups": [
+    "vault"
+  ],
+  "connector_tools": [
+    "mcp__jarvis__get_area_state",
+    "mcp__jarvis__list_briefs",
+    "mcp__jarvis__read_compass",
+    "mcp__jarvis__read_vault_file",
+    "mcp__jarvis__search_vault"
+  ]
+}

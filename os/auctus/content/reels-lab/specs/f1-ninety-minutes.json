@@ -30,7 +30,7 @@
       ]
     },
     {
-      "vo": "They do the job. I time every step.",
+      "vo": "They do the job while I time every single step.",
       "shots": [
         {"use": "sit", "cut": "hard", "do": [
           {"drag": {"sel": "#t"}, "value": 90, "at": "I time", "dur": 1.8}

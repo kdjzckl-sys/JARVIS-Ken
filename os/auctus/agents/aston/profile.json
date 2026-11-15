@@ -1,0 +1,43 @@
+{
+  "_generated": "bin/agents/homes.py from bin/agents/tiers.json -- do not hand-edit",
+  "agent": "aston",
+  "os": "auctus",
+  "owner": "TORQUE",
+  "tier": "produce",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "why": "content + consultant-mode research",
+  "home": "os/auctus/agents/aston",
+  "memory": "os/auctus/agents/aston/MEMORY.md",
+  "definition": ".claude/agents/aston.md",
+  "fanout": true,
+  "spawn_targets": [
+    "scout",
+    "worker",
+    "checker",
+    "rolls",
+    "mercedes",
+    "bmw",
+    "bosch",
+    "dyno",
+    "cruise",
+    "apex",
+    "paddock",
+    "spark",
+    "lambo",
+    "spotter",
+    "maverick"
+  ],
+  "connector_groups": [
+    "vault",
+    "canva"
+  ],
+  "connector_tools": [
+    "mcp__claude_ai_Canva__*",
+    "mcp__jarvis__get_area_state",
+    "mcp__jarvis__list_briefs",
+    "mcp__jarvis__read_compass",
+    "mcp__jarvis__read_vault_file",
+    "mcp__jarvis__search_vault"
+  ]
+}
