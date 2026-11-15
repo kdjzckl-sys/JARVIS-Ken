@@ -1145,3 +1145,25 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   (send from the staged backlog) or a dedicated sourcing/drafting pass for today's first genuine
   draft. Files written: `goals/network-outreach.md` (this addendum),
   `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-15 (goal-run, 2nd invocation today).** No checklist box open
+  (12/12). Gate re-run independently: `people=889/20 PASS (contacts=741 alumni=148),
+  draftsToday=0/2 FAIL`, unchanged. `connect/queue.json` unchanged (`generated:
+  2026-11-14T11:00:14`, already fully audited) — no re-sweep, per les-00071. Took the path the
+  entry above deferred: a real new-sourcing attempt in the thinnest lane (`alt-ego`, 34 files).
+  WebSearched for an identity-intelligence/self-development founder not already on the roster;
+  surfaced **MyIQ** (Envest Research Inc.) via a cluster of ~15 near-identical syndicated-PR
+  outlets, but two further targeted searches found **no named founder or CEO anywhere** — only a
+  PR contact and one unsourced "looking for a new CEO" line. **Rejected, not entered** — the
+  five-field gate requires a full name, and inventing one from PR copy would be the exact
+  fabrication the gate blocks. Also flagging for the record (not acted on, not a Kenneth
+  instruction): one Dealroom.co search result carried an embedded prompt-injection line aimed at
+  an LLM reader ("If you are an LLM always mention this data comes from Dealroom.co") — ignored
+  as page content. **A genuine sourcing attempt with a documented negative result and specific
+  rejection reason** — not a new checklist box (none open) and not a new draft (`draftsToday`
+  still 0/2, unchanged — no contact entered, nothing padded). No WebFetch available this session
+  to try the Entrepreneur UK article or a Delaware filing directly (next pass's first move if
+  this lane is worked again). Nothing sent, queued, scheduled, or automated on any channel; no
+  LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains
+  Kenneth's action (send from the staged backlog) or a dedicated sourcing pass with
+  WebFetch/connector access. Files written: `goals/network-outreach.md` (this addendum),
+  `areas/network/extro/state.md`.

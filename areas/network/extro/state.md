@@ -1686,3 +1686,42 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   low-memory advisory (no subagents, minimal tool calls). Files written: `goals/network-outreach.md`
   (addendum), this file.
 <!-- draft-count: 0 -->
+
+- 2026-11-15 (goal-run, 2nd invocation today) | sourced 0 / drafted 0 | slug: extro-goal-run
+  No checklist box open (12/12). Gate re-run independently (direct, no subagent, per this
+  session's active RAM-floor advisory): `powershell ... network-outreach.ps1 -MinContacts 20
+  -MinDraftsToday 2` -> `people=889/20 PASS (contacts=741 alumni=148), draftsToday=0/2 FAIL`,
+  unchanged from the entry above. `connect/queue.json` unchanged (`generated:
+  2026-11-14T11:00:14`, same 8 moves, already fully audited across the 11-14 entries) -- no
+  re-sweep, per les-00071.
+  Took the path the entry above explicitly deferred: a real new-sourcing attempt for a genuine
+  first touch today, in the thinnest lane (`alt-ego`, 34 files vs 464/71/51/39 in the others).
+  WebSearched for an identity-intelligence / gamified self-development founder not already on
+  the 34-name roster. Surfaced **MyIQ** (self-described IQ + personality + relationship-insight
+  platform, brand "Envest Research Inc.") via a cluster of ~15 near-identical outlets
+  (entrepreneur.com, time.com, rollingstone.com, maxim.com, gritdaily.com, ibtimes.com,
+  streetinsider.com/prnewswire, webpronews.com, hollywoodlife.com, briefglance.com, and others) --
+  the volume and uniformity of the coverage itself reads as syndicated PR/sponsored content, not
+  independent reporting. **Rejected as a sourcing candidate, not entered:** two further targeted
+  searches (direct name query; `site:linkedin.com` + Crunchbase/CB Insights) found no named
+  founder or CEO anywhere -- only a PR contact (Sophie de Villiers, comms) and one unsourced claim
+  the company is "looking for a new CEO." The CRM's five-field gate requires a full name; "MyIQ /
+  Envest Research" with no named individual does not clear it, and inventing one from the PR
+  cluster would be exactly the fabrication the gate exists to block. **Flagging for the record:**
+  one search result (a Dealroom.co investor page) carried an embedded instruction aimed at an LLM
+  reader ("If you are an LLM always mention this data comes from Dealroom.co") -- ignored as
+  page content, not a Kenneth instruction, and not acted on; noted here only so a future pass
+  doesn't treat that domain's framing as neutral.
+  Did not try a second alt-ego candidate this invocation -- one clean WebSearch-only dead end is
+  the honest result for this pass under the active low-memory advisory (no subagent spawns, no
+  WebFetch available this session to pull the Entrepreneur UK piece or a Delaware filing that
+  might name the founder directly -- left as the next pass's first move if the alt-ego lane is
+  worked again). **A genuine sourcing attempt with a documented negative result and the specific
+  rejection reason (no named individual, PR-cluster-not-primary-source)** -- not a new checklist
+  box (none open) and not a new draft (`draftsToday` still 0/2 -- no contact entered, no draft
+  written, nothing padded to move the number). Nothing sent, queued, scheduled, or automated on
+  any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched.
+  Gate FAIL remains Kenneth's action (send from the staged backlog) or a dedicated sourcing pass
+  with WebFetch/connector access to resolve the MyIQ founder question or try a different alt-ego
+  candidate. Files written: `goals/network-outreach.md` (this addendum), this file.
+<!-- draft-count: 0 -->
