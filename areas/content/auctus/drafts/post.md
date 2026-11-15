@@ -1,53 +1,61 @@
 # Auctus post draft
 
 **Platform:** LinkedIn
-**Date:** 2026-11-13
-**CTA keyword:** DISPOSABLE
+**Date:** 2026-11-15
+**CTA keyword:** SERVICE
 
 ---
 
-A $50,000 consumer judgment against your warehouse lead reaches 25% of her paycheck and not a dollar more. A $400 support order against the person beside her reaches 65% of his.
+An employee who never works a single 30-hour week can be a full-time employee you owe coverage to for the month. A 31-hour-a-week employee can finish the same month not full-time at all. Neither answer is in your timekeeping system.
 
-15 U.S.C. 1673. The size of the debt is not the variable.
+26 CFR 54.4980H-1(a)(21) and (a)(24). The hours your payroll system counts and the hours the rule counts are two different objects.
 
-Start with which way the rule points. The cap is not on the debt. It is on the week's paycheck, and it is a lesser-of test - two numbers, take the smaller. 1673(a): "the maximum part of the aggregate disposable earnings of an individual for any workweek which is subjected to garnishment may not exceed (1) 25 per centum of his disposable earnings for that week, or (2) the amount by which his disposable earnings for that week exceed thirty times the Federal minimum hourly wage prescribed by section 206(a)(1) of title 29 in effect at the time the earnings are payable, whichever is less."
+Start with which way the rule points. The famous number is 30 hours a week. The rule does not measure weeks. 54.4980H-1(a)(21): "Full-time employee means, with respect to a calendar month, an employee who is employed on average at least 30 hours of service per week with an employer," and the same paragraph fixes the unit of measurement: "130 hours of service in a calendar month is treated as the monthly equivalent of at least 30 hours of service per week."
 
-The famous number is 25%. The second clause is the one that decides most low-wage weeks, and it runs the other direction. The minimum wage in 206(a)(1)(C) is "$7.25 an hour", so thirty times it is $217.50 a week.
+A month is not four weeks. Take an employee at 31 hours a week across four weekly pay periods in one calendar month. That is 124 hours. Under 130. A system holding the 30-hour rule flags her as full-time for that month and the regulation does not, because the test is 130 hours in the month and not 30 hours in any week of it.
 
-Take a week with $260 of disposable earnings. Clause (1) gives $65. Clause (2) gives $260 minus $217.50, or $42.50. Whichever is less. The answer is $42.50, and a system holding the 25% rule withheld $22.50 too much. Drop the same week to $217.50 and clause (2) produces $0 - against a $50,000 judgment, zero is the correct withholding, because the rule measures the paycheck and not the claim.
+Now run one fact pattern through the definition twice, changing only the thing the rule actually measures.
 
-Now run one fact pattern through the definition twice.
+Same employee. Same calendar month, four weekly pay periods. Hours at the clock: 29 a week, 116 for the month, in both rounds. One employer, one schedule, no overtime.
 
-$1,000 of gross earnings for the week. One garnishment order. Hold the amounts required by law to be withheld at $200 in both rounds, so the only thing moving is the kind of deduction.
+Round one: she is paid for 16 hours of jury duty and an 8-hour paid holiday. Your timekeeping report still reads 116 hours worked.
 
-Round one: she also defers $150 into the 401(k) and pays a $100 health premium. Payroll's net pay field reads $550. Twenty-five percent of that is $137.50.
+Round two: identical 116 hours worked, and the same 24 hours of absence are unpaid personal leave.
 
-Round two: identical gross, identical order, no voluntary deductions. Net pay reads $800. Twenty-five percent is $200.
+Round one is 140 hours of service and she is a full-time employee for that month. Round two is 116 and she is not. 54.4980H-1(a)(24): "Hours of service means each hour for which an employee is paid, or entitled to payment, for the performance of duties for the employer, and each hour for which an employee is paid, or entitled to payment by the employer for a period of time during which no duties are performed due to vacation, holiday, illness, incapacity (including disability), layoff, jury duty, military duty or leave of absence."
 
-Both rounds are the same under the statute, and neither equals $137.50. 1672(b): "The term 'disposable earnings' means that part of the earnings of any individual remaining after the deduction from those earnings of any amounts required by law to be withheld." A 401(k) deferral is not required by law to be withheld. Neither is a health premium. Disposable earnings are $800 in round one and $800 in round two. Clause (1) gives $200; clause (2) gives $582.50; the lesser is $200.
+The hours worked are identical. What the employer paid for is the rule.
 
-Same gross. Same order. Same week. The deduction's legal status is the rule.
+Round one clears 130 by 10 hours. Round two misses it by 14. The 24 hours that decide it sit in an absence-management module, not in the hours-worked field the coverage logic reads.
 
-Round one under-withheld by $62.50. A system that garnishes off gross instead makes the mirror error and withholds $250, over the cap - and 1673(c) is the sentence that keeps the order from curing it: "No court of the United States or any State, and no State (or officer or agency thereof), may make, execute, or enforce any order or process in violation of this section."
+The regulation also carries its own self-exclusion, which is what keeps a blunt hours report from over-flagging. The same definition in (a)(24) excludes hours of service as a bona fide volunteer, hours in a Federal Work-Study Program position, and hours of service to the extent the compensation is income from sources outside the United States. Those hours are paid and they are not hours of service here. A check that counts every paid hour is wrong in the other direction.
 
-Your payroll system garnishes off net pay. The statute garnishes off a number your payroll system does not compute.
+Next, whether the rule reaches you at all, because that threshold runs on a different arithmetic than the one it gates.
 
-Next, the rule's own self-exclusion, because a single 25% rule is the wrong instrument more often than it is the right one. 1673(a) opens "Except as provided in subsection (b) and in section 1675 of this title". Then 1673(b)(1) says the restrictions of subsection (a) "do not apply in the case of" (A) "any order for the support of any person issued by a court of competent jurisdiction or in accordance with an administrative procedure, which is established by State law, which affords substantial due process, and which is subject to judicial review", (B) "any order of any court of the United States having jurisdiction over cases under chapter 13 of title 11", and (C) "any debt due for any State or Federal tax."
+4980H(c)(2)(A) defines an applicable large employer as "an employer who employed an average of at least 50 full-time employees on business days during the preceding calendar year." The part most headcounts miss is the next subparagraph. 4980H(c)(2)(E) says that solely for the threshold, an employer counts, in addition to its full-time employees, "a number of full-time employees determined by dividing the aggregate number of hours of service of employees who are not full-time employees for the month by 120," and 54.4980H-2(b)(3) caps each one of them at "not more than 120 hours of service for any employee" in that aggregate.
 
-Support orders get their own ceiling in (b)(2): "50 per centum of such individual's disposable earnings for that week" where the employee supports another spouse or dependent child, "60 per centum" where he does not - and then the window that moves both: "the 50 per centum specified in clause (A) shall be deemed to be 55 per centum and the 60 per centum specified in clause (B) shall be deemed to be 65 per centum, if and to the extent that such earnings are subject to garnishment to enforce a support order with respect to a period which is prior to the twelve-week period which ends with the beginning of such workweek." That twelve-week line is the whole hook. The $400 order takes 65% because of arrears older than twelve weeks, not because of its size.
+Illustrative, so the arithmetic is checkable: 44 full-time employees and 26 part-timers at 128 hours each. Not one of those 26 is a full-time employee, because 128 is under 130. Each is capped at 120 in the aggregate, so they contribute 3,120 divided by 120, which is 26. The count for the threshold is 70.
 
-The usual workaround is to make the employee the problem and let them go. 1674(a) removes it in one sentence: "No employer may discharge any employee by reason of the fact that his earnings have been subjected to garnishment for any one indebtedness." Read the last three words. The sentence protects one indebtedness, not the employee - federal protection under this section does not reach the second creditor. Most people have it filed as a flat prohibition, and it is not one. 1674(b) prices the first: "Whoever willfully violates subsection (a) of this section shall be fined not more than $1,000, or imprisoned not more than one year, or both." Federal law stops there; whatever your state adds sits on top of this, not inside it.
+An employee at 128 hours is not a full-time employee under (a)(21) and counts as a whole full-time employee under (c)(2)(E). Both sentences are in the same statute, and a headcount report cannot be right about both.
 
-Illustrative, not a client result: the check Auctus builds reads the active orders against the payroll register, rebuilds disposable earnings from gross minus only the withholding the law requires per 1672(b), runs the lesser-of test in 1673(a) against the $217.50 floor every week rather than once at setup, and switches instrument when the order is one 1673(b)(1) names.
+Then the case where the same rule produces zero. 4980H(c)(2)(B) takes the employer out entirely where "the employer's workforce exceeds 50 full-time employees for 120 days or fewer during the preceding calendar year" and "the employees in excess of 50 employed during such 120-day period were seasonal workers." Illustrative: 42 year-round employees plus 30 seasonal workers for 118 days peaks the workforce at 72, and the employer is not an applicable large employer. The assessable payment for that year is zero no matter how many months coverage was never offered. Run the same 30 seasonal workers 121 days and the exception is gone. The headcount is identical. The spacing is the rule.
 
-It also stays quiet where the regulation says nothing is owed. A week where disposable earnings land at or below $217.50 produces no garnishable amount under clause (2) however large the judgment, so that week never reaches the list. A state tax levy never reaches it either, because 1673(b)(1)(C) takes that debt out of this cap entirely - flagging it against the 25% rule would be the error, not the catch.
+That is also where the exposure stops being abstract. 4980H(a) is not priced on the people who went to the exchange. It triggers when at least one full-time employee "has been certified to the employer as having received an applicable premium tax credit or cost-sharing reduction," and then 4980H(c)(2)(D)(i) says the number of full-time employees "shall be reduced by 30" and the payment is computed on the rest.
 
-Two things a garnishment setup tuned to the active hourly payroll drops.
+Illustrative, on the statutory base amounts in 4980H(c)(1) and 4980H(b)(1) before the annual indexing the IRS publishes, which is what a real calculation has to use: at 70 full-time employees, the subsection (a) payment runs on 70 minus 30, so 40 employees at the $2,000 statutory figure is $80,000 for a full year, assessed at one twelfth a month. Three employees on subsidies at the $3,000 statutory figure under subsection (b) is $9,000. The intuition that the cost scales with the number of people who went to the exchange is off by a factor of about nine in that direction, and one certification is what opens it.
 
-First, the register it never opens. 1672(a): "The term 'earnings' means compensation paid or payable for personal services, whether denominated as wages, salary, commission, bonus, or otherwise, and includes periodic payments pursuant to a pension or retirement program." A retiree's periodic pension payment is earnings under this subchapter. The garnishment configuration lives in the active-employee payroll cycle, and the pension register is a different file on a different calendar.
+One more sentence most systems have filed wrong. Full-time status for a measurement period locks into the stability period that follows it under 54.4980H-3. Cutting an employee's hours in March does not change what is owed for the stability period already determined. The lever your operators reach for first moves a number that has already been measured.
 
-Second, the same sentence catches the commission and bonus runs - "whether denominated as wages, salary, commission, bonus, or otherwise" - which is usually a separate off-cycle payroll that was set up to pay a figure, not to apply a withholding order against it.
+Illustrative, not a client result: the check Auctus builds reads hours of service rather than hours worked, pulling paid leave, holiday, jury and military duty out of the absence system and adding them to the clock hours, tests each employee against 130 per calendar month instead of 30 per week, runs the (c)(2)(E) aggregate with the 120-hour cap every month rather than once at setup, and separates the threshold count from the coverage-owed count because the statute does.
 
-Illustrative arithmetic off that same method, not a client figure: 40 people carrying active orders at the $62.50 weekly gap worked above is $2,500 a week, or $32,500 across a thirteen-week quarter, on orders your register already shows as satisfied.
+It also stays quiet where the regulation says nothing is owed. An employee landing at 128 hours of service in the month never reaches the list, because (a)(21) measures 130 and not "close to full-time." Hours logged as a bona fide volunteer or in a work-study position never reach it either, since (a)(24) excludes them by name. And an employer inside the (c)(2)(B) seasonal exception produces no flags at all, because flagging unoffered months against a threshold that does not apply would be the error, not the catch.
 
-Comment DISPOSABLE and I'll send the one-pager: the 1672(b) disposable-earnings sentence in full, the 1673(a) lesser-of text with both clauses and the "whichever is less" phrase, the $1,000 gross week worked both ways at $137.50 and $200, the $260 week where $42.50 beats 25%, the 1673(b)(2) twelve-week sentence, and the 1674(a) "any one indebtedness" sentence.
+Two registers a setup tuned to the active hourly schedule never opens.
+
+First, the employees with no hours recorded. Commission-only, piece-rate and salaried exempt staff still have hours of service, and 54.4980H-3 requires the employer to credit them by a reasonable method, including a days-worked or weeks-worked equivalency. A coverage test that reads the timekeeping export sees a blank where the regulation sees 40 hours a week.
+
+Second, the paid-but-not-working hours that live outside payroll entirely. Military leave, long-term illness and layoff weeks are named in (a)(24), and they are usually administered in a benefits or leave system on a different calendar than the payroll cycle the coverage logic was wired into.
+
+Illustrative arithmetic off that same method, not a client figure: at 40 full-time employees past the reduction in 4980H(c)(2)(D)(i), the $2,000 statutory base is about $166 per employee per month, so a single month in which coverage was not offered carries roughly $6,666 before indexing, on a population your own hours report shows as part-time.
+
+Comment SERVICE and I will send the one-pager: the (a)(21) full-time-employee sentence with the 130-hour monthly-equivalent line, the (a)(24) hours-of-service sentence in full with its vacation, holiday, illness, jury-duty and military-duty list, the 116-hour month worked both ways at 140 and 116, the 31-hour week that comes to 124, the 44-plus-26 threshold count that reaches 70, the (c)(2)(B) 120-day seasonal sentence, and the (c)(2)(D)(i) "reduced by 30" sentence.
