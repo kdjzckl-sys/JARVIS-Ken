@@ -1,0 +1,64 @@
+{
+  "id": "f1-three-questions",
+  "batch": "f1",
+  "author_model": "claude-fable-5-2",
+  "pattern": "saveable-three-questions",
+  "series": "Forward deployed, part 4 of 5",
+  "audience": "The owner or operations lead at a $10M+ company who is about to sit through AI vendor demos.",
+  "hypothesis": "HYPOTHESIS, no data yet (results.csv is empty). Three questions typed live into a notes page, closed by one sourced line from MIT's 2025 study, are saved and sent to a colleague more often than any other reel in this batch, because the viewer can use them in his next vendor meeting.",
+  "metric": "saves per 1,000 reach, then shares per 1,000 reach",
+  "source_script": "Kenneth 2026-11-15: \"can you detach from the product for a sec and create reels on your own where we can gain traction because I'm essentially an FDE so I want you to think and then create the reels\"",
+  "requires": ["use", "cut", "quote"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Forward deployed · 4/5",
+  "chip": "Illustration",
+  "sessions": {
+    "notes": {
+      "src": "os/auctus/content/reels-lab/screens/fde/notes.html",
+      "allow": [],
+      "setup": []
+    }
+  },
+  "scenes": [
+    {
+      "vo": "Three questions before you buy any AI. Ask the person who does the work.",
+      "shots": [
+        {"use": "notes", "do": [
+          {"point": {"sel": "h1"}, "at": "Ask the person", "dur": 1.4, "x": 0.3, "y": 0.7}
+        ]}
+      ]
+    },
+    {
+      "vo": "One. What do you type twice? Two. Where do you wait on someone else? Three. What do you check by hand because you don't trust the system?",
+      "shots": [
+        {"use": "notes", "cut": "hard", "do": [
+          {"type": {"sel": "#q1"}, "text": "What do you type twice?", "at": "What do you type", "cps": 16},
+          {"type": {"sel": "#q2"}, "text": "Where do you wait on someone else?", "at": "Where do you", "cps": 18},
+          {"type": {"sel": "#q3"}, "text": "What do you check by hand?", "at": "What do you check", "cps": 16}
+        ]}
+      ]
+    },
+    {
+      "vo": "MIT found the buyers who got a return sourced AI from frontline managers, not central labs. Save this one.",
+      "shots": [
+        {"card": "quote", "cut": "whip", "chip": "Source on screen",
+         "quote": "Sourced AI initiatives from frontline managers, not central labs",
+         "em": "frontline managers",
+         "source": "MIT NANDA, \"The GenAI Divide: State of AI in Business 2025\", section 6.2"},
+        {"card": "end", "at": "Save this"}
+      ]
+    }
+  ],
+  "end": {"headline": "Ask the person doing the work.", "cta": "Save this", "sub": "Part 5: where AI actually pays"},
+  "caption": "Three questions to ask before you buy any AI. Ask the person who does the work, not their manager.\n\n1. What do you type twice?\n2. Where do you wait on someone else?\n3. What do you check by hand because you don't trust the system?\n\nThese are my questions, not a study. But MIT's 2025 study of enterprise AI (\"The GenAI Divide\") found that the organizations getting a return \"sourced AI initiatives from frontline managers, not central labs.\"\n\nIf you run a company past $10M and have vendor demos coming up, take these into the room first.\n\nPart 4 of 5. Save it for your next vendor call.\n\nSource: MIT NANDA, \"The GenAI Divide: State of AI in Business 2025\" (July 2025), section 6.2.",
+  "linkedin": "Three questions to ask before you buy any AI. Ask the person who does the work, not their manager.\n\n1. What do you type twice?\n2. Where do you wait on someone else?\n3. What do you check by hand because you don't trust the system?\n\nThese are my questions, not a study. But MIT's 2025 study of enterprise AI (\"The GenAI Divide\", July 2025, section 6.2) found that the organizations getting a return \"sourced AI initiatives from frontline managers, not central labs.\"\n\nIf you run a company past $10M and have vendor demos coming up, take these into the room first.\n\nPart 4 of 5.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. If you would rather have someone ask them for you, here is twenty minutes:",
+  "claims": [
+    {"claim": "Three questions before you buy any AI. Ask the person who does the work. One. What do you type twice? Two. Where do you wait on someone else? Three. What do you check by hand because you don't trust the system?",
+     "evidence": "Opinion: questions the author thinks are worth asking. They are consistent with the stated method (os/auctus/site/diagnostic/content.html, Day 2: \"90 minutes with the person who does the work\") but they are NOT on that page and are not presented as findings. The caption says 'These are my questions, not a study.' Kenneth should confirm he is comfortable owning these three before posting."},
+    {"claim": "MIT found the buyers who got a return sourced AI from frontline managers, not central labs (VO); quote card: 'Sourced AI initiatives from frontline managers, not central labs' (9 words)",
+     "evidence": "Primary PDF read 2026-11-15: MIT NANDA, \"The GenAI Divide: State of AI in Business 2025\" (Challapally, Pease, Raskar, Chari; July 2025), p. 20, section 6.2 'Buyer practices that cross the divide': \"Across interviews, a consistent pattern emerged among organizations successfully crossing the GenAI Divide ... These organizations: ... Sourced AI initiatives from frontline managers, not central labs\". PDF copy: https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf . The VO's 'buyers who got a return' paraphrases 'organizations successfully crossing the GenAI Divide'. Method per the report (p. 2): review of 300+ public initiatives, interviews with 52 organizations, 153 survey responses; the report calls its figures directional."},
+    {"claim": "Every phone screen",
+     "evidence": "Local prop os/auctus/content/reels-lab/screens/fde/notes.html, recorded with no network. A generic notes page, not product UI. The typed text is exactly the three questions; the VO's third question is longer than the typed line ('because you don't trust the system' is spoken only)."}
+  ]
+}

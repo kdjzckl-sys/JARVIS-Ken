@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Illustration: who is sending engineers</title>
+<!-- Reels Lab prop, batch f1 (2026-11-15). A generic illustration, not product UI. No network.
+     Every figure on this page is an announced figure with its source in the spec's claims:
+     OpenAI $4B (Techzine 2026-05-11, CIO Dive 2026-05-12), AWS $1B (aboutamazon.com 2026-06-30),
+     Microsoft $2.5B (TechCrunch + CNBC 2026-07-02), Anthropic new firm (anthropic.com 2026-05-04, no figure shown). -->
+<style>
+@font-face{font-family:Fraunces;src:url('../../../../../../jarvis-reels/public/fonts/fraunces-600.woff2') format('woff2');font-weight:600}
+@font-face{font-family:InterX;src:url('../../../../../../jarvis-reels/public/fonts/inter-500.woff2') format('woff2');font-weight:500}
+:root{--ink:#0D0D0B;--paper:#ECE7DA;--green:#16B36A;--muted:#A8A396;--line:rgba(236,231,218,.16)}
+*{box-sizing:border-box;transition:none!important;animation:none!important}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:500 18px/1.35 InterX,'Segoe UI',system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+main{padding:20px 20px 0}
+.eyebrow{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+h1{font:600 34px/1.06 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:8px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:80px;padding:10px 0;
+  border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left}
+.who{font:600 26px/1.15 Fraunces,Georgia,serif}
+.what{font-size:18px;color:var(--muted);visibility:hidden;white-space:nowrap}
+.amt{font:600 34px/1 Fraunces,Georgia,serif;color:var(--green);visibility:hidden;white-space:nowrap}
+.amt.word{font-size:24px}
+.plus{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(236,231,218,.4);display:grid;place-items:center;
+  font-size:22px;line-height:1;color:var(--muted);flex:none}
+.row.on .what,.row.on .amt{visibility:visible}
+.row.on .plus{display:none}
+.row:not(.on) .amt{display:none}
+.foot{font-size:16px;color:var(--muted);border-top:1px solid var(--line);padding:10px 0 0}
+#def{margin-top:70px;padding:26px 20px 460px;border-top:6px solid var(--green)}
+#def h2{font:600 38px/1.05 Fraunces,Georgia,serif;margin:10px 0 14px}
+#def p{font-size:22px;line-height:1.3;margin:0 0 22px}
+#read{display:block;width:100%;padding:16px 18px;border:1.5px solid rgba(236,231,218,.4);border-radius:14px;background:none;
+  color:var(--paper);font:500 20px/1.2 InterX,'Segoe UI',sans-serif;text-align:left}
+#read b{color:var(--green);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:15px;display:block;margin-bottom:6px}
+#read span{display:none;font:600 30px/1.1 Fraunces,Georgia,serif}
+#read.on span{display:block}
+#read.on i{display:none}
+#read i{font-style:normal;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">2026 &middot; announced</div>
+  <h1>The AI giants are sending people now.</h1>
+  <button class="row" id="r-openai"><span><div class="who">OpenAI</div><div class="what">Deployment company &middot; May 2026</div></span><span class="amt">$4B</span><span class="plus">+</span></button>
+  <button class="row" id="r-amazon"><span><div class="who">Amazon</div><div class="what">AWS engineering unit &middot; June 2026</div></span><span class="amt">$1B</span><span class="plus">+</span></button>
+  <button class="row" id="r-microsoft"><span><div class="who">Microsoft</div><div class="what">Frontier Company &middot; July 2026</div></span><span class="amt">$2.5B</span><span class="plus">+</span></button>
+  <button class="row" id="r-anthropic"><span><div class="who">Anthropic</div><div class="what">Services firm &middot; May 2026</div></span><span class="amt word">New firm</span><span class="plus">+</span></button>
+  <div class="foot">Announced figures. Sources in caption.</div>
+</main>
+<section id="def">
+  <div class="eyebrow">They call it</div>
+  <h2>Forward deployed engineering</h2>
+  <p>The engineer works inside the customer&rsquo;s team.</p>
+  <button id="read"><b>My read</b><i>Tap to open</i><span>Software alone is not enough.</span></button>
+</section>
+<script>
+document.querySelectorAll('.row').forEach(function (r) { r.addEventListener('click', function () { r.classList.add('on'); }); });
+document.getElementById('read').addEventListener('click', function () { this.classList.add('on'); });
+</script>
+</body>
+</html>

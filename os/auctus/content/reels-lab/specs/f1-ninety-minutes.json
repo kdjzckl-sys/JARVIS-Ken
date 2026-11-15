@@ -1,0 +1,77 @@
+{
+  "id": "f1-ninety-minutes",
+  "batch": "f1",
+  "author_model": "claude-fable-5-2",
+  "pattern": "method-in-first-person",
+  "series": "Forward deployed, part 3 of 5",
+  "audience": "The owner or general manager of a $10M+ company with one workflow that visibly eats hours: intake, scheduling, follow-ups, reporting or quoting.",
+  "hypothesis": "HYPOTHESIS, no data yet (results.csv is empty). A first-person method an owner could copy tomorrow (sit with the person, time every step), shown as a clock being dragged to 90 minutes while steps tick off, earns more saves and profile visits than a reel that shows a product page, because the viewer gets the method whether or not he ever calls.",
+  "metric": "saves per 1,000 reach, then profile visits per 1,000 reach",
+  "source_script": "Kenneth 2026-11-15: \"can you detach from the product for a sec and create reels on your own where we can gain traction because I'm essentially an FDE so I want you to think and then create the reels\"",
+  "requires": ["use", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Forward deployed · 3/5",
+  "chip": "Illustration",
+  "sessions": {
+    "sit": {
+      "src": "os/auctus/content/reels-lab/screens/fde/sitin.html",
+      "allow": [],
+      "setup": []
+    }
+  },
+  "scenes": [
+    {
+      "vo": "Before I build any AI, I spend 90 minutes sitting with the person who does the work.",
+      "shots": [
+        {"use": "sit", "do": [
+          {"point": {"sel": "h1"}, "at": "90 minutes", "dur": 1.6, "x": 0.2, "y": 0.3}
+        ]}
+      ]
+    },
+    {
+      "vo": "They do the job. I time every step.",
+      "shots": [
+        {"use": "sit", "cut": "hard", "do": [
+          {"drag": {"sel": "#t"}, "value": 90, "at": "I time", "dur": 1.8}
+        ]}
+      ]
+    },
+    {
+      "vo": "My bet: nobody at your company has ever timed it.",
+      "shots": [
+        {"use": "sit", "cut": "hard", "do": [
+          {"point": {"sel": "#clock"}, "at": "ever timed", "dur": 1.2, "x": 0.5}
+        ]}
+      ]
+    },
+    {
+      "vo": "Then I price each fix against your own records, before anything gets built.",
+      "shots": [
+        {"use": "sit", "cut": "hard", "do": [
+          {"scroll": {"sel": "#then"}, "offset": 10, "t": 0.0, "dur": 0.8},
+          {"point": {"sel": "#then h2"}, "at": "your own records", "dur": 1.4, "x": 0.4}
+        ]}
+      ]
+    },
+    {
+      "vo": "Save this. You can run it without me.",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "Time it before you buy it.", "cta": "Save this", "sub": "Part 4: three questions to ask"},
+  "caption": "How I start, before any AI gets built: 90 minutes sitting with the person who does the work. They do the job. I time every step.\n\nMy bet is that nobody at your company has ever timed it. The hours live in people's heads and across a handful of tools, so every AI pitch you hear is a guess.\n\nThen each fix gets priced against your own records, before anything is built. And the person who scopes it is the person who builds it.\n\nIf you run a company past $10M, you can do the first half of this yourself this week. Pick the workflow, sit down next to the person, bring a stopwatch.\n\nPart 3 of 5. Save it. Part 4 is the three questions to ask while you sit there.\n\nThe steps on screen are example steps, not anyone's data.",
+  "linkedin": "How I start, before any AI gets built: 90 minutes sitting with the person who does the work. They do the job. I time every step.\n\nMy bet is that nobody at your company has ever timed it. The hours live in people's heads and across a handful of tools, so every AI pitch you hear is a guess.\n\nThen each fix gets priced against your own records, before anything is built. And the person who scopes it is the person who builds it.\n\nIf you run a company past $10M, you can do the first half of this yourself this week. Pick the workflow, sit down next to the person, bring a stopwatch.\n\nPart 3 of 5. (The steps in the video are example steps, not anyone's data.)\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. If you would rather I sat in the chair, here is twenty minutes:",
+  "claims": [
+    {"claim": "Before I build any AI, I spend 90 minutes sitting with the person who does the work. They do the job. I time every step. (VO); '90 minutes with the person who does the work.' (prop)",
+     "evidence": "Kenneth's stated method, os/auctus/site/diagnostic/content.html, Day 2: \"90 minutes with the person who does the work. I time each step as they do it.\" Voiced as how he works, in the present tense. No client, result or past engagement is claimed."},
+    {"claim": "My bet: nobody at your company has ever timed it",
+     "evidence": "Opinion, labeled 'My bet'. Same position as the site copy: \"Nobody has timed the work. The hours live in people's heads and across five tools.\" Not a statistic."},
+    {"claim": "Then I price each fix against your own records, before anything gets built (VO); 'Each fix priced against your own records. Before anything gets built.' (prop)",
+     "evidence": "os/auctus/site/diagnostic/content.html, Days 4-5: \"I price each fix against your records.\" Hero: \"Measure what AI is worth before you build anything.\" No price, fee or product name is spoken or shown."},
+    {"claim": "The person who scopes it is the person who builds it (caption)",
+     "evidence": "os/auctus/site/diagnostic/content.html: \"The person who runs the Diagnostic is the person who would build what it recommends.\""},
+    {"claim": "The clock reading 00:00 to 90:00 and the five steps (prop)",
+     "evidence": "Local prop os/auctus/content/reels-lab/screens/fde/sitin.html, recorded with no network. The 90 is the method's 90 minutes. The five steps are example steps, labeled 'Example steps. Illustration only.' on the page; they are spaced evenly on the clock so no step length reads as a measurement. No client workflow is shown."}
+  ]
+}

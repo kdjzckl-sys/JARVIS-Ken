@@ -1,0 +1,70 @@
+{
+  "id": "f1-back-office",
+  "batch": "f1",
+  "author_model": "claude-fable-5-2",
+  "pattern": "sourced-contrarian-then-map",
+  "series": "Forward deployed, part 5 of 5",
+  "audience": "The owner of a $10M+ company who bought or trialed an AI tool for sales or marketing and saw nothing come of it.",
+  "hypothesis": "HYPOTHESIS, no data yet (results.csv is empty). A sourced line that contradicts where most AI money goes (front office gets the attention, back office delivers the savings), followed by a back-office workflow lit step by step, gets shared by operators more often than the product reels, because it gives the operations side an argument to forward to the owner.",
+  "metric": "shares per 1,000 reach, then follows per 1,000 reach",
+  "source_script": "Kenneth 2026-11-15: \"can you detach from the product for a sec and create reels on your own where we can gain traction because I'm essentially an FDE so I want you to think and then create the reels\"",
+  "requires": ["use", "cut", "quote"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Forward deployed · 5/5",
+  "chip": "Illustration",
+  "sessions": {
+    "map": {
+      "src": "os/auctus/content/reels-lab/screens/fde/map.html",
+      "allow": [],
+      "setup": []
+    }
+  },
+  "scenes": [
+    {
+      "vo": "MIT found AI budgets chase sales and marketing. The savings showed up in the back office.",
+      "shots": [
+        {"card": "quote", "chip": "Source on screen",
+         "quote": "Front-office tools get attention, but back-office tools deliver savings.",
+         "em": "back-office tools deliver savings",
+         "source": "MIT NANDA, \"The GenAI Divide: State of AI in Business 2025\", p. 20"}
+      ]
+    },
+    {
+      "vo": "Requests come in. Somebody retypes them. Somebody waits on an approval. Somebody checks it by hand.",
+      "shots": [
+        {"use": "map", "cut": "whip", "do": [
+          {"tap": {"sel": "#n1"}, "at": "Requests come", "x": 0.3},
+          {"tap": {"sel": "#n2"}, "at": "retypes", "x": 0.3},
+          {"tap": {"sel": "#n3"}, "at": "waits", "x": 0.3},
+          {"tap": {"sel": "#n4"}, "at": "checks", "x": 0.3}
+        ]}
+      ]
+    },
+    {
+      "vo": "You cannot fix that from a slide deck. Somebody has to sit in the work.",
+      "shots": [
+        {"use": "map", "cut": "hard", "do": [
+          {"tap": {"sel": "#seat"}, "at": "sit in"}
+        ]}
+      ]
+    },
+    {
+      "vo": "That is forward deployed. Follow for more.",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "Somebody has to sit in the work.", "cta": "Follow", "sub": "Forward deployed · the series"},
+  "caption": "MIT's 2025 study of enterprise AI put it in one line: \"Front-office tools get attention, but back-office tools deliver savings.\"\n\nBudgets favor the visible, top-line functions. The savings the researchers documented came from the back office: requests coming in, somebody retyping them, somebody waiting on an approval, somebody checking it by hand.\n\nMy opinion: you cannot fix that work from a slide deck. Somebody has to sit in it. That is what forward deployed means.\n\nIf you run a company past $10M and your AI spend so far went to sales and marketing, look one floor down.\n\nPart 5 of 5. Follow for more.\n\nSource: MIT NANDA, \"The GenAI Divide: State of AI in Business 2025\" (July 2025), executive summary and p. 20. The workflow on screen is an example, not a client's.",
+  "linkedin": "MIT's 2025 study of enterprise AI put it in one line: \"Front-office tools get attention, but back-office tools deliver savings.\"\n\nBudgets favor the visible, top-line functions. The savings the researchers documented came from the back office: requests coming in, somebody retyping them, somebody waiting on an approval, somebody checking it by hand.\n\nMy opinion: you cannot fix that work from a slide deck. Somebody has to sit in it. That is what forward deployed means.\n\nIf you run a company past $10M and your AI spend so far went to sales and marketing, look one floor down.\n\nPart 5 of 5. Source: MIT NANDA, \"The GenAI Divide: State of AI in Business 2025\" (July 2025), executive summary and p. 20. The workflow in the video is an example, not a client's.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. If you want someone sitting in that work, here is twenty minutes:",
+  "claims": [
+    {"claim": "MIT found AI budgets chase sales and marketing. The savings showed up in the back office. (VO); quote card: 'Front-office tools get attention, but back-office tools deliver savings.' (10 words)",
+     "evidence": "Primary PDF read 2026-11-15: MIT NANDA, \"The GenAI Divide: State of AI in Business 2025\" (July 2025). Executive summary, p. 3: \"Investment bias: Budgets favor visible, top-line functions over high-ROI back office\". P. 20 takeaway: \"Front-office tools get attention, but back-office tools deliver savings.\" and \"some of the most dramatic cost savings we documented came from back-office automation.\" PDF copy: https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf . No percentage is spoken or shown, on purpose: the report gives both ~50% (pp. 9, 10, 20) and \"approximately 70 percent\" (p. 9 body) for the sales and marketing share, from executives allocating a hypothetical $100. The report calls its figures directional."},
+    {"claim": "Requests come in. Somebody retypes them. Somebody waits on an approval. Somebody checks it by hand.",
+     "evidence": "A generic example of back-office work, shown on a prop labeled 'Example workflow. Illustration only.' Not a client's workflow and not a finding. The site names the same kind of work: \"intake, scheduling, follow-ups, reporting, quoting\" (os/auctus/site/diagnostic/content.html)."},
+    {"claim": "You cannot fix that from a slide deck. Somebody has to sit in the work. That is forward deployed.",
+     "evidence": "Opinion; the caption says 'My opinion'. 'Forward deployed' as engineers embedded in the customer's team: aboutamazon.com 2026-06-30, \"directly inside customer teams\" (https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers)."},
+    {"claim": "Every phone screen",
+     "evidence": "Local prop os/auctus/content/reels-lab/screens/fde/map.html, recorded with no network. A generic workflow map with no numbers, no company and no person named."}
+  ]
+}

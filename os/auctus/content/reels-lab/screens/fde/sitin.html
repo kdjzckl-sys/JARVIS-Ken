@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Illustration: the 90-minute sit-in</title>
+<!-- Reels Lab prop, batch f1 (2026-11-15). A generic illustration, not product UI. No network.
+     "90 minutes with the person who does the work. I time each step as they do it." is the stated method
+     (os/auctus/site/diagnostic/content.html, Day 2). The steps are example steps, evenly spaced on the clock so
+     no step length reads as data. The clock is driven by the slider, so the recorder controls it frame by frame. -->
+<style>
+@font-face{font-family:Fraunces;src:url('../../../../../../jarvis-reels/public/fonts/fraunces-600.woff2') format('woff2');font-weight:600}
+@font-face{font-family:InterX;src:url('../../../../../../jarvis-reels/public/fonts/inter-500.woff2') format('woff2');font-weight:500}
+:root{--ink:#0D0D0B;--paper:#ECE7DA;--green:#16B36A;--muted:#A8A396;--line:rgba(236,231,218,.16)}
+*{box-sizing:border-box;transition:none!important;animation:none!important}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:500 18px/1.35 InterX,'Segoe UI',system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+main{padding:18px 20px 0}
+.eyebrow{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+h1{font:600 29px/1.08 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:6px 0 10px}
+.clockrow{display:flex;align-items:baseline;justify-content:space-between}
+#clock{font:500 60px/1 Consolas,'Cascadia Mono','Courier New',monospace;letter-spacing:-.02em;color:var(--paper)}
+#clock.done{color:var(--green)}
+.unit{font-size:16px;color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 6px;background:transparent;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:rgba(236,231,218,.2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--green);margin-top:-7px;border:0}
+.step{display:flex;align-items:center;justify-content:space-between;min-height:42px;border-top:1px solid var(--line);font-size:20px;color:var(--muted)}
+.step .tag{font-size:16px;color:var(--green);visibility:hidden;white-space:nowrap}
+.step.on{color:var(--paper)}
+.step.on .tag{visibility:visible}
+.note{font-size:15px;color:var(--muted);padding-top:6px;border-top:1px solid var(--line)}
+#then{margin-top:60px;padding:26px 20px 470px;border-top:6px solid var(--green)}
+#then h2{font:600 36px/1.08 Fraunces,Georgia,serif;margin:10px 0 16px}
+#then p{font-size:23px;line-height:1.3;margin:0;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">The sit-in</div>
+  <h1>90 minutes with the person who does the work.</h1>
+  <div class="clockrow"><div id="clock">00:00</div><div class="unit">min : sec</div></div>
+  <input type="range" id="t" min="0" max="90" step="1" value="0" aria-label="Session clock">
+  <div class="step" data-at="18"><span>Open the request</span><span class="tag">timed &#10003;</span></div>
+  <div class="step" data-at="36"><span>Look up the record</span><span class="tag">timed &#10003;</span></div>
+  <div class="step" data-at="54"><span>Retype it somewhere else</span><span class="tag">timed &#10003;</span></div>
+  <div class="step" data-at="72"><span>Wait on an approval</span><span class="tag">timed &#10003;</span></div>
+  <div class="step" data-at="90"><span>Send the reply</span><span class="tag">timed &#10003;</span></div>
+  <div class="note">Example steps. Illustration only.</div>
+</main>
+<section id="then">
+  <div class="eyebrow">Then</div>
+  <h2>Each fix priced against your own records.</h2>
+  <p>Before anything gets built.</p>
+</section>
+<script>
+var t = document.getElementById('t'), c = document.getElementById('clock');
+function draw() {
+  var v = Math.round(parseFloat(t.value) || 0);
+  c.textContent = (v < 10 ? '0' : '') + v + ':00';
+  c.classList.toggle('done', v >= 90);
+  document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('on', v >= +s.dataset.at); });
+}
+t.addEventListener('input', draw);
+draw();
+</script>
+</body>
+</html>

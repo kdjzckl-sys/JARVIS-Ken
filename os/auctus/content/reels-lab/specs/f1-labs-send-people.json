@@ -1,0 +1,76 @@
+{
+  "id": "f1-labs-send-people",
+  "batch": "f1",
+  "author_model": "claude-fable-5-2",
+  "pattern": "news-tally-then-read",
+  "series": "Forward deployed, part 1 of 5",
+  "audience": "The owner or CEO of a $10M+ company who reads the AI headlines and has not bought anything yet.",
+  "hypothesis": "HYPOTHESIS, no data yet (results.csv is empty). A $10M+ owner who sees four household AI names and three announced dollar figures revealed one tap at a time holds past 3 seconds and follows for part two more often than he did on the product reels, because it is news about his own buying decision and not a pitch.",
+  "metric": "3-second holds per 1,000 reach, then follows per 1,000 reach",
+  "source_script": "Kenneth 2026-11-15: \"can you detach from the product for a sec and create reels on your own where we can gain traction because I'm essentially an FDE so I want you to think and then create the reels\"",
+  "requires": ["use", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Forward deployed · 1/5",
+  "chip": "Illustration · sourced",
+  "sessions": {
+    "tally": {
+      "src": "os/auctus/content/reels-lab/screens/fde/tally.html",
+      "allow": [],
+      "setup": []
+    }
+  },
+  "scenes": [
+    {
+      "vo": "This year OpenAI launched a $4 billion company to put engineers inside its customers.",
+      "shots": [
+        {"use": "tally", "do": [
+          {"tap": {"sel": "#r-openai"}, "at": "$4 billion"}
+        ]}
+      ]
+    },
+    {
+      "vo": "Amazon put $1 billion behind the same idea. Microsoft, $2.5 billion. Anthropic launched a firm for it too.",
+      "shots": [
+        {"use": "tally", "cut": "hard", "do": [
+          {"tap": {"sel": "#r-amazon"}, "at": "$1 billion"},
+          {"tap": {"sel": "#r-microsoft"}, "at": "Microsoft"},
+          {"tap": {"sel": "#r-anthropic"}, "at": "Anthropic"}
+        ]}
+      ]
+    },
+    {
+      "vo": "They call it forward deployed engineering. My read: the people who build AI are saying software alone is not enough.",
+      "shots": [
+        {"use": "tally", "cut": "hard", "do": [
+          {"scroll": {"sel": "#def"}, "offset": 10, "t": 0.0, "dur": 0.8},
+          {"point": {"sel": "#def h2"}, "at": "forward deployed", "dur": 1.2, "x": 0.4},
+          {"tap": {"sel": "#read"}, "at": "software alone"}
+        ]}
+      ]
+    },
+    {
+      "vo": "Follow for part two. What that engineer actually does.",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "They're sending people.", "cta": "Follow for part 2", "sub": "What that engineer actually does"},
+  "caption": "The companies that build AI spent this year sending people, not just software.\n\nOpenAI launched a deployment company with more than $4 billion (May). Amazon put $1 billion behind a forward deployed engineering unit at AWS (June 30). Microsoft committed $2.5 billion to its Frontier Company (July 2). Anthropic launched a services firm with Blackstone, Hellman & Friedman and Goldman Sachs (May 4).\n\nThe name for it is forward deployed engineering: the engineer works inside the customer's team.\n\nMy read, and it is an opinion: if the people who build the models think software alone is not enough, the owner of a $10M+ company should not expect a tool to install itself either.\n\nThis is part 1 of 5. Follow for part 2: what that engineer actually does.\n\nSources: Techzine (May 11, 2026) and CIO Dive (May 12, 2026) on OpenAI. aboutamazon.com (June 30, 2026) on AWS. TechCrunch and CNBC (July 2, 2026) on Microsoft. anthropic.com (May 4, 2026) on Anthropic.",
+  "linkedin": "The companies that build AI spent this year sending people, not just software.\n\nOpenAI launched a deployment company with more than $4 billion (May). Amazon put $1 billion behind a forward deployed engineering unit at AWS (June 30). Microsoft committed $2.5 billion to its Frontier Company (July 2). Anthropic launched a services firm with Blackstone, Hellman & Friedman and Goldman Sachs (May 4).\n\nThe name for it is forward deployed engineering: the engineer works inside the customer's team.\n\nMy read, and it is an opinion: if the people who build the models think software alone is not enough, the owner of a $10M+ company should not expect a tool to install itself either.\n\nPart 1 of 5. Sources: Techzine and CIO Dive (OpenAI), aboutamazon.com (AWS), TechCrunch and CNBC (Microsoft), anthropic.com (Anthropic).\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. If you want this kind of work on your own floor, here is twenty minutes:",
+  "claims": [
+    {"claim": "This year OpenAI launched a $4 billion company to put engineers inside its customers (VO); 'OpenAI · Deployment company · May 2026 · $4B' (prop row)",
+     "evidence": "Techzine, 2026-05-11: \"The company is starting with more than $4 billion in capital.\" and, of its Forward Deployed Engineers, \"They literally go to work at clients' sites.\" https://www.techzine.eu/news/analytics/141219/openai-launches-deployment-company-to-build-and-deploy-ai-systems/ . CIO Dive, 2026-05-12: \"seeded with $4 billion from OpenAI and 19 additional investors\", \"led by TPG\". https://www.ciodive.com/news/openai-deployment-company-4-billion-ai-consulting-integration/819942/ . Both read 2026-11-15. OpenAI's own post (openai.com/index/openai-launches-the-deployment-company/) returned 403 and was NOT read. The $4B is investment raised, not revenue or spend to date."},
+    {"claim": "Amazon put $1 billion behind the same idea (VO); 'Amazon · AWS engineering unit · June 2026 · $1B' (prop row)",
+     "evidence": "Primary, aboutamazon.com, published 2026-06-30: \"Backed by a $1 billion investment, the AWS FDE model is different in three key ways\" and \"AWS FDE embeds AWS frontier teams—working with purpose-built agents—directly inside customer teams.\" https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers . Read 2026-11-15."},
+    {"claim": "Microsoft, $2.5 billion (VO); 'Microsoft · Frontier Company · July 2026 · $2.5B' (prop row)",
+     "evidence": "TechCrunch, 2026-07-02: \"The project will be backed by a $2.5 billion investment from Microsoft, as well as 6,000 industry and engineering experts.\" https://techcrunch.com/2026/07/02/microsoft-launches-its-own-ai-deployment-company-with-2-5-billion-commitment/ . CNBC, 2026-07-02: \"Microsoft is investing $2.5 billion into a new group focused on assisting clients with AI implementations\"; \"6,000 employees will be embedded with clients\". https://www.cnbc.com/2026/07/02/microsoft-commits-2point5-billion-6000-employees-ai-implementation-unit.html . Both read 2026-11-15. Two caveats: neither article says whether the $2.5B is new money, and Microsoft's Judson Althoff said the unit \"goes beyond what has been labeled as Forward-Deployed Engineering\" (TechCrunch). CNBC itself calls the practice forward deployed engineering, which is the basis for 'the same idea'. Microsoft's own blog post was not read."},
+    {"claim": "Anthropic launched a firm for it too (VO); 'Anthropic · Services firm · May 2026 · New firm' (prop row)",
+     "evidence": "Primary, anthropic.com, 2026-05-04: founding partners Anthropic, Blackstone, Hellman & Friedman and Goldman Sachs; \"The organization will work with mid-sized companies across sectors to bring Claude into their most important operations.\" https://www.anthropic.com/news/enterprise-ai-services-company . Goldman Sachs press page, 2026-05-04, Marc Nachmann: \"By democratizing access to forward-deployed engineers\". https://am.gs.com/en-us/institutions/news/press-release/2026/anthropic-partners-with-blackstone-hf-and-goldman-sachs-ai-services . Both read 2026-11-15. No dollar figure is shown or spoken: neither release states one."},
+    {"claim": "They call it forward deployed engineering (VO); 'The engineer works inside the customer's team' (prop)",
+     "evidence": "AWS names its unit Forward Deployed Engineering and says it embeds teams \"directly inside customer teams\" (aboutamazon.com, above). Goldman Sachs and Techzine use 'forward-deployed engineers' for the Anthropic and OpenAI ventures (above)."},
+    {"claim": "My read: the people who build AI are saying software alone is not enough (VO); 'My read: Software alone is not enough.' (prop)",
+     "evidence": "Opinion, labeled 'My read' in the VO and on screen. Not a quote from any of the four companies."},
+    {"claim": "Every phone screen",
+     "evidence": "Local prop os/auctus/content/reels-lab/screens/fde/tally.html, recorded with no network. A generic illustration, not product UI. The chip says 'Illustration · sourced'. It shows no company or person that is not named in the sources above."}
+  ]
+}

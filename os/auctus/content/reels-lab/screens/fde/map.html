@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Illustration: the back office, as it runs</title>
+<!-- Reels Lab prop, batch f1 (2026-11-15). A generic workflow map, not product UI and not a client's workflow.
+     No network, no numbers. Each step lights when it is tapped. -->
+<style>
+@font-face{font-family:Fraunces;src:url('../../../../../../jarvis-reels/public/fonts/fraunces-600.woff2') format('woff2');font-weight:600}
+@font-face{font-family:InterX;src:url('../../../../../../jarvis-reels/public/fonts/inter-500.woff2') format('woff2');font-weight:500}
+:root{--ink:#0D0D0B;--paper:#ECE7DA;--green:#16B36A;--muted:#A8A396;--line:rgba(236,231,218,.16)}
+*{box-sizing:border-box;transition:none!important;animation:none!important}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:500 18px/1.35 InterX,'Segoe UI',system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+main{padding:18px 20px 30px}
+.eyebrow{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+h1{font:600 34px/1.06 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:6px 0 14px}
+.flow{position:relative;padding-left:0}
+.node{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:56px;margin:0 0 14px;padding:8px 14px;
+  border:1.5px solid rgba(236,231,218,.22);border-radius:14px;background:#151512;color:var(--muted);
+  font:500 21px/1.2 InterX,'Segoe UI',sans-serif;text-align:left}
+.node .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(236,231,218,.4);flex:none}
+.node:not(:last-of-type):after{content:'';position:absolute;left:21px;bottom:-15px;width:2px;height:14px;background:rgba(236,231,218,.3)}
+.node.on{color:var(--paper);border-color:var(--green)}
+.node.on .dot{background:var(--green);border-color:var(--green)}
+#seat{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;margin-top:4px;padding:10px 16px;
+  border:1.5px solid rgba(236,231,218,.4);border-radius:999px;background:none;color:var(--paper);
+  font:500 20px/1.2 InterX,'Segoe UI',sans-serif;text-align:left}
+#seat .a{display:none;font:600 24px/1.1 Fraunces,Georgia,serif;color:#06140c}
+#seat.on{background:var(--green);border-color:var(--green)}
+#seat.on .q{display:none}
+#seat.on .a{display:block}
+.note{font-size:15px;color:var(--muted);padding-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">The back office</div>
+  <h1>The work nobody demos.</h1>
+  <div class="flow">
+    <button class="node" id="n1"><span class="dot"></span>A request comes in</button>
+    <button class="node" id="n2"><span class="dot"></span>Somebody retypes it</button>
+    <button class="node" id="n3"><span class="dot"></span>Somebody waits on an approval</button>
+    <button class="node" id="n4"><span class="dot"></span>Somebody checks it by hand</button>
+  </div>
+  <button id="seat"><span class="q">Where does the engineer sit?</span><span class="a">Here. In the work.</span></button>
+  <div class="note">Example workflow. Illustration only.</div>
+</main>
+<script>
+document.querySelectorAll('.node').forEach(function (n) { n.addEventListener('click', function () { n.classList.add('on'); }); });
+document.getElementById('seat').addEventListener('click', function () {
+  this.classList.add('on');
+  document.querySelectorAll('.node').forEach(function (n) { n.classList.add('on'); });
+});
+</script>
+</body>
+</html>

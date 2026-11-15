@@ -1,0 +1,84 @@
+{
+  "id": "f1-fde-plain-english",
+  "batch": "f1",
+  "author_model": "claude-fable-5-2",
+  "pattern": "define-the-term",
+  "series": "Forward deployed, part 2 of 5",
+  "audience": "The COO or head of operations at a $10M+ company who has heard 'forward deployed engineer' and could not define it in a meeting.",
+  "hypothesis": "HYPOTHESIS, no data yet (results.csv is empty). A plain-English definition of a term that is in the news, shown as an engineer being moved from the vendor's office to the customer's floor, gets saved and shared by operators more often than a product reel, because it is something they can repeat to their own team.",
+  "metric": "saves per 1,000 reach, then shares per 1,000 reach",
+  "source_script": "Kenneth 2026-11-15: \"can you detach from the product for a sec and create reels on your own where we can gain traction because I'm essentially an FDE so I want you to think and then create the reels\"",
+  "requires": ["use", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Forward deployed · 2/5",
+  "chip": "Illustration · sourced",
+  "sessions": {
+    "desk": {
+      "src": "os/auctus/content/reels-lab/screens/fde/desk.html",
+      "allow": [],
+      "setup": []
+    }
+  },
+  "scenes": [
+    {
+      "vo": "Job postings for forward deployed engineers are up more than 1,000% this year.",
+      "shots": [
+        {"use": "desk", "do": [
+          {"point": {"sel": "#stat"}, "at": "1,000%", "dur": 1.5, "x": 0.22}
+        ]}
+      ]
+    },
+    {
+      "vo": "In plain English: an engineer who sits with the customer, not the vendor.",
+      "shots": [
+        {"use": "desk", "cut": "hard", "do": [
+          {"tap": {"sel": "#eng"}, "at": "sits with"}
+        ]}
+      ]
+    },
+    {
+      "vo": "They watch the work, build the fix, and stay until it runs.",
+      "shots": [
+        {"use": "desk", "cut": "hard", "do": [
+          {"tap": {"sel": "#t1"}, "at": "watch", "x": 0.3},
+          {"tap": {"sel": "#t2"}, "at": "build", "x": 0.3},
+          {"tap": {"sel": "#t3"}, "at": "stay", "x": 0.3}
+        ]}
+      ]
+    },
+    {
+      "vo": "Palantir is known for it. Now OpenAI, Amazon and Microsoft all do it.",
+      "shots": [
+        {"use": "desk", "cut": "hard", "do": [
+          {"scroll": {"sel": "#who"}, "offset": 10, "t": 0.0, "dur": 0.8},
+          {"point": {"sel": "#who h2"}, "at": "known for", "dur": 0.9, "x": 0.4},
+          {"point": {"sel": "#who p"}, "at": "OpenAI", "dur": 1.6, "x": 0.4}
+        ]}
+      ]
+    },
+    {
+      "vo": "Save this. Part three is how I run it.",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "An engineer on your floor.", "cta": "Save this", "sub": "Part 3: how I run it"},
+  "caption": "Forward deployed engineer, in plain English: an engineer who sits with the customer, not the vendor. They watch the work, build the fix, and stay until it runs.\n\nPostings for the role rose more than 1,000% between January and August 2026 against the same months of 2025 (Lightcast data, reported by Fortune, Sept 3, 2026). Palantir has long been known for the model. OpenAI, Amazon and Microsoft all launched their own versions this year.\n\nIf you run operations at a company past $10M, this is the word you will keep hearing in AI pitches. Now you can define it.\n\nPart 2 of 5. Save it. Part 3 is how I run it.\n\nThe three-part description is my plain-English summary, not a quote.",
+  "linkedin": "Forward deployed engineer, in plain English: an engineer who sits with the customer, not the vendor. They watch the work, build the fix, and stay until it runs.\n\nPostings for the role rose more than 1,000% between January and August 2026 against the same months of 2025 (Lightcast data, reported by Fortune, Sept 3, 2026). Palantir has long been known for the model. OpenAI, Amazon and Microsoft all launched their own versions this year.\n\nIf you run operations at a company past $10M, this is the word you will keep hearing in AI pitches. Now you can define it. (The three-part description is my summary, not a quote.)\n\nPart 2 of 5.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. If you want this kind of work on your own floor, here is twenty minutes:",
+  "claims": [
+    {"claim": "Job postings for forward deployed engineers are up more than 1,000% this year (VO); '1,000%+ rise in job postings · Jan–Aug 2026 vs. 2025 · Lightcast via Fortune' (prop)",
+     "evidence": "Fortune, Preston Fore, 2026-09-03: postings for \"forward-deployed\" engineers \"rose more than 1000% between January and August 2026, compared to the same period last year\" (Lightcast data). https://www.fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/ . Read 2026-11-15. Lightcast's own dataset was not read; the prop names Fortune as the reporter. 'This year' = January to August 2026."},
+    {"claim": "In plain English: an engineer who sits with the customer, not the vendor",
+     "evidence": "Fortune (above): \"sending workers directly to customers to configure AI tools, integrate software, and solve complex business problems.\" AWS, aboutamazon.com 2026-06-30: \"embeds AWS frontier teams ... directly inside customer teams.\" https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers . Techzine 2026-05-11 on OpenAI's: \"They literally go to work at clients' sites.\""},
+    {"claim": "They watch the work, build the fix, and stay until it runs",
+     "evidence": "Plain-English summary by the author, not a quote and not a claim about any one company's contract. Basis: the same three sources. The caption says it is a summary."},
+    {"claim": "Palantir is known for it (VO); 'Known from Palantir.' (prop)",
+     "evidence": "Fortune (above): \"Palantir has long been known for its forward-deployed model\". Palantir's own job board lists Forward Deployed Software Engineer roles under its 'Delta' team filter (https://jobs.lever.co/palantir/?team=Delta, read 2026-11-15). The reel does not say Palantir invented it."},
+    {"claim": "Now OpenAI, Amazon and Microsoft all do it",
+     "evidence": "OpenAI Deployment Company (Techzine 2026-05-11; CIO Dive 2026-05-12), AWS Forward Deployed Engineering (aboutamazon.com 2026-06-30), Microsoft Frontier Company (CNBC 2026-07-02: \"6,000 employees will be embedded with clients\"; https://www.cnbc.com/2026/07/02/microsoft-commits-2point5-billion-6000-employees-ai-implementation-unit.html). Caveat: Microsoft's Judson Althoff said its unit \"goes beyond what has been labeled as Forward-Deployed Engineering\" (TechCrunch 2026-07-02); CNBC calls it forward deployed engineering."},
+    {"claim": "Part three is how I run it",
+     "evidence": "Points to f1-ninety-minutes, which voices the stated method in os/auctus/site/diagnostic/content.html."},
+    {"claim": "Every phone screen",
+     "evidence": "Local prop os/auctus/content/reels-lab/screens/fde/desk.html, recorded with no network. A generic illustration, not product UI. 'Vendor's office', 'Customer's floor', 'Engineer' and 'Person doing the work' are generic labels, not named people or companies."}
+  ]
+}

@@ -390,3 +390,9 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-15: KENNETH: "detach from the product for a sec and create reels on your own where we can gain traction because I'm essentially an FDE".
   - Batch f1 = traction reels, non-product, with an FDE (forward-deployed engineer) framing. Written by aston on Fable.
   - Lab rule amended: labeled illustration props are OK in non-product batches. The CTA may be follow/series instead of the call.
+- 2026-11-15: KENNETH: find underserved niches in PE/VC-backed companies, Tri-State plus West Coast, that "know the value of ai and are willing to put money down for ai".
+  - Positioning (his words): "we are listening to their problems and proposing a custom solution, not selling a one size fits all". Every lead carries its own sourced problems plus questions to ask, never a package pitch.
+  - Run folder: os/auctus/2026-11-15-pe-vc-niches/. The chain is mercedes, then bmw, then dyno. Nothing sends.
+- 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
+  - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.
+  - Apify is for public logged-out sources only, with no LinkedIn actors and spend caps. Kenneth creates the account/token himself.
