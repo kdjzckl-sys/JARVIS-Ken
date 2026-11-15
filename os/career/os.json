@@ -59,6 +59,12 @@
       "interactive_why": "Invoked in-session or by outcry on request; builds files when asked, never on a schedule.",
       "shared_with": "self",
       "shared_note": "Prices what berkshire argues (Self OS). Owned here because pitches, the HSF and S&T prep are the primary use."
+    },
+    {
+      "id": "dean",
+      "role": "coursework -- problem sets, drafting in his class voice, exam prep, studying (CLAUDE.md rule 11); hard-blocks any course whose syllabus bans AI (courses.json policies.ai_use; today ECON1403). Never submits.",
+      "interactive": true,
+      "interactive_why": "Invoked in-session or by outcry on request; no schedule, no loop, no routing workload."
     }
   ],
   "areas": [

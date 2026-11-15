@@ -1,0 +1,101 @@
+{
+  "_what": "Which Claude model runs which agent, plus how each agent fans out and which connectors it can use. Single source of truth for the agent dispatch path: bin/agents/homes.py writes it into .claude/agents/*.md frontmatter, jarvis_voice.subagent_client reads it per dispatch, bin/agents/spawn.py reads it per spawn. Class C: data, no model.",
+  "_scope": "AGENTS only. Ratified loop routes (routing/policy.json -> bin/loops/configs/*.loop.json) are the Routing Council's and are NOT governed here. Kenneth 2026-11-06: Opus for venture/build agents, NOT for ratified loops.",
+  "_decision": "decisions/2026-11-15-fleet-on-claude-tiers.md",
+  "_edit": "Change a tier or move an agent HERE, then run: python bin/agents/homes.py --apply. `python bin/agents/homes.py --check` exits 1 on drift (/weekly).",
+
+  "tiers": {
+    "think":   {"model": "claude-opus-5-5",   "effort": "high",   "for": "judgment, strategy, verification, security, synthesis, finance reasoning: where a wrong answer costs more than the tokens"},
+    "build":   {"model": "claude-opus-5-5",   "effort": "medium", "for": "writing and fixing production code: rework is the real cost, and that's where the gap between models is widest"},
+    "produce": {"model": "claude-sonnet-5-5", "effort": "medium", "for": "web research, drafting, content, lead-gen, coaching: high volume, judged by a human or a gate downstream"},
+    "fast":    {"model": "claude-haiku-5-5",  "effort": "low",    "for": "classify, route, look up: mechanical work where latency and volume matter more than depth"}
+  },
+
+  "fanout": {
+    "_what": "How agents launch other agents. Two mechanisms, very different costs on this box.",
+    "in_process": {
+      "how": "Agent tool. Works only when the agent runs as the MAIN THREAD (claude -p --agent / claude --agent / spawn.py), never when it was itself invoked as a subagent: Claude Code subagents cannot spawn subagents.",
+      "max_parallel_per_wave": 8,
+      "ram": "near zero: subagents share the parent's process",
+      "spawn_targets": "own OS roster + the forge leaves (scout, worker, checker). Work owned by another OS is ROUTED (bin/agents/route.py), never spawned."
+    },
+    "out_of_process": {
+      "how": "python bin/agents/spawn.py <agent> <task-file>: a new headless main-thread session, so the child can fan out too (depth 2+).",
+      "max_processes": 2,
+      "ram": "~1.4 GB per session at start (memory: seat keeper). spawn.py refuses below bin/agents/ram-floor.json, same guard as route.py."
+    },
+    "bus_claude_concurrency": 1,
+    "_bus_note": "jarvis-voice's claude -p semaphore. Stays 1 until the box has headroom: at 92% commit, two concurrent sessions are what produced WinError 1455. Raise it here and restart the daemon, not in code."
+  },
+
+  "connectors": {
+    "_what": "Claude connectors (MCP) an agent may use on the headless claude engine, on top of its built-in tools. Read-side by default. bin/lib/fleet-deny.json still beats every grant: no send, post, publish or deploy verb is reachable from a headless run.",
+    "vault": ["mcp__jarvis__search_vault", "mcp__jarvis__read_vault_file", "mcp__jarvis__read_compass", "mcp__jarvis__get_area_state", "mcp__jarvis__list_briefs"],
+    "calendar_read": ["mcp__claude_ai_Google_Calendar__list_events", "mcp__claude_ai_Google_Calendar__search_events", "mcp__claude_ai_Google_Calendar__get_event", "mcp__claude_ai_Google_Calendar__list_calendars"],
+    "canva": ["mcp__claude_ai_Canva__*"],
+    "supabase_read": ["mcp__claude_ai_Supabase__list_tables", "mcp__claude_ai_Supabase__get_advisors", "mcp__claude_ai_Supabase__list_migrations", "mcp__claude_ai_Supabase__get_logs", "mcp__claude_ai_Supabase__search_docs"],
+    "neon_read": ["mcp__neon__describe_table_schema", "mcp__neon__get_database_tables", "mcp__neon__list_slow_queries", "mcp__neon__explain_sql_statement", "mcp__neon__search_docs"],
+    "vercel_read": ["mcp__vercel__vercel_list_deployments", "mcp__vercel__vercel_get_deployment", "mcp__vercel__vercel_deployment_logs", "mcp__vercel__vercel_runtime_logs"],
+    "_default": ["vault"]
+  },
+
+  "agents": {
+    "chairman":        {"tier": "think",   "connectors": ["vault", "calendar_read"], "why": "decides what the fleet works on; a wrong steer burns everyone's day"},
+    "rolls":           {"tier": "think",   "why": "chief of staff: synthesis + QA over the Auctus workers"},
+    "maybach":         {"tier": "think",   "why": "chief of staff: synthesis + QA over the Alt. Ego workers"},
+    "anvil":           {"tier": "think",   "connectors": ["vault", "supabase_read", "neon_read", "vercel_read"], "why": "OS seat: forge architecture calls"},
+    "torque":          {"tier": "think",   "connectors": ["vault", "calendar_read"], "why": "OS seat"},
+    "prism":           {"tier": "think",   "connectors": ["vault", "canva"], "why": "OS seat"},
+    "outcry":          {"tier": "think",   "connectors": ["vault", "calendar_read"], "why": "OS seat"},
+    "ballast":         {"tier": "think",   "connectors": ["vault", "calendar_read"], "why": "OS seat"},
+    "ultron":          {"tier": "think",   "connectors": ["vault", "supabase_read", "neon_read", "vercel_read"], "why": "security gate: a missed P0 is the most expensive error in the stack"},
+    "checker":         {"tier": "think",   "why": "adversarial verifier: refutes claims before they ship"},
+    "berkshire":       {"tier": "think",   "why": "investment theses with a bear case; judgment, not volume"},
+    "gordon":          {"tier": "think",   "why": "model files that must tie; independent recompute"},
+    "kenny":           {"tier": "think",   "why": "multi-step quant math; reasoning depth over speed"},
+    "pitch-seat":      {"tier": "think",   "why": "one INVEST/PASS vote per lens; a council seat is judgment"},
+    "eng-seat":        {"tier": "think",   "why": "CS-lens review and VERIFY skeptic"},
+
+    "stark":           {"tier": "build",   "connectors": ["vault", "supabase_read", "neon_read", "vercel_read"], "why": "the builder: ships production code end to end"},
+
+    "vision":          {"tier": "produce", "why": "security/engineering learning briefs: research, not the gate"},
+    "mercedes":        {"tier": "produce", "why": "web research briefs"},
+    "bmw":             {"tier": "produce", "why": "lead-gen volume behind a deterministic gate"},
+    "bosch":           {"tier": "produce", "why": "enrichment queue; only `verified` routes"},
+    "dyno":            {"tier": "produce", "why": "routing over a mostly deterministic verification set"},
+    "cruise":          {"tier": "produce", "why": "email drafts behind human_voice.py + the send gate"},
+    "apex":            {"tier": "produce", "why": "social drafts, manual send"},
+    "paddock":         {"tier": "produce", "why": "warm-intro drafts, manual send"},
+    "spark":           {"tier": "produce", "why": "short compliant texts, consent-gated"},
+    "lambo":           {"tier": "produce", "why": "pipeline board + scripts; KPIs are computed, not generated"},
+    "aston":           {"tier": "produce", "connectors": ["vault", "canva"], "why": "content + consultant-mode research"},
+    "spotter":         {"tier": "produce", "why": "competitor web scans"},
+    "maverick":        {"tier": "produce", "why": "live roleplay: latency matters; the score is deterministic"},
+    "bugatti":         {"tier": "produce", "why": "landscape research"},
+    "ferrari":         {"tier": "produce", "connectors": ["vault", "canva"], "why": "GTM teardowns + concepting"},
+    "midas":           {"tier": "produce", "connectors": ["vault", "canva"], "why": "content execution; Canva restored on the Claude lane"},
+    "pagani":          {"tier": "produce", "connectors": ["vault", "canva"], "why": "video production specs; Canva restored on the Claude lane"},
+    "hunter":          {"tier": "produce", "why": "posting sourcing + application packets"},
+    "extro":           {"tier": "produce", "why": "1:1 relationship drafts"},
+    "pirate":          {"tier": "produce", "why": "alumni sourcing + drafts"},
+    "belfort":         {"tier": "produce", "why": "teach/quiz/mock; grading bar is the bank, not the model"},
+    "dean":            {"tier": "produce", "why": "coursework in Kenneth's class voice"},
+    "bolt":            {"tier": "produce", "why": "training programs grounded in his logged numbers"},
+    "structuro":       {"tier": "produce", "why": "habit architecture"},
+    "ford":            {"tier": "produce", "why": "personal research briefs"},
+    "nissan":          {"tier": "produce", "why": "voice rewriting"},
+    "clipper":         {"tier": "produce", "why": "ingest/skip calls on clippings"},
+    "hermes-mail":     {"tier": "produce", "connectors": [], "why": "classification, but on UNTRUSTED input: injection robustness is worth more than the Haiku saving. Its own Gmail allowlist lives in its agent file."},
+    "worker":          {"tier": "produce", "why": "general execution leaf any agent can fan out to"},
+
+    "inbox-processor": {"tier": "fast",    "why": "classify + route inbox.md"},
+    "scout":           {"tier": "fast",    "why": "fast read-only lookups; the cheap leaf for wide fan-outs"}
+  },
+
+  "no_fanout": {
+    "_what": "Agents that never get the Agent tool, even as main thread. Each has a deliberate tool floor or is a leaf.",
+    "list": ["hermes-mail", "eng-seat", "pitch-seat", "paddock", "nissan", "maverick", "inbox-processor", "scout", "worker", "checker"]
+  },
+
+  "seats": ["anvil", "torque", "prism", "outcry", "ballast"]
+}

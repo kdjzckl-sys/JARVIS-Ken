@@ -48,7 +48,12 @@ $script:_ClaudeOnlyAgents = @(
     # Added 2026-10-09: OS seats + maverick + pitch-seat (no Hermes profiles).
     "anvil", "ballast", "outcry", "prism", "torque", "maverick", "pitch-seat",
     # Added 2026-10-09: midas + pagani moved off Hermes to Claude (decisions/2026-10-09-midas-pagani-claude-lane.md).
-    "midas", "pagani"
+    "midas", "pagani",
+    # Added 2026-11-15: the rest of the Hermes fleet moves to Claude (decisions/2026-11-15-fleet-on-claude-tiers.md),
+    # plus the new forge leaves and dean. MUST stay in sync with _CLAUDE_ONLY_AGENTS in subagent_client.py.
+    "aston", "bmw", "bolt", "bugatti", "extro", "ferrari", "ford", "kenny", "lambo",
+    "mercedes", "nissan", "structuro", "ultron", "vision",
+    "scout", "worker", "checker", "dean"
 )
 
 function _Get-MsgId {

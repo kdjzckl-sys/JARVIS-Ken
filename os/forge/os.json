@@ -56,6 +56,27 @@
       "role": "one seat on the Engineering Bench -- CLERK (maps the target), one CS lens (systems / architecture / data / web / algorithms / reliability, os/forge/bench/lenses/) or VERIFY (the skeptic that refutes a seat's findings). Read-only; never runs a heavy build; security routes to ultron.",
       "interactive": true,
       "interactive_why": "Dispatched in-session by the forge-eng-bench workflow from an ANVIL console; never scheduled, no loop, no routing workload."
+    },
+    {
+      "id": "scout",
+      "role": "fan-out leaf -- fast read-only lookups (Haiku); the cheap agent every other agent launches in parallel. Never writes, never spawns.",
+      "interactive": true,
+      "interactive_why": "Spawned in-process by other agents (Agent tool); never scheduled, no loop, no routing workload.",
+      "operates_for": "every OS (owner vs operator: forge owns the leaf, the parent's OS owns the work)"
+    },
+    {
+      "id": "worker",
+      "role": "fan-out leaf -- executes one independent piece of a larger job inside the paths it is handed, verifies, reports. Never spawns, never sends.",
+      "interactive": true,
+      "interactive_why": "Spawned in-process by other agents (Agent tool); never scheduled, no loop, no routing workload.",
+      "operates_for": "every OS"
+    },
+    {
+      "id": "checker",
+      "role": "fan-out leaf -- adversarial verifier (Opus); tries to refute claims and numbers against the source before they ship. Read-only; security verdicts stay ultron's.",
+      "interactive": true,
+      "interactive_why": "Spawned in-process by other agents (Agent tool); never scheduled, no loop, no routing workload.",
+      "operates_for": "every OS"
     }
   ],
   "areas": [

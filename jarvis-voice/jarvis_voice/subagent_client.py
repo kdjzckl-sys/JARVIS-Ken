@@ -107,7 +107,16 @@ _CLAUDE_ONLY_AGENTS = frozenset(
      # Added 2026-10-09 by ratified decision (decisions/2026-10-09-midas-pagani-claude-lane.md):
      # these two HAVE Hermes profiles but are moved off Gemini/Mistral to the Claude engine.
      # Listing them here is what overrides the profile; don't delete the profiles to do it.
-     "midas", "pagani"}
+     "midas", "pagani",
+     # Added 2026-11-15 by Kenneth's instruction (decisions/2026-11-15-fleet-on-claude-tiers.md):
+     # the rest of the Hermes fleet moves to the Claude engine, same mechanism as midas/pagani.
+     # Hermes + provider:anthropic is NOT an option: Anthropic bills third-party harnesses to
+     # extra usage, not the plan (decisions/2026-08-23 option 1). Profiles stay on disk as the
+     # rollback: delete a name here and it falls back to its Hermes profile.
+     "aston", "bmw", "bolt", "bugatti", "extro", "ferrari", "ford", "kenny", "lambo",
+     "mercedes", "nissan", "structuro", "ultron", "vision",
+     # New agents 2026-11-15 (no Hermes profiles): forge fan-out leaves + coursework.
+     "scout", "worker", "checker", "dean"}
 )
 
 # Per-agent tool grants for the claude engine. Default is read-only — pure
@@ -179,6 +188,13 @@ _CLAUDE_TOOLS_FOR = {
     # extro's six "CRM still empty" passes, exactly. Mirrors the tool line in
     # .claude/agents/bosch.md. It still cannot send: there is no send tool.
     "bosch": _CLAUDE_BUILD_WEB_TOOLS,
+    # 2026-11-15 moves. bmw writes a brief AND a sibling CSV per run; read-only here
+    # would reproduce extro's six empty passes. dean/worker produce files by design.
+    "bmw": _CLAUDE_BUILD_WEB_TOOLS,
+    "dean": _CLAUDE_BUILD_WEB_TOOLS,
+    "worker": _CLAUDE_BUILD_WEB_TOOLS,
+    "checker": _CLAUDE_RESEARCH_TOOLS,
+    "scout": "Read Grep Glob WebSearch WebFetch",
 }
 
 # Per-agent claude-engine timeout override. A write-enabled build pass (ultron/
@@ -221,9 +237,58 @@ def default_engine(codename: str) -> str:
     return "claude" if codename in _CLAUDE_ONLY_AGENTS else "hermes"
 
 
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_TIERS_PATH = _REPO_ROOT / "bin" / "agents" / "tiers.json"
+
+
+def _tiers() -> dict:
+    """bin/agents/tiers.json, re-read per call (tiny file), so a tier edit applies on the next
+    dispatch without a daemon restart. Fails soft to {}: dispatch falls back to the
+    module defaults rather than dying on a bad edit."""
+    try:
+        return json.loads(_TIERS_PATH.read_text(encoding="utf-8-sig"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def claude_model_for(codename: str) -> tuple:
+    """(model id, effort or None) for the claude engine, from bin/agents/tiers.json."""
+    t = _tiers()
+    a = (t.get("agents") or {}).get(codename) or {}
+    tier = (t.get("tiers") or {}).get(a.get("tier", "")) or {}
+    return tier.get("model") or _CLAUDE_AGENT_MODEL, tier.get("effort")
+
+
+def _fans_out(codename: str, t: dict) -> bool:
+    return codename not in set((t.get("no_fanout") or {}).get("list", []))
+
+
+def _connector_tools(codename: str, t: dict) -> list:
+    conn = t.get("connectors") or {}
+    a = (t.get("agents") or {}).get(codename) or {}
+    groups = a.get("connectors", conn.get("_default", []))
+    out = []
+    for g in groups:
+        for tool in conn.get(g, []) if isinstance(conn.get(g), list) else []:
+            if tool not in out and "," not in tool and " " not in tool:
+                out.append(tool)
+    return out
+
+
 def claude_tools_for(codename: str) -> str:
-    """Allowed-tools string for the claude engine. ultron/vision get write."""
-    return _CLAUDE_TOOLS_FOR.get(codename, _CLAUDE_READONLY_TOOLS)
+    """Allowed-tools string for the claude engine: the per-agent built-in grant, plus
+    `Agent` for agents allowed to fan out (subagents run inside the parent's permission
+    context, so a child can never exceed this list), plus the agent's connector grants
+    from tiers.json. fleet-deny.json still beats every entry here."""
+    base = _CLAUDE_TOOLS_FOR.get(codename, _CLAUDE_READONLY_TOOLS)
+    t = _tiers()
+    if not t:
+        return base
+    parts = base.split()
+    if _fans_out(codename, t) and "Agent" not in parts:
+        parts.append("Agent")
+    parts += [x for x in _connector_tools(codename, t) if x not in parts]
+    return " ".join(parts)
 
 
 # Fleet-wide tool denies, shared with the PowerShell dispatch (bin/lib/fleet-deny.json).
@@ -264,7 +329,20 @@ def claude_timeout_for(codename: str) -> int:
 # live — exhausts RAM + the Windows paging file and Bun panics (exit 3 /
 # WinError 1455 "paging file too small"). Serialize them: one claude -p at a
 # time, globally. Hermes runs are lighter (HTTP LLM calls) and stay parallel.
-_CLAUDE_CONCURRENCY = threading.Semaphore(1)
+def _bus_concurrency() -> int:
+    """Concurrent claude -p sessions the bus allows: tiers.json fanout.bus_claude_concurrency,
+    clamped to 1..4, default 1. Read once at daemon start. The way to run MANY agents is
+    in-process fan-out (one session, N subagents via the Agent tool, near-zero extra RAM),
+    not more processes."""
+    try:
+        p = Path(__file__).resolve().parents[2] / "bin" / "agents" / "tiers.json"
+        n = int(json.loads(p.read_text(encoding="utf-8-sig"))["fanout"]["bus_claude_concurrency"])
+        return max(1, min(4, n))
+    except Exception:  # noqa: BLE001
+        return 1
+
+
+_CLAUDE_CONCURRENCY = threading.Semaphore(_bus_concurrency())
 
 
 # Where Hermes installs on Windows. Used to find the launcher if it's not
@@ -331,7 +409,7 @@ def dispatch_timeout_for(codename: str) -> int:
 # strong enough for a real code audit at a fraction of opus cost; bump to
 # "claude-opus-4-8" here if audit depth slips. The win over the Hermes path is
 # the real Read/Grep/Bash tooling, not just the model tier.
-_CLAUDE_AGENT_MODEL = "claude-sonnet-4-6"
+_CLAUDE_AGENT_MODEL = "claude-sonnet-5-5"  # fallback only; per-agent model comes from bin/agents/tiers.json
 
 # The claude agent path genuinely runs longer than a Hermes chat — it reads
 # files with real tools. Give it more headroom than the Hermes cap. The dispatch
@@ -657,12 +735,15 @@ class SubagentClient:
         codename: str,
         task: str,
         *,
-        model: str = _CLAUDE_AGENT_MODEL,
+        model: Optional[str] = None,
         allowed_tools: Optional[str] = None,
         extra_disallowed: Optional[Sequence[str]] = None,
         builtin_tools: Optional[str] = None,
     ) -> AgentResult:
         """Run one agent via `claude -p --agent <codename>` instead of Hermes.
+
+        Model + effort come from bin/agents/tiers.json (claude_model_for) unless a caller
+        passes `model` explicitly.
 
         This is the heavy path: it loads the rich `.claude/agents/<codename>.md`
         definition and runs with real Claude Code tools at the repo root, so the
@@ -676,6 +757,9 @@ class SubagentClient:
         (read-only for most, Read/Write/Edit/Bash for ultron+vision).
         """
         claude_exe = _resolve_claude_exe()
+        tier_model, effort = claude_model_for(codename)
+        if not model:
+            model = tier_model
         bus = self._bus
         bus.set_agent(
             codename,
@@ -725,6 +809,8 @@ class SubagentClient:
             "--permission-mode", "dontAsk",
             "--output-format", "json",
         ]
+        if effort in ("low", "medium", "high", "xhigh", "max"):
+            cmd += ["--effort", effort]
         if builtin_tools is not None:
             # Availability allowlist: the session holds exactly these built-ins and
             # no MCP servers at all (verified live, ultron probe D, 2026-10-21).
