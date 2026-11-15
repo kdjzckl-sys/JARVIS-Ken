@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|62053|20261114024552 -->
+<!-- reflect-artifact: apply-queue.md|59556|20261114181400 -->
 ## Lessons (newest first)
 - [les-00032] helpful=0 harmful=0 seen=2026-11-14 [2026-11-14] Before a packet ships, grep it for runs of `?` where an en dash, em dash or middot should be (`???`, `??`) and restore the real characters, because Kenneth pastes these blocks straight into forms. In the 11-13 queue, the Dow Jones title reads "Internship Program ??? B2B Sales Intern", the form-answer line reads "Kenneth ?? Lionel ?? lionelke@shu.edu ?? 917-703-1115", and the cover letter and short answers say "10???15 appointments" and "May ??? Aug 2026". Pasted as-is, those corrupt the applicant's own numbers and the employer's role name.
 - [les-00031] helpful=0 harmful=0 seen=2026-11-12 [2026-11-12] When a queue is re-verified on a later day than it was generated, rewrite the stale header and body instead of appending a correction block: the artifact's front matter and top box say 11-08 and "5 days" while the appended RE-VERIFIED 11-12 block says both seats close tomorrow, and item 1's own text still says "7 days". Fix it by recomputing every "Days" cell, "N days" string, and "TONIGHT" label from the re-verify date and stamping that date in the title line, so no row contradicts the block above it.
