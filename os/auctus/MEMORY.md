@@ -369,5 +369,5 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-14: The /diagnostic page is LIVE (ANVIL 7421ffa).
   - Kenneth in ANVIL's tab: "no refunds at all, push". The Refund row is gone from live and from site/diagnostic/content.html.
   - Close-kit 02 + 02a clause 5 is now "5. NO REFUNDS / 5.1 The fee is not refundable, whether Client cancels before or after the kickoff call." 03-close-sequence lost "the refund terms".
-  - That 5.1 wording is TORQUE's draft; Kenneth signs off on it before the first Diagnostic goes out.
-  - The portal template templates/11-diagnostic-agreement.txt now matches clause 5 word for word: ANVIL, auctus-portal 5e712c6, committed locally, NOT pushed. Agreements already issued keep their stored text and hash. Still open for Kenneth: the 5.1 wording, and the entity (10.2).
+  - 5.1 wording APPROVED by Kenneth 2026-11-14: "the wording is fine, push it". The portal push was routed to ANVIL.
+  - The portal template templates/11-diagnostic-agreement.txt now matches clause 5 word for word: ANVIL, auctus-portal 5e712c6, committed locally, NOT pushed. Agreements already issued keep their stored text and hash. Still open for Kenneth: the entity (10.2).
