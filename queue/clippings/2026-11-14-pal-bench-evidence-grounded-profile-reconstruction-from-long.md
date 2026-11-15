@@ -2,7 +2,7 @@
 source_id: 2026-11-14-pal-bench-evidence-grounded-profile-reconstruction-from-long
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-14-pal-bench-evidence-grounded-profile-reconstruction-from-long.md
 queued: 2026-11-14 19:41:18
-status: pending
+status: ingested
 ---
 
 # Brief: PAL-Bench - Profile Reconstruction from Personal Albums

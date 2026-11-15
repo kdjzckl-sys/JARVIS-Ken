@@ -450,3 +450,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-14 19:11] clipping ingested (auto): **A Contradiction Judge Counted Reported Teammate Errors as Hallucinations: An Assertion-Aware Re-Score of One Multi-Agent LLM Harness**
 - [2026-11-14 19:19] clipping ingested (auto): **Automata from Agent Traces: Failure and Next-Step Prediction**
 - [2026-11-14 19:32] clipping ingested (auto): **GraphSkillAA: Attribution-Guided Skill-Graph Updating with Targeted Validation and Rollback**
+- [2026-11-14 19:41] clipping ingested (auto): **PAL-Bench: Evidence-Grounded Profile Reconstruction from Longitudinal Personal Albums**
+- [P1] auto-commit FAILED at git commit (2026-11-14): fatal: Unable to create 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock': File exists.. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)

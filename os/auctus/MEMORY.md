@@ -371,3 +371,7 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Close-kit 02 + 02a clause 5 is now "5. NO REFUNDS / 5.1 The fee is not refundable, whether Client cancels before or after the kickoff call." 03-close-sequence lost "the refund terms".
   - 5.1 wording APPROVED by Kenneth 2026-11-14: "the wording is fine, push it". The portal push was routed to ANVIL.
   - The portal template templates/11-diagnostic-agreement.txt now matches clause 5 word for word: ANVIL, auctus-portal 5e712c6, committed locally, NOT pushed. Agreements already issued keep their stored text and hash. Entity settled 2026-11-14: Kenneth has NO LLC yet, so the agreements name "Kenneth Lionel, doing business as Auctus Systems & Ops" and he signs as Owner. The 10.2 cap is his personal exposure.
+- 2026-11-14: ENTITY MISMATCH (found by ANVIL): auctus-portal scripts/fill-client-docs.mjs line 45 sets AUCTUS_ENTITY_TYPE_AND_STATE = "a New Jersey limited liability company". Templates 01, 02, 07, 08 and 11 use it.
+  - The generated Stanton MSA/DPA (data/client-docs/stanton-company-realtors/) call Auctus an LLC. There is NO LLC.
+  - Asked Kenneth whether those were sent or signed.
+  - Portal commits 5e712c6 (no refunds) + 510da34 (signer "Owner") are LOCAL. ANVIL is waiting for "push portal" typed in ANVIL's tab.
