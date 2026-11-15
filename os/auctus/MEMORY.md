@@ -417,6 +417,14 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - LESSON: my brief said "verified phone or it doesn't ship", which is stricter than bmw.md's own gate (main line ships marked `main-line`). That held 24 good leads.
   - Fixed: bmw is resumed to re-verify the main lines first-party, ship them, then run the West Coast RIAs (170) plus 6 unevaluated A/E.
   - Kenneth said "go" for bmw on 11-15.
+  - Run 2 result: 348 evaluated; 29 SHIPPED, all `main-line`, 0 direct dials. 28 RIAs (19 Tri-State, 9 West Coast) + 1 A/E (Tectonic) + 0 CPA. 1 sponsor_captive shipped (Citrin Cooperman Wealth, ranked last).
+  - Files: wiki/raw/agents/bmw/2026-11-15-pe-vc-niches.csv, with a copy in the run folder.
+  - Caveats:
+    - 7 rows are Focus Financial partner firms (CD&R + Stone Point): the platform may own the buying decision.
+    - Several are passive minority stakes, and about a third of the problem lines are niche-hypothesis only.
+    - 28 phones are Form ADV principal-office lines.
+  - market_tier came in free text; bmw was asked to normalize it to primary/secondary/unknown.
+  - The RIA-heavy list makes the vendor security sheet (Reg S-P) a gate before calls.
 - 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
   - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.
   - Apify is for public logged-out sources only, with no LinkedIn actors and spend caps. Kenneth creates the account/token himself.
