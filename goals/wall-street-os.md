@@ -6,6 +6,21 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-15, stark, 82nd pass)
+**No increment — re-verified, still blocked, unchanged from the 81st pass.** Lessons ledgers
+named in the brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still don't exist — `ls bin/loops/lessons/` lists the same 22 files, neither name among them.
+Checklist grep (`^- \[[ x]\]`) confirms the same single unchecked item — `Postgres parity for
+new workspaces` (line 1678), 14/15 checked. `mcp__neon__list_projects(search: "wall-street")` →
+zero results, still no Postgres host. Worktree (`wso-worktree-stark`, separate repo at
+`C:/Users/lionelke/Downloads/wso-worktree-stark`) clean at `689c13b` on `feat/accounts-connectors`
+— unchanged since the 50th pass. Live RAM check: **2183MB free (15,817MB total), commit 89%,
+battery 71%** — above the 1500MB floor this session opened under (1196MB free per the pulse
+hook), but moot regardless: there is still nothing to build against a database that doesn't
+exist, so kept this pass to git/grep/MCP-read only. **Nothing moves until Kenneth provisions a
+Postgres host (new Neon/Supabase project, or says to reuse an existing one) and hands over
+`DATABASE_URL` + `WSO_ORG_ID`.**
+
 ## Status note (2026-11-14, stark, 81st pass)
 **No increment — re-verified, still blocked, unchanged from the 80th pass.** Lessons ledgers
 named in the brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
