@@ -54,7 +54,7 @@
       ]
     },
     {
-      "vo": "What if our records are messy? Messy is fine. Send the last 30 days, as is.",
+      "vo": "What if our records are messy? Messy is fine.",
       "shots": [
         {
           "use": "dx",
@@ -200,7 +200,7 @@
       "evidence": "Framing only; the three questions are the page's own FAQ entries."
     },
     {
-      "claim": "What if our records are messy? Messy is fine. Send the last 30 days, as is",
+      "claim": "What if our records are messy? Messy is fine",
       "evidence": "Page FAQ: 'Messy is fine. Send the last 30 days of the workflow exactly as it lives today, in whatever form it exists.'"
     },
     {

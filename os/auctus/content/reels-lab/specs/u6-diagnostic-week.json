@@ -82,7 +82,7 @@
       "vo_file": "os/auctus/content/reels-lab/renders/u6-diagnostic-week/vo/s2-approved.mp3"
     },
     {
-      "vo": "Day two, we time every step as your team does it.",
+      "vo": "Day two, we time every step.",
       "shots": [
         {
           "use": "dx",
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "vo": "Day three, the map lands in your portal.",
+      "vo": "Day three, the map.",
       "shots": [
         {
           "use": "dx",
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "vo": "Days four to six, every fix gets priced against your records.",
+      "vo": "Days four to six, every fix gets priced.",
       "shots": [
         {
           "use": "dx",
@@ -163,7 +163,7 @@
                 "text": "Day 6"
               },
               "offset": 110,
-              "at": "against your records",
+              "at": "gets priced",
               "dur": 0.8
             }
           ]
@@ -228,15 +228,15 @@
       "evidence": "Table, Day 1 'Kickoff': 'A 45-minute call. We confirm the workflow and what fixed would mean.'"
     },
     {
-      "claim": "Day two, we time every step as your team does it",
+      "claim": "Day two, we time every step",
       "evidence": "Table, Day 2 'Watch it run': '90 minutes with the person who does the work. I time each step as they do it.'"
     },
     {
-      "claim": "Day three, the map lands in your portal",
+      "claim": "Day three, the map",
       "evidence": "Table, Day 3 'The map': 'The workflow map goes into your portal.'"
     },
     {
-      "claim": "Days four to six, every fix gets priced against your records",
+      "claim": "Days four to six, every fix gets priced",
       "evidence": "Table, Days 4-5 'The math': 'I price each fix against your records.' Day 6 'The numbers': 'The upside model goes into your portal: each fix, what it recovers, what it costs.'"
     },
     {
