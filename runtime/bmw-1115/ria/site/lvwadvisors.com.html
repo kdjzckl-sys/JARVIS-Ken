@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head> <script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>(()=>{class RocketLazyLoadScripts{constructor(){this.v="2.0.3",this.userEvents=["keydown","keyup","mousedown","mouseup","mousemove","mouseover","mouseenter","mouseout","mouseleave","touchmove","touchstart","touchend","touchcancel","wheel","click","dblclick","input","visibilitychange"],this.attributeEvents=["onblur","onclick","oncontextmenu","ondblclick","onfocus","onmousedown","onmouseenter","onmouseleave","onmousemove","onmouseout","onmouseover","onmouseup","onmousewheel","onscroll","onsubmit"]}async t(){this.i(),this.o(),/iP(ad|hone)/.test(navigator.userAgent)&&this.h(),this.u(),this.l(this),this.m(),this.k(this),this.p(this),this._(),await Promise.all([this.R(),this.L()]),this.lastBreath=Date.now(),this.S(this),this.P(),this.D(),this.O(),this.M(),await this.C(this.delayedScripts.normal),await this.C(this.delayedScripts.defer),await this.C(this.delayedScripts.async),this.F("domReady"),await this.T(),await this.j(),await this.I(),this.F("windowLoad"),await this.A(),window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this.everythingLoaded=!0,this.lastTouchEnd&&await new Promise((t=>setTimeout(t,500-Date.now()+this.lastTouchEnd))),this.H(),this.F("all"),this.U(),this.W()}i(){this.CSPIssue=sessionStorage.getItem("rocketCSPIssue"),document.addEventListener("securitypolicyviolation",(t=>{this.CSPIssue||"script-src-elem"!==t.violatedDirective||"data"!==t.blockedURI||(this.CSPIssue=!0,sessionStorage.setItem("rocketCSPIssue",!0))}),{isRocket:!0})}o(){window.addEventListener("pageshow",(t=>{this.persisted=t.persisted,this.realWindowLoadedFired=!0}),{isRocket:!0}),window.addEventListener("pagehide",(()=>{this.onFirstUserAction=null}),{isRocket:!0})}h(){let t;function e(e){t=e}window.addEventListener("touchstart",e,{isRocket:!0}),window.addEventListener("touchend",(function i(o){Math.abs(o.changedTouches[0].pageX-t.changedTouches[0].pageX)<10&&Math.abs(o.changedTouches[0].pageY-t.changedTouches[0].pageY)<10&&o.timeStamp-t.timeStamp<200&&(o.target.dispatchEvent(new PointerEvent("click",{target:o.target,bubbles:!0,cancelable:!0,detail:1})),event.preventDefault(),window.removeEventListener("touchstart",e,{isRocket:!0}),window.removeEventListener("touchend",i,{isRocket:!0}))}),{isRocket:!0})}q(t){this.userActionTriggered||("mousemove"!==t.type||this.firstMousemoveIgnored?"keyup"===t.type||"mouseover"===t.type||"mouseout"===t.type||(this.userActionTriggered=!0,this.onFirstUserAction&&this.onFirstUserAction()):this.firstMousemoveIgnored=!0),"click"===t.type&&t.preventDefault(),this.savedUserEvents.length>0&&(t.stopPropagation(),t.stopImmediatePropagation()),"touchstart"===this.lastEvent&&"touchend"===t.type&&(this.lastTouchEnd=Date.now()),"click"===t.type&&(this.lastTouchEnd=0),this.lastEvent=t.type,this.savedUserEvents.push(t)}u(){this.savedUserEvents=[],this.userEventHandler=this.q.bind(this),this.userEvents.forEach((t=>window.addEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})))}U(){this.userEvents.forEach((t=>window.removeEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0}))),this.savedUserEvents.forEach((t=>{t.target.dispatchEvent(new window[t.constructor.name](t.type,t))}))}m(){this.eventsMutationObserver=new MutationObserver((t=>{const e="return false";for(const i of t){if("attributes"===i.type){const t=i.target.getAttribute(i.attributeName);t&&t!==e&&(i.target.setAttribute("data-rocket-"+i.attributeName,t),i.target["rocket"+i.attributeName]=new Function("event",t),i.target.setAttribute(i.attributeName,e))}"childList"===i.type&&i.addedNodes.forEach((t=>{if(t.nodeType===Node.ELEMENT_NODE)for(const i of t.attributes)this.attributeEvents.includes(i.name)&&i.value&&""!==i.value&&(t.setAttribute("data-rocket-"+i.name,i.value),t["rocket"+i.name]=new Function("event",i.value),t.setAttribute(i.name,e))}))}})),this.eventsMutationObserver.observe(document,{subtree:!0,childList:!0,attributeFilter:this.attributeEvents})}H(){this.eventsMutationObserver.disconnect(),this.attributeEvents.forEach((t=>{document.querySelectorAll("[data-rocket-"+t+"]").forEach((e=>{e.setAttribute(t,e.getAttribute("data-rocket-"+t)),e.removeAttribute("data-rocket-"+t)}))}))}k(t){Object.defineProperty(HTMLElement.prototype,"onclick",{get(){return this.rocketonclick||null},set(e){this.rocketonclick=e,this.setAttribute(t.everythingLoaded?"onclick":"data-rocket-onclick","this.rocketonclick(event)")}})}S(t){function e(e,i){let o=e[i];e[i]=null,Object.defineProperty(e,i,{get:()=>o,set(s){t.everythingLoaded?o=s:e["rocket"+i]=o=s}})}e(document,"onreadystatechange"),e(window,"onload"),e(window,"onpageshow");try{Object.defineProperty(document,"readyState",{get:()=>t.rocketReadyState,set(e){t.rocketReadyState=e},configurable:!0}),document.readyState="loading"}catch(t){console.log("WPRocket DJE readyState conflict, bypassing")}}l(t){this.originalAddEventListener=EventTarget.prototype.addEventListener,this.originalRemoveEventListener=EventTarget.prototype.removeEventListener,this.savedEventListeners=[],EventTarget.prototype.addEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalAddEventListener.call(this,e,i,o):t.savedEventListeners.push({target:this,remove:!1,type:e,func:i,options:o})},EventTarget.prototype.removeEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalRemoveEventListener.call(this,e,i,o):t.savedEventListeners.push({target:this,remove:!0,type:e,func:i,options:o})}}F(t){"all"===t&&(EventTarget.prototype.addEventListener=this.originalAddEventListener,EventTarget.prototype.removeEventListener=this.originalRemoveEventListener),this.savedEventListeners=this.savedEventListeners.filter((e=>{let i=e.type,o=e.target||window;return"domReady"===t&&"DOMContentLoaded"!==i&&"readystatechange"!==i||("windowLoad"===t&&"load"!==i&&"readystatechange"!==i&&"pageshow"!==i||(this.B(i,o)&&(i="rocket-"+i),e.remove?o.removeEventListener(i,e.func,e.options):o.addEventListener(i,e.func,e.options),!1))}))}p(t){let e;function i(e){return t.everythingLoaded?e:e.split(" ").map((t=>"load"===t||t.startsWith("load.")?"rocket-jquery-load":t)).join(" ")}function o(o){function s(e){const s=o.fn[e];o.fn[e]=o.fn.init.prototype[e]=function(){return this[0]===window&&t.userActionTriggered&&("string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=i(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach((t=>{const e=arguments[0][t];delete arguments[0][t],arguments[0][i(t)]=e}))),s.apply(this,arguments),this}}if(o&&o.fn&&!t.allJQueries.includes(o)){const e={DOMContentLoaded:[],"rocket-DOMContentLoaded":[]};for(const t in e)document.addEventListener(t,(()=>{e[t].forEach((t=>t()))}),{isRocket:!0});o.fn.ready=o.fn.init.prototype.ready=function(i){function s(){parseInt(o.fn.jquery)>2?setTimeout((()=>i.bind(document)(o))):i.bind(document)(o)}return t.realDomReadyFired?!t.userActionTriggered||t.fauxDomReadyFired?s():e["rocket-DOMContentLoaded"].push(s):e.DOMContentLoaded.push(s),o([])},s("on"),s("one"),s("off"),t.allJQueries.push(o)}e=o}t.allJQueries=[],o(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){o(t)}})}P(){const t=new Map;document.write=document.writeln=function(e){const i=document.currentScript,o=document.createRange(),s=i.parentElement;let n=t.get(i);void 0===n&&(n=i.nextSibling,t.set(i,n));const c=document.createDocumentFragment();o.setStart(c,0),c.appendChild(o.createContextualFragment(e)),s.insertBefore(c,n)}}async R(){return new Promise((t=>{this.userActionTriggered?t():this.onFirstUserAction=t}))}async L(){return new Promise((t=>{document.addEventListener("DOMContentLoaded",(()=>{this.realDomReadyFired=!0,t()}),{isRocket:!0})}))}async I(){return this.realWindowLoadedFired?Promise.resolve():new Promise((t=>{window.addEventListener("load",t,{isRocket:!0})}))}M(){this.pendingScripts=[];this.scriptsMutationObserver=new MutationObserver((t=>{for(const e of t)e.addedNodes.forEach((t=>{"SCRIPT"!==t.tagName||t.noModule||t.isWPRocket||this.pendingScripts.push({script:t,promise:new Promise((e=>{const i=()=>{const i=this.pendingScripts.findIndex((e=>e.script===t));i>=0&&this.pendingScripts.splice(i,1),e()};t.addEventListener("load",i,{isRocket:!0}),t.addEventListener("error",i,{isRocket:!0}),setTimeout(i,1e3)}))})}))})),this.scriptsMutationObserver.observe(document,{childList:!0,subtree:!0})}async j(){await this.J(),this.pendingScripts.length?(await this.pendingScripts[0].promise,await this.j()):this.scriptsMutationObserver.disconnect()}D(){this.delayedScripts={normal:[],async:[],defer:[]},document.querySelectorAll("script[type$=rocketlazyloadscript]").forEach((t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)}))}async _(){await this.L();let t=[];document.querySelectorAll("script[type$=rocketlazyloadscript][data-rocket-src]").forEach((e=>{let i=e.getAttribute("data-rocket-src");if(i&&!i.startsWith("data:")){i.startsWith("//")&&(i=location.protocol+i);try{const o=new URL(i).origin;o!==location.origin&&t.push({src:o,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}catch(t){}}})),t=[...new Map(t.map((t=>[JSON.stringify(t),t]))).values()],this.N(t,"preconnect")}async $(t){if(await this.G(),!0!==t.noModule||!("noModule"in HTMLScriptElement.prototype))return new Promise((e=>{let i;function o(){(i||t).setAttribute("data-rocket-status","executed"),e()}try{if(navigator.userAgent.includes("Firefox/")||""===navigator.vendor||this.CSPIssue)i=document.createElement("script"),[...t.attributes].forEach((t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),i.setAttribute(e,t.nodeValue))})),t.text&&(i.text=t.text),t.nonce&&(i.nonce=t.nonce),i.hasAttribute("src")?(i.addEventListener("load",o,{isRocket:!0}),i.addEventListener("error",(()=>{i.setAttribute("data-rocket-status","failed-network"),e()}),{isRocket:!0}),setTimeout((()=>{i.isConnected||e()}),1)):(i.text=t.text,o()),i.isWPRocket=!0,t.parentNode.replaceChild(i,t);else{const i=t.getAttribute("data-rocket-type"),s=t.getAttribute("data-rocket-src");i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",o,{isRocket:!0}),t.addEventListener("error",(i=>{this.CSPIssue&&i.target.src.startsWith("data:")?(console.log("WPRocket: CSP fallback activated"),t.removeAttribute("src"),this.$(t).then(e)):(t.setAttribute("data-rocket-status","failed-network"),e())}),{isRocket:!0}),s?(t.fetchPriority="high",t.removeAttribute("data-rocket-src"),t.src=s):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}}catch(i){t.setAttribute("data-rocket-status","failed-transform"),e()}}));t.setAttribute("data-rocket-status","skipped")}async C(t){const e=t.shift();return e?(e.isConnected&&await this.$(e),this.C(t)):Promise.resolve()}O(){this.N([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}N(t,e){this.trash=this.trash||[];let i=!0;var o=document.createDocumentFragment();t.forEach((t=>{const s=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(s&&!s.startsWith("data:")){const n=document.createElement("link");n.href=s,n.rel=e,"preconnect"!==e&&(n.as="script",n.fetchPriority=i?"high":"low"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),t.nonce&&(n.nonce=t.nonce),o.appendChild(n),this.trash.push(n),i=!1}})),document.head.appendChild(o)}W(){this.trash.forEach((t=>t.remove()))}async T(){try{document.readyState="interactive"}catch(t){}this.fauxDomReadyFired=!0;try{await this.G(),document.dispatchEvent(new Event("rocket-readystatechange")),await this.G(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.G(),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this.G(),window.dispatchEvent(new Event("rocket-DOMContentLoaded"))}catch(t){console.error(t)}}async A(){try{document.readyState="complete"}catch(t){}try{await this.G(),document.dispatchEvent(new Event("rocket-readystatechange")),await this.G(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.G(),window.dispatchEvent(new Event("rocket-load")),await this.G(),window.rocketonload&&window.rocketonload(),await this.G(),this.allJQueries.forEach((t=>t(window).trigger("rocket-jquery-load"))),await this.G();const t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this.G(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}catch(t){console.error(t)}}async G(){Date.now()-this.lastBreath>45&&(await this.J(),this.lastBreath=Date.now())}async J(){return document.hidden?new Promise((t=>setTimeout(t))):new Promise((t=>requestAnimationFrame(t)))}B(t,e){return e===document&&"readystatechange"===t||(e===document&&"DOMContentLoaded"===t||(e===window&&"DOMContentLoaded"===t||(e===window&&"load"===t||e===window&&"pageshow"===t)))}static run(){(new RocketLazyLoadScripts).t()}}RocketLazyLoadScripts.run()})();</script>
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=6">
+
+	<link rel="profile" href="http://gmpg.org/xfn/11" />
+	<link rel="pingback" href="https://lvwadvisors.com/xmlrpc.php" />
+
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script type="rocketlazyloadscript">window.dataLayer = window.dataLayer || [];</script>
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Homepage - LVW Advisors</title><link rel="preload" data-rocket-preload as="font" href="https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-Bold-feea7bfd.woff2" crossorigin><link rel="preload" data-rocket-preload as="font" href="https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-SemiBold-806ff7b0.woff2" crossorigin><link rel="preload" data-rocket-preload as="font" href="https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-Italic-b4048dd7.woff2" crossorigin><link rel="preload" data-rocket-preload as="font" href="https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-Regular-39da0c8d.woff2" crossorigin><style id="wpr-usedcss">img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}:root{--swiper-theme-color:#007aff}.swiper{margin-left:auto;margin-right:auto;position:relative;overflow:hidden;list-style:none;padding:0;z-index:1}.swiper-wrapper{position:relative;width:100%;height:100%;z-index:1;display:flex;transition-property:transform;box-sizing:content-box}.swiper-wrapper{transform:translateZ(0)}.swiper-pointer-events{touch-action:pan-y}.swiper-slide{flex-shrink:0;width:100%;height:100%;position:relative;transition-property:transform}.swiper-slide-invisible-blank{visibility:hidden}:root{--swiper-navigation-size:44px}.swiper-button-next,.swiper-button-prev{position:absolute;top:50%;width:calc(var(--swiper-navigation-size)/ 44 * 27);height:var(--swiper-navigation-size);margin-top:calc(0px - (var(--swiper-navigation-size)/ 2));z-index:10;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--swiper-navigation-color,var(--swiper-theme-color))}.swiper-button-next.swiper-button-disabled,.swiper-button-prev.swiper-button-disabled{opacity:.35;cursor:auto;pointer-events:none}.swiper-button-next.swiper-button-hidden,.swiper-button-prev.swiper-button-hidden{opacity:0;cursor:auto;pointer-events:none}.swiper-navigation-disabled .swiper-button-next,.swiper-navigation-disabled .swiper-button-prev{display:none!important}.swiper-button-next:after,.swiper-button-prev:after{font-family:swiper-icons;font-size:var(--swiper-navigation-size);text-transform:none!important;letter-spacing:0;font-variant:initial;line-height:1}.swiper-button-prev{left:10px;right:auto}.swiper-button-prev:after{content:"prev"}.swiper-button-next{right:10px;left:auto}.swiper-button-next:after{content:"next"}.swiper-button-lock{display:none}.swiper-pagination{position:absolute;text-align:center;transition:.3s opacity;transform:translateZ(0);z-index:10}.swiper-scrollbar{border-radius:10px;position:relative;-ms-touch-action:none;background:rgba(0,0,0,.1)}.swiper-scrollbar-disabled>.swiper-scrollbar,.swiper-scrollbar.swiper-scrollbar-disabled{display:none!important}.swiper-horizontal>.swiper-scrollbar,.swiper-scrollbar.swiper-scrollbar-horizontal{position:absolute;left:1%;bottom:3px;z-index:50;height:5px;width:98%}.swiper-scrollbar.swiper-scrollbar-vertical{position:absolute;right:3px;top:1%;z-index:50;width:5px;height:98%}.swiper-scrollbar-drag{height:100%;width:100%;position:relative;background:rgba(0,0,0,.5);border-radius:10px;left:0;top:0}.swiper-scrollbar-lock{display:none}.swiper-zoom-container{width:100%;height:100%;display:flex;justify-content:center;align-items:center;text-align:center}.swiper-zoom-container>img,.swiper-zoom-container>svg{max-width:100%;max-height:100%;-o-object-fit:contain;object-fit:contain}.swiper-slide-zoomed{cursor:move}.swiper-lazy-preloader{width:42px;height:42px;position:absolute;left:50%;top:50%;margin-left:-21px;margin-top:-21px;z-index:10;transform-origin:50%;box-sizing:border-box;border:4px solid var(--swiper-preloader-color,var(--swiper-theme-color));border-radius:50%;border-top-color:transparent}.swiper:not(.swiper-watch-progress) .swiper-lazy-preloader{animation:1s linear infinite swiper-preloader-spin}@keyframes swiper-preloader-spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.swiper .swiper-notification{position:absolute;left:0;top:0;pointer-events:none;opacity:0;z-index:-1000}[data-aos][data-aos][data-aos-duration="50"],body[data-aos-duration="50"] [data-aos]{transition-duration:50ms}[data-aos][data-aos][data-aos-delay="50"],body[data-aos-delay="50"] [data-aos]{transition-delay:0s}[data-aos][data-aos][data-aos-delay="50"].aos-animate,body[data-aos-delay="50"] [data-aos].aos-animate{transition-delay:50ms}[data-aos][data-aos][data-aos-duration="100"],body[data-aos-duration="100"] [data-aos]{transition-duration:.1s}[data-aos][data-aos][data-aos-delay="100"],body[data-aos-delay="100"] [data-aos]{transition-delay:0s}[data-aos][data-aos][data-aos-delay="100"].aos-animate,body[data-aos-delay="100"] [data-aos].aos-animate{transition-delay:.1s}[data-aos][data-aos][data-aos-duration="250"],body[data-aos-duration="250"] [data-aos]{transition-duration:.25s}[data-aos][data-aos][data-aos-delay="250"],body[data-aos-delay="250"] [data-aos]{transition-delay:0s}[data-aos][data-aos][data-aos-delay="250"].aos-animate,body[data-aos-delay="250"] [data-aos].aos-animate{transition-delay:.25s}[data-aos][data-aos][data-aos-duration="400"],body[data-aos-duration="400"] [data-aos]{transition-duration:.4s}[data-aos][data-aos][data-aos-delay="400"],body[data-aos-delay="400"] [data-aos]{transition-delay:0s}[data-aos][data-aos][data-aos-delay="400"].aos-animate,body[data-aos-delay="400"] [data-aos].aos-animate{transition-delay:.4s}[data-aos][data-aos][data-aos-duration="600"],body[data-aos-duration="600"] [data-aos]{transition-duration:.6s}[data-aos][data-aos][data-aos-delay="600"],body[data-aos-delay="600"] [data-aos]{transition-delay:0s}[data-aos][data-aos][data-aos-delay="600"].aos-animate,body[data-aos-delay="600"] [data-aos].aos-animate{transition-delay:.6s}[data-aos][data-aos][data-aos-duration="1000"],body[data-aos-duration="1000"] [data-aos]{transition-duration:1s}[data-aos][data-aos][data-aos-delay="1000"],body[data-aos-delay="1000"] [data-aos]{transition-delay:0s}[data-aos][data-aos][data-aos-delay="1000"].aos-animate,body[data-aos-delay="1000"] [data-aos].aos-animate{transition-delay:1s}[data-aos][data-aos][data-aos-duration="1500"],body[data-aos-duration="1500"] [data-aos]{transition-duration:1.5s}[data-aos][data-aos][data-aos-delay="1500"],body[data-aos-delay="1500"] [data-aos]{transition-delay:0s}[data-aos][data-aos][data-aos-delay="1500"].aos-animate,body[data-aos-delay="1500"] [data-aos].aos-animate{transition-delay:1.5s}[data-aos]{pointer-events:none}[data-aos].aos-animate{pointer-events:auto}[data-aos][data-aos][data-aos-easing=linear],body[data-aos-easing=linear] [data-aos]{transition-timing-function:cubic-bezier(.25,.25,.75,.75)}[data-aos][data-aos][data-aos-easing=ease],body[data-aos-easing=ease] [data-aos]{transition-timing-function:ease}@media screen{html:not(.no-js) [data-aos^=fade][data-aos^=fade]{opacity:0;transition-property:opacity,transform}html:not(.no-js) [data-aos^=fade][data-aos^=fade].aos-animate{opacity:1;transform:none}html:not(.no-js) [data-aos=fade-up]{transform:translate3d(0,100px,0)}html:not(.no-js) [data-aos=fade-down]{transform:translate3d(0,-100px,0)}html:not(.no-js) [data-aos=fade-right]{transform:translate3d(-100px,0,0)}html:not(.no-js) [data-aos=fade-left]{transform:translate3d(100px,0,0)}html:not(.no-js) [data-aos^=zoom][data-aos^=zoom]{opacity:0;transition-property:opacity,transform}html:not(.no-js) [data-aos^=zoom][data-aos^=zoom].aos-animate{opacity:1;transform:translateZ(0) scale(1)}html:not(.no-js) [data-aos^=slide][data-aos^=slide]{transition-property:transform;visibility:hidden}html:not(.no-js) [data-aos^=slide][data-aos^=slide].aos-animate{visibility:visible;transform:translateZ(0)}html:not(.no-js) [data-aos^=flip][data-aos^=flip]{backface-visibility:hidden;transition-property:transform}}:root{--app-height:100vh;--shell-gutter:60px;--shell-max-width:1155px;--shell-max-width-lg:1200px;--shell-max-width-xl:1290px;--shell-max-width-sm:864px;--fade-opacity:.6}*{padding:0;margin:0;outline:0;box-sizing:border-box}:after,:before{box-sizing:inherit}footer,header,main,nav,section{display:block}template{display:none}html{-webkit-tap-highlight-color:transparent;tap-highlight-color:rgba(0,0,0,0)}body{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;font-smoothing:antialiased;-webkit-text-size-adjust:none;-moz-text-size-adjust:none;text-size-adjust:none}iframe,img,object,video{max-width:100%}iframe,img{border:0}img{height:auto;display:inline-block;vertical-align:middle}strong{font-weight:700}address{font-style:normal}svg:not(:root){overflow:hidden}a,button,input[type=button],input[type=file],input[type=image],input[type=reset],input[type=submit],label[for]{cursor:pointer}a[href^=tel],button[disabled],input[disabled],select[disabled],textarea[disabled]{cursor:default}button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0}a[href^=tel],input[type=date],input[type=email],input[type=number],input[type=password],input[type=search],input[type=tel],input[type=text],input[type=url],textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none}input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none;-moz-appearance:none;appearance:none}textarea{overflow:auto;-webkit-overflow-scrolling:touch;overflow-scrolling:touch}button,input,optgroup,select,textarea{font-family:inherit;font-size:inherit;color:inherit;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;font-smoothing:antialiased}button,select{text-transform:none}table{width:100%;border-collapse:collapse;border-spacing:0}nav ul{list-style:none}input::-moz-placeholder{color:inherit;opacity:1}input::placeholder{color:inherit;opacity:1}textarea::-moz-placeholder{color:inherit;opacity:1}textarea::placeholder{color:inherit;opacity:1}input:-webkit-autofill{-webkit-text-fill-color:inherit;box-shadow:0 0 0 1000px #fff inset}input[type=button],input[type=date],input[type=email],input[type=search],input[type=submit],input[type=tel],input[type=text],textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none}@font-face{font-family:Montserrat;src:url(https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-Bold-feea7bfd.woff2) format("woff2"),url(https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-Bold-d4588c47.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:Montserrat;src:url(https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-SemiBold-806ff7b0.woff2) format("woff2"),url(https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-SemiBold-37c7d0dc.woff) format("woff");font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:Montserrat;src:url(https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-Italic-b4048dd7.woff2) format("woff2"),url(https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-Italic-e2f8dabe.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:Montserrat;src:url(https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-Regular-39da0c8d.woff2) format("woff2"),url(https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/Montserrat-Regular-3cb7a91b.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}html{scroll-behavior:smooth}body{--admin-bar-height:0px;position:relative;min-width:320px;background:#fff;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400;font-size:16px;line-height:1.2;color:#000;background:#eef2f6}body:before{content:"";position:absolute;z-index:101;left:0;top:0;height:100%;width:100%;background:rgba(0,0,0,.25);opacity:0;visibility:hidden;pointer-events:none}body:after{content:"";z-index:99999;position:fixed;inset:var(--admin-bar-height) 0 0;background-repeat:no-repeat;background-size:min(15%,100px) auto;background-position:center center;background-image:url(https://lvwadvisors.com/wp-content/themes/lvw-advisors/dist/spinner-aaebf981.svg);background-color:#ffffffab;transition-property:opacity,visibility;transition-duration:.4s;transition-timing-function:ease;opacity:0;visibility:hidden}body.is-loading:after{opacity:1;visibility:visible}body.has-overlay:before{opacity:1;visibility:visible;pointer-events:auto}@media (max-width:782px){#wpadminbar{position:fixed}}a{color:inherit;text-decoration:underline}a:hover,a[href^=tel]{text-decoration:none}.h1,.h2,h1,h2,h3,h4,h5,h6{margin-bottom:.6em;font-weight:700;line-height:1}.h1,h1{font-size:60px;line-height:1.12;font-weight:600}@media (max-width:1199px){.h1,h1{font-size:52px}}@media (max-width:1023px){:root{--shell-gutter:30px}.h1,h1{font-size:48px}}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){:root{--shell-gutter:20px}.h1,h1{font-size:36px}}.h2,h2{font-size:36px}@media (max-width:1023px){.h2,h2{font-size:32px}}h3{font-size:30px}h4{font-size:24px}h5{font-size:18px}h6{font-size:16px}dl,hr,p,table,ul{margin-bottom:1.2em}dl:last-child,h1:last-child,h1[class],h2:last-child,h2[class],h3:last-child,h3[class],h4:last-child,h4[class],h5:last-child,h5[class],h6:last-child,h6[class],p:last-child,table:last-child,ul:last-child{margin-bottom:0}footer,section{--extra-padding:130px}section:has(+.has-shadow){position:relative;z-index:1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}.hidden,[hidden]{display:none}.disabled,[disabled]{cursor:default}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.hidden-xs{display:none!important}}@media (min-width:767.02px) and (max-width:1023px){.hidden-sm{display:none!important}}.w-17.w-17{width:17px}.h-17.h-17{height:17px}.w-20.w-20{width:20px}.h-20.h-20{height:20px}.screen-reader-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}.has-shadow{position:relative;background:linear-gradient(180deg,rgba(252,246,246,0) 0,#fcf6f6 50%,rgba(252,246,246,0) 100%);overflow:hidden}.has-shadow:before{content:"";position:absolute;z-index:0;left:50%;top:-5%;transform:translate(-50%);background:#38627c;width:23%;aspect-ratio:1/.8;filter:blur(250px);border-radius:50%}.zi-1{position:relative;z-index:1}.close-btn{all:unset;cursor:pointer;transition:opacity .4s cubic-bezier(.4,0,.2,1)}.close-btn .ico{width:45px;height:45px;border:1px solid #1d1e23;border-radius:50%}.close-btn .ico svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;display:block}.close-btn .ico path{display:block;width:13px;height:13px;fill:#1d1e23}.close-btn--white .ico{border-color:#fff}.close-btn--white .ico path{fill:#fff}.pagination{--page-size:51px;width:100%;display:flex;align-items:center;justify-content:center;padding:20px 0}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.pagination{flex-wrap:wrap}}.pagination a{text-decoration:none}.pagination ul{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;list-style:none;margin-bottom:0;padding:0 20px}.pagination ul li{margin:0 5px}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.pagination ul{width:100%;order:-1;padding:0;margin-bottom:20px;justify-content:center}.pagination ul li:first-child{margin-left:0}.pagination ul li:last-child{margin-right:0}}.pagination ul a,.pagination ul span{background-color:transparent;font-size:14px;color:#000;width:var(--page-size);height:var(--page-size);display:block;text-align:center;line-height:var(--page-size);transition:all .4s;border-radius:50%}.pagination ul .current,.pagination ul a:hover{color:#fff;background-color:#38627c}.popup{--icon-size:17px;--icon-offset:8px;--search-height:52px;position:fixed;z-index:101;left:0;top:var(--admin-bar-height);width:100%;height:var(--app-height);opacity:0;visibility:hidden;pointer-events:none;transition-property:opacity,visibility;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.popup:before{content:"";position:absolute;left:0;top:0;height:100%;width:100%;background:rgba(29,30,35,.8)}.popup .popup__inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:100%;padding-inline:var(--shell-gutter)}.popup .popup__search{min-width:50vw}.popup .popup__close-btn{position:absolute;z-index:2;right:var(--shell-gutter);top:var(--shell-gutter)}body.popup-open .popup{opacity:1;visibility:visible;pointer-events:auto}.award{display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:210px;background:#fff;padding:23px 37px;border-radius:12px;width:385px;height:100%}.award>img{max-height:150px;-o-object-fit:contain;object-fit:contain;margin-bottom:20px}.award>img:last-child{margin-bottom:0}.award p{font-size:10px}.award--slider{min-height:initial}@media (max-width:1023px){footer,section{--extra-padding:0}.award--slider{padding:20px}}.awards{--items-gap:15px}.awards .awards__items{min-height:300px}.awards .awards__items+.awards__items{margin-top:var(--items-gap)}.awards .awards__items__inner{display:flex;gap:var(--items-gap)}.awards .awards__item{text-align:center}.awards--slider .awards__items{min-height:initial}.awards--slider .awards__items__inner{display:flex;gap:initial}.awards--slider .awards__item{width:385px;display:flex;height:auto}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.popup .popup__search{min-width:80vw}.award--slider{width:100%}.awards--slider .awards__item{width:320px}}@media (max-width:374px){.awards--slider .awards__item{width:280px}}.box{background:#fff;padding:48px 52px;box-shadow:0 0 30px #a1a1b940;height:100%;border-radius:12px}.box .box__content,.box .box__head{margin-bottom:25px}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.box{padding:34px 38px}.box .box__content{font-size:16px}}.boxes{--row-gap:13px;--col-gap:13px}.boxes .boxes__items{display:flex;flex-wrap:wrap;margin:calc(-1 * var(--row-gap)) calc(-1 * var(--col-gap))}@media (max-width:1023px){.boxes .boxes__items{flex-direction:column;flex-wrap:nowrap}}.boxes .boxes__item{flex:0 0 50%;padding:var(--row-gap) var(--col-gap)}.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;gap:12px;justify-content:center;align-items:center;padding:13px 20px;background:#dd9815;color:#fff;border-radius:120px;font:600 16px Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;border:1px solid transparent;transition-property:background-color,color,border-color;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.btn .ico path,.btn .ico svg{transition-property:fill,stroke;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.btn--white{border-color:#1d1e23;background:#fff;color:#1d1e23}@media (hover:hover) and (pointer:fine){.close-btn:hover{opacity:var(--fade-opacity)}.btn:hover{background:#fff;color:#1d1e23;border-color:#1d1e23}.btn:hover .ico path,.btn:hover .ico svg{fill:#dd9815}.btn--white:hover{background:#dd9815;color:#fff;border-color:transparent}.btn--white:hover .ico path{fill:#fff}.btn--dot.btn--white:hover:before{background:#fff}}.btn--transparent{background:0 0;border-color:currentColor;color:inherit}.btn--dot{--icon-size:16px;--icon-offset:20px;--text-offset:12px;position:relative;padding-left:calc(var(--icon-size) + var(--icon-offset) + var(--text-offset))}.btn--dot:before{content:"";position:absolute;left:var(--icon-offset);top:50%;transform:translateY(-50%);width:var(--icon-size);height:var(--icon-size);background:#dd9815;border-radius:50%;transition:background-color .4s cubic-bezier(.4,0,.2,1)}.btn--squared{border-radius:5px}.btn--dark-text{color:#000}.card{position:relative;background:#fff;display:flex;flex-direction:column;height:100%;padding:5px;border-radius:12px;overflow:hidden;box-shadow:0 0 30px #a1a1b940}.card a{text-decoration:none}.card .card__body{padding:35px 30px}.card .card__category{margin-bottom:20px;color:#38627c;text-transform:uppercase;font-weight:700}.card .card__head{display:block;margin-bottom:20px;transition:color .4s cubic-bezier(.4,0,.2,1);color:#2f313a}.card .card__head h4{font:700 20px/1.5 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.card .card__body{padding:20px}.card .card__head{font-size:18px}}.card .card__subhead{margin-bottom:10px}.card .card__image{position:relative;display:block;padding-bottom:52%;border-radius:8px;overflow:hidden}.card .card__image>img{position:absolute;left:0;top:0;height:100%;width:100%;-o-object-fit:cover;object-fit:cover}.card .card__image-overlay{background:rgba(0,0,0,.5);position:absolute;z-index:1;left:0;top:0;height:100%;width:100%;opacity:0;display:flex;justify-content:center;align-items:center;color:#fff;font:700 20px/1 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;visibility:hidden;pointer-events:none;transition-property:opacity,visibility;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.card .card__date{color:#7a8b9e}.cards{--row-gap:13px;--col-gap:13px}.cards .cards__items{display:flex;flex-wrap:wrap;margin:calc(-1 * var(--row-gap)) calc(-1 * var(--col-gap))}.cards .cards__item{flex:0 0 33.33%;padding:var(--row-gap) var(--col-gap)}@media (max-width:1023px){.cards .cards__item{flex:1 0 50%}}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.cards .cards__item{flex:0 0 100%}}.footer{width:100%;background:#38627c;color:#fff;font-size:17px}.footer .shell{max-width:calc(1330px + var(--shell-gutter) * 2)}.footer ul{list-style:none}.footer a:not([class]){text-decoration:none;transition-property:color,opacity;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.footer .footer__inner{padding:75px 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}.footer .footer__cols{--col-gap:30px;--row-gap:0px;display:flex;justify-content:space-between;gap:var(--row-gap) var(--col-gap)}@media (max-width:1199px){.footer .footer__cols{--col-gap:50px;--row-gap:50px;flex-wrap:wrap;justify-content:flex-start}}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.footer .footer__cols{flex-direction:column;align-items:center;text-align:center}}.footer .footer__col:first-child{flex:0 0 calc(23% - var(--col-gap))}@media (max-width:1199px){.footer .footer__col:first-child{flex:0 0 100%}}.footer .footer__col:nth-child(2){flex:0 0 calc(23% - var(--col-gap))}.footer .footer__col:nth-child(3){flex:0 0 calc(21% - var(--col-gap))}.footer .footer__col:nth-child(4){flex:0 0 calc(26% - var(--col-gap))}.footer .footer__col-head{font:600 20px/1 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;margin-bottom:34px;padding-top:5px}.footer .footer__logo{max-width:93px;margin-bottom:32px}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.footer .footer__logo{margin:0 auto 32px}}.footer .footer__logo a{display:block}.footer .footer__copy{line-height:1.7;margin-bottom:37px}.footer .footer__socials ul{display:flex;align-items:center;gap:6px}.footer .footer__socials .ico{width:20px;height:20px}.footer .footer__contacts{max-width:190px;line-height:1.7}.footer .footer__contacts>ul>li:first-child{margin-bottom:25px}.footer .footer__nav ul li:not(:last-child){margin-bottom:9px}.footer .footer__foot{padding-block:22px;background:#1a1b1f}.footer .footer__foot-nav{--row-gap:0px;--col-gap:13px}.footer .footer__foot-nav ul{display:flex;margin:calc(var(--row-gap) * -1) calc(var(--col-gap) * -1)}.footer .footer__foot-nav li{position:relative;padding:var(--row-gap) var(--col-gap)}.footer .footer__foot-nav li:before{content:"";position:absolute;right:100%;top:0;height:100%;width:1px;background:rgba(255,255,255,.2)}.footer .footer__foot-nav li:first-child:before{display:none}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.footer .footer__socials ul{justify-content:center}.footer .footer__foot-nav ul{flex-wrap:wrap;gap:10px}.footer .footer__foot-nav li:nth-child(odd):before{display:none}.footer .footer__foot-nav li{flex:0 0 calc(50% - 10px)}}.footer .footer__bottom-text{padding:50px 0;text-align:justify}.footer .footer__bottom-text p{font-size:15px;opacity:.75}.footer .footer__bottom-text a{text-decoration:underline}.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme .gform-button,.gform_wrapper.gform_wrapper.gravity-theme .gform_footer button,.gform_wrapper.gform_wrapper.gravity-theme .gform_footer input{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;padding:16px 20px;background:#dd9815;color:#fff;border-radius:5px;font:600 15px Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;min-width:137px;border:1px solid transparent;transition-property:background-color,color,border-color;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (hover:hover) and (pointer:fine){.card .card__link:hover .card__head{color:#38627c}.card .card__link:hover .card__category{text-decoration:underline}.card .card__link:hover .card__image-overlay{opacity:1;visibility:visible;pointer-events:auto}.footer a:not([class]):hover{color:#dd9815}.footer .footer__socials a:hover{opacity:var(--fade-opacity)}.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme .gform-button:hover,.gform_wrapper.gform_wrapper.gravity-theme .gform_footer button:hover,.gform_wrapper.gform_wrapper.gravity-theme .gform_footer input:hover{background:#fff;color:#1d1e23;border-color:#1d1e23}.member a:hover{color:#dd9815}}.form-newsletter{text-align:left}.form-newsletter .gform_wrapper ::-moz-placeholder{color:#ffffffb3;font-weight:600}.form-newsletter .gform_wrapper ::placeholder{color:#ffffffb3;font-weight:600}.form-newsletter .gform_heading{line-height:1.7;margin-bottom:27px;color:#fff}.form-newsletter .gfield:not(.gfield--type-submit){flex:0 0 72%}.form-newsletter .gfield--type-submit{flex:1 0 auto}.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme input[type=date],.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme input[type=email],.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme input[type=number],.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme input[type=password],.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme input[type=search],.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme input[type=tel],.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme input[type=text],.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme input[type=url],.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme select,.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme textarea{width:100%;height:55px;padding:18px;border-radius:5px 0 0 5px;font-weight:inherit;height:100%;border:1px solid rgba(255,255,255,.2);border-right:none;background:rgba(255,255,255,.03);color:#ffffffb3}.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme .gform_fields{grid-gap:0}.form-newsletter .gform_wrapper.gform_wrapper.gravity-theme .gform-button{min-width:102px;height:100%;display:block;border-left:none;border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px}.form-newsletter .gform_wrapper.gravity-theme .gform_fields{display:flex;gap:0;min-width:364px}.form-newsletter .ginput_container_email{height:100%}.form-search form{display:flex;border-bottom:1px solid rgba(29,30,35,.15);color:#2f313a;font-size:18px}.form-search input{border:none;padding-block:20px;background:0 0;width:100%}.form-search .search__row:first-child{flex:1 0 auto}.form-search .search__btn{background:0 0;border:none;width:54px;height:100%}.form-search--light form{border-color:#fff;color:#fff}.form-search--light .ico svg{fill:#fff}.header{position:fixed;top:var(--admin-bar-height);left:0;width:100%;z-index:100;transition-property:background-color;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1);background:0 0;color:#fff}.header .header__wrapper{padding:24px 0;transition:height .4s cubic-bezier(.4,0,.2,1)}.header .header__inner{display:grid;grid-template-columns:minmax(140px,1fr) auto 1fr;align-items:center;gap:40px}.header .header__logo a{display:block;width:160px;will-change:width;transition:width .4s cubic-bezier(.4,0,.2,1)}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.form-newsletter .gform_wrapper.gravity-theme .gform_fields{min-width:initial}.form-search form{font-size:16px}.header .header__logo a{width:140px}.hero .hero__bg>img{-o-object-position:25% 50%;object-position:25% 50%}}.header .header__actions{display:flex;justify-content:flex-end;gap:14px}@media (max-width:1023px){.header .header__inner{grid-template-columns:1fr auto}.header .header__actions{justify-content:flex-start}}.header .header__actions>.btn{font-size:15px;white-space:nowrap}.header.is-scrolled,.wrapper:has(.hero--listing) .header,.wrapper:not(:has(.hero)) .header{background:#eef2f6;color:#000}.header.is-scrolled .header__logo a,.wrapper:has(.hero--listing) .header .header__logo a,.wrapper:not(:has(.hero)) .header .header__logo a{width:93px}.wrapper:has(.hero--listing) .header{background:#f0f0f0}.headline{--line-offset:30px;text-align:center;display:flex;flex-direction:column;align-items:center}.headline:not(:only-child){margin-bottom:60px}.headline .headline__subtitle{display:inline-block;background:#fff;padding:10px 12px;font:700 20px/1 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;color:#38627c;border-radius:4px;margin-bottom:10px}.headline .headline__title{position:relative;padding-bottom:var(--line-offset);max-width:576px;font:700 36px Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;margin-bottom:20px}@media (max-width:1023px){.headline .headline__title{font-size:32px}}.headline .headline__title:after{content:"";position:absolute;top:100%;left:50%;transform:translate(-50%,-50%);width:87px;height:8px;border-radius:12px;background:#dd9815}.headline .headline__content{font:18px/1.72 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;max-width:700px;margin:var(--line-offset) auto 0}.headline--left{text-align:left;align-items:flex-start}.headline--left .headline__title:after{left:0;transform:translate(0)}.headline--no-ornament .headline__title{padding:0;margin-bottom:20px}.headline--no-ornament .headline__title:after{display:none}.hero{position:relative;margin-inline:6px;color:#fff}.hero .hero__bg{position:absolute;z-index:-1;left:0;top:0;height:100%;width:100%;border-radius:0 0 12px 12px;overflow:hidden}.hero .hero__bg>img{position:absolute;left:0;top:0;height:100%;width:100%;-o-object-fit:cover;object-fit:cover}.hero .hero__cols{display:flex;gap:40px;justify-content:space-between}@media (max-width:1023px){.hero .hero__cols{align-items:center;flex-direction:column-reverse}}.hero .hero__inner{min-height:514px;padding:180px 0 140px;display:flex;flex-direction:column;justify-content:center}.hero .hero__inner:has(.hero__image){min-height:initial}.hero .hero__head{max-width:852px;margin-bottom:36px}.hero .hero__content{max-width:100%;margin-bottom:36px;font:20px/1.7 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif}.hero--centered{text-align:center}.hero--centered .hero__cols{justify-content:center}.hero--centered .hero__content,.hero--centered .hero__head{margin:0 auto 36px}.ico{font-size:0;line-height:0;display:inline-block;vertical-align:middle;width:16px;height:16px}.ico{overflow:hidden;position:relative;background-size:cover;background-position:center}.ico iframe,.ico img,.ico svg,.ico video{position:absolute;top:0;left:0;width:100%;height:100%;-o-object-fit:cover;object-fit:cover}.ico iframe,.ico img,.ico svg,.ico video{-o-object-fit:contain;object-fit:contain}.link-more{font:600 16px/1 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;color:#38627c}.main{width:100%;flex-grow:1;flex-shrink:0}.member a{display:block;text-decoration:none;transition:color .4s cubic-bezier(.4,0,.2,1)}.nav-mobile{--mobile-nav-gap:16px;display:none;position:fixed;left:0;top:calc(var(--admin-bar-height));width:100%;height:calc(var(--app-height) - var(--admin-bar-height));background:#38627c;color:#fff}.nav-mobile a:not([class]){text-decoration:none;transition:color .4s cubic-bezier(.4,0,.2,1)}@media (max-width:1023px){.hero .hero__inner{padding:160px 0 100px}.hero .hero__head{text-align:center}.hero .hero__content{font-size:18px;text-align:center}.nav-mobile{display:flex;flex-direction:column;padding:0 var(--shell-gutter);opacity:0;visibility:hidden;pointer-events:none;transition-property:opacity,visibility;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}}.nav-mobile .nav__logo{max-width:93px;padding-top:calc(var(--header-height)/ 2);transform:translateY(-25%)}.nav-mobile .nav__inner{flex-grow:1;display:flex;flex-direction:column;height:100%}.nav-mobile .nav__search{padding-block:var(--shell-gutter)}.nav-mobile .nav__items{flex-grow:1;overflow-y:auto;overflow-x:hidden;padding-top:var(--shell-gutter)}.nav-mobile .nav__nav{margin-bottom:calc(var(--mobile-nav-gap) * 3)}.nav-mobile .nav__submenu{display:flex;flex-direction:column;font-size:.8em}.nav-mobile .nav__submenu ul{list-style:none}.nav-mobile .nav__submenu li+li{margin-top:calc(var(--mobile-nav-gap)/ 2)}.nav-mobile .nav__submenu .ico{transition:opacity .4s cubic-bezier(.4,0,.2,1)}.nav-mobile .nav__foot{margin-top:auto;padding-block:var(--shell-gutter)}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.nav-mobile{padding:0 var(--shell-gutter)}.nav-mobile .nav__items{padding-top:var(--shell-gutter)}.nav-mobile .nav__foot{padding-block:var(--shell-gutter)}}body.nav-is-opened .nav-mobile{opacity:1;visibility:visible;pointer-events:auto}.nav-trigger{position:relative;background:0 0;width:30px;height:22px;border:none;-webkit-appearance:none;-moz-appearance:none;appearance:none;display:none}.nav-trigger span,.nav-trigger:after,.nav-trigger:before{content:"";display:block;position:absolute;left:50%;transform:translate(-50%);width:100%;height:3px;background:#fff;transition:all .4s ease}.nav-trigger:before{top:0}.nav-trigger span{top:50%;transform:translate(-50%,-50%)}.nav-trigger:after{bottom:0}body.nav-is-opened .nav-trigger span,body.nav-is-opened .nav-trigger:after,body.nav-is-opened .nav-trigger:before{background:#fff}body.nav-is-opened .nav-trigger:after,body.nav-is-opened .nav-trigger:before{left:calc(50% - 3px)}body.nav-is-opened .nav-trigger:before{transform:rotate(45deg) translate(-50%);top:calc(100% - 2px)}body.nav-is-opened .nav-trigger span{opacity:0}body.nav-is-opened .nav-trigger:after{transform:rotate(-45deg) translate(-50%);bottom:calc(100% - 2px)}.header.is-scrolled .nav-trigger span,.header.is-scrolled .nav-trigger:after,.header.is-scrolled .nav-trigger:before,body:not(.nav-is-opened):has(.hero--listing) .nav-trigger span,body:not(.nav-is-opened):has(.hero--listing) .nav-trigger:after,body:not(.nav-is-opened):has(.hero--listing) .nav-trigger:before{background:#1d1e23}.nav{--nav-gap:24px;--icon-size:13px;--icon-offset:8px}.nav a{display:block;text-decoration:none}.nav>ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px calc(var(--nav-gap) + var(--icon-size) + var(--icon-offset));align-items:center;justify-content:center;font-weight:600}@media (max-width:1023px){.nav-trigger{display:block}.nav>ul{flex-direction:column;align-items:flex-start;gap:var(--mobile-nav-gap)}}.nav>ul>li>a{transition-property:color;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.nav>ul>li>a{position:relative}.nav .sub-menu{position:absolute;z-index:1;left:0;top:calc(100% + var(--spacer-size));display:flex;flex-direction:column;min-width:150px;color:#000;background:#fff;box-shadow:0 0 30px #a1a1b940;border-radius:4px;opacity:0;visibility:hidden;pointer-events:none;transition-property:opacity,visibility;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.nav .sub-menu>li:first-child>a{border-top-left-radius:4px;border-top-right-radius:4px}.nav .sub-menu>li:last-child>a{border-bottom-left-radius:4px;border-bottom-right-radius:4px}.nav .sub-menu li a{padding:14px 16px;transition-property:background-color,color;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (max-width:1023px){.nav .sub-menu li a{padding-block:calc(var(--mobile-nav-gap)/ 2)}.nav .sub-menu{position:static;display:none;opacity:1;visibility:visible;pointer-events:auto;background:0 0;box-shadow:none;font-size:.8em;min-width:initial;color:#fff}}.nav .menu-item-has-children{--spacer-size:20px;position:relative;padding-right:calc(var(--col-gap) + 11px)}.nav .menu-item-has-children>a{position:relative}.nav .menu-item-has-children>a:after{content:"";position:absolute;left:calc(100% + var(--icon-offset));top:50%;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 7.1875C5.77148 7.1875 5.56836 7.11133 5.41602 6.95898L0.541016 2.08398C0.210938 1.7793 0.210938 1.24609 0.541016 0.941406C0.845703 0.611328 1.37891 0.611328 1.68359 0.941406L6 5.23242L10.291 0.941406C10.5957 0.611328 11.1289 0.611328 11.4336 0.941406C11.7637 1.24609 11.7637 1.7793 11.4336 2.08398L6.55859 6.95898C6.40625 7.11133 6.20312 7.1875 6 7.1875Z' fill='%23DD9815'/%3E%3C/svg%3E") center/contain no-repeat;width:var(--icon-size);height:var(--icon-size);transition-property:transform,opacity,visibility;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.nav .menu-item-has-children:after{content:"";position:absolute;top:100%;left:0;height:var(--spacer-size);width:calc(100% + 25px)}.nav .menu-item-has-children.is-opened>a{color:#dd9815}.nav .menu-item-has-children.is-opened>a:after{transform:translateY(-50%) rotate(180deg)}.notification-bar{font-size:20px;padding:10px;color:#1d1e23;background:rgba(56,98,124,.7);text-align:center}.notification-bar .notification__inner{position:relative;padding-inline:50px}.notification-bar .notification__close{position:absolute;top:50%;right:0;transform:translateY(-50%);display:flex;align-items:center;-webkit-appearance:none;-moz-appearance:none;appearance:none;outline:0;border:none;background:0 0}.notification-bar .notification__close svg{display:flex;width:25px}@media (max-width:1023px){.notification-bar{font-size:18px;padding-inline:0}.notification-bar .notification__inner{padding-inline:30px}.notification-bar .notification__close svg{width:20px}.promo-bar{display:none}}body.nav-is-opened .notification-bar{display:none}.promo-bar{background:#38627c;color:#fff;padding:15px 0}@media (max-width:1199px){.nav{--nav-gap:12px}.promo-bar{font-size:14px}}.promo-bar a{text-decoration:none;cursor:pointer;transition-property:opacity,visibility;transition-duration:.4s;transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (hover:hover) and (pointer:fine){.nav-mobile a:not([class]):hover{color:#dd9815}.nav-mobile .nav__submenu .ico:hover{opacity:var(--fade-opacity)}.nav>ul>li>a:hover{color:#dd9815}.nav .sub-menu li a:hover{background:#dd9815;color:#fff}.nav .menu-item-has-children:hover>a{color:#dd9815}.nav .menu-item-has-children:hover>a:after{transform:translateY(-50%) rotate(180deg)}.nav .menu-item-has-children:hover .sub-menu{opacity:1;visibility:visible;pointer-events:auto}.promo-bar a:hover{opacity:var(--fade-opacity)}}.promo-bar .promo__cols{display:flex;align-items:center;justify-content:space-between}.promo-bar .promo__col{display:flex;align-items:center;gap:40px}.promo-bar .promo__line{display:inline-flex;align-items:center;gap:12px}.richtext-entry{font:400 18px/1.72 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif}.richtext-entry>ul:not([class]){padding-left:30px}.richtext-entry>ul:not([class]) ul{padding-left:30px}.richtext-entry p:not(:last-child){margin-bottom:50px}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.richtext-entry{font-size:16px}.richtext-entry p:not(:last-child){margin-bottom:30px}}.richtext-entry p:has(strong:only-child){margin-bottom:18px}.richtext-entry h2,.richtext-entry h3,.richtext-entry h4,.richtext-entry h5,.richtext-entry h6{margin-bottom:32px;line-height:1.2}.section-awards{padding:38px 0}.section-awards .section__content{text-align:center;font:400 12px/1.7 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;color:#030303;max-width:700px;margin:100px auto 0;position:relative}.section-awards .section__content:after{content:"";position:absolute;top:-30px;left:50%;transform:translate(-50%,-50%);width:87px;height:8px;border-radius:12px;background:#dd9815}.section-boxes{position:relative;padding:90px 0}@media (max-width:1023px){.section-boxes{padding:60px 0}}.section-featured{padding:30px 0 150px}@media (max-width:1023px){.section-featured{padding:30px 0 60px}}.section-stats{padding:91px 0}@media (max-width:1199px){.section-stats{padding:50px 0}}.section-text-actions{--columns-gap:92px;padding:30px 0 80px}.section-text-actions .section__cols{display:flex;align-items:center;gap:var(--columns-gap)}@media (max-width:1023px){.section-text-actions{--columns-gap:42px;padding:30px 0 60px}.section-text-actions .section__cols{flex-direction:column;align-items:flex-start}}.section-text-actions .section__col:first-child{flex:0 0 calc(38% - var(--columns-gap)/ 2)}@media (max-width:1023px){.section-text-actions .section__col:first-child{flex:0 0 100%}}.section-text-actions .section__col:nth-child(2){flex:0 0 calc(62% - var(--columns-gap)/ 2)}@media (max-width:1023px){.section-text-actions .section__col:nth-child(2){flex:0 0 100%;width:100%}}.section-text-actions .section__image>img{width:100%}.section-text-actions .section__actions{display:flex;align-items:center;gap:25px}.section-text-actions .section__actions>.btn.btn--transparent{min-width:115px;padding-block:16px}.section-text-actions .section__boxes-wrapper{display:flex;justify-content:center;gap:0 100px;transform:translateY(-50%)}@media (max-width:1199px){.section-text-actions .section__boxes-wrapper{gap:0 50px}}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.richtext-entry h2,.richtext-entry h3,.richtext-entry h4,.richtext-entry h5,.richtext-entry h6{margin-bottom:22px}.section-text-actions{padding:48px 0}.section-text-actions .section__col:first-child{width:100%}.section-text-actions .section__col:nth-child(2){width:100%}.section-text-actions .section__image{position:relative;width:100%;aspect-ratio:1}.section-text-actions .section__image>img{position:absolute;left:0;top:0;height:100%;width:100%;-o-object-fit:cover;object-fit:cover}.section-text-actions .section__boxes-wrapper{position:absolute;bottom:0;width:100%;left:50%;transform:translate(-50%) translateY(50%);gap:0 20px}}.section-text-actions .section__boxes-wrapper a{text-decoration:none}.section-text-actions .section__boxes-wrapper a:hover{text-decoration:underline}.section-text-actions .section__boxes-wrapper .section__image-box{padding:23px 46px;background-color:#fff;border-radius:12px;text-align:center;transition:all .4s ease}@media (max-width:1199px){.section-text-actions .section__boxes-wrapper .section__image-box{padding:18px 30px}}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.section-text-actions .section__boxes-wrapper .section__image-box{padding:23px 26px}}@media (max-width:575px){.section-text-actions .section__boxes-wrapper{gap:0 15px}.section-text-actions .section__boxes-wrapper .section__image-box{padding:23px 13px}}.section-text-actions .section__boxes-wrapper .section__image-box h5{font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;font-weight:700;color:#2f313a}@media (max-width:1199px){.section-text-actions .section__boxes-wrapper .section__image-box h5{font-size:16px}}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.section-text-actions .section__boxes-wrapper .section__image-box h5{font-size:14px}}.section-text-actions .section__boxes-wrapper .section__image-box p{font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;font-weight:400;color:#7a8b9e}.shell{max-width:calc(var(--shell-max-width) + var(--shell-gutter) * 2);padding-inline:var(--shell-gutter);margin:0 auto;width:100%}.shell--xl{max-width:calc(var(--shell-max-width-xl) + var(--shell-gutter) * 2)}.sidebar{position:fixed;z-index:102;right:0;top:var(--admin-bar-height);background:#fff;padding:56px;width:50vw;min-width:700px;height:calc(var(--app-height) - var(--admin-bar-height));transform:translate(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}.sidebar .sidebar__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:60px}.sidebar .sidebar__head h2{margin-bottom:0}.sidebar .section__actions{--gap:20px}.sidebar .section__actions li{display:flex;justify-content:space-between;align-items:center;gap:var(--gap);padding:35px;background:#fff;border-radius:12px;box-shadow:0 0 30px #a1a1b940}@media (max-width:575px){.sidebar .section__actions li{flex-direction:column;text-align:center}}.sidebar .section__actions li+li{margin-top:20px}.sidebar .section__actions p{font-size:20px;font-weight:700;margin-bottom:15px}.sidebar .section__actions h6{font-size:14px}body.sidebar-open .sidebar{transform:translate(0)}.stat{--icon-color:#DD9815;display:flex;align-items:center;justify-content:center;gap:12px}.stat:after{content:"";display:block;width:14px;height:14px;flex:0 0 14px;background:var(--icon-color);order:2}.stat .stat__head{font:700 45px Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;order:1}@media (max-width:1199px){.section-text-actions .section__boxes-wrapper .section__image-box p{font-size:16px}.stat .stat__head{font-size:32px}}.stat .stat__content{font:400 18px/1.5 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;order:3;flex:0 0 50%}.stat .stat__content a{font:600 16px/1 Montserrat,Helvetica Neue,Helvetica,Arial,sans-serif;color:#38627c;font-size:14px}.stats{--row-gap:0px;--col-gap:40px}.stats .stats__items{display:flex;justify-content:center;margin:calc(-1 * var(--row-gap)) calc(-1 * var(--col-gap))}@media (max-width:1023px){.sidebar{width:100%;min-width:auto;padding:26px}.sidebar .section__actions li{padding:20px}.stats{--row-gap:20px}.stats .stats__items{flex-wrap:wrap}.stats .stats__item:not(:first-child):before{display:none}}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.section-text-actions .section__boxes-wrapper .section__image-box p{font-size:14px}.stats .stats__items{flex-direction:column;flex-wrap:nowrap}}.stats .stats__item{position:relative;padding:var(--row-gap) var(--col-gap);flex:0 0 25%;padding-block:27px;display:flex;flex-direction:column;justify-content:center}.stats .stats__item:not(:first-child):before{content:"";position:absolute;top:0;right:100%;width:1px;height:100%;background:#d3dae1}.stats .stats__item:nth-child(2n):before{display:block}@media (max-width:1199px){.stat .stat__content{font-size:16px}.stats{--col-gap:20px}.stats .stats__item{padding-block:10px}}@media (max-width:1023px){.stats .stats__item{flex:0 0 50%;padding-block:var(--row-gap)}}:root{--notification-bar-height:0px}.wrapper{position:relative;display:flex;flex-direction:row;flex-wrap:wrap}.wrapper .wrapper__inner{width:100%;display:flex;flex-direction:column;min-height:100vh;padding-top:calc(var(--promo-bar-height) + var(--notification-bar-height,44px));overflow:hidden}.wrapper .wrapper__inner:has(.notification-bar.hidden){padding-top:calc(var(--promo-bar-height))}@media (max-width:1023px){.wrapper .wrapper__inner:has(.notification-bar.hidden){padding-top:0}.wrapper .wrapper__inner{padding-top:var(--notification-bar-height,44px)}}.wrapper:not(:has(.hero)) .wrapper__inner{padding-top:calc(var(--header-height))}.cta{padding:100px 0 75px}@media (max-width:1199px){.cta{padding:75px 0}}.cta .cta__inner{display:flex;align-items:center;justify-content:space-between}.cta .cta__head{max-width:576px}@media (max-width:1023px){.cta .cta__head{max-width:420px}}.cta .cta__head h2{line-height:1.4}.cta .cta__actions>.btn{padding-block:16px}.gform_wrapper ::-moz-placeholder{color:#606060}.gform_wrapper ::placeholder{color:#606060}.gform_wrapper.gform_wrapper.gravity-theme{color:#2f313a}.gform_wrapper.gform_wrapper.gravity-theme .gform_heading{margin-bottom:30px;font-size:18px}.gform_wrapper.gform_wrapper.gravity-theme .gform_fields{grid-column-gap:2%;grid-row-gap:16px}.gform_wrapper.gform_wrapper.gravity-theme input[type=date],.gform_wrapper.gform_wrapper.gravity-theme input[type=email],.gform_wrapper.gform_wrapper.gravity-theme input[type=number],.gform_wrapper.gform_wrapper.gravity-theme input[type=password],.gform_wrapper.gform_wrapper.gravity-theme input[type=search],.gform_wrapper.gform_wrapper.gravity-theme input[type=tel],.gform_wrapper.gform_wrapper.gravity-theme input[type=text],.gform_wrapper.gform_wrapper.gravity-theme input[type=url],.gform_wrapper.gform_wrapper.gravity-theme select,.gform_wrapper.gform_wrapper.gravity-theme textarea{width:100%;height:55px;padding:18px;border:1px solid rgba(0,0,0,.2);border-radius:5px;font-weight:inherit}.gform_wrapper.gform_wrapper.gform_wrapper.gravity-theme textarea.large{display:block;height:200px;resize:vertical;padding:15px}.gform_wrapper.gform_wrapper.gravity-theme select{padding:0 30px 0 15px}.gform_wrapper.gform_wrapper.gravity-theme select[multiple=multiple]{height:auto;padding:15px}.gform_wrapper.gform_wrapper .gfield_validation_message,.gform_wrapper.gform_wrapper .validation_message{border-color:red}.gform_wrapper.gform_wrapper .gfield_validation_message,.gform_wrapper.gform_wrapper .validation_message,.gform_wrapper.gform_wrapper [aria-invalid=true]+label,.gform_wrapper.gform_wrapper label+[aria-invalid=true]{color:red}.gform_wrapper.gform_wrapper.gravity-theme .gchoice{position:relative}.gform_wrapper.gform_wrapper.gravity-theme .gfield_checkbox label,.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio label{position:relative;max-width:100%;padding-left:20px}.gform_wrapper.gform_wrapper.gravity-theme .gfield_checkbox label:after,.gform_wrapper.gform_wrapper.gravity-theme .gfield_checkbox label:before,.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio label:after,.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio label:before{content:"";position:absolute;top:50%;transform:translateY(-50%);left:0}.gform_wrapper.gform_wrapper.gravity-theme .gfield_checkbox label:before,.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio label:before{width:14px;height:14px;border:1px solid grey}.gform_wrapper.gform_wrapper.gravity-theme .gfield_checkbox input:checked+label,.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio input:checked+label{font-weight:400}.gform_wrapper.gform_wrapper.gravity-theme .gfield_checkbox input:checked+label:after,.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio input:checked+label:after{display:block}.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio label:after,.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio label:before{border-radius:100%}.gform_wrapper.gform_wrapper.gravity-theme .gfield_checkbox label:after,.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio label:after{display:none;left:2px;width:10px;height:10px;background:grey}.gform_wrapper.gform_wrapper.gravity-theme .gfield_radio label:after{border-radius:100%}.gform_wrapper.gform_wrapper.gravity-theme .gform_footer{position:relative;margin:0;padding:0}.gform_wrapper.gform_wrapper.gravity-theme .gform_footer{--gf-color-primary:black}.gform_wrapper.gform_wrapper.gravity-theme .gform_footer button,.gform_wrapper.gform_wrapper.gravity-theme .gform_footer input{margin:20px 0 0;line-height:1!important}.gform_wrapper.gform_wrapper.gform_wrapper .gform_validation_errors{color:red;border-color:red;margin:0 0 30px}.gform_wrapper.gform_wrapper .gform_validation_errors>h2{color:inherit}@media (max-width:767px),screen and (max-width:812px) and (orientation:landscape){.stats .stats__item:not(:first-child):before{display:block;bottom:100%;left:var(--shell-gutter);right:initial;width:calc(100% - var(--shell-gutter) * 2);height:1px}.cta{padding:60px 0;text-align:center}.cta .cta__inner{flex-direction:column;gap:32px}.gform_wrapper.gform_wrapper.gravity-theme .gform_fields{grid-column-gap:0}}:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}:root{--wp--preset--aspect-ratio--square:1;--wp--preset--aspect-ratio--4-3:4/3;--wp--preset--aspect-ratio--3-4:3/4;--wp--preset--aspect-ratio--3-2:3/2;--wp--preset--aspect-ratio--2-3:2/3;--wp--preset--aspect-ratio--16-9:16/9;--wp--preset--aspect-ratio--9-16:9/16;--wp--preset--color--black:#000000;--wp--preset--color--cyan-bluish-gray:#abb8c3;--wp--preset--color--white:#ffffff;--wp--preset--color--pale-pink:#f78da7;--wp--preset--color--vivid-red:#cf2e2e;--wp--preset--color--luminous-vivid-orange:#ff6900;--wp--preset--color--luminous-vivid-amber:#fcb900;--wp--preset--color--light-green-cyan:#7bdcb5;--wp--preset--color--vivid-green-cyan:#00d084;--wp--preset--color--pale-cyan-blue:#8ed1fc;--wp--preset--color--vivid-cyan-blue:#0693e3;--wp--preset--color--vivid-purple:#9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple:linear-gradient(135deg,rgb(6, 147, 227) 0%,rgb(155, 81, 224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan:linear-gradient(135deg,rgb(122, 220, 180) 0%,rgb(0, 208, 130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange:linear-gradient(135deg,rgb(252, 185, 0) 0%,rgb(255, 105, 0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red:linear-gradient(135deg,rgb(255, 105, 0) 0%,rgb(207, 46, 46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray:linear-gradient(135deg,rgb(238, 238, 238) 0%,rgb(169, 184, 195) 100%);--wp--preset--gradient--cool-to-warm-spectrum:linear-gradient(135deg,rgb(74, 234, 220) 0%,rgb(151, 120, 209) 20%,rgb(207, 42, 186) 40%,rgb(238, 44, 130) 60%,rgb(251, 105, 98) 80%,rgb(254, 248, 76) 100%);--wp--preset--gradient--blush-light-purple:linear-gradient(135deg,rgb(255, 206, 236) 0%,rgb(152, 150, 240) 100%);--wp--preset--gradient--blush-bordeaux:linear-gradient(135deg,rgb(254, 205, 165) 0%,rgb(254, 45, 45) 50%,rgb(107, 0, 62) 100%);--wp--preset--gradient--luminous-dusk:linear-gradient(135deg,rgb(255, 203, 112) 0%,rgb(199, 81, 192) 50%,rgb(65, 88, 208) 100%);--wp--preset--gradient--pale-ocean:linear-gradient(135deg,rgb(255, 245, 203) 0%,rgb(182, 227, 212) 50%,rgb(51, 167, 181) 100%);--wp--preset--gradient--electric-grass:linear-gradient(135deg,rgb(202, 248, 128) 0%,rgb(113, 206, 126) 100%);--wp--preset--gradient--midnight:linear-gradient(135deg,rgb(2, 3, 129) 0%,rgb(40, 116, 252) 100%);--wp--preset--font-size--small:13px;--wp--preset--font-size--medium:20px;--wp--preset--font-size--large:36px;--wp--preset--font-size--x-large:42px;--wp--preset--spacing--20:0.44rem;--wp--preset--spacing--30:0.67rem;--wp--preset--spacing--40:1rem;--wp--preset--spacing--50:1.5rem;--wp--preset--spacing--60:2.25rem;--wp--preset--spacing--70:3.38rem;--wp--preset--spacing--80:5.06rem;--wp--preset--shadow--natural:6px 6px 9px rgba(0, 0, 0, .2);--wp--preset--shadow--deep:12px 12px 50px rgba(0, 0, 0, .4);--wp--preset--shadow--sharp:6px 6px 0px rgba(0, 0, 0, .2);--wp--preset--shadow--outlined:6px 6px 0px -3px rgb(255, 255, 255),6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp:6px 6px 0px rgb(0, 0, 0)}:where(body){margin:0}:where(.is-layout-flex){gap:.5em}:where(.is-layout-grid){gap:.5em}body{padding-top:0;padding-right:0;padding-bottom:0;padding-left:0}:root :where(.wp-element-button,.wp-block-button__link){background-color:#32373c;border-width:0;color:#fff;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;padding-top:calc(.667em + 2px);padding-right:calc(1.333em + 2px);padding-bottom:calc(.667em + 2px);padding-left:calc(1.333em + 2px);text-decoration:none;text-transform:inherit}.richtext-entry p:not(:last-child){margin-bottom:1.2em}.rll-youtube-player{position:relative;padding-bottom:56.23%;height:0;overflow:hidden;max-width:100%}.rll-youtube-player:focus-within{outline:currentColor solid 2px;outline-offset:5px}.rll-youtube-player iframe{position:absolute;top:0;left:0;width:100%;height:100%;z-index:100;background:0 0}.rll-youtube-player img{bottom:0;display:block;left:0;margin:auto;max-width:100%;width:100%;position:absolute;right:0;top:0;border:none;height:auto;-webkit-transition:.4s;-moz-transition:.4s;transition:.4s all}.rll-youtube-player img:hover{-webkit-filter:brightness(75%)}.rll-youtube-player .play{height:100%;width:100%;left:0;top:0;position:absolute;background:url(https://lvwadvisors.com/wp-content/plugins/wp-rocket/assets/img/youtube.png) center no-repeat;background-color:transparent!important;cursor:pointer;border:none}.form-newsletter .gfield:not(.gfield--type-submit){flex:0 1 72%;min-width:0}.gform_wrapper.gravity-theme fieldset,.gform_wrapper.gravity-theme legend{background:0 0;padding:0}.gform_wrapper.gravity-theme fieldset{border:none;display:block;margin:0}.gform_wrapper.gravity-theme legend{margin-left:0;margin-right:0}.gform-icon{font-family:gform-icons-theme!important;speak:never;font-style:normal;font-weight:400;font-feature-settings:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.gform-icon--circle-error:before{content:"\e91a"}.gform_wrapper.gravity-theme .gform_validation_container,body .gform_wrapper.gravity-theme .gform_body .gform_fields .gfield.gform_validation_container,body .gform_wrapper.gravity-theme .gform_fields .gfield.gform_validation_container,body .gform_wrapper.gravity-theme .gform_validation_container{display:none!important;left:-9000px;position:absolute!important}.gform_wrapper.gravity-theme .chosen-container{display:inline-block;font-size:16px;position:relative;-webkit-user-select:none;-moz-user-select:none;user-select:none;vertical-align:middle}.gform_wrapper.gravity-theme .chosen-container *{box-sizing:border-box}.gform_wrapper.gravity-theme .chosen-container a{cursor:pointer}.gform_wrapper.gravity-theme .chosen-rtl{text-align:right}@media only screen and (max-width:641px){.gform_wrapper.gravity-theme input:not([type=radio]):not([type=checkbox]):not([type=image]):not([type=file]){line-height:2;min-height:32px}.gform_wrapper.gravity-theme textarea{line-height:1.5}.gform_wrapper.gravity-theme .chosen-container span:not(.ginput_price){display:block;margin-bottom:8px}.gform_wrapper.gravity-theme li.field_sublabel_below .ginput_complex{margin-top:12px!important}.gform_wrapper.gravity-theme ul.gfield_checkbox li label,.gform_wrapper.gravity-theme ul.gfield_radio li label{cursor:pointer;width:85%}}.gform_wrapper.gravity-theme .gform_drop_instructions{display:block;margin-bottom:8px}.gform_wrapper.gravity-theme .gfield_fileupload_filesize{padding:0 6px}.gform_wrapper.gravity-theme .gfield_validation_message ul{margin:16px 0;padding-left:24px}.gform_wrapper.gravity-theme .gfield_validation_message ul:empty{display:none}.gform_wrapper.gravity-theme .ginput_preview{margin:16px 0}.gform_wrapper.gravity-theme .password_input_container{display:block;position:relative}.gform_wrapper.gravity-theme .gfield_password_strength{background-color:#eee;border:1px solid #ddd;border-bottom:3px solid #ddd;margin-top:8px;padding:8px;text-align:center}.gform_wrapper.gravity-theme .gfield_password_strength.mismatch,.gform_wrapper.gravity-theme .gfield_password_strength.short{background-color:#ffa0a0;border-bottom:3px solid #f04040;border-color:#f04040}.gform_wrapper.gravity-theme .gfield_password_strength.bad{background-color:#ffb78c;border-bottom:3px solid #ff853c;border-color:#ff853c}.gform_wrapper.gravity-theme .gfield_password_strength.good{background-color:#ffec8b;border-bottom:3px solid #fc0;border-color:#fc0}.gform_wrapper.gravity-theme .gfield_password_strength.strong{background-color:#c3ff88;border-bottom:3px solid #8dff1c;border-color:#8dff1c}.gform_wrapper.gravity-theme ::-ms-reveal{display:none}.gform_wrapper.gravity-theme .gform_hidden{display:none}.gform_wrapper.gravity-theme .hidden_label>.gfield_label,.gform_wrapper.gravity-theme .screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-wrap:normal!important}.gform_wrapper.gravity-theme button.screen-reader-text:focus{border:0;clip:auto;clip-path:none;height:auto;margin:0;position:static!important;width:auto}.gform_wrapper.gravity-theme .gfield textarea{width:100%}.gform_wrapper.gravity-theme .gfield textarea.large{height:288px}.gform_wrapper.gravity-theme .gfield input,.gform_wrapper.gravity-theme .gfield select{max-width:100%}.gform_wrapper.gravity-theme .gfield input.large,.gform_wrapper.gravity-theme .gfield select.large{width:100%}.gform_wrapper.gravity-theme *{box-sizing:border-box}.gform_wrapper.gravity-theme .gform_fields{display:grid;grid-column-gap:2%;-ms-grid-columns:(1fr 2%)[12];grid-row-gap:16px;grid-template-columns:repeat(12,1fr);width:100%}.gform_wrapper.gravity-theme .gfield{grid-column:1/-1;min-width:0}.gform_wrapper.gravity-theme .gfield.gfield--width-two-thirds{grid-column:span 8;-ms-grid-column-span:8}.gform_wrapper.gravity-theme .gfield.gfield--width-third{grid-column:span 4;-ms-grid-column-span:4}.gform_wrapper.gravity-theme .gform_footer .gform-button--width-full.gfield--width-two-thirds{width:66.6666%}.gform_wrapper.gravity-theme .gform_footer .gform-button--width-full.gfield--width-third{width:33.3333%}.gform_wrapper.gravity-theme .field_sublabel_below .ginput_complex{align-items:flex-start}html[dir=rtl] .gform_wrapper.gravity-theme code,html[dir=rtl] .gform_wrapper.gravity-theme input[type=email],html[dir=rtl] .gform_wrapper.gravity-theme input[type=url]{direction:rtl}html[dir=rtl] .gform_wrapper.gravity-theme .gfield_label{direction:rtl}html[dir=rtl] .gform_wrapper.gravity-theme ::-webkit-input-placeholder{text-align:right}html[dir=rtl] .gform_wrapper.gravity-theme ::-moz-placeholder{text-align:right}html[dir=rtl] .gform_wrapper.gravity-theme :-ms-input-placeholder{text-align:right}html[dir=rtl] .gform_wrapper.gravity-theme :-moz-placeholder{text-align:right}html[dir=rtl] .gform_wrapper.gravity-theme .gform_wrapper.gravity-theme fieldset{display:block}html[dir=rtl] .gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) fieldset:not([style*="display:none"]):not(.ginput_full)~span:not(.ginput_full),html[dir=rtl] .gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) span:not([style*="display:none"]):not(.ginput_full)~span:not(.ginput_full){padding-left:0;padding-right:16px}@media (min-width:641px){html[dir=rtl] .gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) span:not([style*="display:none"]):not(.ginput_full)~span:not(.ginput_full){padding-left:0;padding-right:16px}}.gform_wrapper.gravity-theme .gform_card_icon_container{display:flex;height:32px;margin:8px 0 6.4px}.gform_wrapper.gravity-theme .gform_card_icon_container div.gform_card_icon{background-image:url(https://lvwadvisors.com/wp-content/plugins/gravityforms/images/gf-creditcards.svg);background-repeat:no-repeat;height:32px;margin-right:4.8px;text-indent:-9000px;width:40px}.gform_wrapper.gravity-theme .gform_card_icon_container div.gform_card_icon.gform_card_icon_selected{position:relative}.gform_wrapper.gravity-theme .gform_card_icon_container div.gform_card_icon.gform_card_icon_selected::after{background:url(https://lvwadvisors.com/wp-content/plugins/gravityforms/images/gf-creditcards-check.svg) center center no-repeat;bottom:4px;content:"";display:block;height:10px;position:absolute;right:0;width:13px}.gform_wrapper.gravity-theme .gfield_list_group{display:flex;flex-direction:row;flex-wrap:nowrap;margin-bottom:8px}.gform_wrapper.gravity-theme .gfield_list_group:last-child{margin-bottom:0}@media (max-width:640px){.gform_wrapper.gravity-theme .gform_fields{grid-column-gap:0}.gform_wrapper.gravity-theme .gfield:not(.gfield--width-full){grid-column:1/-1}html[dir=rtl] .gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) fieldset:not([style*="display:none"]):not(.ginput_full)~span:not(.ginput_full),html[dir=rtl] .gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) span:not([style*="display:none"]):not(.ginput_full)~span:not(.ginput_full){padding-right:0}.gform_wrapper.gravity-theme .gfield_list_group{border:1px solid rgba(0,0,0,.2);display:block;margin-bottom:16px;padding:16px}.gform_wrapper.gravity-theme .gfield_list_group:last-child{margin-bottom:0}}.gform_wrapper.gravity-theme .gfield_label{display:block;font-size:16px;font-weight:700;margin-bottom:8px;padding:0}.gform_wrapper.gravity-theme .gform-field-label .gform-field-label__text{display:inline;padding-inline-end:0.125em}.gform_wrapper.gravity-theme .ginput_complex label{font-size:15px;padding-top:5px}.gform_wrapper.gravity-theme .gform_validation_errors{background:#fff9f9;border-radius:5px;border:1.5px solid #c02b0a;box-shadow:0 1px 4px rgba(0,0,0,.11),0 0 4px rgba(18,25,97,.0405344);margin-block-end:8px;margin-block-start:8px;padding-block:16px;padding-inline-end:16px;padding-inline-start:48px;position:relative;width:100%}.gform_wrapper.gravity-theme .gform_validation_errors:focus{outline:#c02b0a solid 2px;outline-offset:2px}.gform_wrapper.gravity-theme .gform_validation_errors>h2{color:#c02b0a;font-size:13.2px;font-weight:500;line-height:17.6px;margin-block-end:12px;margin-block-start:0;margin-inline:0}.gform_wrapper.gravity-theme .gform_validation_errors>h2::before{display:none}.gform_wrapper.gravity-theme .gform_validation_errors>h2 .gform-icon{align-items:center;display:flex;font-size:28px;height:100%;inset-inline-start:12px;position:absolute;inset-block-start:0}.gform_wrapper.gravity-theme .gform_validation_errors>h2.hide_summary{margin:0;padding:0}.gform_wrapper.gravity-theme .gfield_validation_message,.gform_wrapper.gravity-theme .validation_message,.gform_wrapper.gravity-theme [aria-invalid=true]+label,.gform_wrapper.gravity-theme label+[aria-invalid=true]{color:#c02b0a}.gform_wrapper.gravity-theme .gfield_validation_message,.gform_wrapper.gravity-theme .validation_message{background:#fff9f9;border:1px solid #c02b0a;font-size:14.992px;margin-block-start:8px;padding:12.992px 24px}.gform_wrapper.gravity-theme .gform_previous_button.button,.gform_wrapper.gravity-theme .gform_save_link.button{-webkit-appearance:none!important;background-color:#fff;color:#6b7280;text-decoration:none}.gform_wrapper.gravity-theme .gform_previous_button.button svg,.gform_wrapper.gravity-theme .gform_save_link.button svg{display:inline-block;margin-right:4px}.gform_wrapper.gravity-theme button.button:disabled{opacity:.6}.gform_wrapper.gravity-theme button.gform-button.gform-has-spinner,.gform_wrapper.gravity-theme button.gform-theme-button.gform-has-spinner,.gform_wrapper.gravity-theme button.gform_button.gform-has-spinner{color:transparent;position:relative}.gform_wrapper.gravity-theme .gfield--type-submit,.gform_wrapper.gravity-theme .gform_footer{display:flex}.gform_wrapper.gravity-theme .gfield--type-submit button,.gform_wrapper.gravity-theme .gform_footer button{align-self:flex-end;position:relative}.gform_wrapper.gravity-theme .gfield--type-submit .gform-button--width-full,.gform_wrapper.gravity-theme .gform_footer .gform-button--width-full{text-align:center;width:100%}.gform_wrapper.gravity-theme .ginput_complex{display:flex;flex-flow:row wrap}.gform_wrapper.gravity-theme .ginput_complex fieldset,.gform_wrapper.gravity-theme .ginput_complex span{flex:1}.gform_wrapper.gravity-theme .ginput_complex label,.gform_wrapper.gravity-theme .ginput_complex legend{display:block}.gform_wrapper.gravity-theme .ginput_complex input,.gform_wrapper.gravity-theme .ginput_complex select{width:100%}@media (min-width:641px){.gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) fieldset:not([style*="display:none"]):not(.ginput_full),.gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) span:not([style*="display:none"]):not(.ginput_full){padding-right:1%}.gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) fieldset:not([style*="display:none"]):not(.ginput_full)~span:not(.ginput_full),.gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) span:not([style*="display:none"]):not(.ginput_full)~span:not(.ginput_full){padding-left:1%;padding-right:0}html[dir=rtl] .gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) fieldset:not([style*="display:none"]):not(.ginput_full),html[dir=rtl] .gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) span:not([style*="display:none"]):not(.ginput_full){padding-left:1%;padding-right:0}html[dir=rtl] .gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) fieldset:not([style*="display:none"]):not(.ginput_full)~span:not(.ginput_full),html[dir=rtl] .gform_wrapper.gravity-theme .ginput_complex:not(.ginput_container_address) span:not([style*="display:none"]):not(.ginput_full)~span:not(.ginput_full){padding-left:0;padding-right:1%}}@media (max-width:640px){.gform_wrapper.gravity-theme .ginput_complex span{flex:0 0 100%;margin-bottom:8px;padding-left:0}}.gform_wrapper.gravity-theme .description,.gform_wrapper.gravity-theme .gfield_description{font-family:inherit;font-size:15px;letter-spacing:normal;line-height:inherit;padding-top:13px;width:100%}html[dir=rtl] .gform_wrapper.gravity-theme .gform_card_icon{float:right}.gform_wrapper.gravity-theme .ginput_container_date+.ginput_container_date{margin-left:2%}.gform_wrapper.gravity-theme .ginput_container_date[style*="display:none"]+.ginput_container_date{margin-left:0}.gform_wrapper.gravity-theme .ginput_container_date label{display:block}html[dir=rtl] .gform_wrapper.gravity-theme .ginput_container_date+.ginput_container_date{margin-left:0;margin-right:16px}html[dir=rtl] .gform_wrapper.gravity-theme .ginput_container_date[style*="display:none"]+.ginput_container_date{margin-right:0}.gravity-theme .ginput_container_date{position:relative}.gform_wrapper.gravity-theme .gform_footer{margin:6px 0 0;padding:16px 0}.gform_wrapper.gravity-theme .gform_footer button,.gform_wrapper.gravity-theme .gform_footer input{margin-bottom:8px}.gform_wrapper.gravity-theme .gform_footer button.button:disabled,.gform_wrapper.gravity-theme .gform_footer input.button:disabled{opacity:.6}.gform_wrapper.gravity-theme .gform_footer button+button,.gform_wrapper.gravity-theme .gform_footer button+input,.gform_wrapper.gravity-theme .gform_footer input+button,.gform_wrapper.gravity-theme .gform_footer input+input{margin-inline-start:8px}.gform_wrapper.gravity-theme .gfield_checkbox label,.gform_wrapper.gravity-theme .gfield_radio label{display:inline-block;font-size:15px}.gform_wrapper.gravity-theme .gfield_checkbox button,.gform_wrapper.gravity-theme .gfield_checkbox input[type=text],.gform_wrapper.gravity-theme .gfield_radio button,.gform_wrapper.gravity-theme .gfield_radio input[type=text]{margin-top:16px}.gform_wrapper.gravity-theme input[type=number]{display:inline-block}.gform_wrapper.gravity-theme input[type=date],.gform_wrapper.gravity-theme input[type=email],.gform_wrapper.gravity-theme input[type=number],.gform_wrapper.gravity-theme input[type=password],.gform_wrapper.gravity-theme input[type=search],.gform_wrapper.gravity-theme input[type=tel],.gform_wrapper.gravity-theme input[type=text],.gform_wrapper.gravity-theme input[type=url],.gform_wrapper.gravity-theme select,.gform_wrapper.gravity-theme textarea{font-size:15px;margin-bottom:0;margin-top:0;padding:8px}.gform_wrapper.gravity-theme .ginput_container_date{align-content:flex-start;align-items:center;display:flex}.gform_wrapper.gravity-theme .ginput_container_date input{width:auto}.gform_wrapper.gravity-theme .ginput_container_date button{margin-left:12.8px}.gform_wrapper.gravity-theme .ginput_complex .ginput_container_date{flex-basis:min-content;flex-flow:row wrap;max-width:30%}.gform_wrapper.gravity-theme .ginput_complex .ginput_container_date input,.gform_wrapper.gravity-theme .ginput_complex .ginput_container_date select{min-width:84px;width:100%}.gform_wrapper.gravity-theme .ginput_total{color:#060}.gform_wrapper.gravity-theme .gfield_repeater_item{grid-column-gap:16px;-moz-column-gap:16px;column-gap:16px;display:grid;grid-template-columns:repeat(12,1fr)}.gform_wrapper.gravity-theme .gfield_repeater_items{border:1px solid #c5c6c5;border-radius:4px;padding:16px}.gform_wrapper.gravity-theme .gfield_repeater_item>.gfield label{color:#9b9a9a;font-size:12.8px;font-weight:400;padding-top:8px}.gform_wrapper.gravity-theme .gfield_repeater_wrapper input{border:1px solid #c5c6c5;border-radius:4px}.gform_wrapper.gravity-theme .gfield_repeater_buttons{display:flex;gap:8px;grid-column:1/-1;padding-top:16px}.gform_wrapper.gravity-theme .gfield_repeater_item_removed_message{border:1px solid #c5c6c5;border-radius:4px;font-size:12.8px;margin-block:10px;outline-width:0;padding:5px}.gform_wrapper.gravity-theme .gform-loader{align-self:center;animation:1.1s linear infinite gformLoader;block-size:8em;border-block-end:1.1em solid #000;border-block-start:1.1em solid #fff;border-inline-end:1.1em solid #fff;border-inline-start:1.1em solid #000;border-radius:50%;display:inline-block;font-size:2px;inline-size:8em;inset:0;margin:auto;position:absolute;transform:translateZ(0);vertical-align:middle}@keyframes gformLoader{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}.gform_wrapper.gravity-theme .gfield_time_minute{position:relative}.gform_wrapper.gravity-theme .gfield_time_ampm{align-items:flex-end;display:flex;margin-left:16px}html[dir=rtl] .gform_wrapper.gravity-theme .gfield_time_ampm{margin-left:16px;margin-right:0}</style><link rel="preload" data-rocket-preload as="image" href="https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c.jpg" imagesrcset="https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c.jpg 1410w, https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c-300x109.jpg 300w, https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c-768x280.jpg 768w, https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c-1024x373.jpg 1024w" imagesizes="(max-width: 1410px) 100vw, 1410px" fetchpriority="high">
+	<meta name="description" content="At LVW Advisors we provide a holistic approach that pairs deep research capabilities and investment management combining into fully integrated wealth management strategies. Learn more on our &quot;Home&quot; page." />
+	<link rel="canonical" href="https://lvwadvisors.com/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Homepage - LVW Advisors" />
+	<meta property="og:description" content="At LVW Advisors we provide a holistic approach that pairs deep research capabilities and investment management combining into fully integrated wealth management strategies. Learn more on our &quot;Home&quot; page." />
+	<meta property="og:url" content="https://lvwadvisors.com/" />
+	<meta property="og:site_name" content="LVW Advisors" />
+	<meta property="article:modified_time" content="2026-11-10T15:34:07+00:00" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/lvwadvisors.com\/","url":"https:\/\/lvwadvisors.com\/","name":"Homepage - LVW Advisors","isPartOf":{"@id":"https:\/\/lvwadvisors.com\/#website"},"datePublished":"2024-01-11T09:08:08+00:00","dateModified":"2026-11-10T15:34:07+00:00","description":"At LVW Advisors we provide a holistic approach that pairs deep research capabilities and investment management combining into fully integrated wealth management strategies. Learn more on our \"Home\" page.","breadcrumb":{"@id":"https:\/\/lvwadvisors.com\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/lvwadvisors.com\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/lvwadvisors.com\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home"}]},{"@type":"WebSite","@id":"https:\/\/lvwadvisors.com\/#website","url":"https:\/\/lvwadvisors.com\/","name":"LVW Advisors","description":"","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/lvwadvisors.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//a.omappapi.com' />
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel='dns-prefetch' href='//cdn.userway.org' />
+
+<link rel="alternate" type="application/rss+xml" title="LVW Advisors &raquo; Feed" href="https://lvwadvisors.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="LVW Advisors &raquo; Comments Feed" href="https://lvwadvisors.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://lvwadvisors.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flvwadvisors.com%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://lvwadvisors.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flvwadvisors.com%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css"></style>
+
+<style id="wp-emoji-styles-inline-css"></style>
+<style id="wp-block-library-inline-css"></style>
+<style id="classic-theme-styles-inline-css"></style>
+
+<style id="global-styles-inline-css"></style>
+
+
+<style id="rocket-lazyload-inline-css">
+.rll-youtube-player{position:relative;padding-bottom:56.23%;height:0;overflow:hidden;max-width:100%;}.rll-youtube-player:focus-within{outline: 2px solid currentColor;outline-offset: 5px;}.rll-youtube-player iframe{position:absolute;top:0;left:0;width:100%;height:100%;z-index:100;background:0 0}.rll-youtube-player img{bottom:0;display:block;left:0;margin:auto;max-width:100%;width:100%;position:absolute;right:0;top:0;border:none;height:auto;-webkit-transition:.4s all;-moz-transition:.4s all;transition:.4s all}.rll-youtube-player img:hover{-webkit-filter:brightness(75%)}.rll-youtube-player .play{height:100%;width:100%;left:0;top:0;position:absolute;background:url(https://lvwadvisors.com/wp-content/plugins/wp-rocket/assets/img/youtube.png) no-repeat center;background-color: transparent !important;cursor:pointer;border:none;}.wp-embed-responsive .wp-has-aspect-ratio .rll-youtube-player{position:absolute;padding-bottom:0;width:100%;height:100%;top:0;bottom:0;left:0;right:0}
+/*# sourceURL=rocket-lazyload-inline-css */
+</style>
+<script id="jquery-core-js" src="https://lvwadvisors.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" data-rocket-defer defer></script>
+<script id="jquery-migrate-js" src="https://lvwadvisors.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" data-rocket-defer defer></script>
+<link rel="https://api.w.org/" href="https://lvwadvisors.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://lvwadvisors.com/wp-json/wp/v2/pages/49" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://lvwadvisors.com/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://lvwadvisors.com/' />
+<meta name="cdp-version" content="1.5.7" /><meta name="generator" content="Site Kit by Google 1.190.0" /><!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P95J3WH9');</script>
+<!-- End Google Tag Manager --><link rel="icon" href="https://lvwadvisors.com/wp-content/uploads/2024/03/cropped-icon-32x32.jpg" sizes="32x32" />
+<link rel="icon" href="https://lvwadvisors.com/wp-content/uploads/2024/03/cropped-icon-192x192.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://lvwadvisors.com/wp-content/uploads/2024/03/cropped-icon-180x180.jpg" />
+<meta name="msapplication-TileImage" content="https://lvwadvisors.com/wp-content/uploads/2024/03/cropped-icon-270x270.jpg" />
+<style id="wp-custom-css"></style>
+<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript>	
+	<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LF0GD861LD"></script>
+<script type="rocketlazyloadscript">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-LF0GD861LD');
+</script>
+
+
+
+
+<style id="rocket-lazyrender-inline-css">[data-wpr-lazyrender] {content-visibility: auto;}</style><meta name="generator" content="WP Rocket 3.18.3" data-wpr-features="wpr_remove_unused_css wpr_delay_js wpr_defer_js wpr_minify_js wpr_lazyload_images wpr_lazyload_iframes wpr_automatic_lazy_rendering wpr_oci wpr_image_dimensions wpr_minify_css wpr_preload_links wpr_desktop wpr_dns_prefetch" /></head>
+<body class="home wp-singular page-template page-template-templates page-template-page-builder page-template-templatespage-builder-php page page-id-49 wp-embed-responsive wp-theme-lvw-advisors">
+	<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P95J3WH9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+	<div  class="wrapper">
+		<div  class="wrapper__inner">
+			<div  class="popup js-popup">
+				<button class="close-btn close-btn--white js-popup-close popup__close-btn">
+					<i class="ico">
+						<svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M13.4844 13.3359C13.8496 13.8008 13.8164 14.4648 13.3516 14.8301C13.1523 14.9961 12.9199 15.0625 12.6875 15.0625C12.3555 15.0625 12.0566 14.9629 11.8574 14.6973L7.375 9.28516L2.85938 14.6641C2.66016 14.9297 2.36133 15.0625 2.0625 15.0625C1.79688 15.0625 1.56445 14.9629 1.36523 14.7969C0.900391 14.4316 0.867188 13.7676 1.23242 13.3027L5.98047 7.625L1.23242 1.94727C0.867188 1.48242 0.900391 0.818359 1.36523 0.453125C1.83008 0.0878906 2.49414 0.121094 2.85938 0.585938L7.375 5.96484L11.8574 0.585938C12.2227 0.121094 12.8867 0.0878906 13.3516 0.453125C13.8164 0.818359 13.8496 1.48242 13.4844 1.94727L8.73633 7.625L13.4844 13.3359Z" fill="#1D1E23"/>
+						</svg>
+					</i><!-- /.ico -->
+				</button><!-- /.close-btn js-popup-close -->
+
+				<div class="popup__inner">
+					<div class="form-search form-search--light popup__search">
+						<form action="https://lvwadvisors.com/" method="get" role="search">
+	<div class="search__row">
+		<label for="s">
+			<span class="screen-reader-text">Search for:</span>
+		</label>
+
+		<input type="text" title="Search for:" name="s" value="" id="s" placeholder="Search articles" class="search__field" />
+	</div><!-- /.search__row -->
+
+	<div class="search__row">
+		<button type="submit" class="search__btn">
+			<i class="ico w-17 h-17">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+					<path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/>
+				</svg>
+			</i><!-- /.ico -->
+
+			<span class="screen-reader-text">
+				Search			</span>
+		</button>
+	</div><!-- /.search__row -->
+</form>
+					</div><!-- /.form-search -->
+				</div><!-- /.popup__inner -->
+			</div><!-- /.popup -->
+
+			<div  class="sidebar">
+									<div class="sidebar__head">
+						<h2>
+							Client Portal						</h2>
+
+						<button class="close-btn js-sidebar-close">
+							<i class="ico">
+								<svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M13.4844 13.3359C13.8496 13.8008 13.8164 14.4648 13.3516 14.8301C13.1523 14.9961 12.9199 15.0625 12.6875 15.0625C12.3555 15.0625 12.0566 14.9629 11.8574 14.6973L7.375 9.28516L2.85938 14.6641C2.66016 14.9297 2.36133 15.0625 2.0625 15.0625C1.79688 15.0625 1.56445 14.9629 1.36523 14.7969C0.900391 14.4316 0.867188 13.7676 1.23242 13.3027L5.98047 7.625L1.23242 1.94727C0.867188 1.48242 0.900391 0.818359 1.36523 0.453125C1.83008 0.0878906 2.49414 0.121094 2.85938 0.585938L7.375 5.96484L11.8574 0.585938C12.2227 0.121094 12.8867 0.0878906 13.3516 0.453125C13.8164 0.818359 13.8496 1.48242 13.4844 1.94727L8.73633 7.625L13.4844 13.3359Z" fill="#1D1E23"/>
+								</svg>
+							</i><!-- /.ico -->
+						</button><!-- /.close-btn js-sidebar-close -->
+					</div><!-- /.sidebar__head -->
+				
+									<div class="section__actions">
+						<ul>
+															<li>
+									<div class="link__meta">
+										<p>Client Portal</p>
+
+										<h6>View your investment portfolio, performance reports and secure documents.</h6>
+									</div>
+
+
+									<a class="btn" href="https://lvwadvisors.portal.tamaracinc.com/Login.aspx" target="_blank">
+										<i class="ico">
+											<svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M2.78125 6.5V5.09375C2.78125 2.7793 4.65625 0.875 7 0.875C9.31445 0.875 11.2188 2.7793 11.2188 5.09375V6.5H11.6875C12.7129 6.5 13.5625 7.34961 13.5625 8.375V14C13.5625 15.0547 12.7129 15.875 11.6875 15.875H2.3125C1.25781 15.875 0.4375 15.0547 0.4375 14V8.375C0.4375 7.34961 1.25781 6.5 2.3125 6.5H2.78125ZM4.65625 6.5H9.34375V5.09375C9.34375 3.80469 8.28906 2.75 7 2.75C5.68164 2.75 4.65625 3.80469 4.65625 5.09375V6.5Z" fill="white"/>
+											</svg>
+										</i><!-- /.ico -->
+
+										<span>
+											Login										</span>
+									</a>
+
+								</li>
+															<li>
+									<div class="link__meta">
+										<p>Financial Planning Portal</p>
+
+										<h6>View your financial plan and full balance sheet.</h6>
+									</div>
+
+
+									<a class="btn" href="https://wealth.emaplan.com/ema/SignIn?ema%2fria%2flvw" target="_blank">
+										<i class="ico">
+											<svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M2.78125 6.5V5.09375C2.78125 2.7793 4.65625 0.875 7 0.875C9.31445 0.875 11.2188 2.7793 11.2188 5.09375V6.5H11.6875C12.7129 6.5 13.5625 7.34961 13.5625 8.375V14C13.5625 15.0547 12.7129 15.875 11.6875 15.875H2.3125C1.25781 15.875 0.4375 15.0547 0.4375 14V8.375C0.4375 7.34961 1.25781 6.5 2.3125 6.5H2.78125ZM4.65625 6.5H9.34375V5.09375C9.34375 3.80469 8.28906 2.75 7 2.75C5.68164 2.75 4.65625 3.80469 4.65625 5.09375V6.5Z" fill="white"/>
+											</svg>
+										</i><!-- /.ico -->
+
+										<span>
+											Login										</span>
+									</a>
+
+								</li>
+															<li>
+									<div class="link__meta">
+										<p>Charles Schwab</p>
+
+										<h6>Direct link to your Charles Schwab account. <br> <hr> <a href="https://lvwadvisors.com/may-2025-schwab-alert/">Click here for an important notice from Schwab about a new ‘transaction verification’ text messaging scheme > </a></h6>
+									</div>
+
+
+									<a class="btn" href="https://client.schwab.com/Login/SignOn/CustomerCenterLogin.aspx" target="_blank">
+										<i class="ico">
+											<svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M2.78125 6.5V5.09375C2.78125 2.7793 4.65625 0.875 7 0.875C9.31445 0.875 11.2188 2.7793 11.2188 5.09375V6.5H11.6875C12.7129 6.5 13.5625 7.34961 13.5625 8.375V14C13.5625 15.0547 12.7129 15.875 11.6875 15.875H2.3125C1.25781 15.875 0.4375 15.0547 0.4375 14V8.375C0.4375 7.34961 1.25781 6.5 2.3125 6.5H2.78125ZM4.65625 6.5H9.34375V5.09375C9.34375 3.80469 8.28906 2.75 7 2.75C5.68164 2.75 4.65625 3.80469 4.65625 5.09375V6.5Z" fill="white"/>
+											</svg>
+										</i><!-- /.ico -->
+
+										<span>
+											Login										</span>
+									</a>
+
+								</li>
+													</ul>
+					</div><!-- /.section__actions -->
+							</div><!-- /.sidebar -->
+
+			<header  class="header js-header">
+				
+				<div class="nav-mobile">
+					<div class="nav__logo">
+						<a href="https://lvwadvisors.com">
+							<img width="186" height="122" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20186%20122'%3E%3C/svg%3E" alt="LVW Advisors" data-lazy-src="https://lvwadvisors.com/wp-content/themes/lvw-advisors/resources/images/png/logo.png"><noscript><img width="186" height="122" src="https://lvwadvisors.com/wp-content/themes/lvw-advisors/resources/images/png/logo.png" alt="LVW Advisors"></noscript>
+						</a>
+					</div><!-- /.nav__logo -->
+
+					<div class="nav__inner">
+						<div class="nav__search">
+							<div class="form-search form-search--light">
+								<form action="https://lvwadvisors.com/" method="get" role="search">
+	<div class="search__row">
+		<label for="s">
+			<span class="screen-reader-text">Search for:</span>
+		</label>
+
+		<input type="text" title="Search for:" name="s" value="" id="s" placeholder="Search articles" class="search__field" />
+	</div><!-- /.search__row -->
+
+	<div class="search__row">
+		<button type="submit" class="search__btn">
+			<i class="ico w-17 h-17">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+					<path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/>
+				</svg>
+			</i><!-- /.ico -->
+
+			<span class="screen-reader-text">
+				Search			</span>
+		</button>
+	</div><!-- /.search__row -->
+</form>
+							</div><!-- /.form-search -->
+						</div><!-- /.nav__search -->
+
+						<div class="nav__items">
+							<div class="header__nav nav__nav">
+								<nav class="nav"><ul id="menu-header-menu" class="menu"><li id="menu-item-17996" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-17996"><a href="#">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-48" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-48"><a href="https://lvwadvisors.com/about/">Company Overview</a></li>
+	<li id="menu-item-17610" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-17610"><a href="https://lvwadvisors.com/about/#awards">Community Impact</a></li>
+</ul>
+</li>
+<li id="menu-item-17980" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-17980"><a href="#">Services</a>
+<ul class="sub-menu">
+	<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="https://lvwadvisors.com/individuals/">Individuals &#038; Families</a></li>
+	<li id="menu-item-43" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="https://lvwadvisors.com/institutions/">Institutions</a></li>
+</ul>
+</li>
+<li id="menu-item-17982" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-17982"><a>Our Team</a>
+<ul class="sub-menu">
+	<li id="menu-item-17352" class="menu-item menu-item-type-post_type_archive menu-item-object-app_team-member menu-item-17352"><a href="https://lvwadvisors.com/our-team/">Meet The Team</a></li>
+	<li id="menu-item-18010" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-18010"><a href="/team-highlights/">Team Highlights</a></li>
+	<li id="menu-item-18045" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-18045"><a href="https://lvwadvisors.com/our-core-values/">Our Core Values</a></li>
+	<li id="menu-item-17984" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17984"><a href="https://lvwadvisors.com/careers-2/">Careers</a></li>
+</ul>
+</li>
+<li id="menu-item-46" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-46"><a href="#">News &#038; Insights</a>
+<ul class="sub-menu">
+	<li id="menu-item-17986" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-17986"><a href="https://lvwadvisors.com/category/in-the-news/">In the News</a></li>
+	<li id="menu-item-17979" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-17979"><a href="/category/thought-leadership/">Thought Leadership</a></li>
+	<li id="menu-item-17571" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17571"><a href="https://lvwadvisors.com/what-we-are-reading/">What We Are Reading</a></li>
+</ul>
+</li>
+<li id="menu-item-41" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41"><a href="https://lvwadvisors.com/contact/">Contact Us</a></li>
+</ul></nav>							</div><!-- /.header__nav -->
+
+							<div class="nav__submenu">
+								<ul>
+																			<li>
+											<a href="tel:">
+												<i class="ico">
+																											<img width="18" height="18" src="https://lvwadvisors.com/wp-content/uploads/2024/01/phone-white.svg" class="attachment-medium size-medium" alt="" decoding="async" />																									</i><!-- /.ico -->
+
+												<span>
+													(585) 267-4900												</span>
+											</a>
+										</li>
+									
+																			<li>
+											<a href="mailto:%69&#110;&#102;&#111;&#64;%6cvwa&#100;%76i&#115;&#111;%72%73.&#99;o&#109;">
+												<i class="ico">
+																											<img width="18" height="17" src="https://lvwadvisors.com/wp-content/uploads/2024/01/email-white.svg" class="attachment-medium size-medium" alt="" decoding="async" />																									</i><!-- /.ico -->
+
+												<span>
+													info@lvwadvisors.com												</span>
+											</a>
+										</li>
+									
+																			<li>
+											<a href="https://www.linkedin.com/company/lvw-advisors/" target="_blank">
+												<i class="ico w-20 h-20">
+													<img width="18" height="19" src="https://lvwadvisors.com/wp-content/uploads/2024/01/linkedin-white.svg" class="attachment-meidum size-meidum" alt="" decoding="async" />												</i><!-- /.ico -->
+											</a>
+										</li>
+																	</ul>
+							</div><!-- /.nav__submenu -->
+						</div><!-- /.nav__items -->
+
+						<div class="nav__foot">
+							<div class="header__actions">
+									<a href="https://lvwadvisors.com/institutions/" class="btn btn--white"  target="_self">
+		For Institutions	</a>
+	
+									<a href="#" class="btn js-sidebar-trigger"  target="_self">
+		Client Portal	</a>
+								</div><!-- /.header__actions -->
+						</div><!-- /.nav__foot -->
+					</div><!-- /.nav__inner -->
+				</div><!-- /.nav-mobile -->
+				
+															<div class="notification-bar hidden js-notification-bar">
+							<div class="shell">
+								<div class="notification__inner">
+																			<div class="notification__entry">
+											<p class="p1">Our office is open for client meetings M-F, 9 a.m. &#8211; 4 p.m. We continue to offer a secure dropbox in the office vestibule for client use.</p>
+										</div><!-- /.notification__entry -->	
+									
+									<button type="button" class="notification__close js-notification-close">
+										<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 384 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+									</button><!-- /.notification__close -->	
+								</div><!-- /.notification__inner -->
+							</div><!-- /.shell -->
+						</div><!-- /.notification-bar -->
+									
+				<div class="promo-bar js-promo-bar">
+					<div class="shell">
+						<div class="promo__cols">
+							<div class="promo__col">
+								<div class="promo__line">
+									<i class="ico">
+																					<img width="12" height="17" src="https://lvwadvisors.com/wp-content/uploads/2024/01/location-white.svg" class="attachment-medium size-medium" alt="" decoding="async" />																			</i><!-- /.ico -->
+
+																			67 Monroe Avenue, Pittsford, NY 14534 / 9am - 4pm M-F																	</div><!-- /.promo__line -->
+							</div><!-- /.promo__col -->
+
+							<div class="promo__col">
+																	<a href="tel:" class="promo__line">
+										<i class="ico">
+																							<img width="18" height="18" src="https://lvwadvisors.com/wp-content/uploads/2024/01/phone-white.svg" class="attachment-medium size-medium" alt="" decoding="async" />																					</i><!-- /.ico -->
+
+										<span>
+											(585) 267-4900										</span>
+									</a>
+								
+																	<a href="mailto:%69n&#102;%6f%40%6c&#118;&#119;%61%64&#118;&#105;s%6f%72s&#46;&#99;&#111;&#109;" class="promo__line">
+										<i class="ico">
+																							<img width="18" height="17" src="https://lvwadvisors.com/wp-content/uploads/2024/01/email-white.svg" class="attachment-medium size-medium" alt="" decoding="async" />																					</i><!-- /.ico -->
+
+										<span>
+											info@lvwadvisors.com										</span>
+									</a>
+								
+																	<a href="https://www.linkedin.com/company/lvw-advisors/" class="promo__line" target="_blank">
+										<i class="ico w-20 h-20">
+											<img width="18" height="19" src="https://lvwadvisors.com/wp-content/uploads/2024/01/linkedin-white.svg" class="attachment-meidum size-meidum" alt="" decoding="async" />										</i><!-- /.ico -->
+									</a>
+								
+								<a href="#" class="js-popup-trigger">
+									<i class="ico w-17 h-17">
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#fff">
+											<path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/>
+										</svg>
+									</i><!-- /.ico -->
+								</a><!-- /.js-popup-trigger -->
+							</div><!-- /.promo__col -->
+						</div><!-- /.promo__cols -->
+					</div><!-- /.shell -->
+				</div><!-- /.promo-bar -->
+
+				<div class="header__wrapper">
+					<div class="shell">
+						<div class="header__inner">
+							<div class="header__logo">
+								<a href="https://lvwadvisors.com">
+									<img width="186" height="122" src="https://lvwadvisors.com/wp-content/themes/lvw-advisors/resources/images/png/logo-main.png" alt="LVW Advisors">
+								</a>
+							</div><!-- /.header__logo -->
+
+							<div class="header__nav hidden-xs hidden-sm">
+								<nav class="nav"><ul id="menu-header-menu-1" class="menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-17996"><a href="#">About</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-48"><a href="https://lvwadvisors.com/about/">Company Overview</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-17610"><a href="https://lvwadvisors.com/about/#awards">Community Impact</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-17980"><a href="#">Services</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="https://lvwadvisors.com/individuals/">Individuals &#038; Families</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="https://lvwadvisors.com/institutions/">Institutions</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-17982"><a>Our Team</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type_archive menu-item-object-app_team-member menu-item-17352"><a href="https://lvwadvisors.com/our-team/">Meet The Team</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-18010"><a href="/team-highlights/">Team Highlights</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-18045"><a href="https://lvwadvisors.com/our-core-values/">Our Core Values</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17984"><a href="https://lvwadvisors.com/careers-2/">Careers</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-46"><a href="#">News &#038; Insights</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-17986"><a href="https://lvwadvisors.com/category/in-the-news/">In the News</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-17979"><a href="/category/thought-leadership/">Thought Leadership</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17571"><a href="https://lvwadvisors.com/what-we-are-reading/">What We Are Reading</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41"><a href="https://lvwadvisors.com/contact/">Contact Us</a></li>
+</ul></nav>							</div><!-- /.header__nav -->
+
+							<div class="header__actions hidden-xs hidden-sm">
+									<a href="https://lvwadvisors.com/institutions/" class="btn btn--white"  target="_self">
+		For Institutions	</a>
+	
+									<a href="#" class="btn js-sidebar-trigger"  target="_self">
+		Client Portal	</a>
+								</div><!-- /.header__actions -->
+
+							<button class="nav-trigger js-nav-trigger">
+								<span></span>
+							</button><!-- /.nav-trigger -->
+						</div><!-- /.header__inner -->
+					</div><!-- /.shell -->
+				</div><!-- /.header__wrapper -->
+			</header><!-- /.header -->
+
+			<div  class="main">
+<section class="hero hero--centered">
+	<div class="shell">
+		<div class="hero__inner">
+			<div class="hero__bg">
+									<img width="1410" height="514" src="https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c.jpg" class="attachment-full size-full" alt="" decoding="async" fetchpriority="high" srcset="https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c.jpg 1410w, https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c-300x109.jpg 300w, https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c-768x280.jpg 768w, https://lvwadvisors.com/wp-content/uploads/2024/04/hero-background-c-1024x373.jpg 1024w" sizes="(max-width: 1410px) 100vw, 1410px" />							</div><!-- /.hero__bg -->
+
+			<div class="hero__cols">
+				<div class="hero__body" data-aos="fade-up">
+											<div class="hero__head">
+							<h1>
+								<p>Wealth Management for a Changing World</p>
+							</h1>
+						</div><!-- /.hero__head -->
+					
+											<div class="hero__content">
+							<p>Built for complex markets. Guided by enduring principles.</p>
+						</div><!-- /.hero__content -->
+					
+											<div class="hero__actions">
+								<a href="https://lvwadvisors.com/contact/" class="btn btn--transparent btn--dot"  target="_self">
+		Talk to an advisor	</a>
+							</div><!-- /.hero__actions -->
+									</div><!-- /.hero__body -->
+
+							</div><!-- /.hero__cols -->
+		</div><!-- /.hero__inner -->
+
+			</div><!-- /.shell -->
+</section>
+<section class="section-awards has-shadow" data-id="">
+	
+						<div class="awards awards--slider section__awards js-slider-awards" data-delay="5000" data-speed="4000">
+				<div class="awards__items swiper">
+					<div class="awards__items__inner swiper-wrapper">
+													<div class="awards__item swiper-slide">
+								<div class="award award--slider">
+									<img width="528" height="276" src="https://lvwadvisors.com/wp-content/uploads/2024/01/image-3.png" class="attachment-large size-large" alt="" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2024/01/image-3.png 528w, https://lvwadvisors.com/wp-content/uploads/2024/01/image-3-300x157.png 300w" sizes="(max-width: 528px) 100vw, 528px" />	
+																			<p>Barron’s Hall of Fame Advisor awarded October 2019. This award is not based on a particular time period; rather, it acknowledges advisors who have appeared in Barron&#039;s annual Top 100 Advisor rankings for 10+ years. No payments were made in connection with promoting this award. </p>
+																	</div><!-- /.award -->
+							</div><!-- /.awards__item -->
+													<div class="awards__item swiper-slide">
+								<div class="award award--slider">
+									<img width="843" height="1024" src="https://lvwadvisors.com/wp-content/uploads/2026/07/2026_Top-100_WomenFinancialAdvisors-843x1024.jpg" class="attachment-large size-large" alt="2026 Barrons Top Womens Financial Advisors logo" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2026/07/2026_Top-100_WomenFinancialAdvisors-843x1024.jpg 843w, https://lvwadvisors.com/wp-content/uploads/2026/07/2026_Top-100_WomenFinancialAdvisors-247x300.jpg 247w, https://lvwadvisors.com/wp-content/uploads/2026/07/2026_Top-100_WomenFinancialAdvisors-768x933.jpg 768w, https://lvwadvisors.com/wp-content/uploads/2026/07/2026_Top-100_WomenFinancialAdvisors.jpg 1050w" sizes="(max-width: 843px) 100vw, 843px" />	
+																			<p>Barron’s Top 100 Women Financial Advisors awarded July 2026 based on data for the time period April 1, 2025 through March 31, 2026. No payments were made to be considered for or receive this award. LVW Advisors paid a fee for promotional materials.
+</p>
+																	</div><!-- /.award -->
+							</div><!-- /.awards__item -->
+													<div class="awards__item swiper-slide">
+								<div class="award award--slider">
+									<img width="843" height="1024" src="https://lvwadvisors.com/wp-content/uploads/2026/03/2026Top1500-843x1024.jpg" class="attachment-large size-large" alt="barrons top 1500 logo for 2026" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2026/03/2026Top1500-843x1024.jpg 843w, https://lvwadvisors.com/wp-content/uploads/2026/03/2026Top1500-247x300.jpg 247w, https://lvwadvisors.com/wp-content/uploads/2026/03/2026Top1500-768x933.jpg 768w, https://lvwadvisors.com/wp-content/uploads/2026/03/2026Top1500.jpg 1050w" sizes="(max-width: 843px) 100vw, 843px" />	
+																			<p>Barron’s Top 1500 Financial Advisors awarded March 2026 based on data provided by LVW Advisors for the time period October 1, 2024 through September 30, 2025. LVW Advisors paid a fee for promotional materials.
+</p>
+																	</div><!-- /.award -->
+							</div><!-- /.awards__item -->
+													<div class="awards__item swiper-slide">
+								<div class="award award--slider">
+									<img width="1024" height="1024" src="https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-Award-Logo-Square-Light-300PPI-01-1024x1024.png" class="attachment-large size-large" alt="Forbes Top Women Wealth Advisors Logo 2026" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-Award-Logo-Square-Light-300PPI-01-1024x1024.png 1024w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-Award-Logo-Square-Light-300PPI-01-300x300.png 300w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-Award-Logo-Square-Light-300PPI-01-150x150.png 150w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-Award-Logo-Square-Light-300PPI-01-768x768.png 768w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-Award-Logo-Square-Light-300PPI-01-1536x1536.png 1536w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-Award-Logo-Square-Light-300PPI-01-2048x2048.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" />	
+																			<p>Forbes’ America’s Top Women Advisors awarded February 2026 based on data provided by LVW Advisors for the time period June 30, 2024 through June 30, 2025. LVW Advisors paid a fee for promotional materials.</p>
+																	</div><!-- /.award -->
+							</div><!-- /.awards__item -->
+													<div class="awards__item swiper-slide">
+								<div class="award award--slider">
+									<img width="1024" height="1024" src="https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-BIS-Top-Women-Wealth-Advisors-Award-Logo-Square-Light-300PPI-01-1024x1024.png" class="attachment-large size-large" alt="FRorbes best" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-BIS-Top-Women-Wealth-Advisors-Award-Logo-Square-Light-300PPI-01-1024x1024.png 1024w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-BIS-Top-Women-Wealth-Advisors-Award-Logo-Square-Light-300PPI-01-300x300.png 300w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-BIS-Top-Women-Wealth-Advisors-Award-Logo-Square-Light-300PPI-01-150x150.png 150w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-BIS-Top-Women-Wealth-Advisors-Award-Logo-Square-Light-300PPI-01-768x768.png 768w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-BIS-Top-Women-Wealth-Advisors-Award-Logo-Square-Light-300PPI-01-1536x1536.png 1536w, https://lvwadvisors.com/wp-content/uploads/2026/02/2026-SHOOK-BIS-Top-Women-Wealth-Advisors-Award-Logo-Square-Light-300PPI-01-2048x2048.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" />	
+																			<p>Forbes’ America’s Top Women Advisors awarded February 2026 based on data provided by LVW Advisors for the time period June 30, 2024 through June 30, 2025. For the purposes of this ranking, New York State excludes New York City. LVW Advisors paid a fee for promotional materials.
+</p>
+																	</div><!-- /.award -->
+							</div><!-- /.awards__item -->
+													<div class="awards__item swiper-slide">
+								<div class="award award--slider">
+									<img width="1024" height="1024" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3C/svg%3E" class="attachment-large size-large" alt="Top 250 Wealth Advisors Logo" decoding="async" data-lazy-srcset="https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-1024x1024.png 1024w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-300x300.png 300w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-150x150.png 150w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-768x768.png 768w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-1536x1536.png 1536w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-2048x2048.png 2048w" data-lazy-sizes="(max-width: 1024px) 100vw, 1024px" data-lazy-src="https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-1024x1024.png" /><noscript><img width="1024" height="1024" src="https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-1024x1024.png" class="attachment-large size-large" alt="Top 250 Wealth Advisors Logo" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-1024x1024.png 1024w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-300x300.png 300w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-150x150.png 150w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-768x768.png 768w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-1536x1536.png 1536w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-Americas-Top-Wealth-Advisors-Award-Logo-Square-Dark-300PPI-01-2048x2048.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></noscript>	
+																			<p>Forbes Top 250 Wealth Advisors awarded April 2026 based on data provided by LVW Advisors for the time period June 30, 2024 through June 30, 2025. LVW Advisors paid a fee for promotional materials.
+</p>
+																	</div><!-- /.award -->
+							</div><!-- /.awards__item -->
+													<div class="awards__item swiper-slide">
+								<div class="award award--slider">
+									<img width="1024" height="1024" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3C/svg%3E" class="attachment-large size-large" alt="2026 Best in State Wealth Advisors" decoding="async" data-lazy-srcset="https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-1024x1024.png 1024w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-300x300.png 300w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-150x150.png 150w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-768x768.png 768w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-1536x1536.png 1536w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-2048x2048.png 2048w" data-lazy-sizes="(max-width: 1024px) 100vw, 1024px" data-lazy-src="https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-1024x1024.png" /><noscript><img width="1024" height="1024" src="https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-1024x1024.png" class="attachment-large size-large" alt="2026 Best in State Wealth Advisors" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-1024x1024.png 1024w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-300x300.png 300w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-150x150.png 150w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-768x768.png 768w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-1536x1536.png 1536w, https://lvwadvisors.com/wp-content/uploads/2026/04/2026-SHOOK-BIS-Wealth-Advisors-Award-Logo-Square-Dark-300DPI-2048x2048.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></noscript>	
+																			<p>Forbes Best-in-State Wealth Advisors awarded April 2026 based on data provided by LVW Advisors for the time period June 30, 2024 through June 30, 2025. LVW Advisors paid a fee for promotional materials.
+</p>
+																	</div><!-- /.award -->
+							</div><!-- /.awards__item -->
+											</div><!-- /.awards__items__inner -->
+				</div><!-- /.awards__items -->
+			</div><!-- /.awards -->
+			
+			<div class="section__content">
+			<p>No payments were made in connection with receiving these awards. Please see additional information and disclosures <a href="https://lvwadvisors.com/important-disclosures/">here.</a></p>
+		</div><!-- /.section__content -->
+	</section>
+<section class="section-text-actions ">
+	<div class="shell shell--xl">
+		<div class="section__cols zi-1">
+			<div class="section__col">
+				<div class="section__body" data-aos="fade-right">
+											<div class="headline headline--left">
+							
+															<h2 class="headline__title">
+									What motivates you?								</h2><!-- /.headline__title -->
+							
+															<div class="headline__content">
+									<p>We start every relationship by taking out a clean sheet of paper and asking you insightful questions to get to know you and understand the purpose of your money. Our objective is to develop a goals-based plan driven by your dreams.</p>
+								</div><!-- /.headline__content -->
+													</div><!-- /.headline -->
+					
+									</div><!-- /.section__body -->
+			</div><!-- /.section__col -->
+
+			<div class="section__col">
+				<div class="section__image" data-aos="fade-left">
+											<img width="1024" height="789" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20789'%3E%3C/svg%3E" class="attachment-large size-large" alt="" decoding="async" data-lazy-srcset="https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50-1024x789.png 1024w, https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50-300x231.png 300w, https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50-768x592.png 768w, https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50.png 1458w" data-lazy-sizes="(max-width: 1024px) 100vw, 1024px" data-lazy-src="https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50-1024x789.png" /><noscript><img width="1024" height="789" src="https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50-1024x789.png" class="attachment-large size-large" alt="" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50-1024x789.png 1024w, https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50-300x231.png 300w, https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50-768x592.png 768w, https://lvwadvisors.com/wp-content/uploads/2024/04/Group-50.png 1458w" sizes="(max-width: 1024px) 100vw, 1024px" /></noscript>					
+					<div class="section__boxes-wrapper">
+													<a href="https://lvwadvisors.com/our-team/lori-van-dusen-cima/">
+								<div class="section__image-box section__image--left">
+																			<h5>Lori Van Dusen</h5>
+									
+																			<p>Founder &amp; CEO</p>
+																	</div>
+							</a>
+
+							<a href="https://lvwadvisors.com/our-team/joseph-p-zappia-cima/">
+								<div class="section__image-box section__image-box--right">
+																			<h5>Joseph P. Zappia</h5>
+									
+																			<p>Principal</p>
+																	</div>
+							</a>
+											</div>
+				</div><!-- /.section__image -->
+			</div><!-- /.section__col -->
+		</div><!-- /.section__cols -->
+	</div><!-- /.shell -->
+</section>
+<section class="section-boxes has-shadow">
+	<div class="shell shell--xl">
+					<div class="headline" data-aos="fade-down">
+				<h2 class="headline__title">
+					Who We Serve				</h2><!-- /.headline__title -->
+			</div><!-- /.headline -->
+		
+					<div class="boxes zi-1" data-aos="fade-up">
+				<div class="boxes__items">
+											<div class="boxes__item">
+							<div class="box">
+																	<div class="box__head">
+										<h3 class="h2">
+											Individuals &amp; Families										</h3><!-- /.h2 -->
+									</div><!-- /.box__head -->
+								
+																	<div class="box__content richtext-entry">
+										<p>We know that with considerable wealth comes complexity. Our overarching goal is to address our clients’ complex needs and goals through a simple yet powerful process. As part of our holistic approach, we integrate comprehensive financial planning, long-term objectives and an action plan to help get our clients where they want to be.</p>
+									</div><!-- /.box__content -->
+								
+																	<div class="box__actions">
+											<a href="https://lvwadvisors.com/individuals/" class="btn btn--squared btn--dark-text"  target="_self">
+		Learn more	</a>
+										</div><!-- /.box__actions -->
+															</div><!-- /.box -->
+						</div><!-- /.boxes__item -->
+											<div class="boxes__item">
+							<div class="box">
+																	<div class="box__head">
+										<h3 class="h2">
+											Institutions										</h3><!-- /.h2 -->
+									</div><!-- /.box__head -->
+								
+																	<div class="box__content richtext-entry">
+										<p>For more than three decades, the team at LVW has helped institutions and nonprofits feel confident in their financial plan while implementing mission-driven asset management strategies. With our support, organizations can reduce the burden of managing the financial aspects of their work and free up resources to put toward their core mission and making an even greater impact.</p>
+									</div><!-- /.box__content -->
+								
+																	<div class="box__actions">
+											<a href="https://lvwadvisors.com/institutions/" class="btn btn--squared btn--dark-text"  target="_self">
+		Learn more	</a>
+										</div><!-- /.box__actions -->
+															</div><!-- /.box -->
+						</div><!-- /.boxes__item -->
+									</div><!-- /.boxes__items -->
+			</div><!-- /.boxes -->
+			</div><!-- /.shell -->
+</section>
+<section class="section-stats">
+	<div class="shell shell--xl">
+					<div class="stats" data-aos="fade-down">
+				<div class="stats__items">
+											<div class="stats__item">
+							<div class="stat" style="--icon-color: #38627c;">
+								<div class="stat__head">
+																			32																	</div><!-- /.stat__head -->
+
+								<div class="stat__content">
+																			<p>States Served</p>
+																	</div><!-- /.stat__content -->
+							</div><!-- /.stat -->
+						</div><!-- /.stats__item -->
+											<div class="stats__item">
+							<div class="stat" style="--icon-color: #9f2033;">
+								<div class="stat__head">
+																			20																	</div><!-- /.stat__head -->
+
+								<div class="stat__content">
+																			<p>Dedicated Employees</p>
+																	</div><!-- /.stat__content -->
+							</div><!-- /.stat -->
+						</div><!-- /.stats__item -->
+											<div class="stats__item">
+							<div class="stat" style="--icon-color: #38627c;">
+								<div class="stat__head">
+																			2.4																	</div><!-- /.stat__head -->
+
+								<div class="stat__content">
+																			<p>$ Billion AUM as of 12/31/25</p>
+																	</div><!-- /.stat__content -->
+							</div><!-- /.stat -->
+						</div><!-- /.stats__item -->
+											<div class="stats__item">
+							<div class="stat" style="--icon-color: #dd9815;">
+								<div class="stat__head">
+																			30+																	</div><!-- /.stat__head -->
+
+								<div class="stat__content">
+																			<p>Years Serving Clients</p>
+																	</div><!-- /.stat__content -->
+							</div><!-- /.stat -->
+						</div><!-- /.stats__item -->
+									</div><!-- /.stats__items -->
+			</div><!-- /.stats -->
+			</div><!-- /.shell -->
+</section>
+
+<section class="section-text-actions  has-shadow">
+	<div class="shell shell--xl">
+		<div class="section__cols zi-1">
+			<div class="section__col">
+				<div class="section__body" data-aos="fade-right">
+											<div class="headline headline--left">
+															<div class="headline__subtitle">
+									Featured Resource								</div><!-- /.headline__subtitle -->
+							
+															<h2 class="headline__title">
+									Investing in Infrastructure: Exploring a Transformative Opportunity								</h2><!-- /.headline__title -->
+							
+															<div class="headline__content">
+									<p>Our new <em>Investing in Infrastructure</em> white paper, developed by the LVW Advisors Research Team, examines why infrastructure has emerged as a compelling opportunity for today’s investors. This resource highlights several powerful, long‑term trends shaping the asset class and provides a clear overview of multiple ways to access infrastructure investments. In addition, it offers a balanced discussion of key risks, including regulatory developments and liquidity considerations, to help investors evaluate the asset class thoughtfully and confidently.</p>
+								</div><!-- /.headline__content -->
+													</div><!-- /.headline -->
+					
+											<div class="section__actions">
+																<a href="https://lvwadvisors.com/wp-content/uploads/2026/02/Investing-in-Infrastructure-LVW-Whitepaper-3.pdf" class="btn btn--transparent"  target="_blank">
+		<i class="ico">
+	<svg width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M2.75 9.5H2.5V8H2.75C3.15625 8 3.5 8.34375 3.5 8.75C3.5 9.1875 3.15625 9.5 2.75 9.5ZM6 8H6.25C6.5 8 6.75 8.25 6.75 8.5V10.5C6.75 10.7812 6.5 11 6.25 11H6V8ZM7 0V4C7 4.5625 7.4375 5 8 5H12V14C12 15.125 11.0938 16 10 16H2C0.875 16 0 15.125 0 14V2C0 0.90625 0.875 0 2 0H7ZM2 7C1.71875 7 1.5 7.25 1.5 7.5V11.5C1.5 11.7812 1.71875 12 2 12C2.25 12 2.5 11.7812 2.5 11.5V10.5H2.75C3.6875 10.5 4.5 9.71875 4.5 8.75C4.5 7.8125 3.6875 7 2.75 7H2ZM5 11.5C5 11.7812 5.21875 12 5.5 12H6.25C7.0625 12 7.75 11.3438 7.75 10.5V8.5C7.75 7.6875 7.0625 7 6.25 7H5.5C5.21875 7 5 7.25 5 7.5V11.5ZM9 7C8.71875 7 8.5 7.25 8.5 7.5V11.5C8.5 11.7812 8.71875 12 9 12C9.25 12 9.5 11.7812 9.5 11.5V10H10.5C10.75 10 11 9.78125 11 9.5C11 9.25 10.75 9 10.5 9H9.5V8H10.5C10.75 8 11 7.78125 11 7.5C11 7.25 10.75 7 10.5 7H9ZM8 0L12 4H8V0Z" fill="#DD9815"/>
+	</svg>
+</i><!-- /.ico --><span>Download the Whitepaper</span>	</a>
+								
+													</div><!-- /.section__actions -->
+									</div><!-- /.section__body -->
+			</div><!-- /.section__col -->
+
+			<div class="section__col">
+				<div class="section__image" data-aos="fade-left">
+											<img width="1024" height="731" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20731'%3E%3C/svg%3E" class="attachment-large size-large" alt="" decoding="async" data-lazy-src="https://lvwadvisors.com/wp-content/uploads/2026/02/Untitled-design-2026-02-09T140003.301.png" /><noscript><img width="1024" height="731" src="https://lvwadvisors.com/wp-content/uploads/2026/02/Untitled-design-2026-02-09T140003.301.png" class="attachment-large size-large" alt="" decoding="async" /></noscript>					
+					<div class="section__boxes-wrapper">
+											</div>
+				</div><!-- /.section__image -->
+			</div><!-- /.section__col -->
+		</div><!-- /.section__cols -->
+	</div><!-- /.shell -->
+</section>
+
+<section class="section-featured">
+	<div class="shell">
+		<headline class="headline headline--no-ornament" data-aos="fade-down">
+							<div class="headline__subtitle">
+					Investment Insights				</div><!-- /.headline__subtitle -->
+			
+							<h2 class="headline__title">
+					Investment news and stories from our team				</h2><!-- /.headline__title -->
+			
+								<a href="https://lvwadvisors.com/blog/" class="link-more"  target="_self">
+		View More	</a>
+						</headline><!-- /.headline -->
+
+					<div class="cards section__cards" data-aos="fade-up">
+				<div class="cards__items">
+					
+						<div class="cards__item">
+							<div class="card">
+								<a href="https://lvwadvisors.com/15-years-of-lvw-advisors-gratitude-for-the-journey-excitement-for-whats-ahead/" class="card__link">
+									<div class="card__image">
+										<div class="card__image-overlay">
+											<span>Read More</span>
+										</div><!-- /.card__image-overlay -->
+
+										<img width="1024" height="501" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20501'%3E%3C/svg%3E" class="attachment-large size-large wp-post-image" alt="LVW Logo on Watercolor picture of office" decoding="async" data-lazy-srcset="https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office-1024x501.png 1024w, https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office-300x147.png 300w, https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office-768x376.png 768w, https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office.png 1133w" data-lazy-sizes="(max-width: 1024px) 100vw, 1024px" data-lazy-src="https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office-1024x501.png" /><noscript><img width="1024" height="501" src="https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office-1024x501.png" class="attachment-large size-large wp-post-image" alt="LVW Logo on Watercolor picture of office" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office-1024x501.png 1024w, https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office-300x147.png 300w, https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office-768x376.png 768w, https://lvwadvisors.com/wp-content/uploads/2026/11/LVW-Logo-on-Watercolor-picture-of-office.png 1133w" sizes="(max-width: 1024px) 100vw, 1024px" /></noscript>									</div><!-- /.card__image -->
+
+									<div class="card__body">
+																					<div class="card__category">
+												<p>
+													Blog												</p>
+											</div><!-- /.card__category -->
+										
+										<div class="card__subhead">
+											<time class="card__date">
+												November 10, 2026											</time>
+										</div>
+
+										<div class="card__head">
+											<h4>
+												15 Years of LVW Advisors: Gratitude for the Journey, Excitement for What’s Ahead											</h4>
+										</div><!-- /.card__head -->
+									</div><!-- /.card__body -->
+								</a>
+							</div><!-- /.card -->
+						</div><!-- /.cards__item -->
+					
+						<div class="cards__item">
+							<div class="card">
+								<a href="https://lvwadvisors.com/the-serious-investor-fall-2026-2/" class="card__link">
+									<div class="card__image">
+										<div class="card__image-overlay">
+											<span>Read More</span>
+										</div><!-- /.card__image-overlay -->
+
+										<img width="1024" height="536" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20536'%3E%3C/svg%3E" class="attachment-large size-large wp-post-image" alt="" decoding="async" data-lazy-srcset="https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date-1024x536.png 1024w, https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date-300x157.png 300w, https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date-768x402.png 768w, https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date.png 1200w" data-lazy-sizes="(max-width: 1024px) 100vw, 1024px" data-lazy-src="https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date-1024x536.png" /><noscript><img width="1024" height="536" src="https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date-1024x536.png" class="attachment-large size-large wp-post-image" alt="" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date-1024x536.png 1024w, https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date-300x157.png 300w, https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date-768x402.png 768w, https://lvwadvisors.com/wp-content/uploads/2023/10/The-Serious-Investor-No-Date.png 1200w" sizes="(max-width: 1024px) 100vw, 1024px" /></noscript>									</div><!-- /.card__image -->
+
+									<div class="card__body">
+																					<div class="card__category">
+												<p>
+													Blog												</p>
+											</div><!-- /.card__category -->
+										
+										<div class="card__subhead">
+											<time class="card__date">
+												October 15, 2026											</time>
+										</div>
+
+										<div class="card__head">
+											<h4>
+												The Serious Investor: Fall 2026 Quarterly Newsletter											</h4>
+										</div><!-- /.card__head -->
+									</div><!-- /.card__body -->
+								</a>
+							</div><!-- /.card -->
+						</div><!-- /.cards__item -->
+					
+						<div class="cards__item">
+							<div class="card">
+								<a href="https://lvwadvisors.com/video-2026-q4-market-economic-update-with-joseph-zappia/" class="card__link">
+									<div class="card__image">
+										<div class="card__image-overlay">
+											<span>Read More</span>
+										</div><!-- /.card__image-overlay -->
+
+										<img width="1024" height="536" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20536'%3E%3C/svg%3E" class="attachment-large size-large wp-post-image" alt="" decoding="async" data-lazy-srcset="https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1-1024x536.png 1024w, https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1-300x157.png 300w, https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1-768x402.png 768w, https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1.png 1200w" data-lazy-sizes="(max-width: 1024px) 100vw, 1024px" data-lazy-src="https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1-1024x536.png" /><noscript><img width="1024" height="536" src="https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1-1024x536.png" class="attachment-large size-large wp-post-image" alt="" decoding="async" srcset="https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1-1024x536.png 1024w, https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1-300x157.png 300w, https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1-768x402.png 768w, https://lvwadvisors.com/wp-content/uploads/2024/04/LVW-Blog-Graphic-1.png 1200w" sizes="(max-width: 1024px) 100vw, 1024px" /></noscript>									</div><!-- /.card__image -->
+
+									<div class="card__body">
+																					<div class="card__category">
+												<p>
+													Investing												</p>
+											</div><!-- /.card__category -->
+										
+										<div class="card__subhead">
+											<time class="card__date">
+												October 15, 2026											</time>
+										</div>
+
+										<div class="card__head">
+											<h4>
+												[Video] 2026 Q4 Market &#038; Economic Update with Joseph Zappia											</h4>
+										</div><!-- /.card__head -->
+									</div><!-- /.card__body -->
+								</a>
+							</div><!-- /.card -->
+						</div><!-- /.cards__item -->
+									</div><!-- /.cards__items -->
+			</div><!-- /.cards section__cards -->
+			</div><!-- /.shell -->
+</section>
+			</div><!-- /.main -->
+
+			<footer data-wpr-lazyrender="1" class="footer">
+				<div class="shell">
+					
+					<div class="cta">
+						<div class="cta__inner">
+															<div class="cta__head">
+									<h2>
+										<p>Ready to get serious about your investments?</p>
+									</h2>
+								</div><!-- /.cta__head -->
+							
+															<div class="cta__actions">
+										<a href="https://lvwadvisors.com/contact/" class="btn btn--dot btn--transparent"  target="_self">
+		Contact Us	</a>
+									</div><!-- /.cta__actions -->
+													</div><!-- /.cta__inner -->
+					</div><!-- /.cta -->
+
+					<div class="footer__inner">
+						<div class="footer__cols">
+							<div class="footer__col">
+								<div class="footer__logo">
+									<a href="https://lvwadvisors.com">
+										<img width="186" height="122" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20186%20122'%3E%3C/svg%3E" alt="LVW Advisors" data-lazy-src="https://lvwadvisors.com/wp-content/themes/lvw-advisors/resources/images/png/logo.png"><noscript><img width="186" height="122" src="https://lvwadvisors.com/wp-content/themes/lvw-advisors/resources/images/png/logo.png" alt="LVW Advisors"></noscript>
+									</a>
+								</div><!-- /.footer__logo -->
+
+																	<div class="footer__copy">
+										<p>© 2026 LVW Advisors.<br />
+All rights reserved.</p>
+									</div><!-- /.footer__copy -->
+								
+								<div class="footer__socials">
+									<ul>
+																					<li>
+												<a href="https://www.linkedin.com/company/lvw-advisors/" target="_blank">
+													<i class="ico">
+														<img width="18" height="19" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2018%2019'%3E%3C/svg%3E" class="attachment-meidum size-meidum" alt="" decoding="async" data-lazy-src="https://lvwadvisors.com/wp-content/uploads/2024/01/linkedin-white-1.svg" /><noscript><img width="18" height="19" src="https://lvwadvisors.com/wp-content/uploads/2024/01/linkedin-white-1.svg" class="attachment-meidum size-meidum" alt="" decoding="async" /></noscript>													</i><!-- /.ico -->
+												</a>
+											</li>
+																			</ul>
+								</div><!-- /.footer__socials -->
+							</div><!-- /.footer__col -->
+
+							<div class="footer__col">
+																	<div class="footer__col-head">
+										Get In Touch									</div><!-- /.footer__col-head -->
+								
+								<ul class="footer__contacts">
+																			<li>
+											67 Monroe Avenue
+Pittsford, NY 14534										</li>
+									
+																			<li>
+											<a href="mailto:&#105;%6e%66&#111;&#64;&#108;v%77a&#100;&#118;%69sors%2e%63%6f%6d">
+												info@lvwadvisors.com											</a>
+										</li>
+									
+																			<li>
+											<p>
+												t.(585) 267-4900											</p>
+										</li>
+									
+																			<li>
+											<p>
+												f.(585) 504-4599											</p>
+										</li>
+																	</ul>
+							</div><!-- /.footer__col -->
+
+							<div class="footer__col">
+								<div class="footer__col-head">
+																			Company																	</div><!-- /.footer__col-head -->
+
+								<nav class="footer__nav"><ul id="menu-footer-menu" class="menu"><li id="menu-item-16863" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-16863"><a href="https://lvwadvisors.com/about/">About</a></li>
+<li id="menu-item-18081" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-18081"><a href="https://lvwadvisors.com/careers-2/">Careers</a></li>
+<li id="menu-item-17560" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17560"><a href="https://lvwadvisors.com/individuals/">Individuals &#038; Families</a></li>
+<li id="menu-item-17561" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17561"><a href="https://lvwadvisors.com/institutions/">Institutions</a></li>
+<li id="menu-item-17619" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17619"><a href="https://lvwadvisors.com/blog/">News &#038; Insights</a></li>
+</ul></nav>							</div><!-- /.footer__col -->
+
+							<div class="footer__col">
+								<div class="footer__col-head">
+																			Newsletter									
+								</div><!-- /.footer__col-head -->
+
+																	<div class="form-newsletter">
+										<script type="rocketlazyloadscript">
+
+</script>
+
+                <div class='gf_browser_chrome gform_wrapper gravity-theme gform-theme--no-framework' data-form-theme='gravity-theme' data-form-index='0' id='gform_wrapper_1' >
+                        <div class='gform_heading'>
+                            <p class='gform_description'>Subscribe to our mailing list to receive the latest news.</p>
+                        </div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_1' id='gform_1'  action='/' data-formid='1' novalidate>
+                        <div class='gform-body gform_body'><div id='gform_fields_1' class='gform_fields top_label form_sublabel_below description_below validation_below' data-column-layout='fill'><div id="field_1_2" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible gfield--honeypot gfield--" data-field-class="gfield--honeypot gfield--"><label id='gfield_label_1_2' class='gfield_label gform-field-label' for='input_1_2'><span class='gform-field-label__text'>X/Twitter</span></label><div class='ginput_container'><input name='input_2' id='input_1_2' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_1_2'>This field is for validation purposes and should be left unchanged.</div></div><div id="field_1_1" class="gfield gfield--type-email gfield--width-two-thirds field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible gfield--email gfield--large" data-field-class="gfield--email gfield--large" data-group-id="d31092b0" data-field-span="8"><label id='gfield_label_1_1' class='gfield_label gform-field-label' for='input_1_1'><span class='gform-field-label__text'>Email</span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_1' id='input_1_1' type='email' value='' class='large' tabindex='1'  placeholder='Email Address'  aria-invalid="false"  />
+                        </div></div><div id="field_submit_1" class="gfield gfield--type-submit gfield--width-third field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible gfield--submit gfield--" data-field-class="gform_editor_submit_container" data-field-position="inline"><button type='submit' id='gform_submit_button_1' class='gform-button gform-button--white  button gform-button--width-full' onclick='gform.submission.handleButtonClick(this);' data-submission-type='submit' tabindex='2'>Submit</button></div></div></div>
+        <div class='gform-footer gform_footer top_label'>  <input type='hidden' name='gform_ajax' value='form_id=1&amp;title=&amp;description=1&amp;tabindex=1&amp;theme=gravity-theme&amp;hash=d504dd835f3eff21e0825647053fbc00' />
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_1' value='iframe' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_1' id='gform_theme_1' value='gravity-theme' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_1' id='gform_style_settings_1' value='' />
+            <input type='hidden' class='gform_hidden' name='is_submit_1' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='1' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='i5a502LScGQLfCXrR2hnioGJg3WZr5omyb54xXLkdDf7iSo8lw5/jmFEp3IzK6lIP/wED4xQz44THKniXZzaqI9T4oaY3UbAT0jiooHCivRX4VI=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_1' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcImY1MGEwYzYyYWYwMmZmOGJjM2M0MGVlMGQ1NzYyNDJlXCIsXCIxMTgzNDlhNmExN2ViMTUyNmFkZWNmNmE1NTIwYzg0MlwiLFwiMTYwZjRiMzUxYjk2MzJhMzRmMWIxMjRkZmY1NjNlYmVcIl0sXCJnZm9ybV90aGVtZVwiOlwiM2Y0Mzc0M2FhNzkzZDQ0NWFiZjI0YjBjMjE1YWIwYmRcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCJmNDY2MGZmN2NmM2FjYzJlYjlmYWQ4ZGY4ZjIxYjY4NVwiLFwiZm9ybV9pZFwiOlwiYzFiYzM3YmY0OWI4YTgyOTQ2MGFlMmNiZjAxZjBlODhcIixcInVybFwiOlwiYzAxYWRiMWI0OTAzODg5ZDE1ZGI4ZmVhNjFkZWFiOTFcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiNDA5M2Q2YjA4ODEyN2E1NDQyZjJmZGUxZTM1YTI3YzNcIn0iLCI2ODVjOTBkNTU3YzQzNDNmODg2MmZkZjE1ZWFhMjYwYyIsMTc5NDc3NzcxOF0=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_1' id='gform_target_page_number_1' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_1' id='gform_source_page_number_1' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        </form>
+                        </div>
+		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_1' id='gform_ajax_frame_1' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
+		                <script type="rocketlazyloadscript">window.addEventListener('DOMContentLoaded', function() {
+gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_1').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_1');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_1').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_1').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_1').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_1').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */  }, 50 );var current_page = jQuery('#gform_source_page_number_1').val();jQuery(document).trigger('gform_page_loaded', [1, current_page]);window['gf_submitting_1'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_1').replaceWith(confirmation_content);jQuery(document).trigger('gform_confirmation_loaded', [1]);if(window.gform && gform.pagination && gform.pagination.removePageQueryArg){gform.pagination.removePageQueryArg(1);}window['gf_submitting_1'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_1').text());}else{jQuery('#gform_1').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "1", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_1" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_1";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_1" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 1, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+});</script>
+									</div><!-- /.form-newsletter -->
+															</div><!-- /.footer__col -->
+						</div><!-- /.footer__cols -->
+					</div><!-- /.footer__inner -->
+
+											<div class="footer__bottom-text richtext-entry">
+							<p><strong>LVW Advisors (“LVW”) is a federally registered investment adviser under the Investment Advisers Act of 1940. Registration as an investment adviser does not constitute an endorsement of LVW by the SEC nor does it indicate that LVW has attained a particular level of skill or ability.</strong> This website <a href="https://lvwadvisors.com">https://lvwadvisors.com</a> is owned and operated by LVW Advisors. LVW offers investment advisory services. All content available on this website is general in nature, not directed or tailored to any particular person, and is for informational purposes only. Neither the website or any of its content is offered as investment advice and should not be deemed as investment advice or a recommendation to purchase or sell any specific security. Neither this website nor its contents should be construed as legal, tax, or other advice. Individuals should consult with their own tax or legal advisers before entering into any advisory contract.</p>
+						</div>
+									</div><!-- /.shell -->
+
+				<div class="footer__foot">
+					<div class="shell">
+						<nav class="footer__foot-nav"><ul id="menu-footer-utils-menu" class="menu"><li id="menu-item-17563" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17563"><a href="https://lvwadvisors.com/disclosure/">Disclosures</a></li>
+<li id="menu-item-16868" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-16868"><a target="_blank" href="https://lvwadvisors.com/wp-content/uploads/2026/03/LVW-2026-Form-CRS-Electronic-3.24.26.pdf">Form CRS</a></li>
+<li id="menu-item-17570" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-17570"><a target="_blank" href="https://lvwadvisors.com/wp-content/uploads/2026/03/LVW-ADV-Part-2-Brochure-3.24.26.pdf">ADV Part 2A</a></li>
+<li id="menu-item-17621" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-17621"><a rel="privacy-policy" href="https://lvwadvisors.com/privacy-policy/">Privacy Policy</a></li>
+</ul></nav>					</div><!-- /.shell -->
+				</div><!-- /.footer__foot -->
+			</footer><!-- /.footer -->
+			</div><!-- /.wrapper__inner -->
+			</div><!-- /.wrapper -->
+			<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/lvw-advisors/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script data-minify="1" id="theme-js-bundle-js" src="https://lvwadvisors.com/wp-content/cache/min/1/wp-content/themes/lvw-advisors/dist/main-2f8e506e.js?ver=1794306280" data-rocket-defer defer></script>
+<script type="rocketlazyloadscript" id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+//# sourceURL=rocket-browser-checker-js-after
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/(index.php/)?(.*)wp-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https://lvwadvisors.com","onHoverDelay":"100","rateThrottle":"3"};
+//# sourceURL=rocket-preload-links-js-extra
+</script>
+<script type="rocketlazyloadscript" id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+
+//# sourceURL=rocket-preload-links-js-after
+</script>
+<script type="rocketlazyloadscript" async data-wp-strategy="async" fetchpriority="low" id="comment-reply-js" data-rocket-src="https://lvwadvisors.com/wp-includes/js/comment-reply.min.js?ver=7.1.4"></script>
+<script type="rocketlazyloadscript">(function(d){var s=d.createElement("script");s.type="text/javascript";s.src="https://a.omappapi.com/app/js/api.min.js";s.async=true;s.id="omapi-script";d.getElementsByTagName("head")[0].appendChild(s);})(document);</script><script type="rocketlazyloadscript" id="heartbeat-js" data-rocket-src="https://lvwadvisors.com/wp-content/plugins/wp-rocket/assets/js/heartbeat.js?ver=3.18.3" data-rocket-defer defer></script>
+<script type="rocketlazyloadscript" id="wp-dom-ready-js" data-rocket-src="https://lvwadvisors.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23" data-rocket-defer defer></script>
+<script type="rocketlazyloadscript" id="wp-hooks-js" data-rocket-src="https://lvwadvisors.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script type="rocketlazyloadscript" id="wp-i18n-js" data-rocket-src="https://lvwadvisors.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script type="rocketlazyloadscript" id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script type="rocketlazyloadscript" id="wp-a11y-js" data-rocket-src="https://lvwadvisors.com/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d" data-rocket-defer defer></script>
+<script type="rocketlazyloadscript" id="gform_json-js" defer='defer' data-rocket-src="https://lvwadvisors.com/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.2.2"></script>
+<script id="gform_gravityforms-js-extra">
+var gform_i18n = {"datepicker":{"wdOffset":1,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
+var gf_legacy_multi = [];
+var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","file_uploaded":"File uploaded","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"https://lvwadvisors.com/wp-content/plugins/gravityforms/images"}};
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://lvwadvisors.com/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"d28bedde71bfb4305b570f7ed9b283ca","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+<script type="rocketlazyloadscript" id="gform_gravityforms-js" defer='defer' data-rocket-src="https://lvwadvisors.com/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.2.2"></script>
+<script type="rocketlazyloadscript" id="gform_placeholder-js" defer='defer' data-rocket-src="https://lvwadvisors.com/wp-content/plugins/gravityforms/js/placeholders.jquery.min.js?ver=3.2.2"></script>
+<script type="rocketlazyloadscript" id="gform_gravityforms_utils-js" defer='defer' data-rocket-src="https://lvwadvisors.com/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=d7e103405223e60d2719f4c330fd11cf"></script>
+<script type="rocketlazyloadscript" id="gform_gravityforms_theme_vendors-js" defer='defer' data-rocket-src="https://lvwadvisors.com/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=ddae8d403393f0e5eaeedeb511ce46e0"></script>
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"d28bedde71bfb4305b570f7ed9b283ca"},"ajax":{"ajaxurl":"https://lvwadvisors.com/wp-admin/admin-ajax.php","ajax_submission_nonce":"10a85b33be","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"fields":{"repeater":{"strings":{"item_added":"added.","item_removed":"removed.","renumbered":"and above renumbered.","max_items":"You have reached the maximum number of repeated items.","confirm_delete":"Are you sure you want to remove {label} {number}?"}}},"hmr_dev":"","public_path":"https://lvwadvisors.com/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"dcfae7148c"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+<script type="rocketlazyloadscript" id="gform_gravityforms_theme-js" defer='defer' data-rocket-src="https://lvwadvisors.com/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=9e77e85b47a9bf24ab947de47c47c923"></script>
+<script type="rocketlazyloadscript">window.addEventListener('DOMContentLoaded', function() {
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 1) {if(typeof Placeholders != 'undefined'){
+                        Placeholders.enable();
+                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+});</script>
+<script type="rocketlazyloadscript">window.addEventListener('DOMContentLoaded', function() {
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "1", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_1" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_1";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_1" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 1, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+});</script>
+		<script type="rocketlazyloadscript" data-rocket-type="text/javascript">var omapi_data = {"object_id":49,"object_key":"page","object_type":"post","term_ids":[],"wp_json":"https:\/\/lvwadvisors.com\/wp-json","wc_active":false,"edd_active":false,"nonce":"1c2e008945"};</script>
+		<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload,iframe[data-lazy-src]",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://lvwadvisors.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script><script>function lazyLoadThumb(e,alt,l){var t='<img data-lazy-src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"><noscript><img src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"></noscript>',a='<button class="play" aria-label="Play Youtube video"></button>';if(l){t=t.replace('data-lazy-','');t=t.replace('loading="lazy"','');t=t.replace(/<noscript>.*?<\/noscript>/g,'');}t=t.replace('alt=""','alt="'+alt+'"');return t.replace("ID",e)+a}function lazyLoadYoutubeIframe(){var e=document.createElement("iframe"),t="ID?autoplay=1";t+=0===this.parentNode.dataset.query.length?"":"&"+this.parentNode.dataset.query;e.setAttribute("src",t.replace("ID",this.parentNode.dataset.src)),e.setAttribute("frameborder","0"),e.setAttribute("allowfullscreen","1"),e.setAttribute("allow","accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"),this.parentNode.parentNode.replaceChild(e,this.parentNode)}document.addEventListener("DOMContentLoaded",function(){var exclusions=["hero-background"];var e,t,p,u,l,a=document.getElementsByClassName("rll-youtube-player");for(t=0;t<a.length;t++)(e=document.createElement("div")),(u='https://i.ytimg.com/vi/ID/hqdefault.jpg'),(u=u.replace('ID',a[t].dataset.id)),(l=exclusions.some(exclusion=>u.includes(exclusion))),e.setAttribute("data-id",a[t].dataset.id),e.setAttribute("data-query",a[t].dataset.query),e.setAttribute("data-src",a[t].dataset.src),(e.innerHTML=lazyLoadThumb(a[t].dataset.id,a[t].dataset.alt,l)),a[t].appendChild(e),(p=e.querySelector(".play")),(p.onclick=lazyLoadYoutubeIframe)});</script>
+<script src="https://cdn.userway.org/widget.js" data-account="rsz4kKoG8R" data-rocket-defer defer></script>
+			<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5b164a1ea93a09a',t:'MTc5NDc3ODYwMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5b164a1ea93a09a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+			</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->
