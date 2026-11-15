@@ -446,3 +446,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-14 16:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-14-markets-close.md (turns=14, cost=$1.2657)
 [2026-11-14 17:43] kenny ran — areas\personal\kenny\podcast-brief.md (turns=8, cost=$0.8698)
 [2026-11-14 18:40] kenny ran — areas\personal\kenny\podcast-brief.md (turns=12, cost=$0.738)
+- [2026-11-14 19:10] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-11-14 19:11] clipping ingested (auto): **A Contradiction Judge Counted Reported Teammate Errors as Hallucinations: An Assertion-Aware Re-Score of One Multi-Agent LLM Harness**

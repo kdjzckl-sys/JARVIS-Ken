@@ -51,6 +51,22 @@ CUTS = {"fade": ("fade", XF), "whip": ("smoothleft", 0.2), "hard": (None, 0.0)}
 K = 3                             # zoom layer resolution, x the window
 EASE = {"linear": "{p}", "inout": "(1-cos(PI*{p}))/2", "out": "(1-pow(1-{p},3))", "in": "pow({p},3)"}
 CARDS = ("end", "text", "stat", "quote")
+# v3 (2026-11-14, Kenneth: "it should feel like someone is using it"): use shots record a live page at phone size,
+# driven by a visible finger timed to the VO (use.py). Layout: a phone screen 774 x 972 at x 153, y 270.
+USE_KINDS = ("tap", "type", "drag", "point", "scroll", "hide")
+USE_X, USE_Y, USE_TOP = 153, 270, 205
+_USE = None
+
+
+def use_mod():
+    """use.py, loaded by path (reel.py also runs under -I, where its own folder is not on sys.path)."""
+    global _USE
+    if _USE is None:
+        import importlib.util
+        s = importlib.util.spec_from_file_location("reel_use", Path(__file__).resolve().parent / "use.py")
+        _USE = importlib.util.module_from_spec(s)
+        s.loader.exec_module(_USE)
+    return _USE
 
 
 # ---------------------------------------------------------------- helpers
@@ -113,6 +129,7 @@ CRITICAL = {"free", "keel", "keels", "auctus", "not", "never", "cant", "wont", "
 def toks(text: str):
     """Tokens for script-vs-transcript comparison: hyphens split ("twenty-minute" == "20 minute")."""
     text = re.sub(r"(\d)\s*,\s*(?=\d{3}\b)", r"\1", text)   # ASR splits "$675,000" as "$675 ,000"
+    text = re.sub(r"(\d)\s+\.(?=\d)", r"\1.", text)          # ... and "$1.8 million" as "$1 .8 million"
     return [t for t in (norm(w) for w in re.split(r"[\s\-]+", text)) if t]
 
 
@@ -163,6 +180,27 @@ def validate(spec):
                     errs.append(f"{st}: zoom needs a 'to' box (or \"full\")")
                 elif z.get("ease", "inout") not in EASE:
                     errs.append(f"{st}: zoom ease must be one of {sorted(EASE)}")
+            if sh.get("use"):
+                if card or sh.get("src") or sh.get("box") or sh.get("zoom"):
+                    errs.append(f"{st}: a use shot records a live page: no card, src, box or zoom")
+                sess = (spec.get("sessions") or {}).get(sh["use"])
+                if not sess:
+                    errs.append(f"{st}: use session {sh['use']!r} is not in spec.sessions")
+                elif not (sess.get("url") or (sess.get("src") and rp(sess["src"]).exists())):
+                    errs.append(f"{st}: session {sh['use']!r} needs a url, or a src that exists")
+                if sh.get("headline"):
+                    warns.append(f"{st}: use shots have no headline (the screen is the subject); it is ignored")
+                for ai, a in enumerate(sh.get("do") or []):
+                    kinds = [k for k in USE_KINDS if k in a]
+                    if len(kinds) != 1:
+                        errs.append(f"{st} action {ai + 1}: needs exactly one of {USE_KINDS}")
+                        continue
+                    if kinds[0] == "type" and "text" not in a:
+                        errs.append(f"{st} action {ai + 1}: type needs text")
+                    if kinds[0] == "drag" and "value" not in a:
+                        errs.append(f"{st} action {ai + 1}: drag needs value")
+                    if a.get("at") and find_phrase(toks, a["at"]) is None:
+                        errs.append(f"{st} action {ai + 1}: 'at' phrase not in the scene's vo: {a['at']!r}")
             if card == "end":
                 has_end = True
             elif card == "text":
@@ -176,7 +214,7 @@ def validate(spec):
                     errs.append(f"{st}: quote card needs quote and source")
             elif card:
                 errs.append(f"{st}: unknown card '{card}'")
-            else:
+            elif not sh.get("use"):
                 src = sh.get("src")
                 if not src or not rp(src).exists():
                     errs.append(f"{st}: src missing or not found: {src}")
@@ -419,6 +457,66 @@ def page_doc(body, extra_css=""):
     return f"<!doctype html><meta charset=utf-8><style>{BASE_CSS}{extra_css}</style>{body}"
 
 
+def use_css():
+    u = use_mod()
+    return (f".top{{left:{USE_X - 12}px;width:{u.SCR_W + 24}px;top:{USE_TOP}px}}"
+            f".bezel{{position:absolute;left:{USE_X - 12}px;top:{USE_Y - 12}px;width:{u.SCR_W + 24}px;"
+            f"height:{u.SCR_H + 24}px;border-radius:48px;background:#1b1b18;border:1.5px solid rgba(236,231,218,.16);"
+            f"box-shadow:0 40px 100px rgba(0,0,0,.6);box-sizing:border-box}}"
+            f".screen{{position:absolute;left:{USE_X}px;top:{USE_Y}px;width:{u.SCR_W}px;height:{u.SCR_H}px;"
+            f"border-radius:36px;background:#000}}")
+
+
+def use_mask(path):
+    from PIL import Image, ImageDraw
+    u = use_mod()
+    if not path.exists():
+        m = Image.new("L", (u.SCR_W, u.SCR_H), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, u.SCR_W - 1, u.SCR_H - 1), radius=36, fill=255)
+        m.save(path)
+    return path
+
+
+def use_compose(plate_png, screen_img, mask_png, dest):
+    from PIL import Image
+    plate = Image.open(plate_png).convert("RGB")
+    scr = Image.open(screen_img).convert("RGB")
+    plate.paste(scr, (USE_X, USE_Y), Image.open(mask_png))
+    plate.save(dest)
+
+
+def make_sheet(out, made):
+    from PIL import Image
+    thumbs = [Image.open(p).resize((270, 480), Image.LANCZOS) for p in made]
+    cols = min(5, len(thumbs))
+    rows = (len(thumbs) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * 280, rows * 490), (40, 40, 40))
+    for i, t in enumerate(thumbs):
+        sheet.paste(t, ((i % cols) * 280 + 5, (i // cols) * 490 + 5))
+    sheet.save(out / "sheet.png")
+    shutil.copyfile(made[0], out / "cover.png")
+
+
+def use_acts(sh, words, tt, scene_start, shot_start):
+    """A use shot's actions -> use.py's form, each with its time on the reel clock."""
+    acts = []
+    for a in sh.get("do") or []:
+        kind = next(k for k in USE_KINDS if k in a)
+        b = dict(a)
+        b["kind"] = kind
+        if kind == "drag":
+            b["on"] = a["drag"]
+        elif kind in ("tap", "type", "point", "scroll"):
+            b["to"] = a[kind]
+        if a.get("at"):
+            k = find_phrase([norm(w) for w in words], a["at"])
+            b["ta"] = scene_start + tt[k][0]
+        else:
+            b["ta"] = shot_start + float(a.get("t", 0.3))
+        acts.append(b)
+    return acts
+
+
 def capture_html(pw_browser, src: Path, vw: int, dpr: float, cache_dir: Path):
     """Full-page screenshot of a local report page at phone width; cached per (file, width, dpr)."""
     key = f"_{src.stem}-{vw}-{str(dpr).replace('.', 'p')}"
@@ -447,6 +545,7 @@ def stage_frames(spec, out, floor):
     with sync_playwright() as p:
         b = p.chromium.launch()
         html_pages = {}
+        use_snaps = set()
         canvas = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
         for n, (si, sj, sh) in enumerate(shots):
             sc = spec["scenes"][si]
@@ -483,6 +582,10 @@ def stage_frames(spec, out, floor):
                 body = top_html(kicker, chip, headline) + (
                     f"<div class='stat quote'><p class=q>{q}</p><div class=src>{esc(sh['source'])}</div></div>")
                 doc = page_doc(body, STAT_CSS)
+            elif sh.get("use"):
+                headline = ""
+                body = top_html(kicker, chip, "") + "<div class=bezel></div><div class=screen></div>"
+                doc = page_doc(body, use_css())
             else:
                 src = rp(sh["src"])
                 if src.suffix.lower() in (".html", ".htm"):
@@ -605,23 +708,25 @@ def stage_frames(spec, out, floor):
                 plate = Image.open(plate_p).convert("RGB")
                 plate.paste(first, (WIN_X + 2, lay["top"] + 2), Image.open(fr / f"{n:02d}-mask.png"))
                 plate.save(png)
+            elif sh.get("use"):
+                # the plate is the phone with an empty screen; the preview frame is the live page as the session opens
+                # (build replaces it with the recorded frame once the session is recorded)
+                plate_p = fr / f"{n:02d}-plate.png"
+                canvas.screenshot(path=str(plate_p))
+                snap = fr / f"_use-{sh['use']}.png"
+                if not snap.exists() or sh["use"] not in use_snaps:
+                    use_mod().snapshot(b, spec["sessions"][sh["use"]], ROOT, snap)
+                    use_snaps.add(sh["use"])
+                use_compose(plate_p, snap, use_mask(fr / "use-mask.png"), png)
             else:
                 canvas.screenshot(path=str(png))
             made.append(png)
-            label = card or Path(str(sh.get("src", ""))).name
+            label = card or (f"use:{sh['use']}" if sh.get("use") else Path(str(sh.get("src", ""))).name)
             print(f"frame {n:02d} scene {si + 1}.{sj + 1} {label}  headline {size:.0f}px  {headline}")
         for ctx, _, _ in html_pages.values():
             ctx.close()
         b.close()
-    # contact sheet for review
-    thumbs = [Image.open(p).resize((270, 480), Image.LANCZOS) for p in made]
-    cols = min(5, len(thumbs))
-    rows = (len(thumbs) + cols - 1) // cols
-    sheet = Image.new("RGB", (cols * 280, rows * 490), (40, 40, 40))
-    for i, t in enumerate(thumbs):
-        sheet.paste(t, ((i % cols) * 280 + 5, (i // cols) * 490 + 5))
-    sheet.save(out / "sheet.png")
-    shutil.copyfile(made[0], out / "cover.png")
+    make_sheet(out, made)   # contact sheet for review; cover = frame 0
     print(f"frames: {len(made)} -> {fr}  sheet: {out / 'sheet.png'}")
 
 
@@ -738,7 +843,7 @@ def stage_build(spec, out, floor, force):
 
     # hop groups: consecutive shots on the same screen joined by hard cuts share ONE continuous push (no snap-back)
     def screen_key(sh):
-        if sh.get("zoom"):
+        if sh.get("zoom") or sh.get("use"):
             return None
         if sh.get("card"):
             return ("card", sh["card"]) if sh["card"] != "end" else None
@@ -750,12 +855,64 @@ def stage_build(spec, out, floor, force):
         if cuts[n] == "hard" and kn is not None and kn == kp:
             group[n] = group[n - 1]
 
+    # use sessions: consecutive use shots on the same session are ONE continuous recording, cut per shot
+    use_group, n = {}, 0
+    while n < len(shots):
+        u = shots[n][2].get("use")
+        m = n
+        while u and m + 1 < len(shots) and shots[m + 1][2].get("use") == u:
+            m += 1
+        if u:
+            for q in range(n, m + 1):
+                use_group[q] = (n, m)
+        n = m + 1
+    rec, use_blocked, pw, browser = {}, set(), None, None
+    made = [out / "frames" / f"{q:02d}.png" for q in range(len(shots))]
+
     # pass 1: one clip per shot
     clips = []
     for n, (si, sj, sh) in enumerate(shots):
         L = bounds[n + 1] - bounds[n] + (XF if n < len(shots) - 1 and cuts[n + 1] != "hard" else 0)
         nf = int(round(L * FPS))
         clip = out / "clips" / f"{n:02d}.mp4"
+        if sh.get("use"):
+            U = use_mod()
+            g0, gl = use_group[n]
+            if g0 not in rec:
+                if browser is None:
+                    from playwright.sync_api import sync_playwright
+                    pw = sync_playwright().start()
+                    browser = pw.chromium.launch()
+                T0 = bounds[g0]
+                T1 = bounds[gl + 1] + (XF if gl + 1 < len(shots) and cuts[gl + 1] != "hard" else 0)
+                acts = []
+                for q in range(g0, gl + 1):
+                    qsi = shots[q][0]
+                    acts += use_acts(shots[q][2], timed[qsi][0], timed[qsi][1], starts[qsi], bounds[q])
+                rdir = out / "rec" / f"{g0:02d}-{sh['use']}"
+                _, bl = U.record(browser, spec["sessions"][sh["use"]], ROOT, acts, T0, T1, FPS, rdir)
+                use_blocked.update(bl)
+                rec[g0] = (T0, rdir)
+            T0, rdir = rec[g0]
+            a0 = int(round((bounds[n] - T0) * FPS))
+            fr = out / "frames"
+            mask = use_mask(fr / "use-mask.png")
+            fgu = (f"[1:v]trim=start_frame={a0}:end_frame={a0 + nf},setpts=PTS-STARTPTS,format=rgb24[s];"
+                   f"[2:v]format=gray[m];[s][m]alphamerge[sa];"
+                   f"[0:v][sa]overlay=x={USE_X}:y={USE_Y}:shortest=1,format=yuv420p[v]")
+            run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-threads", "2",
+                 "-loop", "1", "-framerate", FPS, "-t", f"{L:.3f}", "-i", fr / f"{n:02d}-plate.png",
+                 "-i", rdir.with_suffix(".mp4"),
+                 "-loop", "1", "-framerate", FPS, "-t", f"{L:.3f}", "-i", mask,
+                 "-filter_complex", fgu, "-map", "[v]", "-frames:v", nf, "-c:v", "libx264", "-preset", "veryfast",
+                 "-crf", "14", "-pix_fmt", "yuv420p", clip])
+            # review frame: the recorded screen at the shot's start (frame 0 of the reel stays clean for the cover)
+            pick = rdir / f"f{min(a0 + (0 if n == 0 else 12), a0 + nf - 1):05d}.jpg"
+            use_compose(fr / f"{n:02d}-plate.png", pick, mask, made[n])
+            clips.append(clip)
+            print(f"clip {n:02d} start {bounds[n]:6.2f}  len {L:5.2f}  use:{sh['use']}" +
+                  (f"  {cuts[n]}" if cuts[n] != "fade" else ""))
+            continue
         if sh.get("zoom") and not sh.get("card"):
             fr = out / "frames"
             lay = json.loads((fr / f"{n:02d}-layer.json").read_text(encoding="utf-8"))
@@ -795,6 +952,12 @@ def stage_build(spec, out, floor, force):
              "-crf", "14", "-pix_fmt", "yuv420p", clip])
         clips.append(clip)
         print(f"clip {n:02d} start {bounds[n]:6.2f}  len {L:5.2f}" + (f"  {cuts[n]}" if cuts[n] != "fade" else ""))
+
+    if browser is not None:
+        browser.close()
+        pw.stop()
+    if rec:
+        make_sheet(out, made)
 
     # captions, timed to the speech
     ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "",
@@ -884,7 +1047,8 @@ def stage_build(spec, out, floor, force):
     report = {"id": spec["id"], "pass": ok, "checks": checks, "free_mb_at_build": mb,
               "timeline": {"scene_starts": [round(s, 3) for s in starts], "vo_seconds": [round(d, 3) for d in vo_dur],
                            "shot_starts": sstart, "end": round(END, 3)},
-              "captions": len(caps), "bed": bool(use_bed), "file": str(final), "link": utm}
+              "captions": len(caps), "bed": bool(use_bed), "file": str(final), "link": utm,
+              "use_sessions_blocked_hosts": sorted(use_blocked)}
     (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     post = [f"REEL {spec['id']}  ({checks['duration_s']} s)  -- post by hand on Instagram; nothing posts on its own",
             f"Video: {final}", f"Cover: {out / 'cover.png'}", "", "Caption:", spec.get("caption", "").strip(), "",

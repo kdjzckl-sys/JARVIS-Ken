@@ -3,10 +3,10 @@ title: Harness-Induced Belief Divergence
 type: concept
 created: 2026-10-16
 last_updated: 2026-10-16
-sources: [2026-10-23-interface-induced-trajectory-censoring, 2026-10-16-measuring-harness-induced-belief-divergence-in-multi-step-ll]
+sources: [2026-11-14-a-contradiction-judge-counted-reported-teammate-errors-as-ha, 2026-10-23-interface-induced-trajectory-censoring, 2026-10-16-measuring-harness-induced-belief-divergence-in-multi-step-ll]
 tags: [agent-harnesses, belief-state, agentic-evaluation, multi-step-agents]
 status: stub
-last_updated: 2026-10-23
+last_updated: 2026-11-14
 ---
 
 # Harness-Induced Belief Divergence
@@ -38,6 +38,10 @@ Belief-Invariant World-Modeling exposes evidence hidden or compressed by harness
 - [[eval-safety-gap]] — terminal-success invisibility is one mechanism of proxy-target divergence.
 - [[execution-alignment-failure]] — sibling harness-layer failure mode (what the agent *does* vs. tool feedback).
 - [[interface-induced-trajectory-censoring]] — sibling harness-layer failure mode (what the *evaluation stack registers* vs. model emissions). The three form a diagnostic trio: execution-alignment (reasoning layer), belief-divergence (anticipation layer), censoring (registration layer).
+
+## Judge-scoring-mode axis (third source: arXiv:2606.21666v2)
+
+In multi-agent evaluation, the judge's scoring mode — mention-based vs. assertion-aware — is a harness-layer parameter that determines what gets registered as hallucination. Under a mention-based judge, an agent's correct report of a teammate's wrong value scores as a hallucination; under an assertion-aware judge, it does not. The same agent outputs, same harness, different judge prompt → broadcast effect +0.1996 (mention) vs. −0.0208 (assertion-aware, not distinguishable from zero). The divergence is not in what agents did but in what the evaluation stack registered — the structural definition of harness-induced divergence, applied to the judge layer rather than the execution layer. Source: [[2026-11-14-a-contradiction-judge-counted-reported-teammate-errors-as-ha]].
 
 # TODO: source needed
 Full-text of arXiv:2607.04528 for experimental results detail (HIBench-Code, SWE-bench Verified, Terminal-Bench performance numbers under BIWM).

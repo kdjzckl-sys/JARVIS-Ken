@@ -1,0 +1,85 @@
+{
+  "id": "u2-diagnostic-live",
+  "batch": "u1",
+  "pattern": "live-use-demo",
+  "hypothesis": "A $10M+ owner about to spend on AI, shown MIT's 95% zero-return number and then the live Diagnostic page being read and tapped, books from the bio more often than one shown cards and a report (m1-ai-zero-return).",
+  "metric": "link taps per 1,000 reach (bio), then calls booked",
+  "source_script": "Kenneth 2026-11-14 on the m1 reels: \"redo the reels\" / \"Look, it should feel like someone is using it and create me reels that reach to the icp\"; /diagnostic went live 2026-11-14 (ANVIL 7421ffa)",
+  "requires": ["use", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "The Diagnostic",
+  "chip": "Live page",
+  "sessions": {
+    "dx": {
+      "url": "https://auctussystemsops.com/diagnostic",
+      "allow": ["auctussystemsops.com", "fonts.googleapis.com", "fonts.gstatic.com"],
+      "setup": [ {"click": "#promo-close"} ]
+    }
+  },
+  "scenes": [
+    {
+      "vo": "MIT's 2025 report found 95% of companies got zero return from generative AI.",
+      "vo_file": "os/auctus/content/reels-lab/renders/m1-ai-zero-return/vo/s1.mp3",
+      "shots": [
+        {"card": "stat", "big": "95%", "label": "of organizations got zero return from generative AI.",
+         "source": "MIT NANDA, \"The GenAI Divide: State of AI in Business 2025\"",
+         "kicker": "Before you buy AI", "chip": "Source on screen"}
+      ]
+    },
+    {
+      "vo": "So before you buy any AI, measure what it's worth.",
+      "shots": [
+        {"use": "dx", "cut": "whip", "do": [
+          {"point": {"text": "Measure what AI is worth"}, "at": "measure what", "dur": 1.4, "x": 0.35, "y": 0.3}
+        ]}
+      ]
+    },
+    {
+      "vo": "One week. Fixed fee. Credited to the build.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"sel": "div.facts"}, "offset": 150, "t": 0.0, "dur": 0.8},
+          {"point": {"text": "1 week"}, "at": "One week", "dur": 0.8},
+          {"point": {"text": "Fixed fee"}, "at": "Fixed fee", "dur": 0.8},
+          {"point": {"text": "Credited"}, "at": "Credited", "dur": 1.3}
+        ]}
+      ]
+    },
+    {
+      "vo": "You get three deliverables, and they're yours either way.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"sel": "#get-h"}, "offset": 110, "t": 0.0, "dur": 1.0},
+          {"point": {"text": "All yours"}, "at": "yours either way", "dur": 1.4, "x": 0.4}
+        ]}
+      ]
+    },
+    {
+      "vo": "Over $10 million and ready to put AI to work? Book the free twenty-minute call.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"sel": "#close-h"}, "offset": 120, "t": 0.0, "dur": 1.2},
+          {"tap": {"text": "Book a free 20-min call"}, "at": "Book the free"}
+        ]}
+      ]
+    },
+    {
+      "vo": "First button in our bio.",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "Measure before you buy.", "cta": "Free 20-minute call", "sub": "Link in bio · first button"},
+  "caption": "MIT's 2025 report found 95% of organizations got zero return from generative AI.\n\nSo before you buy any AI, measure what it's worth. That's the Diagnostic: one week, fixed fee, credited to the build. Three deliverables, and they're yours whether or not we work together.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Every install is tied to a number you already track.\n\nOver $10M and ready to put AI to work? Book the free 20-minute call: first button at the link in bio.",
+  "linkedin": "MIT's 2025 report found 95% of organizations got zero return from generative AI.\n\nSo before you buy any AI, measure what it's worth. That's the Diagnostic: one week, fixed fee, credited to the build. Three deliverables, and they're yours whether or not we work together.\n\nThe full page: https://auctussystemsops.com/diagnostic?utm_source=linkedin&utm_medium=video&utm_campaign=li-reels&utm_content=u2-diagnostic-live\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Over $10M and ready to put AI to work? Pick a time for a free 20-minute call:",
+  "claims": [
+    {"claim": "MIT's 2025 report found 95% of companies got zero return from generative AI (stat card: '95% of organizations got zero return from generative AI')", "evidence": "MIT Media Lab Project NANDA, \"The GenAI Divide: State of AI in Business 2025\" (July 2025). The Register, 2025-08-18: \"95 percent of enterprise organizations have gotten zero return from their AI efforts\" (theregister.com/2025/08/18/generative_ai_zero_return_95_percent/). Virtualization Review, 2025-08-19: \"95% of organizations are seeing no business return\". Both read 2026-11-14. The primary PDF was NOT read; the card names the report, not a page number. Spoken 'companies', card says 'organizations' (the report's word)."},
+    {"claim": "Every phone screen", "evidence": "Live auctussystemsops.com/diagnostic (live since ANVIL 7421ffa, 2026-11-14), recorded logged out by bin/auctus/reels/use.py at 430 x 540 CSS px, DPR 1.8. Network allowlisted to the site and Google Fonts. The finger is an overlay; the tap on 'Book a free 20-min call' is shown and not followed."},
+    {"claim": "So before you buy any AI, measure what it's worth", "evidence": "The page's h1: 'Measure what AI is worth before you build anything.'"},
+    {"claim": "One week. Fixed fee. Credited to the build", "evidence": "The page's facts strip: '1 week / Kickoff to readout', 'Fixed fee / Set before kickoff', 'Credited ...'; close kit 01-diagnostic-offer.md line 5: 'One week. Fixed fee. Credited to the build.' No price is spoken or shown."},
+    {"claim": "You get three deliverables, and they're yours either way", "evidence": "The page's h2 #get-h: 'Three deliverables. All yours, whether or not we work together.'"},
+    {"claim": "Over $10 million and ready to put AI to work?", "evidence": "Audience qualifier only (Kenneth's ICP). The page: 'Built for mid-market companies weighing a real AI spend.'"},
+    {"claim": "Book the free twenty-minute call. First button in our bio", "evidence": "Linktree read logged out 2026-11-14: position 0 = 'Book a free 20-minute call' -> calendly.com/kenneth-lionel73/free-20-minute-call."},
+    {"claim": "AI consultancy for mid-market companies; every install is tied to a number you already track (caption)", "evidence": "os/auctus/positioning/2026-11-13-ai-consultancy.md core lines, copied verbatim."}
+  ]
+}

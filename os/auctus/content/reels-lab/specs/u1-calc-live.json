@@ -1,0 +1,77 @@
+{
+  "id": "u1-calc-live",
+  "batch": "u1",
+  "pattern": "live-use-demo",
+  "hypothesis": "A $10M+ owner who watches the live calculator being used (numbers typed, the leak computed, the green button tapped) books from the bio more often than one shown static screens with highlight boxes (m1-calc-upside).",
+  "metric": "link taps per 1,000 reach (bio), then calls booked",
+  "source_script": "Kenneth 2026-11-14 on the m1 reels: \"redo the reels\" / \"Look, it should feel like someone is using it and create me reels that reach to the icp\"",
+  "requires": ["use", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "For $10M+ companies",
+  "chip": "Live site · example inputs",
+  "sessions": {
+    "site": {
+      "url": "https://auctussystemsops.com/",
+      "allow": ["auctussystemsops.com", "fonts.googleapis.com", "fonts.gstatic.com"],
+      "setup": [
+        {"click": "#promo-close"},
+        {"scroll": {"sel": "#calc-h"}, "offset": 70}
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "vo": "Running a company over $10 million? Put your own numbers in.",
+      "shots": [
+        {"use": "site", "do": [
+          {"scroll": {"sel": "#c-inq"}, "offset": 130, "at": "Put your own", "dur": 1.0}
+        ]}
+      ]
+    },
+    {
+      "vo": "Say 100 inquiries a month, and a new client's worth $40,000.",
+      "shots": [
+        {"use": "site", "cut": "hard", "do": [
+          {"type": {"sel": "#c-inq"}, "text": "100", "at": "100 inquiries"},
+          {"type": {"sel": "#c-val"}, "text": "40000", "at": "$40,000"}
+        ]}
+      ]
+    },
+    {
+      "vo": "On these example numbers, $1.8 million a year leaks out.",
+      "shots": [
+        {"use": "site", "cut": "hard", "do": [
+          {"scroll": {"sel": ".calc-row:has(#c-leak)"}, "offset": 170, "t": 0.0, "dur": 1.1},
+          {"point": {"sel": "#c-leak"}, "at": "$1.8 million", "dur": 1.7}
+        ]}
+      ]
+    },
+    {
+      "vo": "Hit the green button, and your numbers come with you to the call.",
+      "shots": [
+        {"use": "site", "cut": "hard", "do": [
+          {"scroll": {"sel": "#c-book"}, "offset": 280, "t": 0.0, "dur": 0.9},
+          {"tap": {"sel": "#c-book"}, "at": "green button"},
+          {"scroll": null, "by": -150, "at": "your numbers", "dur": 1.3}
+        ]}
+      ]
+    },
+    {
+      "vo": "Free twenty-minute call. First button in our bio.",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "Run your numbers. Then pick a time.", "cta": "Free 20-minute call", "sub": "Link in bio · first button"},
+  "caption": "Running a company past $10M? Here's what slow replies cost, run live on our calculator.\n\nExample inputs: 100 inquiries a month, $40,000 for a new client. On those numbers, $1.8M a year goes cold before anyone answers. Every formula is shown under the result.\n\nPut in your own numbers, then hit the green button. They come with you to the call.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Every install is tied to a number you already track.\n\nBook the free 20-minute call: first button at the link in bio.",
+  "linkedin": "Running a company past $10M? Here's what slow replies cost, run live on our calculator.\n\nExample inputs: 100 inquiries a month, $40,000 for a new client. On those numbers, $1.8M a year goes cold before anyone answers. Every formula is shown under the result.\n\nRun your own: https://auctussystemsops.com/?utm_source=linkedin&utm_medium=video&utm_campaign=li-reels&utm_content=u1-calc-live#calculator\n\nThe green button carries your numbers into a free 20-minute call. Or pick a time directly:",
+  "claims": [
+    {"claim": "Every screen (the phone)", "evidence": "Live auctussystemsops.com, recorded logged out 2026-11-14 by bin/auctus/reels/use.py at 430 x 540 CSS px, DPR 1.8. Network allowlisted to the site and Google Fonts; everything else aborted. The finger is an overlay; every frame is the real page."},
+    {"claim": "Running a company past $10 million (hook, kicker 'For $10M+ companies')", "evidence": "Audience qualifier only (Kenneth's ICP, 11-12 and 11-14). Makes no claim about the viewer."},
+    {"claim": "Say 100 inquiries a month, and a new client's worth $40,000", "evidence": "Example inputs typed into the live fields 'New inquiries a month' (#c-inq) and 'Average value of a new client' (#c-val). Chip says 'example inputs'; the page says 'the defaults are only examples'."},
+    {"claim": "On these example numbers, $1.8 million a year leaks out", "evidence": "Live page read 2026-11-14 (capture_site.py --set c-inq=100 --set c-val=40000; screens/site/calculator-u1.boxes.json): #c-leak = '$1,800,000'. Page formula: 100 inquiries x 12 months x 15% cold x 25% close x $40,000 = $1,800,000. Other inputs are the page defaults."},
+    {"claim": "Hit the green button, and your numbers come with you to the call", "evidence": "#c-book reads 'Bring these numbers to a free call'; its href is the Calendly free-20-minute-call link with the numbers in a1 (probe 2026-11-14). In the recording the tap is shown and the link is not followed."},
+    {"claim": "Free twenty-minute call. First button in our bio", "evidence": "Linktree read logged out 2026-11-14: position 0 = 'Book a free 20-minute call' -> calendly.com/kenneth-lionel73/free-20-minute-call."},
+    {"claim": "AI consultancy for mid-market companies; every install is tied to a number you already track (caption)", "evidence": "os/auctus/positioning/2026-11-13-ai-consultancy.md core lines, copied verbatim."}
+  ]
+}

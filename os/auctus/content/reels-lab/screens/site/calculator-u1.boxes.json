@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "source": "https://auctussystemsops.com/#calculator",
+  "captured_at": "2026-11-15T00:02:18+00:00",
+  "viewport_css": 430,
+  "dpr": 3.0,
+  "units": "image px",
+  "inputs": {
+   "c-inq": "100",
+   "c-val": "40000",
+   "c-cold": "15",
+   "c-close": "25",
+   "c-win": "50",
+   "c-ppl": "8",
+   "c-hrs": "8",
+   "c-cost": "55",
+   "c-ai": "35"
+  },
+  "values": {
+   "c-total": "$959,136",
+   "c-leak": "$1,800,000",
+   "c-leak-x": "180 cold leads a year, about 45 clients you would have closed",
+   "c-back": "$900,000",
+   "c-back-x": "About 22.5 clients a year",
+   "c-hours": "1,075",
+   "c-hours-x": "22.4 hours a week, worth $59,136 a year",
+   "c-math": "Leads gone cold = 100 inquiries \u00d7 12 months \u00d7 15% cold \u00d7 25% close \u00d7 $40,000 = $1,800,000; won back at 50% = $900,000\nRepeat admin work = 8 people \u00d7 8 h/week \u00d7 35% AI share \u00d7 48 weeks = 1,075 h \u00d7 $55 = $59,136\nUpside = won back $900,000 + hours value $59,136 = $959,136"
+  },
+  "set_by_capture": [
+   "c-inq=100",
+   "c-val=40000"
+  ],
+  "blocked_third_party_hosts": [],
+  "missing": []
+ },
+ "boxes": {
+  "head": [
+   48.0,
+   267.0,
+   1194.0,
+   982.8
+  ],
+  "title": [
+   48.0,
+   406.2,
+   1194.0,
+   224.6
+  ],
+  "inq": [
+   48.0,
+   1779.5,
+   1194.0,
+   231.0
+  ],
+  "val": [
+   48.0,
+   2010.5,
+   1194.0,
+   231.0
+  ],
+  "cold": [
+   48.0,
+   2241.5,
+   1194.0,
+   307.8
+  ],
+  "close": [
+   48.0,
+   2549.3,
+   1194.0,
+   307.8
+  ],
+  "win": [
+   48.0,
+   2857.1,
+   1194.0,
+   357.0
+  ],
+  "leakgroup": [
+   48.0,
+   1393.8,
+   1194.0,
+   2267.2
+  ],
+  "task": [
+   48.0,
+   4006.0,
+   1194.0,
+   943.1
+  ],
+  "taskgroup": [
+   48.0,
+   3757.1,
+   1194.0,
+   1585.1
+  ],
+  "out": [
+   48.0,
+   5534.2,
+   1194.0,
+   2929.9
+  ],
+  "total": [
+   123.0,
+   5609.2,
+   1044.0,
+   371.9
+  ],
+  "totalnum": [
+   123.0,
+   5708.7,
+   1044.0,
+   126.0
+  ],
+  "leak": [
+   123.0,
+   6053.1,
+   1044.0,
+   384.5
+  ],
+  "leaknum": [
+   123.0,
+   6177.2,
+   1044.0,
+   124.8
+  ],
+  "back": [
+   123.0,
+   6437.6,
+   1044.0,
+   384.5
+  ],
+  "hours": [
+   123.0,
+   6822.1,
+   1044.0,
+   384.5
+  ],
+  "math": [
+   123.0,
+   7425.6,
+   1044.0,
+   482.2
+  ],
+  "book": [
+   123.0,
+   7979.9,
+   1044.0,
+   150.0
+  ],
+  "note": [
+   123.0,
+   8281.0,
+   1044.0,
+   108.0
+  ]
+ }
+}

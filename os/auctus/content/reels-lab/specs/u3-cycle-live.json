@@ -1,0 +1,73 @@
+{
+  "id": "u3-cycle-live",
+  "batch": "u1",
+  "pattern": "live-use-demo",
+  "hypothesis": "A $10M+ owner who watches a real Cycle Diagnostic report being read (scrolled, pointed at, the honest 'not demonstrable' line found) books from the bio more often than one shown the same report as static crops (w1-diagnostic-best-deals).",
+  "metric": "link taps per 1,000 reach (bio), then calls booked",
+  "source_script": "Kenneth 2026-11-14 on the m1 reels: \"redo the reels\" / \"Look, it should feel like someone is using it and create me reels that reach to the icp\"",
+  "requires": ["use", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "Cycle Diagnostic",
+  "chip": "Real report · synthetic data",
+  "sessions": {
+    "rep": {
+      "src": "os/auctus/content/reels-lab/screens/reports/tempo.html",
+      "allow": [],
+      "setup": []
+    }
+  },
+  "scenes": [
+    {
+      "vo": "How long does a deal really take at your company? Your CRM already knows.",
+      "shots": [
+        {"use": "rep", "do": [
+          {"scroll": {"text": "1. What your cycle actually is"}, "offset": 40, "at": "Your CRM", "dur": 1.0}
+        ]}
+      ]
+    },
+    {
+      "vo": "On this synthetic sample, it's 31 days from lead to signed.",
+      "shots": [
+        {"use": "rep", "cut": "hard", "do": [
+          {"point": {"text": "agreement_signed: 31d"}, "at": "31 days", "dur": 1.6, "x": 0.85}
+        ]}
+      ]
+    },
+    {
+      "vo": "The removable days are the gap to your own fastest deals.",
+      "shots": [
+        {"use": "rep", "cut": "hard", "do": [
+          {"scroll": {"text": "2. Where the days sit"}, "offset": 40, "t": 0.0, "dur": 0.9},
+          {"point": {"sel": "th:nth-child(4)"}, "at": "removable days", "dur": 1.0},
+          {"point": {"sel": "th:nth-child(3)"}, "at": "fastest deals", "dur": 1.2}
+        ]}
+      ]
+    },
+    {
+      "vo": "And if the cut you want isn't in your data, it says so.",
+      "shots": [
+        {"use": "rep", "cut": "hard", "do": [
+          {"scroll": {"text": "4. The number, and what it is worth"}, "offset": 40, "t": 0.0, "dur": 1.1},
+          {"point": {"text": "not demonstrable from this data"}, "at": "says so", "dur": 1.2, "x": 0.5}
+        ]}
+      ]
+    },
+    {
+      "vo": "Running a company over $10 million? Book the free twenty-minute call. First button in our bio.",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "Find the days you can cut.", "cta": "Free 20-minute call", "sub": "Link in bio · first button"},
+  "caption": "How long does a deal really take at your company? Your CRM already knows.\n\nThis is the Cycle Diagnostic on a synthetic sample: 31 days from lead to signed. It times every stage and finds the gap between your median and your own best quartile, days your team has already hit on its own deals. And if the cut you want isn't in the data, the report says so.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Every install is tied to a number you already track.\n\nRunning a company over $10M? Book the free 20-minute call: first button at the link in bio.",
+  "linkedin": "How long does a deal really take at your company? Your CRM already knows.\n\nThis is the Cycle Diagnostic on a synthetic sample: 31 days from lead to signed. It times every stage and finds the gap between your median and your own best quartile, days your team has already hit on its own deals. And if the cut you want isn't in the data, the report says so.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Running a company over $10M? Pick a time for a free 20-minute call:",
+  "claims": [
+    {"claim": "Every phone screen", "evidence": "The real Cycle Diagnostic report page (screens/reports/tempo.html = os/auctus/gaas/clients/demo-brokerage/report-client.md, synthetic seed 20260916), recorded by bin/auctus/reels/use.py at 430 x 540 CSS px, DPR 1.8, no network. Its own banner reads 'SYNTHETIC — MECHANISM DEMO, NOT A CASE STUDY' and is on screen in the first shot; the chip says synthetic data."},
+    {"claim": "How long does a deal really take at your company? Your CRM already knows", "evidence": "b0-diagnostic-cycle hook (claim-checked 11-13): the Diagnostic is computed from the client's own CRM stage events ('Every figure below is computed from your own data')."},
+    {"claim": "On this synthetic sample, it's 31 days from lead to signed", "evidence": "Report section 1: 'lead → agreement_signed: 31d'. Spoken as a synthetic sample, never as a client result."},
+    {"claim": "The removable days are the gap to your own fastest deals", "evidence": "Report section 2: 'Removable is the gap between your median and your own best quartile at that same stage'. The finger points at the REMOVABLE and YOUR BEST QUARTILE column heads."},
+    {"claim": "And if the cut you want isn't in your data, it says so", "evidence": "Report section 4: 'A 50% cut is not demonstrable from this data. The entitlement analysis supports 41%.'"},
+    {"claim": "Running a company over $10 million? Book the free twenty-minute call. First button in our bio", "evidence": "Audience qualifier only. Linktree read logged out 2026-11-14: position 0 = 'Book a free 20-minute call' -> calendly.com/kenneth-lionel73/free-20-minute-call."},
+    {"claim": "AI consultancy for mid-market companies; every install is tied to a number you already track (caption)", "evidence": "os/auctus/positioning/2026-11-13-ai-consultancy.md core lines, copied verbatim."}
+  ]
+}
