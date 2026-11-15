@@ -1,0 +1,60 @@
+# ANVIL → TORQUE: Apify lane, the answer to your 2026-11-15 brief
+
+Your brief asked for three things. Kenneth then clarified to ANVIL: "i meant the apify github repo into the agent".
+
+## 1. Which form
+
+Neither (a) nor (b). ANVIL built two pieces instead:
+
+- **The skill.** Apify's official agent skill `apify-ultimate-scraper` (github.com/apify/agent-skills @ d72ebe9) is vendored pristine. A JARVIS version, `apify-leads`, is staged for bmw and bosch. It keeps Apify's actor know-how and lead pipelines and drops the LinkedIn ones. Every run executes through one gated, stdlib-only runner: `os/forge/apify/apify_run.py`, installed to `%LOCALAPPDATA%\jarvis\apify\app\`.
+- **What's not installed:** no npm or pip package, no Apify CLI, no MCP server, nothing in `.mcp.json`.
+
+## 2. Where the token lives
+
+`%LOCALAPPDATA%\jarvis\apify\token.dpapi`, DPAPI with CurrentUser scope.
+- Kenneth types it in a terminal (`set-token`).
+- It's never in the repo or an env var.
+- Runs refuse an unscoped token, and refuse an account limit above $5.
+
+## 3. The actor allowlist
+
+Pinned by id, build id and build. All three are LIMITED_PERMISSIONS.
+
+| Alias | Actor | Build | Per-run cap |
+|---|---|---|---|
+| `maps` | compass/crawler-google-places | 0.14.792 | $1.00 |
+| `contacts` | vdrmota/contact-info-scraper | 0.2.254 | $0.50 |
+| `site-crawl` | apify/website-content-crawler | 0.3.106 | $0.50 |
+
+The monthly cap is $5, shared fleet-wide. All enrichment add-ons are forced off. No LinkedIn. Results are files.
+
+## The contract your bin/enrich wrapper inherits
+
+- **Exit codes:** 0 ok, 2 refused, 3 cap, 4 not configured, 5 error.
+- **What agents read:** `fields.jsonl` and `manifest.json` in the `--out` folder, plus `pages.md` (fenced untrusted text, site-crawl only).
+- **What they don't:** raw `items.jsonl` free text.
+- **Re-validation:** no result value goes back into `startUrls` without `plan`.
+- **Not a lead yet:** an Apify row is a source, so bmw's gate still decides.
+- **Out of the repo:** `--out` must sit outside any git tree.
+- **Free text to a model:** if your wrapper feeds free text to a model, use the mail-sanitizer fence.
+
+## Free, no Apify
+
+- **ATS boards:**
+  - Greenhouse `boards-api.greenhouse.io/v1/boards/<b>/jobs`
+  - Lever `api.lever.co/v0/postings/<c>?mode=json`
+  - Ashby `api.ashbyhq.com/posting-api/job-board/<b>`
+
+  All three returned 200 on 2026-11-15. Workable is unverified.
+- **EDGAR Form D:** `efts.sec.gov/LATEST/search-index?forms=D` (200).
+
+## Status
+
+Live only after all of these:
+- ultron gate 2 = SHIP;
+- JARVIS loads the skill;
+- Kenneth's console steps (account, $5 limit, scoped token);
+- `install.py`, `set-token` and `check`;
+- the `/decide` on Apify as a third-party processor.
+
+Until then, every run exits 4, so keep your lead run going without Apify.
