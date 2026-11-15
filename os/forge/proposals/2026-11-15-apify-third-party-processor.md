@@ -14,7 +14,7 @@ Apify would run the actors and briefly hold the results until the runner downloa
 
 ## What's true today
 
-- **No LLM is involved.** This is a fetch and scrape service. The Class A rule ("never leaves Anthropic") is written for model egress, but CLAUDE.md defines Class A by content, and prospect targeting is Class A content.
+- **Apify runs no LLM on it.** It's a fetch and scrape service. The lane's one model call is `extract`, on Anthropic, so Class A stays on Anthropic. The Class A rule ("never leaves Anthropic") is written for model egress, but CLAUDE.md defines Class A by content, and prospect targeting is Class A content.
 - **The only precedent is in docs, not `decisions/`.**
   - Jina Reader (Agent-Reach): a third-party fetcher for public pages. Its `lane: leads` path already sends prospect URLs to a third party.
   - Exa: keyless. Its own audit note calls an Auctus prospect query "Class A territory".
@@ -31,7 +31,7 @@ Apify would run the actors and briefly hold the results until the runner downloa
 | C. Decline | The runner stays uninstalled, and bmw/bosch keep WebSearch/WebFetch, Scrapling and Jina. |
 
 **ANVIL's read:** A. The inputs are public firm identifiers, and the outputs are public listings.
-- **Remote deletion:** enforced in code on every path the process survives. `reconcile` covers a hard kill. Apify's own retention bounds the rest.
+- **Remote deletion:** enforced in code on every path where Apify returned a run id. `reconcile` covers a hard kill. If a start request's response is lost after Apify created the run, that run is bounded by its own timeout and charge cap, and its storage by Apify's retention.
 - **Page text:** reaches bmw only as verbatim facts, through a no-tools extractor.
 - **Reversible in a day:** uninstall, then revoke the token.
 

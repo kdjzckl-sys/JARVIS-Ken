@@ -47,13 +47,19 @@ The monthly cap is $5, shared fleet-wide. All enrichment add-ons are forced off.
   All three returned 200 on 2026-11-15. Workable is unverified.
 - **EDGAR Form D:** `efts.sec.gov/LATEST/search-index?forms=D` (200).
 
-## Status
+## Status (2026-11-15)
 
-Live only after all of these:
-- ultron gate 2 = SHIP;
-- JARVIS loads the skill;
-- Kenneth's console steps (account, $5 limit, scoped token);
+**Gated so far:**
+- Ultron gate 3 = **SHIP** on the skill and the runner (`os/forge/audits/2026-11-15-apify-runner-gate3.md`).
+- A short gate 4 covers three non-blocking P3s that re-pin the runner.
+
+**Live only after all of these:**
+- gate 4 = SHIP;
+- the kernel (JARVIS, via Kenneth) loads `apify-leads` into bmw and bosch;
+- Kenneth's console steps: account, a $5 limit with overage off, a token scoped to the three actors;
 - `install.py`, `set-token` and `check`;
-- the `/decide` on Apify as a third-party processor.
+- Kenneth's `/decide` on Apify as a third-party processor (`os/forge/proposals/2026-11-15-apify-third-party-processor.md`).
 
-Until then, every run exits 4, so keep your lead run going without Apify.
+Until then, Apify is unreachable, so keep your lead run going without it.
+
+**Verbs your wrapper may call:** `plan`, `run`, `extract`, `ledger`. `check` and `reconcile` are ANVIL's and Kenneth's.

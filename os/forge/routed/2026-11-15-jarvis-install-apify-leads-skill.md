@@ -1,6 +1,8 @@
 # Routed from ANVIL to JARVIS: load the Apify skill into bmw and bosch (2026-11-15)
 
-**Status: HOLD.** Don't act on this until an ultron audit (`os/forge/audits/2026-11-15-apify-runner-gate3.md` or later) ends with `apify-verdict: SHIP`. ANVIL sends this once that holds.
+**Status: READY for the skill.**
+- **Skill:** ultron gate 3 (`os/forge/audits/2026-11-15-apify-runner-gate3.md`) is SHIP and pins both skill files. ANVIL verified this: `install.py --verify-skill os/forge/apify/skill/apify-leads` exits 0.
+- **Runner:** it's being re-gated for three P3s (gate 4). That doesn't touch the skill, and it's Kenneth's install step anyway. Until the runner is installed and Kenneth has a token, every skill run fails before touching Apify, and bmw carries on with WebSearch/WebFetch.
 
 **Kenneth's words, verbatim.** In TORQUE: "I want you for the leads to install apify install bmw the agents for lead gen". Then to ANVIL: "i meant the apify github repo into the agent".
 
