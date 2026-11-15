@@ -8,7 +8,7 @@ DIAGNOSTIC AGREEMENT
 
 This agreement is between:
 
-Auctus Systems & Ops ("Auctus"), [LEGAL ENTITY NAME, or "Kenneth Lionel, doing business as Auctus Systems & Ops"], 923 Garden Street, Hoboken, NJ 07030, kenneth@auctussystemsops.com
+Kenneth Lionel, doing business as Auctus Systems & Ops ("Auctus"), 923 Garden Street, Hoboken, NJ 07030, kenneth@auctussystemsops.com
 
 and
 
@@ -121,8 +121,8 @@ Effective date: the date Client signs or pays, whichever comes first.
 
 SIGNED
 
-Auctus Systems & Ops
-By: ______________________   Kenneth Lionel, CEO      Date: ____________
+Kenneth Lionel, doing business as Auctus Systems & Ops
+By: ______________________   Kenneth Lionel, Owner    Date: ____________
 
 [CLIENT LEGAL NAME]
 By: ______________________   [NAME, TITLE]            Date: ____________
@@ -131,7 +131,7 @@ By: ______________________   [NAME, TITLE]            Date: ____________
 ------------------------------------------------------------
 REVIEW NOTES (delete before sending; for the reviewer and Kenneth)
 
-1. Contracting party. MEMORY 2026-10-04 says LLC status is unknown, and the portal's 08-23 gap register lists "unformed entity". If there is no LLC, Kenneth signs personally and section 10's cap is his personal exposure. Fill the entity line truthfully either way.
+1. Contracting party. DECIDED by the facts 2026-11-14: Kenneth has no LLC yet ("i have no llc just yet"). The party line and signature now read "Kenneth Lionel, doing business as Auctus Systems & Ops", signing as Owner. He contracts personally, so the 10.2 cap (the fee paid) is his personal exposure, and the 10.3 carve-outs (confidentiality, data, fraud) are uncapped. When an LLC is formed, change the party line and the signature block before the next agreement goes out. For the reviewer: confirm whether operating under the trade name needs a NJ trade-name filing with the county clerk.
 2. Credit window. DECIDED by Kenneth 2026-10-19: 30 days, which matches the live site (main branch). If the feat/grey-blue-landing branch drops "30 days" from the visible copy, the site must be brought back in line with this.
 3. Founding credit. DECIDED by Kenneth 2026-10-19: a $1,250 client gets $1,250 of credit (4.1).
 4. 11.4 says paying after receiving the agreement counts as acceptance. Since 2026-10-19 the client receives 02a-agreement-on-call-DRAFT.txt (as a PDF) together with the payment link, so they have the terms before paying. This portal copy is the countersigned version of the same terms. A reviewer should still confirm payment-as-acceptance holds in NJ.

@@ -3,10 +3,10 @@ title: Alt. Ego
 type: entity
 created: 2026-05-18
 last_updated: 2026-10-18
-sources: [2026-11-11-engineagent-agentizing-on-device-llm-inference-engines-with, 2026-11-05-a-roadmap-to-impactful-pluralistic-alignment-research, 2026-10-18-vision-ui-libraries-knowledge-base, 2026-10-17-vision-ui-libraries-batch-4, 2026-10-16-vision-ui-libraries-batch-3, 2026-10-16-vision-ui-libraries-batch-2, 2026-10-16-vision-ui-libraries-landscape, 2026-10-13-creator-god-of-prompt, 2026-10-13-creator-michael-kocher, 2026-10-13-creator-alex-hormozi, 2026-10-13-creator-lana-fogarty, 2026-10-13-creator-udit-rathod, 2026-10-13-creator-aiden-johnston, 2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs, 2026-05-20-ford-girard-mimetic-theory, 2026-06-16-chatgpt-memory-export, 2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc, 2026-06-30-modelling-human-values-for-value-aware-multi-agent-systems, 2026-07-08-brown-ai-cheating-in-person-final, 2026-07-14-proof-of-care-in-the-age-of-ai, 2026-07-16-a-causal-model-of-theory-of-mind-in-conflict-for-artificial, 2026-07-28-regulating-for-ai-legitimacy, 2026-08-03-cognitive-world-model-for-progressive-bdi-e-trajectory-evalu, 2026-08-05-autoreflection-agentic-strange-loops, 2026-08-06-ai-assistance-reduces-persistence-and-hurts-independent-perf, 2026-08-14-synthetic-persona-pretraining-alignment-from-token-zero, 2026-09-16-micro-mixture-modeling-and-context-aware-routing-for-persona, 2026-10-13-data-driven-persona-conditioned-agents-for-a-b-test-simulati, 2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent]
+sources: [2026-11-14-pal-bench-evidence-grounded-profile-reconstruction-from-long, 2026-11-11-engineagent-agentizing-on-device-llm-inference-engines-with, 2026-11-05-a-roadmap-to-impactful-pluralistic-alignment-research, 2026-10-18-vision-ui-libraries-knowledge-base, 2026-10-17-vision-ui-libraries-batch-4, 2026-10-16-vision-ui-libraries-batch-3, 2026-10-16-vision-ui-libraries-batch-2, 2026-10-16-vision-ui-libraries-landscape, 2026-10-13-creator-god-of-prompt, 2026-10-13-creator-michael-kocher, 2026-10-13-creator-alex-hormozi, 2026-10-13-creator-lana-fogarty, 2026-10-13-creator-udit-rathod, 2026-10-13-creator-aiden-johnston, 2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs, 2026-05-20-ford-girard-mimetic-theory, 2026-06-16-chatgpt-memory-export, 2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc, 2026-06-30-modelling-human-values-for-value-aware-multi-agent-systems, 2026-07-08-brown-ai-cheating-in-person-final, 2026-07-14-proof-of-care-in-the-age-of-ai, 2026-07-16-a-causal-model-of-theory-of-mind-in-conflict-for-artificial, 2026-07-28-regulating-for-ai-legitimacy, 2026-08-03-cognitive-world-model-for-progressive-bdi-e-trajectory-evalu, 2026-08-05-autoreflection-agentic-strange-loops, 2026-08-06-ai-assistance-reduces-persistence-and-hurts-independent-perf, 2026-08-14-synthetic-persona-pretraining-alignment-from-token-zero, 2026-09-16-micro-mixture-modeling-and-context-aware-routing-for-persona, 2026-10-13-data-driven-persona-conditioned-agents-for-a-b-test-simulati, 2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent]
 tags: [alt-ego, venture, product, identity-intelligence, ego-development]
 status: draft
-last_updated: 2026-11-11
+last_updated: 2026-11-14
 ---
 
 # Alt. Ego
@@ -16,6 +16,14 @@ An **identity-intelligence platform** — "reveals who you really are, then buil
 Role in Kenneth's thesis: the biggest bet. The venture the long-term holding company is built around.
 
 (Framing + architecture confirmed by Kenneth, 2026-06-16, in JARVIS chat — 2026-06-16-chatgpt-memory-export.)
+
+## Identity reconstruction gap — PAL-Bench finding (added 2026-11-14)
+
+PAL-Bench (arXiv:2606.16175v2, [[2026-11-14-pal-bench-evidence-grounded-profile-reconstruction-from-long]]) benchmarks AI systems on evidence-grounded profile reconstruction from longitudinal photo albums. The central finding: **systems produce plausible-sounding profile summaries but fail at faithful social reconstruction** — specifically at recurring identity binding (correctly assigning a name across all appearances) and evidence citation.
+
+This is the external benchmark for Astra's design problem. Any Alt. Ego module that claims to reconstruct "who you really are" from longitudinal behavioral data (logs, habits, stated preferences, interaction traces) faces the same proxy-target gap PAL-Bench measures from the outside.
+
+**PAL-TRACE rule for Astra design**: the best-performing approach freezes identity bindings (stable self-model anchors) *before* mining behavioral attributes. For Astra: anchor the user's declared identities, relationships, and core facts first, then mine patterns and attributes from their behavioral trace. Without this anchor, Astra risks producing plausible but unfaithful identity mirrors — the core failure mode PAL-Bench documents.
 
 ## Positioning fork — mimetic (added 2026-05-26)
 
