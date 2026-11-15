@@ -2,8 +2,8 @@
 title: LLM Agent Skill Revision
 type: concept
 created: 2026-06-18
-last_updated: 2026-10-19
-sources: [2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co, 2026-07-31-library-drift-diagnosing-and-fixing-a-silent-failure-mode-in, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol]
+last_updated: 2026-11-14
+sources: [2026-11-14-graphskillaa-attribution-guided-skill-graph-updating-with-ta, 2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co, 2026-07-31-library-drift-diagnosing-and-fixing-a-silent-failure-mode-in, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol]
 tags: [jarvis, agent-skills, llm-agents, skill-revision, skill-lifecycle]
 status: stub
 ---
