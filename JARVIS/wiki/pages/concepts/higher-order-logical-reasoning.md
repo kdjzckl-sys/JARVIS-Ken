@@ -2,8 +2,8 @@
 title: Higher-Order Logical Reasoning
 type: concept
 created: 2026-10-28
-last_updated: 2026-10-28
-sources: [2026-10-28-hologicbench-evaluating-higher-order-logical-reasoning-in-ll]
+last_updated: 2026-11-14
+sources: [2026-11-14-leap-supercharging-llms-for-formal-mathematics-with-agentic, 2026-10-28-hologicbench-evaluating-higher-order-logical-reasoning-in-ll]
 tags: [logical-reasoning, formal-logic, higher-order-logic, benchmarking]
 status: stub
 ---
