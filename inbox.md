@@ -462,3 +462,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-14)
 - [2026-11-14 23:05] clipping ingested (auto): **Multi-Task Self-Evolving Harnesses with the Agent as Its Own Optimizer**
 - [2026-11-14 23:15] clipping ingested (auto): **Tree-Based Formalization of Multi-Agent Complementarity in Human-AI Interactions**
+- [2026-11-14 23:20] [CLIP-REVIEW] **TRL-Bench: Standardizing Cross-Paradigm Representation-Level Evaluation of Tabular Encoders** -- auto-ingest returned no verdict (`SKIPPED — domain mismatch: tabular encoder benchmarks have no live thread in this wiki and no non-category-error entity link.`), run `/ingest 2026-11-14-trl-bench-standardizing-cross-paradigm-representation-level` manually
