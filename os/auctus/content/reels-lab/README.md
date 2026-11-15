@@ -120,6 +120,24 @@ The batch has three reels: `u1-calc-live`, `u2-diagnostic-live` and `u3-cycle-li
 
 Batch sheet: `runs/2026-11-14-u1/README.md`. Review page: `renders/review-u1.html`.
 
+## Batch f1 (2026-11-15, rendered, not posted): "Forward deployed", no product
+
+Kenneth: "detach from the product for a sec and create reels on your own where we can gain traction because I'm essentially an FDE".
+
+This is the first batch written under the Fable 5.2 rule. The thinking is in `runs/2026-11-15-f1/strategy.md`.
+
+| # | Reel | Length | CTA |
+|---|---|---|---|
+| 1 | `f1-labs-send-people` | 29.3 s | Follow |
+| 2 | `f1-fde-plain-english` | 29.1 s | Save |
+| 3 | `f1-ninety-minutes` | 22.3 s | Save |
+| 4 | `f1-three-questions` | 27.2 s | Save |
+| 5 | `f1-back-office` | 26.4 s | Follow |
+
+- **Props:** labeled illustrations in `screens/fde/`.
+- **Review page:** `renders/review-f1.html`.
+- **Owner check before posting:** reel 4's three questions are Fable's wording. Kenneth confirms he owns them.
+
 ## Not built yet (honest list)
 
 - **The Instagram connector token.** Until it's set, results come in by hand through `results.csv`.

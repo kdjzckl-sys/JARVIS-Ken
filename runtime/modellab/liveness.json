@@ -1,11 +1,10 @@
 {
-  "probed_at": "2026-11-09T22:40:32.016Z",
-  "previous_probed_at": "2026-11-03T17:50:31.564Z",
+  "probed_at": "2026-11-15T20:58:25.781Z",
   "providers": {
     "cerebras": {
       "ok": true,
       "count": 2,
-      "ms": 300,
+      "ms": 297,
       "ids": [
         "qwen-3.8-27b",
         "gpt-oss-120b"
@@ -13,8 +12,8 @@
     },
     "mistral": {
       "ok": true,
-      "count": 55,
-      "ms": 490,
+      "count": 53,
+      "ms": 596,
       "ids": [
         "codestral-2508",
         "codestral-latest",
@@ -28,8 +27,6 @@
         "ministral-3b-latest",
         "ministral-8b-2512",
         "ministral-8b-latest",
-        "mistral-large-4",
-        "mistral-large-4-0",
         "mistral-medium-latest",
         "mistral-medium",
         "mistral-medium-3-5",
@@ -75,8 +72,8 @@
     },
     "nvidia": {
       "ok": true,
-      "count": 84,
-      "ms": 89,
+      "count": 83,
+      "ms": 130,
       "ids": [
         "01-ai/yi-large",
         "adept/fuyu-8b",
@@ -89,7 +86,6 @@
         "google/codegemma-1.1-7b",
         "google/codegemma-7b",
         "google/deplot",
-        "google/diffusiongemma-26b-a4b-it",
         "google/gemma-2b",
         "google/gemma-3-12b-it",
         "google/gemma-3-4b-it",
@@ -167,25 +163,25 @@
     "groq": {
       "ok": true,
       "count": 11,
-      "ms": 464,
+      "ms": 180,
       "ids": [
-        "canopylabs/orpheus-v1-english",
-        "canopylabs/orpheus-arabic-saudi",
         "qwen/qwen3.8-27b",
-        "openai/gpt-oss-20b",
-        "whisper-large-v3-turbo",
         "meta-llama/llama-prompt-guard-2-86m",
-        "allam-2-7b",
-        "openai/gpt-oss-safeguard-20b",
-        "meta-llama/llama-prompt-guard-2-22m",
+        "openai/gpt-oss-20b",
         "openai/gpt-oss-120b",
-        "whisper-large-v3"
+        "openai/gpt-oss-safeguard-20b",
+        "whisper-large-v3",
+        "canopylabs/orpheus-arabic-saudi",
+        "canopylabs/orpheus-v1-english",
+        "whisper-large-v3-turbo",
+        "allam-2-7b",
+        "meta-llama/llama-prompt-guard-2-22m"
       ]
     },
     "gemini": {
       "ok": true,
-      "count": 61,
-      "ms": 174,
+      "count": 64,
+      "ms": 162,
       "ids": [
         "gemini-2.5-flash",
         "gemini-2.5-pro",
@@ -220,6 +216,8 @@
         "gemini-3.7-flash",
         "gemini-3.8-flash",
         "gemini-4-argon",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
         "lyria-3-clip-preview",
         "lyria-3-pro-preview",
         "lyria-3.5",
@@ -247,7 +245,8 @@
         "gemini-3.8-live-extended-thinking",
         "gemini-robotics-er-2-streaming-preview",
         "gemini-3.5-live-translate-preview",
-        "lyria-realtime-exp"
+        "lyria-realtime-exp",
+        "gemini-decision-1"
       ]
     }
   },
@@ -259,7 +258,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 192,
+      "ms": 267,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -276,7 +275,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 192,
+      "ms": 310,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -291,7 +290,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 366,
+      "ms": 213,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -306,12 +305,12 @@
       "provider": "gemini",
       "model": "gemini-3.1-flash-lite",
       "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 679,
-      "sample": "Blue",
-      "error": null,
+      "alive": false,
+      "kind": "http",
+      "status": 503,
+      "ms": 15002,
+      "sample": null,
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
       "seats": [
         "midas",
         "ultron",
@@ -347,46 +346,20 @@
       "alive": false,
       "kind": "http",
       "status": 402,
-      "ms": 86,
+      "ms": 66,
       "sample": null,
-      "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}"
     },
     {
-      "provider": "mistral",
-      "model": "mistral-medium-2604",
-      "key_env": "MISTRAL_API_KEY",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 401,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
-    },
-    {
-      "provider": "mistral",
-      "model": "magistral-medium-latest",
-      "key_env": "MISTRAL_API_KEY",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 441,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
-    },
-    {
-      "provider": "mistral",
-      "model": "devstral-medium-latest",
-      "key_env": "MISTRAL_API_KEY",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 612,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "provider": "cerebras",
+      "model": "qwen-3.8-27b",
+      "key_env": "CEREBRAS_API_KEY",
+      "alive": false,
+      "kind": "http",
+      "status": 402,
+      "ms": 167,
+      "sample": null,
+      "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}"
     },
     {
       "provider": "mistral",
@@ -395,10 +368,9 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 372,
+      "ms": 960,
       "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": null
     },
     {
       "provider": "mistral",
@@ -407,46 +379,31 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 388,
+      "ms": 381,
       "sample": "Blue.",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": null
     },
     {
       "provider": "mistral",
       "model": "mistral-small-latest",
       "key_env": "MISTRAL_API_KEY",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 477,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
-    },
-    {
-      "provider": "nvidia",
-      "model": "moonshotai/kimi-k3",
-      "key_env": "NVIDIA_API_KEY",
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 53,
+      "ms": 198,
       "sample": null,
-      "error": "{\"status\":429,\"title\":\"Too Many Requests\"}",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
     },
     {
       "provider": "nvidia",
       "model": "nvidia/nemotron-3-super-120b-a12b",
       "key_env": "NVIDIA_API_KEY",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 3199,
-      "sample": "blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 163,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ac74040f-9fc9-4c5e-ac74-279ba5161d69': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
     },
     {
       "provider": "nvidia",
@@ -455,10 +412,9 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 3503,
-      "sample": "blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "ms": 1188,
+      "sample": "Blue",
+      "error": null
     },
     {
       "provider": "nvidia",
@@ -467,58 +423,20 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 213,
+      "ms": 67,
       "sample": null,
-      "error": "{\"error\":{\"message\":\"Model not found\",\"type\":\"Not Found\",\"code\":404}}",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
-    },
-    {
-      "provider": "nvidia",
-      "model": "openai/gpt-oss-120b",
-      "key_env": "NVIDIA_API_KEY",
-      "alive": false,
-      "kind": "hang",
-      "status": 0,
-      "ms": 45007,
-      "sample": null,
-      "error": "no answer in 45000ms",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '2b2dcd47-c858-425a-9c04-4cacf2eac993': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
     },
     {
       "provider": "nvidia",
       "model": "openai/gpt-oss-20b",
       "key_env": "NVIDIA_API_KEY",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 1506,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
-    },
-    {
-      "provider": "nvidia",
-      "model": "minimaxai/minimax-m3",
-      "key_env": "NVIDIA_API_KEY",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 524,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
-    },
-    {
-      "provider": "nvidia",
-      "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "key_env": "NVIDIA_API_KEY",
       "alive": false,
       "kind": "hang",
       "status": 0,
-      "ms": 45007,
+      "ms": 45017,
       "sample": null,
-      "error": "no answer in 45000ms",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "no answer in 45000ms"
     },
     {
       "provider": "nvidia",
@@ -527,10 +445,9 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 115,
+      "ms": 423,
       "sample": null,
-      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '00bdd0a7-e38f-4423-9007-c4d8730a3f78': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '00bdd0a7-e38f-4423-9007-c4d8730a3f78': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
     },
     {
       "provider": "nvidia",
@@ -539,10 +456,9 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 113,
+      "ms": 125,
       "sample": null,
-      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '316490c6-f1ed-41f9-9da8-3fa9e885653b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '316490c6-f1ed-41f9-9da8-3fa9e885653b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
     },
     {
       "provider": "nvidia",
@@ -553,32 +469,18 @@
       "status": 0,
       "ms": 45007,
       "sample": null,
-      "error": "no answer in 45000ms",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
-    },
-    {
-      "provider": "nvidia",
-      "model": "mistralai/mistral-nemotron",
-      "key_env": "NVIDIA_API_KEY",
-      "alive": false,
-      "kind": "hang",
-      "status": 0,
-      "ms": 45015,
-      "sample": null,
-      "error": "no answer in 45000ms",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "no answer in 45000ms"
     },
     {
       "provider": "gemini",
       "model": "gemini-3.7-flash",
       "key_env": "GOOGLE_API_KEY_MERCEDES",
       "alive": false,
-      "kind": "hang",
-      "status": 0,
-      "ms": 45008,
+      "kind": "http",
+      "status": 503,
+      "ms": 534,
       "sample": null,
-      "error": "no answer in 45000ms",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     },
     {
       "provider": "gemini",
@@ -587,22 +489,20 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 2254,
+      "ms": 1051,
       "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": null
     },
     {
       "provider": "gemini",
       "model": "gemini-3.5-flash",
       "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": false,
-      "kind": "rate_limited",
-      "status": 429,
-      "ms": 150,
-      "sample": null,
-      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 804,
+      "sample": "Blue",
+      "error": null
     },
     {
       "provider": "gemini",
@@ -611,22 +511,20 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 460,
+      "ms": 525,
       "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": null
     },
     {
       "provider": "gemini",
       "model": "gemini-3.1-flash-lite",
       "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 3455,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "alive": false,
+      "kind": "http",
+      "status": 503,
+      "ms": 1655,
+      "sample": null,
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     },
     {
       "provider": "gemini",
@@ -635,22 +533,20 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 84,
+      "ms": 86,
       "sample": null,
-      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
     },
     {
       "provider": "gemini",
       "model": "gemini-flash-latest",
       "key_env": "GOOGLE_API_KEY_MERCEDES",
       "alive": false,
-      "kind": "hang",
-      "status": 0,
-      "ms": 45006,
+      "kind": "http",
+      "status": 503,
+      "ms": 971,
       "sample": null,
-      "error": "no answer in 45000ms",
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     },
     {
       "provider": "gemini",
@@ -659,10 +555,9 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 550,
+      "ms": 382,
       "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-03T17:50:31.564Z"
+      "error": null
     }
   ]
 }

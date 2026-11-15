@@ -393,6 +393,17 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-15: KENNETH: find underserved niches in PE/VC-backed companies, Tri-State plus West Coast, that "know the value of ai and are willing to put money down for ai".
   - Positioning (his words): "we are listening to their problems and proposing a custom solution, not selling a one size fits all". Every lead carries its own sourced problems plus questions to ask, never a package pitch.
   - Run folder: os/auctus/2026-11-15-pe-vc-niches/. The chain is mercedes, then bmw, then dyno. Nothing sends.
+- 2026-11-15: Batch f1 "Forward deployed" is DONE: 5 reels written by aston on claude-fable-5-2 (model id self-reported) and rendered by TORQUE. Sent to Kenneth's phone; none posted.
+  - The reels: f1-labs-send-people 29.3 s, f1-fde-plain-english 29.1 s, f1-ninety-minutes 22.3 s, f1-three-questions 27.2 s, f1-back-office 26.4 s. Review page: renders/review-f1.html.
+  - Fable dropped the spotter's "$9B" total (Anthropic's $1.5B is a valuation) and "enterprise-only" (Anthropic says mid-sized).
+  - The MIT 95% is now confirmed on p.3 of the report itself.
+  - Kenneth must confirm he owns reel 4's three questions (Fable wrote them).
+- 2026-11-15: LESSONS (f1 render).
+  - Gemini TTS leaks its style prompt in roughly 1 of 3 takes: retry.
+  - "In plain English: ..." got no audio four times; a colon-led line is the trigger. Rephrase.
+  - Write numbers as spoken ("a thousand percent"), or ASR fails the match.
+  - A point that fires while its scroll is still running warns off-screen: key the point's `at` to a later word and shorten the scroll.
+  - Script fixes go back to Fable (the author rule); TORQUE only retries and renders.
 - 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
   - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.
   - Apify is for public logged-out sources only, with no LinkedIn actors and spend caps. Kenneth creates the account/token himself.

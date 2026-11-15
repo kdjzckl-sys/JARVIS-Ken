@@ -51,8 +51,8 @@
       "vo": "Palantir is known for it. Now OpenAI, Amazon and Microsoft all do it.",
       "shots": [
         {"use": "desk", "cut": "hard", "do": [
-          {"scroll": {"sel": "#who"}, "offset": 10, "t": 0.0, "dur": 0.8},
-          {"point": {"sel": "#who h2"}, "at": "known for", "dur": 0.9, "x": 0.4},
+          {"scroll": {"sel": "#who"}, "offset": 10, "t": 0.0, "dur": 0.4},
+          {"point": {"sel": "#who h2"}, "at": "for it", "dur": 0.7, "x": 0.4},
           {"point": {"sel": "#who p"}, "at": "OpenAI", "dur": 1.6, "x": 0.4}
         ]}
       ]
