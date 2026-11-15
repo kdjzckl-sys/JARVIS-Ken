@@ -125,6 +125,46 @@ All optional. A spec without them renders byte for byte as v1. That was checked 
 - **Speech check:** the TTS sometimes reads its own style prompt aloud ("Easy and a little amused. American voice..."). The check catches it as `too_long`; re-voice with `vo --redo n`.
   - Lines built like "Not a sales rep." trigger it repeatedly, because they echo the prompt's "not a voice actor reading". Rephrase them.
 
+### Use shots (v3, 2026-11-14; `use.py`)
+
+Kenneth: "it should feel like someone is using it". A use shot records a real page at phone size, frame by frame, while a finger taps, types, drags and swipes on the words the voice says.
+
+**Layout.** The phone screen is 774 x 972 px at x 153, y 270; the kicker and chip sit at y 205; there's no headline.
+
+**Session.** Declared once in `spec.sessions`:
+```json
+{"url": "https://auctussystemsops.com/", "allow": ["auctussystemsops.com", "fonts.googleapis.com", "fonts.gstatic.com"],
+ "setup": [{"click": "#promo-close"}, {"scroll": {"sel": "#calc-h"}, "offset": 70}]}
+```
+Optional session fields:
+- `src` instead of `url`, for a local page.
+- `mobile: false` for a page with no viewport meta (a local report). Otherwise a phone lays it out at 980 px and zooms out.
+- `css` for phone-fit styling of a page we own. It must never change the page's text.
+
+**Shot.** `{"use": "site", "cut": "hard", "do": [...]}`. Consecutive use shots on the same session are ONE continuous recording, cut per shot. Join them with `"cut": "hard"`.
+
+**Actions** (each takes `"at"`, a phrase in the scene's VO where the press lands, or `"t"`, seconds after the shot starts):
+
+| Action | Fields | What it does |
+|---|---|---|
+| `tap` | target | Moves, presses with a ripple, and fires a real touch tap. |
+| `type` | target, `text`, optional `cps` | Taps the field. The finger then lifts and the characters go in one by one through input events. |
+| `drag` | range input, `value`, optional `dur` | Moves the slider. |
+| `point` | target, optional `dur`, `x`, `y` | Holds the finger on the target. |
+| `scroll` | target with `offset`, or `null` with `by`; optional `dur` | Shown as a swipe. It runs alongside the finger, so a finger move never stalls a scroll. |
+| `hide` | | Removes the finger. |
+
+Targets are `{"sel": css}` or `{"text": t}`. With text, the smallest visible element containing `t` is used, preferring one on screen. `innerText` follows CSS uppercase, so target a styled header by `sel`.
+
+**Safety.**
+- The network is allowlisted per session; everything else is aborted and logged in `report.json`.
+- A tap on a link that leaves the page is shown and never followed.
+- Calendly is bot-protected and doesn't load headless. Don't try to get past that; end on the tap and cut to the end card.
+
+**Cost.** About 450 rendered frames per 20 s of screen (idle frames are reused), roughly a minute on this box. One Chromium runs at a time.
+
+**Regression.** A spec without use shots renders byte-identical to v2. Checked on b0-lead-engine-blank: the frame files and the decoded video (framemd5) were identical.
+
 ### Content rules (the lab's, enforced by QA and not by code)
 
 - Real screens only, from `os/auctus/content/reels-lab/screens/` (see `assets.md`).

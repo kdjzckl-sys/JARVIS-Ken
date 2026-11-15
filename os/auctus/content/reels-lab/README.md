@@ -98,6 +98,17 @@ Every reel now ends on "Book the free twenty-minute call. First button in our bi
 
 Batch sheet, posting order and sources: `runs/2026-11-14-m1/README.md`.
 
+## Batch u1 (2026-11-14, rendered, not posted): reels where someone is using it
+
+Kenneth, 11-14, after m1: "redo the reels ... it should feel like someone is using it and create me reels that reach to the icp".
+
+The batch has three reels: `u1-calc-live`, `u2-diagnostic-live` and `u3-cycle-live`.
+- **Live recordings.** Each is a recording of the real page at phone size, driven by a visible finger on the spoken words (`bin/auctus/reels/use.py`).
+- **Replacements.** They replace m1's calculator, MIT and cycle reels.
+- **Keel and builder.** These still have only the m1/w1 versions, because there's no live surface to record yet.
+
+Batch sheet: `runs/2026-11-14-u1/README.md`. Review page: `renders/review-u1.html`.
+
 ## Not built yet (honest list)
 
 - **The Instagram connector token.** Until it's set, results come in by hand through `results.csv`.

@@ -356,3 +356,18 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - MIT NANDA "GenAI Divide" 2025: "95% got zero return" and "hold vendors accountable to business metrics", verified via The Register + Virtualization Review. The PDF was not read.
   - DON'T USE HBR's "7x within an hour" (paywalled, unverified) or MIT's "~90 days mid-market" (coverage may have dropped a "top performers" qualifier).
 - 2026-11-14: WindowsTerminal held ~2.2 GB; free RAM dipped to ~840 MB mid-render, then recovered to 2.8 GB. The speech check ran with --min-free-mb 700 once.
+- 2026-11-14: KENNETH on m1: "redo the reels" / "Look, it should feel like someone is using it and create me reels that reach to the icp". Static screens with boxes read as not-in-use.
+  - Built batch u1: u1-calc-live (24.1 s), u2-diagnostic-live (26.9 s), u3-cycle-live (25.3 s). Rendered and NOT posted. Sheet: content/reels-lab/runs/2026-11-14-u1/README.md.
+- 2026-11-14: Renderer v3 = use shots (bin/auctus/reels/use.py).
+  - How it works: a real page at 430x540 CSS px, DPR 1.8, frame-stepped screenshots; a finger overlay taps, types, drags, points and swipes on the VO words; network allowlisted per session.
+  - Regression gate: specs without use shots stay byte-identical (b0-lead-engine-blank: frame files + framemd5).
+- 2026-11-14: LESSON (use.py): a scroll and a finger move that overlap used to stall the scroll halfway, and the leak number never reached the frame. Scrolls now run on their own clock.
+  - A local page with no viewport meta needs session "mobile": false, or the phone lays it out at 980 px and zooms out.
+  - Taps are touch taps, so no mouse hover is left behind.
+- 2026-11-14: Calendly does NOT load in headless Chromium (stuck on its loader; reCAPTCHA/dfp hosts). Don't record it or try to get past it. End on the tap of the real Book button, then cut to the end card.
+- 2026-11-14: Live calculator, example inputs 100 inquiries / $40,000 (other inputs default): leak $1,800,000, back $900,000, upside $959,136. Source: screens/site/calculator-u1.boxes.json.
+- 2026-11-14: The /diagnostic page is LIVE (ANVIL 7421ffa).
+  - Kenneth in ANVIL's tab: "no refunds at all, push". The Refund row is gone from live and from site/diagnostic/content.html.
+  - Close-kit 02 + 02a clause 5 is now "5. NO REFUNDS / 5.1 The fee is not refundable, whether Client cancels before or after the kickoff call." 03-close-sequence lost "the refund terms".
+  - That 5.1 wording is TORQUE's draft; Kenneth signs off on it before the first Diagnostic goes out.
+  - The portal template templates/11-diagnostic-agreement.txt is outside TORQUE's walls and still has the refund clauses.
