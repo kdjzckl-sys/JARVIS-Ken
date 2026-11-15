@@ -404,6 +404,14 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Write numbers as spoken ("a thousand percent"), or ASR fails the match.
   - A point that fires while its scroll is still running warns off-screen: key the point's `at` to a later word and shorten the scroll.
   - Script fixes go back to Fable (the author rule); TORQUE only retries and renders.
+- 2026-11-15: mercedes niches (os/auctus/2026-11-15-pe-vc-niches/niches.md). Top 3: PE-backed A/E and environmental engineering; PE/growth-backed RIAs; PE-backed CPA/tax firms (sprint to about 2027-01-09).
+  - CORRECTION to the 10-26 spotter brief: the labs DO reach PE-backed mid-market through their sponsors.
+    - Ode with Anthropic: Blackstone, H&F, Goldman, Apollo, GA, Leonard Green, GIC, Sequoia.
+    - OpenAI DeployCo: TPG, Advent, Bain Capital, Brookfield.
+    - The gap is $10-200M companies backed by OTHER sponsors.
+  - Default pending Kenneth: rank captive-sponsor leads lower, don't drop them.
+  - An RIA needs a one-page vendor security sheet (amended Reg S-P, in force since 2026-06-03) before the first RIA call. Not built yet.
+  - bmw brief staged: os/auctus/2026-11-15-pe-vc-niches/bmw-brief.md. Held for memory pressure.
 - 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
   - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.
   - Apify is for public logged-out sources only, with no LinkedIn actors and spend caps. Kenneth creates the account/token himself.
