@@ -27,21 +27,32 @@ Modes:
 
 ## Rules every agent follows
 
+- **Fable 5.2 writes every reel (Kenneth 11-15).**
+  - His words: "make it a rule for Fable 5.2 to be used to the reels in house generation".
+  - Fable 5.2 (`claude-fable-5-2`) writes the concept, script, VO lines, captions and spec. In a session that means an Agent call with `model: "fable"`.
+  - TORQUE's job is to render, run the checks, QA and fix renderer problems.
+  - **Enforced in code.** `reel.py validate` fails any spec outside the pre-rule batches (b0, w1, m1, u1) that lacks `"author_model": "claude-fable-5-2"`.
+  - **The named eval** that CLAUDE.md §8 requires for Fable is the 72 h `results.csv` read and the kill condition below.
+  - No headless reel loop exists, so no routing-table change is needed. If one is ever added, its route pins `claude-fable-5-2`.
 - **Draft-only.** Nothing posts, schedules or DMs. Kenneth posts every reel himself.
 - **Study is logged-out public reading only.**
   - No Instagram login, nothing behind a login wall, no automated Instagram actions (account risk, same rule as LinkedIn).
   - A 403/429 means skip it, never route around it.
 - **No invented numbers.** View counts and stats are quoted exactly as displayed, with URL and date, or marked "not visible".
-- **Real product UI only.**
+- **Real product UI only (in product reels).**
   - Use only what's in `assets.md`.
   - Demo data is labeled as demo.
   - No mock screens, no made-up dashboards.
+  - **Exception for non-product batches** (f1 onward, after Kenneth 11-15: "detach from the product"):
+    - Generic illustration props under `screens/fde/` are allowed, but must be labeled "Illustration".
+    - They carry no fake company or person names, and no number that isn't sourced or marked as an example.
+    - They never pass for a client's real system.
 - **Voice.**
   - Real people talking: the house "host" AI voice in talk style, contractions, short lines (Kenneth 11-07).
   - Nothing reads like AI.
   - Faceless by default; Kenneth on camera is his call.
 - **CTA.**
-  - The free 20-minute call, "link's in the bio". The bio is the only clickable link on Instagram (caption and comment links don't click).
+  - Product reels push the free 20-minute call, "link's in the bio". Traction reels (f1) may use follow, series or save instead. The bio is the only clickable link on Instagram (caption and comment links don't click).
   - One bio link for every reel: `utm_source=instagram&utm_medium=reel&utm_campaign=ig-reels`. Per-reel attribution comes from Insights (profile activity, link taps) and the booking date.
   - No pricing in reels.
   - Call hours, if said: weekday afternoons and Saturdays.

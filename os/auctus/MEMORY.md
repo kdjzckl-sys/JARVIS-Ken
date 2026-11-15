@@ -382,3 +382,11 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Also: TTS returns no audio on some short lines ("Day one, a 45-minute kickoff."); rephrase them.
   - The check splits hyphens, so write "kick-off" to match ASR's "kick off".
   - The reel cap is 30 s: u5 (30.1) and u6 (33.7) were trimmed by shortening lines.
+- 2026-11-15: KENNETH RULE: "make it a rule for Fable 5.2 to be used to the reels in house generation".
+  - Fable 5.2 (`claude-fable-5-2`; Agent `model: "fable"`) writes every reel concept, script and spec. TORQUE renders and QAs.
+  - Enforced: reel.py validate fails a non-legacy spec (not b0/w1/m1/u1) without `author_model: claude-fable-5-2`.
+  - Documented in the reels-lab README rules and bin/auctus/reels/README.
+  - No routing change was needed: no headless reel loop exists (auctus-content is not reels). The named eval is results.csv at 72 h.
+- 2026-11-15: KENNETH: "detach from the product for a sec and create reels on your own where we can gain traction because I'm essentially an FDE".
+  - Batch f1 = traction reels, non-product, with an FDE (forward-deployed engineer) framing. Written by aston on Fable.
+  - Lab rule amended: labeled illustration props are OK in non-product batches. The CTA may be follow/series instead of the call.

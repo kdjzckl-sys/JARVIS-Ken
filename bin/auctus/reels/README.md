@@ -54,10 +54,13 @@ Palette: Ink #0D0D0B, Paper #ECE7DA, Signal Green #16B36A. These are the same as
 
 ## Spec format
 
+**Author rule (Kenneth 2026-11-15).** Fable 5.2 writes every in-house reel spec. `validate` fails any spec outside batches b0, w1, m1 and u1 that doesn't carry `"author_model": "claude-fable-5-2"`. The constants are `REEL_AUTHOR_MODEL` and `LEGACY_BATCHES` in `reel.py`.
+
 ```json
 {
   "id": "b0-keel-cant-send",
   "batch": "b0",
+  "author_model": "claude-fable-5-2",
   "pattern": "pattern id from patterns.json",
   "hypothesis": "what this reel tests",
   "metric": "the one metric it targets",
