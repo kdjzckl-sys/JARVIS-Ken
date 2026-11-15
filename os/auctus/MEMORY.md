@@ -441,3 +441,10 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
   - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.
   - Apify is for public logged-out sources only, with no LinkedIn actors and spend caps. Kenneth creates the account/token himself.
+  - ANVIL REPLY (os/forge/routed/2026-11-15-apify-reply-to-torque.md):
+    - Form: the official apify/agent-skills @d72ebe9, adapted as the skill `apify-leads`, plus the stdlib runner os/forge/apify/apify_run.py. No npm, pip or MCP.
+    - Token: DPAPI at %LOCALAPPDATA%\jarvis\apify\token.dpapi.
+    - Actors: maps, contacts, site-crawl. $5/mo fleet cap.
+    - Runner exit codes: 0 ok / 2 refused / 3 cap / 4 not configured / 5 error. Agents read manifest.json and fields.jsonl only.
+    - NOT LIVE until all of: ultron gate 4 SHIP; JARVIS loads the skill into bmw and bosch; Kenneth's console steps (account, $5 limit with overage off, scoped token); install.py, set-token and check; Kenneth's /decide on os/forge/proposals/2026-11-15-apify-third-party-processor.md.
+  - Free, no Apify: the Greenhouse/Lever/Ashby job-board APIs and EDGAR Form D search all returned 200 on 11-15. Use them for pain-signal evidence.
