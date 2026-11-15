@@ -79,7 +79,7 @@ FIND_JS = """([sel, text]) => {
   const onScreen = e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
   let c = [];
   if (sel) c = [...document.querySelectorAll(sel)].filter(vis);
-  else c = [...document.querySelectorAll('h1,h2,h3,h4,h5,p,li,th,td,dt,dd,a,button,label,summary,span,strong,b,em,div,output,small')]
+  else c = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,th,td,dt,dd,a,button,label,summary,legend,caption,figcaption,span,strong,b,em,div,output,small')]
         .filter(e => vis(e) && (e.innerText || '').includes(text));
   if (!c.length) return null;
   // a text match keeps only the innermost elements: a big on-screen wrapper that also contains the text must
@@ -222,6 +222,9 @@ def record(browser, sess, root, acts, t0, t1, fps, outdir: Path, log=print):
                     print(f"  scroll {j} t={t:.2f} y0={sy:.0f} goal={goal:.0f} max={maxy:.0f}")
             else:
                 s["el"] = resolve(page, a["on"] if a["kind"] == "drag" else a["to"])
+                l, tt, w, h, _ = s["el"].evaluate(RECT_JS)
+                if tt + h < 40 or tt > VH - 30:   # a finger can't touch what isn't on screen: the spec needs a scroll first
+                    print(f"WARN use: {a['kind']} target is off screen at t={t:.2f} (top {tt:.0f} of {VH}): {a.get('to') or a.get('on')}")
                 if a["kind"] == "drag":
                     s["v0"] = float(s["el"].evaluate("e => e.value"))
                     s["mn"] = float(s["el"].evaluate("e => e.min || 0"))
