@@ -436,7 +436,17 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
     - Record: os/auctus/2026-11-15-pe-vc-niches/dyno-routing-2026-11-15.json. Nothing dispatched or drafted.
     - Rerun dyno after the next board load so outbound.json picks them up.
     - The sidecar vs CSV phones differ for Apella, RSW and Tectonic.
-  - Still open: the RIA vendor security sheet (draft for ultron); drafts for the 7 (await Kenneth); bmw DM fixes; a bosch second pass on 15.
+  - bmw DM fixes (Kenneth: "have bmw fix the flagged contacts"). Both CSV copies were updated; each touched row carries "FIX 11-15" in notes.
+    - Coastal Bridge: DM is now James A. Betzig, CEO.
+    - Parallel: C.J. Rendic (same person as Jerry).
+    - Douglas C. Lane: Managing Partner.
+    - BakerAvenue: Tom Ngo, CEO & Partner. The domain is bakerave.com (bosch's flag was wrong).
+    - SEIA: Holmes stays primary; Matrisian (President) is in notes.
+    - Composition: Nate Angelo IS CEO per site + ADV (bosch's flag was wrong).
+    - Citrin Cooperman: UNRESOLVED. The listed contact is the CCO; Segreto is an unconfirmed candidate.
+    - Phones: RSW now uses the site line (908) 608-9600 over the ADV 908-273-4311; Apella and Tectonic keep the CSV numbers.
+    - bosch re-enrich needed: Coastal Bridge and Parallel.
+  - Still open: the RIA vendor security sheet (draft for ultron); drafts for the 7 (await Kenneth); a bosch second pass on 15 plus the 2 re-enrich.
   - The RIA-heavy list makes the vendor security sheet (Reg S-P) a gate before calls.
 - 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
   - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.
