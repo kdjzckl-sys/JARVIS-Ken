@@ -2,7 +2,7 @@
 
 **Kenneth, 11-14, after watching m1:** "redo the reels" and, on what to change: "Look, it should feel like someone is using it and create me reels that reach to the icp".
 
-There are three reels. All are rendered and checked; none are posted. Kenneth posts each one by hand.
+There are six reels: three first, then three more on request. All are rendered and checked; none are posted. Kenneth posts each one by hand.
 
 ## What changed from m1
 
@@ -53,7 +53,7 @@ Each spec's `claims` list sources every line.
 
 ## Files
 
-- **Specs:** `specs/u1-calc-live.json`, `specs/u2-diagnostic-live.json` and `specs/u3-cycle-live.json`.
+- **Specs:** `specs/u1-calc-live.json`, `specs/u2-diagnostic-live.json`, `specs/u3-cycle-live.json`, `specs/u4-calc-hours.json`, `specs/u5-diagnostic-faq.json` and `specs/u6-diagnostic-week.json`.
 - **Renders:** each `renders/<id>/` folder has `reel.mp4`, `cover.png`, `sheet.png`, `post.txt` and `linkedin.txt`.
 - **Review page:** `renders/review-u1.html`. Serve the renders folder, for example `py -3.14 -m http.server 4013` from there, then open `/review-u1.html`.
 - **Renderer:** `bin/auctus/reels/use.py` plus the "use shots" section in `bin/auctus/reels/README.md`.
