@@ -4,3 +4,4 @@ Owned by TORQUE (auctus). Written by bmw only, under the close ritual in its age
 
 ## Live
 
+- 2026-11-15: PE/VC niche run (RIA, A/E, CPA; Tri-State): 0 of 178 candidates had a public DIRECT dial; 24 had a named DM plus main line only. The direct-dial gate needs a phone path (bosch) or Kenneth allowing main-line. Held CSV kept OUT of the wiki ingest dir on purpose. Slug 2026-11-15-pe-vc-niches.

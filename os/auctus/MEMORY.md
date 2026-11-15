@@ -412,6 +412,11 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Default pending Kenneth: rank captive-sponsor leads lower, don't drop them.
   - An RIA needs a one-page vendor security sheet (amended Reg S-P, in force since 2026-06-03) before the first RIA call. Not built yet.
   - bmw brief staged: os/auctus/2026-11-15-pe-vc-niches/bmw-brief.md. Held for memory pressure.
+- 2026-11-15: bmw PE/VC run 1 (Tri-State) evaluated 178 candidates and shipped 0.
+  - No public page carries a direct dial: leadership pages, press and Form ADV give main lines only, and ADV Item 1.J prints blank.
+  - LESSON: my brief said "verified phone or it doesn't ship", which is stricter than bmw.md's own gate (main line ships marked `main-line`). That held 24 good leads.
+  - Fixed: bmw is resumed to re-verify the main lines first-party, ship them, then run the West Coast RIAs (170) plus 6 unevaluated A/E.
+  - Kenneth said "go" for bmw on 11-15.
 - 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
   - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.
   - Apify is for public logged-out sources only, with no LinkedIn actors and spend caps. Kenneth creates the account/token himself.
