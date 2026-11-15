@@ -50,7 +50,7 @@ def audit_ok(audits: Path = AUDITS) -> tuple[bool, str, dict]:
 
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    ok, why, want = audit_ok()
+    ok, why, want = audit_ok(AUDITS)
     print(why)
     if not ok:
         return 2

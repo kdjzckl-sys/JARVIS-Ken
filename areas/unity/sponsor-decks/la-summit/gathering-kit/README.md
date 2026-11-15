@@ -12,6 +12,11 @@ speaker) and `NY_ Unity Schedule.pdf` (letter: photo strip, dark band, timed pro
 - The deck's slides are images (2400x1350), each with its text in the speaker notes. Cormorant Garamond, Poppins and Inter
   aren't installed on this box, so live PowerPoint text would fall back to Calibri on most laptops. To change a slide,
   edit the template and rebuild.
+- **Editable PDF** (Kenneth 11-15): `py editable.py` writes `Unity-LA-Gathering-Run-of-Show-Editable.pdf` (+ Downloads).
+  It has two layers. Chrome prints the design layer with the text hidden, then every line goes back on top as live text
+  in the FULL embedded fonts. Chrome's own PDF embeds font subsets, so Acrobat would swap fonts mid-edit. Poppins TTFs were
+  converted from the woff2 with fontTools (`../fonts/poppins-500/600.ttf`). The logo's "Trendsetters" script stays as
+  Chrome drew it, because it's part of the logo. Run `py build.py slides` first, because the check compares against that PDF.
 - Copy is the Eventbrite program as of 11-15. **No food or dinner anywhere** (Kenneth 11-15): the build fails on
   dinner/food/meal/reception/drinks and similar words. The QR is the PayPal donate QR from `../donate/`.
 - The lockup is route 04 reversed, the same as the invitation, the schedule card and the Eventbrite cover. The photos

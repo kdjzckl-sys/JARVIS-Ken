@@ -36,6 +36,8 @@ def fill(tpl):
         "{{QR}}": "data:image/svg+xml;base64," + S.b64(os.path.join(SUMMIT, "donate", "Unity-LA-Donate-QR.svg")),
         "{{PHOTO_A}}": "data:image/jpeg;base64," + S.b64(os.path.join(SUMMIT, "photos", "unity-soho-panel.jpg")),
         "{{PHOTO_B}}": "data:image/jpeg;base64," + S.b64(os.path.join(SUMMIT, "photos", "unity-soho-networking.jpg")),
+        "{{UT_INK}}": "data:image/svg+xml;base64," + S.b64(os.path.join(S.SHARED, "assets", "ut-lockup-ink.svg")),
+        "{{LIONSGATE}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "lionsgate-2025.svg")),
     }
     for k, v in subs.items():
         html = html.replace(k, v)

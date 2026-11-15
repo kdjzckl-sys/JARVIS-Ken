@@ -1,6 +1,6 @@
 {
-  "probed_at": "2026-11-15T21:02:06.442Z",
-  "previous_probed_at": "2026-11-15T20:58:25.781Z",
+  "probed_at": "2026-11-15T21:27:29.476Z",
+  "previous_probed_at": "2026-11-15T21:25:38.258Z",
   "providers": {
     "cerebras": {
       "ok": true,
@@ -14,7 +14,7 @@
     "mistral": {
       "ok": true,
       "count": 53,
-      "ms": 596,
+      "ms": 926,
       "ids": [
         "codestral-2508",
         "codestral-latest",
@@ -74,7 +74,7 @@
     "nvidia": {
       "ok": true,
       "count": 83,
-      "ms": 248,
+      "ms": 313,
       "ids": [
         "01-ai/yi-large",
         "adept/fuyu-8b",
@@ -182,7 +182,7 @@
     "gemini": {
       "ok": true,
       "count": 64,
-      "ms": 162,
+      "ms": 306,
       "ids": [
         "gemini-2.5-flash",
         "gemini-2.5-pro",
@@ -253,13 +253,49 @@
   },
   "pins": [
     {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 500,
+      "sample": "Blue",
+      "error": null,
+      "seats": [
+        "midas",
+        "ultron",
+        "structuro"
+      ],
+      "listed": true
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 439,
+      "sample": "Blue",
+      "error": null,
+      "seats": [
+        "ferrari",
+        "bugatti",
+        "bmw",
+        "ford",
+        "vision"
+      ],
+      "listed": true
+    },
+    {
       "provider": "mistral",
       "model": "mistral-medium-latest",
       "key_env": "MISTRAL_API_KEY",
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 267,
+      "ms": 193,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -276,7 +312,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 310,
+      "ms": 228,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -291,7 +327,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 213,
+      "ms": 175,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -299,42 +335,6 @@
         "lambo",
         "kenny",
         "bolt"
-      ],
-      "listed": true
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.1-flash-lite",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": false,
-      "kind": "http",
-      "status": 503,
-      "ms": 15002,
-      "sample": null,
-      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-      "seats": [
-        "midas",
-        "ultron",
-        "structuro"
-      ],
-      "listed": true
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 520,
-      "sample": "Blue",
-      "error": null,
-      "seats": [
-        "ferrari",
-        "bugatti",
-        "bmw",
-        "ford",
-        "vision"
       ],
       "listed": true
     }
@@ -350,7 +350,7 @@
       "ms": 66,
       "sample": null,
       "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "cerebras",
@@ -362,139 +362,7 @@
       "ms": 167,
       "sample": null,
       "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "mistral",
-      "model": "codestral-latest",
-      "key_env": "MISTRAL_API_KEY",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 960,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "mistral",
-      "model": "ministral-14b-latest",
-      "key_env": "MISTRAL_API_KEY",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 381,
-      "sample": "Blue.",
-      "error": null,
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "mistral",
-      "model": "mistral-small-latest",
-      "key_env": "MISTRAL_API_KEY",
-      "alive": false,
-      "kind": "rate_limited",
-      "status": 429,
-      "ms": 198,
-      "sample": null,
-      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.7-flash",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": false,
-      "kind": "http",
-      "status": 503,
-      "ms": 534,
-      "sample": null,
-      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.6-flash",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 1051,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.5-flash",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 804,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 525,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.1-flash-lite",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": false,
-      "kind": "http",
-      "status": 503,
-      "ms": 1655,
-      "sample": null,
-      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-pro-latest",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": false,
-      "kind": "rate_limited",
-      "status": 429,
-      "ms": 86,
-      "sample": null,
-      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-flash-latest",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": false,
-      "kind": "http",
-      "status": 503,
-      "ms": 971,
-      "sample": null,
-      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-flash-lite-latest",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "alive": true,
-      "kind": "ok",
-      "status": 200,
-      "ms": 382,
-      "sample": "Blue",
-      "error": null,
-      "stale_as_of": "2026-11-15T20:58:25.781Z"
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -503,9 +371,10 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 4039,
+      "ms": 1518,
       "sample": "Blue",
-      "error": null
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -514,9 +383,10 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 6484,
+      "ms": 21875,
       "sample": "Blue",
-      "error": null
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -525,9 +395,10 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 154,
+      "ms": 121,
       "sample": null,
-      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '23d4f03a-b8a6-4adb-a183-7daa083a09cc': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '23d4f03a-b8a6-4adb-a183-7daa083a09cc': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -536,9 +407,10 @@
       "alive": false,
       "kind": "hang",
       "status": 0,
-      "ms": 45015,
+      "ms": 45058,
       "sample": null,
-      "error": "no answer in 45000ms"
+      "error": "no answer in 45000ms",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -547,9 +419,10 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 1706,
+      "ms": 2155,
       "sample": "Blue",
-      "error": null
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -558,9 +431,10 @@
       "alive": false,
       "kind": "hang",
       "status": 0,
-      "ms": 45018,
+      "ms": 45013,
       "sample": null,
-      "error": "no answer in 45000ms"
+      "error": "no answer in 45000ms",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -569,9 +443,10 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 136,
+      "ms": 112,
       "sample": null,
-      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '84bf12ff-edbd-4435-baea-0fa6a7453d2e': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '84bf12ff-edbd-4435-baea-0fa6a7453d2e': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -582,7 +457,8 @@
       "status": 404,
       "ms": 111,
       "sample": null,
-      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '9a10b012-e6df-46fd-83b2-700dcbc75814': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '9a10b012-e6df-46fd-83b2-700dcbc75814': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -591,9 +467,10 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 118,
+      "ms": 112,
       "sample": null,
-      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ac74040f-9fc9-4c5e-ac74-279ba5161d69': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ac74040f-9fc9-4c5e-ac74-279ba5161d69': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -602,9 +479,10 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 1317,
-      "sample": "Blue",
-      "error": null
+      "ms": 1071,
+      "sample": "blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -613,9 +491,10 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 108,
+      "ms": 105,
       "sample": null,
-      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '2b2dcd47-c858-425a-9c04-4cacf2eac993': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '2b2dcd47-c858-425a-9c04-4cacf2eac993': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -624,9 +503,10 @@
       "alive": false,
       "kind": "hang",
       "status": 0,
-      "ms": 45007,
+      "ms": 45015,
       "sample": null,
-      "error": "no answer in 45000ms"
+      "error": "no answer in 45000ms",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -635,9 +515,10 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 118,
+      "ms": 499,
       "sample": null,
-      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '00bdd0a7-e38f-4423-9007-c4d8730a3f78': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '00bdd0a7-e38f-4423-9007-c4d8730a3f78': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -646,9 +527,10 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 112,
+      "ms": 108,
       "sample": null,
-      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '316490c6-f1ed-41f9-9da8-3fa9e885653b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}"
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '316490c6-f1ed-41f9-9da8-3fa9e885653b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
     },
     {
       "provider": "nvidia",
@@ -657,9 +539,495 @@
       "alive": false,
       "kind": "hang",
       "status": 0,
-      "ms": 45013,
+      "ms": 45015,
       "sample": null,
-      "error": "no answer in 45000ms"
+      "error": "no answer in 45000ms",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-4-340b-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 152,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'b0fcd392-e905-4ab4-8eb9-aeae95c30b37': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/llama-3.1-nemotron-70b-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 111,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '9b96341b-9791-4db9-a00d-4e43aa192a39': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/llama-3.1-nemotron-51b-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 124,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '5beba52c-65a9-4f46-8cd9-656689a1b205': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 712,
+      "sample": "blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 225,
+      "sample": "Blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-2-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 106,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '7fadd4de-e22a-48e4-90e9-f02ef14a74b9': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 111,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '767b5b9a-3f9d-4c1d-86e8-fa861988cee7': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mixtral-8x22b-v0.1",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 112,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '39655fc1-9ebc-4b24-963e-6915ea6680de': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nv-mistralai/mistral-nemo-12b-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 101,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'f8c05193-d2e2-4f0f-bb4d-7ad70070002b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-7b-instruct-v0.3",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 108,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'cd89bd68-13e3-47a9-861e-9a62e6e14b05': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "google/gemma-3-12b-it",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 105,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "google/gemma-3-4b-it",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 130,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'c322f327-55a3-4af3-a91f-c757e2b8b135': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "microsoft/phi-3.5-moe-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 116,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'e6cab982-62f4-481e-9a7a-3dedb87dbd01': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "ibm/granite-34b-code-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 100,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '4df48b4f-e3c5-4ade-82c7-c06b65e25d18': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "ibm/granite-8b-code-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 101,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'af7b6f03-f615-4c5f-86c6-388bd35cede0': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "ibm/granite-3.0-8b-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 98,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '5a24a4f0-2d59-46b3-ac65-42307f2633d1': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "meta/codellama-70b",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 100,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'f6b06895-d073-4714-8bb2-26c09e9f6597': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 122,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'e503b15c-62b0-4d69-b532-a88f0bfa2656': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "google/codegemma-7b",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 105,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '7dfc10a8-3cc4-448e-97c1-2213308dc222': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "01-ai/yi-large",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 101,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '23bd454d-b225-49a3-8118-582a62fc51b8': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "ai21labs/jamba-1.5-large-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 110,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '6497fc2b-7ff8-4019-8946-123dccbfc863': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/llama3-chatqa-1.5-70b",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 98,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '46594287-38b9-481c-a37f-baa02f2d3ba1': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "meta/muse-glimmer-30b",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 18701,
+      "sample": "blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/mistral-nemo-minitron-8b-8k-instruct",
+      "key_env": "NVIDIA_API_KEY",
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 106,
+      "sample": null,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '5aa06dd2-0a02-4a5d-be4c-bf88e956965d': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-31b-it",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 11659,
+      "sample": "Blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": false,
+      "kind": "http",
+      "status": 500,
+      "ms": 252,
+      "sample": null,
+      "error": "{\n  \"error\": {\n    \"code\": 500,\n    \"message\": \"Internal error encountered.\",\n    \"status\": \"INTERNAL\"\n  }\n}\n",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.7-flash",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": false,
+      "kind": "hang",
+      "status": 0,
+      "ms": 45263,
+      "sample": null,
+      "error": "no answer in 45000ms",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 30335,
+      "sample": "Blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 13476,
+      "sample": "Blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 686,
+      "sample": "Blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 3808,
+      "sample": "Blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-pro-latest",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 81,
+      "sample": null,
+      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-flash-latest",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": false,
+      "kind": "http",
+      "status": 503,
+      "ms": 2883,
+      "sample": null,
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-flash-lite-latest",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 821,
+      "sample": "Blue",
+      "error": null,
+      "stale_as_of": "2026-11-15T21:25:38.258Z"
+    },
+    {
+      "provider": "mistral",
+      "model": "codestral-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 393,
+      "sample": "Blue",
+      "error": null
+    },
+    {
+      "provider": "mistral",
+      "model": "ministral-14b-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 309,
+      "sample": "Blue.",
+      "error": null
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 283,
+      "sample": null,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "provider": "mistral",
+      "model": "magistral-small-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 173,
+      "sample": null,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-small-2603",
+      "key_env": "MISTRAL_API_KEY",
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 181,
+      "sample": null,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "provider": "mistral",
+      "model": "ministral-8b-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 848,
+      "sample": "Blue",
+      "error": null
+    },
+    {
+      "provider": "mistral",
+      "model": "ministral-3b-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 331,
+      "sample": "Blue",
+      "error": null
     }
   ]
 }
