@@ -82,6 +82,9 @@ FIND_JS = """([sel, text]) => {
   else c = [...document.querySelectorAll('h1,h2,h3,h4,h5,p,li,th,td,dt,dd,a,button,label,summary,span,strong,b,em,div,output,small')]
         .filter(e => vis(e) && (e.innerText || '').includes(text));
   if (!c.length) return null;
+  // a text match keeps only the innermost elements: a big on-screen wrapper that also contains the text must
+  // never win over the exact element (u4: the setup scroll landed on the wrong section)
+  if (!sel) c = c.filter(e => !c.some(o => o !== e && e.contains(o)));
   c.sort((a, b) => (onScreen(b) - onScreen(a)) || (sel ? 0 : a.innerText.length - b.innerText.length));
   return c[0];
 }"""
