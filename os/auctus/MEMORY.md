@@ -377,7 +377,7 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Portal commits 5e712c6 (no refunds) + 510da34 (signer "Owner") are LOCAL. ANVIL is waiting for "push portal" typed in ANVIL's tab.
 - 2026-11-14: KENNETH: "pull up the reels and create more reels, dont worry about the contracts just yet". Contracts are parked; don't raise the Stanton LLC question until he does.
   - Built u4-calc-hours (hours side: 25 people x 10 h, AI 40% -> 4,800 h, $264,000; live read in calculator-u4.boxes.json), u5-diagnostic-faq (FAQ taps, 28.1 s), u6-diagnostic-week (7-day table, 26.4 s).
-  - u4 needs a REBUILD: its setup scroll landed on the wrong section and the typing ran off screen. u6 needs a rebuild for exact pointing. Both were blocked by RAM (~300 MB free).
+  - u4 and u6 were rebuilt once RAM recovered (3.7 GB). All six u-reels are DONE, 24-28 s each, and none are posted. u4's root cause: FIND_JS didn't search <legend>; legend/caption/h6/figcaption were added, plus a WARN when a tap target is off screen.
 - 2026-11-14: LESSON (use.py FIND_JS): with "prefer on-screen first", a big wrapper containing the text beat the exact element. Text matches now keep only the innermost elements.
   - Also: TTS returns no audio on some short lines ("Day one, a 45-minute kickoff."); rephrase them.
   - The check splits hyphens, so write "kick-off" to match ASR's "kick off".

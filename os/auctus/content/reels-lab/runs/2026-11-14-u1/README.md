@@ -23,6 +23,14 @@ There are three reels. All are rendered and checked; none are posted. Kenneth po
 | 2 | `u2-diagnostic-live` | 26.9 s | A stat card ("95%", MIT NANDA 2025, source on screen), then a whip cut to the live /diagnostic page. The finger reads the hero, points at 1 week / Fixed fee / Credited, scrolls to "Three deliverables. All yours", then taps "Book a free 20-min call". |
 | 3 | `u3-cycle-live` | 25.3 s | The real Cycle Diagnostic sample report (SYNTHETIC banner on screen). It points at 31d, at the REMOVABLE and BEST QUARTILE columns, and at "not demonstrable from this data". |
 
+Kenneth then asked for more ("pull up the reels and create more reels"). Three were added:
+
+| # | Reel | Length | What happens on screen |
+|---|---|---|---|
+| 4 | `u4-calc-hours` | 26.4 s | The calculator's hours side. Types 25 people and 10 hours a week, drags "Share AI could take" from 35% to 40%, and lands on 4,800 hours a year, worth $264,000 (live read: `screens/site/calculator-u4.boxes.json`). |
+| 5 | `u5-diagnostic-faq` | 28.1 s | The live /diagnostic FAQ, tapped open: messy records, system access, and who does the work. Then the Book tap. |
+| 6 | `u6-diagnostic-week` | 26.4 s | The live 7-day table, scrolled day by day from kickoff to a readout with a fixed price for the first build. |
+
 Space them about a day apart. They replace m1's `m1-calc-upside`, `m1-ai-zero-return` and `w1-diagnostic-best-deals`.
 
 The m1 Keel and builder reels have no live surface to record yet. Keel's screens are 1x PNGs, and making them "in use" needs the app running, which is ANVIL's to schedule. Until then, `w1-keel-inbox-decisions` and `m1-builder-on-call` are the only reels for those products.
