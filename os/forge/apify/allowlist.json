@@ -1,11 +1,12 @@
 {
-  "_doc": "The ONLY Apify actors apify_run.py will start, each pinned by immutable actor id + exact build number. Any change to this file is a change ultron re-gates (the installed copy is hash-pinned). Facts below were read from api.apify.com public metadata on 2026-11-15.",
-  "version": 1,
+  "_doc": "The ONLY Apify actors apify_run.py will start, each pinned by immutable actor id + build id + exact build number. The runner refuses this file unless its sha256 equals ALLOWLIST_SHA256 inside apify_run.py, so a policy change is a code change and the pair is re-gated by ultron. Facts below were read from api.apify.com public metadata on 2026-11-15.",
+  "version": 2,
   "api_base": "https://api.apify.com",
   "monthly_cap_usd": 5.0,
   "poll_wait_secs": 60,
   "wall_slack_secs": 120,
   "deny_substrings": ["linkedin", "lnkd.in", "licdn"],
+  "deny_hosts": ["linkedin.com", "lnkd.in", "licdn.com"],
   "deny_key_pattern": "cookie|session|passw|login|auth|token|header|pagefunction|sign",
   "actors": {
     "site-crawl": {
@@ -22,6 +23,7 @@
       "max_items": 100,
       "allowed_keys": ["startUrls", "crawlerType", "includeUrlGlobs", "excludeUrlGlobs", "maxCrawlDepth", "maxCrawlPages", "maxResults", "useSitemaps", "saveMarkdown"],
       "required_keys": ["startUrls"],
+      "deny_substrings_extra": [],
       "enum": {"crawlerType": ["cheerio", "playwright:adaptive"]},
       "int_max": {"maxCrawlDepth": 3, "maxCrawlPages": 100, "maxResults": 100},
       "list_max": {"startUrls": 25, "includeUrlGlobs": 10, "excludeUrlGlobs": 20},
@@ -45,7 +47,14 @@
           {"glob": "http*://*.linkedin.com/**"},
           {"glob": "http*://lnkd.in/**"}
         ]
-      }
+      },
+      "project": {
+        "url": {"path": "url", "kind": "url"},
+        "loaded_url": {"path": "crawl.loadedUrl", "kind": "url"},
+        "text_chars": {"path": "text", "kind": "len"}
+      },
+      "free_text_fields": ["text", "markdown", "metadata.title", "metadata.description"],
+      "fence_text_path": "text"
     },
     "contacts": {
       "use": "Company websites: public contact and team pages (emails, main lines). No social or lead enrichment.",
@@ -62,8 +71,9 @@
       "max_items": 200,
       "allowed_keys": ["startUrls", "maxRequestsPerStartUrl", "maxDepth", "maxRequests", "mergeContacts", "useBrowser"],
       "required_keys": ["startUrls"],
+      "deny_substrings_extra": ["linktr.ee", "linktree"],
       "enum": {},
-      "int_max": {"maxRequestsPerStartUrl": 20, "maxDepth": 2, "maxRequests": 200},
+      "int_max": {"maxRequestsPerStartUrl": 20, "maxDepth": 1, "maxRequests": 200},
       "list_max": {"startUrls": 50},
       "bool_keys": ["mergeContacts", "useBrowser"],
       "defaults": {"maxRequestsPerStartUrl": 10, "maxDepth": 1, "maxRequests": 100, "mergeContacts": true},
@@ -75,7 +85,18 @@
         "scrapeSocialMediaProfiles": {"facebooks": false, "instagrams": false, "youtubes": false, "tiktoks": false, "twitters": false},
         "proxyConfig": {"useApifyProxy": true}
       },
-      "append": {}
+      "append": {},
+      "project": {
+        "domain": {"path": "domain", "kind": "host"},
+        "url": {"path": "url", "kind": "url"},
+        "start_url": {"path": "originalStartUrl", "kind": "url"},
+        "emails": {"path": "emails", "kind": "email_list"},
+        "phones": {"path": "phones", "kind": "phone_list"},
+        "phones_uncertain": {"path": "phonesUncertain", "kind": "phone_list"},
+        "depth": {"path": "depth", "kind": "num"}
+      },
+      "free_text_fields": [],
+      "fence_text_path": null
     },
     "maps": {
       "use": "Google Maps business listings: name, main line, address, website. No reviews, reviewers, images or lead enrichment.",
@@ -92,6 +113,7 @@
       "max_items": 120,
       "allowed_keys": ["searchStringsArray", "locationQuery", "maxCrawledPlacesPerSearch", "language", "countryCode", "state", "city", "county", "postalCode", "placeIds", "skipClosedPlaces", "website", "searchMatching", "scrapePlaceDetailPage"],
       "required_keys": [],
+      "deny_substrings_extra": [],
       "enum": {"website": ["allPlaces", "withWebsite", "withoutWebsite"], "searchMatching": ["all", "only_includes", "only_exact"], "language": ["en"]},
       "int_max": {"maxCrawledPlacesPerSearch": 40},
       "list_max": {"searchStringsArray": 3, "placeIds": 120},
@@ -113,7 +135,23 @@
         "scrapeTableReservationProvider": false,
         "scrapeOrderOnline": false
       },
-      "append": {}
+      "append": {},
+      "project": {
+        "name": {"path": "title", "kind": "text"},
+        "category": {"path": "categoryName", "kind": "text"},
+        "phone": {"path": "phone", "kind": "phone"},
+        "phone_raw": {"path": "phoneUnformatted", "kind": "phone"},
+        "address": {"path": "address", "kind": "text"},
+        "city": {"path": "city", "kind": "text"},
+        "state": {"path": "state", "kind": "text"},
+        "postal_code": {"path": "postalCode", "kind": "text"},
+        "website": {"path": "website", "kind": "url"},
+        "place_id": {"path": "placeId", "kind": "text"},
+        "maps_url": {"path": "url", "kind": "url"},
+        "closed": {"path": "permanentlyClosed", "kind": "bool"}
+      },
+      "free_text_fields": ["title", "description", "categoryName", "address"],
+      "fence_text_path": null
     }
   }
 }

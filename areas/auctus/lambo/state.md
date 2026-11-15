@@ -2609,3 +2609,52 @@ Ongoing ambiguities carried forward:
 - **Brown Harris Stevens NJ-Hoboken**: conflicting 11-06 log entries, net stage unclear. 85d since real contact. Richard Woodhold 551-655-4130.
 - **TLC Loans (Trinity Lending Company)**: explicit rejection 11-12 ("Already has it in place, not interested") not yet logged as close-lost in deals.json. Needs update.
 - **Jamie Pavlis Real Estate, Inc.**: near-terminal ("Not interested, looking to retire") 11-12. Recommend: close-lost or 12-month nurture tag.
+
+---
+## 2026-11-15 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1540 deals — Sourced 1261, Contacted 273, Proposal 4, Lost 1, Meeting 1. Active (workable): 278._
+
+**Overdue follow-ups** — Thresholds: Proposal/Meeting > Contacted by stage weight. Ranked stage weight x days overdue, capped at 10. Stale callback tier (9+ consecutive sweeps) gets a decide recommendation, not a call instruction.
+
+Proposal/Meeting tier:
+1. **Stanton Company REALTORS** (proposal, 8d overdue, next_touch 2026-11-07) — Trial UNSIGNED since 11-01. Richard Stanton (917) 536-8257. Open: written trial terms (10-lead scope), monthly fee ($3k-$10k/mo not settled), ACV. Single most actionable deal.
+2. **Conroy (Commercial Lending)** (proposal, 8d overdue, next_touch 2026-11-07) — BLOCKED on 4 facts: company name, geography, lead definition, exclusivity. Kill check 2026-11-17 (2 DAYS). Cannot advance without a name from Kenneth.
+3. **Sawyer Smith (Corcoran)** (proposal, 8d overdue, next_touch 2026-11-07) — No company name, no phone. Same block as Conroy; Kenneth must supply identity before this can move.
+4. **EFK Group** (meeting, 75d since Randy meeting, no next_touch) — Stage restored 11-06; no activity since. Randy Morales 609-393-5838. Kenneth must decide: advance to proposal or disqualify clean. 8th sweep noting this.
+
+Contacted tier (ranked days overdue x fit):
+5. **Team Car Wash Holdings LLC** (contacted, 1d overdue, next_touch 2026-11-14) — (732) 624-9090 is a store line answered by shift lead. GK blocking: "sent to voicemail again, I need the other locations phone number." Need direct line or Tom Fuller direct.
+6. **KeyVest LLC** (contacted, 3d overdue, next_touch 2026-11-12) — Thomas Santoro 732-597-1840. Long Branch Ord O-16-26 CO angle; signal decays today.
+7. **Carollo Management** (contacted, 30d overdue, next_touch 2026-10-16) — Anthony Carollo 718-366-6636. HPD lapse + multi-borough PM compliance angle.
+8. **TKR Property Services, Inc.** (contacted, 23d overdue, next_touch 2026-10-23) — Howard Mandel (718) 788-7900. MDL s.325 angle. Email 10-19 unreplied.
+9. **Ed Ryan Real Estate Group** (contacted, 54d overdue, next_touch 2026-09-22, fit 44/intent 45, score 89 HOT) — 631-647-4100. Navigate past Paige Ryan to signing DM.
+
+Stale callback tier (9+ consecutive sweeps — DECIDE not call):
+10. **Blue Wolf Capital Partners** (79d) + **Stone-Goff Partners** (79d, cruise draft live) + **Atlantic Westchester Inc.** (79d) + 11 more (O'Neill, MidCap, CSG, Levitt-Fuirst, Thalle, Clarion, Tompkins, Murphy Brothers, Thompson & Bender, Garnett Station, A Neumann — all 73-79d overdue, intent=0). No new interaction on any. Decide: log terminal outcome, or action the Stone-Goff cruise draft.
+
+---
+
+**Stale deals** — thresholds applied: Proposal >3d; Meeting >14d; Contacted >7d.
+
+- **Proposal (4):** Stanton (8d past next_touch, unsigned); Conroy (8d, kill check in 2d); Brown Harris Stevens NJ-Hoboken (stage conflict from 11-06, 86d since real contact); Sawyer Smith (Corcoran) (8d, no identity).
+- **Meeting (1):** EFK Group — 75d cold since Randy meeting. Stage restored 11-06, no activity since.
+- **Contacted (230+):** 11 deals freshly touched via email 11-13. Worst of remainder: Platinum Forbes Global, Hauss & Dwell RE, Coldwell Banker Realty-Hoboken, MIG RE — 138d stale (last touch 2026-06-30). Board flags 220+ stale active deals.
+
+---
+
+**Signal changes** — from log entries 2026-11-14 (new since yesterday's sweep):
+
+1. **Jill Guzman Realty Inc.** (contacted, log 2026-11-14) — fragment: "11/14: Not interested." Explicit rejection logged same day as first contact. Close-lost candidate; log terminal outcome now.
+2. **Fleetwood Realty** (contacted, log 2026-11-14) — fragment: "11/13: not interested." Explicit rejection on signal-first outreach. Close-lost candidate.
+3. **Force Plumbing & Heating LLC** (contacted, log 2026-11-14) — fragment: "11/13: left info, will call back." Warm inbound pending — if no inbound by EOD today, dial back.
+4. **Team Car Wash Holdings LLC** (contacted, log 2026-11-14) — fragment: "Gk: sent to voicemail again, I need the other locations phone number." GK blocking on main store line; need a different location number or Tom Fuller's direct.
+5. **Le Botaniste Corp.** (contacted, log 2026-11-14) — fragment: "11/13: Mailbox full." Email channel blocked on domain. Phone-first on retry: (646) 870-7770.
+
+Carried forward (open ambiguities — 8th-9th sweep):
+- **EFK Group**: stage=meeting in deals.json vs close-lost-then-restored log. Manual deals.json fix overdue.
+- **Brown Harris Stevens NJ-Hoboken**: stage conflict from 11-06, 86d since real contact.
+- **TLC Loans**: explicit rejection 11-12 not yet logged as close-lost.
+- **Jamie Pavlis Real Estate**: near-terminal 11-12 not yet logged.
+
+---
