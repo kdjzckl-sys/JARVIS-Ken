@@ -481,6 +481,9 @@ def use_compose(plate_png, screen_img, mask_png, dest):
     from PIL import Image
     plate = Image.open(plate_png).convert("RGB")
     scr = Image.open(screen_img).convert("RGB")
+    u = use_mod()
+    if scr.size != (u.SCR_W, u.SCR_H):
+        scr = scr.resize((u.SCR_W, u.SCR_H), Image.LANCZOS)
     plate.paste(scr, (USE_X, USE_Y), Image.open(mask_png))
     plate.save(dest)
 
@@ -897,7 +900,8 @@ def stage_build(spec, out, floor, force):
             a0 = int(round((bounds[n] - T0) * FPS))
             fr = out / "frames"
             mask = use_mask(fr / "use-mask.png")
-            fgu = (f"[1:v]trim=start_frame={a0}:end_frame={a0 + nf},setpts=PTS-STARTPTS,format=rgb24[s];"
+            fgu = (f"[1:v]trim=start_frame={a0}:end_frame={a0 + nf},setpts=PTS-STARTPTS,"
+                   f"scale={U.SCR_W}:{U.SCR_H},format=rgb24[s];"
                    f"[2:v]format=gray[m];[s][m]alphamerge[sa];"
                    f"[0:v][sa]overlay=x={USE_X}:y={USE_Y}:shortest=1,format=yuv420p[v]")
             run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-threads", "2",

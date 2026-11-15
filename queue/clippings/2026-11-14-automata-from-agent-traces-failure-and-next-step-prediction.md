@@ -2,7 +2,7 @@
 source_id: 2026-11-14-automata-from-agent-traces-failure-and-next-step-prediction
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-14-automata-from-agent-traces-failure-and-next-step-prediction.md
 queued: 2026-11-14 19:19:34
-status: pending
+status: ingested
 ---
 
 # Brief: Finite-State Machines from Agent Traces for Failure and Next-Step Prediction

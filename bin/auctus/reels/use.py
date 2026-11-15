@@ -45,8 +45,8 @@ FINGER_JS = r"""
     const s = document.createElement('style');
     s.textContent = `#__fg,#__rp{position:fixed;left:0;top:0;pointer-events:none;z-index:2147483647;border-radius:50%;
  opacity:0;width:46px;height:46px;margin:-23px 0 0 -23px;box-sizing:border-box}
-#__fg{background:rgba(255,255,255,.30);border:2px solid rgba(255,255,255,.92);box-shadow:0 2px 14px rgba(0,0,0,.5)}
-#__rp{border:3px solid rgba(255,255,255,.85)}
+#__fg{background:rgba(120,120,120,.42);border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 1.5px rgba(0,0,0,.45),0 3px 14px rgba(0,0,0,.45)}
+#__rp{border:3px solid rgba(255,255,255,.9);box-shadow:0 0 0 1.5px rgba(0,0,0,.35)}
 html{scroll-behavior:auto!important}
 .reveal,.js .reveal{opacity:1!important;transform:none!important;transition:none!important}`;
     document.documentElement.appendChild(s);
@@ -59,7 +59,7 @@ html{scroll-behavior:auto!important}
     const f = document.getElementById('__fg'), r = document.getElementById('__rp');
     f.style.transform = `translate(${x}px,${y}px) scale(${pr ? 0.82 : 1})`;
     f.style.opacity = op;
-    f.style.background = pr ? 'rgba(255,255,255,.52)' : 'rgba(255,255,255,.30)';
+    f.style.background = pr ? 'rgba(120,120,120,.62)' : 'rgba(120,120,120,.42)';
     if (rp >= 0 && rp < 1) { r.style.transform = `translate(${rx}px,${ry}px) scale(${1 + rp * 1.7})`; r.style.opacity = (1 - rp) * 0.85; }
     else r.style.opacity = 0;
   };
@@ -105,7 +105,10 @@ def open_session(browser, sess, root):
     """A phone-sized page on the session's URL, network allowlisted, setup applied off camera."""
     allow = [h.lower() for h in sess.get("allow", [])]
     blocked = set()
-    ctx = browser.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=DPR, is_mobile=True,
+    # "mobile": false for a page with no viewport meta (a local report): a phone would lay it out at 980 px and
+    # zoom out; a plain 430 px window renders it at true phone width instead
+    mob = bool(sess.get("mobile", True))
+    ctx = browser.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=DPR, is_mobile=mob,
                               has_touch=True)
     ctx.add_init_script(FINGER_JS)
     page = ctx.new_page()
@@ -126,6 +129,8 @@ def open_session(browser, sess, root):
         page.goto(url, wait_until="networkidle", timeout=30000)
     except Exception:
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
+    if sess.get("css"):   # phone-fit styling for a page we own (e.g. a wide report table); never its text
+        page.add_style_tag(content=sess["css"])
     page.evaluate("document.fonts.ready.then(() => true)")
     page.evaluate("() => window.__fg && window.__fg(0, 0, 0, false, -1, 0, 0)")
     for st in sess.get("setup", []):
