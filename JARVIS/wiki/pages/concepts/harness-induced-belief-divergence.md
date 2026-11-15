@@ -3,11 +3,12 @@ title: Harness-Induced Belief Divergence
 type: concept
 created: 2026-10-16
 last_updated: 2026-10-16
-sources: [2026-11-14-a-contradiction-judge-counted-reported-teammate-errors-as-ha, 2026-10-23-interface-induced-trajectory-censoring, 2026-10-16-measuring-harness-induced-belief-divergence-in-multi-step-ll]
+sources: [2026-11-14-multi-task-self-evolving-harnesses-with-the-agent-as-its-own, 2026-11-14-a-contradiction-judge-counted-reported-teammate-errors-as-ha, 2026-10-23-interface-induced-trajectory-censoring, 2026-10-16-measuring-harness-induced-belief-divergence-in-multi-step-ll]
 tags: [agent-harnesses, belief-state, agentic-evaluation, multi-step-agents]
 status: stub
 last_updated: 2026-11-14
 ---
+<!-- Fourth source: 2026-11-14-multi-task-self-evolving-harnesses-with-the-agent-as-its-own (arXiv:2609.38372v2): harness self-evolution from a 49-line seed reaches Claude Code/Codex parity — confirming that harness topology shapes performance as much as model capability. The same frozen model acting as its own proposer discovers output truncation, history compaction, completion checks, independent review, and visual inspection. This is harness-induced divergence seen from the optimization direction: if harness edits can close a 5pp performance gap to frontier systems, then the harness is a primary performance variable, not scaffolding. Founding source for [[self-evolving-harnesses]]. -->
 
 # Harness-Induced Belief Divergence
 

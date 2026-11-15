@@ -45,3 +45,9 @@ The authors address both problems by (a) comparing harness evolution against tes
 - [[auctus-systems-and-ops]] — Auctus delivery surface #40; any Auctus build deploying harness-evolution pipelines should benchmark against matched-budget test-time scaling baselines before claiming harness-design gains; shared-benchmark evaluation is a deliverable-quality gate failure. Auctus delivery checklist surface #40. Paper #114 in JARVIS multi-agent cluster.
 - [[agentic-evaluation]] — D49; evaluation-protocol validity for harness-evolution claims; the matched-budget baseline requirement and shared-benchmark overfitting critique add a 49th dimension to the evaluation hierarchy.
 - [[eval-safety-gap]] — thirteenth instance of proxy-target divergence: in-distribution benchmark score after shared-benchmark search is the proxy; held-out benchmark performance is the true target. Shared-benchmark overfitting is a new mechanism variant not covered by the prior twelve instances.
+
+## Update: partial response from arXiv:2609.38372 (D142)
+
+[[2026-11-14-multi-task-self-evolving-harnesses-with-the-agent-as-its-own]] (D142, arXiv:2609.38372v2) addresses this paper's shared-benchmark overfitting critique: it uses strict in/out task separation and 5 OOD benchmarks never seen during evolution, and demonstrates OOD generalization. This **partially contradicts** the "limited generalization" claim for the new multi-task framework — though the original critique still holds for prior single-benchmark methods.
+
+D49's first critique (missing matched-budget TTS comparison) is **not addressed** in the D142 abstract. That open question remains: it is unknown whether D142's gains exceed what matched-budget test-time scaling would achieve.

@@ -2,7 +2,7 @@
 source_id: 2026-11-14-multi-task-self-evolving-harnesses-with-the-agent-as-its-own
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-14-multi-task-self-evolving-harnesses-with-the-agent-as-its-own.md
 queued: 2026-11-14 23:05:43
-status: pending
+status: ingested
 ---
 
 # Brief: Self-Evolving Harnesses with Model-Driven Optimization
