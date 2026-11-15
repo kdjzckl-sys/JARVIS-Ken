@@ -59,7 +59,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ALLOWLIST = HERE / "allowlist.json"
-ALLOWLIST_SHA256 = "__PIN__"
+ALLOWLIST_SHA256 = "32de7de6d3d0a3a27d691f5297d9b2e81dbd76fc64d8babd6009c35507918889"
 API_HOST = "https://api.apify.com"
 TERMINAL = {"SUCCEEDED", "FAILED", "TIMED-OUT", "ABORTED"}
 ENTROPY = b"jarvis-apify-token-v1"

@@ -106,11 +106,18 @@ def pins() -> dict[str, list[str]]:
 
 
 def bench() -> dict[str, dict]:
-    """provider:id -> {pass, n, hang, nofab_fail} over the two newest bench runs."""
+    """provider:id -> {pass, n, hang, nofab_fail} over EACH model's own two newest bench runs
+    (a bench of only new candidates must not erase older models' evidence)."""
     out: dict[str, dict] = defaultdict(lambda: {"pass": 0, "n": 0, "hang": False, "nofab_fail": False})
-    for f in sorted(glob.glob(str(ML / "bench" / "*" / "results.json")))[-2:]:
+    runs_seen: dict[str, list] = defaultdict(list)
+    for f in sorted(glob.glob(str(ML / "bench" / "*" / "results.json")), reverse=True):
         for x in (jload(Path(f), {}) or {}).get("results", []):
-            r = out[x.get("ref") or f"{x.get('provider')}:{x.get('model')}"]
+            ref = x.get("ref") or f"{x.get('provider')}:{x.get('model')}"
+            if f not in runs_seen[ref]:
+                if len(runs_seen[ref]) >= 2:
+                    continue
+                runs_seen[ref].append(f)
+            r = out[ref]
             if x.get("kind") == "hang":
                 r["hang"] = True
             if x.get("graded") == "deterministic":

@@ -51,7 +51,7 @@ addEventListener('load',()=>{document.fonts.ready.then(()=>{
           const r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+1);
           const rs=r.getClientRects(); if(!rs.length) continue;
           const b=rs[0], sp=/\s/.test(n.data[i]); if(sp&&b.width===0) continue;
-          if(run&&Math.abs(b.top-run.top)>b.height*0.5) flush();
+          if(run&&Math.abs((b.top-P.top)-run.top)>b.height*0.5) flush();
           if(!run){ if(sp) continue;
             run={page:pi,text:'',x:b.left-P.left,top:b.top-P.top,h:b.height,
               fam:cs.fontFamily.split(',')[0].replace(/['"]/g,'').trim(),wt:+cs.fontWeight,st:cs.fontStyle,
@@ -98,8 +98,11 @@ def main():
         ground = os.path.join(tmp, "ground.pdf")
         S.chrome("--no-pdf-header-footer", f"--print-to-pdf={ground}", S.file_url(ground_html))
         doc = pymupdf.open(ground)
-        if doc[0].get_text().strip():
-            problems.append("design layer still carries text")
+        # the only text allowed in the design layer is the lockup's own "Trendsetters" script (a logo, not copy)
+        for i, pg in enumerate(doc, 1):
+            left = pg.get_text().replace("Trendsetters", "").strip()
+            if left:
+                problems.append(f"p{i}: design layer still carries text {left[:40]!r}")
         metrics = {}
         for r in runs:
             key = (r["fam"], r["wt"], r["st"])
@@ -128,7 +131,7 @@ def main():
         out = pymupdf.open(OUT)
         ref = pymupdf.open(os.path.join(HERE, f"{B.STEM}-Run-of-Show.pdf"))
         fonts = {f[3] for pg in out for f in pg.get_fonts()}
-        subset = [f for f in fonts if re.match(r"^[A-Z]{6}\+", f)]
+        subset = [f for f in fonts if re.match(r"^[A-Z]{6}\+", f) and "Kaushan" not in f]  # Kaushan = the logo
         if subset:
             problems.append(f"subset fonts: {subset}")
         print(f"  fonts: {sorted(fonts)}")
@@ -136,15 +139,30 @@ def main():
         hits = sorted({h.lower() for h in B.FOOD.findall(text)})
         if hits:
             problems.append(f"food words: {hits}")
-        import numpy as np
+        # line-by-line placement vs Chrome's print. Kerning is not applied to the live text, so long lines of big
+        # type run a hair wider; anything past 3pt of start drift or 2.5% of width is a real misplacement.
+        def lines(pg):
+            got = {}
+            for blk in pg.get_text("dict")["blocks"]:
+                for ln in blk.get("lines", []):
+                    key = re.sub(r"\s+", "", "".join(s["text"] for s in ln["spans"]))
+                    if key and key != "Trendsetters":
+                        got.setdefault(key, ln["bbox"])
+            return got
         for i, (a, b) in enumerate(zip(out, ref), 1):
-            pa, pb = a.get_pixmap(dpi=36), b.get_pixmap(dpi=36)
-            A = np.frombuffer(pa.samples, np.uint8).reshape(pa.height, pa.width, pa.n)[..., :3].astype(int)
-            Bm = np.frombuffer(pb.samples, np.uint8).reshape(pb.height, pb.width, pb.n)[..., :3].astype(int)
-            diff = np.abs(A - Bm).mean()
-            print(f"  p{i}: mean pixel diff vs Chrome print {diff:.2f}")
-            if diff > 3.0:
-                problems.append(f"p{i}: drifts from the Chrome render ({diff:.2f})")
+            mine, theirs = lines(a), lines(b)
+            worst = 0.0
+            for key, bb in theirs.items():
+                if key not in mine:
+                    problems.append(f"p{i}: line missing from the editable PDF: {key[:30]!r}")
+                    continue
+                m = mine[key]
+                dx, dy = abs(m[0] - bb[0]), abs(m[1] - bb[1])
+                dw = abs((m[2] - m[0]) - (bb[2] - bb[0])) / max(bb[2] - bb[0], 1)
+                worst = max(worst, dw)
+                if dx > 3 or dy > 3 or dw > 0.025:
+                    problems.append(f"p{i}: {key[:24]!r} off by x{dx:.1f} y{dy:.1f}pt width {dw:.1%}")
+            print(f"  p{i}: {len(theirs)} lines placed, worst width drift {worst:.1%}")
         if out.page_count != ref.page_count:
             problems.append(f"{out.page_count} pages vs {ref.page_count}")
         out.close(); ref.close()
