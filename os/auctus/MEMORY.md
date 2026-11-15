@@ -424,7 +424,12 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
     - Several are passive minority stakes, and about a third of the problem lines are niche-hypothesis only.
     - 28 phones are Form ADV principal-office lines.
   - market_tier was normalized via phones.market_tier(hq_state): 20 primary, 9 secondary. Both CSV copies are byte-identical.
-  - NEXT, held for memory pressure, waiting on Kenneth's go: bosch emails/cold channels, then dyno verification, then the RIA vendor security sheet draft for ultron.
+  - Kenneth said "go and pull up the reels" (11-15).
+  - bosch on the 29: 5 verified emails (Douglas C. Lane, Wealth Alliance, Joel Isaacson, LVW; Maridea HELD because its source only showed in search excerpts), 1 pattern-matched, 3 verified LinkedIn, 0 referral. 21 are phone-only and route nowhere.
+  - Sidecar keys = dealIdFromTitle(company); TORQUE checked all 29 match the cockpit id scheme.
+  - DM flags for bmw to fix: Composition (CEO is Bruce Milam), Citrin (listed contact is the CCO), Coastal Bridge DM unconfirmed, SEIA second DM, BakerAvenue domain/title, Parallel name.
+  - dyno was launched for verification and routing records ONLY: no channel dispatch, no drafts.
+  - Still open: the RIA vendor security sheet (draft for ultron).
   - The RIA-heavy list makes the vendor security sheet (Reg S-P) a gate before calls.
 - 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
   - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.
