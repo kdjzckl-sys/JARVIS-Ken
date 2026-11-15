@@ -486,3 +486,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-14 15:17 | preclose read: NVDA succession vacuum + 10Y 5.10-5.15% + hot PPI + Dec hike 100% — Monday binary is NVDA Nov 17 AC | slug: markets-preclose-2
 
 - 2026-11-14 16:32 | close read: Nasdaq -0.91%/NVDA -2% rates-led tech drawdown, 10Y 5.15% +5bps, BTC -5.7%, LLY/BLK hold on value rotation | slug: markets-close
+
+- 2026-11-15 14:31 | preclose read: NVDA succession vacuum + 10Y 5.15% bear-steepen + Dec9 hike 100% (ZQ futures) — Mon binary is NVDA Nov17 AH, Brent $95.84 Nov-CPI reloading | slug: markets-preclose
