@@ -429,7 +429,14 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Sidecar keys = dealIdFromTitle(company); TORQUE checked all 29 match the cockpit id scheme.
   - DM flags for bmw to fix: Composition (CEO is Bruce Milam), Citrin (listed contact is the CCO), Coastal Bridge DM unconfirmed, SEIA second DM, BakerAvenue domain/title, Parallel name.
   - dyno was launched for verification and routing records ONLY: no channel dispatch, no drafts.
-  - Still open: the RIA vendor security sheet (draft for ultron).
+  - dyno result: 7 of 29 cleared a cold channel.
+    - cruise (email) 4: Douglas C. Lane, Wealth Alliance, Joel Isaacson, LVW.
+    - apex (LinkedIn) 3: Snowden, Johnson Brunetti, Mission.
+    - 22 blocked: 15 no cold channel, 6 DM unverified, 1 held (Maridea).
+    - Record: os/auctus/2026-11-15-pe-vc-niches/dyno-routing-2026-11-15.json. Nothing dispatched or drafted.
+    - Rerun dyno after the next board load so outbound.json picks them up.
+    - The sidecar vs CSV phones differ for Apella, RSW and Tectonic.
+  - Still open: the RIA vendor security sheet (draft for ultron); drafts for the 7 (await Kenneth); bmw DM fixes; a bosch second pass on 15.
   - The RIA-heavy list makes the vendor security sheet (Reg S-P) a gate before calls.
 - 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
   - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.

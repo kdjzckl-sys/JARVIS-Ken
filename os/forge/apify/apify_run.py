@@ -105,6 +105,10 @@ class ApiError(Exception):
     """Apify, network or extractor failure -> exit 5."""
 
 
+class Isolation(ApiError):
+    """The extractor child was not isolated -> exit 6 (drift). Stops the whole extract."""
+
+
 # ---------------------------------------------------------------- state dir ---
 
 def state_dir() -> Path:
@@ -483,6 +487,68 @@ def _lock() -> _Lock:
     return _Lock(state_dir() / "ledger.lock")
 
 
+def _live_path(rid: str) -> Path:
+    return state_dir() / "live" / rid
+
+
+def live_hold(rid: str):
+    """Take an OS byte-range lock that says 'the owner of this reservation is alive'. Windows releases
+    it when the process dies (TerminateProcess included), so reconcile never needs a wall clock for it.
+    Returns a handle to pass to live_release, or None where the primitive is unavailable."""
+    if sys.platform != "win32":
+        return None
+    import msvcrt
+    p = _live_path(rid)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(p, os.O_CREAT | os.O_RDWR)
+    try:
+        os.write(fd, b"1")
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+    except OSError:
+        os.close(fd)
+        return None
+    return fd
+
+
+def live_release(rid: str, fd) -> None:
+    if fd is None:
+        return
+    import msvcrt
+    try:
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+    except OSError:
+        pass
+    os.close(fd)
+    try:
+        _live_path(rid).unlink()
+    except OSError:
+        pass
+
+
+def owner_alive(rid: str) -> bool | None:
+    """True: the owner holds its live lock. False: the live file exists but nobody holds it (owner died).
+    None: no live file (or no primitive): the caller falls back to the clock."""
+    p = _live_path(rid)
+    if sys.platform != "win32" or not p.exists():
+        return None
+    import msvcrt
+    try:
+        fd = os.open(p, os.O_RDWR)
+    except OSError:
+        return None
+    try:
+        msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+    except OSError:
+        os.close(fd)
+        return True
+    os.lseek(fd, 0, os.SEEK_SET)
+    msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+    os.close(fd)
+    return False
+
+
 def reserve(cfg: dict, alias: str, remote_spent: float | None) -> tuple[str, str]:
     a = cfg["actors"][alias]
     cap = float(cfg["monthly_cap_usd"])
@@ -617,6 +683,9 @@ def _scrub(obj):
 _EMAIL = re.compile(r"[A-Za-z0-9._%+'-]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}")
 _PHONE = re.compile(r"[0-9+()\-. x]{4,32}")
 _URL_CHARS = re.compile(r"[A-Za-z0-9\-._~:/?#\[\]!$&'()*+,;=%]+")  # RFC 3986 minus '@'; no space, <>"{}|\^`
+_FORMULA_LEAD = "=+-@"                                   # OWASP CSV-injection prefixes (\t \r refused elsewhere)
+_NAME_CHARS = re.compile(r"[\w .,'&()+-]+")              # companies, people, titles: no / \ | ; : = $ % ` " !
+_PHRASE_CHARS = re.compile(r"[\w .,'&()+$%/-]+")         # deal phrases may carry "$45M" or "add-on/platform"
 
 
 def _proj_one(kind: str, v, cfg: dict):
@@ -639,7 +708,8 @@ def _proj_one(kind: str, v, cfg: dict):
     if kind == "text":
         if not isinstance(v, str):
             return None
-        return re.sub(r"\s+", " ", _clean_str(v)).strip()[:200] or None
+        v = re.sub(r"\s+", " ", _clean_str(v)).strip()[:200]
+        return None if not v or v[0] in _FORMULA_LEAD else v  # CSV/formula injection (ultron gate 3 P3-I)
     if kind == "num":
         return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
     if kind == "bool":
@@ -691,6 +761,7 @@ def do_run(cfg: dict, alias: str, caller: dict, slug: str,
     if bad:
         raise Refused("Apify-side fence missing: " + "; ".join(bad))
     rid, month = reserve(cfg, alias, remote_spent)
+    live = live_hold(rid)  # released only after settle; the OS drops it if this process is killed
     manifest = {
         "actor": alias, "actor_id": a["id"], "actor_name": a["name"], "build": a["build"],
         "build_id": a["build_id"], "slug": slug,
@@ -769,6 +840,7 @@ def do_run(cfg: dict, alias: str, caller: dict, slug: str,
             manifest["settle"] = f"${usd:.4f}"
         except CapHit:
             manifest["settle"] = "pending: ledger lock busy; `reconcile` closes it"
+        live_release(rid, live)
         manifest["finished_utc"] = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
         _write(out / "manifest.json", (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode())
 
@@ -829,19 +901,41 @@ def _cleanup(token: str, run: dict, run_id: str) -> dict:
 
 # --------------------------------------------------------------- reconcile ---
 
+LIVE_GRACE_S = 120      # a fresh reservation may not have taken its live lock yet
+CLOCK_FALLBACK_S = 900  # no live file at all: wait this long past the wall clock (ultron gate 3 P3-G)
+
+
 def orphans(cfg: dict, now: float | None = None) -> list[dict]:
-    """Unsettled reservations whose wall clock has passed: the process died before settling."""
+    """Unsettled reservations whose owner is dead. The owner's OS-released live lock decides; only a
+    reservation with no live file falls back to the clock, with a wide margin."""
     now = now or time.time()
     reserves, starts, settles = read_ledger()
     out = []
     for rid, r in reserves.items():
         if rid in settles:
             continue
-        wall = float(r.get("wall_secs") or 3600) + 60
-        if now - float(r.get("ts") or 0) > wall:
+        age = now - float(r.get("ts") or 0)
+        alive = owner_alive(rid)
+        if alive is True:
+            continue
+        if alive is False:
+            dead = age > LIVE_GRACE_S
+        else:
+            dead = age > float(r.get("wall_secs") or 3600) + CLOCK_FALLBACK_S
+        if dead:
             out.append({"rid": rid, "month": r.get("month") or _month(), "actor": r.get("actor"),
                         "usd": float(r["usd"]), "run": (starts.get(rid) or {}).get("run")})
     return out
+
+
+def _settle_if_open(rid: str, month: str, usd: float, run_id: str | None, why: str) -> bool:
+    """Settle under the lock, re-checking first, so a live owner's settle is never duplicated."""
+    with _lock():
+        if rid in read_ledger()[2]:
+            return False
+        _append({"kind": "settle", "rid": rid, "month": month, "usd": round(usd, 4),
+                 "run": run_id, "why": why, "ts": time.time()})
+        return True
 
 
 def do_reconcile(cfg: dict, now: float | None = None) -> tuple[int, list[str]]:
@@ -855,22 +949,27 @@ def do_reconcile(cfg: dict, now: float | None = None) -> tuple[int, list[str]]:
     for o in found:
         a = cfg["actors"].get(o["actor"] or "")
         if not o["run"]:
-            settle(o["rid"], o["month"], o["usd"], None, why="reconcile: no run id; kept at cap")
-            lines.append(f"settled {o['rid']} at cap ${o['usd']:.2f} (no run id was ever ledgered)")
+            if _settle_if_open(o["rid"], o["month"], o["usd"], None, "reconcile: no run id; kept at cap"):
+                lines.append(f"settled {o['rid']} at cap ${o['usd']:.2f} (no run id was ever ledgered)")
             continue
-        usd = o["usd"]
+        usd = o["usd"]  # the cap, unless the run is finished and reported what it cost
         try:
             run = api_json("GET", f"/v2/actor-runs/{o['run']}", token)
             if run.get("status") not in TERMINAL:
                 _abort(token, o["run"])
-            if a is not None and run.get("usageTotalUsd") is not None:
+            elif a is not None and run.get("usageTotalUsd") is not None:
                 usd = run_cost(a, run)
+            if o["rid"] in read_ledger()[2]:
+                lines.append(f"skipped {o['rid']}: its owner settled while reconcile worked")
+                continue
             clean = _cleanup(token, run, o["run"])
         except ApiError as e:
             clean = {"error": str(e)}
             code = EXIT_API
-        settle(o["rid"], o["month"], usd, o["run"], why="reconcile")
-        lines.append(f"settled {o['rid']} run {o['run']} at ${usd:.4f}; remote {clean}")
+        if _settle_if_open(o["rid"], o["month"], usd, o["run"], "reconcile"):
+            lines.append(f"settled {o['rid']} run {o['run']} at ${usd:.4f}; remote {clean}")
+        else:
+            lines.append(f"skipped {o['rid']}: its owner settled while reconcile worked")
     return code, lines
 
 
@@ -914,9 +1013,12 @@ def _init_problem(ev: dict) -> str | None:
         return "it loaded a plugin that is not built in"
     if ev.get("permissionMode") != "dontAsk":
         return "its permission mode was not dontAsk"
-    if ev.get("model") not in (None, EXTRACT_MODEL):
+    if ev.get("model") != EXTRACT_MODEL:
         return "it ran a model other than the pin"
     return None
+
+
+_TEXT_BLOCKS = ("text", "thinking", "redacted_thinking")
 
 
 def _drain_child(proc, prompt: str) -> str:
@@ -953,16 +1055,16 @@ def _drain_child(proc, prompt: str) -> str:
             if init is None:
                 why = _init_problem(ev) if is_init else "its first event was not its init"
                 if why:
-                    raise ApiError(f"extractor child was not isolated ({why}); refused")
+                    raise Isolation(f"extractor child was not isolated ({why}); refused")
                 init = ev
             elif is_init:
-                raise ApiError("extractor child started a second session; refused")
+                raise Isolation("extractor child started a second session; refused")
             elif ev.get("type") not in _CHILD_EVENTS:
-                raise ApiError("extractor child emitted an unexpected event; refused")
+                raise Isolation("extractor child emitted an unexpected event; refused")
             elif ev.get("type") == "assistant" and any(
-                    isinstance(b, dict) and b.get("type") == "tool_use"
+                    not isinstance(b, dict) or b.get("type") not in _TEXT_BLOCKS
                     for b in ((ev.get("message") or {}).get("content") or [])):
-                raise ApiError("extractor child tried to use a tool; refused")
+                raise Isolation("extractor child emitted a non-text block (a tool call of some kind); refused")
             elif ev.get("type") == "result":
                 j = ev
         proc.wait()
@@ -974,18 +1076,27 @@ def _drain_child(proc, prompt: str) -> str:
     if proc.returncode != 0 or j is None or j.get("is_error"):
         raise ApiError("extractor child failed")
     if j.get("num_turns") != 1:
-        raise ApiError("extractor child took more than one turn; refused (it must have no tools)")
+        raise Isolation("extractor child took more than one turn; refused (it must have no tools)")
     return str(j.get("result") or "")
+
+
+def _claude_exe() -> str:
+    """The native claude.exe from PATH, never from the caller's current directory (CWE-427): Windows
+    `which` searches the cwd first unless NoDefaultCurrentDirectoryInExePath is set (ultron gate 3 P3-H)."""
+    os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
+    exe = shutil.which("claude")
+    if not exe:
+        raise ApiError("extractor unavailable: the claude CLI is not on PATH")
+    p = Path(exe).resolve()
+    if p.suffix.lower() != ".exe" or p.parent == Path.cwd().resolve():
+        raise Isolation("extractor unavailable: claude is not the native executable on PATH; refused")
+    return str(p)
 
 
 def run_child(system: str, prompt: str) -> str:
     """One headless Claude turn: no tools, no MCP, safe mode, dontAsk, empty cwd, minimal env.
     The init event re-attests the isolation on every call."""
-    exe = shutil.which("claude")
-    if not exe:
-        raise ApiError("extractor unavailable: the claude CLI is not on PATH")
-    if Path(exe).suffix.lower() != ".exe":
-        raise ApiError("extractor unavailable: the claude on PATH is not the native executable")
+    exe = _claude_exe()
     env = {k: os.environ[k] for k in _CHILD_ENV_KEEP if k in os.environ}
     with tempfile.TemporaryDirectory(prefix="apify-extract-") as d:
         mcp = Path(d) / "mcp.json"
@@ -1015,12 +1126,19 @@ def _norm_ws(s: str) -> str:
     return re.sub(r"\s+", " ", s)
 
 
-def _fact_ok(s, page: str) -> str | None:
-    """A string the extractor returned survives only if it is short, plain, and verbatim in the page."""
+def _fact_ok(s, page: str, shape: str = "name") -> str | None:
+    """A string the extractor returned survives only if it is short, plain, shaped like its slot
+    (no formula lead, no shell or URL punctuation in a name), and verbatim in the page."""
     if not isinstance(s, str):
         return None
     s = s.strip()
     if not s or len(s) > FACT_MAX or any(c in s for c in "\n\r<>{}") or not s.isprintable():
+        return None
+    if s[0] in _FORMULA_LEAD:
+        return None
+    if not (_NAME_CHARS if shape == "name" else _PHRASE_CHARS).fullmatch(s):
+        return None
+    if shape == "name" and len(s.split()) > 10:
         return None
     return s if _norm_ws(s) in _norm_ws(page) else None
 
@@ -1058,7 +1176,7 @@ def verify_facts(reply: str, pages: dict[int, str]) -> tuple[list[dict], int]:
             else:
                 dropped += 1
         for dl in (it.get("deals") or [])[:10] if isinstance(it.get("deals"), list) else []:
-            what = _fact_ok(dl.get("what"), page) if isinstance(dl, dict) else None
+            what = _fact_ok(dl.get("what"), page, shape="phrase") if isinstance(dl, dict) else None
             date = dl.get("date") if isinstance(dl, dict) else None
             date = date if isinstance(date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else None
             if what:
@@ -1101,6 +1219,8 @@ def do_extract(cfg: dict, slug: str) -> tuple[int, dict]:
             parts.append(f"<<<PAGE {nonce} item={n}>>>\n{text.replace(nonce, '')}\n<<<END {nonce}>>>\n\n")
         try:
             got, d = verify_facts(RUN_CHILD(EXTRACT_SYSTEM, "".join(parts)), batch)
+        except Isolation:
+            raise  # drift: no further child gets page text (ultron gate 3 P3-H)
         except ApiError:
             failed += 1
             continue
@@ -1265,6 +1385,9 @@ def main(argv=None) -> int:
     except NotConfigured as e:
         print(f"NOT CONFIGURED: {e}", file=sys.stderr)
         return EXIT_NOCONF
+    except Isolation as e:
+        print(f"DRIFT: {e}", file=sys.stderr)
+        return EXIT_DRIFT
     except ApiError as e:
         print(f"APIFY: {e}", file=sys.stderr)
         return EXIT_API
