@@ -116,7 +116,21 @@
       "candidate_patterns": [],
       "blocked_on": [
         "GROQ_API_KEY is known-compromised and UNROTATED (project_autocommit_stop_hook: scrubbed from git history, never rotated). It was removed as an intent fallback on 2026-08-23 (Ultron P1-4). It stays out of every ranking until it is rotated - a fast model on a burned key is not a route, it is an incident."
-      ]
+      ],
+      "unblock_when": "2026-11-15: Kenneth is rotating the key. Unblock = old key revoked in console.groq.com AND the new key in %LOCALAPPDATA%\\hermes\\.env AND the old line gone from jarvis-voice/.env. Then set lane third_party_fleet, max_candidates 11, candidate_patterns from the live listing, and probe. Do not unblock on the new key alone: the old one still works for whoever has it until it is revoked."
+    },
+    "openrouter": {
+      "lane": "staged",
+      "operator": "OpenRouter Inc. (a router: each request is served by a downstream host it picks)",
+      "jurisdiction": "US router; downstream hosts vary per model",
+      "cost": "free models (ids ending :free) are rate-limited; paid ids are per-token. Some free endpoints log or train on prompts and only serve accounts that opt in under openrouter.ai/settings/privacy.",
+      "list_key_env": "OPENROUTER_API_KEY",
+      "max_candidates": 15,
+      "candidate_patterns": [":free$"],
+      "blocked_on": [
+        "Ultron audit of a new egress destination (CLAUDE.md sec 6), and specifically: a router means the downstream processor is chosen per request, so jurisdiction and retention are per model, not per provider. models.py ranks only lane third_party_fleet, so staged ids are probed and cataloged but never become tier alternates until this lane is promoted."
+      ],
+      "added": "2026-11-15, Kenneth opened the account in-session"
     },
     "anthropic": {
       "lane": "class_a",

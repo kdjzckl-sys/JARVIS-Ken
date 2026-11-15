@@ -108,9 +108,12 @@ def pins() -> dict[str, list[str]]:
 def bench() -> dict[str, dict]:
     """provider:id -> {pass, n, hang, nofab_fail} over EACH model's own two newest bench runs
     (a bench of only new candidates must not erase older models' evidence)."""
-    out: dict[str, dict] = defaultdict(lambda: {"pass": 0, "n": 0, "hang": False, "nofab_fail": False})
+    out: dict[str, dict] = defaultdict(lambda: {"pass": 0, "n": 0, "calls": 0, "errors": 0,
+                                                "hang": False, "nofab_fail": False})
     runs_seen: dict[str, list] = defaultdict(list)
-    for f in sorted(glob.glob(str(ML / "bench" / "*" / "results.json")), reverse=True):
+    files = glob.glob(str(ML / "bench" / "*" / "results.json"))
+    files += glob.glob(str(ML / "bench" / "*" / "results.partial.json"))  # reaper-killed runs, recovered from the log
+    for f in sorted(files, reverse=True):
         for x in (jload(Path(f), {}) or {}).get("results", []):
             ref = x.get("ref") or f"{x.get('provider')}:{x.get('model')}"
             if f not in runs_seen[ref]:
@@ -118,6 +121,9 @@ def bench() -> dict[str, dict]:
                     continue
                 runs_seen[ref].append(f)
             r = out[ref]
+            r["calls"] += 1
+            if not x.get("ok", True):
+                r["errors"] += 1
             if x.get("kind") == "hang":
                 r["hang"] = True
             if x.get("graded") == "deterministic":
@@ -186,7 +192,9 @@ def build() -> dict:
                 "open_weight": is_open(mid), "state": state,
                 "ms": c.get("ms") if c else None,
                 "bench": ({"det_pass": b["pass"], "det_n": b["n"], "hang": b["hang"],
-                           "nofab_fail": b["nofab_fail"]} if b else None),
+                           "nofab_fail": b["nofab_fail"],
+                           "reliability": round(1 - b["errors"] / b["calls"], 3) if b["calls"] else None}
+                          if b else None),
                 "tags": tags_for(mid, pats), "pinned_in": where.get(mid, []),
                 "used": bool(where.get(mid)),
             })
@@ -230,14 +238,18 @@ def rank(models: list[dict], tier: str, limit: int) -> list[dict]:
             continue  # modellab hard gate: a hang bars a model from every seat
         if b.get("nofab_fail") and tier in ("think", "produce"):
             continue  # modellab hard gate: fabricated on research.nofab
-        rate = (b["det_pass"] / b["det_n"]) if b.get("det_n") else None
-        out.append((-(rate if rate is not None else 0.5), m["ms"] or 99999, m))
+        rate = (b["det_pass"] / b["det_n"]) if b.get("det_n") else 0.5   # unbenched = neutral
+        rel = b.get("reliability")
+        score = rate * (rel if rel is not None else 1.0)  # a model that errors half its calls is half as useful
+        out.append((-score, m["ms"] or 99999, m))
     out.sort(key=lambda r: (r[0], r[1]))
     res = []
     for neg, ms, m in out[:limit]:
         b = m.get("bench") or {}
         res.append({"ref": f"{m['provider']}:{m['id']}", "open_weight": m["open_weight"],
-                    "bench": f"{b['det_pass']}/{b['det_n']}" if b.get("det_n") else "unbenched",
+                    "bench": (f"{b['det_pass']}/{b['det_n']}"
+                              + (f" rel {round(b['reliability'] * 100)}%" if b.get("reliability") is not None else "")
+                              if b.get("det_n") else "unbenched"),
                     "ms": m["ms"], "used": m["used"]})
     return res
 

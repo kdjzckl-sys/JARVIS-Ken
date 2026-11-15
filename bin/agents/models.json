@@ -1,7 +1,7 @@
 {
   "_generated": "bin/agents/models.py -- do not hand-edit; refresh evidence with node bin/modellab/probe.mjs",
   "evidence": {
-    "probed_at": "2026-11-15T21:02:06.442Z",
+    "probed_at": "2026-11-15T21:27:29.476Z",
     "scout_date": "2026-11-12"
   },
   "models": [
@@ -164,7 +164,8 @@
         "det_pass": 20,
         "det_n": 20,
         "hang": false,
-        "nofab_fail": false
+        "nofab_fail": false,
+        "reliability": 1.0
       },
       "tags": [
         "fast",
@@ -230,9 +231,15 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": false,
-      "state": "http",
-      "ms": 15002,
-      "bench": null,
+      "state": "ok",
+      "ms": 500,
+      "bench": {
+        "det_pass": 15,
+        "det_n": 15,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 1.0
+      },
       "tags": [
         "fast",
         "vision"
@@ -319,12 +326,13 @@
       "jurisdiction": "US",
       "open_weight": false,
       "state": "ok",
-      "ms": 804,
+      "ms": 13476,
       "bench": {
         "det_pass": 19,
         "det_n": 19,
         "hang": false,
-        "nofab_fail": false
+        "nofab_fail": false,
+        "reliability": 0.95
       },
       "tags": [
         "produce",
@@ -342,12 +350,13 @@
       "jurisdiction": "US",
       "open_weight": false,
       "state": "ok",
-      "ms": 520,
+      "ms": 439,
       "bench": {
         "det_pass": 12,
         "det_n": 20,
         "hang": false,
-        "nofab_fail": false
+        "nofab_fail": false,
+        "reliability": 1.0
       },
       "tags": [
         "fast",
@@ -402,8 +411,14 @@
       "jurisdiction": "US",
       "open_weight": false,
       "state": "ok",
-      "ms": 1051,
-      "bench": null,
+      "ms": 30335,
+      "bench": {
+        "det_pass": 10,
+        "det_n": 10,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.833
+      },
       "tags": [
         "produce",
         "fast",
@@ -419,8 +434,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": false,
-      "state": "http",
-      "ms": 534,
+      "state": "hang",
+      "ms": 45263,
       "bench": null,
       "tags": [
         "produce",
@@ -552,7 +567,7 @@
       "jurisdiction": "US",
       "open_weight": false,
       "state": "http",
-      "ms": 971,
+      "ms": 2883,
       "bench": null,
       "tags": [
         "produce",
@@ -569,8 +584,14 @@
       "jurisdiction": "US",
       "open_weight": false,
       "state": "ok",
-      "ms": 382,
-      "bench": null,
+      "ms": 821,
+      "bench": {
+        "det_pass": 11,
+        "det_n": 12,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 1.0
+      },
       "tags": [
         "fast",
         "vision"
@@ -653,7 +674,7 @@
       "jurisdiction": "US",
       "open_weight": false,
       "state": "rate_limited",
-      "ms": 86,
+      "ms": 81,
       "bench": null,
       "tags": [
         "think",
@@ -701,9 +722,15 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
-      "bench": null,
+      "state": "http",
+      "ms": 252,
+      "bench": {
+        "det_pass": 0,
+        "det_n": 5,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.385
+      },
       "tags": [
         "produce",
         "vision"
@@ -718,9 +745,15 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
-      "bench": null,
+      "state": "ok",
+      "ms": 11659,
+      "bench": {
+        "det_pass": 9,
+        "det_n": 14,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.56
+      },
       "tags": [
         "produce",
         "vision"
@@ -837,7 +870,13 @@
       "open_weight": true,
       "state": "blocked",
       "ms": null,
-      "bench": null,
+      "bench": {
+        "det_pass": 6,
+        "det_n": 6,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.462
+      },
       "tags": [
         "think"
       ],
@@ -853,7 +892,13 @@
       "open_weight": true,
       "state": "blocked",
       "ms": null,
-      "bench": null,
+      "bench": {
+        "det_pass": 6,
+        "det_n": 6,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.462
+      },
       "tags": [
         "fast"
       ],
@@ -869,7 +914,13 @@
       "open_weight": true,
       "state": "blocked",
       "ms": null,
-      "bench": null,
+      "bench": {
+        "det_pass": 6,
+        "det_n": 6,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.462
+      },
       "tags": [],
       "pinned_in": [],
       "used": false
@@ -898,8 +949,14 @@
       "jurisdiction": "EU",
       "open_weight": false,
       "state": "ok",
-      "ms": 960,
-      "bench": null,
+      "ms": 393,
+      "bench": {
+        "det_pass": 10,
+        "det_n": 14,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.933
+      },
       "tags": [
         "build"
       ],
@@ -942,8 +999,14 @@
       "jurisdiction": "EU",
       "open_weight": false,
       "state": "rate_limited",
-      "ms": 213,
-      "bench": null,
+      "ms": 175,
+      "bench": {
+        "det_pass": 8,
+        "det_n": 8,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.5
+      },
       "tags": [
         "think"
       ],
@@ -962,9 +1025,15 @@
       "class_ceiling": "B",
       "jurisdiction": "EU",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
-      "bench": null,
+      "state": "rate_limited",
+      "ms": 173,
+      "bench": {
+        "det_pass": 5,
+        "det_n": 5,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.385
+      },
       "tags": [
         "think"
       ],
@@ -996,12 +1065,13 @@
       "jurisdiction": "EU",
       "open_weight": true,
       "state": "ok",
-      "ms": 381,
+      "ms": 309,
       "bench": {
-        "det_pass": 0,
-        "det_n": 10,
+        "det_pass": 3,
+        "det_n": 13,
         "hang": false,
-        "nofab_fail": false
+        "nofab_fail": false,
+        "reliability": 1.0
       },
       "tags": [
         "produce",
@@ -1033,9 +1103,15 @@
       "class_ceiling": "B",
       "jurisdiction": "EU",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
-      "bench": null,
+      "state": "ok",
+      "ms": 331,
+      "bench": {
+        "det_pass": 4,
+        "det_n": 9,
+        "hang": false,
+        "nofab_fail": true,
+        "reliability": 0.75
+      },
       "tags": [
         "fast"
       ],
@@ -1065,9 +1141,15 @@
       "class_ceiling": "B",
       "jurisdiction": "EU",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
-      "bench": null,
+      "state": "ok",
+      "ms": 848,
+      "bench": {
+        "det_pass": 15,
+        "det_n": 17,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.68
+      },
       "tags": [
         "fast"
       ],
@@ -1183,8 +1265,14 @@
       "jurisdiction": "EU",
       "open_weight": false,
       "state": "rate_limited",
-      "ms": 310,
-      "bench": null,
+      "ms": 228,
+      "bench": {
+        "det_pass": 8,
+        "det_n": 8,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.5
+      },
       "tags": [
         "produce"
       ],
@@ -1249,8 +1337,14 @@
       "jurisdiction": "EU",
       "open_weight": false,
       "state": "rate_limited",
-      "ms": 267,
-      "bench": null,
+      "ms": 193,
+      "bench": {
+        "det_pass": 8,
+        "det_n": 8,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.5
+      },
       "tags": [
         "produce"
       ],
@@ -1282,8 +1376,8 @@
       "class_ceiling": "B",
       "jurisdiction": "EU",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "rate_limited",
+      "ms": 181,
       "bench": null,
       "tags": [
         "fast"
@@ -1299,8 +1393,14 @@
       "jurisdiction": "EU",
       "open_weight": true,
       "state": "rate_limited",
-      "ms": 198,
-      "bench": null,
+      "ms": 283,
+      "bench": {
+        "det_pass": 8,
+        "det_n": 8,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.5
+      },
       "tags": [
         "fast"
       ],
@@ -1538,8 +1638,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 101,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -1568,8 +1668,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 110,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -1626,8 +1726,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 122,
       "bench": null,
       "tags": [
         "think",
@@ -1644,7 +1744,7 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "hang",
-      "ms": 45015,
+      "ms": 45058,
       "bench": null,
       "tags": [
         "think",
@@ -1678,8 +1778,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 105,
       "bench": null,
       "tags": [
         "produce"
@@ -1724,8 +1824,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 105,
       "bench": null,
       "tags": [
         "produce"
@@ -1740,8 +1840,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 130,
       "bench": null,
       "tags": [
         "produce"
@@ -1757,7 +1857,7 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "hang",
-      "ms": 45013,
+      "ms": 45015,
       "bench": null,
       "tags": [
         "produce",
@@ -1805,8 +1905,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 98,
       "bench": null,
       "tags": [
         "fast"
@@ -1821,8 +1921,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 100,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -1835,8 +1935,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 101,
       "bench": null,
       "tags": [
         "fast"
@@ -1851,8 +1951,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 100,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -1879,9 +1979,15 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
-      "bench": null,
+      "state": "ok",
+      "ms": 18701,
+      "bench": {
+        "det_pass": 9,
+        "det_n": 10,
+        "hang": true,
+        "nofab_fail": false,
+        "reliability": 0.833
+      },
       "tags": [],
       "pinned_in": [],
       "used": false
@@ -1907,8 +2013,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 116,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -1922,8 +2028,14 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "ok",
-      "ms": 1706,
-      "bench": null,
+      "ms": 2155,
+      "bench": {
+        "det_pass": 7,
+        "det_n": 7,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.538
+      },
       "tags": [
         "think",
         "produce",
@@ -1955,8 +2067,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 108,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -1969,8 +2081,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 111,
       "bench": null,
       "tags": [
         "think",
@@ -1986,8 +2098,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 106,
       "bench": null,
       "tags": [
         "think",
@@ -2004,12 +2116,13 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "ok",
-      "ms": 6484,
+      "ms": 21875,
       "bench": {
         "det_pass": 20,
         "det_n": 20,
         "hang": false,
-        "nofab_fail": false
+        "nofab_fail": false,
+        "reliability": 1.0
       },
       "tags": [
         "think",
@@ -2026,8 +2139,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 112,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -2041,7 +2154,7 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "gone",
-      "ms": 154,
+      "ms": 121,
       "bench": null,
       "tags": [
         "think",
@@ -2058,8 +2171,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 101,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -2086,8 +2199,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 124,
       "bench": null,
       "tags": [
         "produce"
@@ -2102,8 +2215,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 111,
       "bench": null,
       "tags": [
         "produce"
@@ -2119,7 +2232,7 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "gone",
-      "ms": 136,
+      "ms": 112,
       "bench": null,
       "tags": [
         "think",
@@ -2135,8 +2248,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 98,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -2149,8 +2262,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 106,
       "bench": null,
       "tags": [
         "fast"
@@ -2165,9 +2278,15 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
-      "bench": null,
+      "state": "ok",
+      "ms": 712,
+      "bench": {
+        "det_pass": 13,
+        "det_n": 13,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 1.0
+      },
       "tags": [
         "produce",
         "fast"
@@ -2183,8 +2302,14 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "gone",
-      "ms": 118,
-      "bench": null,
+      "ms": 112,
+      "bench": {
+        "det_pass": 10,
+        "det_n": 14,
+        "hang": false,
+        "nofab_fail": true,
+        "reliability": 0.944
+      },
       "tags": [
         "think",
         "produce"
@@ -2200,12 +2325,13 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "ok",
-      "ms": 4039,
+      "ms": 1518,
       "bench": {
         "det_pass": 20,
         "det_n": 20,
         "hang": false,
-        "nofab_fail": false
+        "nofab_fail": false,
+        "reliability": 1.0
       },
       "tags": [
         "think",
@@ -2228,9 +2354,15 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
-      "bench": null,
+      "state": "ok",
+      "ms": 225,
+      "bench": {
+        "det_pass": 8,
+        "det_n": 13,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 1.0
+      },
       "tags": [
         "produce"
       ],
@@ -2245,12 +2377,13 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "ok",
-      "ms": 1317,
+      "ms": 1071,
       "bench": {
         "det_pass": 20,
         "det_n": 20,
         "hang": false,
-        "nofab_fail": false
+        "nofab_fail": false,
+        "reliability": 1.0
       },
       "tags": [
         "produce",
@@ -2266,8 +2399,8 @@
       "class_ceiling": "B",
       "jurisdiction": "US",
       "open_weight": true,
-      "state": "listed",
-      "ms": null,
+      "state": "gone",
+      "ms": 152,
       "bench": null,
       "tags": [
         "produce"
@@ -2283,7 +2416,7 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "gone",
-      "ms": 108,
+      "ms": 105,
       "bench": null,
       "tags": [
         "produce",
@@ -2314,8 +2447,14 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "hang",
-      "ms": 45007,
-      "bench": null,
+      "ms": 45015,
+      "bench": {
+        "det_pass": 15,
+        "det_n": 15,
+        "hang": false,
+        "nofab_fail": false,
+        "reliability": 0.944
+      },
       "tags": [
         "fast"
       ],
@@ -2358,7 +2497,7 @@
       "jurisdiction": "US",
       "open_weight": false,
       "state": "gone",
-      "ms": 118,
+      "ms": 499,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -2372,7 +2511,7 @@
       "jurisdiction": "US",
       "open_weight": false,
       "state": "gone",
-      "ms": 112,
+      "ms": 108,
       "bench": null,
       "tags": [],
       "pinned_in": [],
@@ -2414,7 +2553,7 @@
       "jurisdiction": "US",
       "open_weight": true,
       "state": "hang",
-      "ms": 45018,
+      "ms": 45013,
       "bench": null,
       "tags": [
         "think",
@@ -2586,22 +2725,22 @@
       {
         "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
         "open_weight": true,
-        "bench": "20/20",
-        "ms": 4039,
+        "bench": "20/20 rel 100%",
+        "ms": 1518,
         "used": true
       },
       {
         "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
         "open_weight": true,
-        "bench": "20/20",
-        "ms": 6484,
+        "bench": "20/20 rel 100%",
+        "ms": 21875,
         "used": false
       },
       {
         "ref": "nvidia:minimaxai/minimax-m3.1-flash",
         "open_weight": true,
-        "bench": "unbenched",
-        "ms": 1706,
+        "bench": "7/7 rel 54%",
+        "ms": 2155,
         "used": false
       }
     ],
@@ -2609,69 +2748,69 @@
       {
         "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
         "open_weight": true,
-        "bench": "20/20",
-        "ms": 4039,
+        "bench": "20/20 rel 100%",
+        "ms": 1518,
         "used": true
       },
       {
         "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
         "open_weight": true,
-        "bench": "20/20",
-        "ms": 6484,
+        "bench": "20/20 rel 100%",
+        "ms": 21875,
         "used": false
       },
       {
         "ref": "mistral:codestral-latest",
         "open_weight": false,
-        "bench": "unbenched",
-        "ms": 960,
+        "bench": "10/14 rel 93%",
+        "ms": 393,
         "used": false
       }
     ],
     "produce": [
       {
-        "ref": "gemini:gemini-3.5-flash",
-        "open_weight": false,
-        "bench": "19/19",
-        "ms": 804,
+        "ref": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "open_weight": true,
+        "bench": "13/13 rel 100%",
+        "ms": 712,
         "used": false
       },
       {
         "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
         "open_weight": true,
-        "bench": "20/20",
-        "ms": 1317,
+        "bench": "20/20 rel 100%",
+        "ms": 1071,
         "used": false
       },
       {
         "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
         "open_weight": true,
-        "bench": "20/20",
-        "ms": 4039,
+        "bench": "20/20 rel 100%",
+        "ms": 1518,
         "used": true
       }
     ],
     "fast": [
       {
-        "ref": "gemini:gemini-3.5-flash",
+        "ref": "gemini:gemini-3.1-flash-lite",
         "open_weight": false,
-        "bench": "19/19",
-        "ms": 804,
+        "bench": "15/15 rel 100%",
+        "ms": 500,
+        "used": true
+      },
+      {
+        "ref": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "open_weight": true,
+        "bench": "13/13 rel 100%",
+        "ms": 712,
         "used": false
       },
       {
         "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
         "open_weight": true,
-        "bench": "20/20",
-        "ms": 1317,
+        "bench": "20/20 rel 100%",
+        "ms": 1071,
         "used": false
-      },
-      {
-        "ref": "gemini:gemini-3.5-flash-lite",
-        "open_weight": false,
-        "bench": "12/20",
-        "ms": 520,
-        "used": true
       }
     ]
   }

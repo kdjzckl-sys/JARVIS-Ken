@@ -53,22 +53,22 @@
     {
       "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
       "open_weight": true,
-      "bench": "20/20",
-      "ms": 4039,
+      "bench": "20/20 rel 100%",
+      "ms": 1518,
       "used": true
     },
     {
       "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
       "open_weight": true,
-      "bench": "20/20",
-      "ms": 6484,
+      "bench": "20/20 rel 100%",
+      "ms": 21875,
       "used": false
     },
     {
       "ref": "mistral:codestral-latest",
       "open_weight": false,
-      "bench": "unbenched",
-      "ms": 960,
+      "bench": "10/14 rel 93%",
+      "ms": 393,
       "used": false
     }
   ],

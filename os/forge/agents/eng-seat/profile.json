@@ -28,22 +28,22 @@
     {
       "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
       "open_weight": true,
-      "bench": "20/20",
-      "ms": 4039,
+      "bench": "20/20 rel 100%",
+      "ms": 1518,
       "used": true
     },
     {
       "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
       "open_weight": true,
-      "bench": "20/20",
-      "ms": 6484,
+      "bench": "20/20 rel 100%",
+      "ms": 21875,
       "used": false
     },
     {
       "ref": "nvidia:minimaxai/minimax-m3.1-flash",
       "open_weight": true,
-      "bench": "unbenched",
-      "ms": 1706,
+      "bench": "7/7 rel 54%",
+      "ms": 2155,
       "used": false
     }
   ],

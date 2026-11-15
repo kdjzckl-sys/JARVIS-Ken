@@ -26,24 +26,24 @@
   "hermes_profile": false,
   "alternates": [
     {
-      "ref": "gemini:gemini-3.5-flash",
-      "open_weight": false,
-      "bench": "19/19",
-      "ms": 804,
+      "ref": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "open_weight": true,
+      "bench": "13/13 rel 100%",
+      "ms": 712,
       "used": false
     },
     {
       "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "open_weight": true,
-      "bench": "20/20",
-      "ms": 1317,
+      "bench": "20/20 rel 100%",
+      "ms": 1071,
       "used": false
     },
     {
       "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
       "open_weight": true,
-      "bench": "20/20",
-      "ms": 4039,
+      "bench": "20/20 rel 100%",
+      "ms": 1518,
       "used": true
     }
   ],

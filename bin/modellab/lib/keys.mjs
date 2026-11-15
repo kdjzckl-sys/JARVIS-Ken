@@ -23,6 +23,7 @@ import { keyFiles, REPO_ROOT } from '../../revolver/lib/keys.mjs';
  */
 export const ALLOWED_ENV = new Set([
   'CEREBRAS_API_KEY', 'MISTRAL_API_KEY', 'NVIDIA_API_KEY', 'GROQ_API_KEY',
+  'OPENROUTER_API_KEY', // 2026-11-15, staged lane (bin/modellab/catalog.json providers.openrouter)
   'GOOGLE_API_KEY', 'GOOGLE_AI_STUDIO_KEY',
   'GOOGLE_API_KEY_MERCEDES', 'GOOGLE_API_KEY_FERRARI', 'GOOGLE_API_KEY_LAMBO',
   'GOOGLE_API_KEY_EXTRO', 'GOOGLE_API_KEY_FORD', 'GOOGLE_API_KEY_KENNY',
