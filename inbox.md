@@ -461,3 +461,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-14 22:53] clipping ingested (auto): **LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks**
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-14)
 - [2026-11-14 23:05] clipping ingested (auto): **Multi-Task Self-Evolving Harnesses with the Agent as Its Own Optimizer**
+- [2026-11-14 23:15] clipping ingested (auto): **Tree-Based Formalization of Multi-Agent Complementarity in Human-AI Interactions**
