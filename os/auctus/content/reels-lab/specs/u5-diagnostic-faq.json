@@ -1,0 +1,88 @@
+{
+  "id": "u5-diagnostic-faq",
+  "batch": "u1",
+  "pattern": "live-use-demo",
+  "hypothesis": "A $10M+ owner weighing an AI spend who watches the live FAQ being tapped open (messy records, system access, who does the work) gets the three objections answered before the call and books from the bio.",
+  "metric": "link taps per 1,000 reach (bio), then calls booked",
+  "source_script": "Kenneth 2026-11-14: \"pull up the reels and create more reels\" (after u1: \"it should feel like someone is using it and create me reels that reach to the icp\")",
+  "requires": ["use", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "The Diagnostic",
+  "chip": "Live page",
+  "sessions": {
+    "dx": {
+      "url": "https://auctussystemsops.com/diagnostic",
+      "allow": ["auctussystemsops.com", "fonts.googleapis.com", "fonts.gstatic.com"],
+      "setup": [
+        {"click": "#promo-close"},
+        {"scroll": {"sel": "#faq-h"}, "offset": 80}
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "vo": "Three questions to ask before you pay anyone for AI.",
+      "shots": [
+        {"use": "dx", "do": [
+          {"point": {"sel": "#faq-h"}, "at": "Three questions", "dur": 1.3, "x": 0.15}
+        ]}
+      ]
+    },
+    {
+      "vo": "What if our records are messy? Messy is fine. Send the last 30 days, as is.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"tap": {"text": "What if our records are messy?"}, "at": "What if", "x": 0.3},
+          {"point": {"text": "Messy is fine."}, "at": "Messy is fine", "dur": 1.6, "x": 0.25}
+        ]}
+      ]
+    },
+    {
+      "vo": "Do you need access to our systems? View access, or a screen-share. Nothing gets installed.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"text": "Do you need access to our systems?"}, "offset": 150, "t": 0.0, "dur": 0.7},
+          {"tap": {"text": "Do you need access to our systems?"}, "at": "Do you need", "x": 0.3},
+          {"point": {"text": "Nothing is installed or changed"}, "at": "Nothing gets installed", "dur": 1.4, "x": 0.3}
+        ]}
+      ]
+    },
+    {
+      "vo": "Who does the work? The person who runs it is the one who'd build it.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"text": "Who does the work?"}, "offset": 150, "t": 0.0, "dur": 0.7},
+          {"tap": {"text": "Who does the work?"}, "at": "Who does", "x": 0.3},
+          {"point": {"text": "The person who runs the Diagnostic"}, "at": "the one who'd build", "dur": 1.4, "x": 0.3}
+        ]}
+      ]
+    },
+    {
+      "vo": "Over $10 million and ready to put AI to work? Book the free twenty-minute call.",
+      "vo_file": "os/auctus/content/reels-lab/renders/u2-diagnostic-live/vo/s5.mp3",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"sel": "#close-h"}, "offset": 120, "t": 0.0, "dur": 1.2},
+          {"tap": {"text": "Book a free 20-min call"}, "at": "Book the free"}
+        ]}
+      ]
+    },
+    {
+      "vo": "First button in our bio.",
+      "vo_file": "os/auctus/content/reels-lab/renders/u2-diagnostic-live/vo/s6.mp3",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "Bring your questions.", "cta": "Free 20-minute call", "sub": "Link in bio · first button"},
+  "caption": "Three questions to ask before you pay anyone for AI.\n\nWhat if our records are messy? Messy is fine. Send the last 30 days of the workflow exactly as it lives today.\n\nDo you need access to our systems? View access, or a screen-share. Nothing is installed or changed during the Diagnostic.\n\nWho does the work? The person who runs the Diagnostic is the person who would build what it recommends.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Over $10M and ready to put AI to work? Book the free 20-minute call: first button at the link in bio.",
+  "linkedin": "Three questions to ask before you pay anyone for AI.\n\nWhat if our records are messy? Messy is fine. Send the last 30 days of the workflow exactly as it lives today.\n\nDo you need access to our systems? View access, or a screen-share. Nothing is installed or changed during the Diagnostic.\n\nWho does the work? The person who runs the Diagnostic is the person who would build what it recommends.\n\nThe full page: https://auctussystemsops.com/diagnostic?utm_source=linkedin&utm_medium=video&utm_campaign=li-reels&utm_content=u5-diagnostic-faq\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Over $10M? Pick a time for a free 20-minute call:",
+  "claims": [
+    {"claim": "Every phone screen", "evidence": "Live auctussystemsops.com/diagnostic (ANVIL 7421ffa), recorded logged out 2026-11-14 by bin/auctus/reels/use.py. The FAQ entries are real <details> the finger taps open; the tap on 'Book a free 20-min call' is shown and not followed."},
+    {"claim": "Three questions to ask before you pay anyone for AI", "evidence": "Framing only; the three questions are the page's own FAQ entries."},
+    {"claim": "What if our records are messy? Messy is fine. Send the last 30 days, as is", "evidence": "Page FAQ: 'Messy is fine. Send the last 30 days of the workflow exactly as it lives today, in whatever form it exists.'"},
+    {"claim": "Do you need access to our systems? View access, or a screen-share. Nothing gets installed", "evidence": "Page FAQ: 'View access to the system the workflow runs in, or a screen-share if you'd rather. Nothing is installed or changed during the Diagnostic.'"},
+    {"claim": "Who does the work? The person who runs it is the one who'd build it", "evidence": "Page FAQ: 'Kenneth Lionel, the founder. The person who runs the Diagnostic is the person who would build what it recommends.'"},
+    {"claim": "Over $10 million and ready to put AI to work? Book the free twenty-minute call. First button in our bio", "evidence": "Audience qualifier only. Linktree read logged out 2026-11-14: position 0 = 'Book a free 20-minute call'. VO reused from u2-diagnostic-live s5 and s6 (checked PASS)."}
+  ]
+}

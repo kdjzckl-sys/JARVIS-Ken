@@ -1,0 +1,87 @@
+{
+  "id": "u4-calc-hours",
+  "batch": "u1",
+  "pattern": "live-use-demo",
+  "hypothesis": "A $10M+ owner who watches the live calculator turn a team's repeat work into hours and dollars (typed, slider dragged) books from the bio; the hours angle reaches owners the slow-reply angle (u1-calc-live) doesn't.",
+  "metric": "link taps per 1,000 reach (bio), then calls booked",
+  "source_script": "Kenneth 2026-11-14: \"pull up the reels and create more reels\" (after u1: \"it should feel like someone is using it and create me reels that reach to the icp\")",
+  "requires": ["use", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "For $10M+ companies",
+  "chip": "Live site · example inputs",
+  "sessions": {
+    "site": {
+      "url": "https://auctussystemsops.com/",
+      "allow": ["auctussystemsops.com", "fonts.googleapis.com", "fonts.gstatic.com"],
+      "setup": [
+        {"click": "#promo-close"},
+        {"scroll": {"text": "Time on repeat work"}, "offset": 70}
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "vo": "Running a company over $10 million? Here's what repeat work costs you.",
+      "shots": [
+        {"use": "site", "do": [
+          {"point": {"text": "Time on repeat work"}, "at": "repeat work", "dur": 1.2, "x": 0.3}
+        ]}
+      ]
+    },
+    {
+      "vo": "Say 25 people each spend 10 hours a week on it.",
+      "shots": [
+        {"use": "site", "cut": "hard", "do": [
+          {"type": {"sel": "#c-ppl"}, "text": "25", "at": "25 people"},
+          {"type": {"sel": "#c-hrs"}, "text": "10", "at": "10 hours"}
+        ]}
+      ]
+    },
+    {
+      "vo": "And AI could take 40% of it.",
+      "shots": [
+        {"use": "site", "cut": "hard", "do": [
+          {"drag": {"sel": "#c-ai"}, "value": 40, "at": "40%", "dur": 0.9}
+        ]}
+      ]
+    },
+    {
+      "vo": "That's 4,800 hours a year back, worth $264,000.",
+      "shots": [
+        {"use": "site", "cut": "hard", "do": [
+          {"scroll": {"sel": ".calc-row:has(#c-hours)"}, "offset": 170, "t": 0.0, "dur": 1.1},
+          {"point": {"sel": "#c-hours"}, "at": "4,800 hours", "dur": 1.2},
+          {"point": {"text": "worth $264,000 a year"}, "at": "$264,000", "dur": 1.2}
+        ]}
+      ]
+    },
+    {
+      "vo": "Hit the green button, and your numbers come with you to the call.",
+      "vo_file": "os/auctus/content/reels-lab/renders/u1-calc-live/vo/s4.mp3",
+      "shots": [
+        {"use": "site", "cut": "hard", "do": [
+          {"scroll": {"sel": "#c-book"}, "offset": 280, "t": 0.0, "dur": 0.9},
+          {"tap": {"sel": "#c-book"}, "at": "green button"}
+        ]}
+      ]
+    },
+    {
+      "vo": "Free twenty-minute call. First button in our bio.",
+      "vo_file": "os/auctus/content/reels-lab/renders/u1-calc-live/vo/s5.mp3",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "Get the hours back.", "cta": "Free 20-minute call", "sub": "Link in bio · first button"},
+  "caption": "Running a company over $10M? Repeat work is a line item. You just don't see it on the P&L.\n\nExample inputs on our live calculator: 25 people, 10 hours a week each on repeat work, and AI taking 40% of it. That's 4,800 hours a year back, worth $264,000 at $55 an hour. Every formula is shown under the result.\n\nPut in your own numbers, then hit the green button. They come with you to the call.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Every install is tied to a number you already track.\n\nBook the free 20-minute call: first button at the link in bio.",
+  "linkedin": "Running a company over $10M? Repeat work is a line item. You just don't see it on the P&L.\n\nExample inputs on our live calculator: 25 people, 10 hours a week each on repeat work, and AI taking 40% of it. That's 4,800 hours a year back, worth $264,000 at $55 an hour. Every formula is shown under the result.\n\nRun your own: https://auctussystemsops.com/?utm_source=linkedin&utm_medium=video&utm_campaign=li-reels&utm_content=u4-calc-hours#calculator\n\nThe green button carries your numbers into a free 20-minute call. Or pick a time directly:",
+  "claims": [
+    {"claim": "Every phone screen", "evidence": "Live auctussystemsops.com, recorded logged out 2026-11-14 by bin/auctus/reels/use.py at 430 x 540 CSS px, DPR 1.8. Network allowlisted to the site and Google Fonts. The finger is an overlay; the tap on the green button is shown and not followed."},
+    {"claim": "Running a company over $10 million? Here's what repeat work costs you", "evidence": "Audience qualifier only. The page section 'Time on repeat work — Any task your team repeats every week.'"},
+    {"claim": "Say 25 people each spend 10 hours a week on it. And AI could take 40% of it", "evidence": "Example inputs typed into 'People who do it' (#c-ppl), 'Hours each a week' (#c-hrs), and the 'Share AI could take' slider (#c-ai) dragged from 35% to 40%. Chip says 'example inputs'."},
+    {"claim": "That's 4,800 hours a year back, worth $264,000", "evidence": "Live page read 2026-11-14 (capture_site.py --set c-ppl=25 --set c-hrs=10 --set c-ai=40; screens/site/calculator-u4.boxes.json): #c-hours = '4,800', #c-hours-x = '100 hours a week, worth $264,000 a year'. Page formula: 25 people x 10 h/week x 40% AI share x 48 weeks = 4,800 h x $55 = $264,000. Cost of an hour is the page default $55."},
+    {"claim": "Hit the green button, and your numbers come with you to the call", "evidence": "#c-book reads 'Bring these numbers to a free call'; its href carries the numbers in a1 (probe 2026-11-14). VO reused from u1-calc-live s4 (checked PASS)."},
+    {"claim": "Free twenty-minute call. First button in our bio", "evidence": "Linktree read logged out 2026-11-14: position 0 = 'Book a free 20-minute call' -> calendly.com/kenneth-lionel73/free-20-minute-call. VO reused from u1-calc-live s5."},
+    {"claim": "AI consultancy for mid-market companies; every install is tied to a number you already track (caption)", "evidence": "os/auctus/positioning/2026-11-13-ai-consultancy.md core lines, copied verbatim."}
+  ]
+}

@@ -3,7 +3,7 @@ title: Multi-Agent Engineering Design
 type: concept
 created: 2026-09-12
 last_updated: 2026-09-12
-sources: [2026-09-12-a-lightweight-multi-agent-framework-for-automated-concrete-b]
+sources: [2026-09-12-a-lightweight-multi-agent-framework-for-automated-concrete-b, 2026-11-14-agentroom-concurrent-multi-agent-coding-in-a-crdt-backed-sha]
 tags: [multi-agent, engineering-design, physics-constrained, regulatory-compliance, autogen]
 status: stub
 ---
@@ -40,9 +40,20 @@ A closed-loop framework with deterministic physics in the middle loop solves all
 
 The generation-validation-modification pattern applies to any Auctus deliverable with explicit compliance requirements — not just structural engineering. Healthcare prior authorization (clinical criteria), RE compliance workflows (code sections), financial reporting (regulatory formulas) all have the same structure: LLM proposes, deterministic check validates, LLM modifies on failure.
 
+## Axis 2: Concurrent coordination (AgentRoom)
+
+Source: (2026-11-14-agentroom-concurrent-multi-agent-coding-in-a-crdt-backed-sha) arXiv:2608.23740v2.
+
+Where the generation-validation-modification pattern is about *sequential specialization*, AgentRoom addresses *concurrent parallelism*. The key finding: **coordination, not parallelism or CRDT-merge, is the design choice that matters**. File-level claim/status/broadcast via MCP tools reduces task abandonment and run-to-run variance vs. a single agent; raw parallelism without coordination does not.
+
+Existing multi-agent coding approaches fail because they either serialize agents through phase handoffs (losing parallelism) or pool independent samples without coordination (gaining parallelism but not reducing abandonment). AgentRoom's insight is that the coordination runtime — not the merge algorithm — is the differentiator.
+
 ## See also
 
 - [[auctus-systems-and-ops]] — delivery context
 - [[agentic-evaluation]] D59 — evaluation dimension
 - [[code-based-world-models]] — adjacent paradigm (physics via executable code rather than calculation agents)
 - [[uncertainty-aware-hybrid-evaluation]] — related pattern (AI surrogate + oracle hybrid for engineering)
+- [[agentroom]] — the entity implementing the concurrent coordination axis
+- [[mcp-agent-evaluation]] — MCP as the coordination medium
+- [[repository-level-code-generation]] — test domain for concurrent coding agents

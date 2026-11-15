@@ -1,0 +1,97 @@
+{
+  "id": "u6-diagnostic-week",
+  "batch": "u1",
+  "pattern": "live-use-demo",
+  "hypothesis": "A $10M+ owner who sees the whole first week laid out day by day on the live page (kickoff to a fixed-price readout) trusts the process enough to book from the bio.",
+  "metric": "link taps per 1,000 reach (bio), then calls booked",
+  "source_script": "Kenneth 2026-11-14: \"pull up the reels and create more reels\" (after u1: \"it should feel like someone is using it and create me reels that reach to the icp\")",
+  "requires": ["use", "cut"],
+  "voice": "host",
+  "bed": true,
+  "kicker": "The Diagnostic",
+  "chip": "Live page",
+  "sessions": {
+    "dx": {
+      "url": "https://auctussystemsops.com/diagnostic",
+      "allow": ["auctussystemsops.com", "fonts.googleapis.com", "fonts.gstatic.com"],
+      "setup": [
+        {"click": "#promo-close"},
+        {"scroll": {"sel": "#week-h"}, "offset": 80}
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "vo": "Over $10 million and thinking about AI? Here's the first week, day by day.",
+      "shots": [
+        {"use": "dx", "do": [
+          {"point": {"sel": "#week-h"}, "at": "the first week", "dur": 1.4, "x": 0.25}
+        ]}
+      ]
+    },
+    {
+      "vo": "Day one, a 45-minute kickoff.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"text": "Day 1"}, "offset": 110, "t": 0.0, "dur": 0.6},
+          {"point": {"text": "Kickoff"}, "at": "45-minute kickoff", "dur": 1.0, "x": 0.15}
+        ]}
+      ]
+    },
+    {
+      "vo": "Day two, we time every step as your team does it.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"text": "Day 2"}, "offset": 110, "t": 0.0, "dur": 0.7},
+          {"point": {"text": "I time each step"}, "at": "time every step", "dur": 1.3, "x": 0.4}
+        ]}
+      ]
+    },
+    {
+      "vo": "Day three, the map lands in your portal.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"text": "Day 3"}, "offset": 110, "t": 0.0, "dur": 0.7},
+          {"point": {"text": "The workflow map goes into your portal"}, "at": "the map", "dur": 1.3, "x": 0.4}
+        ]}
+      ]
+    },
+    {
+      "vo": "Days four to six, every fix gets priced against your records.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"text": "Days 4"}, "offset": 110, "t": 0.0, "dur": 0.7},
+          {"point": {"text": "I price each fix"}, "at": "every fix", "dur": 1.0, "x": 0.35},
+          {"scroll": {"text": "Day 6"}, "offset": 110, "at": "against your records", "dur": 0.8}
+        ]}
+      ]
+    },
+    {
+      "vo": "Day seven, the readout, with a fixed price for the first build.",
+      "shots": [
+        {"use": "dx", "cut": "hard", "do": [
+          {"scroll": {"text": "Day 7"}, "offset": 110, "t": 0.0, "dur": 0.7},
+          {"point": {"text": "the fixed price for the first build"}, "at": "fixed price", "dur": 1.5, "x": 0.4}
+        ]}
+      ]
+    },
+    {
+      "vo": "Book the free twenty-minute call. First button in our bio.",
+      "vo_file": "os/auctus/content/reels-lab/renders/w1-diagnostic-best-deals/vo/s5.mp3",
+      "shots": [ {"card": "end"} ]
+    }
+  ],
+  "end": {"headline": "One week. Then you decide.", "cta": "Free 20-minute call", "sub": "Link in bio · first button"},
+  "caption": "Over $10M and thinking about AI? Here's the first week, day by day.\n\nDay 1: a 45-minute kickoff.\nDay 2: we time every step as your team does it.\nDay 3: the workflow map goes into your portal.\nDays 4-5: every fix is priced against your records.\nDay 6: the upside model: what each fix recovers and what it costs.\nDay 7: the readout, with the ranked plan and a fixed price for the first build.\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Every install is tied to a number you already track.\n\nBook the free 20-minute call: first button at the link in bio.",
+  "linkedin": "Over $10M and thinking about AI? Here's the first week, day by day.\n\nDay 1: a 45-minute kickoff.\nDay 2: we time every step as your team does it.\nDay 3: the workflow map goes into your portal.\nDays 4-5: every fix is priced against your records.\nDay 6: the upside model: what each fix recovers and what it costs.\nDay 7: the readout, with the ranked plan and a fixed price for the first build.\n\nThe full page: https://auctussystemsops.com/diagnostic?utm_source=linkedin&utm_medium=video&utm_campaign=li-reels&utm_content=u6-diagnostic-week\n\nAuctus Systems & Ops is an AI consultancy for mid-market companies. Pick a time for a free 20-minute call:",
+  "claims": [
+    {"claim": "Every phone screen", "evidence": "Live auctussystemsops.com/diagnostic (ANVIL 7421ffa), the 'Seven days, from kickoff to readout' table, recorded logged out 2026-11-14 by bin/auctus/reels/use.py."},
+    {"claim": "Over $10 million and thinking about AI? Here's the first week, day by day", "evidence": "Audience qualifier only. The page's h2 #week-h: 'Seven days, from kickoff to readout.'"},
+    {"claim": "Day one, a 45-minute kickoff", "evidence": "Table, Day 1 'Kickoff': 'A 45-minute call. We confirm the workflow and what fixed would mean.'"},
+    {"claim": "Day two, we time every step as your team does it", "evidence": "Table, Day 2 'Watch it run': '90 minutes with the person who does the work. I time each step as they do it.'"},
+    {"claim": "Day three, the map lands in your portal", "evidence": "Table, Day 3 'The map': 'The workflow map goes into your portal.'"},
+    {"claim": "Days four to six, every fix gets priced against your records", "evidence": "Table, Days 4-5 'The math': 'I price each fix against your records.' Day 6 'The numbers': 'The upside model goes into your portal: each fix, what it recovers, what it costs.'"},
+    {"claim": "Day seven, the readout, with a fixed price for the first build", "evidence": "Table, Day 7 'Readout': 'A 45-minute call: the ranked plan and the fixed price for the first build.'"},
+    {"claim": "Book the free twenty-minute call. First button in our bio", "evidence": "Linktree read logged out 2026-11-14: position 0 = 'Book a free 20-minute call'. VO reused from w1-diagnostic-best-deals s5 (checked PASS)."}
+  ]
+}
