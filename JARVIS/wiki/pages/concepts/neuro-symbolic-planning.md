@@ -30,9 +30,20 @@ Current MLLM benchmarks conflate these three dimensions into a single accuracy s
 
 [[2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason]] (LEGO-Puzzles, arXiv:2503.19990). 29 MLLMs evaluated on tabletop LEGO assembly planning. Adds numeric quantification that NeSy-Route's abstract-only clipping lacks: ≥20% gap from human performance on elementary spatial tasks; planning accuracy drops to 0% as steps increase. The two benchmarks span different spatial domains (geospatial routing vs. tabletop assembly) — convergence strengthens the domain-generality of the MLLM spatial planning deficit. See [[mllm-spatial-reasoning]] for the combined capability ceiling concept.
 
+## Third application: LLM-driven data synthesis with map-constrained routing (2026-11-14)
+
+arXiv:2606.10314 ([[2026-11-14-synthesizing-human-trajectory-anomalies-an-llm-driven-framew]]) applies the neuro-symbolic decomposition to dataset generation, not evaluation:
+
+- **LLM layer (semantic)** — LLM agents inject behavioral anomalies at the waypoint level (irregular check-ins, skipped routine visits). The LLM reasons about behavioral semantics without map constraints.
+- **Symbolic routing layer (physical)** — a map-constrained routing module independently enforces spatial validity for each LLM-modified staypoint pair. The router handles constraint satisfaction; the LLM handles meaning.
+- **Noise layer** — a context-aware GPS sensor noise model (parameterized by environment and location) closes the simulation-to-reality gap.
+
+This demonstrates the decomposition pattern holds as a **design principle** beyond evaluation (NeSy-Route, LEGO-Puzzles): whenever a task jointly requires semantic plausibility and physical constraint satisfaction, assigning each to the right layer (LLM vs. symbolic solver) produces a tractable system. See [[human-trajectory-anomaly-synthesis]] for the concept page.
+
 ## Connections
 
 - [[agentic-evaluation]] — NeSy-Route adds planning capability as a 14th evaluation dimension (D14); LEGO-Puzzles adds a 24th (D24)
 - [[mllm-spatial-reasoning]] — concept hub synthesizing both benchmarks as a domain-general capability ceiling
 - [[jarvis]] — capability scoping for JARVIS research and planning agents; the three-level decomposition is an audit lens for any agent dispatched on structured planning tasks
 - [[auctus-systems-and-ops]] — planning capability ceiling for any Auctus client build involving multi-step workflow sequencing under constraints
+- [[human-trajectory-anomaly-synthesis]] — third application source (data synthesis context)

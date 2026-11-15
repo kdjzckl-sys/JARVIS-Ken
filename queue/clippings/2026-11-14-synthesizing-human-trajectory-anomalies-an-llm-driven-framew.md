@@ -2,7 +2,7 @@
 source_id: 2026-11-14-synthesizing-human-trajectory-anomalies-an-llm-driven-framew
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-14-synthesizing-human-trajectory-anomalies-an-llm-driven-framew.md
 queued: 2026-11-14 19:52:00
-status: pending
+status: ingested
 ---
 
 # Brief: Synthesizing Human Trajectory Anomalies via LLM Agents

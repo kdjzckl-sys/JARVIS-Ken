@@ -58,6 +58,14 @@ MMCOMET addresses this by extending ATOMIC2020 with 900K+ visually grounded tupl
 
 Source: [[2026-11-11-mmcomet-a-large-scale-multimodal-commonsense-knowledge-graph]].
 
+## LLM-data-synthesis axis: neuro-symbolic decomposition for spatial datasets (2026-11-14)
+
+arXiv:2606.10314 ([[2026-11-14-synthesizing-human-trajectory-anomalies-an-llm-driven-framew]]) adds a design-pattern axis to this page: a framework for generating human trajectory anomaly datasets where LLM agents handle semantic behavioral anomaly injection while a separate map-constrained routing module enforces spatial physical validity.
+
+This is a successful deployment of LLMs in a spatially constrained domain — not via end-to-end LLM route planning (which [[neuro-symbolic-planning]] documents as a failure mode), but by limiting the LLM to its area of competence (behavioral semantics) and delegating spatial constraint satisfaction to a symbolic routing layer. The paper is evidence that the MLLM spatial deficit is avoidable by decomposition, not a reason to avoid spatial applications entirely.
+
+See [[human-trajectory-anomaly-synthesis]] for the full concept page. See [[neuro-symbolic-planning]] for the decomposition principle.
+
 ## Connections
 
 - [[agentic-evaluation]] — D14 (NeSy-Route) and D24 (LEGO-Puzzles) are the primary evaluation anchors
@@ -71,3 +79,5 @@ Source: [[2026-11-11-mmcomet-a-large-scale-multimodal-commonsense-knowledge-grap
 - [[lift-method]] — vector-injection method for recovering degraded VLM reasoning
 - [[mmcomet]] — multimodal commonsense KG; founding source for commonsense grounding axis
 - [[adaptive-knowledge-routing]] — task-conditional knowledge bypass pattern
+- [[human-trajectory-anomaly-synthesis]] — LLM-data-synthesis application; demonstrates decomposition-based spatial AI design
+- [[neuro-symbolic-planning]] — shared design principle: LLM-semantic + symbolic-spatial decomposition

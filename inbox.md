@@ -456,3 +456,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-14)
 [2026-11-14T22:43:41] [P1] ultron escalation — auctus-site: Design-skill gate: Impeccable runs an unsandboxed engine every session (hooks or not), built 156 commits behind the reviewed SHA, injecting system-prompt/consent override directives; install markdown-only. Design Extract's unpinned npx/npm -g must be pinned.  Brief: JARVIS/wiki/raw/agents/ultron/2026-11-14-auctus-site-design-skills.md
+- [2026-11-14 19:52] clipping ingested (auto): **Synthesizing Human Trajectory Anomalies: An LLM-Driven Framework with Map-Constrained Routing and Sensor Noise Simulation**
