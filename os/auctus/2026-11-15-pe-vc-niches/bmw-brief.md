@@ -12,6 +12,7 @@
 2. **PE- or growth-backed wealth-management RIAs**, with $1.4-29B in assets.
    - The pool is in the SEC adviser file: 152 Tri-State and 170 West Coast firms.
    - The backer is traced through each firm's Form ADV owner schedule.
+   - mercedes's scripts in `scripts/` re-run the counts and the owner pass. See `scripts/README.md`, and sample all 152 Tri-State CRDs, not n.
 3. **PE-backed CPA and tax firms, Tri-State.**
    - This is a sprint: calls need to land before busy season, about 2027-01-09.
    - Exclude the members of Current, the AI-native roll-up (RRBB, Reid Accountants).
