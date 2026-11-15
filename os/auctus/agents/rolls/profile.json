@@ -37,5 +37,31 @@
     "mcp__jarvis__read_compass",
     "mcp__jarvis__read_vault_file",
     "mcp__jarvis__search_vault"
-  ]
+  ],
+  "engine": "claude",
+  "hermes_profile": false,
+  "alternates": [
+    {
+      "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+      "open_weight": true,
+      "bench": "20/20",
+      "ms": 4039,
+      "used": true
+    },
+    {
+      "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
+      "open_weight": true,
+      "bench": "20/20",
+      "ms": 6484,
+      "used": false
+    },
+    {
+      "ref": "nvidia:minimaxai/minimax-m3.1-flash",
+      "open_weight": true,
+      "bench": "unbenched",
+      "ms": 1706,
+      "used": false
+    }
+  ],
+  "_alternates": "best LIVE non-Anthropic ids for this tier (bin/agents/models.py). Reachable only via engine: hermes, under the egress guard."
 }

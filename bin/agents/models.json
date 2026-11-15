@@ -1,0 +1,2678 @@
+{
+  "_generated": "bin/agents/models.py -- do not hand-edit; refresh evidence with node bin/modellab/probe.mjs",
+  "evidence": {
+    "probed_at": "2026-11-15T21:02:06.442Z",
+    "scout_date": "2026-11-12"
+  },
+  "models": [
+    {
+      "id": "gpt-oss-120b",
+      "provider": "cerebras",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "http",
+      "ms": 66,
+      "bench": null,
+      "tags": [
+        "think"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "qwen-3.8-27b",
+      "provider": "cerebras",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "http",
+      "ms": 167,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "antigravity-preview-05-2026",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "antigravity-preview-09-2026",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "antigravity-preview-latest",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "aqa",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "deep-research-max-preview-04-2026",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "deep-research-preview-04-2026",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "deep-research-pro-preview-12-2025",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-2.5-computer-use-preview-10-2025",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": {
+        "det_pass": 20,
+        "det_n": 20,
+        "hang": false,
+        "nofab_fail": false
+      },
+      "tags": [
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-2.5-flash-lite",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3-flash-preview",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "http",
+      "ms": 15002,
+      "bench": null,
+      "tags": [
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [
+        "hermes:midas",
+        "hermes:structuro",
+        "hermes:ultron"
+      ],
+      "used": true
+    },
+    {
+      "id": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.1-flash-live-preview",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.1-pro-preview",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.1-pro-preview-customtools",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "ok",
+      "ms": 804,
+      "bench": {
+        "det_pass": 19,
+        "det_n": 19,
+        "hang": false,
+        "nofab_fail": false
+      },
+      "tags": [
+        "produce",
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "ok",
+      "ms": 520,
+      "bench": {
+        "det_pass": 12,
+        "det_n": 20,
+        "hang": false,
+        "nofab_fail": false
+      },
+      "tags": [
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [
+        "hermes:bmw",
+        "hermes:bugatti",
+        "hermes:ferrari",
+        "hermes:ford",
+        "hermes:vision"
+      ],
+      "used": true
+    },
+    {
+      "id": "gemini-3.5-transcribe",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.5-transcribe-live",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "ok",
+      "ms": 1051,
+      "bench": null,
+      "tags": [
+        "produce",
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "http",
+      "ms": 534,
+      "bench": null,
+      "tags": [
+        "produce",
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce",
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.8-live",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-3.8-live-extended-thinking",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-4-argon",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-4-carbon",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-decision-1",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-flash-latest",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "http",
+      "ms": 971,
+      "bench": null,
+      "tags": [
+        "produce",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "ok",
+      "ms": 382,
+      "bench": null,
+      "tags": [
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-nano-banana-2.1",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-omni-1.1-flash",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-omni-1.2-flash",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-omni-flash-preview",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-pro-latest",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "rate_limited",
+      "ms": 86,
+      "bench": null,
+      "tags": [
+        "think",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-robotics-er-2-preview",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemini-robotics-er-2-streaming-preview",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemma-4-26b-a4b-it",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "gemma-4-31b-it",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "lyria-3-pro-preview",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "lyria-3.5",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "lyria-realtime-exp",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nano-banana-pro-preview",
+      "provider": "gemini",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "allam-2-7b",
+      "provider": "groq",
+      "lane": "blocked",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "blocked",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "canopylabs/orpheus-arabic-saudi",
+      "provider": "groq",
+      "lane": "blocked",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "blocked",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "canopylabs/orpheus-v1-english",
+      "provider": "groq",
+      "lane": "blocked",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "blocked",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "provider": "groq",
+      "lane": "blocked",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "blocked",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "provider": "groq",
+      "lane": "blocked",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "blocked",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "provider": "groq",
+      "lane": "blocked",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "blocked",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "codestral-2508",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "build"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "codestral-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "ok",
+      "ms": 960,
+      "bench": null,
+      "tags": [
+        "build"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "labs-leanstral-1-5",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "labs-leanstral-1-5-1",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "magistral-medium-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "rate_limited",
+      "ms": 213,
+      "bench": null,
+      "tags": [
+        "think"
+      ],
+      "pinned_in": [
+        "hermes:bolt",
+        "hermes:kenny",
+        "hermes:lambo",
+        "hermes:mercedes"
+      ],
+      "used": true
+    },
+    {
+      "id": "magistral-small-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ministral-14b-2512",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce",
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ministral-14b-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": true,
+      "state": "ok",
+      "ms": 381,
+      "bench": {
+        "det_pass": 0,
+        "det_n": 10,
+        "hang": false,
+        "nofab_fail": false
+      },
+      "tags": [
+        "produce",
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ministral-3b-2512",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ministral-3b-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ministral-8b-2512",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ministral-8b-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-code-fim-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "build"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-code-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "build"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-large-4",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think",
+        "build",
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-large-4-0",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think",
+        "build",
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-large-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think",
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-medium",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-medium-2604",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "rate_limited",
+      "ms": 310,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [
+        "hermes:pagani"
+      ],
+      "used": true
+    },
+    {
+      "id": "mistral-medium-3",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-medium-3-5",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-medium-3.5",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-medium-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "rate_limited",
+      "ms": 267,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [
+        "hermes:aston",
+        "hermes:extro",
+        "hermes:nissan"
+      ],
+      "used": true
+    },
+    {
+      "id": "mistral-moderation-2603",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-small-2603",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-small-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": true,
+      "state": "rate_limited",
+      "ms": 198,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-vibe-cli-fast",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-vibe-cli-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistral-vibe-cli-with-tools",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-mini-2602",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-mini-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-mini-realtime-2602",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-mini-realtime-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-mini-transcribe-3",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-mini-transcribe-3-0",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-mini-transcribe-realtime-2602",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-mini-transcribe-realtime-3",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-mini-transcribe-realtime-3-0",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-small-2507",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-small-latest",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-small-transcribe-3",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "voxtral-small-transcribe-3-0",
+      "provider": "mistral",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "EU",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "01-ai/yi-large",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "adept/fuyu-8b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ai21labs/jamba-1.5-large-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "aisingapore/sea-lion-7b-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "bigcode/starcoder2-15b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "build"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "databricks/dbrx-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "deepseek-ai/deepseek-coder-6.7b-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think",
+        "build"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "deepseek-ai/deepseek-v4.1-flash",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "hang",
+      "ms": 45015,
+      "bench": null,
+      "tags": [
+        "think",
+        "build",
+        "produce",
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "google/codegemma-1.1-7b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "google/codegemma-7b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "google/deplot",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "google/gemma-2b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "google/gemma-3-12b-it",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "google/gemma-3-4b-it",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "hang",
+      "ms": 45013,
+      "bench": null,
+      "tags": [
+        "produce",
+        "vision"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "google/recurrentgemma-2b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ibm/granite-3.0-3b-a800m-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ibm/granite-3.0-8b-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ibm/granite-34b-code-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "ibm/granite-8b-code-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "meta/codellama-70b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "meta/llama2-70b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "meta/muse-glimmer-30b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "microsoft/kosmos-2",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "microsoft/phi-3.5-moe-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "ok",
+      "ms": 1706,
+      "bench": null,
+      "tags": [
+        "think",
+        "produce",
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistralai/codestral-22b-instruct-v0.1",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "gone",
+      "ms": 111,
+      "bench": null,
+      "tags": [
+        "build"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistralai/mistral-7b-instruct-v0.3",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think",
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistralai/mistral-large-2-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "think",
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistralai/mistral-large-4-1t-a52b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "ok",
+      "ms": 6484,
+      "bench": {
+        "det_pass": 20,
+        "det_n": 20,
+        "hang": false,
+        "nofab_fail": false
+      },
+      "tags": [
+        "think",
+        "build",
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "mistralai/mixtral-8x22b-v0.1",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "moonshotai/kimi-k2.6",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "gone",
+      "ms": 154,
+      "bench": null,
+      "tags": [
+        "think",
+        "build",
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nv-mistralai/mistral-nemo-12b-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/ising-calibration-1.5-31b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/llama-3.1-nemotron-51b-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/llama-3.1-nemotron-70b-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/llama-3.1-nemotron-ultra-253b-v1",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "gone",
+      "ms": 136,
+      "bench": null,
+      "tags": [
+        "think",
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/llama3-chatqa-1.5-70b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/mistral-nemo-minitron-8b-8k-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce",
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/nemotron-3-super-120b-a12b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "gone",
+      "ms": 118,
+      "bench": null,
+      "tags": [
+        "think",
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "ok",
+      "ms": 4039,
+      "bench": {
+        "det_pass": 20,
+        "det_n": 20,
+        "hang": false,
+        "nofab_fail": false
+      },
+      "tags": [
+        "think",
+        "build",
+        "produce"
+      ],
+      "pinned_in": [
+        "cockpit:NVIDIA_KENNY_MODEL",
+        "cockpit:NVIDIA_SCRIPT_MODEL",
+        "cockpit:NVIDIA_OUTREACH_MODEL",
+        "cockpit:NVIDIA_BELFORT_MODEL",
+        "cockpit:NVIDIA_MAVERICK_MODEL"
+      ],
+      "used": true
+    },
+    {
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "ok",
+      "ms": 1317,
+      "bench": {
+        "det_pass": 20,
+        "det_n": 20,
+        "hang": false,
+        "nofab_fail": false
+      },
+      "tags": [
+        "produce",
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/nemotron-4-340b-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/nemotron-nano-3-30b-a3b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "gone",
+      "ms": 108,
+      "bench": null,
+      "tags": [
+        "produce",
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "nvidia/neva-22b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "hang",
+      "ms": 45007,
+      "bench": null,
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "poolside/laguna-xs-2.1",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "stepfun-ai/step-5-preview",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "writer/palmyra-creative-122b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "gone",
+      "ms": 118,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "writer/palmyra-fin-70b-32k",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "gone",
+      "ms": 112,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "writer/palmyra-med-70b",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "writer/palmyra-med-70b-32k",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": true,
+      "state": "hang",
+      "ms": 45018,
+      "bench": null,
+      "tags": [
+        "think",
+        "build",
+        "fast"
+      ],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "zyphra/zamba2-7b-instruct",
+      "provider": "nvidia",
+      "lane": "third_party_fleet",
+      "class_ceiling": "B",
+      "jurisdiction": "US",
+      "open_weight": false,
+      "state": "listed",
+      "ms": null,
+      "bench": null,
+      "tags": [],
+      "pinned_in": [],
+      "used": false
+    },
+    {
+      "id": "claude-fable-5-2",
+      "provider": "anthropic",
+      "lane": "anthropic",
+      "class_ceiling": "A",
+      "open_weight": false,
+      "state": "current",
+      "tags": [
+        "frontier"
+      ],
+      "pinned_in": [
+        "tier:frontier"
+      ],
+      "used": true
+    },
+    {
+      "id": "claude-opus-5-5",
+      "provider": "anthropic",
+      "lane": "anthropic",
+      "class_ceiling": "A",
+      "open_weight": false,
+      "state": "current",
+      "tags": [
+        "think/build"
+      ],
+      "pinned_in": [
+        "tier:think",
+        "tier:build"
+      ],
+      "used": true
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "lane": "anthropic",
+      "class_ceiling": "A",
+      "open_weight": false,
+      "state": "current",
+      "tags": [
+        "produce"
+      ],
+      "pinned_in": [
+        "tier:produce"
+      ],
+      "used": true
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "lane": "anthropic",
+      "class_ceiling": "A",
+      "open_weight": false,
+      "state": "current",
+      "tags": [
+        "fast"
+      ],
+      "pinned_in": [
+        "tier:fast"
+      ],
+      "used": true
+    },
+    {
+      "id": "claude-sonnet-5",
+      "provider": "anthropic",
+      "lane": "anthropic",
+      "class_ceiling": "A",
+      "open_weight": false,
+      "state": "legacy-pinned",
+      "tags": [],
+      "pinned_in": [
+        "loop:altego-content",
+        "loop:altego-mobile",
+        "loop:auctus-content",
+        "loop:auctus-pipeline",
+        "loop:bmw",
+        "loop:career-pipeline",
+        "loop:network-outreach",
+        "loop:propsignal-bridge-radar",
+        "loop:propsignal-enterprise",
+        "loop:rev-engine",
+        "loop:studio-content-engine",
+        "loop:wall-street-os",
+        "cron:registry.ps1",
+        "route:sonnet-5"
+      ],
+      "used": true
+    },
+    {
+      "id": "claude-opus-5",
+      "provider": "anthropic",
+      "lane": "anthropic",
+      "class_ceiling": "A",
+      "open_weight": false,
+      "state": "legacy-pinned",
+      "tags": [],
+      "pinned_in": [
+        "loop:auctus-content-quality",
+        "loop:ultron",
+        "route:opus-5"
+      ],
+      "used": true
+    },
+    {
+      "id": "claude-haiku-4-5-20251001",
+      "provider": "anthropic",
+      "lane": "anthropic",
+      "class_ceiling": "A",
+      "open_weight": false,
+      "state": "legacy-pinned",
+      "tags": [],
+      "pinned_in": [
+        "loop:inbox",
+        "route:haiku-4-5"
+      ],
+      "used": true
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "provider": "anthropic",
+      "lane": "anthropic",
+      "class_ceiling": "A",
+      "open_weight": false,
+      "state": "legacy-pinned",
+      "tags": [],
+      "pinned_in": [
+        "cron:registry.ps1"
+      ],
+      "used": true
+    },
+    {
+      "id": "claude-fable-5",
+      "provider": "anthropic",
+      "lane": "anthropic",
+      "class_ceiling": "A",
+      "open_weight": false,
+      "state": "legacy-pinned",
+      "tags": [],
+      "pinned_in": [
+        "route:fable-5"
+      ],
+      "used": true
+    }
+  ],
+  "tier_alternates": {
+    "think": [
+      {
+        "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+        "open_weight": true,
+        "bench": "20/20",
+        "ms": 4039,
+        "used": true
+      },
+      {
+        "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
+        "open_weight": true,
+        "bench": "20/20",
+        "ms": 6484,
+        "used": false
+      },
+      {
+        "ref": "nvidia:minimaxai/minimax-m3.1-flash",
+        "open_weight": true,
+        "bench": "unbenched",
+        "ms": 1706,
+        "used": false
+      }
+    ],
+    "build": [
+      {
+        "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+        "open_weight": true,
+        "bench": "20/20",
+        "ms": 4039,
+        "used": true
+      },
+      {
+        "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
+        "open_weight": true,
+        "bench": "20/20",
+        "ms": 6484,
+        "used": false
+      },
+      {
+        "ref": "mistral:codestral-latest",
+        "open_weight": false,
+        "bench": "unbenched",
+        "ms": 960,
+        "used": false
+      }
+    ],
+    "produce": [
+      {
+        "ref": "gemini:gemini-3.5-flash",
+        "open_weight": false,
+        "bench": "19/19",
+        "ms": 804,
+        "used": false
+      },
+      {
+        "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "open_weight": true,
+        "bench": "20/20",
+        "ms": 1317,
+        "used": false
+      },
+      {
+        "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+        "open_weight": true,
+        "bench": "20/20",
+        "ms": 4039,
+        "used": true
+      }
+    ],
+    "fast": [
+      {
+        "ref": "gemini:gemini-3.5-flash",
+        "open_weight": false,
+        "bench": "19/19",
+        "ms": 804,
+        "used": false
+      },
+      {
+        "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "open_weight": true,
+        "bench": "20/20",
+        "ms": 1317,
+        "used": false
+      },
+      {
+        "ref": "gemini:gemini-3.5-flash-lite",
+        "open_weight": false,
+        "bench": "12/20",
+        "ms": 520,
+        "used": true
+      }
+    ]
+  }
+}

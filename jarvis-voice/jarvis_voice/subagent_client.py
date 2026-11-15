@@ -236,7 +236,16 @@ _CLAUDE_TIMEOUT_FOR = {
 
 
 def default_engine(codename: str) -> str:
-    """'claude' for profile-less agents (chiefs/outbound), else 'hermes'."""
+    """'claude' for profile-less agents (chiefs/outbound), else 'hermes'.
+
+    bin/agents/tiers.json can flip one agent to its Hermes profile (third-party /
+    open model) with `"engine": "hermes"`. That's the plan-limit failover and the Class B
+    lane. Honoured only when the profile exists on disk, so a typo can never route an
+    agent to an engine that can't serve it (test_agent_roster_consistency).
+    """
+    want = ((_tiers().get("agents") or {}).get(codename) or {}).get("engine")
+    if want == "hermes" and (Path(_resolve_hermes_home()) / "profiles" / codename / "config.yaml").is_file():
+        return "hermes"
     return "claude" if codename in _CLAUDE_ONLY_AGENTS else "hermes"
 
 

@@ -39,5 +39,31 @@
     "mcp__jarvis__read_compass",
     "mcp__jarvis__read_vault_file",
     "mcp__jarvis__search_vault"
-  ]
+  ],
+  "engine": "claude",
+  "hermes_profile": true,
+  "alternates": [
+    {
+      "ref": "gemini:gemini-3.5-flash",
+      "open_weight": false,
+      "bench": "19/19",
+      "ms": 804,
+      "used": false
+    },
+    {
+      "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "open_weight": true,
+      "bench": "20/20",
+      "ms": 1317,
+      "used": false
+    },
+    {
+      "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+      "open_weight": true,
+      "bench": "20/20",
+      "ms": 4039,
+      "used": true
+    }
+  ],
+  "_alternates": "best LIVE non-Anthropic ids for this tier (bin/agents/models.py). Reachable only via engine: hermes, under the egress guard."
 }

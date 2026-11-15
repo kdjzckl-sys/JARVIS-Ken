@@ -1,151 +1,19 @@
 {
- "date": "2026-11-14",
- "weekday": "sat",
- "et_time": "13:08",
+ "date": "2026-11-15",
+ "weekday": "sun",
+ "et_time": "16:00",
  "utc_offset": -5,
- "generated_at": "2026-11-14T18:08:43+00:00",
+ "generated_at": "2026-11-15T21:00:44+00:00",
  "rule": "open now (closing soonest) > opens later today > hours unknown > closed today; contacted before sourced",
  "callable_counts": {
-  "open-now": 30,
-  "likely-open": 405,
-  "unknown": 774,
-  "closed-for-today": 7,
-  "closed-today": 7
+  "open-now": 18,
+  "likely-open": 332,
+  "unknown": 853,
+  "closed-today": 15,
+  "closed-for-today": 5
  },
  "hours_coverage": "80 of 1539 leads",
  "leads": [
-  {
-   "id": "mortgage-xpress-llc",
-   "title": "Mortgage Xpress LLC",
-   "stage": "contacted",
-   "phone": "(973) 363-3630",
-   "status": "open-now",
-   "hours_today": "10:00-14:00",
-   "hours_source": "https://www.mtgxpress.com/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "golden-mortgage-corporation",
-   "title": "Golden Mortgage Corporation",
-   "stage": "contacted",
-   "phone": "908-722-9217",
-   "status": "open-now",
-   "hours_today": "10:00-14:00",
-   "hours_source": "https://www.goldmortgage.com/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "elite-motorsports",
-   "title": "Elite Motorsports",
-   "stage": "sourced",
-   "phone": "631-775-6634",
-   "status": "open-now",
-   "hours_today": "09:00-14:00",
-   "hours_source": "https://elitemotorsport.net/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "pipe-fitters-plumbing-heating-cooling-llc",
-   "title": "Pipe Fitters Plumbing Heating & Cooling LLC",
-   "stage": "sourced",
-   "phone": "908-241-2362",
-   "status": "open-now",
-   "hours_today": "07:00-14:00",
-   "hours_source": "https://www.pipefittersplumbing.com/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "hudson-realty-group-bhs-nj",
-   "title": "Hudson Realty Group (BHS NJ)",
-   "stage": "sourced",
-   "phone": "201-478-6714",
-   "status": "open-now",
-   "hours_today": "10:00-15:00",
-   "hours_source": "https://hudsonrealtygroup.com/",
-   "confidence": "high",
-   "why": null
-  },
-  {
-   "id": "loandepot-hoboken",
-   "title": "loanDepot Hoboken",
-   "stage": "sourced",
-   "phone": "201-796-6441",
-   "status": "open-now",
-   "hours_today": "08:00-15:00",
-   "hours_source": "https://www.loandepot.com/contact/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "hudson-realty-group-page",
-   "title": "Hudson Realty Group - Page",
-   "stage": "sourced",
-   "phone": "201-478-6714",
-   "status": "open-now",
-   "hours_today": "10:00-15:00",
-   "hours_source": "https://hudsonrealtygroup.com/",
-   "confidence": "high",
-   "why": null
-  },
-  {
-   "id": "hudson-realty-group-sullivan-beier",
-   "title": "Hudson Realty Group - Sullivan-Beier",
-   "stage": "sourced",
-   "phone": "201-478-6714",
-   "status": "open-now",
-   "hours_today": "10:00-15:00",
-   "hours_source": "https://hudsonrealtygroup.com/",
-   "confidence": "high",
-   "why": null
-  },
-  {
-   "id": "hudson-realty-group-bhs",
-   "title": "Hudson Realty Group (BHS)",
-   "stage": "sourced",
-   "phone": "201-478-6714",
-   "status": "open-now",
-   "hours_today": "10:00-15:00",
-   "hours_source": "https://hudsonrealtygroup.com/",
-   "confidence": "high",
-   "why": null
-  },
-  {
-   "id": "keller-williams-city-life-realty-hoboken",
-   "title": "Keller Williams City Life Realty Hoboken",
-   "stage": "contacted",
-   "phone": "201-659-8600",
-   "status": "open-now",
-   "hours_today": "10:00-16:00",
-   "hours_source": "https://kwcitylifehoboken.com/",
-   "confidence": "high",
-   "why": null
-  },
-  {
-   "id": "alliance-community-healthcare",
-   "title": "Alliance Community Healthcare",
-   "stage": "sourced",
-   "phone": null,
-   "status": "open-now",
-   "hours_today": "09:00-16:00",
-   "hours_source": "https://alliancech.org/",
-   "confidence": "high",
-   "why": null
-  },
-  {
-   "id": "kw-city-life-hoboken-second-team",
-   "title": "KW City Life Hoboken second team",
-   "stage": "sourced",
-   "phone": "201-659-8600",
-   "status": "open-now",
-   "hours_today": "10:00-16:00",
-   "hours_source": "https://kwcitylifehoboken.com/",
-   "confidence": "high",
-   "why": null
-  },
   {
    "id": "brokers-3-realtors-inc",
    "title": "Brokers 3 Realtors Inc",
@@ -191,39 +59,6 @@
    "why": null
   },
   {
-   "id": "jill-guzman-realty-inc",
-   "title": "Jill Guzman Realty Inc.",
-   "stage": "sourced",
-   "phone": "(908) 353-6611",
-   "status": "open-now",
-   "hours_today": "11:00-17:00",
-   "hours_source": "https://jillguzmanrealty.com/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "newark-community-health-centers-inc",
-   "title": "Newark Community Health Centers, Inc.",
-   "stage": "sourced",
-   "phone": null,
-   "status": "open-now",
-   "hours_today": "09:00-17:00",
-   "hours_source": "https://www.nchcfqhc.org/locations/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "unique-photo",
-   "title": "Unique Photo",
-   "stage": "sourced",
-   "phone": "973-377-2007",
-   "status": "open-now",
-   "hours_today": "10:00-17:00, 10:00-17:00",
-   "hours_source": "https://www.uniquephoto.com/",
-   "confidence": "high",
-   "why": null
-  },
-  {
    "id": "coldwell-banker-realty-hoboken",
    "title": "Coldwell Banker Realty - Hoboken",
    "stage": "contacted",
@@ -237,7 +72,7 @@
   {
    "id": "gold-coast-property-maintenance",
    "title": "Gold Coast Property Maintenance",
-   "stage": "sourced",
+   "stage": "contacted",
    "phone": "551-689-9582",
    "status": "open-now",
    "hours_today": "08:00-18:00",
@@ -325,7 +160,7 @@
   {
    "id": "gladiator-services-llc-fka-jd-hodges-plumbing-mechanical",
    "title": "Gladiator Services LLC (fka JD Hodges Plumbing & Mechanical)",
-   "stage": "sourced",
+   "stage": "contacted",
    "phone": "(201) 497-3312",
    "status": "open-now",
    "hours_today": "00:00-23:59",
@@ -336,11 +171,33 @@
   {
    "id": "rupcoe-plumbing-heating-air-conditioning",
    "title": "RupCoe Plumbing, Heating & Air Conditioning",
-   "stage": "sourced",
+   "stage": "contacted",
    "phone": "908-226-1616",
    "status": "open-now",
    "hours_today": "00:00-23:59",
    "hours_source": "https://www.rupcoeplumbing.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "force-plumbing-heating-llc",
+   "title": "Force Plumbing & Heating LLC",
+   "stage": "contacted",
+   "phone": "732-850-5720",
+   "status": "open-now",
+   "hours_today": "00:00-23:59",
+   "hours_source": "https://www.forceplumbingandheating.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "maccabi-plumbing-heating",
+   "title": "Maccabi Plumbing & Heating",
+   "stage": "sourced",
+   "phone": "(908) 376-9159",
+   "status": "open-now",
+   "hours_today": "00:00-23:59",
+   "hours_source": "https://maccabiplumbing.com/",
    "confidence": "high",
    "why": null
   },
@@ -352,17 +209,6 @@
    "status": "open-now",
    "hours_today": "00:00-23:59",
    "hours_source": "https://jeffburkeplumbing.com/",
-   "confidence": "high",
-   "why": null
-  },
-  {
-   "id": "force-plumbing-heating-llc",
-   "title": "Force Plumbing & Heating LLC",
-   "stage": "sourced",
-   "phone": "732-850-5720",
-   "status": "open-now",
-   "hours_today": "00:00-23:59",
-   "hours_source": "https://www.forceplumbingandheating.com/",
    "confidence": "high",
    "why": null
   },
@@ -387,17 +233,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "platinum-forbes-global-properties",
-   "title": "Platinum Forbes Global Properties",
-   "stage": "contacted",
-   "phone": "212-825-0050",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "bohemia-realty-group",
@@ -552,17 +387,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "special-properties-brook-hollow-group-inc",
-   "title": "Special Properties (Brook Hollow Group Inc)",
-   "stage": "contacted",
-   "phone": "(201) 934-9300",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "hauss-dwell-real-estate",
@@ -807,17 +631,6 @@
    "why": "industry norm, unverified: real estate"
   },
   {
-   "id": "tverdov-housing",
-   "title": "Tverdov Housing",
-   "stage": "contacted",
-   "phone": "(732) 344-0701",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "mig-real-estate",
    "title": "MIG Real Estate",
    "stage": "contacted",
@@ -882,17 +695,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "smith-hanten-properties-llc",
-   "title": "Smith Hanten Properties LLC",
-   "stage": "contacted",
-   "phone": "718-834-0300",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "accord-real-estate-group",
@@ -1027,15 +829,15 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "pollock-properties-group",
-   "title": "Pollock Properties Group",
+   "id": "jill-guzman-realty-inc",
+   "title": "Jill Guzman Realty Inc.",
    "stage": "contacted",
-   "phone": "(973) 544-8484",
+   "phone": "(908) 353-6611",
    "status": "likely-open",
    "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
+   "hours_source": "https://jillguzmanrealty.com/",
+   "confidence": "medium",
+   "why": "industry norm, unverified: realty"
   },
   {
    "id": "kza-realty-group-inc",
@@ -1047,17 +849,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "sutton-property-management",
-   "title": "Sutton Property Management",
-   "stage": "contacted",
-   "phone": "(201) 996-1900",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "r2m-realty-inc-ready-to-move",
@@ -1082,17 +873,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "zona-properties",
-   "title": "Zona Properties",
-   "stage": "contacted",
-   "phone": "585-506-9430",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": "https://www.zonaproperties.com/contact/",
-   "confidence": "medium",
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "tishler-realty-group",
    "title": "Tishler Realty Group",
    "stage": "contacted",
@@ -1102,39 +882,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "veno-properties",
-   "title": "Veno Properties",
-   "stage": "contacted",
-   "phone": "518-400-0706",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "stevens-property-management",
-   "title": "Stevens Property Management",
-   "stage": "contacted",
-   "phone": "845-520-9577",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "richmond-property-management",
-   "title": "Richmond Property Management",
-   "stage": "contacted",
-   "phone": "718-351-4013",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "hudson-heritage-realty-inc",
@@ -1256,17 +1003,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "sutton-equity-sutton-property-management",
-   "title": "Sutton Equity / Sutton Property Management",
-   "stage": "contacted",
-   "phone": "(201) 996-1900",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "coccia-realty-better-homes-gardens-kearny-second-location",
@@ -1508,7 +1244,7 @@
    "hours_today": null,
    "hours_source": null,
    "confidence": null,
-   "why": "industry norm, unverified: pet care"
+   "why": "industry norm, unverified: emergency"
   },
   {
    "id": "team-car-wash-holdings-llc-team-car-wash",
@@ -1555,6 +1291,17 @@
    "why": "industry norm, unverified: real estate"
   },
   {
+   "id": "fleetwood-realty",
+   "title": "Fleetwood Realty",
+   "stage": "contacted",
+   "phone": "(914) 447-2975",
+   "status": "likely-open",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": "industry norm, unverified: real estate"
+  },
+  {
    "id": "harrison-realty",
    "title": "Harrison Realty",
    "stage": "sourced",
@@ -1575,17 +1322,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "2sixty-property-management",
-   "title": "2Sixty Property Management",
-   "stage": "sourced",
-   "phone": "(201) 377-1898",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "galaxy-realty-hudson-one-realty",
@@ -1962,17 +1698,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "stone-rose-properties",
-   "title": "Stone Rose Properties",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "summit-baldwin-realty-llc",
    "title": "Summit Baldwin Realty LLC",
    "stage": "sourced",
@@ -2182,17 +1907,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "prestige-properties",
-   "title": "Prestige Properties",
-   "stage": "sourced",
-   "phone": "973-860-7595",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "westside-realty-group-llc",
    "title": "Westside Realty Group LLC",
    "stage": "sourced",
@@ -2312,17 +2026,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "hp-properties",
-   "title": "HP Properties",
-   "stage": "sourced",
-   "phone": "(201) 751-5111",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "jeremiahs-realty-llc",
@@ -2512,17 +2215,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "identity-properties-llc",
-   "title": "Identity Properties LLC",
-   "stage": "sourced",
-   "phone": "(908) 913-7762",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "the-chen-agency-port-imperial-real-estate-studio",
    "title": "The Chen Agency / Port Imperial Real Estate Studio",
    "stage": "sourced",
@@ -2567,28 +2259,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "corner-property-management",
-   "title": "Corner Property Management",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "prominent-properties-sothebys-weehawken",
-   "title": "Prominent Properties Sotheby's - Weehawken",
-   "stage": "sourced",
-   "phone": "201-223-4207",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "hudson-digs-realty",
    "title": "Hudson Digs Realty",
    "stage": "sourced",
@@ -2631,83 +2301,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "hudson-property-management-llc",
-   "title": "Hudson Property Management LLC",
-   "stage": "sourced",
-   "phone": "201-884-1398",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "quality-urban-properties-inc",
-   "title": "Quality Urban Properties Inc",
-   "stage": "sourced",
-   "phone": "201-339-3481",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "viza-property-management",
-   "title": "Viza Property Management",
-   "stage": "sourced",
-   "phone": "551-209-2540",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "mile-square-property-management-llc",
-   "title": "Mile Square Property Management LLC",
-   "stage": "sourced",
-   "phone": "201-356-7320",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "panepinto-properties",
-   "title": "Panepinto Properties",
-   "stage": "sourced",
-   "phone": "201-521-9000",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "ironstate-development-properties",
-   "title": "Ironstate Development / Properties",
-   "stage": "sourced",
-   "phone": "201-963-5200",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "bijou-properties",
-   "title": "Bijou Properties",
-   "stage": "sourced",
-   "phone": "201-222-2580",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "kre-group-kushner-real-estate",
@@ -2831,17 +2424,6 @@
    "why": "industry norm, unverified: real estate"
   },
   {
-   "id": "prominent-properties-sothebys-hoboken",
-   "title": "Prominent Properties Sotheby's - Hoboken",
-   "stage": "sourced",
-   "phone": "201-795-5200",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "keller-williams-city-life-jc-realty",
    "title": "Keller Williams City Life JC Realty",
    "stage": "sourced",
@@ -2884,17 +2466,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "berkshire-hathaway-homeservices-hudson-river-properties",
-   "title": "Berkshire Hathaway HomeServices Hudson River Properties",
-   "stage": "sourced",
-   "phone": "201-216-0909",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "hudson-place-realty-now-corcoran-ss",
@@ -3029,50 +2600,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "historic-downtown-property-management",
-   "title": "Historic Downtown Property Management",
-   "stage": "sourced",
-   "phone": "201-963-1222",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "arc-property-management",
-   "title": "ARC Property Management",
-   "stage": "sourced",
-   "phone": "551-444-9010",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "6th-borough-property-management",
-   "title": "6th Borough Property Management",
-   "stage": "sourced",
-   "phone": "201-335-8809",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "bellagio-property-management",
-   "title": "Bellagio Property Management",
-   "stage": "sourced",
-   "phone": "800-778-0372",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "exit-on-the-hudson-realty-annette-cell",
    "title": "EXIT On The Hudson Realty (Annette cell)",
    "stage": "sourced",
@@ -3104,17 +2631,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "sjp-properties-hoboken-waterfront",
-   "title": "SJP Properties (Hoboken Waterfront)",
-   "stage": "sourced",
-   "phone": "973-540-9300",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "better-homes-realty-nj-corp",
@@ -3172,39 +2688,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "proactive-property-management",
-   "title": "Proactive Property Management",
-   "stage": "sourced",
-   "phone": "(973) 330-8261",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "west-of-hudson-properties",
-   "title": "West of Hudson Properties",
-   "stage": "sourced",
-   "phone": "(201) 312-3125",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "pegasus-properties",
-   "title": "Pegasus Properties",
-   "stage": "sourced",
-   "phone": "(201) 716-3080",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "sculptor-real-estate",
    "title": "Sculptor Real Estate",
    "stage": "sourced",
@@ -3260,28 +2743,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "shamco-management-corp",
-   "title": "Shamco Management Corp.",
-   "stage": "sourced",
-   "phone": "(718) 856-4900",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "viking-residential",
-   "title": "Viking Residential",
-   "stage": "sourced",
-   "phone": "(856) 488-2500",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "jwb-real-estate-capital",
    "title": "JWB Real Estate Capital",
    "stage": "sourced",
@@ -3293,28 +2754,6 @@
    "why": "industry norm, unverified: real estate"
   },
   {
-   "id": "corsa-management",
-   "title": "Corsa Management",
-   "stage": "sourced",
-   "phone": "(973) 763-5791",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "universal-property-management",
-   "title": "Universal Property Management",
-   "stage": "sourced",
-   "phone": "(973) 292-1200",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "excalibur-homes",
    "title": "Excalibur Homes",
    "stage": "sourced",
@@ -3324,149 +2763,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: homes"
-  },
-  {
-   "id": "specialized-property-management",
-   "title": "Specialized Property Management",
-   "stage": "sourced",
-   "phone": "(972) 233-1888",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "hekemian-co",
-   "title": "Hekemian & Co.",
-   "stage": "sourced",
-   "phone": "(201) 487-1500",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "taylor-management-company",
-   "title": "Taylor Management Company",
-   "stage": "sourced",
-   "phone": "(973) 267-9000",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "homeriver-group-dallas-fort-worth-office",
-   "title": "HomeRiver Group (Dallas/Fort Worth office)",
-   "stage": "sourced",
-   "phone": "(214) 903-4663",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "mccaw-property-management",
-   "title": "McCaw Property Management",
-   "stage": "sourced",
-   "phone": "(817) 491-2553",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "sureway-property-management",
-   "title": "SureWay Property Management",
-   "stage": "sourced",
-   "phone": "(856) 552-0505",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "sgi-property-management",
-   "title": "SGI Property Management",
-   "stage": "sourced",
-   "phone": "(972) 746-4557",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "blue-crown-properties",
-   "title": "Blue Crown Properties",
-   "stage": "sourced",
-   "phone": "(214) 432-4115",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "ashoka-lion",
-   "title": "Ashoka Lion",
-   "stage": "sourced",
-   "phone": "(832) 364-6025",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "real-property-management-charlotte",
-   "title": "Real Property Management (Charlotte",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "nj-standard-management",
-   "title": "NJ Standard Management",
-   "stage": "sourced",
-   "phone": "(201) 531-1120",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "cms-property-management",
-   "title": "CMS Property Management",
-   "stage": "sourced",
-   "phone": "(732) 838-3000",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "rockwell-management-corp",
-   "title": "Rockwell Management Corp",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "century-21-venture-real-estate",
@@ -3588,17 +2884,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "home-sweet-home-properties-inc",
-   "title": "Home Sweet Home Properties Inc.",
-   "stage": "sourced",
-   "phone": "(914) 350-2168",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "ruane-realty-inc",
@@ -3744,182 +3029,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "signature-premier-properties",
-   "title": "Signature Premier Properties",
-   "stage": "sourced",
-   "phone": "631-642-2300",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "rockwell-management-corporation",
-   "title": "Rockwell Management Corporation",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "barrys-auto-body",
-   "title": "Barry's Auto Body",
-   "stage": "sourced",
-   "phone": "718-948-8585",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: auto (:body|repair|group|sales)"
-  },
-  {
-   "id": "johnnys-auto-body",
-   "title": "Johnny's Auto Body",
-   "stage": "sourced",
-   "phone": "718-442-7786",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: auto (:body|repair|group|sales)"
-  },
-  {
-   "id": "d-h-auto-body",
-   "title": "D & H Auto Body",
-   "stage": "sourced",
-   "phone": "718-847-7722",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: auto (:body|repair|group|sales)"
-  },
-  {
-   "id": "shore-view-property-management",
-   "title": "Shore View Property Management",
-   "stage": "sourced",
-   "phone": "732-642-6285",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "mem-property-management",
-   "title": "MEM Property Management",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "advanced-property-management-inc",
-   "title": "Advanced Property Management Inc",
-   "stage": "sourced",
-   "phone": "(973) 975-0000",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "association-advisors-new-jersey",
-   "title": "Association Advisors New Jersey",
-   "stage": "sourced",
-   "phone": "(732) 294-8882",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "cabrera-property-management",
-   "title": "Cabrera Property Management",
-   "stage": "sourced",
-   "phone": "(609) 729-9185",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "connection-property-management-of-nj",
-   "title": "Connection Property Management of NJ",
-   "stage": "sourced",
-   "phone": "(856) 652-9694",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "westchester-property-management-group-inc",
-   "title": "Westchester Property Management Group Inc",
-   "stage": "sourced",
-   "phone": "(914) 686-9500",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "brooklyn-property-managers",
-   "title": "Brooklyn Property Managers",
-   "stage": "sourced",
-   "phone": "(718) 972-0700",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "brownstone-property-group",
-   "title": "Brownstone Property Group",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "leiter-property-management",
-   "title": "Leiter Property Management",
-   "stage": "sourced",
-   "phone": "(718) 387-3700",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "denali-property-management-inc",
-   "title": "Denali Property Management Inc",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "blue-hill-realty",
    "title": "Blue Hill Realty",
    "stage": "sourced",
@@ -3929,28 +3038,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "citiside-property-management",
-   "title": "Citiside Property Management",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "out-fast-property-management-llc",
-   "title": "Out Fast Property Management LLC",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "service-star-realty",
@@ -3975,50 +3062,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "peak-property-management",
-   "title": "Peak Property Management",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "ackley-florida-property-management-inc",
-   "title": "Ackley Florida Property Management Inc",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "maxfield-property-management-crmc",
-   "title": "Maxfield Property Management CRMC",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "kerr-properties-inc",
-   "title": "Kerr Properties Inc",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "colorado-realty-and-property-management-inc",
    "title": "Colorado Realty and Property Management Inc",
    "stage": "sourced",
@@ -4039,39 +3082,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "foursquare-property-management",
-   "title": "Foursquare Property Management",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "bryant-properties-llc",
-   "title": "Bryant Properties LLC",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "essential-property-management",
-   "title": "Essential Property Management",
-   "stage": "sourced",
-   "phone": "516-868-5224",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "rondinelli-real-estate",
@@ -4096,17 +3106,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "ewc-property-management",
-   "title": "EWC Property Management",
-   "stage": "sourced",
-   "phone": "718-980-3657",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "realty-performance-group",
    "title": "Realty Performance Group",
    "stage": "sourced",
@@ -4116,17 +3115,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "citadel-property-management",
-   "title": "Citadel Property Management",
-   "stage": "sourced",
-   "phone": "646-654-0722",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "fischer-real-estate-brokers-richard-c-fischer-inc",
@@ -4149,17 +3137,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "ridgeco-properties-inc",
-   "title": "Ridgeco Properties Inc.",
-   "stage": "sourced",
-   "phone": "201-568-4450",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "walter-r-breyer-real-estate-co-inc",
@@ -4248,17 +3225,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "cornerstone-properties-of-long-island",
-   "title": "Cornerstone Properties of Long Island",
-   "stage": "sourced",
-   "phone": "631-573-6394",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "northshore-properties-realty",
@@ -4437,17 +3403,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "bijou-properties-second-dm",
-   "title": "Bijou Properties second DM",
-   "stage": "sourced",
-   "phone": "201-222-2580",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "cervelli-real-estate-property-management-bayonne",
    "title": "Cervelli Real Estate & Property Management - Bayonne",
    "stage": "sourced",
@@ -4459,17 +3414,6 @@
    "why": "industry norm, unverified: real estate"
   },
   {
-   "id": "mile-square-property-management",
-   "title": "Mile Square Property Management",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "advance-realty",
    "title": "Advance Realty",
    "stage": "sourced",
@@ -4479,17 +3423,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "sjp-properties",
-   "title": "SJP Properties",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "howard-hanna-rand-realty-jersey-city",
@@ -4589,28 +3522,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: realty"
-  },
-  {
-   "id": "joseph-panepinto-properties-co-projects",
-   "title": "Joseph Panepinto Properties co-projects",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "salt-cedar-properties",
-   "title": "Salt + Cedar Properties",
-   "stage": "sourced",
-   "phone": "908-244-6891",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "migrate-realty-llc",
@@ -4756,17 +3667,6 @@
    "why": "industry norm, unverified: realty"
   },
   {
-   "id": "silverman",
-   "title": "Silverman",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "cervelli-real-estate-property-mgmt",
    "title": "Cervelli Real Estate & Property Mgmt",
    "stage": "sourced",
@@ -4776,50 +3676,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "shamco-management-shamah-properties",
-   "title": "Shamco Management (Shamah Properties)",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
-   "id": "value-companies",
-   "title": "Value Companies",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "taylor-management",
-   "title": "Taylor Management",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
-   "id": "homeriver-group-dfw-office",
-   "title": "HomeRiver Group (DFW office)",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "davis-realtors-davis-realty-group-inc",
@@ -5018,17 +3874,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: homes"
-  },
-  {
-   "id": "ent-cbre-group",
-   "title": "CBRE Group",
-   "stage": "sourced",
-   "phone": null,
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
   },
   {
    "id": "ent-invitation-homes",
@@ -5438,17 +4283,6 @@
    "why": "industry norm, unverified: real estate"
   },
   {
-   "id": "fleetwood-realty",
-   "title": "Fleetwood Realty",
-   "stage": "sourced",
-   "phone": "(914) 447-2975",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: real estate"
-  },
-  {
    "id": "double-c-realty",
    "title": "Double C Realty",
    "stage": "sourced",
@@ -5603,17 +4437,6 @@
    "why": "industry norm, unverified: real estate"
   },
   {
-   "id": "harlem-property-management",
-   "title": "Harlem Property Management",
-   "stage": "sourced",
-   "phone": "(212) 280-6823",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
-  },
-  {
    "id": "j-m-realty-services-corp",
    "title": "J & M Realty Services Corp",
    "stage": "sourced",
@@ -5636,17 +4459,6 @@
    "why": "industry norm, unverified: real estate"
   },
   {
-   "id": "matthew-adam-properties",
-   "title": "Matthew Adam Properties",
-   "stage": "sourced",
-   "phone": "(212) 699-8900",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "dawning-real-estate-inc",
    "title": "Dawning Real Estate Inc",
    "stage": "sourced",
@@ -5656,17 +4468,6 @@
    "hours_source": null,
    "confidence": null,
    "why": "industry norm, unverified: real estate"
-  },
-  {
-   "id": "dome-property-management-inc",
-   "title": "Dome Property Management, Inc.",
-   "stage": "sourced",
-   "phone": "(718) 605-2500",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: property management"
   },
   {
    "id": "edna-mashaal-realty-llc",
@@ -5757,39 +4558,6 @@
    "why": "industry norm, unverified: real estate"
   },
   {
-   "id": "hudson-river-moving-storage",
-   "title": "Hudson River Moving & Storage",
-   "stage": "sourced",
-   "phone": "201-672-0734",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: moving"
-  },
-  {
-   "id": "depasquale-salon-systems",
-   "title": "DePasquale Salon Systems",
-   "stage": "sourced",
-   "phone": "201-797-9101",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: salon"
-  },
-  {
-   "id": "woodmont-properties",
-   "title": "Woodmont Properties",
-   "stage": "sourced",
-   "phone": "973-316-9400",
-   "status": "likely-open",
-   "hours_today": null,
-   "hours_source": null,
-   "confidence": null,
-   "why": "industry norm, unverified: properties"
-  },
-  {
    "id": "bond-new-york",
    "title": "BOND New York",
    "stage": "contacted",
@@ -5838,6 +4606,17 @@
    "title": "REAL New York",
    "stage": "contacted",
    "phone": "(212) 688-1000",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "platinum-forbes-global-properties",
+   "title": "Platinum Forbes Global Properties",
+   "stage": "contacted",
+   "phone": "212-825-0050",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -6120,6 +4899,17 @@
    "why": null
   },
   {
+   "id": "special-properties-brook-hollow-group-inc",
+   "title": "Special Properties (Brook Hollow Group Inc)",
+   "stage": "contacted",
+   "phone": "(201) 934-9300",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "allstate-title-agency-llc",
    "title": "Allstate Title Agency LLC",
    "stage": "contacted",
@@ -6172,6 +4962,17 @@
    "hours_today": null,
    "hours_source": null,
    "confidence": null,
+   "why": null
+  },
+  {
+   "id": "keller-williams-park-views-secaucus-mc",
+   "title": "Keller Williams Park Views (Secaucus MC)",
+   "stage": "contacted",
+   "phone": "201-939-0050",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": "https://www.kwparkviews.com/offices",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -6289,6 +5090,17 @@
    "title": "Kislak Company",
    "stage": "contacted",
    "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "tverdov-housing",
+   "title": "Tverdov Housing",
+   "stage": "contacted",
+   "phone": "(732) 344-0701",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -6527,6 +5339,17 @@
    "why": null
   },
   {
+   "id": "smith-hanten-properties-llc",
+   "title": "Smith Hanten Properties LLC",
+   "stage": "contacted",
+   "phone": "718-834-0300",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "brick-mortar-llc",
    "title": "Brick&Mortar LLC",
    "stage": "contacted",
@@ -6560,6 +5383,17 @@
    "why": null
   },
   {
+   "id": "pollock-properties-group",
+   "title": "Pollock Properties Group",
+   "stage": "contacted",
+   "phone": "(973) 544-8484",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "prestige-title-agency-inc",
    "title": "Prestige Title Agency Inc",
    "stage": "contacted",
@@ -6568,6 +5402,17 @@
    "hours_today": null,
    "hours_source": "https://prestigetitle.net/",
    "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "sutton-property-management",
+   "title": "Sutton Property Management",
+   "stage": "contacted",
+   "phone": "(201) 996-1900",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
    "why": null
   },
   {
@@ -6670,6 +5515,28 @@
    "why": null
   },
   {
+   "id": "alliance-community-healthcare",
+   "title": "Alliance Community Healthcare",
+   "stage": "contacted",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": "https://alliancech.org/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "zona-properties",
+   "title": "Zona Properties",
+   "stage": "contacted",
+   "phone": "585-506-9430",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": "https://www.zonaproperties.com/contact/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "hudson-property-services",
    "title": "Hudson Property Services",
    "stage": "contacted",
@@ -6725,6 +5592,17 @@
    "why": null
   },
   {
+   "id": "veno-properties",
+   "title": "Veno Properties",
+   "stage": "contacted",
+   "phone": "518-400-0706",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "keyrenter-north-jersey",
    "title": "Keyrenter North Jersey",
    "stage": "contacted",
@@ -6736,10 +5614,32 @@
    "why": null
   },
   {
+   "id": "stevens-property-management",
+   "title": "Stevens Property Management",
+   "stage": "contacted",
+   "phone": "845-520-9577",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "carollo-management",
    "title": "Carollo Management",
    "stage": "contacted",
    "phone": "718-366-6636",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "richmond-property-management",
+   "title": "Richmond Property Management",
+   "stage": "contacted",
+   "phone": "718-351-4013",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -6773,6 +5673,17 @@
    "title": "R New York",
    "stage": "contacted",
    "phone": "212-688-1000",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "sutton-equity-sutton-property-management",
+   "title": "Sutton Equity / Sutton Property Management",
+   "stage": "contacted",
+   "phone": "(201) 996-1900",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -7275,6 +6186,17 @@
    "why": null
   },
   {
+   "id": "municipal-credit-union-mcu",
+   "title": "Municipal Credit Union (MCU)",
+   "stage": "contacted",
+   "phone": "(212) 238-3300",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": "https://www.nymcu.org/branch-and-atm-locations",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "falcon-rappaport-berkman-llp",
    "title": "Falcon Rappaport & Berkman LLP",
    "stage": "contacted",
@@ -7495,6 +6417,17 @@
    "why": null
   },
   {
+   "id": "2sixty-property-management",
+   "title": "2Sixty Property Management",
+   "stage": "sourced",
+   "phone": "(201) 377-1898",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "rppm-llc",
    "title": "RPPM LLC",
    "stage": "sourced",
@@ -7594,6 +6527,17 @@
    "why": null
   },
   {
+   "id": "stone-rose-properties",
+   "title": "Stone Rose Properties",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "windsor-warner-llc",
    "title": "Windsor Warner LLC",
    "stage": "sourced",
@@ -7671,10 +6615,32 @@
    "why": null
   },
   {
+   "id": "prestige-properties",
+   "title": "Prestige Properties",
+   "stage": "sourced",
+   "phone": "973-860-7595",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "stack-and-stack-llc",
    "title": "Stack and Stack LLC",
    "stage": "sourced",
    "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "hp-properties",
+   "title": "HP Properties",
+   "stage": "sourced",
+   "phone": "(201) 751-5111",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -7726,8 +6692,30 @@
    "why": null
   },
   {
+   "id": "identity-properties-llc",
+   "title": "Identity Properties LLC",
+   "stage": "sourced",
+   "phone": "(908) 913-7762",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "skye-management",
    "title": "Skye Management",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "corner-property-management",
+   "title": "Corner Property Management",
    "stage": "sourced",
    "phone": null,
    "status": "unknown",
@@ -7884,6 +6872,17 @@
    "title": "Compass NJ (JC team-branded entities)",
    "stage": "sourced",
    "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "prominent-properties-sothebys-weehawken",
+   "title": "Prominent Properties Sotheby's - Weehawken",
+   "stage": "sourced",
+   "phone": "201-223-4207",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -8056,6 +7055,28 @@
    "why": null
   },
   {
+   "id": "hudson-property-management-llc",
+   "title": "Hudson Property Management LLC",
+   "stage": "sourced",
+   "phone": "201-884-1398",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "quality-urban-properties-inc",
+   "title": "Quality Urban Properties Inc",
+   "stage": "sourced",
+   "phone": "201-339-3481",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "jp-management-llc",
    "title": "JP Management LLC",
    "stage": "sourced",
@@ -8071,6 +7092,28 @@
    "title": "GN Management & Developers",
    "stage": "sourced",
    "phone": "201-266-0456",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "viza-property-management",
+   "title": "Viza Property Management",
+   "stage": "sourced",
+   "phone": "551-209-2540",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "mile-square-property-management-llc",
+   "title": "Mile Square Property Management LLC",
+   "stage": "sourced",
+   "phone": "201-356-7320",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -8104,6 +7147,39 @@
    "title": "Silverman Building - Paul S",
    "stage": "sourced",
    "phone": "201-435-8000",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "panepinto-properties",
+   "title": "Panepinto Properties",
+   "stage": "sourced",
+   "phone": "201-521-9000",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "ironstate-development-properties",
+   "title": "Ironstate Development / Properties",
+   "stage": "sourced",
+   "phone": "201-963-5200",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "bijou-properties",
+   "title": "Bijou Properties",
+   "stage": "sourced",
+   "phone": "201-222-2580",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -8221,6 +7297,28 @@
    "why": null
   },
   {
+   "id": "prominent-properties-sothebys-hoboken",
+   "title": "Prominent Properties Sotheby's - Hoboken",
+   "stage": "sourced",
+   "phone": "201-795-5200",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "berkshire-hathaway-homeservices-hudson-river-properties",
+   "title": "Berkshire Hathaway HomeServices Hudson River Properties",
+   "stage": "sourced",
+   "phone": "201-216-0909",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "the-pinto-group-compass",
    "title": "The Pinto Group (Compass)",
    "stage": "sourced",
@@ -8280,6 +7378,39 @@
    "title": "JC/NB Property Owners",
    "stage": "sourced",
    "phone": "201-963-1222",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "historic-downtown-property-management",
+   "title": "Historic Downtown Property Management",
+   "stage": "sourced",
+   "phone": "201-963-1222",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "arc-property-management",
+   "title": "ARC Property Management",
+   "stage": "sourced",
+   "phone": "551-444-9010",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "6th-borough-property-management",
+   "title": "6th Borough Property Management",
+   "stage": "sourced",
+   "phone": "201-335-8809",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -8529,6 +7660,17 @@
    "why": null
   },
   {
+   "id": "loandepot-hoboken",
+   "title": "loanDepot Hoboken",
+   "stage": "sourced",
+   "phone": "201-796-6441",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": "https://www.loandepot.com/contact/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "american-federal-mortgage",
    "title": "American Federal Mortgage",
    "stage": "sourced",
@@ -8544,6 +7686,17 @@
    "title": "Provident Bank Hoboken Mortgage",
    "stage": "sourced",
    "phone": "201-659-4311",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "bellagio-property-management",
+   "title": "Bellagio Property Management",
+   "stage": "sourced",
+   "phone": "800-778-0372",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -8650,6 +7803,17 @@
    "why": null
   },
   {
+   "id": "sjp-properties-hoboken-waterfront",
+   "title": "SJP Properties (Hoboken Waterfront)",
+   "stage": "sourced",
+   "phone": "973-540-9300",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "dvora-175-second-jc",
    "title": "DVORA 175 Second JC",
    "stage": "sourced",
@@ -8727,10 +7891,43 @@
    "why": null
   },
   {
+   "id": "proactive-property-management",
+   "title": "Proactive Property Management",
+   "stage": "sourced",
+   "phone": "(973) 330-8261",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "west-of-hudson-properties",
+   "title": "West of Hudson Properties",
+   "stage": "sourced",
+   "phone": "(201) 312-3125",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "atlantic-management",
    "title": "Atlantic Management",
    "stage": "sourced",
    "phone": "(201) 339-7722",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "pegasus-properties",
+   "title": "Pegasus Properties",
+   "stage": "sourced",
+   "phone": "(201) 716-3080",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9222,6 +8419,193 @@
    "why": null
   },
   {
+   "id": "shamco-management-corp",
+   "title": "Shamco Management Corp.",
+   "stage": "sourced",
+   "phone": "(718) 856-4900",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "viking-residential",
+   "title": "Viking Residential",
+   "stage": "sourced",
+   "phone": "(856) 488-2500",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "corsa-management",
+   "title": "Corsa Management",
+   "stage": "sourced",
+   "phone": "(973) 763-5791",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "universal-property-management",
+   "title": "Universal Property Management",
+   "stage": "sourced",
+   "phone": "(973) 292-1200",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "specialized-property-management",
+   "title": "Specialized Property Management",
+   "stage": "sourced",
+   "phone": "(972) 233-1888",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "hekemian-co",
+   "title": "Hekemian & Co.",
+   "stage": "sourced",
+   "phone": "(201) 487-1500",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "taylor-management-company",
+   "title": "Taylor Management Company",
+   "stage": "sourced",
+   "phone": "(973) 267-9000",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "homeriver-group-dallas-fort-worth-office",
+   "title": "HomeRiver Group (Dallas/Fort Worth office)",
+   "stage": "sourced",
+   "phone": "(214) 903-4663",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "mccaw-property-management",
+   "title": "McCaw Property Management",
+   "stage": "sourced",
+   "phone": "(817) 491-2553",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "sureway-property-management",
+   "title": "SureWay Property Management",
+   "stage": "sourced",
+   "phone": "(856) 552-0505",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "sgi-property-management",
+   "title": "SGI Property Management",
+   "stage": "sourced",
+   "phone": "(972) 746-4557",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "blue-crown-properties",
+   "title": "Blue Crown Properties",
+   "stage": "sourced",
+   "phone": "(214) 432-4115",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "ashoka-lion",
+   "title": "Ashoka Lion",
+   "stage": "sourced",
+   "phone": "(832) 364-6025",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "real-property-management-charlotte",
+   "title": "Real Property Management (Charlotte",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "nj-standard-management",
+   "title": "NJ Standard Management",
+   "stage": "sourced",
+   "phone": "(201) 531-1120",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "cms-property-management",
+   "title": "CMS Property Management",
+   "stage": "sourced",
+   "phone": "(732) 838-3000",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "rockwell-management-corp",
+   "title": "Rockwell Management Corp",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "counsellors-title-agency",
    "title": "Counsellors Title Agency",
    "stage": "sourced",
@@ -9431,10 +8815,32 @@
    "why": null
   },
   {
+   "id": "home-sweet-home-properties-inc",
+   "title": "Home Sweet Home Properties Inc.",
+   "stage": "sourced",
+   "phone": "(914) 350-2168",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "gilsenan-company",
    "title": "Gilsenan & Company",
    "stage": "sourced",
    "phone": "(201) 445-1600",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "signature-premier-properties",
+   "title": "Signature Premier Properties",
+   "stage": "sourced",
+   "phone": "631-642-2300",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9519,10 +8925,32 @@
    "why": null
   },
   {
+   "id": "rockwell-management-corporation",
+   "title": "Rockwell Management Corporation",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "nyc-mobile-auto-detailing",
    "title": "NYC Mobile Auto Detailing",
    "stage": "sourced",
    "phone": "212-335-0390",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "barrys-auto-body",
+   "title": "Barry's Auto Body",
+   "stage": "sourced",
+   "phone": "718-948-8585",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9556,6 +8984,17 @@
    "title": "Deluxe Detailing NYC",
    "stage": "sourced",
    "phone": "516-712-7104",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "johnnys-auto-body",
+   "title": "Johnny's Auto Body",
+   "stage": "sourced",
+   "phone": "718-442-7786",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9640,6 +9079,17 @@
    "why": null
   },
   {
+   "id": "d-h-auto-body",
+   "title": "D & H Auto Body",
+   "stage": "sourced",
+   "phone": "718-847-7722",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "chris-breezy-customs",
    "title": "Chris Breezy Customs",
    "stage": "sourced",
@@ -9648,6 +9098,17 @@
    "hours_today": null,
    "hours_source": null,
    "confidence": null,
+   "why": null
+  },
+  {
+   "id": "ks-detailing-ceramic-coating",
+   "title": "KS Detailing & Ceramic Coating",
+   "stage": "sourced",
+   "phone": "516-260-0555",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": "https://www.ksdetailing.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -9666,6 +9127,226 @@
    "title": "Perry's Auto Detailing",
    "stage": "sourced",
    "phone": "845-242-5135",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "shore-view-property-management",
+   "title": "Shore View Property Management",
+   "stage": "sourced",
+   "phone": "732-642-6285",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "mem-property-management",
+   "title": "MEM Property Management",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "advanced-property-management-inc",
+   "title": "Advanced Property Management Inc",
+   "stage": "sourced",
+   "phone": "(973) 975-0000",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "association-advisors-new-jersey",
+   "title": "Association Advisors New Jersey",
+   "stage": "sourced",
+   "phone": "(732) 294-8882",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "cabrera-property-management",
+   "title": "Cabrera Property Management",
+   "stage": "sourced",
+   "phone": "(609) 729-9185",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "connection-property-management-of-nj",
+   "title": "Connection Property Management of NJ",
+   "stage": "sourced",
+   "phone": "(856) 652-9694",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "westchester-property-management-group-inc",
+   "title": "Westchester Property Management Group Inc",
+   "stage": "sourced",
+   "phone": "(914) 686-9500",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "brooklyn-property-managers",
+   "title": "Brooklyn Property Managers",
+   "stage": "sourced",
+   "phone": "(718) 972-0700",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "brownstone-property-group",
+   "title": "Brownstone Property Group",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "leiter-property-management",
+   "title": "Leiter Property Management",
+   "stage": "sourced",
+   "phone": "(718) 387-3700",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "denali-property-management-inc",
+   "title": "Denali Property Management Inc",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "citiside-property-management",
+   "title": "Citiside Property Management",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "out-fast-property-management-llc",
+   "title": "Out Fast Property Management LLC",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "peak-property-management",
+   "title": "Peak Property Management",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "ackley-florida-property-management-inc",
+   "title": "Ackley Florida Property Management Inc",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "maxfield-property-management-crmc",
+   "title": "Maxfield Property Management CRMC",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "kerr-properties-inc",
+   "title": "Kerr Properties Inc",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "foursquare-property-management",
+   "title": "Foursquare Property Management",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "bryant-properties-llc",
+   "title": "Bryant Properties LLC",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "essential-property-management",
+   "title": "Essential Property Management",
+   "stage": "sourced",
+   "phone": "516-868-5224",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -9706,10 +9387,54 @@
    "why": null
   },
   {
+   "id": "ewc-property-management",
+   "title": "EWC Property Management",
+   "stage": "sourced",
+   "phone": "718-980-3657",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "citadel-property-management",
+   "title": "Citadel Property Management",
+   "stage": "sourced",
+   "phone": "646-654-0722",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "the-connolly-agency",
    "title": "The Connolly Agency",
    "stage": "sourced",
    "phone": "732-272-7700",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "ridgeco-properties-inc",
+   "title": "Ridgeco Properties Inc.",
+   "stage": "sourced",
+   "phone": "201-568-4450",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "cornerstone-properties-of-long-island",
+   "title": "Cornerstone Properties of Long Island",
+   "stage": "sourced",
+   "phone": "631-573-6394",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -10069,6 +9794,17 @@
    "why": null
   },
   {
+   "id": "bijou-properties-second-dm",
+   "title": "Bijou Properties second DM",
+   "stage": "sourced",
+   "phone": "201-222-2580",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "kre-group-schenkman-linkedin",
    "title": "KRE Group (Schenkman LinkedIn)",
    "stage": "sourced",
@@ -10080,8 +9816,30 @@
    "why": null
   },
   {
+   "id": "mile-square-property-management",
+   "title": "Mile Square Property Management",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "urban-property-managers",
    "title": "Urban Property Managers",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "sjp-properties",
+   "title": "SJP Properties",
    "stage": "sourced",
    "phone": null,
    "status": "unknown",
@@ -10192,6 +9950,17 @@
   {
    "id": "nj-lenders-corp",
    "title": "NJ Lenders Corp",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "joseph-panepinto-properties-co-projects",
+   "title": "Joseph Panepinto Properties co-projects",
    "stage": "sourced",
    "phone": null,
    "status": "unknown",
@@ -11059,6 +10828,17 @@
    "why": null
   },
   {
+   "id": "salt-cedar-properties",
+   "title": "Salt + Cedar Properties",
+   "stage": "sourced",
+   "phone": "908-244-6891",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "hudson-valley-home-connection-llc",
    "title": "Hudson Valley Home Connection LLC",
    "stage": "sourced",
@@ -11096,6 +10876,61 @@
    "title": "Proper Estates, Inc.",
    "stage": "sourced",
    "phone": "201-242-9000",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "silverman",
+   "title": "Silverman",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "shamco-management-shamah-properties",
+   "title": "Shamco Management (Shamah Properties)",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "value-companies",
+   "title": "Value Companies",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "taylor-management",
+   "title": "Taylor Management",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "homeriver-group-dfw-office",
+   "title": "HomeRiver Group (DFW office)",
+   "stage": "sourced",
+   "phone": null,
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -11523,6 +11358,17 @@
   {
    "id": "ent-nasdaq",
    "title": "Nasdaq",
+   "stage": "sourced",
+   "phone": null,
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "ent-cbre-group",
+   "title": "CBRE Group",
    "stage": "sourced",
    "phone": null,
    "status": "unknown",
@@ -12167,17 +12013,6 @@
    "hours_today": null,
    "hours_source": null,
    "confidence": null,
-   "why": null
-  },
-  {
-   "id": "capital-title-agency-inc",
-   "title": "Capital Title Agency Inc",
-   "stage": "sourced",
-   "phone": "(609) 587-7545",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": "https://capitaltitleagent.com/",
-   "confidence": "medium",
    "why": null
   },
   {
@@ -13963,6 +13798,17 @@
    "why": null
   },
   {
+   "id": "hanover-bancorp-inc-hanover-bank",
+   "title": "Hanover Bancorp, Inc. (Hanover Bank)",
+   "stage": "sourced",
+   "phone": "(516) 548-8500",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": "https://hanoverbank.com/find-a-branch/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "sterlingrisk-insurance",
    "title": "SterlingRisk Insurance",
    "stage": "sourced",
@@ -14040,10 +13886,32 @@
    "why": null
   },
   {
+   "id": "the-bank-of-greene-county-greene-county-bancorp",
+   "title": "The Bank of Greene County (Greene County Bancorp)",
+   "stage": "sourced",
+   "phone": "518-943-2600",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": "https://www.bankofgreene.com/locations/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "unity-bank-unity-bancorp",
    "title": "Unity Bank (Unity Bancorp)",
    "stage": "sourced",
    "phone": "800-618-2265",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "harlem-property-management",
+   "title": "Harlem Property Management",
+   "stage": "sourced",
+   "phone": "(212) 280-6823",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -14106,10 +13974,32 @@
    "why": null
   },
   {
+   "id": "matthew-adam-properties",
+   "title": "Matthew Adam Properties",
+   "stage": "sourced",
+   "phone": "(212) 699-8900",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "blue-owl-management-llc",
    "title": "Blue Owl Management LLC",
    "stage": "sourced",
    "phone": "718-701-4600 x5",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "dome-property-management-inc",
+   "title": "Dome Property Management, Inc.",
+   "stage": "sourced",
+   "phone": "(718) 605-2500",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -15415,17 +15305,6 @@
    "why": null
   },
   {
-   "id": "maccabi-plumbing-heating",
-   "title": "Maccabi Plumbing & Heating",
-   "stage": "sourced",
-   "phone": "(908) 376-9159",
-   "status": "unknown",
-   "hours_today": null,
-   "hours_source": "https://maccabiplumbing.com/",
-   "confidence": "high",
-   "why": null
-  },
-  {
    "id": "alexander-plumbing-heating-air-conditioning-co-inc",
    "title": "Alexander Plumbing, Heating & Air Conditioning Co., Inc.",
    "stage": "sourced",
@@ -16119,6 +15998,17 @@
    "why": null
   },
   {
+   "id": "hudson-river-moving-storage",
+   "title": "Hudson River Moving & Storage",
+   "stage": "sourced",
+   "phone": "201-672-0734",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "general-glass-international-ggi",
    "title": "General Glass International (GGI)",
    "stage": "sourced",
@@ -16149,6 +16039,17 @@
    "hours_today": null,
    "hours_source": null,
    "confidence": null,
+   "why": null
+  },
+  {
+   "id": "rainforest-distribution",
+   "title": "Rainforest Distribution",
+   "stage": "sourced",
+   "phone": "201-683-7953",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": "https://www.rainforestdistribution.com/contact-us/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -16372,6 +16273,17 @@
    "why": null
   },
   {
+   "id": "depasquale-salon-systems",
+   "title": "DePasquale Salon Systems",
+   "stage": "sourced",
+   "phone": "201-797-9101",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
    "id": "tucs-cleaning-service",
    "title": "Tucs Cleaning Service",
    "stage": "sourced",
@@ -16420,6 +16332,17 @@
    "title": "Comrise",
    "stage": "sourced",
    "phone": "732-739-2330",
+   "status": "unknown",
+   "hours_today": null,
+   "hours_source": null,
+   "confidence": null,
+   "why": null
+  },
+  {
+   "id": "woodmont-properties",
+   "title": "Woodmont Properties",
+   "stage": "sourced",
+   "phone": "973-316-9400",
    "status": "unknown",
    "hours_today": null,
    "hours_source": null,
@@ -16779,13 +16702,35 @@
    "why": null
   },
   {
-   "id": "keller-williams-park-views-secaucus-mc",
-   "title": "Keller Williams Park Views (Secaucus MC)",
+   "id": "mortgage-xpress-llc",
+   "title": "Mortgage Xpress LLC",
    "stage": "contacted",
-   "phone": "201-939-0050",
-   "status": "closed-for-today",
-   "hours_today": "08:00-13:00",
-   "hours_source": "https://www.kwparkviews.com/offices",
+   "phone": "(973) 363-3630",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://www.mtgxpress.com/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "keller-williams-city-life-realty-hoboken",
+   "title": "Keller Williams City Life Realty Hoboken",
+   "stage": "contacted",
+   "phone": "201-659-8600",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://kwcitylifehoboken.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "golden-mortgage-corporation",
+   "title": "Golden Mortgage Corporation",
+   "stage": "contacted",
+   "phone": "908-722-9217",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://www.goldmortgage.com/",
    "confidence": "medium",
    "why": null
   },
@@ -16801,17 +16746,6 @@
    "why": null
   },
   {
-   "id": "municipal-credit-union-mcu",
-   "title": "Municipal Credit Union (MCU)",
-   "stage": "contacted",
-   "phone": "(212) 238-3300",
-   "status": "closed-for-today",
-   "hours_today": "09:00-13:00",
-   "hours_source": "https://www.nymcu.org/branch-and-atm-locations",
-   "confidence": "medium",
-   "why": null
-  },
-  {
    "id": "unmb-home-loans-inc",
    "title": "UNMB Home Loans Inc.",
    "stage": "sourced",
@@ -16820,6 +16754,17 @@
    "hours_today": null,
    "hours_source": "https://www.unmb.com/contact-us/",
    "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "hudson-realty-group-bhs-nj",
+   "title": "Hudson Realty Group (BHS NJ)",
+   "stage": "sourced",
+   "phone": "201-478-6714",
+   "status": "closed-for-today",
+   "hours_today": "10:00-15:00",
+   "hours_source": "https://hudsonrealtygroup.com/",
+   "confidence": "high",
    "why": null
   },
   {
@@ -16845,25 +16790,91 @@
    "why": null
   },
   {
+   "id": "newark-community-health-centers-inc",
+   "title": "Newark Community Health Centers, Inc.",
+   "stage": "sourced",
+   "phone": null,
+   "status": "closed-for-today",
+   "hours_today": "09:00-13:00",
+   "hours_source": "https://www.nchcfqhc.org/locations/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
    "id": "chemed-health-center",
    "title": "CHEMED Health Center",
    "stage": "sourced",
    "phone": null,
-   "status": "closed-today",
-   "hours_today": null,
+   "status": "closed-for-today",
+   "hours_today": "09:00-15:00",
    "hours_source": "https://www.chemedhealth.org/contact?location=madison",
    "confidence": "medium",
    "why": null
   },
   {
-   "id": "ks-detailing-ceramic-coating",
-   "title": "KS Detailing & Ceramic Coating",
+   "id": "elite-motorsports",
+   "title": "Elite Motorsports",
    "stage": "sourced",
-   "phone": "516-260-0555",
+   "phone": "631-775-6634",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://elitemotorsport.net/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "hudson-realty-group-page",
+   "title": "Hudson Realty Group - Page",
+   "stage": "sourced",
+   "phone": "201-478-6714",
    "status": "closed-for-today",
-   "hours_today": "09:00-13:00",
-   "hours_source": "https://www.ksdetailing.com/",
+   "hours_today": "10:00-15:00",
+   "hours_source": "https://hudsonrealtygroup.com/",
    "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "hudson-realty-group-sullivan-beier",
+   "title": "Hudson Realty Group - Sullivan-Beier",
+   "stage": "sourced",
+   "phone": "201-478-6714",
+   "status": "closed-for-today",
+   "hours_today": "10:00-15:00",
+   "hours_source": "https://hudsonrealtygroup.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "kw-city-life-hoboken-second-team",
+   "title": "KW City Life Hoboken second team",
+   "stage": "sourced",
+   "phone": "201-659-8600",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://kwcitylifehoboken.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "hudson-realty-group-bhs",
+   "title": "Hudson Realty Group (BHS)",
+   "stage": "sourced",
+   "phone": "201-478-6714",
+   "status": "closed-for-today",
+   "hours_today": "10:00-15:00",
+   "hours_source": "https://hudsonrealtygroup.com/",
+   "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "capital-title-agency-inc",
+   "title": "Capital Title Agency Inc",
+   "stage": "sourced",
+   "phone": "(609) 587-7545",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://capitaltitleagent.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -16878,36 +16889,25 @@
    "why": null
   },
   {
-   "id": "hanover-bancorp-inc-hanover-bank",
-   "title": "Hanover Bancorp, Inc. (Hanover Bank)",
-   "stage": "sourced",
-   "phone": "(516) 548-8500",
-   "status": "closed-for-today",
-   "hours_today": "09:00-13:00",
-   "hours_source": "https://hanoverbank.com/find-a-branch/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "the-bank-of-greene-county-greene-county-bancorp",
-   "title": "The Bank of Greene County (Greene County Bancorp)",
-   "stage": "sourced",
-   "phone": "518-943-2600",
-   "status": "closed-for-today",
-   "hours_today": "08:30-13:00",
-   "hours_source": "https://www.bankofgreene.com/locations/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
    "id": "william-travisano-plumbing-and-heating-llc",
    "title": "William Travisano Plumbing and Heating LLC",
    "stage": "sourced",
    "phone": "(973) 227-9242",
-   "status": "closed-for-today",
-   "hours_today": "08:00-13:00",
+   "status": "closed-today",
+   "hours_today": null,
    "hours_source": "https://wtplumbingheating.com/",
    "confidence": "high",
+   "why": null
+  },
+  {
+   "id": "pipe-fitters-plumbing-heating-cooling-llc",
+   "title": "Pipe Fitters Plumbing Heating & Cooling LLC",
+   "stage": "sourced",
+   "phone": "908-241-2362",
+   "status": "closed-today",
+   "hours_today": null,
+   "hours_source": "https://www.pipefittersplumbing.com/",
+   "confidence": "medium",
    "why": null
   },
   {
@@ -16922,17 +16922,6 @@
    "why": null
   },
   {
-   "id": "rainforest-distribution",
-   "title": "Rainforest Distribution",
-   "stage": "sourced",
-   "phone": "201-683-7953",
-   "status": "closed-for-today",
-   "hours_today": "09:00-12:00",
-   "hours_source": "https://www.rainforestdistribution.com/contact-us/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
    "id": "yama-seafood",
    "title": "Yama Seafood",
    "stage": "sourced",
@@ -16941,6 +16930,17 @@
    "hours_today": null,
    "hours_source": "https://www.yamaseafood.com/",
    "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "unique-photo",
+   "title": "Unique Photo",
+   "stage": "sourced",
+   "phone": "973-377-2007",
+   "status": "closed-for-today",
+   "hours_today": "10:00-16:00, 10:00-16:00",
+   "hours_source": "https://www.uniquephoto.com/",
+   "confidence": "high",
    "why": null
   }
  ]
