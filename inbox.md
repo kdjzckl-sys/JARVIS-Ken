@@ -449,3 +449,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-14 19:10] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-11-14 19:11] clipping ingested (auto): **A Contradiction Judge Counted Reported Teammate Errors as Hallucinations: An Assertion-Aware Re-Score of One Multi-Agent LLM Harness**
 - [2026-11-14 19:19] clipping ingested (auto): **Automata from Agent Traces: Failure and Next-Step Prediction**
+- [2026-11-14 19:32] clipping ingested (auto): **GraphSkillAA: Attribution-Guided Skill-Graph Updating with Targeted Validation and Rollback**

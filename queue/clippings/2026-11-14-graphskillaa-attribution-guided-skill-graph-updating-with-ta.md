@@ -2,7 +2,7 @@
 source_id: 2026-11-14-graphskillaa-attribution-guided-skill-graph-updating-with-ta
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-14-graphskillaa-attribution-guided-skill-graph-updating-with-ta.md
 queued: 2026-11-14 19:32:05
-status: pending
+status: ingested
 ---
 
 # Brief: GraphSkillAA - Graph-Based Skill Updating with Error Attribution and Rollback

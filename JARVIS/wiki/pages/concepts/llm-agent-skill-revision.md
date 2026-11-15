@@ -71,11 +71,28 @@ R²Flow's key architectural insight: a shared-state orchestration graph that mer
 
 Results: R²Flow outperforms heuristic orchestration, RL, and skill-evolution baselines across QA, math reasoning, interactive decision-making, and code generation. Transfers across executors. Abstract only — treat as preliminary.
 
+## GraphSkillAA: graph-structured attribution and rollback (2026-11-14)
+
+[[2026-11-14-graphskillaa-attribution-guided-skill-graph-updating-with-ta]] (GraphSkillAA, arXiv:2609.20455v3) adds a graph-structured attribution+rollback mechanism to the skill lifecycle:
+
+- Nodes record applicability, procedures, exclusion conditions; edges describe prerequisite and enhancement relations.
+- Student records nodes+edges used during execution; teacher contrasts successful vs. failed trajectories to localize which fields need repair — abductive attribution that keeps changes minimal.
+- Local Gate retests affected examples; Big Gate checks the merged graph on the complete update pool.
+- Rejected edits roll back; model parameters remain frozen throughout.
+- Fail-closed conservatism: execution lapses or insufficient evidence leave the graph unchanged.
+
+**Key architectural insight:** the same graph that organizes skills for selection also makes repair targets explicit — unifying retrieval and repair in a single structure. This distinguishes GraphSkillAA from SkillRevise (which operates on flat skill text artifacts) and R²Flow (which uses a shared-state orchestration graph for training-time flow matching).
+
+Results (GPT-5.6-sol): 81.5% SearchQA, 66.7% LiveMath, 91.2% DocVQA — highest mean performance in every main setting. Abstract only; treat as preliminary.
+
+JARVIS application: `.claude/skills/` and `.claude/agents/` are flat text files, not graph-structured. GraphSkillAA's Local+Big Gate validation pattern is applicable even without the full graph architecture — validate any skill edit against affected examples before committing to the active file. The fail-closed rule (no change on insufficient evidence) is the design constraint for the JARVIS skill revision loop.
+
 ## Related
 
 - [[jarvis]] — entity; JARVIS skill files are the artifact class
+- [[auctus-systems-and-ops]] — entity; skill validation pattern applicable to Auctus agent builds
 - [[library-drift-governance]] — concept; fleet-level skill lifecycle governance (retirement, active-cap, meta-skill prior)
 - [[runtime-agent-adaptation]] — complementary: runtime config adaptation vs offline skill revision
-- [[agentic-evaluation]] — complementary: output evaluation vs skill improvement
+- [[agentic-evaluation]] — complementary: output evaluation vs skill improvement; D140 (GraphSkillAA benchmark data)
 - [[autonomous-skill-mastery]] — concept hub for SkillMaster (training-time complement)
 - [[frozen-llm-skill-routing]] — concept; inference-time routing layer completing the skill lifecycle
