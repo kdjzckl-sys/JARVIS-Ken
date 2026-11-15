@@ -54,6 +54,11 @@ CARDS = ("end", "text", "stat", "quote")
 # v3 (2026-11-14, Kenneth: "it should feel like someone is using it"): use shots record a live page at phone size,
 # driven by a visible finger timed to the VO (use.py). Layout: a phone screen 774 x 972 at x 153, y 270.
 USE_KINDS = ("tap", "type", "drag", "point", "scroll", "hide")
+# Kenneth 2026-11-15: "make it a rule for Fable 5.2 to be used to the reels in house generation".
+# Every in-house reel spec (concept, script, VO lines, captions) is written by Fable 5.2.
+# Batches written before the rule are exempt; any other spec fails validate without it.
+REEL_AUTHOR_MODEL = "claude-fable-5-2"
+LEGACY_BATCHES = {"b0", "w1", "m1", "u1"}
 USE_X, USE_Y, USE_TOP = 153, 270, 205
 _USE = None
 
@@ -150,6 +155,9 @@ def validate(spec):
     errs, warns = [], []
     if not ID_RE.match(str(spec.get("id", ""))):
         errs.append("id must be lowercase letters, digits and hyphens (3-65 chars)")
+    if spec.get("batch") not in LEGACY_BATCHES and spec.get("author_model") != REEL_AUTHOR_MODEL:
+        errs.append(f"author_model must be {REEL_AUTHOR_MODEL!r}: in-house reels are written by "
+                    f"Fable 5.2 (Kenneth 2026-11-15); got {spec.get('author_model')!r}")
     scenes = spec.get("scenes") or []
     if not scenes:
         errs.append("scenes is empty")
