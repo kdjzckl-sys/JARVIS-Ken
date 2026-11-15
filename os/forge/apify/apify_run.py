@@ -45,6 +45,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from ctypes import wintypes
 from pathlib import Path
@@ -256,12 +257,29 @@ def effective_input(cfg: dict, alias: str, caller: dict) -> dict:
     for k in a.get("bool_keys", []):
         if k in out and not isinstance(out[k], bool):
             raise Refused(f"{alias}: '{k}' must be true/false")
-    for item in out.get("startUrls", []) or []:
-        url = item.get("url") if isinstance(item, dict) else item
-        if not isinstance(url, str) or not re.match(r"https?://[^/\s]+", url):
-            raise Refused(f"{alias}: startUrls entries must be http(s) URLs")
-        if isinstance(item, dict) and set(item) - {"url"}:
-            raise Refused(f"{alias}: startUrls entries carry only 'url'")
+    typed = set(a.get("int_max", {})) | set(a.get("list_max", {})) | set(a.get("bool_keys", []))
+    for k in set(out) - typed:
+        if not isinstance(out[k], str) or len(out[k]) > 200:
+            raise Refused(f"{alias}: '{k}' must be a string of at most 200 chars")
+    if "startUrls" in out:
+        norm = []
+        for item in out["startUrls"]:
+            url = item.get("url") if isinstance(item, dict) else item
+            if isinstance(item, dict) and set(item) - {"url"}:
+                raise Refused(f"{alias}: startUrls entries carry only 'url'")
+            if not isinstance(url, str) or len(url) > 2048 or not re.match(r"https?://[^/\s]+", url):
+                raise Refused(f"{alias}: startUrls entries must be http(s) URLs")
+            norm.append({"url": url})
+        out["startUrls"] = norm
+    for k in ("includeUrlGlobs", "excludeUrlGlobs"):
+        for g in out.get(k, []):
+            if not (isinstance(g, dict) and set(g) == {"glob"} and isinstance(g["glob"], str)
+                    and len(g["glob"]) <= 500):
+                raise Refused(f"{alias}: '{k}' entries must be objects with one 'glob' string")
+    for k in ("searchStringsArray", "placeIds"):
+        for v in out.get(k, []):
+            if not isinstance(v, str) or not v.strip() or len(v) > 200:
+                raise Refused(f"{alias}: '{k}' entries must be non-empty strings of at most 200 chars")
     for k, extra in a.get("append", {}).items():
         out[k] = list(out.get(k, [])) + list(extra)
     out.update(a["forced"])
@@ -279,7 +297,7 @@ def run_query(a: dict) -> str:
         "forcePermissionLevel": "LIMITED_PERMISSIONS",
         "waitForFinish": "0",
     }
-    return "&".join(f"{k}={urllib.request.quote(v, safe='.:')}" for k, v in q.items())
+    return urllib.parse.urlencode(q)
 
 
 # ------------------------------------------------------------------ ledger ---
@@ -414,10 +432,18 @@ def do_run(cfg: dict, alias: str, caller: dict, out: Path, keep_remote: bool = F
                                        "Nothing here routes until a TORQUE gate passes it.",
         "started_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
     }
-    run_id, usd, code = None, float(a["max_total_charge_usd"]), EXIT_API
+    run_id, code, err = None, EXIT_API, None
+    usd = float(a["max_total_charge_usd"])  # held at the cap until Apify reports actual usage
     try:
-        run = api_json("POST", f"/v2/actors/{a['id']}/runs?{run_query(a)}", token,
+        st, raw = HTTP("POST", f"/v2/actors/{a['id']}/runs?{run_query(a)}", token,
                        json.dumps(body_obj).encode("utf-8"))
+        if st not in (200, 201):
+            usd = 0.0  # Apify answered and refused: no run exists
+            raise ApiError(f"run start -> HTTP {st}")
+        try:
+            run = json.loads(raw.decode("utf-8")).get("data") or {}
+        except (ValueError, AttributeError):
+            raise ApiError("run start: not JSON") from None
         run_id = run.get("id")
         if not run_id:
             raise ApiError("run start returned no id")
@@ -433,14 +459,15 @@ def do_run(cfg: dict, alias: str, caller: dict, out: Path, keep_remote: bool = F
             if clock() > deadline:
                 _abort(token, run_id)
                 raise ApiError("run exceeded timeout + slack; aborted")
+            sleep(2)
             run = api_json("GET", f"/v2/actor-runs/{run_id}?waitForFinish={int(cfg['poll_wait_secs'])}", token)
-            sleep(0)
         status = run["status"]
-        usd = float(run.get("usageTotalUsd") or 0.0)
+        if run.get("usageTotalUsd") is not None:
+            usd = float(run["usageTotalUsd"])
         manifest.update({"status": status, "usage_usd": usd,
                          "charged_events": run.get("chargedEventCounts") or {},
                          "status_message": (run.get("statusMessage") or "")[:300]})
-        n = _download(token, run, a, out, manifest)
+        manifest["items"] = _download(token, run, a, out, manifest)
         if status == "SUCCEEDED":
             code = EXIT_OK
         elif usd >= float(a["max_total_charge_usd"]) * 0.98:
@@ -449,12 +476,19 @@ def do_run(cfg: dict, alias: str, caller: dict, out: Path, keep_remote: bool = F
         else:
             code = EXIT_API
             manifest["partial"] = f"run ended {status}"
-        manifest["items"] = n
         if not keep_remote:
             manifest["remote_cleanup"] = _cleanup(token, run)
         return code, manifest
+    except Refused as e:
+        code, err = EXIT_POLICY, e
+        raise
+    except ApiError as e:
+        code, err = EXIT_API, e
+        raise
     finally:
         settle(rid, usd, run_id)
+        if err is not None:
+            manifest["error"] = str(err)
         manifest["finished_utc"] = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
         manifest["exit"] = code
         _write(out / "manifest.json", (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode())
@@ -588,8 +622,10 @@ def main(argv=None) -> int:
             if not (sys.stdin.isatty() and sys.stdout.isatty()):
                 raise Refused("set-token runs only in an interactive terminal (Kenneth pastes the token)")
             tok = getpass.getpass("Apify API token (input hidden): ").strip()
-            if not re.fullmatch(r"apify_api_[A-Za-z0-9]{20,}", tok):
-                raise Refused("that does not look like an Apify API token (apify_api_...)")
+            if len(tok) < 20 or re.search(r"\s", tok):
+                raise Refused("that is not a token (too short, or has whitespace); nothing stored")
+            if not tok.startswith("apify_api_"):
+                print("note: it does not start with apify_api_; stored anyway. `check` says whether Apify accepts it.")
             print(f"stored (DPAPI, this Windows user only): {store_token(tok)}")
             return EXIT_OK
         cfg = load_allowlist()
@@ -604,6 +640,9 @@ def main(argv=None) -> int:
             code, lines = do_check(cfg)
             print("\n".join(lines))
             return code
+        if HERE != (state_dir() / "app").resolve():
+            raise Refused("run works only from the installed, hash-verified copy in "
+                          "LOCALAPPDATA/jarvis/apify/app (install.py), never in place from the repo")
         code, man = do_run(cfg, args.actor, _read_input(args.input), Path(args.out), args.keep_remote)
         print(json.dumps({k: man.get(k) for k in ("actor", "build", "run_id", "status", "items",
                                                    "usage_usd", "partial", "exit")}, sort_keys=True))

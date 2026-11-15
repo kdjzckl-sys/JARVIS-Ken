@@ -30,7 +30,7 @@
       ]
     },
     {
-      "vo": "In plain English: an engineer who sits with the customer, not the vendor.",
+      "vo": "Put simply, it's an engineer who sits with the customer instead of the vendor.",
       "shots": [
         {"use": "desk", "cut": "hard", "do": [
           {"tap": {"sel": "#eng"}, "at": "sits with"}
@@ -68,7 +68,7 @@
   "claims": [
     {"claim": "Job postings for forward deployed engineers are up more than 1,000% this year (VO); '1,000%+ rise in job postings · Jan–Aug 2026 vs. 2025 · Lightcast via Fortune' (prop)",
      "evidence": "Fortune, Preston Fore, 2026-09-03: postings for \"forward-deployed\" engineers \"rose more than 1000% between January and August 2026, compared to the same period last year\" (Lightcast data). https://www.fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/ . Read 2026-11-15. Lightcast's own dataset was not read; the prop names Fortune as the reporter. 'This year' = January to August 2026."},
-    {"claim": "In plain English: an engineer who sits with the customer, not the vendor",
+    {"claim": "Put simply, it's an engineer who sits with the customer instead of the vendor",
      "evidence": "Fortune (above): \"sending workers directly to customers to configure AI tools, integrate software, and solve complex business problems.\" AWS, aboutamazon.com 2026-06-30: \"embeds AWS frontier teams ... directly inside customer teams.\" https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers . Techzine 2026-05-11 on OpenAI's: \"They literally go to work at clients' sites.\""},
     {"claim": "They watch the work, build the fix, and stay until it runs",
      "evidence": "Plain-English summary by the author, not a quote and not a claim about any one company's contract. Basis: the same three sources. The caption says it is a summary."},
