@@ -446,7 +446,13 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
     - Citrin Cooperman: UNRESOLVED. The listed contact is the CCO; Segreto is an unconfirmed candidate.
     - Phones: RSW now uses the site line (908) 608-9600 over the ADV 908-273-4311; Apella and Tectonic keep the CSV numbers.
     - bosch re-enrich needed: Coastal Bridge and Parallel.
-  - Still open: the RIA vendor security sheet (draft for ultron); drafts for the 7 (await Kenneth); a bosch second pass on 15 plus the 2 re-enrich.
+  - Kenneth: "draft the messages for the 7". cruise (4 emails) and apex (3 LinkedIn) are running. Drafts are FILES only in os/auctus/2026-11-15-pe-vc-niches/drafts/: no outbox, no Gmail/Outlook drafts.
+  - Still open: the RIA vendor security sheet (draft for ultron); a bosch second pass on 15 plus the 2 re-enrich (use the Crawlee lane first).
+- 2026-11-15: KENNETH: "https://github.com/apify/crawlee add this github repo to the approiate agent for Auctus".
+  - Crawlee was ALREADY installed since 11-11 at bin/enrich/crawlee/, but no agent file or bosch memory mentioned it.
+  - Wrote bin/enrich/crawlee/README.md (order: profile_hunt, then seeds, harvest, match; bosch primary, bmw titled.py).
+  - Proposal for the kernel edit of bosch.md/bmw.md: os/auctus/routed/2026-11-15-bosch-crawlee-lane.md. Kenneth or JARVIS applies it.
+  - Until then, every bosch brief says to read the README, and bosch records the lane in its own MEMORY.
   - The RIA-heavy list makes the vendor security sheet (Reg S-P) a gate before calls.
 - 2026-11-15: Apify was NOT installed anywhere (repo grep). Kenneth said "install apify".
   - The install was routed to ANVIL via route.py; the seat was opened in the jarvis window and is not messageable. Brief: os/auctus/routed/2026-11-15-install-apify.md.
