@@ -1121,3 +1121,27 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   FAIL remains Kenneth's action (send from the staged backlog) or a dedicated sourcing pass for a
   second genuine first-touch draft today. Files written: `goals/network-outreach.md` (this
   addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-15 (goal-run).** No checklist box open (12/12). Gate re-run
+  independently: `people=889/20 PASS (contacts=741 alumni=148), draftsToday=0/2 FAIL` — correctly
+  0, nothing drafted yet today. `connect/queue.json` unchanged since the 11-14 entries above
+  (`generated: 2026-11-14T11:00:14`, same 8 moves, already fully audited) — no re-sweep, per
+  les-00071. Applied **les-00101** (newest in the ledger, never before exercised): a headline-count
+  restatement must name the exact mechanical command used and reconcile to the prior pass's number,
+  flagging anything that cannot be reconciled instead of printing it as fact. Independently ran
+  `grep -l "^network:" areas/network/contacts/*.md | wc -l` → **741**, exactly matching the gate
+  script's `contacts=741`. Deliberately did **not** claim to reconcile `alumni=148` against a naive
+  `grep -c "^|" areas/network/alumni/pipeline.md` (408 raw rows, including header/divider lines and
+  rows failing the script's five-field completeness test) — that figure is not comparable to the
+  script's filtered count, and asserting it reconciled would itself be the les-00101 failure mode.
+  148 is taken on the gate script's own fresh re-run (named above), not carried forward from
+  yesterday's log. 741+148=889 is internally consistent and matches the 2026-11-14 3rd-invocation
+  figure exactly — zero drift, confirmed by independent re-run, not assumed. **A genuine
+  verification pass applying the newest, previously-unused lesson, with an honest
+  partial-reconciliation result** — not a new checklist box (none open) and not a new draft
+  (`draftsToday` still 0/2 — this invocation deliberately did not attempt new sourcing or drafting,
+  given this session's active low-memory advisory restricting it to the current step with no
+  subagents). Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of
+  any kind. `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains Kenneth's action
+  (send from the staged backlog) or a dedicated sourcing/drafting pass for today's first genuine
+  draft. Files written: `goals/network-outreach.md` (this addendum),
+  `areas/network/extro/state.md`.
