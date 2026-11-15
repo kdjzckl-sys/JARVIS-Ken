@@ -44,6 +44,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -213,6 +214,27 @@ def _walk(obj, path="$"):
         yield path, None, obj
 
 
+def _fold(s: str) -> str:
+    """What a crawler might eventually request: URL-decoded (to a fixpoint), NFKC, casefolded,
+    with dotless-i and zero-width/format characters folded away, and punycode labels decoded."""
+    for _ in range(5):
+        u = urllib.parse.unquote(s)
+        if u == s:
+            break
+        s = u
+    s = unicodedata.normalize("NFKC", s).casefold().replace("ı", "i")
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Cf")
+    labels = []
+    for lab in re.split(r"([./:@])", s):
+        if lab.startswith("xn--"):
+            try:
+                lab = lab.encode("ascii").decode("idna")
+            except UnicodeError:
+                pass
+        labels.append(lab)
+    return "".join(labels)
+
+
 def effective_input(cfg: dict, alias: str, caller: dict) -> dict:
     """Validate caller input against the actor's policy and return what is sent."""
     actors = cfg["actors"]
@@ -227,7 +249,7 @@ def effective_input(cfg: dict, alias: str, caller: dict) -> dict:
         if key is not None and deny_key.search(str(key)):
             raise Refused(f"key '{key}' at {where} is denied (cookie/session/auth/header class)")
         if isinstance(val, str):
-            low = val.lower()
+            low = _fold(val)
             for s in deny_sub:
                 if s in low:
                     raise Refused(f"value at {where} mentions '{s}' (no LinkedIn, ever)")
@@ -238,7 +260,7 @@ def effective_input(cfg: dict, alias: str, caller: dict) -> dict:
         if k in caller and caller[k] != v:
             raise Refused(f"{alias}: '{k}' is forced to {json.dumps(v)}; drop it from the input")
     out = dict(a["defaults"])
-    out.update(caller)
+    out.update({k: v for k, v in caller.items() if k not in a["forced"]})
     for k in a.get("required_keys", []):
         if k not in out or out[k] in (None, "", []):
             raise Refused(f"{alias}: '{k}' is required")
@@ -484,6 +506,8 @@ def do_run(cfg: dict, alias: str, caller: dict, out: Path, keep_remote: bool = F
         raise
     except ApiError as e:
         code, err = EXIT_API, e
+        if run_id:
+            _abort(token, run_id)  # never leave a run spending after we stop watching it
         raise
     finally:
         settle(rid, usd, run_id)

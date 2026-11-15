@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Unity Student Leadership Gathering Run of Show</title>
+<style>
+{{FONTS}}
+/* Run-of-show slides for the LA Gathering (Kenneth, 2026-11-15: "similar to what we did for Soho House", i.e.
+   Downloads/Unity Sohohouse NY.pptx: title slide, then one slide per program segment with the time, the segment,
+   the speaker, framed, logo top centre). Palette and type are the LA system (invitation/schedule cards).
+   Copy is the Eventbrite program as of 11-15, with no food or dinner anywhere (Kenneth 11-15). 1920x1080 per slide. */
+:root{--ink:#0F0E0D;--cream:#EFE8DC;--cream-mute:#A9A195;--rule:#3A3733;--gold:#FFC629}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#333;color:var(--cream);font-feature-settings:"kern","liga"}
+@page{size:1920px 1080px;margin:0}
+@media print{body{background:#000}.page{margin:0}}
+.page{width:1920px;height:1080px;margin:0 auto 20px;position:relative;overflow:hidden;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:84px 200px 82px;
+  background:radial-gradient(110% 75% at 50% 0%,#1C1A17 0%,var(--ink) 64%);break-after:page}
+.page::before{content:"";position:absolute;inset:34px;border:2px solid rgba(255,198,41,.36);pointer-events:none}
+.block{width:100%;display:flex;flex-direction:column;align-items:center}
+.lockup{display:block;width:250px;height:auto}
+.time{font-family:'Poppins',sans-serif;font-weight:600;font-size:34px;letter-spacing:.24em;color:var(--gold);line-height:1.2}
+.time .end{color:var(--cream-mute);font-weight:500}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:96px;line-height:1.02;color:#fff;margin-top:22px}
+.who{margin-top:34px}
+.who .name{font-family:'Poppins',sans-serif;font-weight:600;font-size:38px;line-height:1.2;color:var(--cream)}
+.who .role{font-size:26px;line-height:1.35;color:var(--cream-mute);margin-top:6px}
+.desc{font-size:30px;line-height:1.45;color:var(--cream-mute);max-width:1180px;margin-top:30px}
+.rule{width:150px;height:2px;background:var(--gold);margin-top:34px}
+.foot{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:34px;line-height:1.2;color:var(--gold)}
+.where{font-family:'Poppins',sans-serif;font-weight:500;font-size:20px;letter-spacing:.34em;text-transform:uppercase;color:var(--cream-mute)}
+
+/* title slide */
+.cover .lockup{width:420px}
+.cover .eyebrow{font-family:'Poppins',sans-serif;font-weight:600;font-size:22px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+.cover h1{font-size:112px;margin-top:20px}
+.cover h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.cover .when{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:46px;line-height:1.15;color:#fff;white-space:nowrap;margin-top:34px}
+.cover .when .sep{color:var(--gold);font-weight:500;margin:0 18px}
+.cover .sub{font-size:26px;color:var(--cream-mute);margin-top:12px}
+.cover .sub b{font-weight:500;color:var(--cream)}
+
+/* give slide */
+.give{display:flex;align-items:center;justify-content:center;gap:110px;width:100%;text-align:left}
+.give .copy{max-width:860px}
+.give h1{font-size:88px;margin-top:18px}
+.give .desc{margin-top:26px;max-width:none}
+.qr{flex:none;width:340px;background:var(--cream);color:var(--ink);padding:26px 26px 20px;text-align:center;border-radius:6px}
+.qr img{display:block;width:288px;height:288px}
+.qr .lab{font-family:'Poppins',sans-serif;font-weight:600;font-size:18px;letter-spacing:.3em;text-transform:uppercase;color:#7A5B00;margin-top:14px}
+.qr .url{font-size:18px;color:#3A3733;margin-top:6px;white-space:nowrap}
+
+/* closing */
+.thanks{display:flex;flex-direction:column;align-items:center;margin-top:44px;width:100%}
+.thanks h4{font-family:'Poppins',sans-serif;font-weight:600;font-size:20px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:22px;width:860px}
+.thanks h4::before,.thanks h4::after{content:"";flex:1;height:1px;background:var(--rule)}
+.thanks p{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:44px;line-height:1.2;color:#fff;margin-top:16px}
+.thanks .small{font-family:'Inter',sans-serif;font-weight:400;font-size:24px;color:var(--cream-mute);margin-top:12px}
+.thanks .small b{font-weight:500;color:var(--cream)}
+</style></head>
+<body>
+
+<section class="page cover">
+  <div class="block"><img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters"></div>
+  <div class="block">
+    <div class="eyebrow">Unity Student Leadership Gathering</div>
+    <h1>An Evening of Access,<br>Opportunity <em>&amp;</em> Impact</h1>
+    <div class="when">Thursday, November 19<span class="sep">|</span>6:30&ndash;9:30 p.m.</div>
+    <div class="sub"><b>Soho House</b> &middot; West Hollywood</div>
+  </div>
+  <div class="block"><p class="foot">Opening doors. Building relationships. Developing tomorrow&rsquo;s leaders.</p></div>
+</section>
+
+<section class="page">
+  <div class="block"><img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters"></div>
+  <div class="block">
+    <div class="time">6:30 PM</div>
+    <h1>Doors Open: Arrival</h1>
+    <p class="desc">Introductions among students, executives, and supporters.</p>
+    <div class="rule"></div>
+  </div>
+  <div class="block"><p class="where">Soho House &middot; West Hollywood</p></div>
+</section>
+
+<section class="page">
+  <div class="block"><img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters"></div>
+  <div class="block">
+    <div class="time">7:00 PM</div>
+    <h1>Welcome: The Purpose<br>Behind the Journey</h1>
+    <div class="who block"><p class="name">John Gaiters</p><p class="role">Founder, Unity &amp; Trendsetters</p></div>
+    <p class="desc">On the vision for Unity Trendsetters.</p>
+  </div>
+  <div class="block"><p class="where">Soho House &middot; West Hollywood</p></div>
+</section>
+
+<section class="page">
+  <div class="block"><img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters"></div>
+  <div class="block">
+    <div class="time">7:10 PM</div>
+    <h1>Your Next Move: A Live<br>Unity Leadership Lab</h1>
+    <p class="desc">Students learn directly from executives, practice presenting themselves, and get feedback they can use.</p>
+    <div class="rule"></div>
+  </div>
+  <div class="block"><p class="where">Soho House &middot; West Hollywood</p></div>
+</section>
+
+<section class="page">
+  <div class="block"><img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters"></div>
+  <div class="block">
+    <div class="time">8:00 PM</div>
+    <h1>Keynote: The Journey<br>to Leadership</h1>
+    <div class="who block"><p class="name">Adam Fogelson</p><p class="role">Chairman, Lionsgate Motion Picture Group</p></div>
+    <p class="desc">A 30-minute fireside chat, followed by 15 minutes of Q&amp;A.</p>
+  </div>
+  <div class="block"><p class="where">Soho House &middot; West Hollywood</p></div>
+</section>
+
+<section class="page">
+  <div class="block"><img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters"></div>
+  <div class="give">
+    <div class="copy">
+      <div class="time">8:45 PM</div>
+      <h1>Fundraising Invitation:<br>Open the Next Door</h1>
+      <p class="desc">Support student participation, mentorship, and career exposure through Unity Trendsetters.</p>
+    </div>
+    <div class="qr"><img src="{{QR}}" alt="QR code to give through PayPal"><p class="lab">Scan to give</p><p class="url">unity-leadership-fund.vercel.app</p></div>
+  </div>
+  <div class="block"><p class="where">Soho House &middot; West Hollywood</p></div>
+</section>
+
+<section class="page">
+  <div class="block"><img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters"></div>
+  <div class="block">
+    <div class="time">9:05 PM</div>
+    <h1>Networking</h1>
+    <p class="desc">Closing connections among students, executives, and supporters.</p>
+    <div class="thanks">
+      <h4>Thank you</h4>
+      <p>Hosted by Soho House West Hollywood</p>
+      <p class="small">Support the campaign at <b>unity-leadership-fund.vercel.app</b></p>
+    </div>
+  </div>
+  <div class="block"><p class="foot">Opening doors. Building relationships. Developing tomorrow&rsquo;s leaders.</p></div>
+</section>
+
+</body></html>
