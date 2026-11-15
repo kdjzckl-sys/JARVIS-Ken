@@ -452,3 +452,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-14 19:32] clipping ingested (auto): **GraphSkillAA: Attribution-Guided Skill-Graph Updating with Targeted Validation and Rollback**
 - [2026-11-14 19:41] clipping ingested (auto): **PAL-Bench: Evidence-Grounded Profile Reconstruction from Longitudinal Personal Albums**
 - [P1] auto-commit FAILED at git commit (2026-11-14): fatal: Unable to create 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock': File exists.. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
+- [2026-11-14 22:42] feed-puller dropped 5 new clipping(s) into the triage queue
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-14)
+[2026-11-14T22:43:41] [P1] ultron escalation — auctus-site: Design-skill gate: Impeccable runs an unsandboxed engine every session (hooks or not), built 156 commits behind the reviewed SHA, injecting system-prompt/consent override directives; install markdown-only. Design Extract's unpinned npx/npm -g must be pinned.  Brief: JARVIS/wiki/raw/agents/ultron/2026-11-14-auctus-site-design-skills.md

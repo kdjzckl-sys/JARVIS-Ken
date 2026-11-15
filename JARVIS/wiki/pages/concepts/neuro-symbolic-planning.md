@@ -2,8 +2,8 @@
 title: Neuro-Symbolic Planning
 type: concept
 created: 2026-07-15
-last_updated: 2026-07-15
-sources: [2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason]
+last_updated: 2026-11-14
+sources: [2026-11-14-synthesizing-human-trajectory-anomalies-an-llm-driven-framew, 2026-07-15-nesy-route-a-neuro-symbolic-benchmark-for-constrained-route, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason]
 tags: [planning, neuro-symbolic, ai-evaluation, benchmarking]
 status: stub
 ---

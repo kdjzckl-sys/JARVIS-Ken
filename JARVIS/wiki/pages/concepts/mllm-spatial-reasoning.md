@@ -2,8 +2,8 @@
 title: MLLM Spatial Reasoning
 type: concept
 created: 2026-08-11
-last_updated: 2026-11-11
-sources: [2026-11-11-mmcomet-a-large-scale-multimodal-commonsense-knowledge-graph, 2026-11-06-can-linguistic-reasoning-vectors-enhance-multimodal-reasonin, 2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-under, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware]
+last_updated: 2026-11-14
+sources: [2026-11-14-synthesizing-human-trajectory-anomalies-an-llm-driven-framew, 2026-11-11-mmcomet-a-large-scale-multimodal-commonsense-knowledge-graph, 2026-11-06-can-linguistic-reasoning-vectors-enhance-multimodal-reasonin, 2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-under, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware]
 tags: [mllm, spatial-reasoning, benchmarking, planning]
 status: stub
 ---
