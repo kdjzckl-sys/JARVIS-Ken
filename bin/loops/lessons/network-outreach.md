@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-04-daily-networking-pass.md|14737|20260906010100 -->
+<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md|21133|20260906010100 -->
 ## Lessons (newest first)
 - [les-00103] helpful=0 harmful=0 seen=2026-11-15 [2026-11-15] A brief that sets a "send now" priority order or per-draft send date must check each draft's own content against the send date and its contact's fixed calendar constraints (add/drop, term start, season), then give the contact's own file and the draft line an explicit "send-by" date and a stated fallback ask, rather than a bare date. Evidence: the 09-04 pass staged Russell for 09-11 but rated "internship - one question from a Seton Hall sophomore" without checking it against the add/drop window, and let Xu and Droussiotis (09-08 fuse) sit overdue 3-4 days with no fallback text written into their files.
 - [les-00102] helpful=0 harmful=0 seen=2026-11-15 [2026-11-15] A brief that reports a "Gone quiet" list must run a lookahead sweep of `next_touch:` across all contact files for the coming 7 days and tabulate the contacts by date with the crowded day flagged, so the next pass can see what will go overdue and what to stage or space. Evidence: the 09-02 pass ran a single grep that found 15 pre-existing contacts going overdue between 09-03 and 09-09, listed them by date, noted 09-08 as the crowded day (five contacts, also the SHU add/drop cap), and confirmed no new drafts were staged on 09-03, 09-05 or 09-08.
