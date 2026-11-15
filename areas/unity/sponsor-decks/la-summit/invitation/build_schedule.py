@@ -1,4 +1,4 @@
-"""Build the Unity Student Leadership Gathering schedule card (Nov 19): one 5x7 in page, type only.
+"""Build the Unity Leadership Gathering schedule card (Nov 19): one 5x7 in page, type only.
 
     py build_schedule.py
 

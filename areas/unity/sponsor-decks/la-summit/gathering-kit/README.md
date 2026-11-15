@@ -1,6 +1,6 @@
 # LA Gathering kit: run-of-show deck + one-page program (2026-11-15)
 
-For the Unity Student Leadership Gathering, Thu Nov 19, 2026, 6:30-9:30 p.m., Soho House West Hollywood.
+For the Unity Leadership Gathering (renamed from "Unity Student Leadership Gathering" 11-15, Kenneth), Thu Nov 19, 2026, 6:30-9:30 p.m., Soho House West Hollywood.
 Kenneth asked for "a powerpoint and a pamphlet ... similar to what we did for soho house", meaning the Soho House NY pair
 in Downloads: `Unity Sohohouse NY.pptx` (6 slides: title, then one per segment with the time, the segment and the
 speaker) and `NY_ Unity Schedule.pdf` (letter: photo strip, dark band, timed program, thanks and a QR).

@@ -30,7 +30,12 @@ Apify would run the actors and briefly hold the results until the runner downloa
 | B. Allow Apify-maintained actors only | Same as A, but `contacts` and `maps` come out. That leaves only `site-crawl`, which loses Maps listings, the main new reach. |
 | C. Decline | The runner stays uninstalled, and bmw/bosch keep WebSearch/WebFetch, Scrapling and Jina. |
 
-**ANVIL's read:** A. The inputs are public firm identifiers, and the outputs are public listings. Deletion after download is enforced in code. It's reversible in a day: uninstall, then revoke the token. Even so, it's Kenneth's call. Ultron explicitly did not decide it.
+**ANVIL's read:** A. The inputs are public firm identifiers, and the outputs are public listings.
+- **Remote deletion:** enforced in code on every path the process survives. `reconcile` covers a hard kill. Apify's own retention bounds the rest.
+- **Page text:** reaches bmw only as verbatim facts, through a no-tools extractor.
+- **Reversible in a day:** uninstall, then revoke the token.
+
+It is still Kenneth's call. Ultron explicitly did not decide it.
 
 **Kill condition:** any Apify run whose input carried a person's name, Kenneth's data or client data, or any result row reaching an outbound channel without bmw's gate.
 

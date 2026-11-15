@@ -7,7 +7,7 @@ so every word and the lockup are the invitation's own, not re-typeset.
     py make_cover.py
 """
 import os
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LA = os.path.dirname(HERE)
@@ -48,12 +48,25 @@ crops = [
     (300, 1100, 1200, 1232), # Thursday, November 19 | 6:30-9:30 p.m. / Soho House · West Hollywood
     (500, 1978, 1000, 2032), # BY INVITATION ONLY (starts below the tagline's descenders)
 ]
-gaps = [26, 22]
 s = 0.9
 parts = []
 for box in crops:
     c = inv.crop(box)
     parts.append(c.resize((round(c.width * s), round(c.height * s)), Image.LANCZOS))
+
+# Street address under "Soho House · West Hollywood" (Kenneth 11-15). It isn't on the invitation, so it is
+# typeset in the venue line's own style: Inter 400, 6.8pt at the card's 300 dpi, x0.9 like the crops, cream-mute.
+# Kenneth 11-15 also: "valet will be presented. *N Corey Ave will be the street". The street is spelled Cory
+# (Soho House WeHo FAQ on Tock: valet on P1, entrance on Cory Ave).
+LINES = ["9200 Sunset Boulevard, West Hollywood, CA 90069", "Valet will be provided on N Cory Ave"]
+font = ImageFont.truetype(os.path.join(LA, "fonts", "inter-400.ttf"), 6.8 / 72 * 300 * s)
+ascent, descent = font.getmetrics()
+for k, text in enumerate(LINES):
+    tw = round(font.getlength(text))
+    line = Image.new("RGB", (tw + 8, ascent + descent + 4), ground)
+    ImageDraw.Draw(line).text((4, 2), text, font=font, fill=(0xA9, 0xA1, 0x95))
+    parts.insert(2 + k, line)
+gaps = [26, -10, 1, 22]  # -10: crop 2 carries slack under the venue line; this sets the address at its line-height
 total_h = sum(p.height for p in parts) + sum(gaps)
 cx = 1180 + (W - 1180) // 2 - 10
 y = (H - total_h) // 2

@@ -31,12 +31,11 @@ The monthly cap is $5, shared fleet-wide. All enrichment add-ons are forced off.
 ## The contract your bin/enrich wrapper inherits
 
 - **Exit codes:** 0 ok, 2 refused, 3 cap, 4 not configured, 5 error.
-- **What agents read:** `fields.jsonl` and `manifest.json` in the `--out` folder, plus `pages.md` (fenced untrusted text, site-crawl only).
-- **What they don't:** raw `items.jsonl` free text.
+- **Where results land:** `--out` is a slug, and results land in `$LOCALAPPDATA/jarvis/apify/runs/<slug>/`, never the repo.
+- **What agents read:** `manifest.json` and `fields.jsonl` (code-validated: emails, phones, URLs, short text). For site-crawl, also `facts.jsonl`, written by `extract`. Page text goes to a no-tools child, and only strings verbatim in the page come back.
+- **What they never read:** `items.jsonl`.
 - **Re-validation:** no result value goes back into `startUrls` without `plan`.
-- **Not a lead yet:** an Apify row is a source, so bmw's gate still decides.
-- **Out of the repo:** `--out` must sit outside any git tree.
-- **Free text to a model:** if your wrapper feeds free text to a model, use the mail-sanitizer fence.
+- **Not a lead yet:** an Apify row is a source, so bmw's gate still decides. bosch uses `contacts` and `maps` only.
 
 ## Free, no Apify
 

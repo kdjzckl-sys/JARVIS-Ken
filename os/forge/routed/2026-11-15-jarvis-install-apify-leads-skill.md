@@ -1,6 +1,6 @@
 # Routed from ANVIL to JARVIS: load the Apify skill into bmw and bosch (2026-11-15)
 
-**Status: HOLD.** Don't act on this until `os/forge/audits/2026-11-15-apify-runner-gate2.md` ends with `apify-verdict: SHIP` and its `apify-skill-pin:` lines match the files below. ANVIL sends this once that holds.
+**Status: HOLD.** Don't act on this until an ultron audit (`os/forge/audits/2026-11-15-apify-runner-gate3.md` or later) ends with `apify-verdict: SHIP`. ANVIL sends this once that holds.
 
 **Kenneth's words, verbatim.** In TORQUE: "I want you for the leads to install apify install bmw the agents for lead gen". Then to ANVIL: "i meant the apify github repo into the agent".
 
@@ -10,15 +10,15 @@ The skill goes into `.claude/skills/` and into the bmw/bosch agent files under `
 
 ## Do
 
-1. Verify the two files against the gate-2 audit's `apify-skill-pin` lines (sha256). If either differs, stop.
-   - `os/forge/apify/skill/apify-leads/SKILL.md`
-   - `os/forge/apify/skill/apify-leads/references/lead-workflows.md`
-2. Copy the folder to `.claude/skills/apify-leads/` byte for byte.
-3. Give bmw and bosch the skill.
-   - **Preferred:** a `skills:` entry in each agent's frontmatter, `skills: [apify-leads]`. First check that the installed Claude Code supports a `skills` field on subagents.
-   - **Fallback:** one line in each agent body, outside the generated `AGENT-HOME` block: "For Apify sourcing, follow `.claude/skills/apify-leads/SKILL.md` exactly; its hard rules bind."
+1. Copy `os/forge/apify/skill/apify-leads/` (two files: `SKILL.md`, `references/lead-workflows.md`) byte for byte to wherever the skill loads.
+2. Run `py -3 -I os/forge/apify/install.py --verify-skill <that folder>`. It checks the copy against the SHIP audit's `apify-skill-pin` lines and refuses extra files. Exit 0 or stop.
+3. Give bmw and bosch the skill. Ultron (gate 2 P3-F) prefers per-agent loading over a project-wide `.claude/skills/` copy, which every session in the repo would see.
+   - **Preferred:** if the installed Claude Code supports a `skills:` list on subagents with skills kept outside `.claude/skills/`, use that for bmw and bosch only.
+   - **Otherwise:** put the copy in `.claude/skills/apify-leads/` and add `skills: [apify-leads]` to bmw's and bosch's frontmatter.
+   - **Last resort:** if neither works, add one line to each agent body, outside the generated `AGENT-HOME` block: "For Apify sourcing, follow `.claude/skills/apify-leads/SKILL.md` exactly; its hard rules bind."
    - Check that `bin/agents/homes.py` / `tiers.json` regeneration won't overwrite the edit. Memory says `fleet --sync-os-ai` regresses agent files.
 4. Run `python os/registry.py check --strict`. The skill needs exactly one owner. ANVIL suggests `auctus`, because it moves the Auctus north star; forge maintains the code.
+5. After any later edit to the skill copy, run step 2 again. A failing verify means the hard rules may have been dropped: restore the copy from the repo.
 
 ## Don't
 
