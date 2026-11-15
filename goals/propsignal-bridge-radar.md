@@ -1331,7 +1331,7 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       Main checkout at `Prop-Signal-AI` confirmed untouched, still on `goal/2026-10-28-masterpiece`, before and
       after. No commit this pass (ran existing committed code only; the verification script was scratch and
       deleted, not a repo change). Push, merge and send all untouched.
-- [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
+- [x] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
       **PARTIAL 2026-11-14 (stark):** lessons ledgers checked first -- `bin/loops/lessons/propsignal-bridge-radar.md`
       and `stark-content.md` both still absent, nothing to apply. Pre-flight clear: RAM 1885 MB free (floor 1500,
@@ -1581,6 +1581,27 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       close. Given the pattern (direct checks consistently coming in 300-600 MB worse than the pulse reading),
       it may be worth checking what else on this box is consuming RAM between the pulse and the direct check,
       not just waiting for a lower-pressure moment.
+      **DONE 2026-11-15 (stark, next pass):** lessons ledgers checked first -- `bin/loops/lessons/propsignal-bridge-radar.md`
+      and `stark-content.md` both still absent, nothing to apply. Pre-flight: direct `py -3 -I bin/agents/ram-floor.py
+      --check` reported 1604 MB free against the 1500 MB floor -- ok, clearing for the first time in eleven passes
+      (thin margin, ~104 MB). Confirmed worktree unchanged via `git status --short`/`branch --show-current` in
+      `C:\Users\lionelke\Downloads\propsignal-worktree-bridge`: exactly the two pending files from every prior pass,
+      still on `feat/bridge-radar`; main checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece`.
+      Committed the two pending files (`f43040d`). Ran `PROPSIGNAL_BRIDGE_SIGNAL=1 python -m scripts.build_coverage_report
+      --month 2025-05 --sample-limit 25 --audit-limit 25` for real against live ACRIS/HPD data: volume 2,504 MTGE
+      docs that month; of the 25 sampled (ordered by document_id, reproducible), 0 landed in the curated
+      PRIVATE_BRIDGE lender tier, so entity_borrower/audited/still_open/named_via_hpd all read `n/a` (never a
+      fabricated 0%) per `coverage_funnel.summarize()`'s own zero-denominator-is-None rule. Did not take the 0/25
+      on faith -- ran an ad hoc sanity check (not committed) confirming the pipeline itself worked: parties were
+      fetched for all 25 candidates (`empty_parties: 0`) and every lender name genuinely classified into a
+      non-private tier (`{'mers_nominee': 12, 'unclassified_entity': 9, 'residential_non_bank_or_public_agency': 3,
+      'bank_gse': 5, 'individual': 1}`) -- a real zero, not a fetch failure or silent classification bug. Read
+      the written `docs/goal-2026-10-28/BRIDGE-RADAR.md` directly: counts only, no name/document_id/BBL anywhere
+      in it, matches the report dict exactly. Committed the generated report (`04efac2`, worktree only). Main
+      checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` before and after; push, merge
+      and send all untouched. **Checking this item off**: the live caller fetches real data for any month, runs
+      the full funnel, and writes a counts-only report to the exact path the checklist names -- verified against
+      a real month, with the zero-hit result itself independently confirmed genuine rather than assumed.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
       any row from it goes to a hand-off.
 
