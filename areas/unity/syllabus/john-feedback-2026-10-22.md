@@ -5,6 +5,11 @@ Everything between the ADOPTED markers is in classic.tpl.html word for word; bui
 go missing. Light fixes only: the list fragments renumbered, "As stated above," dropped (nothing above says it),
 the grading scale set as a table.
 
+**2026-11-15:** the course was renamed **Unity in Action** (Kenneth). The competencies line now reads "Through Unity in
+Action, you will strengthen your ability to:". The text below is left as John wrote it; build.py applies the rename
+(`john_renames`) before checking. John's absence and late-work rules stay word for word. His new review draft's notes
+that both need university policy review were added after them, not in place of them.
+
 <!-- ADOPTED -->
 The following assignments will help you achieve the course learning objectives listed above.
 Each assignment is briefly described below. Unless otherwise noted, this class uses the

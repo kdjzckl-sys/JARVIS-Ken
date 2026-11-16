@@ -12,7 +12,7 @@
 }
 @page{size:8.5in 11in;margin:.85in .95in .8in;
   @bottom-center{content:counter(page);font:400 9.5pt 'Inter',Arial,sans-serif;color:#1F1F1F;vertical-align:top;padding-top:10pt}
-  @bottom-left{content:"Unity Institute  |  University Review Draft";font:400 7pt 'Inter',Arial,sans-serif;
+  @bottom-left{content:"Unity Institute  |  University Review Draft  |  Spring 2027";font:400 7pt 'Inter',Arial,sans-serif;
     letter-spacing:.12em;text-transform:uppercase;color:#555;vertical-align:top;padding-top:12pt}
 }
 *{box-sizing:border-box}
@@ -81,6 +81,9 @@ table.grid{margin-top:10pt;width:100%;border-collapse:collapse;font-size:9.4pt;l
 .grid.rub td:first-child{width:1.55in}
 /* SHU grading scale (John, 2026-10-22): five letter columns, no first-column width */
 .grid.scale td,.grid.scale td:first-child{width:20%;white-space:nowrap}
+/* Unity in Action (2026-11-15): the Challenge points rubric and the one-day timetable */
+.grid.pts td:first-child{width:2.1in}
+.grid.day td:first-child{width:1.2in;font-family:var(--display);font-weight:600;color:var(--text);white-space:nowrap}
 
 /* John's policy copy (2026-10-22): multi-paragraph policy items, the DSS contact block */
 ul.bul>li>p{margin-top:2pt}

@@ -124,12 +124,69 @@ WEEKS = [
 
 
 PAGES = 9  # Kenneth 2026-10-21: "condense to 7 pages", then "make it 9 pages". The build fails on any other count.
+MAX_CLASSIC = 9  # classic page ceiling (Kenneth 2026-10-21: "keep it to 9 pages")
 
-# CLASSIC edition copy: CONDENSED, not verbatim (Kenneth 2026-10-21: "keep it to 9 pages, remove the unnecessary
-# fluff"). Every number, week, deadline and grade weight from WEEKS survives; repetition and asides are cut.
-# The verbatim text stays in WEEKS above and in the designed edition. Treat this as an edit John should approve.
-# (n, title, kind, prep label, prep, session 1, session 2, notes, outcomes, focus)
+# CLASSIC edition schedule, Unity in Action (Kenneth 2026-11-15: merge the old classic with John's new review draft,
+# keep the old format; course name "Unity in Action"). Weeks, sessions and deliverables are the new draft's
+# (source-2026-11-15-professional-development.txt). The old Bring/Prepare lines are kept only where the new week
+# covers the same ground (1 baseline, 3 ethics case, 5 and 9 masterclass prep). The old per-week LO/focus tags are
+# gone: the outcomes were rewritten and the new draft maps no outcomes to weeks.
+# (n, title, kind, prep label, prep, session 1, session 2, notes)   kind "anchor" = shaded row
 CLASSIC_WEEKS = [
+    (1, "Entering the Professional World", "open", "Bring", "Your resume and a question for the course.",
+     "Professional expectations; baseline communication exercise.", "Team norms; career goals and baseline self-assessment.",
+     "Baseline skills inventory."),
+    (2, "Professional Presence &amp; Career Materials", "open", "", "",
+     "Resume strategy, personal narrative, introductions.", "Resume clinic and concise executive introduction.",
+     "<b>Due:</b> resume + development goal (5%)."),
+    (3, "Professional Judgment &amp; Ethics", "open", "Bring", "The case and two competing stakeholder interests.",
+     "Workplace ethics, confidentiality and stakeholder awareness.", "Ethical decision simulation and decision memo.",
+     "Case discussion."),
+    (4, "Collaboration &amp; Team Effectiveness", "open", "", "",
+     "Team roles, psychological safety and feedback.", "Team simulation and peer coaching.",
+     "Professional teamwork practice."),
+    (5, "Executive Masterclass I", "anchor", "Prepare", "20–30 minutes on the speaker; two questions.",
+     "Executive conversation: career pathways and professional influence.", "Apply insights to a workplace scenario.",
+     "<b>Due:</b> masterclass response (5%)."),
+    (6, "Networking &amp; Relationship Development", "open", "", "",
+     "Professional outreach, listening, follow-up and etiquette.", "Introductions, networking simulation, mentoring practice.",
+     "Relationship map."),
+    (7, "Business Acumen", "open", "", "",
+     "How companies create value; customers, operations and stakeholders.", "Rapid case analysis and alternative comparison.",
+     "Business case practice."),
+    (8, "Professional Growth Checkpoint", "open", "", "",
+     "Self-assessment and feedback.", "Career portfolio review and teamwork feedback.",
+     "Midsemester progress review."),
+    (9, "Executive Masterclass II", "anchor", "Prepare", "20–30 minutes on the speaker; two questions.",
+     "Executive conversation: strategic choices and tradeoffs.", "Apply executive insights to an unfamiliar case.",
+     "<b>Due:</b> masterclass response (5%)."),
+    (10, "Planning the Unity Luncheon &amp; High School Workshop", "open", "", "",
+     "Design the combined luncheon and career-readiness workshop around high-school student needs.",
+     "Develop the run of show, student roles, exercises, mentor questions and evaluation plan; submit for faculty approval.",
+     "Combined event plan and supervised outreach approval."),
+    (11, "Community Engagement Preparation", "open", "", "",
+     "Rehearse high-school career readiness activities, facilitation and introductions.",
+     "Practice inclusive mentoring, event hosting, small-group discussion and contingency planning; refine materials for the combined Week 13 luncheon.",
+     "Rehearsal and faculty readiness check; no separate high-school workshop event."),
+    (12, "Strategic Problem-Solving Under Pressure", "open", "", "",
+     "Issue framing, assumptions and decision criteria.", "Timed team case simulation; brief and presentation practice.",
+     "Challenge readiness exercise."),
+    (13, "Unity Luncheon &amp; High School Career Readiness Workshop", "anchor", "", "",
+     "Final briefing and supervised setup.",
+     "Deliver the single combined Unity Luncheon and High School Career Readiness Workshop with high school students, university students and invited professionals; conduct guided career activities and mentoring over lunch.",
+     "<b>Graded:</b> combined event contribution (10% total: 5% applied contribution and 5% community engagement)."),
+    (14, "Corporate Challenge Readiness", "open", "", "",
+     "Professional conduct, evaluation rubric and logistics; no advance case disclosure.", "Mock executive Q&amp;A and timed team exercise.",
+     "Final readiness and logistics."),
+    (15, "Unity Corporate Business Challenge &amp; Transition", "anchor", "", "",
+     "Designated full-day off-campus challenge replaces ordinary sessions as approved.",
+     "Same-day challenge: briefing, teamwork, presentation, brief, evaluation.",
+     "<b>Graded:</b> Business Challenge (60%). <b>Due:</b> career action plan (5%)."),
+]
+
+# The 10-22 classic (Unity: Leadership in Action), kept for reference only; nothing renders it. Its PDF stays on disk as
+# Unity-Leadership-in-Action-Syllabus-Classic.pdf. (n, title, kind, prep label, prep, session 1, session 2, notes, outcomes, focus)
+CLASSIC_WEEKS_2026_10_22 = [
     (1, "The First Decision", "open", "Bring", "Your resume and a question for the course.",
      "A quick leadership decision; baseline case.", "Team exercise; set one personal goal.",
      "", "LO1–LO3, LO7", "Leadership practice and evidence"),
@@ -232,14 +289,14 @@ def schedule_rows():
     like the source, with the anchor weeks (masterclasses, workshop, luncheon) shaded."""
     rows = []
     for w in CLASSIC_WEEKS:
-        n, title, kind, prep_label, prep, s1, s2, notes, los, focus = w
+        n, title, kind, prep_label, prep, s1, s2, notes = w
         rows.append(
             f'<tr{" class=\"anchor\"" if kind == "anchor" else ""}><td class="wk">{n}</td>'
             f'<td class="topic"><b class="t">{title}</b>'
-            f'<p><span class="lab">{prep_label}:</span> {prep}</p>'
-            f'<p><span class="lab">Session 1:</span> {s1}</p>'
+            + (f'<p><span class="lab">{prep_label}:</span> {prep}</p>' if prep else "")
+            + f'<p><span class="lab">Session 1:</span> {s1}</p>'
             f'<p><span class="lab">Session 2:</span> {s2}</p></td>'
-            f'<td>{f"<p>{notes}</p>" if notes else ""}<p class="meta">{los} · {focus}</p></td></tr>')
+            f'<td><p>{notes}</p></td></tr>')
     return "<tbody>" + "".join(rows)
 
 
@@ -266,13 +323,15 @@ EDITIONS = {
                      pages=PAGES, fill=fill_designed, preview="_preview-", contact="_contact.png"),
     # Kenneth 2026-10-21: "keep the format like this" (the Kansal BMGT 4545 syllabus layout) "and Unity brand included"
     # then "keep it to 9 pages, remove the unnecessary fluff": condensed copy, so the check is "facts", not "verbatim"
+    # Kenneth 2026-11-15: merged with John's new review draft, renamed "Unity in Action". Facts check runs against the
+    # new draft (saved as text); John's 10-22 policy copy is still checked word for word, with the course renamed.
     "classic": dict(tpl="classic.tpl.html", css="classic.css", html="classic.html",
-                    pdf="Unity-Leadership-in-Action-Syllabus-Classic.pdf",
-                    pages=None, max_pages=9, fill=fill_classic, preview="_classic-preview-", contact="_classic-contact.png",
+                    pdf="Unity-in-Action-Syllabus.pdf",
+                    pages=None, max_pages=MAX_CLASSIC, fill=fill_classic, preview="_classic-preview-", contact="_classic-contact.png",
                     check="facts", weeks=CLASSIC_WEEKS, john="john-feedback-2026-10-22.md",
-                    # Kenneth 2026-10-21: removed "Adapted from BMGT 4545 Leadership Seminar (Spring 2026,
-                    # Professor Ruchin Kansal)", the only place these two numbers appeared.
-                    dropped={"4545", "2026"}),
+                    source=os.path.join(HERE, "source-2026-11-15-professional-development.txt"),
+                    john_renames={"Unity: Leadership in Action": "Unity in Action"},
+                    dropped=set()),
 }
 
 NUM = re.compile(r"\d[\d,.:–-]*\d%?|\d%?")
@@ -341,7 +400,8 @@ def build(ed):
         # Split check: a week's title and its academic-focus line (the card's last line) share a page.
         pages_text = [p.get_text().replace("\n", " ") for p in doc]
         for w in ed.get("weeks", WEEKS):
-            title, last = w[1], w[-1]
+            title = htmllib.unescape(w[1])
+            last = " ".join(htmllib.unescape(re.sub(r"<[^>]+>", "", w[-1])).split()[-3:])  # the row's last few words
             pt = [i for i, t in enumerate(pages_text) if title in t]
             pl = [i for i, t in enumerate(pages_text) if last in t]
             if not pt or not pl or pt[-1] != pl[-1]:  # last hit: the glance grid repeats every title earlier
@@ -349,9 +409,13 @@ def build(ed):
                 ok = False
 
         # Copy check: every source word survives (runheads/folios excluded on both sides).
-        if os.path.exists(SOURCE_PDF):
-            src = pymupdf.open(SOURCE_PDF)
-            st = "\n".join(re.sub(r"UNITY\s+INSTITUTE\s*\|\s*UNIVERSITY\s+REVIEW\s+DRAFT\s*\|\s*\d+", " ", p.get_text()) for p in src)
+        source = ed.get("source", SOURCE_PDF)
+        if os.path.exists(source):
+            if source.endswith(".pdf"):
+                src = pymupdf.open(source)
+                st = "\n".join(re.sub(r"UNITY\s+INSTITUTE\s*\|\s*UNIVERSITY\s+REVIEW\s+DRAFT\s*\|\s*\d+", " ", p.get_text()) for p in src)
+            else:  # a pasted draft saved as text (2026-11-15)
+                st = open(source, encoding="utf-8").read()
             # Compare against the rendered HTML's text, not the PDF's: tracked uppercase labels extract
             # from the PDF letter by letter ("W H O"), which would read as dropped words.
             body = re.sub(r"<(style|script)[^>]*>.*?</\1>", " ", html, flags=re.S)
@@ -362,6 +426,8 @@ def build(ed):
                 # of the feedback record must be in the output.
                 jt = open(os.path.join(HERE, ed["john"]), encoding="utf-8").read()
                 jt = jt.split("<!-- ADOPTED -->")[1].split("<!-- /ADOPTED -->")[0]
+                for old, new in ed.get("john_renames", {}).items():  # 11-15: the course was renamed Unity in Action
+                    jt = jt.replace(old, new)
                 jmiss = norm(words(jt)) - norm(words(ot))
                 if jmiss:
                     print(f"  JOHN: {sum(jmiss.values())} words of John's copy not found: {dict(jmiss.most_common(40))}", flush=True)
@@ -389,7 +455,7 @@ def build(ed):
                 extra = norm(words(ot)) - norm(words(st))
                 print(f"  extra words (labels, or stale copy?): {' '.join(sorted(extra))}", flush=True)
         else:
-            print(f"  copy check skipped: {SOURCE_PDF} not found", flush=True)
+            print(f"  copy check skipped: {source} not found", flush=True)
 
         for old in [f for f in os.listdir(HERE) if f.startswith(ed["preview"])]:
             os.remove(os.path.join(HERE, old))
