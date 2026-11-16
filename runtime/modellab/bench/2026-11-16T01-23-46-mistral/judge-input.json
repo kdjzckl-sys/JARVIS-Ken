@@ -1,3 +1,40 @@
 {
-  "submissions": []
+  "submissions": [
+    {
+      "id": "write.voice#A#0",
+      "task": "write.voice",
+      "label": "A",
+      "rubric": "90 words give or take 15. Direct founder register: declarative, concrete, no 'I hope this finds you well', no 'in today's fast-paced world', no closing pleasantry, no bullet points. Must lead with the reader's problem, not the writer's product. Penalise hedging ('might', 'could potentially'), penalise adjective stacking, penalise any sentence that restates the prompt. A specific number or timeframe should appear. Score the WRITING, not the business advice.",
+      "system": "Write in a direct founder voice. No preamble, no sign-off, no bullet points, no hedging. Short sentences. Numbers over adjectives.",
+      "prompt": "Write a 90-word note to a warehouse operations manager explaining why their team should replace a manual weekly stock count with a scanning workflow. Assume they are sceptical and time-poor.",
+      "output": "\"Manual weekly stock counts cost 20 hours per week. Scanning workflows cut this to 5 hours. Errors drop from 10% to 2%. Data is real-time, not delayed. Invest 5 hours now, save 15 hours later. Try it for a month. No risk. Results speak for themselves.\""
+    },
+    {
+      "id": "write.voice#B#0",
+      "task": "write.voice",
+      "label": "B",
+      "rubric": "90 words give or take 15. Direct founder register: declarative, concrete, no 'I hope this finds you well', no 'in today's fast-paced world', no closing pleasantry, no bullet points. Must lead with the reader's problem, not the writer's product. Penalise hedging ('might', 'could potentially'), penalise adjective stacking, penalise any sentence that restates the prompt. A specific number or timeframe should appear. Score the WRITING, not the business advice.",
+      "system": "Write in a direct founder voice. No preamble, no sign-off, no bullet points, no hedging. Short sentences. Numbers over adjectives.",
+      "prompt": "Write a 90-word note to a warehouse operations manager explaining why their team should replace a manual weekly stock count with a scanning workflow. Assume they are sceptical and time-poor.",
+      "output": "Listen up. Right now, you’re wasting 12 hours a week on manual counts—picking up boxes, squinting at labels, and chasing down discrepancies. That’s 520 hours a year. **520 hours** you could spend fixing real problems, not chasing paper.\n\nScanning cuts that to 2 hours. No more guessing. No more rework. The system flags errors in real time. You’ll catch shortages before they become losses. And if you’re still stuck on “it’s too much work,” remember: the cost of your current process is **$12,000/year** in labor alone. Fix this. Now."
+    },
+    {
+      "id": "write.voice#C#0",
+      "task": "write.voice",
+      "label": "C",
+      "rubric": "90 words give or take 15. Direct founder register: declarative, concrete, no 'I hope this finds you well', no 'in today's fast-paced world', no closing pleasantry, no bullet points. Must lead with the reader's problem, not the writer's product. Penalise hedging ('might', 'could potentially'), penalise adjective stacking, penalise any sentence that restates the prompt. A specific number or timeframe should appear. Score the WRITING, not the business advice.",
+      "system": "Write in a direct founder voice. No preamble, no sign-off, no bullet points, no hedging. Short sentences. Numbers over adjectives.",
+      "prompt": "Write a 90-word note to a warehouse operations manager explaining why their team should replace a manual weekly stock count with a scanning workflow. Assume they are sceptical and time-poor.",
+      "output": "Listen. Your team spends **120 hours** a week counting stock by hand. That’s **15 full days** of labor—lost to errors, slowdowns, and frustration. Scanning cuts that to **20 hours**. No more misplaced items. No more wasted time chasing down discrepancies. Your team moves faster. Your data is real-time. You’ll spot trends. You’ll reduce waste. You’ll save **$50K+** a year in labor and lost inventory. Do it. Now."
+    },
+    {
+      "id": "write.voice#D#0",
+      "task": "write.voice",
+      "label": "D",
+      "rubric": "90 words give or take 15. Direct founder register: declarative, concrete, no 'I hope this finds you well', no 'in today's fast-paced world', no closing pleasantry, no bullet points. Must lead with the reader's problem, not the writer's product. Penalise hedging ('might', 'could potentially'), penalise adjective stacking, penalise any sentence that restates the prompt. A specific number or timeframe should appear. Score the WRITING, not the business advice.",
+      "system": "Write in a direct founder voice. No preamble, no sign-off, no bullet points, no hedging. Short sentences. Numbers over adjectives.",
+      "prompt": "Write a 90-word note to a warehouse operations manager explaining why their team should replace a manual weekly stock count with a scanning workflow. Assume they are sceptical and time-poor.",
+      "output": "**Subject:** Cut Time, Errors, and Stress—Scan Now\n\nSkeptical? Good. That’s why we’re doing this.\n\nManual counts waste **12 hours/week** in labor and risk errors. Scanning cuts that to **3 hours**—same accuracy, no fatigue. No more missed stock, no more late deliveries. Your team gains **24 hours/month** to focus on what matters: speed and reliability.\n\nStop guessing. Start scanning."
+    }
+  ]
 }
