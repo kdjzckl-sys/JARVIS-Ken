@@ -1604,6 +1604,57 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       a real month, with the zero-hit result itself independently confirmed genuine rather than assumed.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
       any row from it goes to a hand-off.
+      **AUDITED 2026-11-16 (stark dispatched Ultron), NO-GO -- item stays unchecked:** lessons ledgers checked
+      first -- `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` both still absent, nothing
+      to apply. Pre-flight: RAM 2318 MB free (floor 1500, ok); C: ~3.44 GB free (just over the 3 GB floor,
+      thin). Confirmed worktree clean at `04efac2` on `feat/bridge-radar` before dispatch; main checkout at
+      `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece`, untouched (its modified/untracked files
+      are Kenneth's own pre-existing hand-off work). Dispatched Ultron in audit mode against the full diff
+      `goal/2026-10-28-masterpiece...feat/bridge-radar` (worktree only, read-only, no commit/push/merge/send).
+      Ultron ran the repo's test suites (3 named suites green across 397 checks; all 15 bridge-radar test
+      modules together: 749 checks, 0 failed) and reproduced each finding with a scratch repro script (not
+      committed), then scored all 7 of this item's own named gate criteria:
+      - Criterion 1 (Class A egress): **FAIL** -- not the production discovery/report path (clean), but the
+        three throwaway research scripts from checklist item 4's "Second LLC -> person source" measurement
+        pass (`docs/goal-2026-10-28/research/second_source_acris.py`, `second_source_ny_dos.py`,
+        `second_source_ct.py`) build the borrower's entity name directly into a SoQL `$where`/`LIKE` clause
+        sent to three outside Socrata hosts (ACRIS Parties, data.ny.gov, data.ct.gov) -- and already ran that
+        way on 2026-11-05 per the checklist-item-4 notes above. Stark's own contemporaneous note called this "an
+        entity name already public on the filed mortgage, same Class A pattern" -- Ultron's verdict: that's the
+        builder exempting itself from the branch's own hard rule, not a ratification, even though the names are
+        public-record LLC names sent to government open-data portals with no app token attached.
+      - Criterion 2 (no name in receipts/reports): **FAIL** -- `scripts/verify_rtxl_handoff.py`'s `run_gate()`
+        prints `owner={owner_key}` to stdout on every passing `--client` gate; for a traced owner that key is
+        literally `PERSON:LAST|FIRST`, so a real person's name would land in stdout, loop logs, and agent
+        transcripts on the first named hand-off (reproduced: `owner=PERSON:DOE|JANE`). Not live today -- no
+        on-disk ledger exists yet and the one real fired signal (2026-11-14) traced `entity_only` -- but it will
+        fire the moment a NAMED bridge row reaches this gate.
+      - Criterion 3 (flag default-off): **PASS.**
+      - Criterion 4 (gate clauses wired, scoped to bridge rows only): **PASS** on the exact literal match.
+      - Criterion 5 (fail-closed): **FAIL** -- `loan_status.still_open()`, `bridge_recheck.recheck()`, and
+        `bridge_signal.evaluate()`'s lot-satisfaction check all SKIP a closing document (DEED/SAT/newer MTGE)
+        with a null/unparseable `recorded_datetime` rather than treating it as a kill -- the opposite of the
+        documented "fails closed" behavior, and the three modules' own tests currently lock in the skip as
+        correct (`test_bridge_recheck.py:93`, `test_loan_status.py:109`). A real-world case: a loan already paid
+        off could still surface as "maturing" if ACRIS ever returns a blank date on its own satisfaction.
+      - Criterion 6 (no paid calls/no new keys): **PASS.**
+      - Criterion 7 (no pandas): **PASS.**
+      Also flagged four non-blocking P2/P3s for a later pass: bridge gate clauses only match the exact signal
+      literal (case-sensitive); a torn/corrupted exclusivity-ledger line is silently dropped rather than held
+      forever (contradicts that module's own stated discipline); re-keying an owner from entity to person after
+      an HPD trace can let the same owner go to two clients inside the 30-day window; and a private individual
+      co-lender's name can ride through on a receipt alongside a classified PRIVATE_BRIDGE entity. Full detail,
+      every file/line, and suggested fixes in Ultron's report (not filed as a separate brief per audit-mode
+      scope); Ultron logged its own repro + memory update, proposed security-ledger lines for
+      `areas/learning/security-ledger.md` and two Vision-queue topics, but did not write either itself (parent's
+      call). **Leaving this item unchecked**: the gate's own stated GO/NO-GO criteria 1, 2 and 5 all failed on
+      live evidence, not a judgment call -- a NO-GO audit is not a passed audit. Main checkout confirmed still
+      on `goal/2026-10-28-masterpiece` before and after; worktree untouched by this pass (Ultron worked read-only
+      against it); push, merge and send all untouched. **Next pass**: fix the three findings on `feat/bridge-radar`
+      (stop printing `owner_key` in `run_gate()` -- id/territory/client or a hash instead; remove or explicitly
+      except the three research scripts from the branch before merge; make the three undated-document paths
+      kill/count-as-satisfaction instead of skip, updating the two tests that currently assert the skip), re-run
+      the full suite, then re-request an Ultron audit -- do not check this box until a GO verdict lands.
 
 ## Kenneth's hands (the loop builds around these)
 1. ~~Hand-audit 30 bridge rows~~ Kenneth handed the audit to JARVIS 11-02 (decision R3). DONE on the research
