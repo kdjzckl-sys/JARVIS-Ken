@@ -414,6 +414,12 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - Voices: host=am_michael is a placeholder; am_fenrir and am_puck are the other two hexgrad C+ American males.
   - Gate: ultron PASS, then delta PASS (os/forge/audits/2026-11-15-kokoro-tts-gate.md). C1 (disk) is still open; install.py refuses below need + 1 GB, i.e. 1.6 GB for a fresh install.
   - After the install: run smoke.mjs, then P3-3 (set min_free_ram_gb to 1.3x the measured peak_mb; use int8 if fp32 peaks above ~0.9 GB).
+  - Consumer is DONE on TORQUE's side (ANVIL read-verified 11-15), in bin/auctus/reels/vo.mjs:
+    - spec.voice_engine is passed through as `engine`;
+    - the cache key is `${engine}|${voice}|${sc.vo}` for a non-default engine, and the old key shape is kept for Gemini;
+    - vo_file is skipped on a non-default engine;
+    - kokoroReady() is checked first, and vo exits 1 when it fails.
+  - TORQUE freed ~670 MB. C: read 1.18 GB at 11-15 evening, still under 1.6 GB, so C1 stays open.
 - 2026-11-15: An in-process egress guard built as a socket monkeypatch is bypassed by _socket, bind and ctypes (ultron, 4/5 probes). A PEP 578 audit hook holds the socket API, but it is a tripwire, not a sandbox: _overlapped and ctypes LoadLibraryW + handle= get past it. A self-test that only probes the names it patched proves nothing. Probe localhost only.
 - 2026-11-15: `python -I` ignores PYTHONUTF8 and PYTHONIOENCODING, so a Node-spawned worker reads stdin as cp1252 and ’ arrives as â€™. Decode sys.stdin.buffer as UTF-8 and pass -X utf8.
 - 2026-11-15: uv pip compile --python-version 3.11 --python-platform x86_64-pc-windows-msvc --generate-hashes produces a full hash lock with nothing installed. 14-day cooldown: phonemizer 3.4.1, 3.5.0 and 3.6.0 all landed 2026-11-02, so it is held at 3.4.0.

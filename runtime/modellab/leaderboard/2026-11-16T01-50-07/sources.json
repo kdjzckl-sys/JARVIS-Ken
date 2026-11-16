@@ -1,0 +1,37 @@
+[
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-44-nvidia",
+    "file": "results.partial.json",
+    "rows": 98,
+    "battery": 2,
+    "complete": false
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-45-gemini",
+    "file": "results.partial.json",
+    "rows": 68,
+    "battery": 2,
+    "complete": false
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-46-mistral",
+    "file": "results.json",
+    "rows": 108,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-47-groq",
+    "file": "results.json",
+    "rows": 81,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-48-openrouter",
+    "file": "results.json",
+    "rows": 36,
+    "battery": 2,
+    "complete": true
+  }
+]

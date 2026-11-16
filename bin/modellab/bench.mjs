@@ -124,7 +124,10 @@ async function callWithBackoff(m, t, timeoutMs, tries = 4) {
 async function main() {
   const models = roster();
   const famFilter = args.family ? String(args.family).split(',').map((s) => s.trim()) : null;
-  const tasks = BATTERY.tasks.filter((t) => !famFilter || famFilter.includes(t.family));
+  // --tasks id,id (2026-11-15): resume a reaped run on exactly the tasks its checkpoint is missing,
+  // instead of re-spending free-tier quota on the ones it already finished.
+  const idFilter = args.tasks ? String(args.tasks).split(',').map((s) => s.trim()) : null;
+  const tasks = BATTERY.tasks.filter((t) => (!famFilter || famFilter.includes(t.family)) && (!idFilter || idFilter.includes(t.id)));
   const repeat = Number(args.repeat || 1);
   const paceMs = Number(args.pace || 1200);
   const timeoutMs = Number(args.timeout || 90000);

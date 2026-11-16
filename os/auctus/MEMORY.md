@@ -489,6 +489,11 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
     - Maridea was DOWNGRADED to pattern-matched: the site serves a Cloudflare challenge and Business Wire is unreachable.
     - Domains for the 11 came from ADV Item 1.I.
     - The verified-email total is 8 of 29. Fusion + Threadline need dyno, then cruise.
+  - KOKORO STATUS (ANVIL reply os/forge/routed/2026-11-15-torque-kokoro-reply.md):
+    - Built and ultron PASS, but NOT installed: C: was ~0.7 GB free and install.py needs 1.6 GB.
+    - Voices: am_michael (placeholder), am_fenrir, am_puck. Kenneth picks by ear. No style prompting, en-us only, some chars refused.
+    - TORQUE side DONE: vo.mjs `voice_engine`/`kokoro_voice`; engine in the cache hash for non-default engines; kokoroReady() refusal (exit 1); no vo_file reuse on kokoro. Tested.
+  - DISK: C: was 100% full (551 MB). TORQUE deleted the renders/*/rec intermediates (~670 MB, regenerable), leaving 1.2 GB free. Still short of 1.6 GB; the rest is Kenneth's machine.
   - Not used:
     - FLUX via Cloudflare (hosted; needs a class decision);
     - MusicGen (CC-BY-NC);
