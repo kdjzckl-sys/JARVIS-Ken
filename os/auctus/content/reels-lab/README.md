@@ -31,6 +31,9 @@ Modes:
   - His words: "make it a rule for Fable 5.2 to be used to the reels in house generation".
   - Fable 5.2 (`claude-fable-5-2`) writes the concept, script, VO lines, captions and spec. In a session that means an Agent call with `model: "fable"`.
   - TORQUE's job is to render, run the checks, QA and fix renderer problems.
+  - **Extended by Kenneth 11-15:** "use fable 5.2 for the script, reel generation, editing with a stack of open source models as well".
+    - Fable 5.2 also runs a post-render **edit pass** on every batch.
+    - The media layers run on open-source models where this box can run them. See `STACK.md`.
   - **Enforced in code.** `reel.py validate` fails any spec outside the pre-rule batches (b0, w1, m1, u1) that lacks `"author_model": "claude-fable-5-2"`.
   - **The named eval** that CLAUDE.md §8 requires for Fable is the 72 h `results.csv` read and the kill condition below.
   - No headless reel loop exists, so no routing-table change is needed. If one is ever added, its route pins `claude-fable-5-2`.

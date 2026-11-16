@@ -12,11 +12,11 @@
 
 Hi James,
 
-I'm Kenneth Lionel, founder of Auctus Systems & Ops. I'm trying to learn how your firm runs its back office, and I won't suggest anything until I've heard how it works.
+I'm Kenneth Lionel, founder of Auctus Systems & Ops. Before I suggest anything to anyone, I want to hear how the work really gets done, so this is a question.
 
-Coastal Bridge is a Focus partner, so I'd guess some reporting and billing runs on shared services and some stays with your own team. How do reporting, billing and client onboarding get done today, and where does it break?
+As a Focus partner, Coastal Bridge probably leans on shared services for some of its reporting. When a month-end report or a client onboarding lands on your team, what part is still done by hand?
 
-Could we talk for 15 minutes? Are you around Tuesday at 2 or Thursday at 1?
+If it's worth talking through, are you around Tuesday at 2 or Thursday at 1?
 
 Best,
 Kenneth

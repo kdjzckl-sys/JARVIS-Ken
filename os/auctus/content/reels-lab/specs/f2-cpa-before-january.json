@@ -1,0 +1,170 @@
+{
+  "id": "f2-cpa-before-january",
+  "batch": "f2",
+  "author_model": "claude-fable-5-2",
+  "pattern": "niche-first-questions",
+  "series": "First questions, part 3 of 3",
+  "audience": "The managing partner, tax partner or COO at a PE-backed or outside-capital CPA and tax firm heading into busy season.",
+  "hypothesis": "HYPOTHESIS, no data yet (results.csv is empty, no f1 reel is posted). A dated reason to act (before January) on top of the niche-named hook gets saved and sent to a partner more than parts 1 and 2, which carry no date. The deadline in the hook is the intended change against part 1; the vertical changes too, so this is a read, not a controlled test.",
+  "metric": "saves per 1,000 reach, then shares; plus Kenneth's count of CPA-firm people among new followers and LinkedIn commenters",
+  "source_script": "Kenneth 2026-11-15: \"create reels for Auctus on /loop\"; positioning, his words: \"we are listening to their problems and proposing a custom solution, not selling a one size fits all\"",
+  "requires": [
+    "use",
+    "cut"
+  ],
+  "voice": "host",
+  "bed": true,
+  "kicker": "First questions · 3/3",
+  "chip": "Illustration · sourced",
+  "sessions": {
+    "cpa": {
+      "src": "os/auctus/content/reels-lab/screens/niche/cpa.html",
+      "allow": [],
+      "setup": []
+    }
+  },
+  "scenes": [
+    {
+      "vo": "If you run a CPA firm, I'd ask three things before January.",
+      "shots": [
+        {
+          "use": "cpa",
+          "do": [
+            {
+              "point": {
+                "sel": "h1"
+              },
+              "at": "CPA firm",
+              "dur": 1.4,
+              "x": 0.3,
+              "y": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vo": "In one industry survey, about eighty percent said AI replaced less than fifteen percent of tasks.",
+      "shots": [
+        {
+          "use": "cpa",
+          "cut": "hard",
+          "do": [
+            {
+              "point": {
+                "sel": "#stat"
+              },
+              "at": "industry survey",
+              "dur": 1.8,
+              "x": 0.22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vo": "Who sorts documents when they land? How long until a return is ready? How many systems across offices?",
+      "shots": [
+        {
+          "use": "cpa",
+          "cut": "hard",
+          "do": [
+            {
+              "tap": {
+                "sel": "#q1"
+              },
+              "at": "Who sorts",
+              "x": 0.3
+            },
+            {
+              "tap": {
+                "sel": "#q2"
+              },
+              "at": "How long until",
+              "x": 0.3
+            },
+            {
+              "tap": {
+                "sel": "#q3"
+              },
+              "at": "How many systems",
+              "x": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vo": "I'd sit through one client intake, then build what fits. Save this one.",
+      "shots": [
+        {
+          "use": "cpa",
+          "cut": "hard",
+          "do": [
+            {
+              "scroll": {
+                "sel": "#sit"
+              },
+              "offset": 10,
+              "t": 0.0,
+              "dur": 0.5
+            },
+            {
+              "point": {
+                "sel": "#sit h2"
+              },
+              "at": "one client intake",
+              "dur": 1.0,
+              "x": 0.4
+            },
+            {
+              "point": {
+                "sel": "#sit p"
+              },
+              "at": "what fits",
+              "dur": 1.0,
+              "x": 0.4
+            }
+          ]
+        },
+        {
+          "card": "end",
+          "at": "Save this"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "headline": "Built around your firm.",
+    "cta": "Save this",
+    "sub": "First questions · the series"
+  },
+  "caption": "If you run a CPA firm, here is what I'd ask before January.\n\n1. Who sorts client documents when they land?\n2. How long from documents received to a return someone can start?\n3. How many tax and practice systems are live across your offices?\n\nThen I'd sit through one client intake, next to the person who sorts it, start to finish. Whatever gets built comes out of that, so it fits your workflow, your systems and your people. I'm not bringing a template.\n\nWhy ask at all: Oliver Wyman's 2026 CPA Value Creation survey found about 80% of respondents say AI has replaced less than 15% of tasks. Their line on firms that grew by acquisition: a platform \"can still operate like a collection of separate firms long after the deals close.\"\n\nThe questions are mine, not a study. The screen in the video is an illustration.\n\nPart 3 of 3. Save it for the partner meeting.\n\nSource: Oliver Wyman, \"The next wave of CPA value creation will be operational\" (2026).",
+  "linkedin": "If you run a CPA firm, here is what I'd ask before January.\n\n1. Who sorts client documents when they land?\n2. How long from documents received to a return someone can start?\n3. How many tax and practice systems are live across your offices?\n\nThen I'd sit through one client intake, next to the person who sorts it, start to finish. Whatever gets built comes out of that, so it fits your workflow, your systems and your people. I'm not bringing a template.\n\nWhy ask at all: Oliver Wyman's 2026 CPA Value Creation survey found about 80% of respondents say AI has replaced less than 15% of tasks. Their line on firms that grew by acquisition: a platform \"can still operate like a collection of separate firms long after the deals close.\"\n\nThe questions are mine, not a study. The screen in the video is an illustration.\n\nPart 3 of 3.\n\nSource: Oliver Wyman, \"The next wave of CPA value creation will be operational\" (2026).\n\nAuctus Systems & Ops is an AI consultancy for mid-market firms. If you would rather I asked these in person, here is twenty minutes:",
+  "claims": [
+    {
+      "claim": "In one industry survey, about eighty percent said AI replaced less than fifteen percent of tasks (VO); prop: '~80% say AI has replaced less than 15% of tasks. Oliver Wyman, 2026 CPA Value Creation survey'",
+      "evidence": "Page text read 2026-11-15: Oliver Wyman, \"The next wave of CPA value creation will be operational\" (Nagrath, Mulvey, Sivalingam, Benakis, Gyourko), https://www.oliverwyman.com/our-expertise/insights/2026/nov/cpa-value-creation-operating-models.html . Verbatim: \"AI is making inroads, but mostly at the edges. About 80% of respondents say AI has replaced less than 15% of tasks, with much of that concentrated in data extraction, document review, knowledge searches, and administrative work.\" Exhibit source line: \"Source: 2026 Oliver Wyman Proprietary CPA Value Creation survey; Oliver Wyman analysis\". Limits: a consultancy's proprietary survey; the page gives no sample size for it (it separately cites \"interviews with more than 350 CPA partners and senior leaders\") and shows no publication date (the URL path is 2026/nov), so the caption says only '2026' and neither the 350 nor a month is used. 'Respondents' is voiced as 'in one industry survey ... said', not as 'eighty percent of CPA firms'."
+    },
+    {
+      "claim": "a platform \"can still operate like a collection of separate firms long after the deals close\" (caption and LinkedIn only)",
+      "evidence": "Same page, verbatim: \"Without that, a platform can still operate like a collection of separate firms long after the deals close.\""
+    },
+    {
+      "claim": "Who sorts documents when they land? How long until a return is ready? How many systems across offices? (VO and prop)",
+      "evidence": "Opinion: questions the author would ask. Not findings. The prop and caption say so. No hours, return counts or cleanup percentages are stated (mercedes's Intuit 30% figure was a search summary and was dropped). Kenneth should confirm he owns these three before posting."
+    },
+    {
+      "claim": "before January (VO, prop, caption)",
+      "evidence": "Calendar fact, not a statistic: individual tax filing season opens in January and client documents arrive from then. The reel is dated by this line. If it has not posted by about 2026-12-20, re-voice scene 1 or hold it."
+    },
+    {
+      "claim": "I'd sit through one client intake, then build what fits (VO); 'One client intake, start to finish. Next to the person who sorts it. Then the build fits your firm.' (prop); 'I'm not bringing a template' (caption)",
+      "evidence": "Kenneth's stated positioning, 2026-11-15: \"we are listening to their problems and proposing a custom solution, not selling a one size fits all\". Consistent with os/auctus/site/diagnostic/content.html, Day 2: \"90 minutes with the person who does the work\". Conditional voice. No client, result or CPA track record is claimed, and no product, package or price is named."
+    },
+    {
+      "claim": "Every phone screen",
+      "evidence": "Local prop os/auctus/content/reels-lab/screens/niche/cpa.html, recorded with no network. A generic question sheet, not product UI and not any firm's system. Chip reads 'Illustration · sourced'; the page says 'My questions, not a study. Illustration only.' No company or person is named except the survey's publisher."
+    }
+  ]
+}

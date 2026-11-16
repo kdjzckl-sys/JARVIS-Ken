@@ -107,17 +107,22 @@
       ]
     },
     "groq": {
-      "lane": "blocked",
+      "lane": "third_party_fleet",
       "operator": "Groq Inc.",
       "jurisdiction": "US",
       "cost": "free tier",
       "list_key_env": "GROQ_API_KEY",
-      "max_candidates": 0,
-      "candidate_patterns": [],
-      "blocked_on": [
-        "GROQ_API_KEY is known-compromised and UNROTATED (project_autocommit_stop_hook: scrubbed from git history, never rotated). It was removed as an intent fallback on 2026-08-23 (Ultron P1-4). It stays out of every ranking until it is rotated - a fast model on a burned key is not a route, it is an incident."
+      "max_candidates": 3,
+      "candidate_patterns": [
+        "^openai/gpt-oss-120b$",
+        "^openai/gpt-oss-20b$",
+        "^qwen/qwen3"
       ],
-      "unblock_when": "2026-11-15: Kenneth is rotating the key. Unblock = old key revoked in console.groq.com AND the new key in %LOCALAPPDATA%\\hermes\\.env AND the old line gone from jarvis-voice/.env. Then set lane third_party_fleet, max_candidates 11, candidate_patterns from the live listing, and probe. Do not unblock on the new key alone: the old one still works for whoever has it until it is revoked."
+      "_candidates_2026_11_15": "Live listing 2026-11-15 = 11 ids, only 3 of them general chat models. Left out on purpose: whisper-large-v3 and whisper-large-v3-turbo (speech-to-text), canopylabs/orpheus-* (text-to-speech), meta-llama/llama-prompt-guard-2-22m/86m and openai/gpt-oss-safeguard-20b (safety classifiers, not chat), allam-2-7b (Arabic-first 7B, no fleet seat).",
+      "history": [
+        "Blocked 2026-08-23 to 2026-11-15: GROQ_API_KEY was known-compromised and unrotated (scrubbed from git history, never rotated), so it was pulled as an intent fallback (Ultron P1-4) and kept out of every ranking.",
+        "Unblocked 2026-11-15: Kenneth rotated the key. Verified in-session, values never printed: the OLD key now returns HTTP 401 from Groq (it returned 200 an hour earlier), the new key lives in %LOCALAPPDATA%\\hermes\\.env and lists 11 models. The dead line in jarvis-voice/.env is Kenneth's to delete (the tool sandbox refuses credential-file edits); it is revoked and shadowed by hermes/.env, so it can't route anything."
+      ]
     },
     "openrouter": {
       "lane": "staged",

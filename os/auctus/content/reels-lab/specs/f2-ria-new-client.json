@@ -1,0 +1,162 @@
+{
+  "id": "f2-ria-new-client",
+  "batch": "f2",
+  "author_model": "claude-fable-5-2",
+  "pattern": "niche-first-questions",
+  "series": "First questions, part 1 of 3",
+  "audience": "The COO, director of operations or owner at a PE- or growth-backed wealth-management RIA ($1.4-29B in assets) whose team opens accounts across more than one custodian.",
+  "hypothesis": "HYPOTHESIS, no data yet (results.csv is empty, no f1 reel is posted). Naming one vertical and one workflow in the first two seconds (a wealth firm, onboarding), then showing the questions instead of an offer, earns more profile visits and follows from people in that vertical than f1's reels addressed to any $10M owner. Read by who followed and who visited, counted by Kenneth, since reach alone can't show it.",
+  "metric": "profile visits per 1,000 reach, then follows; plus Kenneth's count of wealth-firm people among new followers and LinkedIn commenters",
+  "source_script": "Kenneth 2026-11-15: \"create reels for Auctus on /loop\"; positioning, his words: \"we are listening to their problems and proposing a custom solution, not selling a one size fits all\"",
+  "requires": [
+    "use",
+    "cut"
+  ],
+  "voice": "host",
+  "bed": true,
+  "kicker": "First questions · 1/3",
+  "chip": "Illustration · sourced",
+  "sessions": {
+    "ria": {
+      "src": "os/auctus/content/reels-lab/screens/niche/ria.html",
+      "allow": [],
+      "setup": []
+    }
+  },
+  "scenes": [
+    {
+      "vo": "If you run operations at a wealth firm, I'd start with onboarding.",
+      "shots": [
+        {
+          "use": "ria",
+          "do": [
+            {
+              "point": {
+                "sel": "h1"
+              },
+              "at": "wealth firm",
+              "dur": 1.4,
+              "x": 0.3,
+              "y": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vo": "In one survey, seventy-two percent of wealth firms called it a key source of friction.",
+      "shots": [
+        {
+          "use": "ria",
+          "cut": "hard",
+          "do": [
+            {
+              "point": {
+                "sel": "#stat"
+              },
+              "at": "wealth firms",
+              "dur": 1.8,
+              "x": 0.22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vo": "How many systems does a new client touch? Who types it twice? What comes back?",
+      "shots": [
+        {
+          "use": "ria",
+          "cut": "hard",
+          "do": [
+            {
+              "tap": {
+                "sel": "#q1"
+              },
+              "at": "How many systems",
+              "x": 0.3
+            },
+            {
+              "tap": {
+                "sel": "#q2"
+              },
+              "at": "Who types",
+              "x": 0.3
+            },
+            {
+              "tap": {
+                "sel": "#q3"
+              },
+              "at": "What comes back",
+              "x": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vo": "I'd sit with whoever opens your accounts, then build what fits. Follow for part two.",
+      "shots": [
+        {
+          "use": "ria",
+          "cut": "hard",
+          "do": [
+            {
+              "scroll": {
+                "sel": "#sit"
+              },
+              "offset": 10,
+              "t": 0.0,
+              "dur": 0.5
+            },
+            {
+              "point": {
+                "sel": "#sit h2"
+              },
+              "at": "whoever opens",
+              "dur": 1.0,
+              "x": 0.4
+            },
+            {
+              "point": {
+                "sel": "#sit p"
+              },
+              "at": "what fits",
+              "dur": 1.0,
+              "x": 0.4
+            }
+          ]
+        },
+        {
+          "card": "end",
+          "at": "Follow for"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "headline": "Built around your firm.",
+    "cta": "Follow for part 2",
+    "sub": "Engineering firms and the proposal pile"
+  },
+  "caption": "If you run operations at a wealth firm, onboarding is where I'd start.\n\nThree things I'd ask before building anything:\n1. How many systems does one new client touch?\n2. Who types the same thing twice?\n3. What comes back for a fix, and how often?\n\nThen I'd sit next to the person who opens your accounts and watch one go through, start to finish. Whatever gets built comes out of that hour, so it fits your custodians, your CRM and your people. I'm not bringing a template.\n\nWhy onboarding first: F2 Strategy's Q1 2026 trend report surveyed more than 30 wealth management firms. 72% cited onboarding as a key source of friction, and 54% named integration their most pressing tech gap.\n\nThe questions are mine, not a study. The screen in the video is an illustration.\n\nPart 1 of 3. Follow for part 2: engineering firms and the proposal pile.\n\nSource: InvestmentNews, \"For RIAs, tech integration is still the hard part\" (Leo Almazora, April 22, 2026), reporting F2 Strategy's Q1 2026 trend report.",
+  "linkedin": "If you run operations at a wealth firm, onboarding is where I'd start.\n\nThree things I'd ask before building anything:\n1. How many systems does one new client touch?\n2. Who types the same thing twice?\n3. What comes back for a fix, and how often?\n\nThen I'd sit next to the person who opens your accounts and watch one go through, start to finish. Whatever gets built comes out of that hour, so it fits your custodians, your CRM and your people. I'm not bringing a template.\n\nWhy onboarding first: F2 Strategy's Q1 2026 trend report surveyed more than 30 wealth management firms. 72% cited onboarding as a key source of friction, and 54% named integration their most pressing tech gap.\n\nThe questions are mine, not a study. The screen in the video is an illustration.\n\nPart 1 of 3. Part 2 is for engineering firms.\n\nSource: InvestmentNews, \"For RIAs, tech integration is still the hard part\" (Leo Almazora, April 22, 2026), reporting F2 Strategy's Q1 2026 trend report.\n\nAuctus Systems & Ops is an AI consultancy for mid-market firms. If you would rather I asked these in person, here is twenty minutes:",
+  "claims": [
+    {
+      "claim": "In one survey, seventy-two percent of wealth firms called it [onboarding] a key source of friction (VO); prop: '72% called onboarding a key source of friction. F2 Strategy, Q1 2026 · 30+ wealth firms · via InvestmentNews'; caption: more than 30 wealth management firms, 72%, and 54% naming integration the most pressing tech gap",
+      "evidence": "Page text read 2026-11-15: InvestmentNews, \"For RIAs, tech integration is still the hard part\", Leo Almazora, APR 22, 2026, https://www.investmentnews.com/goria/technology/for-rias-tech-integration-is-still-the-hard-part/266248 . Verbatim: \"A new F2 Strategy survey finds that most wealth management firms plan to overhaul their operating models\"; \"The numbers coming out of F2 Strategy's Q1 2026 trend report are hard to ignore. Of more than 30 firms surveyed\"; \"Integration ranked as the top unmet skill among the F2 survey's respondents, with 54% identifying it as the most pressing gap on their tech journey\"; \"Onboarding was cited by 72% of participants as a key source of friction\". Limits: a trade article reporting a consultancy's survey; F2's own report was not read. The sample is small (more than 30 firms), which is why the VO says 'in one survey' and the prop and caption give the sample. 72% of participants is voiced as 72% of wealth firms [surveyed]."
+    },
+    {
+      "claim": "How many systems does a new client touch? Who types it twice? What comes back? (VO and prop)",
+      "evidence": "Opinion: questions the author would ask. Not findings and not presented as any. The prop and caption both say they are the author's questions, not a study. No rate of returned paperwork is stated anywhere (mercedes's ~31% NIGO figure is older and secondary, and was dropped). Kenneth should confirm he owns these three before posting."
+    },
+    {
+      "claim": "I'd sit with whoever opens your accounts, then build what fits (VO); 'One new account, start to finish. Next to the person who opens it. Then the build fits your firm.' (prop); 'I'm not bringing a template' (caption)",
+      "evidence": "Kenneth's stated positioning, 2026-11-15: \"we are listening to their problems and proposing a custom solution, not selling a one size fits all\". Consistent with the published method, os/auctus/site/diagnostic/content.html, Day 2: \"90 minutes with the person who does the work\". Conditional voice throughout ('I'd'). No client, result, past engagement or wealth-firm track record is claimed, and no product, package or price is named."
+    },
+    {
+      "claim": "Every phone screen",
+      "evidence": "Local prop os/auctus/content/reels-lab/screens/niche/ria.html, recorded with no network. A generic question sheet, not product UI and not any firm's system. Chip reads 'Illustration · sourced'; the page says 'My questions, not a study. Illustration only.' No company or person is named except the survey's publisher."
+    }
+  ]
+}

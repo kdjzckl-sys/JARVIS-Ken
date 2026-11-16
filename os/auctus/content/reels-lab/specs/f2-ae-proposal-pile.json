@@ -1,0 +1,166 @@
+{
+  "id": "f2-ae-proposal-pile",
+  "batch": "f2",
+  "author_model": "claude-fable-5-2",
+  "pattern": "niche-first-questions",
+  "series": "First questions, part 2 of 3",
+  "audience": "The principal, COO or head of marketing and business development at a PE-backed architecture, engineering or environmental firm that answers RFQs and RFPs every week.",
+  "hypothesis": "HYPOTHESIS, no data yet (results.csv is empty, no f1 reel is posted). The same format as part 1 pointed at a second vertical. If an A/E principal stops for 'engineering firm' and 'proposals' in the first two seconds, the niche-named hook travels across verticals and isn't a one-off of the wealth reel. Read against part 1 on the same metric.",
+  "metric": "profile visits per 1,000 reach, then follows; plus Kenneth's count of A/E people among new followers and LinkedIn commenters",
+  "source_script": "Kenneth 2026-11-15: \"create reels for Auctus on /loop\"; positioning, his words: \"we are listening to their problems and proposing a custom solution, not selling a one size fits all\"",
+  "requires": [
+    "use",
+    "cut"
+  ],
+  "voice": "host",
+  "bed": true,
+  "kicker": "First questions · 2/3",
+  "chip": "Illustration · sourced",
+  "sessions": {
+    "ae": {
+      "src": "os/auctus/content/reels-lab/screens/niche/ae.html",
+      "allow": [],
+      "setup": []
+    }
+  },
+  "scenes": [
+    {
+      "vo": "If you're a principal at an engineering firm, I'd start with your proposals.",
+      "shots": [
+        {
+          "use": "ae",
+          "do": [
+            {
+              "point": {
+                "sel": "h1"
+              },
+              "at": "engineering firm",
+              "dur": 1.4,
+              "x": 0.3,
+              "y": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vo": "One industry survey found proposal volume surging while win rates stay flat, near fifty percent.",
+      "shots": [
+        {
+          "use": "ae",
+          "cut": "hard",
+          "do": [
+            {
+              "point": {
+                "sel": "#stat"
+              },
+              "at": "win rates",
+              "dur": 1.8,
+              "x": 0.22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vo": "How many went out last quarter? How many hours each? Who rebuilds the same project sheets?",
+      "shots": [
+        {
+          "use": "ae",
+          "cut": "hard",
+          "do": [
+            {
+              "tap": {
+                "sel": "#q1"
+              },
+              "at": "How many went out",
+              "x": 0.3
+            },
+            {
+              "tap": {
+                "sel": "#q2"
+              },
+              "at": "How many hours",
+              "x": 0.3
+            },
+            {
+              "tap": {
+                "sel": "#q3"
+              },
+              "at": "Who rebuilds",
+              "x": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vo": "I'd sit in on one proposal, then build what fits. Follow for part three.",
+      "shots": [
+        {
+          "use": "ae",
+          "cut": "hard",
+          "do": [
+            {
+              "scroll": {
+                "sel": "#sit"
+              },
+              "offset": 10,
+              "t": 0.0,
+              "dur": 0.5
+            },
+            {
+              "point": {
+                "sel": "#sit h2"
+              },
+              "at": "one proposal",
+              "dur": 1.0,
+              "x": 0.4
+            },
+            {
+              "point": {
+                "sel": "#sit p"
+              },
+              "at": "what fits",
+              "dur": 1.0,
+              "x": 0.4
+            }
+          ]
+        },
+        {
+          "card": "end",
+          "at": "Follow for"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "headline": "Built around your firm.",
+    "cta": "Follow for part 3",
+    "sub": "CPA firms, before January"
+  },
+  "caption": "If you're a principal at an architecture or engineering firm, your proposals are where I'd start.\n\nThree things I'd ask before building anything:\n1. How many proposals went out last quarter?\n2. How many hours does each one take?\n3. Who rebuilds the same project sheets every time?\n\nThen I'd sit in on one proposal, next to the person who assembles it, start to finish. Whatever gets built comes out of that, so it fits your library, your systems and your people. I'm not bringing a template.\n\nWhy proposals first: Unanet's 2026 AEC Inspire Report (about 300 AEC leaders across the U.S.) says proposal volume is surging while win rates have held steady at approximately 50%. The same report says 75% of AEC firms now use AI and only 29% report high confidence in the data underneath it.\n\nThe questions are mine, not a study. The screen in the video is an illustration.\n\nPart 2 of 3. Follow for part 3: CPA firms, before January.\n\nSource: Unanet, \"Unanet Releases 2026 AEC Inspire Report Revealing AI Adoption Surge While Data Confidence Lags\" (June 2, 2026). Unanet sells software to these firms, so read it as a vendor survey.",
+  "linkedin": "If you're a principal at an architecture or engineering firm, your proposals are where I'd start.\n\nThree things I'd ask before building anything:\n1. How many proposals went out last quarter?\n2. How many hours does each one take?\n3. Who rebuilds the same project sheets every time?\n\nThen I'd sit in on one proposal, next to the person who assembles it, start to finish. Whatever gets built comes out of that, so it fits your library, your systems and your people. I'm not bringing a template.\n\nWhy proposals first: Unanet's 2026 AEC Inspire Report (about 300 AEC leaders across the U.S.) says proposal volume is surging while win rates have held steady at approximately 50%. The same report says 75% of AEC firms now use AI and only 29% report high confidence in the data underneath it.\n\nThe questions are mine, not a study. The screen in the video is an illustration.\n\nPart 2 of 3. Part 3 is for CPA firms.\n\nSource: Unanet, \"Unanet Releases 2026 AEC Inspire Report Revealing AI Adoption Surge While Data Confidence Lags\" (June 2, 2026). Unanet sells software to these firms, so read it as a vendor survey.\n\nAuctus Systems & Ops is an AI consultancy for mid-market firms. If you would rather I asked these in person, here is twenty minutes:",
+  "claims": [
+    {
+      "claim": "One industry survey found proposal volume surging while win rates stay flat, near fifty percent (VO); prop: '~50% win rate, flat, while proposal volume surges. Unanet 2026 AEC Inspire Report · about 300 AEC leaders'",
+      "evidence": "Page text read 2026-11-15: Unanet press release, \"Unanet Releases 2026 AEC Inspire Report Revealing AI Adoption Surge While Data Confidence Lags\", Dulles, VA, June 2, 2026, https://unanet.com/news/unanet-releases-2026-aec-inspire-report-revealing-ai-adoption-surge-while-data-confidence-lags . Verbatim: \"Proposal volume is surging but win rates remain flat. Faced with economic uncertainty, many AEC firms have adopted a high-volume pursuit strategy, submitting more proposals in the hope of winning more work. Yet win rates have held steady at approximately 50%\"; \"drawn from responses from approximately 300 AEC leaders across the U.S.\". Limits: a vendor's survey, read from the release and not the full report. AEC includes construction, so the VO says 'industry survey' and does not say 'engineering firms win half'; the prop names AEC."
+    },
+    {
+      "claim": "75% of AEC firms now use AI and only 29% report high confidence in the data underneath it (caption and LinkedIn only)",
+      "evidence": "Same release, verbatim: \"75% of AEC firms now use AI, up roughly 20 percentage points year-over-year; yet only 29% report high confidence in the underlying data that fuels those AI tools\"."
+    },
+    {
+      "claim": "How many went out last quarter? How many hours each? Who rebuilds the same project sheets? (VO and prop)",
+      "evidence": "Opinion: questions the author would ask. Not findings. The prop and caption say so. No hours-per-proposal figure is stated anywhere, because none was found. Kenneth should confirm he owns these three before posting."
+    },
+    {
+      "claim": "I'd sit in on one proposal, then build what fits (VO); 'One proposal, start to finish. Next to the person who assembles it. Then the build fits your firm.' (prop); 'I'm not bringing a template' (caption)",
+      "evidence": "Kenneth's stated positioning, 2026-11-15: \"we are listening to their problems and proposing a custom solution, not selling a one size fits all\". Consistent with os/auctus/site/diagnostic/content.html, Day 2: \"90 minutes with the person who does the work\". Conditional voice. No client, result or A/E track record is claimed, and no product, package or price is named."
+    },
+    {
+      "claim": "Every phone screen",
+      "evidence": "Local prop os/auctus/content/reels-lab/screens/niche/ae.html, recorded with no network. A generic question sheet, not product UI and not any firm's system. Chip reads 'Illustration · sourced'; the page says 'My questions, not a study. Illustration only.' No company or person is named except the survey's publisher."
+    }
+  ]
+}

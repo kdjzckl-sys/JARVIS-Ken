@@ -5742,7 +5742,7 @@
       "notes": "Team page has no emails/social; contact form only. Lea Paine Highet: Harvard AB, Chapin alumnae board, Girls Inc. national board. No Seton Hall link."
     },
     "principle-wealth": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
       "last_run": "2026-11-15",
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
@@ -5751,10 +5751,11 @@
         "linkedin",
         "referral"
       ],
-      "notes": "No personal or role email seen. Only firm LinkedIn company page found, not the DM's. Phone 203-318-8892."
+      "notes": "Domain principlewealthpartners.com (ADV Item 1.I; the CSV's YouTube URL was a social field). Crawlee 12 pages: only info@principlewealth.com (role, and different domain). No DM address.",
+      "role_inbox_not_routable": "info@principlewealth.com"
     },
     "williams-jones-wealth-management-llc": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
       "last_run": "2026-11-15",
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
@@ -5764,15 +5765,15 @@
         "referral"
       ],
       "role_inbox_not_routable": "info@williamsjones.com",
-      "notes": "Team page confirms Eager (President) and W. P. Jones Jr. (Chairman); no personal emails or social. Eager: Manhattan College, NYU MBA. No Seton Hall link."
+      "notes": "Domain williamsjones.com (ADV Item 1.I). 27 pages crawled incl. John J. Eager and William P. Jones Jr pages: only info@williamsjones.com."
     },
     "maridea-wealth-management": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "email": {
           "value": "mier.wang@marideawealth.com",
-          "confidence": "verified",
-          "method": "Listed as media contact (Mier Wang, Founder & CEO) in the Business Wire Hoot Wealth release. CAVEAT: Business Wire returns 403 to fetch, so the address was read from search-index excerpts of the release (two independent searches), not first-hand page text. Re-check before first send.",
+          "confidence": "pattern-matched",
+          "method": "Listed as media contact (Mier Wang, Founder & CEO) in the Business Wire Hoot Wealth release. CAVEAT: Business Wire returns 403 to fetch, so the address was read from search-index excerpts of the release (two independent searches), not first-hand page text. Re-check before first send. DOWNGRADED by bosch pass2 2026-11-15: no first-hand page text could be read (Business Wire 403, firm site Cloudflare-challenged), so not eligible to route.",
           "sources": [
             "https://www.businesswire.com/news/home/20250808041642/en/Hoot-Wealth-Joins-Maridea-Marking-Transformational-Step-for-Both-Firms"
           ],
@@ -5785,10 +5786,10 @@
         "linkedin",
         "referral"
       ],
-      "notes": "COO Nick Crow also listed as media contact: nick.crow@marideawealth.com (same source, same caveat). Two first.last addresses at the domain. No LinkedIn/X confirmed. No referral."
+      "notes": "COO Nick Crow also listed as media contact: nick.crow@marideawealth.com (same source, same caveat). Two first.last addresses at the domain. No LinkedIn/X confirmed. No referral. | PASS2: marideawealth.com serves a Cloudflare challenge to every fetch (home/contact/about/team); Business Wire and its syndication mirror also unreachable. No first-party source obtained; address remains search-excerpt only, stays HELD (re-check before first send)."
     },
     "apella-wealth": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
       "last_run": "2026-11-15",
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
@@ -5798,10 +5799,11 @@
         "referral"
       ],
       "role_inbox_not_routable": "mmargo@apellawealth.com (marketing media contact, NOT a DM)",
-      "notes": "No DM email on any public page. Phone 860-781-6558."
+      "notes": "Domain apellawealth.com (ADV Item 1.I). Site thin for crawler (4 pages, no emails). Press release media contact mmargo@apellawealth.com is a marketing contact, not DM. Third-party LeadIQ implies FLast@ pattern: guessed only, not recorded as a contact.",
+      "press_contact_not_dm": "mmargo@apellawealth.com"
     },
     "magnus-financial-group-llc": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
       "last_run": "2026-11-15",
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
@@ -5811,11 +5813,22 @@
         "referral"
       ],
       "role_inbox_not_routable": "service@magnusfinancial.com",
-      "notes": "No DM address caught; aggregators disagree on pattern so no pattern-match. Only company LinkedIn page."
+      "notes": "Domain magnusfinancial.com (ADV Item 1.I). 16 pages: only service@magnusfinancial.com (role)."
     },
     "fusion-family-wealth-llc": {
-      "attempts": 1,
-      "channels": {},
+      "attempts": 2,
+      "channels": {
+        "email": {
+          "value": "j.blau@fusionfamilywealth.com",
+          "confidence": "verified",
+          "method": "mailto on firm's own /contact-us page, also schema.org email on homepage and on Jonathan Blau's team page; raw HTML re-read by curl. Domain from Form ADV Item 1.I (fusionfamilywealth.com).",
+          "sources": [
+            "https://www.fusionfamilywealth.com/contact-us",
+            "https://www.fusionfamilywealth.com/team/jonathan-blau"
+          ],
+          "found_by": "bosch pass2 2026-11-15"
+        }
+      },
       "last_run": "2026-11-15",
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
       "not_found": [
@@ -5823,10 +5836,10 @@
         "linkedin",
         "referral"
       ],
-      "notes": "No emails or personal social on homepage. Merchant (PE partner) is not a referral path."
+      "notes": "Two other staff addresses on site (h.radler@, b.stanton@, a.blau@) confirm initial.last pattern. DM Jonathan Blau President & CEO."
     },
     "snowden-capital-advisors-llc": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "linkedin": {
           "value": "https://www.linkedin.com/in/robertjmooney",
@@ -5841,12 +5854,13 @@
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
       "not_found": [
         "email",
-        "referral"
+        "referral",
+        "linkedin"
       ],
-      "notes": "LinkedIn is Rob Mooney (CEO) only; Greg Franks has none listed. No emails on firm pages; /contact/ not fetched. Mooney: Franklin & Marshall, GWU JD, Merrill. No Seton Hall link."
+      "notes": "Domain snowdenlane.com (ADV Item 1.I). 7 pages: no real address (test@test.com is template junk)."
     },
     "moneco-advisors": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
       "last_run": "2026-11-15",
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
@@ -5856,7 +5870,7 @@
         "referral"
       ],
       "role_inbox_not_routable": "advice@monecoadvisors.com",
-      "notes": "Only masked directory address for Rocco; no full address seen. Press release 403."
+      "notes": "Domain monecoadvisors.com (ADV Item 1.I). 22 pages: only advice@monecoadvisors.com (role)."
     },
     "rsw-investments": {
       "attempts": 1,
@@ -5971,7 +5985,7 @@
       "notes": "Hofstra BS; at firm since 2003. No Seton Hall link. Company LinkedIn only."
     },
     "johnson-brunetti": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "linkedin": {
           "value": "https://www.linkedin.com/in/joel-johnson-3b374026/",
@@ -5986,9 +6000,10 @@
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
       "not_found": [
         "email",
-        "referral"
+        "referral",
+        "linkedin"
       ],
-      "notes": "No email published; contact form /contact-us/. Phones 800-208-7233, 860-372-4800. No referral."
+      "notes": "Domain johnsonbrunetti.com (ADV Item 1.I). Site 403s to crawler on team/about/contact pages; 11 pages read, no address. Blocked, not absent."
     },
     "lvw-advisors-llc": {
       "attempts": 1,
@@ -6038,7 +6053,7 @@
       "notes": "citrincooperman.com 403 to fetch. Dooley is Partner and Chief Compliance Officer (CRD 4947889) per search; probably not the buying DM. No email or LinkedIn seen."
     },
     "kingsview-wealth-management-kingsview-partners": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
       "last_run": "2026-11-15",
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
@@ -6047,7 +6062,7 @@
         "linkedin",
         "referral"
       ],
-      "notes": "No DM address on firm /about (raw HTML checked). Only aggregator pattern claims, not evidence. CEO is Sean McGillivray; Belniak is President/CFO (IB/corp dev/PE background)."
+      "notes": "Domain kingsview.com (ADV Item 1.I; also kingsviewim.com). Only branch-office inboxes (casper@, albuquerque@) found: role-like, not Belniak."
     },
     "composition-wealth": {
       "attempts": 2,
@@ -6123,8 +6138,18 @@
       "notes": "Amash president since 2022. Press page emails are Cloudflare-obfuscated; aggregator mamash@ not used."
     },
     "threadline-wealth": {
-      "attempts": 1,
-      "channels": {},
+      "attempts": 2,
+      "channels": {
+        "email": {
+          "value": "justin@threadlinewealth.com",
+          "confidence": "verified",
+          "method": "Cloudflare-protected Email link inside Justin Fisher (CEO, Bellevue WA) card on firm team page; decoded from raw HTML, tied to his card by position. Domain from Form ADV Item 1.I.",
+          "sources": [
+            "https://www.threadlinewealth.com/team/"
+          ],
+          "found_by": "bosch pass2 2026-11-15"
+        }
+      },
       "last_run": "2026-11-15",
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
       "not_found": [
@@ -6132,10 +6157,10 @@
         "linkedin",
         "referral"
       ],
-      "notes": "Firm domain not confirmed; PR contact address obfuscated. Spun out of Moss Adams Wealth."
+      "notes": "First-name local part across all 29 staff cards on the page."
     },
     "mission-wealth-management": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "linkedin": {
           "value": "https://www.linkedin.com/in/matthew-adams-3108805",
@@ -6150,9 +6175,10 @@
       "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
       "not_found": [
         "email",
-        "referral"
+        "referral",
+        "linkedin"
       ],
-      "notes": "Bio page has a contact form only, no email. Adams: ex-Roxbury, DFA; UCSB BA, USC MBA. No Seton Hall/NJ overlap. Firm line (805) 882-2360."
+      "notes": "Domain missionwealth.com (ADV Item 1.I). Team pages 403 to direct fetch; crawler read 22 pages: only a you@yours.com form placeholder. No address."
     },
     "seia-signature-estate-investment-advisors": {
       "attempts": 1,

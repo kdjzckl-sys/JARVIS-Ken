@@ -468,6 +468,16 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - BACKLOG GATE (TORQUE's call, from the "volume gates vs backlog" lesson): no new batch while 15 or more current-series reels are rendered and unposted. Posted = a row in reels-lab/results.csv or the /posted registry. Hold ticks are noop.
   - f2 = 3 reels aimed at the lead-list niches (RIA, A/E, CPA owners), listening-first, non-product.
   - Also launched on "go": dyno re-check of Coastal Bridge and Composition; bosch search pass on the leads still without an email.
+  - dyno cleared both to cruise; cruise drafted both. 6 email drafts + 3 LinkedIn drafts in the run folder.
+- 2026-11-15: KENNETH: "use fable 5.2 for the script, reel generation, editing with a stack of open source models as well". Stack in os/auctus/content/reels-lab/STACK.md.
+  - Fable 5.2 = script, spec and a post-render EDIT PASS (sheet, frame grabs, check.json, report.json).
+  - Open source on the box: faster-whisper ASR, Playwright, ffmpeg.
+  - Kokoro-82M TTS (kokoro-onnx) was routed to ANVIL (the forge vendor plus ultron gate): os/auctus/routed/2026-11-15-kokoro-tts.md. Sent to ANVIL's live pipe address.
+  - Not used:
+    - FLUX via Cloudflare (hosted; needs a class decision);
+    - MusicGen (CC-BY-NC);
+    - LTX-Video (no GPU);
+    - open LLMs (revolver blocked for Auctus).
 - 2026-11-15: KENNETH: "https://github.com/apify/crawlee add this github repo to the approiate agent for Auctus".
   - Crawlee was ALREADY installed since 11-11 at bin/enrich/crawlee/, but no agent file or bosch memory mentioned it.
   - Wrote bin/enrich/crawlee/README.md (order: profile_hunt, then seeds, harvest, match; bosch primary, bmw titled.py).

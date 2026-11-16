@@ -1,10 +1,60 @@
-# Send sheet: 7 first touches (drafted 2026-11-15, NOT sent)
+# Send sheet: 9 first touches (drafted 2026-11-15, NOT sent)
 
 You send each one by hand. If anyone replies, lambo takes it and the drafting agents stop.
 
-- **Email (4):** add your postal address and an opt-out line before sending (CAN-SPAM). The draft offers Tue 11-17 at 2 or Thu 11-19 at 1 ET.
+- **Email (6):** add your postal address and an opt-out line before sending (CAN-SPAM). The draft offers Tue 11-17 at 2 or Thu 11-19 at 1 ET.
 - **LinkedIn (3):** send the connection note first, then the DM after they accept. No automation.
 
+
+---
+
+# Coastal Bridge Advisors
+
+**To:** jbetzig@coastalbridgeadvisors.com
+**Decision-maker:** James A. Betzig, Partner & CEO
+**Opening basis:** niche-hypothesis (Focus partner firm), asked as a question
+**Status:** DRAFT ONLY. Kenneth sends by hand. Not queued anywhere.
+**Compliance:** CAN-SPAM needs the postal address plus an opt-out line in the sent message. Add by hand (address is in bin/outbound/gate.config.json). Not inserted here.
+
+**Subject:** Reporting and billing at Coastal Bridge
+
+**Body:**
+
+Hi James,
+
+I'm Kenneth Lionel, founder of Auctus Systems & Ops. Before I suggest anything to anyone, I want to hear how the work really gets done, so this is a question.
+
+As a Focus partner, Coastal Bridge probably leans on shared services for some of its reporting. When a month-end report or a client onboarding lands on your team, what part is still done by hand?
+
+If it's worth talking through, are you around Tuesday at 2 or Thursday at 1?
+
+Best,
+Kenneth
+
+---
+
+# Composition Wealth
+
+**To:** nangelo@composition.com
+**Decision-maker:** Nate Angelo, Chief Executive Officer
+**Opening basis:** company-evidence: 2026-09-22 InvestmentNews, general counsel and head of advisors named; acquisitions (Edgewater, Centricity, Blue Oak)
+**Status:** DRAFT ONLY. Kenneth sends by hand. Not queued anywhere.
+**Compliance:** CAN-SPAM needs the postal address plus an opt-out line in the sent message. Add by hand (address is in bin/outbound/gate.config.json). Not inserted here.
+
+**Subject:** After the Edgewater merger
+
+**Body:**
+
+Hi Nate,
+
+I'm Kenneth Lionel, founder of Auctus Systems & Ops. I read that Composition named a general counsel and a head of advisors in September, on top of the Edgewater merger.
+
+When an acquired firm joins, how do its client records and workflows get onto one process today, and where does that take longer than planned?
+
+I'm only trying to understand how it works for you. Are you free for a short call Tuesday at 2 or Thursday at 1?
+
+Best,
+Kenneth
 
 ---
 
