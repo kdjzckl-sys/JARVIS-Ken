@@ -10,6 +10,7 @@ Probed with `node pipeline/probe.mjs` plus one minimal call per paid path. No ke
 | Hero clip | fal.ai Kling avatar class | **No: no `FAL_KEY` on the box** | no |
 | Voices | ElevenLabs | **No: stored key is a key ID, not a secret key** | no |
 | Voices | Gemini TTS (free tier) | Yes, ~10 requests/day per model | **yes** (5-model chain) |
+| Voices | Kokoro-82M, local ONNX (added 2026-11-15, `vendors/kokoro/README.md`) | Offline, $0, no cap. Opt-in: `engine: "kokoro"` | install gated by ultron (`os/forge/audits/2026-11-15-kokoro-tts-gate.md`) |
 | Stills | Cloudflare FLUX.1-schnell via `jarvis-reels/stills.mjs` | Yes | **yes** |
 | Stills with reference-image conditioning | Gemini image models | **No: free tier limit 0** | no |
 | Hero clip (any) | Higgsfield (Claude connector) | 1.64 credits, free plan: not viable, and not callable from `make.mjs` | no |

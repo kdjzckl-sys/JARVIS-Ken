@@ -2,9 +2,12 @@
 //   synth({ speaker, text, settings, outPath }) -> { path, duration_s, provider, model, voice_id, usd, chars, words|null, request_id }
 // Providers: elevenlabs (preferred, needs a valid sk_ key + voice ids in voices.json) and
 // gemini-tts (free tier on the existing Gemini key; prebuilt voices steered by a style prefix).
+// kokoro (local open-weights Kokoro-82M, Apache-2.0; offline, $0): ONLY when the caller asks for it with
+// args.engine = "kokoro" (or settings.engine). It is never picked automatically. See vendors/kokoro/README.md.
 import fs from "node:fs";
 import path from "node:path";
-import { env, geminiKey, fetchJson, readJson, PIPELINE, VOICE_BRIEFS, TALK_NOTES, TALK_SCENES } from "../lib/common.mjs";
+import { spawn } from "node:child_process";
+import { env, geminiKey, fetchJson, readJson, freeRamGb, LOCALAPPDATA, PIPELINE, VOICE_BRIEFS, TALK_NOTES, TALK_SCENES } from "../lib/common.mjs";
 import { pcmToMp3, toMp3, probe } from "../lib/media.mjs";
 
 export const VOICES_FILE = path.join(PIPELINE, "voices.json");
@@ -240,8 +243,84 @@ async function synthGemini({ speaker, text, outPath, settings = {} }, voices) {
   };
 }
 
+// ---- kokoro (local) ----------------------------------------------------------------------------
+export const KOKORO_DIR = path.join(PIPELINE, "vendors", "kokoro");
+export const KOKORO_HOME = process.env.JARVIS_KOKORO_HOME || path.join(LOCALAPPDATA, "jarvis", "kokoro");
+const KOKORO_PY = path.join(KOKORO_HOME, "venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
+const ENGINES = new Set(["kokoro", "gemini-tts", "elevenlabs"]);
+
+/** True when the Kokoro runtime is installed (install.py ran). Cheap: no model load, no hashing. */
+export function kokoroReady() {
+  return fs.existsSync(KOKORO_PY) && fs.existsSync(path.join(KOKORO_HOME, "install.json"));
+}
+
+// The worker gets no API keys or tokens: only what Windows + Python need to start.
+function kokoroEnv() {
+  const pick = ["SystemRoot", "SYSTEMROOT", "WINDIR", "SystemDrive", "TEMP", "TMP", "LOCALAPPDATA", "USERPROFILE",
+    "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE", "JARVIS_KOKORO_HOME"];
+  const e = {};
+  for (const k of pick) if (process.env[k]) e[k] = process.env[k];
+  const sys = e.SystemRoot || e.SYSTEMROOT || "C:\\Windows";
+  e.PATH = `${sys}\\System32;${sys}`;
+  e.PYTHONIOENCODING = "utf-8";
+  e.PYTHONUTF8 = "1";
+  return e;
+}
+
+function runKokoro(req, timeoutMs = 180000) {
+  return new Promise((resolve, reject) => {
+    const p = spawn(KOKORO_PY, ["-I", "-B", path.join(KOKORO_DIR, "synth.py")], { env: kokoroEnv(), windowsHide: true });
+    let out = "", err = "";
+    const t = setTimeout(() => { p.kill(); reject(new Error(`kokoro timed out after ${timeoutMs / 1000}s`)); }, timeoutMs);
+    p.stdout.on("data", (d) => { out += d; });
+    p.stderr.on("data", (d) => { err += d; });
+    p.on("error", (e) => { clearTimeout(t); reject(new Error(`kokoro not runnable: ${e.message}`)); });
+    p.on("close", () => {
+      clearTimeout(t);
+      const line = out.trim().split(/\r?\n/).pop() || "";
+      let j = null;
+      try { j = JSON.parse(line); } catch {}
+      if (j?.ok) resolve(j);
+      else reject(new Error(`kokoro: ${j?.error || err.trim().split(/\r?\n/).pop() || "no reply"}`.slice(0, 300)));
+    });
+    p.stdin.end(JSON.stringify(req));
+  });
+}
+
+async function synthKokoro({ speaker, text, settings = {}, outPath }, voices) {
+  const k = voices?.kokoro;
+  const voiceId = settings.kokoro_voice || k?.voices?.[speaker];
+  if (!voiceId) throw new Error(`no kokoro voice for "${speaker}" (voices.json kokoro.voices)`);
+  if (!kokoroReady()) throw new Error(`kokoro not installed at ${KOKORO_HOME} (py -3 -I ${path.join(KOKORO_DIR, "install.py")})`);
+  const minRam = k?.min_free_ram_gb ?? 0.6;
+  const free = freeRamGb();
+  if (free < minRam) throw new Error(`kokoro RAM guard: ${free.toFixed(2)} GB free < ${minRam} GB`);
+  const wav = path.resolve(`${outPath}.src.wav`);
+  const r = await runKokoro({
+    text, voice: voiceId, out: wav, speed: settings.speed ?? k?.speed ?? 1.0,
+    variant: settings.kokoro_variant || k?.variant || "fp32", verify: settings.verify || "fast",
+  });
+  try { toMp3(wav, outPath); } finally { try { fs.unlinkSync(wav); } catch {} }
+  return {
+    path: outPath, duration_s: probe(outPath).duration_s, provider: "kokoro", model: r.model, voice_id: voiceId,
+    usd: 0, chars: text.length, words: null, request_id: null,
+    engine_stats: { load_s: r.load_s, synth_s: r.synth_s, rtf: r.rtf, peak_mb: r.peak_mb, raw_s: r.seconds },
+  };
+}
+
 export async function synth(args) {
   const voices = loadVoices();
+  const engine = args.engine || args.settings?.engine || null;
+  if (engine && !ENGINES.has(engine)) throw new Error(`unknown TTS engine "${engine}" (kokoro | gemini-tts | elevenlabs)`);
+  if (engine === "kokoro") return synthKokoro(args, voices);
+  if (engine === "gemini-tts") {
+    if (!voices?.["gemini-tts"]?.voices?.[args.speaker]) throw new Error(`no gemini-tts voice for "${args.speaker}"`);
+    return synthGemini(args, voices);
+  }
+  if (engine === "elevenlabs") {
+    if (pickProvider(args.speaker, voices) !== "elevenlabs") throw new Error(`elevenlabs not usable for "${args.speaker}"`);
+    return synthEleven(args, voices);
+  }
   const provider = pickProvider(args.speaker, voices);
   if (!provider) throw new Error(`no voice for speaker "${args.speaker}" (run: node pipeline/voices.mjs)`);
   return provider === "elevenlabs" ? synthEleven(args, voices) : synthGemini(args, voices);

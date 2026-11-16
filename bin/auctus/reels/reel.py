@@ -117,8 +117,10 @@ def rp(p) -> Path:
 
 
 NUMS = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7",
-        "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "fifteen": "15", "twenty": "20",
-        "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100"}
+        "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "thirteen": "13", "fourteen": "14",
+        "fifteen": "15", "sixteen": "16", "seventeen": "17", "eighteen": "18", "nineteen": "19", "twenty": "20",
+        "thirty": "30", "forty": "40", "fifty": "50", "sixty": "60", "seventy": "70", "eighty": "80", "ninety": "90",
+        "hundred": "100"}
 
 
 def norm(w: str) -> str:
@@ -135,7 +137,16 @@ def toks(text: str):
     """Tokens for script-vs-transcript comparison: hyphens split ("twenty-minute" == "20 minute")."""
     text = re.sub(r"(\d)\s*,\s*(?=\d{3}\b)", r"\1", text)   # ASR splits "$675,000" as "$675 ,000"
     text = re.sub(r"(\d)\s+\.(?=\d)", r"\1.", text)          # ... and "$1.8 million" as "$1 .8 million"
-    return [t for t in (norm(w) for w in re.split(r"[\s\-]+", text)) if t]
+    text = text.replace("%", " percent")                     # ASR writes "72 %", scripts say "seventy-two percent"
+    out = []
+    for t in (norm(w) for w in re.split(r"[\s\-]+", text)):
+        if not t:
+            continue
+        if t.isdigit() and len(t) == 2 and t[1] != "0" and t[0] != "1":
+            out += [t[0] + "0", t[1]]                        # "72" == "seventy-two" -> 70, 2 on both sides
+        else:
+            out.append(t)
+    return out
 
 
 def esc(s) -> str:

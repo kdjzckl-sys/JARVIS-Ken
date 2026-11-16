@@ -24,6 +24,24 @@
     "model": "eleven_multilingual_v2",
     "voices": {}
   },
+  "kokoro": {
+    "engine": "kokoro-onnx 0.6.1",
+    "model": "hexgrad/Kokoro-82M v1.0 (Apache-2.0)",
+    "variant": "fp32",
+    "speed": 1.0,
+    "min_free_ram_gb": 0.6,
+    "cost_usd_per_char": 0,
+    "voices": {
+      "host": "am_michael"
+    },
+    "candidates": {
+      "host": ["am_michael", "am_fenrir", "am_puck"]
+    },
+    "notes": [
+      "Used only when a caller passes engine: \"kokoro\". Never picked automatically.",
+      "Candidates are hexgrad's three best American male voices (VOICES.md: target quality B, H hours of data, overall grade C+). The other six am_* voices are graded D, D- or F+. host=am_michael is a placeholder until Kenneth picks by ear."
+    ]
+  },
   "active_provider": "gemini-tts",
   "updated_at": "2026-11-04T18:56:04-05:00",
   "notes": [
