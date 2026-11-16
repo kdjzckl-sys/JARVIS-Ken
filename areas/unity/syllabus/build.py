@@ -1,4 +1,4 @@
-"""Build the Unity: Leadership in Action syllabus: syllabus.tpl.html -> syllabus.html -> PDF + PNG previews.
+"""Build the Unity in Action syllabus (renamed 2026-11-15 from Unity: Leadership in Action): template -> html -> PDF + PNG previews.
 
     py build.py
 
@@ -18,7 +18,7 @@ import collections, html as htmllib, importlib.util, os, re, shutil, sys, tempfi
 HERE = os.path.dirname(os.path.abspath(__file__))
 UNITY = os.path.dirname(HERE)
 SOURCE_PDF = os.path.join(os.path.expanduser("~"), "Downloads", "Unity_Leadership_Syllabus-2.pdf")
-PDF_NAME = "Unity-Leadership-in-Action-Syllabus.pdf"
+PDF_NAME = "Unity-in-Action-Syllabus-Designed.pdf"  # 11-15 rename; the classic edition owns Unity-in-Action-Syllabus.pdf
 
 _spec = importlib.util.spec_from_file_location("charter_build", os.path.join(UNITY, "charter-deck", "build.py"))
 charter = importlib.util.module_from_spec(_spec)

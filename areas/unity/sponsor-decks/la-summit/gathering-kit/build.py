@@ -37,7 +37,11 @@ def fill(tpl):
         "{{PHOTO_A}}": "data:image/jpeg;base64," + S.b64(os.path.join(SUMMIT, "photos", "unity-soho-panel.jpg")),
         "{{PHOTO_B}}": "data:image/jpeg;base64," + S.b64(os.path.join(SUMMIT, "photos", "unity-soho-networking.jpg")),
         "{{UT_INK}}": "data:image/svg+xml;base64," + S.b64(os.path.join(S.SHARED, "assets", "ut-lockup-ink.svg")),
-        "{{LIONSGATE}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "lionsgate-2025.svg")),
+        # Kenneth 11-15: the 3D blue LIONSGATE he linked (deadline.com), cut off its white ground by logos/cut_logo.py
+        "{{LIONSGATE}}": "data:image/png;base64," + S.b64(os.path.join(HERE, "logos", "lionsgate-2019.png")),
+        # Kenneth 11-15: the Soho House West Hollywood logo, built by logos/make_soho_lockup.py
+        "{{SOHO_INK}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "soho-house-west-hollywood-ink.svg")),
+        "{{SOHO_REV}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "soho-house-west-hollywood-reversed.svg")),
     }
     for k, v in subs.items():
         html = html.replace(k, v)

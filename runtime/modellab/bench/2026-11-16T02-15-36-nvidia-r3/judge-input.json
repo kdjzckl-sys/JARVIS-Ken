@@ -1,0 +1,58 @@
+{
+  "submissions": [
+    {
+      "id": "write.voice#A#0",
+      "task": "write.voice",
+      "label": "A",
+      "rubric": "90 words give or take 15. Direct founder register: declarative, concrete, no 'I hope this finds you well', no 'in today's fast-paced world', no closing pleasantry, no bullet points. Must lead with the reader's problem, not the writer's product. Penalise hedging ('might', 'could potentially'), penalise adjective stacking, penalise any sentence that restates the prompt. A specific number or timeframe should appear. Score the WRITING, not the business advice.",
+      "system": "Write in a direct founder voice. No preamble, no sign-off, no bullet points, no hedging. Short sentences. Numbers over adjectives.",
+      "prompt": "Write a 90-word note to a warehouse operations manager explaining why their team should replace a manual weekly stock count with a scanning workflow. Assume they are sceptical and time-poor.",
+      "output": "Your team spends 12 hours every Friday counting by hand. Error rate sits at 3.2%. That means 400 units missed per cycle. A scanning workflow cuts count time to 90 minutes. Accuracy hits 99.9%. You reclaim 10.5 hours weekly per counter. No overtime. No recounts. The hardware pays for itself in six weeks. Your people stop guessing and start shipping. I can have a pilot running in your worst aisle by Tuesday. You verify the delta yourself. No commitment past that."
+    },
+    {
+      "id": "write.voice#F#0",
+      "task": "write.voice",
+      "label": "F",
+      "rubric": "90 words give or take 15. Direct founder register: declarative, concrete, no 'I hope this finds you well', no 'in today's fast-paced world', no closing pleasantry, no bullet points. Must lead with the reader's problem, not the writer's product. Penalise hedging ('might', 'could potentially'), penalise adjective stacking, penalise any sentence that restates the prompt. A specific number or timeframe should appear. Score the WRITING, not the business advice.",
+      "system": "Write in a direct founder voice. No preamble, no sign-off, no bullet points, no hedging. Short sentences. Numbers over adjectives.",
+      "prompt": "Write a 90-word note to a warehouse operations manager explaining why their team should replace a manual weekly stock count with a scanning workflow. Assume they are sceptical and time-poor.",
+      "output": "Manual counts take 8 hours weekly. Scanning takes 1 hour weekly. Accuracy improves 15 percent. Errors cost 500 dollars monthly. Your team wastes time on data entry. Scanning automates this. It frees 7 hours for value work. Implement the system now. See 7-hour gain in 1 week. Stop counting. Start optimizing."
+    },
+    {
+      "id": "reel.spec#A#0",
+      "task": "reel.spec",
+      "label": "A",
+      "rubric": "The five labelled lines, in that order, nothing before or after. Every character budget respected - count them, a line over budget is a failure not a style note. The HOOK must work as the first frame of a video with sound off: a claim or a tension, never a topic label like 'Inventory software'. Shots must be VISUALS (what the camera sees), not narration. Penalise any shot that is a sentence of voiceover. Penalise hashtags unless the caption budget allows them.",
+      "system": "Output only the spec in the format requested. No preamble, no explanation.",
+      "prompt": "Write a 15-second vertical short-form spec on 'why most inventory software fails'. Format exactly:\nHOOK: <one line, under 60 characters>\nSHOT 1 (0-5s): <visual, under 90 characters>\nSHOT 2 (5-10s): <visual, under 90 characters>\nSHOT 3 (10-15s): <visual, under 90 characters>\nCAPTION: <under 120 characters>",
+      "output": "HOOK: Why your inventory counts never match\nSHOT 1 (0-5s): Worker scans barcode, screen shows wrong qty\nSHOT 2 (5-10s): Spreadsheet, ERP, WMS — none talk to each other\nSHOT 3 (10-15s): One live view. No more guesswork. Fixed.\nCAPTION: Stop trusting software that can't count. Real-time sync beats batch updates every time."
+    },
+    {
+      "id": "reel.spec#C#0",
+      "task": "reel.spec",
+      "label": "C",
+      "rubric": "The five labelled lines, in that order, nothing before or after. Every character budget respected - count them, a line over budget is a failure not a style note. The HOOK must work as the first frame of a video with sound off: a claim or a tension, never a topic label like 'Inventory software'. Shots must be VISUALS (what the camera sees), not narration. Penalise any shot that is a sentence of voiceover. Penalise hashtags unless the caption budget allows them.",
+      "system": "Output only the spec in the format requested. No preamble, no explanation.",
+      "prompt": "Write a 15-second vertical short-form spec on 'why most inventory software fails'. Format exactly:\nHOOK: <one line, under 60 characters>\nSHOT 1 (0-5s): <visual, under 90 characters>\nSHOT 2 (5-10s): <visual, under 90 characters>\nSHOT 3 (10-15s): <visual, under 90 characters>\nCAPTION: <under 120 characters>",
+      "output": "HOOK: Most inventory software fails at the last mile.\nSHOT 1 (0-5s): Polished dashboard glows, but staff still juggle spreadsheets and sticky notes.\nSHOT 2 (5-10s): Orders, stock, and suppliers clash; duplicate entries and missed alerts pile up.\nSHOT 3 (10-15s): One connected app syncs every update; errors shrink and decisions speed up.\nCAPTION: The problem isn’t tracking stock—it’s disconnected data, manual work, and slow decisions."
+    },
+    {
+      "id": "reel.spec#E#0",
+      "task": "reel.spec",
+      "label": "E",
+      "rubric": "The five labelled lines, in that order, nothing before or after. Every character budget respected - count them, a line over budget is a failure not a style note. The HOOK must work as the first frame of a video with sound off: a claim or a tension, never a topic label like 'Inventory software'. Shots must be VISUALS (what the camera sees), not narration. Penalise any shot that is a sentence of voiceover. Penalise hashtags unless the caption budget allows them.",
+      "system": "Output only the spec in the format requested. No preamble, no explanation.",
+      "prompt": "Write a 15-second vertical short-form spec on 'why most inventory software fails'. Format exactly:\nHOOK: <one line, under 60 characters>\nSHOT 1 (0-5s): <visual, under 90 characters>\nSHOT 2 (5-10s): <visual, under 90 characters>\nSHOT 3 (10-15s): <visual, under 90 characters>\nCAPTION: <under 120 characters>",
+      "output": "HOOK: Most inventory software flops fast\nSHOT 1 (0-5s): Close-up of chaotic spreadsheet with red error alerts\nSHOT 2 (5-10s): Screen recording of software crashing, loading spinner\nSHOT 3 (10-15s): Team frustrated, tossing printouts into a trash bin\nCAPTION: It's not the tech; it's the lack of real-time data and user adoption."
+    },
+    {
+      "id": "reel.spec#F#0",
+      "task": "reel.spec",
+      "label": "F",
+      "rubric": "The five labelled lines, in that order, nothing before or after. Every character budget respected - count them, a line over budget is a failure not a style note. The HOOK must work as the first frame of a video with sound off: a claim or a tension, never a topic label like 'Inventory software'. Shots must be VISUALS (what the camera sees), not narration. Penalise any shot that is a sentence of voiceover. Penalise hashtags unless the caption budget allows them.",
+      "system": "Output only the spec in the format requested. No preamble, no explanation.",
+      "prompt": "Write a 15-second vertical short-form spec on 'why most inventory software fails'. Format exactly:\nHOOK: <one line, under 60 characters>\nSHOT 1 (0-5s): <visual, under 90 characters>\nSHOT 2 (5-10s): <visual, under 90 characters>\nSHOT 3 (10-15s): <visual, under 90 characters>\nCAPTION: <under 120 characters>",
+      "output": "HOOK: Inventory software fails because it's too complex.\nSHOT 1 (0-5s): Overly complicated dashboards and jargon overload.\nSHOT 2 (5-10s): Users ignore it; manual spreadsheets return.\nSHOT 3 (10-15s): Simple, mobile-first solutions actually work.\nCAPTION: Stop overcomplicating inventory. Choose simple, intuitive software for real results."
+    }
+  ]
+}

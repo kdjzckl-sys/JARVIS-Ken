@@ -21,5 +21,12 @@ speaker) and `NY_ Unity Schedule.pdf` (letter: photo strip, dark band, timed pro
   dinner/food/meal/reception/drinks and similar words. The QR is the PayPal donate QR from `../donate/`.
 - The lockup is route 04 reversed, the same as the invitation, the schedule card and the Eventbrite cover. The photos
   are Unity's own Soho House frames (`../photos/`).
-- There are no third-party logos. The NY deck carried speaker company logos, but no Lionsgate or Soho House logo
-  file is on disk, so they're set as text.
+- **Third-party logos** (Kenneth 11-15, details in `logos/SOURCES.md`):
+  - Soho House West Hollywood lockup (`logos/make_soho_lockup.py`, pure paths, ink + reversed). Deck: the cover's
+    venue line, every segment footer (where "Soho House · West Hollywood" used to be), and "Hosted by" on the closing
+    slide. Program: the "Hosted by" footer, replacing the set name.
+  - LIONSGATE, the 3D blue mark Kenneth linked (deadline.com), cut off its white ground by `logos/cut_logo.py`.
+    Deck: keynote slide, on a cream plate, because the navy disappears on the ink ground. Program: beside the keynote
+    entry (replaces the 2025 stacked mark).
+  - These flow into the .pptx, the PDF and the editable PDF. In the editable PDF the logos sit in the design layer,
+    so they're not editable text.

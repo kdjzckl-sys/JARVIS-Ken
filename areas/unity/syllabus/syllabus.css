@@ -1,4 +1,4 @@
-/* Unity: Leadership in Action syllabus, compact 7-page edition, Unity national house style.
+/* Unity in Action syllabus (renamed 2026-11-15; was Unity: Leadership in Action), compact 7-page edition, Unity national house style.
    Kenneth 2026-10-21: "condense to 7 pages", keeping every word of Unity_Leadership_Syllabus-2.pdf.
    The space comes from layout, never from copy: no full-page covers, no glance grid, no restated-number
    graphics (rubric bars, stage boxes, minute split), week cards in four columns, outcomes in two.
@@ -17,7 +17,7 @@
 }
 
 @page{size:8.5in 11in;margin:.46in .5in .5in;
-  @top-left{content:"Unity Institute  ·  Unity: Leadership in Action";font:600 7pt 'Inter',Arial,sans-serif;
+  @top-left{content:"Unity Institute  ·  Unity in Action";font:600 7pt 'Inter',Arial,sans-serif;
     letter-spacing:.14em;text-transform:uppercase;color:#555;vertical-align:bottom;padding-bottom:8pt}
   @top-right{content:"University review draft";font:600 7pt 'Inter',Arial,sans-serif;
     letter-spacing:.14em;text-transform:uppercase;color:#555;vertical-align:bottom;padding-bottom:8pt}

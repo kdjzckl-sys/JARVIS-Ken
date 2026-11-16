@@ -17,8 +17,11 @@ course name is **Unity in Action**. The "old one" is `~/Downloads/Unity Draft Sy
 - **Dropped as superseded:** the "proposed evolution of Unity and Trendsetters Foundation" line (the new draft calls the
   Institute Unity's arm), the 50-minute weekly project time, the "seven days at 5:00 p.m." deadline, the final-paper,
   presentation and midpoint rubrics, and the per-week LO/focus tags (the new draft maps no outcomes to weeks).
-- **Wording added on our side, for John to approve:** "subject to university review **and corporate host permission**" on the
-  Summit line, "Strong **student work**" (was "projects"), and "DSS contact details, to be verified" in the pending list.
+- **Wording added on our side, KEPT by Kenneth 11-15:** "subject to university review **and corporate host permission**" on
+  the Summit line, "Strong **student work**" (was "projects"), and "DSS contact details, to be verified" in the pending list.
+- **"Everything should be Unity in Action" (Kenneth 11-15).** The designed edition is renamed too (title, h1, runhead;
+  output `Unity-in-Action-Syllabus-Designed.pdf`), but its body is still the 10-21 Leadership in Action copy, not the merge.
+  The two old-name PDFs (`Unity-Leadership-in-Action-Syllabus*.pdf`) are superseded once the new ones render.
 - Output is now `Unity-in-Action-Syllabus.pdf`. The 10-22 `Unity-Leadership-in-Action-Syllabus-Classic.pdf` is left on disk.
   The facts check runs against the new source text (50 numbers), and John's copy is still checked word for word.
 

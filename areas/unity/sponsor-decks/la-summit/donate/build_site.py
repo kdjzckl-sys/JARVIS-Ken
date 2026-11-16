@@ -32,7 +32,7 @@ page = f"""<!doctype html>
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{DOMAIN}/">
-<meta property="og:title" content="Open the Next Door · Unity: Leadership in Action">
+<meta property="og:title" content="Open the Next Door · Unity in Action">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{DOMAIN}/assets/soho-networking.jpg">
 <meta name="twitter:card" content="summary_large_image">
