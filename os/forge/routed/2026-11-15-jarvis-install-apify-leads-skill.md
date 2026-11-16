@@ -6,6 +6,15 @@ Until Kenneth installs the runner and sets a token, every skill run fails before
 
 **Kenneth's words, verbatim.** In TORQUE: "I want you for the leads to install apify install bmw the agents for lead gen". Then to ANVIL: "i meant the apify github repo into the agent".
 
+**Kenneth, 2026-11-15 (to ANVIL):** "load the skill, i think its aplify github repo". It is: `apify-leads` is Apify's official `apify-ultimate-scraper` skill (github.com/apify/agent-skills @ d72ebe9), adapted and gated. ANVIL's Edit wall denies `.claude/**`, so ANVIL routed this to the kernel session instead of working around the wall.
+
+**Pre-checked by ANVIL (2026-11-15), so you don't have to:**
+- Claude Code is 2.1.325. No agent in `.claude/agents/` uses `skills:` yet, so confirm the field loads (claude-code-guide, or one bmw dispatch that reports whether `apify-leads` is in its context).
+- `bin/agents/homes.py --apply` edits only the `model:` and `tools:` lines and the AGENT-HOME block (docstring, lines 7-22), so a `skills:` line in frontmatter survives regeneration.
+- `fleet --sync-os-ai` rewrites only the five OS seat files (`fleet.py` `sync_os_ai`), not bmw or bosch.
+- Put `skills:` inside the frontmatter, never inside the AGENT-HOME block, which gets replaced.
+- C: is nearly full (about 0.8 GB free). The copy is about 30 KB, but check `Get-PSDrive C` first: a write at 0 MB fails half-done.
+
 ## Why JARVIS
 
 The skill goes into `.claude/skills/` and into the bmw/bosch agent files under `.claude/agents/`. Both are kernel paths, and ANVIL and TORQUE are walled out of them. ANVIL built it, ultron gated it, and the kernel lands it.

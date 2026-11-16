@@ -73,7 +73,8 @@ with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8", newline="") a
     fh.write(page)
 with open(os.path.join(SITE, "vercel.json"), "w", encoding="utf-8", newline="") as fh:
     fh.write(VERCEL_JSON)
-for f in ("ut-lockup-reversed.svg", "donate-qr.svg", "soho-networking.jpg"):
+for f in ("ut-lockup-reversed.svg", "donate-qr.svg", "soho-networking.jpg",
+          "bentonville-blue-hour-1920.jpg", "bentonville-blue-hour-960.jpg"):
     shutil.copy(os.path.join(HERE, "assets", f), os.path.join(SITE, "assets", f))
 shutil.copy(os.path.join(HERE, "Unity-LA-Donate-QR.png"), os.path.join(SITE, "qr.png"))
 shutil.copy(FAVICON, os.path.join(SITE, "favicon.png"))
