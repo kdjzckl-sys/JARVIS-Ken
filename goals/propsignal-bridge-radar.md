@@ -1655,6 +1655,40 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       except the three research scripts from the branch before merge; make the three undated-document paths
       kill/count-as-satisfaction instead of skip, updating the two tests that currently assert the skip), re-run
       the full suite, then re-request an Ultron audit -- do not check this box until a GO verdict lands.
+      **PARTIAL FIX 2026-11-16 (stark), criterion 2 of 3, item stays unchecked:** lessons ledgers checked first --
+      `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` both still absent, nothing to apply.
+      Pre-flight: RAM 2313-2468 MB free across the pass (floor 1500, ok); C: ~3.43 GB free (just over the 3 GB
+      floor, thin -- but this is pure-module editing, no worktree/build step, consistent with the standing note
+      that this class of work is safe under disk pressure). The session's own handoff pulse also flagged box-wide
+      memory pressure (2341 MB free) and said to avoid starting new subagents/renders until it clears -- held to
+      that by fixing this criterion inline myself rather than re-dispatching Ultron this pass (stark can write and
+      verify the fix; only Ultron can issue the GO/NO-GO that checks this box, so the box stays open regardless).
+      Confirmed worktree clean at `04efac2` on `feat/bridge-radar` before starting; main checkout at
+      `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` via `git worktree list`, untouched (its
+      modified files are Kenneth's own pre-existing hand-off work). Fixed criterion 2 (no name in
+      receipts/reports): `scripts/verify_rtxl_handoff.py::run_gate()` printed `owner={owner_key}` on every
+      passing `--client` gate -- for a traced person that key is literally `PERSON:LAST|FIRST`. Changed it to
+      print `owner_fp=<sha1(owner_key)[:12]>` instead: still lets an operator correlate two reservations for the
+      same owner across log lines, but the name itself never lands in stdout, loop logs, or agent transcripts.
+      Verified myself: extended `scripts/test_bridge_exclusivity_gate.py` with a `PERSON:DOE|JANE`-keyed row run
+      through the real `run_gate()` with stdout captured (`contextlib.redirect_stdout`) -- asserts the raw key
+      never appears and the expected fingerprint does -- plus a load-bearing mutant (`load_mutant`) that reverts
+      the print to the raw `owner=` form and asserts THAT leaks the name, proving the fix (not a no-op) is what
+      the test is catching. `python -m scripts.test_bridge_exclusivity_gate` and `python -m pytest` both green;
+      re-ran all 10 bridge-radar suites together via one `pytest` invocation (`test_bridge_exclusivity_gate`,
+      `test_exclusivity_store`, `test_verify_rtxl_handoff`, `test_loan_status`, `test_bridge_signal`,
+      `test_lender_classify`, `test_llc_to_person`, `test_bridge_recheck`, `test_bridge_recheck_gate`,
+      `test_bridge_owner_row`) -- all 10 passed, no regressions. Committed on `feat/bridge-radar` (`65a4737`,
+      worktree only -- main checkout confirmed still on `goal/2026-10-28-masterpiece` after too; push, merge and
+      send all untouched). **Leaving this item unchecked**: criteria 1 (the three research scripts' Class A
+      egress) and 5 (the three undated-document fail-open paths) from the 2026-11-16 NO-GO are still unfixed, and
+      only a fresh Ultron audit can issue the GO this box requires -- one criterion fixed is this pass's verified
+      increment, not a passed audit. **Next pass**: fix criterion 1 (remove or explicitly except
+      `docs/goal-2026-10-28/research/second_source_acris.py`/`second_source_ny_dos.py`/`second_source_ct.py` from
+      the branch before merge) or criterion 5 (make the three undated-document paths in `loan_status.still_open()`,
+      `bridge_recheck.recheck()`, and `bridge_signal.evaluate()` kill/count-as-satisfaction instead of skip,
+      updating `test_bridge_recheck.py:93` and `test_loan_status.py:109` which currently assert the skip), then
+      once all three are fixed, re-request an Ultron audit -- do not check this box until a GO verdict lands.
 
 ## Kenneth's hands (the loop builds around these)
 1. ~~Hand-audit 30 bridge rows~~ Kenneth handed the audit to JARVIS 11-02 (decision R3). DONE on the research
