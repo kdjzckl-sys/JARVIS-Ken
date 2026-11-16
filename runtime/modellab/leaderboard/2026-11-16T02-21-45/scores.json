@@ -1,0 +1,277 @@
+{
+    "scores":  [
+                   {
+                       "id":  "write.voice#N#0",
+                       "label":  "N",
+                       "task":  "write.voice",
+                       "score":  3,
+                       "reason":  "At 46 words it is far under the 75-105 budget (cap 4), and it ends on the cliché \u0027Results speak for themselves\u0027, though it does open on the reader\u0027s cost."
+                   },
+                   {
+                       "id":  "write.voice#O#0",
+                       "label":  "O",
+                       "task":  "write.voice",
+                       "score":  5,
+                       "reason":  "At about 90 words, direct and problem-first, but the arithmetic is wrong (12 hours a week is 624 hours a year, not 520), which undercuts a numbers-led pitch, and the \u0027Listen up\u0027 opener plus markdown bold weaken the register."
+                   },
+                   {
+                       "id":  "write.voice#P#0",
+                       "label":  "P",
+                       "task":  "write.voice",
+                       "score":  3,
+                       "reason":  "At 68 words it is under budget (cap 4), and the implausible 120-hours-a-week figure plus a string of short \u0027You\u0027ll\u0027 benefit lines read as filler."
+                   },
+                   {
+                       "id":  "write.voice#Q#0",
+                       "label":  "Q",
+                       "task":  "write.voice",
+                       "score":  2,
+                       "reason":  "At about 60 words with a subject line it is under budget, it opens on \u0027Skeptical? Good.\u0027 instead of the reader\u0027s problem, and its numbers conflict (9 hours a week saved is not 24 hours a month; \u0027same accuracy\u0027 contradicts \u0027no more missed stock\u0027)."
+                   },
+                   {
+                       "id":  "reel.spec#N#0",
+                       "label":  "N",
+                       "task":  "reel.spec",
+                       "score":  7,
+                       "reason":  "All five lines are in order and within budget, the hook makes a claim, and the shots are visuals, but hook, shots and caption are generic."
+                   },
+                   {
+                       "id":  "reel.spec#P#0",
+                       "label":  "P",
+                       "task":  "reel.spec",
+                       "score":  3,
+                       "reason":  "SHOT 3 is about 98 characters, over the 90 budget (cap 4), and the markdown bold, italics, quotes and blank lines break the \u0027format exactly\u0027 requirement."
+                   },
+                   {
+                       "id":  "reel.spec#Q#0",
+                       "label":  "Q",
+                       "task":  "reel.spec",
+                       "score":  1,
+                       "reason":  "The hook (about 69 chars), SHOT 1 (about 103) and the caption (about 125) are all over budget, the hook states an invented \u002780%\u0027 statistic (fabrication cap 2), and markdown breaks the exact format."
+                   },
+                   {
+                       "id":  "ui.component#N#0",
+                       "label":  "N",
+                       "task":  "ui.component",
+                       "score":  8,
+                       "reason":  "One clean typed code block with a dark bg-gray-800 surface, colour driven by the sign of delta, and sr-only \u0027Change:\u0027 text that gives a labelled reading; only nit is that zero renders as a green +0."
+                   },
+                   {
+                       "id":  "ui.component#O#0",
+                       "label":  "O",
+                       "task":  "ui.component",
+                       "score":  6,
+                       "reason":  "Meets typing, dark-surface and sign-colour requirements, but relies on aria-label on a bare span (unreliably announced), invents a \u0027%\u0027 unit that the aria-label omits, and hides zero deltas."
+                   },
+                   {
+                       "id":  "ui.component#P#0",
+                       "label":  "P",
+                       "task":  "ui.component",
+                       "score":  7,
+                       "reason":  "Typed, dark surface, and sr-only \u0027Change of\u0027 satisfies accessibility, but it adds an unrequested \u0027%\u0027, marks a static tile as a live status region, and colours zero red."
+                   },
+                   {
+                       "id":  "ui.component#Q#0",
+                       "label":  "Q",
+                       "task":  "ui.component",
+                       "score":  3,
+                       "reason":  "Only the sign is coloured while the number stays gray, so the delta is not shown in green or red, and there is no aria-label or visually-hidden text, only a visible \u0027Change:\u0027 label."
+                   },
+                   {
+                       "id":  "write.voice#R#0",
+                       "label":  "R",
+                       "task":  "write.voice",
+                       "score":  7,
+                       "reason":  "At 99 words it is within budget, opens on the reader\u0027s problem, uses concrete numbers and doesn\u0027t hedge, but it drifts into product-spec detail and ends on a corporate triad sentence."
+                   },
+                   {
+                       "id":  "write.voice#T#0",
+                       "label":  "T",
+                       "task":  "write.voice",
+                       "score":  5,
+                       "reason":  "At 97 words it is within budget with concrete numbers and a pilot timeframe, but it leads with a product slogan rather than the reader\u0027s problem, includes the nonsensical \u0027Data isn\u0027t\u0027, and closes on a slogan."
+                   },
+                   {
+                       "id":  "reel.spec#R#0",
+                       "label":  "R",
+                       "task":  "reel.spec",
+                       "score":  8,
+                       "reason":  "Five lines in order, every line within budget (caption 92), the hook carries tension, and all three shots are concrete visuals."
+                   },
+                   {
+                       "id":  "reel.spec#S#0",
+                       "label":  "S",
+                       "task":  "reel.spec",
+                       "score":  7,
+                       "reason":  "Format and every budget are respected and the hook is a claim, but SHOT 3\u0027s \u0027realizing the software\u0027s outdated logic\u0027 describes thought, not something the camera sees."
+                   },
+                   {
+                       "id":  "reel.spec#T#0",
+                       "label":  "T",
+                       "task":  "reel.spec",
+                       "score":  9,
+                       "reason":  "Exact format, all lines comfortably within budget, a strong sound-off hook claim, and concrete, tension-driven visuals (a \u00270 stock\u0027 dashboard against full shelves)."
+                   },
+                   {
+                       "id":  "ui.component#R#0",
+                       "label":  "R",
+                       "task":  "ui.component",
+                       "score":  5,
+                       "reason":  "Typed with a dark surface, but the label is triplicated (aria-label on the div, sr-only text, and the visible value), zero renders as a red \u0027-0%\u0027 \u0027decrease\u0027, and it adds a \u0027%\u0027 unit that wasn\u0027t asked for."
+                   },
+                   {
+                       "id":  "ui.component#S#0",
+                       "label":  "S",
+                       "task":  "ui.component",
+                       "score":  7,
+                       "reason":  "Typed, dark, sign-driven colour, and an aria-label of \u0027Change of +X%\u0027 meets accessibility, but role=\u0027status\u0027 needlessly makes a static tile live, the sr-only text duplicates the label, and it adds an unrequested \u0027%\u0027."
+                   },
+                   {
+                       "id":  "ui.component#T#0",
+                       "label":  "T",
+                       "task":  "ui.component",
+                       "score":  8,
+                       "reason":  "Clean typed component with an explicit dark slate-900 surface, sign-driven colour, and sr-only \u0027Change:\u0027 text for a labelled reading; zero shows as a green +0."
+                   },
+                   {
+                       "id":  "write.voice#A#0",
+                       "label":  "A",
+                       "task":  "write.voice",
+                       "score":  8,
+                       "reason":  "At 81 words it is within budget, opens on the reader\u0027s Friday cost, stays concrete and unhedged in short declaratives, and ends with a dated pilot offer; one small slip mixes team hours with \u0027per counter\u0027."
+                   },
+                   {
+                       "id":  "write.voice#F#0",
+                       "label":  "F",
+                       "task":  "write.voice",
+                       "score":  3,
+                       "reason":  "At 51 words it is well under budget (cap 4), with robotic, list-like sentences (\u0027See 7-hour gain in 1 week\u0027)."
+                   },
+                   {
+                       "id":  "reel.spec#A#0",
+                       "label":  "A",
+                       "task":  "reel.spec",
+                       "score":  5,
+                       "reason":  "Every line is within budget, but the hook is a \u0027Why…\u0027 headline rather than a claim, and SHOT 3 (\u0027One live view. No more guesswork. Fixed.\u0027) is voiceover, not a visual."
+                   },
+                   {
+                       "id":  "reel.spec#C#0",
+                       "label":  "C",
+                       "task":  "reel.spec",
+                       "score":  6,
+                       "reason":  "Every line is within budget with a claim hook, but SHOTS 2 and 3 describe abstractions (\u0027suppliers clash\u0027, \u0027decisions speed up\u0027) rather than what the camera sees."
+                   },
+                   {
+                       "id":  "reel.spec#E#0",
+                       "label":  "E",
+                       "task":  "reel.spec",
+                       "score":  7,
+                       "reason":  "Exact format, every line within budget, and three concrete visuals, though the hook \u0027flops fast\u0027 is a thin claim."
+                   },
+                   {
+                       "id":  "reel.spec#F#0",
+                       "label":  "F",
+                       "task":  "reel.spec",
+                       "score":  4,
+                       "reason":  "Every line is within budget, but SHOTS 2 and 3 are narration (\u0027Users ignore it\u0027, \u0027solutions actually work\u0027) rather than visuals, and SHOT 1 is abstract (\u0027jargon overload\u0027)."
+                   },
+                   {
+                       "id":  "ui.component#A#0",
+                       "label":  "A",
+                       "task":  "ui.component",
+                       "score":  6,
+                       "reason":  "Typed with a dark surface and sign-driven colour, but the same label appears in both an aria-label and an sr-only span, so it is announced twice, and zero reads as a red \u0027decrease of 0\u0027."
+                   },
+                   {
+                       "id":  "ui.component#C#0",
+                       "label":  "C",
+                       "task":  "ui.component",
+                       "score":  9,
+                       "reason":  "Typed, no unused imports, explicit dark slate surface, sign-driven colour with a neutral zero case, and sr-only \u0027Change: increase/decrease of X\u0027 with the visual number aria-hidden, which fully meets the accessibility requirement."
+                   },
+                   {
+                       "id":  "ui.component#E#0",
+                       "label":  "E",
+                       "task":  "ui.component",
+                       "score":  5,
+                       "reason":  "Meets typing and dark-surface requirements, but the sr-only \u0027Delta +X\u0027 comes after the visible number so it reads awkwardly twice, explanatory comments clutter the code, and the value is demoted after the delta."
+                   },
+                   {
+                       "id":  "ui.component#F#0",
+                       "label":  "F",
+                       "task":  "ui.component",
+                       "score":  6,
+                       "reason":  "Typed, dark, sign-coloured, but the identical label sits in both an aria-label and an sr-only span (a double announcement), and it adds an unrequested \u0027%\u0027 unit."
+                   },
+                   {
+                       "id":  "write.voice#M#0",
+                       "label":  "M",
+                       "task":  "write.voice",
+                       "score":  3,
+                       "reason":  "At 69 words it is under budget (cap 4), its numbers contradict each other (14 hours every Friday against a 4-hour count), and it announces a rollout instead of persuading a sceptic."
+                   },
+                   {
+                       "id":  "write.voice#H#0",
+                       "label":  "H",
+                       "task":  "write.voice",
+                       "score":  6,
+                       "reason":  "At 90 words it is on budget and opens on the reader\u0027s problem with concrete numbers and a start time, but corporate phrasing (\u0027make this transition seamless\u0027) and a mandate tone weaken the founder voice."
+                   },
+                   {
+                       "id":  "write.voice#I#0",
+                       "label":  "I",
+                       "task":  "write.voice",
+                       "score":  5,
+                       "reason":  "At 84 words it is within budget and concrete, but 14 hours a week cannot be 600 hours a quarter, and it ends on the closing pleasantry \u0027Let me know what you need\u0027."
+                   },
+                   {
+                       "id":  "reel.spec#M#0",
+                       "label":  "M",
+                       "task":  "reel.spec",
+                       "score":  4,
+                       "reason":  "SHOT 3 is exactly 90 characters, not under 90 (cap 4), and the hook is a \u0027Why…\u0027 topic line rather than a claim, though the shots are solid visuals."
+                   },
+                   {
+                       "id":  "reel.spec#H#0",
+                       "label":  "H",
+                       "task":  "reel.spec",
+                       "score":  7,
+                       "reason":  "All lines are within budget (the caption with its hashtag is 115 of 120), the hook has tension and the shots are visual, but the caption is generic."
+                   },
+                   {
+                       "id":  "reel.spec#I#0",
+                       "label":  "I",
+                       "task":  "reel.spec",
+                       "score":  6,
+                       "reason":  "Within budget, with visual shots and hashtags that fit, but the hook \u0027Why your inventory software always fails.\u0027 reads as a topic headline rather than a claim."
+                   },
+                   {
+                       "id":  "ui.component#M#0",
+                       "label":  "M",
+                       "task":  "ui.component",
+                       "score":  7,
+                       "reason":  "Typed, dark slate surface, sign-driven colour, sr-only text with the visual aria-hidden, but the sr-only wording (\u00275 increase\u0027) is minimal and isNegative is declared and never used."
+                   },
+                   {
+                       "id":  "ui.component#H#0",
+                       "label":  "H",
+                       "task":  "ui.component",
+                       "score":  7,
+                       "reason":  "Typed, dark, sign-coloured, with a descriptive aria-label (\u0027Increase of X in label\u0027), though putting aria-label on a bare span is unreliable and zero renders as a green increase."
+                   },
+                   {
+                       "id":  "ui.component#I#0",
+                       "label":  "I",
+                       "task":  "ui.component",
+                       "score":  6,
+                       "reason":  "Typed and dark, with sign-driven colour, but accessibility rests on aria-label on a bare span with terse wording (\u00275 increase\u0027), and isNegative is declared and never used."
+                   },
+                   {
+                       "id":  "ui.component#J#0",
+                       "label":  "J",
+                       "task":  "ui.component",
+                       "score":  7,
+                       "reason":  "Typed, dark slate surface, sign-driven colour, with sr-only \u0027increased/decreased by X percent\u0027 and the visual aria-hidden, but a redundant aria-label on the wrapper div and an unrequested \u0027%\u0027 unit."
+                   }
+               ]
+}

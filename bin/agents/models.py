@@ -106,20 +106,24 @@ def pins() -> dict[str, list[str]]:
 
 
 def bench() -> dict[str, dict]:
-    """provider:id -> {pass, n, hang, nofab_fail} over EACH model's own two newest bench runs
-    (a bench of only new candidates must not erase older models' evidence)."""
+    """provider:id -> {pass, n, hang, nofab_fail} over each model's two newest results PER TASK
+    (a bench of only new candidates must not erase older models' evidence).
+
+    Per task, not per run (2026-11-15): a reaped sweep resumed with `bench.mjs --tasks` lands in
+    several directories, one slice of the battery each. "Newest 2 runs" then saw only the last two
+    slices - NVIDIA would have been scored on 5 hard tasks and none of the base battery."""
     out: dict[str, dict] = defaultdict(lambda: {"pass": 0, "n": 0, "calls": 0, "errors": 0,
                                                 "hang": False, "nofab_fail": False})
-    runs_seen: dict[str, list] = defaultdict(list)
+    seen: dict[tuple, int] = defaultdict(int)
     files = glob.glob(str(ML / "bench" / "*" / "results.json"))
-    files += glob.glob(str(ML / "bench" / "*" / "results.partial.json"))  # reaper-killed runs, recovered from the log
+    files += glob.glob(str(ML / "bench" / "*" / "results.partial.json"))  # reaper-killed runs (checkpoint or log-recovered)
     for f in sorted(files, reverse=True):
         for x in (jload(Path(f), {}) or {}).get("results", []):
             ref = x.get("ref") or f"{x.get('provider')}:{x.get('model')}"
-            if f not in runs_seen[ref]:
-                if len(runs_seen[ref]) >= 2:
-                    continue
-                runs_seen[ref].append(f)
+            key = (ref, x.get("task"))
+            if seen[key] >= 2:
+                continue
+            seen[key] += 1
             r = out[ref]
             r["calls"] += 1
             if not x.get("ok", True):
@@ -129,6 +133,9 @@ def bench() -> dict[str, dict]:
             if x.get("graded") == "deterministic":
                 r["n"] += 1
                 r["pass"] += 1 if x.get("pass") else 0
+                if str(x.get("task", "")).startswith("hard."):  # battery v2: scored apart, v1 saturates
+                    r["hard_n"] = r.get("hard_n", 0) + 1
+                    r["hard_pass"] = r.get("hard_pass", 0) + (1 if x.get("pass") else 0)
             if x.get("task") == "research.nofab" and x.get("pass") is False:
                 r["nofab_fail"] = True
     return out
@@ -192,6 +199,7 @@ def build() -> dict:
                 "open_weight": is_open(mid), "state": state,
                 "ms": c.get("ms") if c else None,
                 "bench": ({"det_pass": b["pass"], "det_n": b["n"], "hang": b["hang"],
+                           "hard_pass": b.get("hard_pass", 0), "hard_n": b.get("hard_n", 0),
                            "nofab_fail": b["nofab_fail"],
                            "reliability": round(1 - b["errors"] / b["calls"], 3) if b["calls"] else None}
                           if b else None),
@@ -238,8 +246,23 @@ def rank(models: list[dict], tier: str, limit: int) -> list[dict]:
             continue  # modellab hard gate: a hang bars a model from every seat
         if b.get("nofab_fail") and tier in ("think", "produce"):
             continue  # modellab hard gate: fabricated on research.nofab
-        rate = (b["det_pass"] / b["det_n"]) if b.get("det_n") else 0.5   # unbenched = neutral
+        # Battery v2 (2026-11-15): the v1 tasks saturate, so base and hard are scored apart and hard counts
+        # double. A model never run on the hard family gets a neutral 0.5 there - not the perfect score that
+        # pooling handed Gemini 3.5 Flash, which was rate-limited out before reaching a single hard task.
+        hn, hp = b.get("hard_n", 0), b.get("hard_pass", 0)
+        bn, bp = b.get("det_n", 0) - hn, b.get("det_pass", 0) - hp
+        if b.get("det_n"):
+            base = bp / bn if bn else 0.5
+            hard = hp / hn if hn else 0.5
+            rate = (base + 2 * hard) / 3
+        else:
+            rate = 0.5   # unbenched = neutral
         rel = b.get("reliability")
+        # Floor: a fallback that is usually wrong, or answers less than 4 calls in 5, is worse than a short
+        # list - it reads as a working seat. codestral (15/33) and mistral-large-4 (59% reliable) held build
+        # slots before this.
+        if b.get("det_n") and (rate < 0.6 or (rel is not None and rel < 0.8)):
+            continue
         score = rate * (rel if rel is not None else 1.0)  # a model that errors half its calls is half as useful
         out.append((-score, m["ms"] or 99999, m))
     out.sort(key=lambda r: (r[0], r[1]))
@@ -248,6 +271,7 @@ def rank(models: list[dict], tier: str, limit: int) -> list[dict]:
         b = m.get("bench") or {}
         res.append({"ref": f"{m['provider']}:{m['id']}", "open_weight": m["open_weight"],
                     "bench": (f"{b['det_pass']}/{b['det_n']}"
+                              + (f" hard {b.get('hard_pass', 0)}/{b['hard_n']}" if b.get("hard_n") else " hard -")
                               + (f" rel {round(b['reliability'] * 100)}%" if b.get("reliability") is not None else "")
                               if b.get("det_n") else "unbenched"),
                     "ms": m["ms"], "used": m["used"]})

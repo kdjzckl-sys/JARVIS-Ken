@@ -1,0 +1,79 @@
+[
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-44-nvidia",
+    "file": "results.partial.json",
+    "rows": 98,
+    "battery": 2,
+    "complete": false
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-45-gemini",
+    "file": "results.partial.json",
+    "rows": 68,
+    "battery": 2,
+    "complete": false
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-46-mistral",
+    "file": "results.json",
+    "rows": 108,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-47-groq",
+    "file": "results.json",
+    "rows": 81,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-23-48-openrouter",
+    "file": "results.json",
+    "rows": 36,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-58-29-nvidia-r1",
+    "file": "results.json",
+    "rows": 30,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T01-58-32-gemini-r1",
+    "file": "results.json",
+    "rows": 20,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T02-07-06-nvidia-r2",
+    "file": "results.json",
+    "rows": 30,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T02-07-09-gemini-r2",
+    "file": "results.json",
+    "rows": 20,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T02-15-36-nvidia-r3",
+    "file": "results.json",
+    "rows": 18,
+    "battery": 2,
+    "complete": true
+  },
+  {
+    "dir": "runtime\\modellab\\bench\\2026-11-16T02-15-39-gemini-r3",
+    "file": "results.json",
+    "rows": 20,
+    "battery": 2,
+    "complete": true
+  }
+]

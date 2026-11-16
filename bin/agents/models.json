@@ -161,9 +161,11 @@
       "state": "listed",
       "ms": null,
       "bench": {
-        "det_pass": 20,
-        "det_n": 20,
+        "det_pass": 22,
+        "det_n": 23,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
         "reliability": 1.0
       },
@@ -234,9 +236,11 @@
       "state": "ok",
       "ms": 500,
       "bench": {
-        "det_pass": 15,
-        "det_n": 15,
+        "det_pass": 32,
+        "det_n": 36,
         "hang": false,
+        "hard_pass": 5,
+        "hard_n": 9,
         "nofab_fail": false,
         "reliability": 1.0
       },
@@ -328,11 +332,13 @@
       "state": "ok",
       "ms": 13476,
       "bench": {
-        "det_pass": 19,
-        "det_n": 19,
+        "det_pass": 24,
+        "det_n": 24,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
-        "reliability": 0.95
+        "reliability": 0.844
       },
       "tags": [
         "produce",
@@ -352,11 +358,13 @@
       "state": "ok",
       "ms": 439,
       "bench": {
-        "det_pass": 12,
-        "det_n": 20,
+        "det_pass": 24,
+        "det_n": 34,
         "hang": false,
+        "hard_pass": 4,
+        "hard_n": 9,
         "nofab_fail": false,
-        "reliability": 1.0
+        "reliability": 0.822
       },
       "tags": [
         "fast",
@@ -413,11 +421,13 @@
       "state": "ok",
       "ms": 30335,
       "bench": {
-        "det_pass": 10,
-        "det_n": 10,
+        "det_pass": 16,
+        "det_n": 16,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
-        "reliability": 0.833
+        "reliability": 0.667
       },
       "tags": [
         "produce",
@@ -586,9 +596,11 @@
       "state": "ok",
       "ms": 821,
       "bench": {
-        "det_pass": 11,
-        "det_n": 12,
+        "det_pass": 27,
+        "det_n": 36,
         "hang": false,
+        "hard_pass": 3,
+        "hard_n": 9,
         "nofab_fail": false,
         "reliability": 1.0
       },
@@ -728,6 +740,8 @@
         "det_pass": 0,
         "det_n": 5,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
         "reliability": 0.385
       },
@@ -748,11 +762,13 @@
       "state": "ok",
       "ms": 11659,
       "bench": {
-        "det_pass": 9,
-        "det_n": 14,
+        "det_pass": 18,
+        "det_n": 19,
         "hang": false,
+        "hard_pass": 1,
+        "hard_n": 2,
         "nofab_fail": false,
-        "reliability": 0.56
+        "reliability": 0.452
       },
       "tags": [
         "produce",
@@ -871,11 +887,13 @@
       "state": "ok",
       "ms": 539,
       "bench": {
-        "det_pass": 6,
-        "det_n": 6,
+        "det_pass": 29,
+        "det_n": 30,
         "hang": false,
+        "hard_pass": 8,
+        "hard_n": 9,
         "nofab_fail": false,
-        "reliability": 0.462
+        "reliability": 0.825
       },
       "tags": [
         "think"
@@ -893,11 +911,13 @@
       "state": "ok",
       "ms": 280,
       "bench": {
-        "det_pass": 6,
-        "det_n": 6,
+        "det_pass": 27,
+        "det_n": 30,
         "hang": false,
+        "hard_pass": 6,
+        "hard_n": 9,
         "nofab_fail": false,
-        "reliability": 0.462
+        "reliability": 0.775
       },
       "tags": [
         "fast"
@@ -915,11 +935,13 @@
       "state": "ok",
       "ms": 131,
       "bench": {
-        "det_pass": 6,
-        "det_n": 6,
+        "det_pass": 18,
+        "det_n": 30,
         "hang": false,
+        "hard_pass": 2,
+        "hard_n": 9,
         "nofab_fail": false,
-        "reliability": 0.462
+        "reliability": 0.825
       },
       "tags": [],
       "pinned_in": [],
@@ -951,11 +973,13 @@
       "state": "ok",
       "ms": 393,
       "bench": {
-        "det_pass": 10,
-        "det_n": 14,
+        "det_pass": 15,
+        "det_n": 33,
         "hang": false,
+        "hard_pass": 1,
+        "hard_n": 8,
         "nofab_fail": false,
-        "reliability": 0.933
+        "reliability": 0.929
       },
       "tags": [
         "build"
@@ -1001,11 +1025,13 @@
       "state": "rate_limited",
       "ms": 175,
       "bench": {
-        "det_pass": 8,
-        "det_n": 8,
+        "det_pass": 15,
+        "det_n": 15,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
-        "reliability": 0.5
+        "reliability": 0.692
       },
       "tags": [
         "think"
@@ -1031,6 +1057,8 @@
         "det_pass": 5,
         "det_n": 5,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
         "reliability": 0.385
       },
@@ -1067,11 +1095,13 @@
       "state": "ok",
       "ms": 309,
       "bench": {
-        "det_pass": 3,
-        "det_n": 13,
+        "det_pass": 14,
+        "det_n": 38,
         "hang": false,
+        "hard_pass": 1,
+        "hard_n": 9,
         "nofab_fail": false,
-        "reliability": 1.0
+        "reliability": 0.956
       },
       "tags": [
         "produce",
@@ -1106,11 +1136,13 @@
       "state": "ok",
       "ms": 331,
       "bench": {
-        "det_pass": 4,
-        "det_n": 9,
+        "det_pass": 9,
+        "det_n": 32,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 8,
         "nofab_fail": true,
-        "reliability": 0.75
+        "reliability": 0.897
       },
       "tags": [
         "fast"
@@ -1144,11 +1176,13 @@
       "state": "ok",
       "ms": 848,
       "bench": {
-        "det_pass": 15,
-        "det_n": 17,
+        "det_pass": 20,
+        "det_n": 35,
         "hang": false,
+        "hard_pass": 1,
+        "hard_n": 9,
         "nofab_fail": false,
-        "reliability": 0.68
+        "reliability": 0.905
       },
       "tags": [
         "fast"
@@ -1267,11 +1301,13 @@
       "state": "rate_limited",
       "ms": 228,
       "bench": {
-        "det_pass": 8,
-        "det_n": 8,
+        "det_pass": 14,
+        "det_n": 15,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
-        "reliability": 0.5
+        "reliability": 0.692
       },
       "tags": [
         "produce"
@@ -1339,11 +1375,13 @@
       "state": "rate_limited",
       "ms": 193,
       "bench": {
-        "det_pass": 8,
-        "det_n": 8,
+        "det_pass": 14,
+        "det_n": 15,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
-        "reliability": 0.5
+        "reliability": 0.692
       },
       "tags": [
         "produce"
@@ -1395,11 +1433,13 @@
       "state": "rate_limited",
       "ms": 283,
       "bench": {
-        "det_pass": 8,
-        "det_n": 8,
+        "det_pass": 14,
+        "det_n": 15,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
-        "reliability": 0.5
+        "reliability": 0.692
       },
       "tags": [
         "fast"
@@ -1982,11 +2022,13 @@
       "state": "ok",
       "ms": 18701,
       "bench": {
-        "det_pass": 9,
-        "det_n": 10,
+        "det_pass": 21,
+        "det_n": 22,
         "hang": true,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
-        "reliability": 0.833
+        "reliability": 0.846
       },
       "tags": [],
       "pinned_in": [],
@@ -2030,11 +2072,13 @@
       "state": "ok",
       "ms": 2155,
       "bench": {
-        "det_pass": 7,
-        "det_n": 7,
-        "hang": false,
+        "det_pass": 30,
+        "det_n": 30,
+        "hang": true,
+        "hard_pass": 8,
+        "hard_n": 8,
         "nofab_fail": false,
-        "reliability": 0.538
+        "reliability": 0.8
       },
       "tags": [
         "think",
@@ -2118,11 +2162,13 @@
       "state": "ok",
       "ms": 21875,
       "bench": {
-        "det_pass": 20,
-        "det_n": 20,
+        "det_pass": 19,
+        "det_n": 28,
         "hang": false,
+        "hard_pass": 4,
+        "hard_n": 9,
         "nofab_fail": false,
-        "reliability": 1.0
+        "reliability": 0.594
       },
       "tags": [
         "think",
@@ -2281,11 +2327,13 @@
       "state": "ok",
       "ms": 712,
       "bench": {
-        "det_pass": 13,
-        "det_n": 13,
+        "det_pass": 32,
+        "det_n": 37,
         "hang": false,
+        "hard_pass": 4,
+        "hard_n": 9,
         "nofab_fail": false,
-        "reliability": 1.0
+        "reliability": 0.85
       },
       "tags": [
         "produce",
@@ -2304,11 +2352,13 @@
       "state": "gone",
       "ms": 112,
       "bench": {
-        "det_pass": 10,
-        "det_n": 14,
+        "det_pass": 9,
+        "det_n": 12,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": true,
-        "reliability": 0.944
+        "reliability": 0.938
       },
       "tags": [
         "think",
@@ -2327,9 +2377,11 @@
       "state": "ok",
       "ms": 1518,
       "bench": {
-        "det_pass": 20,
-        "det_n": 20,
+        "det_pass": 29,
+        "det_n": 29,
         "hang": false,
+        "hard_pass": 9,
+        "hard_n": 9,
         "nofab_fail": false,
         "reliability": 1.0
       },
@@ -2357,9 +2409,11 @@
       "state": "ok",
       "ms": 225,
       "bench": {
-        "det_pass": 8,
-        "det_n": 13,
+        "det_pass": 18,
+        "det_n": 37,
         "hang": false,
+        "hard_pass": 2,
+        "hard_n": 9,
         "nofab_fail": false,
         "reliability": 1.0
       },
@@ -2379,11 +2433,13 @@
       "state": "ok",
       "ms": 1071,
       "bench": {
-        "det_pass": 20,
-        "det_n": 20,
+        "det_pass": 30,
+        "det_n": 39,
         "hang": false,
+        "hard_pass": 5,
+        "hard_n": 9,
         "nofab_fail": false,
-        "reliability": 1.0
+        "reliability": 0.8
       },
       "tags": [
         "produce",
@@ -2449,11 +2505,13 @@
       "state": "hang",
       "ms": 45015,
       "bench": {
-        "det_pass": 15,
-        "det_n": 15,
+        "det_pass": 13,
+        "det_n": 13,
         "hang": false,
+        "hard_pass": 0,
+        "hard_n": 0,
         "nofab_fail": false,
-        "reliability": 0.944
+        "reliability": 0.938
       },
       "tags": [
         "fast"
@@ -3064,7 +3122,15 @@
       "open_weight": false,
       "state": "ok",
       "ms": 1076,
-      "bench": null,
+      "bench": {
+        "det_pass": 8,
+        "det_n": 9,
+        "hang": false,
+        "hard_pass": 8,
+        "hard_n": 9,
+        "nofab_fail": false,
+        "reliability": 0.889
+      },
       "tags": [],
       "pinned_in": [],
       "used": false
@@ -3522,7 +3588,15 @@
       "open_weight": false,
       "state": "ok",
       "ms": 3065,
-      "bench": null,
+      "bench": {
+        "det_pass": 5,
+        "det_n": 9,
+        "hang": false,
+        "hard_pass": 5,
+        "hard_n": 9,
+        "nofab_fail": false,
+        "reliability": 0.667
+      },
       "tags": [],
       "pinned_in": [],
       "used": false
@@ -4258,7 +4332,15 @@
       "open_weight": false,
       "state": "ok",
       "ms": 2959,
-      "bench": null,
+      "bench": {
+        "det_pass": 6,
+        "det_n": 9,
+        "hang": false,
+        "hard_pass": 6,
+        "hard_n": 9,
+        "nofab_fail": false,
+        "reliability": 0.778
+      },
       "tags": [],
       "pinned_in": [],
       "used": false
@@ -5499,7 +5581,15 @@
       "open_weight": true,
       "state": "ok",
       "ms": 866,
-      "bench": null,
+      "bench": {
+        "det_pass": 6,
+        "det_n": 9,
+        "hang": false,
+        "hard_pass": 6,
+        "hard_n": 9,
+        "nofab_fail": false,
+        "reliability": 0.667
+      },
       "tags": [
         "produce"
       ],
@@ -8828,22 +8918,15 @@
       {
         "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
         "open_weight": true,
-        "bench": "20/20 rel 100%",
+        "bench": "29/29 hard 9/9 rel 100%",
         "ms": 1518,
         "used": true
       },
       {
-        "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
+        "ref": "groq:openai/gpt-oss-120b",
         "open_weight": true,
-        "bench": "20/20 rel 100%",
-        "ms": 21875,
-        "used": false
-      },
-      {
-        "ref": "nvidia:minimaxai/minimax-m3.1-flash",
-        "open_weight": true,
-        "bench": "7/7 rel 54%",
-        "ms": 2155,
+        "bench": "29/30 hard 8/9 rel 82%",
+        "ms": 539,
         "used": false
       }
     ],
@@ -8851,68 +8934,54 @@
       {
         "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
         "open_weight": true,
-        "bench": "20/20 rel 100%",
+        "bench": "29/29 hard 9/9 rel 100%",
         "ms": 1518,
         "used": true
-      },
-      {
-        "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
-        "open_weight": true,
-        "bench": "20/20 rel 100%",
-        "ms": 21875,
-        "used": false
-      },
-      {
-        "ref": "mistral:codestral-latest",
-        "open_weight": false,
-        "bench": "10/14 rel 93%",
-        "ms": 393,
-        "used": false
       }
     ],
     "produce": [
       {
-        "ref": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-        "open_weight": true,
-        "bench": "13/13 rel 100%",
-        "ms": 712,
-        "used": false
-      },
-      {
-        "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-        "open_weight": true,
-        "bench": "20/20 rel 100%",
-        "ms": 1071,
-        "used": false
-      },
-      {
         "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
         "open_weight": true,
-        "bench": "20/20 rel 100%",
+        "bench": "29/29 hard 9/9 rel 100%",
         "ms": 1518,
         "used": true
+      },
+      {
+        "ref": "gemini:gemini-3.5-flash",
+        "open_weight": false,
+        "bench": "24/24 hard - rel 84%",
+        "ms": 13476,
+        "used": false
+      },
+      {
+        "ref": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "open_weight": true,
+        "bench": "32/37 hard 4/9 rel 85%",
+        "ms": 712,
+        "used": false
       }
     ],
     "fast": [
       {
         "ref": "gemini:gemini-3.1-flash-lite",
         "open_weight": false,
-        "bench": "15/15 rel 100%",
+        "bench": "32/36 hard 5/9 rel 100%",
         "ms": 500,
         "used": true
       },
       {
-        "ref": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-        "open_weight": true,
-        "bench": "13/13 rel 100%",
-        "ms": 712,
+        "ref": "gemini:gemini-3.5-flash",
+        "open_weight": false,
+        "bench": "24/24 hard - rel 84%",
+        "ms": 13476,
         "used": false
       },
       {
-        "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "ref": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
         "open_weight": true,
-        "bench": "20/20 rel 100%",
-        "ms": 1071,
+        "bench": "32/37 hard 4/9 rel 85%",
+        "ms": 712,
         "used": false
       }
     ]

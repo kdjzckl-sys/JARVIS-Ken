@@ -53,23 +53,9 @@
     {
       "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
       "open_weight": true,
-      "bench": "20/20 rel 100%",
+      "bench": "29/29 hard 9/9 rel 100%",
       "ms": 1518,
       "used": true
-    },
-    {
-      "ref": "nvidia:mistralai/mistral-large-4-1t-a52b",
-      "open_weight": true,
-      "bench": "20/20 rel 100%",
-      "ms": 21875,
-      "used": false
-    },
-    {
-      "ref": "mistral:codestral-latest",
-      "open_weight": false,
-      "bench": "10/14 rel 93%",
-      "ms": 393,
-      "used": false
     }
   ],
   "_alternates": "best LIVE non-Anthropic ids for this tier (bin/agents/models.py). Reachable only via engine: hermes, under the egress guard."

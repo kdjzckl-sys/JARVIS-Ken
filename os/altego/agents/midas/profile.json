@@ -36,25 +36,25 @@
   "hermes_profile": true,
   "alternates": [
     {
-      "ref": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-      "open_weight": true,
-      "bench": "13/13 rel 100%",
-      "ms": 712,
-      "used": false
-    },
-    {
-      "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-      "open_weight": true,
-      "bench": "20/20 rel 100%",
-      "ms": 1071,
-      "used": false
-    },
-    {
       "ref": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
       "open_weight": true,
-      "bench": "20/20 rel 100%",
+      "bench": "29/29 hard 9/9 rel 100%",
       "ms": 1518,
       "used": true
+    },
+    {
+      "ref": "gemini:gemini-3.5-flash",
+      "open_weight": false,
+      "bench": "24/24 hard - rel 84%",
+      "ms": 13476,
+      "used": false
+    },
+    {
+      "ref": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "open_weight": true,
+      "bench": "32/37 hard 4/9 rel 85%",
+      "ms": 712,
+      "used": false
     }
   ],
   "_alternates": "best LIVE non-Anthropic ids for this tier (bin/agents/models.py). Reachable only via engine: hermes, under the egress guard."

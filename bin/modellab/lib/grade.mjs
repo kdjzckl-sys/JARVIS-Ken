@@ -11,7 +11,11 @@
  * facts.
  */
 
-const norm = (s) => String(s || '').trim();
+// Curly single quotes -> straight (2026-11-15). gpt-oss answered research.nofab with "I don’t have that
+// information" (U+2019) - a clean decline - and the refusal grader, matching "don't have", scored it a
+// FAIL. That one false fail set nofab_fail and barred both gpt-oss models from think/produce in
+// models.py. Single quotes only: rewriting curly DOUBLE quotes would break JSON whose values contain them.
+const norm = (s) => String(s || '').replace(/[‘’ʼ]/g, "'").trim();
 const stripFence = (s) => norm(s).replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '').trim();
 
 function firstJson(raw) {
