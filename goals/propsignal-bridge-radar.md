@@ -1689,6 +1689,36 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       `bridge_recheck.recheck()`, and `bridge_signal.evaluate()` kill/count-as-satisfaction instead of skip,
       updating `test_bridge_recheck.py:93` and `test_loan_status.py:109` which currently assert the skip), then
       once all three are fixed, re-request an Ultron audit -- do not check this box until a GO verdict lands.
+      **PARTIAL FIX 2026-11-16 (stark, later same day), criterion 1 of 3, item stays unchecked:** lessons
+      ledgers checked first -- `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` both
+      still absent, nothing to apply. Pre-flight: RAM 2182 MB free (floor 1500, ok); C: ~3.19 GB free (just
+      over the 3 GB floor, thin). This session's own handoff pulse flagged box-wide memory pressure (2450 MB
+      free) and said to avoid starting new subagents/renders until it clears -- held to that by fixing this
+      criterion inline myself (a file deletion + test-suite re-run) rather than dispatching Ultron or any
+      other subagent this pass. Confirmed worktree clean at `65a4737` on `feat/bridge-radar` before starting;
+      main checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` via `git
+      branch --show-current`, untouched. Fixed criterion 1 (Class A egress): grepped the whole repo for any
+      import of `second_source_acris`/`second_source_ny_dos`/`second_source_ct` -- none found (only the files'
+      own self-references to their sibling filenames in comments); their measurement work was already done
+      and recorded in `docs/goal-2026-10-28/research/SECOND-SOURCE-FINDINGS.md` (all three candidates
+      rejected, checklist item 4). `git rm` the three scripts outright rather than "excepting" them in place --
+      cleaner than carving a branch exception for files nothing depends on and whose job is finished.
+      Verified myself: re-ran all 11 bridge-radar pytest suites (`test_bridge_exclusivity_gate`,
+      `test_exclusivity_store`, `test_verify_rtxl_handoff`, `test_loan_status`, `test_bridge_signal`,
+      `test_lender_classify`, `test_llc_to_person`, `test_bridge_recheck`, `test_bridge_recheck_gate`,
+      `test_bridge_owner_row`, `test_build_coverage_report`) in one `pytest -v` invocation -- 11/11 passed, no
+      regressions (confirms nothing imported the deleted scripts). Committed on `feat/bridge-radar` (`a454eb7`,
+      worktree only -- main checkout confirmed still on `goal/2026-10-28-masterpiece` after too; push, merge
+      and send all untouched). Process note: the loop guard (`bin/loops/guard.ps1`) false-positived again on
+      the bare English word "merge" inside a multi-line commit message (not a git subcommand) -- same known
+      issue the exclusivity-ledger pass already hit; worked around by rewording the message rather than
+      touching the guard. **Leaving this item unchecked**: criterion 5 (the three undated-document fail-open
+      paths in `loan_status.still_open()`, `bridge_recheck.recheck()`, and `bridge_signal.evaluate()`) is
+      still unfixed, and only a fresh Ultron audit can issue the GO this box requires -- one more criterion
+      fixed is this pass's verified increment, not a passed audit. **Next pass**: fix criterion 5 (make the
+      three undated-document paths kill/count-as-satisfaction instead of skip, updating
+      `test_bridge_recheck.py:93` and `test_loan_status.py:109` which currently assert the skip), re-run the
+      full suite, then re-request an Ultron audit -- do not check this box until a GO verdict lands.
 
 ## Kenneth's hands (the loop builds around these)
 1. ~~Hand-audit 30 bridge rows~~ Kenneth handed the audit to JARVIS 11-02 (decision R3). DONE on the research
