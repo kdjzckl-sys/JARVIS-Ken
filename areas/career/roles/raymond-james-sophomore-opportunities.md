@@ -2,7 +2,7 @@
 employer: "Raymond James"
 role: "Sophomore Opportunities"
 lane: "s-and-t"
-status: "watch"
+status: closed
 term: "Sophomore programs (one common application, three programs) — cycle dates not published"
 class_years: "Prior cycle (search snippet of the first-party Yello req): enrolled at an accredited U.S. university, graduating December 2027-June 2028 — the class of 2028's cycle. First-party req as retrieved shows no window: \"Registration is closed for this job\"."
 eligible: "unclear"
@@ -29,7 +29,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-07
 applied: ""
-revisit: "2026-11-15"
+revisit: ""
 program: insight
 track_class: unconfirmed
 ---
@@ -52,3 +52,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (program list not published). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (not stated on the retrieved page).
 - 2026-11-08 (hunter re-verify): NOT first-party confirmed. raymondjames.com sophomore page timed out twice (old and new URL, 60s each). Yello req re-fetched: still 'Registration is closed for this job', no dates, no eligibility, no location. A web-search snippet of raymondjames.com (lead-grade, not retrieved) lists three sophomore programs: Investment Banking Bootcamp (IB-only, would be a kill on its own), Sophomore Showcase (wealth management, capital markets, IT, corporate services; no Markets/S&T track named) and Career Fast Track; the same snippet cites an old flier with a Sophomore Showcase on December 17 in St. Petersburg, FL for a December 2027-June 2028 graduation window (prior cycle, ~772 days old, unverified). Nothing names a Markets track and the known showcase is St. Pete (outside NYC, housing not stated). Gate: ask. Stays watch, track_class unconfirmed, not surfaced. Retry the page next pass; revisit 2026-11-15 stands.
+- 2026-11-15 19:35 ET (hunter daily): CLOSED. raymondjames.yello.co requisition pBg-qf6eGshAOTq_XZl9tw now reads verbatim "Sophomore Opportunities Registration is closed for this job". The main raymondjames.com page timed out. Extern (a lead, not a source) says the Sophomore IB Bootcamp sessions ran in October. Status watch -> closed.

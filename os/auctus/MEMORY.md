@@ -463,6 +463,11 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Measured: the big users were Comet ~2.2 GB, LinkedIn app ~1.2 GB and Teams ~1.3 GB (both through WebView2), the voice daemon ~1.2 GB (jarvis_voice.main plus jarvis-voice run_server.py), Copilot 0.4, Widgets 0.3, each extra Claude seat ~0.8 GB plus ~0.35 GB of MCP node servers.
   - He picked Comet, LinkedIn+Teams and voice+Widgets+Copilot. Closing them took free RAM from 895 MB to 4,064 MB and commit from 96% to 77%.
   - JARVIS voice stays DOWN until restarted.
+- 2026-11-15: KENNETH: "create reels for Auctus on /loop". It is a self-paced dynamic /loop in this session only (ScheduleWakeup prompt "/loop create reels for Auctus").
+  - Each tick: Fable 5.2 (aston, model fable) writes a 3-reel batch, then TORQUE voices, checks, renders, QAs and sends to his phone. Nothing posts.
+  - BACKLOG GATE (TORQUE's call, from the "volume gates vs backlog" lesson): no new batch while 15 or more current-series reels are rendered and unposted. Posted = a row in reels-lab/results.csv or the /posted registry. Hold ticks are noop.
+  - f2 = 3 reels aimed at the lead-list niches (RIA, A/E, CPA owners), listening-first, non-product.
+  - Also launched on "go": dyno re-check of Coastal Bridge and Composition; bosch search pass on the leads still without an email.
 - 2026-11-15: KENNETH: "https://github.com/apify/crawlee add this github repo to the approiate agent for Auctus".
   - Crawlee was ALREADY installed since 11-11 at bin/enrich/crawlee/, but no agent file or bosch memory mentioned it.
   - Wrote bin/enrich/crawlee/README.md (order: profile_hunt, then seeds, harvest, match; bosch primary, bmw titled.py).

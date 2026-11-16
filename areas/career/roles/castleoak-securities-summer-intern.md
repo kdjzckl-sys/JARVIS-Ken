@@ -2,7 +2,7 @@
 employer: "CastleOak Securities, L.P."
 role: "Summer Intern [title from Handshake preview; not read first-party]"
 lane: s-and-t
-status: unverified
+status: killed
 term: "Summer, cycle year UNKNOWN (undated Handshake preview)"
 class_years: "lead only: 'Currently pursuing an undergraduate degree in a strong academic setting' (no class year)"
 eligible: unclear
@@ -15,7 +15,7 @@ opens: ""
 closes: ""
 date_confidence: estimated
 score: 0
-score_note: "UNVERIFIED, 0 by rule. On lead facts: NYC, paid, departments include 'Fixed Income Sales & Trading, Electronic Fixed Income Trading, Equities', no class-year bar. Would score in the 70s if a first-party 2027 posting confirms it. Risk: the preview may be the 2026 cycle."
+score_note: "KILLED 2026-11-15 on its own kill condition: no first-party Summer 2027 posting found by 11-15, and the only evidence is a UVM Handshake preview. castleoaksecurities.com/careers renders no internship text (JS). Not re-sourced unless a first-party posting appears."
 apply_url: ""
 source_urls: []
 lead_urls:
@@ -52,3 +52,4 @@ None. Unverified.
 - 2026-10-27 - Sourced as a lead (hunter scan, diversity-dealer sweep). Handshake preview only; the cycle year is
   unknown. Kenneth: search "CastleOak" on the SHU Handshake board while logged in. If a Summer 2027 posting is there,
   tell hunter and it gets a packet the same day. Kill at 11-15 if nothing.
+- 2026-11-15 19:35 ET (hunter daily): KILLED on the condition this file set ("Kill at 11-15 if nothing"). No first-party Summer 2027 posting exists. castleoaksecurities.com/careers returns HTTP 200 with no readable intern text, and the Handshake preview is still the only lead. Kenneth never confirmed it on the SHU Handshake board. Decline reason (les-00007): unverifiable, not a bad fit. If he finds it on Handshake, re-open the file as new.

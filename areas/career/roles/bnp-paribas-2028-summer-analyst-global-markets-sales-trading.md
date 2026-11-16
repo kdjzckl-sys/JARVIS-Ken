@@ -32,7 +32,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-11-08
 applied: ""
-revisit: 2026-11-15
+revisit: 2026-12-15
 ---
 
 # BNP Paribas — 2028 Summer Analyst Internship - Global Markets, Sales & Trading (New York)
@@ -56,3 +56,4 @@ None. Unverified roles do not get packets.
 ## Log
 
 - 2026-11-08 - hunter verification. WebFetch to the English job-offer URL: HTTP 403 Forbidden. A web search returned the page title and snippets (New York, rotational, base salary $110,000, page updated 02.11.2026), which is a search snippet, not a retrieved page, so no field is promoted. A separate 2028 Global Markets Sales req appears in search results with a Miami seat (outside NY, would need housing or stipend; not filed). Gate: ask. Kenneth needs to open the page in a real browser and confirm the close date, the graduation window and the apply link. Revisit 2026-11-15, same as the summit file.
+- 2026-11-15 19:35 ET (hunter daily): group.bnpparibas job-offer pages still return HTTP 403 on both slugs. Extern (a lead) projects the 2028 Global Markets postings "from mid-December 2026". Stays unverified, revisit 12-15. Kenneth: this is your own cycle. Open the URL in a real browser once. If it renders, tell hunter and it gets a packet the same day.

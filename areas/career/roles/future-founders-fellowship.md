@@ -24,7 +24,7 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-11-15
+revisit: 2026-11-22
 last_verified: 2026-11-14
 ---
 
@@ -268,3 +268,4 @@ matches. No ask generated; extro is 23 drafts deep unsent.
 - 2026-11-04 hunter-daily: Drift FAIL cleared: interest page returns 200.
 - 2026-11-12 — Sweep FAIL RemoteDisconnected (case 4: transient). Retried once. /fellowship-interest/ returned HTTP 202 with a meta-refresh to `/.well-known/sgcaptcha/?r=%2Ffellowship-interest%2F`, which is SiteGround's bot challenge. A browser UA got the same, and /fellowship/ got the same challenge. That is a bot wall, not closure evidence, and the page content was not retrieved today. Logged as transient. Status watch 63, apply_url and closes unchanged.
 - 2026-11-14 13:10 ET (hunter daily): DATED. First-party https://www.futurefounders.com/fellowship/ (HTTP 200) now reads: 'Applications for the 2027 Fellowship are open. Apply by December 6 for early decision or January 10 for regular decision.' Timeline on the same page: 'Applications Open October 2026', 'Founder Interviews January - February 2027', 'Program Dates March - N[ovember]'. closes set to the early-decision date 2026-12-06 (22 days); regular 2027-01-10 (57 days). Score unchanged at 63 (watch): the 08-12 logistics defect (two in-person Chicago retreats, weekly fixed-time Tuesday sessions) is unchanged. No packet below 70.
+- 2026-11-15 19:35 ET (hunter daily): futurefounders.com returned RemoteDisconnected on both paths again (it was transient on 11-14, when the page read 200 and was dated 12-06 ED / 01-10 RD). The 11-14 read stands. Watch 63, revisit 11-22.

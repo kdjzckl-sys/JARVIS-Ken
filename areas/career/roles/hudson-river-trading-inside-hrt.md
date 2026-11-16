@@ -24,7 +24,7 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-11-15
+revisit: 2027-01-15
 program: insight
 track_class: st
 st_track: "Trading"
@@ -210,3 +210,4 @@ you are not on the list you find out after it closed.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (HFT prop firm). Kept at watch. Apply ONLY through: Trading.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City).
 - 2026-11-08 - Re-verified first-party: hudsonrivertrading.com/student-opportunities/ lists Inside HRT 'for first and second-year students pursuing a degree in computer science, mathematics, or other STEM-related fields', New York City, Spring, 'a three-day immersive program', no deadline, no application link beyond 'Express Interest' -> Greenhouse Campus Talent Community (job 3432773, updated_at 2026-10-30; text: 'Express interest in early student programs if you're a first or second year undergraduate student'). Explore HRT still 'for 2028 graduates'. No 2027 Inside HRT application posted. Gate pass (eligible yes, Math Finance read as mathematics-adjacent: confirm if asked), status unchanged watch, revisit 2026-11-15 stands.
+- 2026-11-15 19:35 ET (hunter daily): Not re-read. It is still a talent-community signup, not an application (11-08). Held at watch 48, revisit 2027-01-15.

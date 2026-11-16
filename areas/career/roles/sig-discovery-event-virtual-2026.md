@@ -28,7 +28,7 @@ ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
 sourced: 2026-10-27
 applied: ""
-revisit: 2026-11-15
+revisit: 2026-11-22
 program: insight
 track_class: st
 st_track: "Quantitative Trading + Strategy"
@@ -107,3 +107,4 @@ https://careers-sig.icims.com/jobs/11571/discovery-event%3a--high-school-%2b-fir
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-15 19:35 ET (hunter daily): iCIMS 11571 (in_iframe) HTTP 200: "This event will take place virtually and will be offered in December 2026 and May 2027", "Students applying for the December 2026 session will hear from us in fall 2026". No close is stated. Undated packeted qualifier (80), behind the dated queue. Revisit 11-22. The December session is close.

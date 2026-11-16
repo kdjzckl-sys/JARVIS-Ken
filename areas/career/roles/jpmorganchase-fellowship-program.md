@@ -27,7 +27,7 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-11-15
+revisit: 2026-12-01
 program: insight
 track_class: unconfirmed
 last_verified: 2026-11-01
@@ -130,3 +130,4 @@ ask, not now against an unopened application.
 - 2026-10-15 - OUTCRY Lane B fork re-check (this was the file's flagged 10-15 date). **Not live.** (1) First-party program page re-read (HTTP 200): same text, "five-week paid, full-time summer fellowship", "All sophomore students ... are welcome to apply", no tracks, locations or dates. (2) JPMC Oracle careers REST (jpmc.fa.oraclecloud.com recruitingCEJobRequisitions, siteNumber CX_1001, public, no login) searched for "fellowship", "sophomore", "class of 2029", "markets sophomore", "2028", "summer analyst": **zero sophomore, fellowship or markets-insight requisitions**; the only "fellowship" hit is a Campus Recruiting Associate job. (3) Timing lead, aggregator only: last cycle's track reqs surfaced around 2025-11-19 (SMU blog, Global Corporate Banking track) and 2025-12-10, deadline Jan 12-13 2026. So the 2027 reqs most likely post mid-Nov to early Dec 2026. Nothing at JPM is actionable this month. Revisit stays 2026-11-01; re-run the CX_1001 "fellowship" query weekly from then. Packet same day a Markets track posts.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified ('select JPMorganChase offices', not published).
 - 2026-11-01 20:55 hunter-daily: /programs/jpmcfellowship HTTP 200 (the old /fellowship-program path 404s): same text, 'five-week paid, full-time summer fellowship held in select JPMorganChase offices', 'seeking sophomore students'. No 2027 dates or application. Held at watch 78.
+- 2026-11-15 19:35 ET (hunter daily): The first-party program page /careers/explore-opportunities/programs/jpmcfellowship now returns 404 (it was 200 on 11-01). JPMC's own requisition API (jpmc.fa.oraclecloud.com, site CX_1001, keyword "fellowship") lists 3 reqs, none of them the Fellowship: Paris and London 2027 ReEntry, plus a Campus Recruiting Associate. The joinrunway lead shows a "2026 JPMorganChase Fellowship Program - CIB - Global Markets Track" asking for "Sophomore standing (expected graduation date of December 2027 through Summer 2028)". That is last cycle's class, and an aggregator. No 2027 posting yet. Held at watch 78, revisit 12-01.

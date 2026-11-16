@@ -10,19 +10,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "TORQUE",
    "state": "alive",
-   "lastSeen": "2026-11-15T19:35:36"
-  },
-  "ea366e60-e8ac-46c5-b5d7-a38dbbe29d45": {
-   "pid": 46472,
-   "start": "2026-11-15T14:23:54",
-   "shellPid": 26556,
-   "shellStart": "2026-11-15T14:23:49",
-   "type": "tab",
-   "sessionId": "ea366e60-e8ac-46c5-b5d7-a38dbbe29d45",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-9a",
-   "state": "alive",
-   "lastSeen": "2026-11-15T19:35:36"
+   "lastSeen": "2026-11-15T19:45:31"
   },
   "eb2b5eaf-8f29-4421-82b0-2a3227996548": {
    "pid": 19648,
@@ -34,7 +22,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-2e",
    "state": "alive",
-   "lastSeen": "2026-11-15T19:35:36"
+   "lastSeen": "2026-11-15T19:45:31"
   }
  },
  "history": {
@@ -77,5 +65,5 @@
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7",
   "ANVIL-NEW"
  ],
- "lastTick": "2026-11-15T19:35:36"
+ "lastTick": "2026-11-15T19:45:31"
 }

@@ -1,60 +1,59 @@
 ---
 area: career
 owner: hunter
-generated: "2026-11-14 ~13:30 ET (hunter daily). Dow Jones closed: its stated close was 11-13 and req 55863 is gone from the live Workday list. Evercore ISI x2 and Standard Chartered were re-read first-party 11-14 ~13:10 ET and all three still close 11-15. SIG siblings still state 11-16. Traders at Berkeley moves into slot 5."
-method: packets 1-4 carried VERBATIM from the 2026-11-13 queue, which extracted them verbatim from each role file's ## Packet section. Packet 5 extracted VERBATIM from areas/career/roles/traders-at-berkeley-berkeley-trading-competition-2027.md ## Packet. Order = close date (bin/career/queue_query.py). SIG 11259 carries an ESTIMATED close, labelled.
+generated: "2026-11-15 ~19:40 ET (hunter daily). Standard Chartered CLOSED unsubmitted: the posting came down at midnight UK time (19:00 ET) and now reads 'You can't view this job because it's not available at this time.' Evercore ISI 3260 + 3262 were re-read on Oleoo at 19:33 ET and still read 'close November 15, 2026' (no time of day stated). SIG 11259 is still applyable; its siblings still state 11-16. Thrive (12-11, re-read) moves into slot 5."
+method: packets 1-4 carried VERBATIM from the 2026-11-14 queue, which carried them verbatim from each role file's ## Packet. Packet 5 extracted VERBATIM from areas/career/roles/thrive-capital-summer-fellowship.md ## Packet. Order = close date (bin/career/queue_query.py). SIG 11259 carries an ESTIMATED close, labelled.
 cap: 5
 ---
 # Apply queue
 
-**Five live items, packets inline and complete. Three close TOMORROW (Evercore ISI x2 and Standard Chartered, 11-15) and SIG closes Monday (11-16, estimated). Today, Saturday, is the last safe evening for the first three. Ordered by close date.**
+**Five live items. Two of them close TONIGHT: Evercore ISI S&T and Evercore ISI Equity Research, both 11-15, with no time of day stated. SIG closes tomorrow (11-16, estimated), so tonight is its last safe evening too. Standard Chartered closed at 19:00 ET, unsubmitted. Ordered by close date.**
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
 evercore-isi-equities-sales-trading-2028
 evercore-isi-equity-research-2028
-standard-chartered-insight-program
 sig-discovery-program
 traders-at-berkeley-berkeley-trading-competition-2027
+thrive-capital-summer-fellowship
 ```
 
 ---
-# THE COUNTDOWN - 2026-11-14 (Saturday, ~13:30 ET)
+# THE COUNTDOWN - 2026-11-15 (Sunday, ~19:40 ET)
 
-Days are counted from **Saturday 11-14**. Where a packet's own wording differs, this table wins. First-party re-reads at 11-14 ~13:10 ET:
-- **Evercore ISI 3260 and 3262 (Oleeo, both HTTP 200):** *"Applications open September 9, 2026, and close November 15, 2026"*.
-- **Standard Chartered 63952 (HTTP 200, site back from the 11-13 maintenance):** *"Posting End Date: 15/11/2026"*.
-- **SIG (careers.sig.com/api):** 11259 still states no close. Siblings 11148 and 11491 still read *"Applications will close November 16, 2026"*.
-- **Berkeley:** not re-read (Google Form). Last read 11-12: *"Apply by December 6, 2026 at 11:59 PM PST"*.
+Days are counted from **Sunday 11-15**. Where a packet's own wording differs (packets 1-4 still say "TODAY, Sat 11-14"), this table wins. First-party re-reads at 19:30 ET on 11-15:
+- **Evercore ISI 3260 and 3262 (Oleeo, both HTTP 200):** *"close November 15, 2026"*. No time of day is stated. Treat it as already closing: Oleeo is a UK host, and Standard Chartered's UK-hosted posting came down at 19:00 ET tonight.
+- **Standard Chartered 63952: CLOSED.** The page now reads *"You can't view this job because it's not available at this time."*
+- **SIG (careers.sig.com/api):** 11259 is applyable and still states no close. Siblings 11148 and 11491 still read *"Applications will close November 16, 2026"*.
+- **Thrive (fellows.thrivecap.com, HTTP 200):** *"Application Deadline December 11, 2026"*.
+- **Berkeley:** not re-read (Google Form, 401). Last read 11-12: *"Apply by December 6, 2026 at 11:59 PM PST"*.
 
 | # | Role | Close | Last safe evening | Days | Mode | Pay | Attach | Time |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 (stated) | **TODAY, Sat 11-14** | **1** | in-person | paid (stated) | S&T | see packet |
-| 2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York | 2026-11-15 (stated) | **TODAY, Sat 11-14** | **1** | in-person | paid ($115,000 base stated) | BUYSIDE-SELLSIDE | see packet |
-| 3 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 (stated, "Posting End Date: 15/11/2026") | **TODAY, Sat 11-14** | **1** | in-person | unpaid insight (exempt) | S&T | ~15 min |
-| 4 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; siblings 11148 + 11491 state 11-16) | Sun 11-15 | **2** | on-site | insight | S&T | ~15 min |
-| 5 | Traders at Berkeley - Berkeley Trading Competition (BTC 2027) | 2026-12-06 11:59 PM PST (stated) | Sat 12-05 | **22** | in person at Berkeley, Feb 27-28, 2027 | competition | S&T | ~15-20 min (form not readable; see packet) |
+| 1 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 (stated, no time) | **NOW, Sun 11-15** | **0** | in-person | paid (stated) | S&T (Evercore ISI) | ~35 min (Oleeo account + form) |
+| 2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York | 2026-11-15 (stated, no time) | **NOW, Sun 11-15** | **0** | in-person | paid ($115,000 base stated) | BUYSIDE-SELLSIDE | ~20 min after #1 (same Oleeo account; estimate) |
+| 3 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; siblings 11148 + 11491 state 11-16) | **TONIGHT, Sun 11-15** | **1** | on-site | insight | S&T | ~15 min |
+| 4 | Traders at Berkeley - Berkeley Trading Competition (BTC 2027) | 2026-12-06 11:59 PM PST (stated) | Sat 12-05 | **21** | in person at Berkeley, Feb 27-28, 2027 | competition | S&T | ~15-20 min (form not readable; see packet) |
+| 5 | Thrive Capital - Thrive Capital Summer Fellowship | 2026-12-11 (stated) | Thu 12-10 | **26** | in-person, New York or San Francisco | paid fellowship | AI FOUNDER | ~35 min (A3 is your own investment view; read it and own it) |
 
-**Evercore is two applications, not one.** The posting caps students at two, and these are his two picks (OUTCRY, 11-02).
+**Evercore is two applications, not one.** The posting caps students at two, and these are his two picks (OUTCRY, 11-02). If tonight only buys one, do **#1 (S&T)**. It is the score-90 item and his target desk.
 
-**Dow Jones closed unsubmitted.** Its stated close was 11-13. At 13:10 ET on 11-14 the live Workday list (4 postings under "Summer 2027 Internship") no longer carried req 55863 or any B2B Sales req, and the job endpoint returned 403. The role file is set to `closed`. Today's slot 5 goes to Berkeley by close date.
+**Standard Chartered closed unsubmitted.** Its stated end was 15/11/2026, and the posting came down at midnight UK time. The role file is set to `closed`. This is the second weekend close in a row to drain unsubmitted (Dow Jones 11-13 was the first). Thrive takes slot 5.
 
-**Outside the cap and still open after its own date: Citi Markets Sales & Trading Summer Analyst 2027** (score 46, class-year miss, packet drafted). Re-read 11-14 at 13:10 ET: `canApply: true`, and the page still reads *"Anticipated Posting Close Date: Nov 13, 2026"*. It can come down any hour. The eligibility line, verbatim, is *"graduating in Fall 2027 or Spring 2028"*, which is not his year, so applying means asking for an exception. The packet is in `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`.
+**Outside the cap and still open past its own date: Citi Markets Sales & Trading Summer Analyst 2027** (score 46, class-year miss, packet drafted). Workday re-read 11-15: `canApply: true`, still *"Anticipated Posting Close Date: Nov 13, 2026"*. It can come down any hour. Role file: `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`.
 
-**Also outside the cap, inside 14 days: Broadridge Summer 2027 Business Internship** (score 52, packet drafted). Board close is 11-27 (**13 days**). Role file: `areas/career/roles/broadridge-business-internship-summer-2027.md`.
+**Also outside the cap, inside 14 days: Broadridge Summer 2027 Business Internship** (score 52, packet drafted). Board close is 11-27 (**12 days**). Not re-read this pass. Role file: `areas/career/roles/broadridge-business-internship-summer-2027.md`.
 
-**How the queue refills after Monday.** Once the four 11-15/11-16 items drain, slots refill by close date:
-- Berkeley, 12-06 (already slot 5)
-- Thrive Capital Summer Fellowship (84), *"Application Deadline December 11, 2026"*, 27 days
-- **RBC 2028 Capital Markets Global Markets S&T Summer Analyst (88)**, 12-31 per the role file, 47 days. This one is his own flagship cycle (*"entering the final year upon completion of the program"*) and the most important item on the board after this weekend.
-- New York Life Business Strategy & Operations (70), 12-31, 47 days. Reviewer not yet run.
-- Fox Ad Sales Intern (73), 2027-01-10, 57 days
+**How the queue refills after tonight.** Once Evercore and SIG drain, slots refill by close date:
+- **RBC 2028 Capital Markets Global Markets S&T Summer Analyst (88)**, 12-31, 46 days. His own flagship cycle, and the most important item on the board after tonight.
+- New York Life Business Strategy & Operations (70), 12-31, 46 days. Reviewer not yet run.
+- Fox Ad Sales Intern (73), *"General Application Deadline: Sunday, January 10, 2027"* (re-read 11-15), 56 days.
 
-All five are packeted.
+All three are packeted.
 
-**Newly dated, watch only, no packet: Future Founders Fellowship (63).** Read first-party 11-14: *"Apply by December 6 for early decision or January 10 for regular decision."* It stays below 70 on the logistics: two in-person Chicago retreats a year plus weekly fixed-time Tuesday sessions.
+**New this pass, unverified, not queued: NBCUniversal Advertising & Partnerships Sales internship (Summer 2027).** The program deadline is first-party: *"Application deadline: On or before December 4, 2026, at 11:59"* PM ET (19 days). The role-level posting is aggregator-only. One search on nbcunicareers.com settles it (role file `nbcuniversal-ad-sales-intern-s2027.md`).
 
-**26 undated packeted qualifiers (70+) sit behind the dated items.** They can't be sorted by deadline, so they aren't auto-queued. The top of that list: Quadrillion Labs SWE (91), Graham Capital (89), Loop Capital Taxable S&T (87), BNP Paribas Sophomore Summit (83), BBVA GTB Advisory Data & AI (82), Lazard AM PM (82), Tudor Revenue Infrastructure (82).
+**26 undated packeted qualifiers (70+) sit behind the dated items.** They can't be sorted by deadline, so they aren't auto-queued. The top of that list: Quadrillion Labs SWE (91), Graham Capital (89, already submitted per drafts), Loop Capital Taxable S&T (87), BNP Paribas Sophomore Summit (83), BBVA GTB Advisory Data & AI (82).
 
 ---
 
@@ -312,70 +311,7 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 
 ---
 
-## 3. Standard Chartered Bank - Spring Insight Programme 2027 - US
-
-**Closes 2026-11-15 (stated). Attach: S&T. Apply: https://jobs.standardchartered.com/job/Spring-Insight-Programme-2027-US/63952-en_GB**
-
-
-### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
-Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
-
-### Header
-**Standard Chartered Bank · Spring Insight Programme 2027 - US (req 63952) · closes 2026-11-15 (Posting End Date 15/11/2026) · in person at the New York headquarters, February 1-3, 2027.**
-Stated unpaid ("an unpaid educational workshop"). Insight programs are exempt from the paid rule (Kenneth, 10-16).
-**Time to submit: ~15 min.** Create the candidate account, upload the S&T PDF and paste from below. If you're selected, an online assessment follows.
-
-> **Track: Markets only.** This is a Corporate & Investment Banking program. Markets is one of four exposure teams (Markets, Global Banking, Coverage Banking, Transaction Banking), not a separate application. Under the 2026-10-11 S&T-only rule, every answer below is written for Markets. If the form asks for a business area or a preference, choose **Markets**.
-
-### Where to apply
-https://jobs.standardchartered.com/job/Spring-Insight-Programme-2027-US/63952-en_GB, then "Apply now". The req's only location is **New York, USA**, so there is no office to select.
-
-### CV variant + ATS result
-`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`. ATS 2026-10-16: **hard checks pass**. The text layer, name, email, phone and LinkedIn all read, the contact block reads first, and the sections are intact. Keyword coverage is 23%, but the misses are page chrome (cookie banner, language menu) and program words like "CIB" and "commercial awareness". Nothing to add.
-
-> **Hunter has not read the application form.** Hunter does not open application portals. The answers below cover what insight-program forms usually ask. Paste the ones this form actually asks and skip the rest.
-
-### Tailored resume bullets: for any free-text "experience" box (all four are on the attached page)
-- Built an ordered-logit model of Federal Reserve policy decisions, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip and published the loss.
-- Built a two-sided limit order book simulator in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The real tape falsified 5 parameters, and the corrected model passes 59 of 60 stylized-fact checks across six names.
-- Investment Banking Intern (Deal Sourcing), Acquisition Network: screened 300+ lower middle-market targets and advanced 100+ to the pre-LOI stage.
-- Co-Vice President, Hall Street Fund (student-managed investment fund): oversee the pitch process and interview incoming analysts. Authored the healthcare thesis behind the fund's 200-share Merck & Co. allocation.
-
-### Statement: "Why are you interested in this program?" / "Why Standard Chartered?" (~150 words)
-I want to see how a Markets desk prices what I have only been able to model from the outside. This fall I built a model of Federal Reserve decisions from 36 years of FOMC history, then benchmarked it against the fed funds futures strip instead of a baseline it could beat. The strip won, and I published the loss. What the market knew that my model didn't is the question I want to take onto a floor.
-
-Standard Chartered makes that question harder in the way I want. My model sees one central bank and one currency. A bank financing trade and capital flows across more than 50 markets has to price how a single Fed decision reaches every currency and rate its clients carry. I want to see how Markets prices that risk for clients whose trade runs through the rest of CIB.
-
-### Short-answer bank
-**Which area of CIB interests you most?** Markets. Both of my independent projects are markets questions: how the Fed sets rates, and how an order book behaves. *(If the form makes you rank all four, put Markets first. The rest is ordering only: under the S&T-only rule nothing else is applied for.)*
-
-**Why Standard Chartered? (≤100 words)** Everything I have built so far is US-only: a Fed model and a NASDAQ order book. Standard Chartered's clients move trade and capital across more than 50 markets, so the rates and currency questions I have only asked about one economy are everyday questions there. The program also puts Markets next to Transaction Banking, the side of the bank that sees those trade flows, and I want to understand that link before the 2028 summer cycle.
-
-**Tell us about a time you were wrong, or had to adapt (≤150 words).** I built a two-sided limit order book simulator in TypeScript, then tested it against 1.2 million messages of real NASDAQ order-book data. The real tape falsified five of my parameters and exposed a mechanism the model was missing. I corrected each one against the data, and the corrected model passes 59 of 60 stylized-fact checks across six names. The habit I kept is to test against the hardest comparison available. My Fed model is benchmarked against the futures strip for the same reason, and I published that it lost.
-
-**Tell us about working in a team / communicating (≤150 words).** In October 2025 I worked in a four-person team on a Point72 equity research case study on Li Auto. Between us we built a three-statement model, a DCF and a comparable company analysis, and delivered a Buy-rated pitch with a sensitivity and an explicit risk/reward case. At the Hall Street Fund, Seton Hall's student-managed investment fund, I now sit on the other side. As Co-Vice President I oversee the pitch process, interview incoming analysts alongside the Presidents, and run the fund's speaker events, office visits and networking nights. My own sector views, including the thesis behind the fund's 200-share Merck & Co. allocation, get defended against committee challenge before the fund acts.
-
-**Describe a market or economic topic you have been following (≤100 words).** What a rules-based model of the Fed can and cannot see. I fitted one to 36 years of FOMC decisions. Scored walk-forward across 233 meetings, it gets 84.6% of directional calls right, against 68.7% for always predicting a hold. The fed funds futures strip still beats it by 18.5 points at equal false-alarm cost. I don't yet know what the market is pricing that the model misses. That is the first thing I would ask a rates trader.
-
-**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **Expected GPA:** 3.9 / 4.0.
-
-**How did you hear about the program?** Answer this one yourself, honestly. Hunter can't know it.
-
-**Anything else you'd like us to know? (only if asked)** I founded Auctus Systems & Ops, an AI implementation consultancy, and have shipped eight working systems for it, including deal origination and distress scoring.
-
-### Referral path
-None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/` for "Standard Chartered" returned 0 matches. Extro is not asked to draft anything.
-
-### What's missing: Kenneth must supply
-- **Human-only:** the candidate account, "how did you hear", the EEO fields and work authorization (`profile.yml`: authorized Yes, sponsorship No). Then click submit.
-- **Before you submit:** February 1-3, 2027 is a Monday to Wednesday in the spring semester. Confirm you can miss three days of classes.
-- **Travel reimbursement** is "for students outside of the immediate New York area". Claim it only if that's true for you.
-- **If invited:** the online assessment. Hunter doesn't know its format. Note it in this file when it arrives.
-- **Possibly requested:** an unofficial transcript.
-
----
-
-## 4. Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site)
+## 3. Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site)
 
 **Closes 2026-11-16 (estimated). Attach: S&T. Apply: https://careers-sig.icims.com/jobs/11259/login**
 
@@ -468,7 +404,7 @@ Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Exec
 
 ---
 
-## 5. Traders at Berkeley - Berkeley Trading Competition (BTC 2027)
+## 4. Traders at Berkeley - Berkeley Trading Competition (BTC 2027)
 
 **Traders at Berkeley · "Berkeley Trading Competition" (BTC 2027) · "Apply by December 6, 2026 at 11:59 PM PST" (a Sunday, 24 days from 2026-11-12) · Time to submit: about 15-20 minutes if the form is contact fields, a resume upload and one or two short answers. The form could not be read, so that is an estimate, not a count.**
 
@@ -525,3 +461,72 @@ Attach `Lionel, Kenneth Resume - S&T.pdf` (cv_route: expect=S&T, has=S&T, OK). *
 2. **The form's actual questions.** They weren't readable. If it asks something not covered above (a quant puzzle, a ranking of interests), answer it yourself or paste it back for a draft.
 3. **A Google account to sign in with**, and the inbox the acceptance email goes to.
 4. **Cash float for airfare**, if you're accepted: transport is reimbursed on terms not yet published.
+
+---
+
+## 5. Thrive Capital - Thrive Capital Summer Fellowship
+
+**Closes 2026-12-11 (stated, re-read 11-15). Attach: AI FOUNDER. Apply: https://fellows.thrivecap.com/** (packet below carried VERBATIM from the role file's ## Packet)
+
+**Where to apply:** https://fellows.thrivecap.com/ → the Apply button on that page. **Closes 2026-12-11 (stated).**
+
+**Resume:** `Lionel, Kenneth Resume - AI FOUNDER.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`). Every number below matches that page as read 10-27.
+
+**Location choice:** New York.
+
+**Time to submit:** ~35 minutes, *if* the form asks for the prompts below. Thrive does not publish its questions, so the bank covers the four a venture fellowship nearly always asks. **Open the form first and check which of these it actually wants before pasting anything.** The one instruction the page does state, verbatim: *"we encourage you to articulate in your application ideas that reflect your own interests."* So the "idea" answer (A3) is the one that carries this application. Spend your edit time there.
+
+---
+
+### A1: "Tell us about yourself" / "Why Thrive?" (~200 words)
+
+> Thrive Holdings is running, at scale, the experiment I've been running small: put AI to work inside service businesses. This year I founded Auctus Systems & Ops to do that for operators in M&A, real estate, capital markets and consumer products, sold on a build fee plus a monthly retainer. I'm also building Alt. Ego, a consumer identity-intelligence platform headed to beta. I'm a Mathematical Finance sophomore at Seton Hall.
+>
+> Auctus taught me where these deployments break. The model is rarely the problem. The problem is wiring it into the spreadsheet, CRM and inbox the operator already runs, then checking the output before anyone acts on it. That's why every lead my own pipeline produces passes a deterministic gate before it can be contacted.
+>
+> That's the project I'd want at Thrive: embed with Holdings teams, measure where models fail on real work, and build the evaluation and verification tools that make each fix faster. I'd also bring a view Thrive may not share, laid out in my idea below, and I'd want to test it against your portfolio rather than defend it.
+
+### A2: "What have you built?" (~220 words)
+
+> **Auctus Systems & Ops.** The system I'd point to is the outbound engine, built on Next.js, Node and Postgres. It's a multi-agent pipeline that sources, verifies and routes leads. So far it has produced 970+ verified targets and moved 210+ into active outreach. Before anyone gets contacted, a deterministic evidence gate scores and filters the lead, and an intent layer ranks the pipeline on observed buying signals instead of static firmographics. I've shipped 8 working systems in total, including an M&A deal-origination platform, a real-estate distress-scoring engine, and a client portal with Stripe billing.
+>
+> **Alt. Ego.** It's pre-beta, targeting 2026. I architected the Node and Postgres stack, and I own product, AI workflow design and go-to-market. The V1 web app has an LLM mentor that runs a tool-calling layer to schedule focus blocks and regenerate a user's weekly plan.
+>
+> **Research.** I built an ordered-logit model of the Fed's reaction function in dependency-free Python. It's fitted on 36 years of decisions and scored walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss: the market prices moves 18.5 points better at equal false-alarm cost. I also built a limit order book simulator calibrated against 1.2 million NASDAQ messages. That data falsified 5 of my parameters before the model passed 59 of 60 stylized-fact checks.
+
+### A3: "Share an idea / a company you'd back / what you're interested in" (~200 words). The page explicitly invites this. ⚠ Kenneth: this one is a draft of *your* view. Change it if it isn't the bet you'd make.
+
+> Most small and mid-sized businesses will get AI through a person, not through a product.
+>
+> As a deal-sourcing intern at Acquisition Network I screened 300+ lower-middle-market companies from their CIMs and P&Ls, and through Auctus I build automation for operators. These businesses don't lack tools. What they lack is someone who can wire a model into the systems they already run.
+>
+> The company I'd back turns that service motion into software, starting with lower-middle-market deal teams: an agent that reads a CIM and a P&L and returns a screen ranked against the mandate. Services firms find the demand first. A product company captures it once the playbook stops changing.
+>
+> That's also my open question for Thrive Holdings. If a long-term owner can push AI through 75+ service businesses directly, the standalone vertical-software company may never get its opening. I'd want to find out which side is right. The metric I'd watch is deployment time per new business. If it falls with every deployment, the software is real. If it doesn't, it's still a services business with software margins on a slide.
+
+### A4: "Anything else?" / optional (~60 words)
+
+> I'm Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund. I oversee its pitch process and wrote the thesis behind its 200-share Merck allocation. I'd do the summer from the New York office.
+
+---
+
+### Short fields
+
+Name · `lionelke@shu.edu` · 917-703-1115 · Seton Hall University · Mathematical Finance · **Expected graduation May 2029** · LinkedIn `linkedin.com/in/kenneth-lionel73` · Location preference: **New York**.
+
+### Referral path
+
+**None.** `areas/network/` grepped for "Thrive" on 10-27. The only hit is an alumni temp file (`areas/network/alumni/hs.tmp`), and it's not a contact record. No ask generated, and extro's queue is saturated anyway.
+
+### What's missing (Kenneth must supply)
+
+1. **US work authorization: confirm yes.** It's a stated requirement.
+2. **Links.** If there's a field for them, `auctussystemsops.com` is the strongest. Whether to share a GitHub or the FOMC writeup is your call.
+3. **A3 is your thesis, not mine.** Rewrite it if you'd back something else. A generic idea is the fastest way to lose this application.
+4. **Check the actual form prompts** before pasting. The bank above is anticipated, not quoted.
+5. **"Summer in New York"** in A4 assumes you're available June–August 2027. Confirm that before you submit.
+- 2026-11-01 20:55 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. 40 days. Its packet was missing from apply-queue.md (manifest #5 had no inline section since 10-30); the 11-01 rebuild restores it verbatim.
+- 2026-11-04 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', interviews begin January 2027. 37 days.
+- 2026-11-05 08:30 hunter daily: Re-verified first-party: fellows.thrivecap.com "Deadline ... December 11, 2026". 36 days remaining.
+- 2026-11-06 - Re-verified first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027'. 35 days. Deferred above the cap behind five closes inside 10 days.
+- 2026-11-12 — overdue revisit (due 11-10) done (https://fellows.thrivecap.com/): HTTP 200, title 'Thrive Capital Summer Fellowship 2027', Apply button live, verbatim 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. Unchanged, 29 days. revisit 2026-11-10 -> 2026-11-19 (weekly re-verify until inside 14 days, then daily passes carry it).

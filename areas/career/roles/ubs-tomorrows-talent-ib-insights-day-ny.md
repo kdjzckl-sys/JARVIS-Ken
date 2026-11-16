@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-05
 applied: ""
-revisit: "2026-11-15"
+revisit: 2026-12-15
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets"
@@ -49,3 +49,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2026-11-15. London Tomorrow's Talent (351789) is UK, not his.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (covers Global Banking, Global Markets and Equity Research). Kept at watch. Apply ONLY through: Global Markets.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
+- 2026-11-15 19:35 ET (hunter daily): ubs.com early-careers events page returned HTTP 403 (bot wall). Not re-read. Held at watch 45, revisit 12-15.

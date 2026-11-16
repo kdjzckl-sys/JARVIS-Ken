@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-05
 applied: ""
-revisit: 2026-11-15
+revisit: 2027-01-15
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets Americas"
@@ -50,3 +50,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (front-office program covering Global Markets Americas). Kept at watch. Apply ONLY through: Global Markets Americas.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).
 - 2026-10-27 (hunter, S&T insight sweep): no SMBC events posted; the only Global Markets opening is full-time for final-year students. Stays watch. Revisit 11-15.
+- 2026-11-15 19:35 ET (hunter daily): smbcgroup.com/americas students page HTTP 200, but no Launch 2027 text is readable. The UCLA lead now returns 410. Held at watch 42, revisit 2027-01-15.

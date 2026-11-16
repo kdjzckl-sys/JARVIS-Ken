@@ -29,7 +29,7 @@ ats: "pass (2026-10-15) - hard checks only; the form takes no resume, coverage m
 reviewed: ""
 sourced: 2026-10-15
 applied: ""
-revisit: 2026-11-15
+revisit: 2026-12-15
 last_verified: 2026-10-16
 ---
 
@@ -86,3 +86,4 @@ lines: who you are, and that you submitted the interest form on <date>.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): academysecurities.com/careers HTTP 200: "SkillBridge Program and Internship application available here". Unchanged; stays watch (pay unverified).
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (form offers New York, Chicago, San Diego: select New York).
 - 2026-11-12 — Drift resolved (sweep MOVED, case 1: same form, new canonical host). The short link forms.office.com/r/68Ehn1ECN9 now 301s to forms.office.com/pages/responsepage.aspx, which 301s again to forms.cloud.microsoft (Microsoft's domain move). Final URL is HTTP 200, and the form id is unchanged. A read-only GET of the form definition (forms.cloud.microsoft/handlers/ResponsePageStartup.ashx) returned title "Internship Interest Form" and status "Active", form last modified 2026-08-20. apply_url and the form entry in source_urls are updated to https://forms.cloud.microsoft/pages/responsepage.aspx?id=vhWLkFfgaEWPbdvVZuA-70o7C0eVPe5AqqSzY-XvtBBUNkE5R0wxVU0wQVBURDZPOTdPVTVKVzdVRy4u&route=shorturl. Stays watch 66. Nothing filled.
+- 2026-11-15 19:35 ET (hunter daily): Not re-read. It is a rolling interest form with no essay, unchanged since 11-12. Held at watch 66, revisit 12-15.

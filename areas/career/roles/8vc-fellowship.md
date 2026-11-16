@@ -23,7 +23,7 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-07
 applied: ""
-revisit: 2026-11-15
+revisit: 2026-12-15
 last_verified: 2026-11-01
 ---
 
@@ -65,3 +65,4 @@ None in CRM.
   and none were inferred. Revisit 2026-11-01.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (placements not stated on the page).
 - 2026-11-01 20:55 hunter-daily: 8vc.com/fellowships HTTP 200. The static markup carries both 'status: Open' and 'status: Closed' toggles for every pathway (CSS-switched), so the rendered state can't be read without a browser. An 'Apply To engineering fellowship' CTA is present. Not promoted on an unreadable status. Held at watch 50.
+- 2026-11-15 19:35 ET (hunter daily): Not re-read. The status toggles need a browser (11-01). Held at watch 50, revisit 12-15.

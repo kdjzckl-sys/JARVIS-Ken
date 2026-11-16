@@ -2,7 +2,7 @@
 employer: Nomura Holdings, Inc. (Nomura Americas)
 role: Explore Nomura Freshman & Sophomore Program
 lane: s-and-t
-status: unverified
+status: closed
 term: Insight programme (Americas)
 class_years: "UNVERIFIED - programme name indicates freshman and sophomore; no first-party eligibility text retrieved"
 eligible: unclear
@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-11-15
+revisit: ""
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets"
@@ -116,3 +116,4 @@ spend a fetch on it.**
 - 2026-10-19 hunter-daily: not re-fetched. The 10-16 finding stands: postings/249 is the 2021 edition, and the live board carries London editions only. Held `unverified`, score 0. Revisit 10-26 (needs a human browser past the ALTCHA gate).
 - 2026-10-20 — revisit field corrected to 10-26 to match the 10-19 log line (it still read 10-19). No re-fetch this pass (no browser; ALTCHA gate).
 - 2026-10-27 (hunter, S&T insight sweep): nomuracampus.tal.net board re-read (HTTP 200). The only Discover/Explore edition is London ("Discover Nomura Programme", April 2027). No Americas edition posted. Stays unverified, score 0. Revisit 11-15.
+- 2026-11-15 19:35 ET (hunter daily): CLOSED. nomuracampus.tal.net/candidate/postings/249 rendered this time with no ALTCHA gate (HTTP 200). It is the 2021 edition: "Event Start 3rd March 2021", "Application Deadline: Sunday, February 7th", "This opportunity is closed to applications". No Americas Explore edition is posted. Do not re-source posting 249. A new Americas edition would be a new role file.

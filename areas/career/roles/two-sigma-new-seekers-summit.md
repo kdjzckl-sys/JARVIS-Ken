@@ -25,7 +25,7 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-11-15
+revisit: 2026-12-01
 program: insight
 track_class: buy-side
 st_track: "Quantitative research (systematic trading)"
@@ -173,3 +173,4 @@ bottleneck.**
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
 - 2026-10-27 (hunter scan, evening): twosigma.com/new-seekers-summit/ (200) still undated ("first-and second-year undergraduates", contact m&tcampus@twosigma.com). careers.twosigma.com/events lists 10 Fall 2026 events and no Summit. The last cycle's event was "February 6, 2025" (grad window "December 2026 and May 2028"). 2027 not posted. No change.
 - 2026-11-01 20:55 hunter-daily: twosigma.com/new-seekers-summit/ HTTP 200: 'first-and second-year undergraduates', still no 2027 date or registration link. Not posted. Held at watch 80.
+- 2026-11-15 19:35 ET (hunter daily): twosigma.com/new-seekers-summit/ HTTP 200, but the static markup carries no readable date or application text, and careers.twosigma.com/events/SearchEvents carries none either. /undergraduate-students/ 404s. No 2027 edition confirmed. Held at watch, revisit 12-01.

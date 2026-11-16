@@ -2,7 +2,7 @@
 employer: Standard Chartered Bank
 role: "Spring Insight Programme 2027 - US"
 lane: s-and-t
-status: open
+status: closed
 term: "February 1-3, 2027 (in person, New York HQ)"
 class_years: "stated: 'Sophomore students' (req 63952)"
 eligible: "yes"
@@ -180,3 +180,4 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-13 21:40 (hunter daily): sweep drift showed req 63952 at **404**. Re-probed: the req URL, /search, /sitemap.xml and the RSS feed all 404, and the jobs.standardchartered.com root returns `<title>Site Maintenance</title>`. That's a **site-wide maintenance outage, not evidence the req closed.** sc.com/en/careers/ is up (200). The close stays 2026-11-15 stated ("Posting End Date: 15/11/2026", last read 11-12 13:45 with Apply now present). **2 days.** If it still 404s Saturday after the site is back, the req has been pulled and this goes to closed. Not applied.
 - 2026-11-14 13:10 ET (hunter daily): re-read first-party (job 63952, HTTP 200, site back from the 11-13 maintenance): 'Posting Start Date: 16/10/2026 Posting End Date: 15/11/2026', 'Sophomore students'. 1 day.
+- 2026-11-15 19:35 ET (hunter daily): CLOSED, not submitted. jobs.standardchartered.com/job/Spring-Insight-Programme-2027-US/63952-en_GB now returns HTTP 200 with only the shell page: "You can't view this job because it's not available at this time." The title and the 11-14 "Posting End Date: 15/11/2026" line are gone. The posting came down at midnight UK time on 15/11, which is 19:00 ET on 11-15. Status open -> closed.

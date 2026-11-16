@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-19
 applied: ""
-revisit: 2026-11-15
+revisit: 2026-12-01
 last_verified: 2026-11-01
 ---
 
@@ -93,3 +93,4 @@ an unverified hypothesis. He is also on the investing side, which is not this po
 - 2026-09-30 - re-verified: Greenhouse API 8811167002 HTTP 200, live. Sweep TimeoutError was transient.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York or Stamford: select New York).
 - 2026-11-01 20:55 hunter-daily: Greenhouse 8811167002 re-read: live, updated 2026-10-30, 'New York ... Stamford', 'currently pursuing a bachelor's degree', annual base $90,000 prorated. Still no class-year or graduation line. Held at watch 67: a corporate-functions seat, not a desk, so the vector cap stands. Next revisit 11-15.
+- 2026-11-15 19:35 ET (hunter daily): Greenhouse 8811167002 HTTP 200, still live, application_deadline null. Held at watch 67, revisit 12-01.

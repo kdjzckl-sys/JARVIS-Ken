@@ -30,7 +30,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-11-08
 applied: ""
-revisit: 2026-11-15
+revisit: 2026-12-15
 ---
 
 # BNP Paribas — 2028 Summer Analyst Internship - Global Markets, Equity Research (New York)
@@ -54,3 +54,4 @@ None. Unverified roles do not get packets.
 ## Log
 
 - 2026-11-08 - hunter verification. WebFetch to the English job-offer URL: HTTP 403 Forbidden. No first-party fetch succeeded; search snippet only. Gate: ask (needs Kenneth in a browser to confirm window, close date and apply link). Revisit 2026-11-15.
+- 2026-11-15 19:35 ET (hunter daily): Not re-fetched separately. The sibling S&T page 403s the same way. Stays unverified, revisit 12-15.

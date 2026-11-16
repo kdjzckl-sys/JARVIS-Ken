@@ -109,6 +109,7 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-27 (hunter scan, evening): ATS gate run on the full 2027 posting text: hard checks pass (exit 0), keyword coverage 20% (irrelevant for an essay fellowship). Stale Eligibility/Dates sections rewritten to the 2027 page.
 - 2026-10-27 — reviewer: BLOCKING unsupported claim removed from A3 ("I've run outbound into real-estate brokerages" is on neither the CV nor content.py). A1 rewritten to open on Thrive Holdings, pitch an embed-with-Holdings evaluation project (the posting's own example) and drop the learner framing and generic lines; A3 now takes on the tension between its services-to-software thesis and Holdings' model directly. "The risk is real" filler cut.
 - 2026-10-28 - Re-verified first-party (hunter daily): 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027', 'Based in New York or San Francisco'. 44 days.
+- 2026-11-15 19:35 ET (hunter daily): re-read fellows.thrivecap.com (HTTP 200): "Application Deadline December 11, 2026". 26 days. Enters the queue at slot 5 (Standard Chartered closed). resume_as_of is 10-27, so it is checked against the 11-12 content.py by cv_route claims/prose this pass.
 
 ## Packet
 
