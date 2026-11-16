@@ -475,3 +475,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-15 19:41] hunter FAILED — API max_turns: max_turns
 [2026-11-15 19:56] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-11-15-weekly-review.md (turns=17, cost=$0.9258)
 [2026-11-15 20:10] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-15-extro-daily.md (turns=30, cost=$2.8819)
+[2026-11-15T20:27:46] [P1] ultron escalation — jarvis: Kokoro TTS gate: supply chain PASS, but install.py must NOT run yet - C: has 0.67 GB free and the install lands ~0.5 GB on the pagefile drive; free C: to >=1.5 GB first  Brief: os/forge/audits/2026-11-15-kokoro-tts-gate.md

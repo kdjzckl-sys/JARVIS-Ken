@@ -145,7 +145,7 @@ None.
 
   Today the pinned closure has no network code on its runtime path:
   - no PE file in any of the 13 wheels imports ws2_32, wsock32, winhttp, wininet, urlmon or dnsapi, or even names them as strings;
-  - the only `.py` network imports are joblib's loky reduction helpers, numpy's `DataSource`, packaging's URL parsers and one onnxruntime transformers conversion script, none of which this worker calls.
+  - the only `.py` network imports are joblib's loky reduction helpers and `func_inspect`, numpy's `DataSource` (and one test), packaging's `direct_url`/`pylock`, one onnxruntime transformers conversion script, and typing_extensions reading `_socket.CAPI`; none of them opens a connection on this worker's path.
 
   So it isn't exploitable now. It is a control that doesn't do what its docstring says, and the next person to bump the lock will take the docstring at its word.
 - **Fix:** replace the monkeypatch with a PEP 578 audit hook. The hook fires inside the C socket module too, and it can't be removed once added. I verified that it holds all five probes above.

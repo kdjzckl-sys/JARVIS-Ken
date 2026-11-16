@@ -57,10 +57,16 @@ def sha256_file(p: Path) -> str:
 
 def lock_pins() -> dict:
     pins = {}
-    for line in LOCK.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^([A-Za-z0-9_.-]+)==([^\s\\]+)", line)
-        if m:
-            pins[norm(m.group(1))] = m.group(2)
+    for raw in LOCK.read_text(encoding="utf-8").splitlines():
+        s = raw.strip()
+        if not s or s.startswith("#") or s.startswith("--hash=sha256:"):
+            continue
+        if s.startswith("-"):
+            raise SystemExit(f"FAIL lock: option line refused: {s[:60]}")
+        m = re.match(r"^([A-Za-z0-9_.-]+)==([^\s\\]+)", s)
+        if not m:
+            raise SystemExit(f"FAIL lock: unparseable line: {s[:60]}")
+        pins[norm(m.group(1))] = m.group(2)
     if len(pins) < 5:
         raise SystemExit(f"FAIL lock parse: only {len(pins)} pins in {LOCK}")
     return pins
@@ -237,6 +243,15 @@ def main() -> int:
             print(f"FAIL {e}")
         print("OK kokoro install verified" if not errs else f"{len(errs)} problem(s)")
         return 0 if not errs else 1
+
+    # disk preflight (ultron P1-1): what is still to fetch + venv/pip headroom, leaving a 1 GB floor for the pagefile
+    to_fetch = sum(w["files"][n]["size"] for n in names if not (h / "models" / n).is_file())
+    need = to_fetch + (0 if py.is_file() else 250_000_000)
+    anchor = Path(os.path.abspath(h)).anchor
+    free = shutil.disk_usage(anchor).free
+    if free < need + 1_000_000_000:
+        raise SystemExit(f"FAIL disk: {free / 1e9:.2f} GB free on {anchor}, need {need / 1e9:.2f} GB + 1.00 GB floor")
+    print(f"disk      {free / 1e9:.2f} GB free on {anchor}, need {need / 1e9:.2f} GB + 1.00 GB floor: OK")
 
     (h / "models").mkdir(parents=True, exist_ok=True)
     base = find_base_python(a.python)

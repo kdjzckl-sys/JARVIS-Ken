@@ -262,14 +262,12 @@ function kokoroEnv() {
   for (const k of pick) if (process.env[k]) e[k] = process.env[k];
   const sys = e.SystemRoot || e.SYSTEMROOT || "C:\\Windows";
   e.PATH = `${sys}\\System32;${sys}`;
-  e.PYTHONIOENCODING = "utf-8";
-  e.PYTHONUTF8 = "1";
-  return e;
+  return e; // no PYTHON* vars: -I ignores them; UTF-8 comes from -X utf8 + synth.py's explicit decode
 }
 
 function runKokoro(req, timeoutMs = 180000) {
   return new Promise((resolve, reject) => {
-    const p = spawn(KOKORO_PY, ["-I", "-B", path.join(KOKORO_DIR, "synth.py")], { env: kokoroEnv(), windowsHide: true });
+    const p = spawn(KOKORO_PY, ["-I", "-B", "-X", "utf8", path.join(KOKORO_DIR, "synth.py")], { env: kokoroEnv(), windowsHide: true });
     let out = "", err = "";
     const t = setTimeout(() => { p.kill(); reject(new Error(`kokoro timed out after ${timeoutMs / 1000}s`)); }, timeoutMs);
     p.stdout.on("data", (d) => { out += d; });
@@ -283,7 +281,7 @@ function runKokoro(req, timeoutMs = 180000) {
       if (j?.ok) resolve(j);
       else reject(new Error(`kokoro: ${j?.error || err.trim().split(/\r?\n/).pop() || "no reply"}`.slice(0, 300)));
     });
-    p.stdin.end(JSON.stringify(req));
+    p.stdin.end(Buffer.from(JSON.stringify(req), "utf8"));
   });
 }
 

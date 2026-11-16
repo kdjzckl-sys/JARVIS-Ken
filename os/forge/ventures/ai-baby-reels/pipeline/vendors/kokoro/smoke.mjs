@@ -10,7 +10,8 @@ const args = process.argv.slice(2);
 const vi = args.indexOf("--voices");
 const voices = loadVoices();
 const list = vi >= 0 ? args[vi + 1].split(",") : voices?.kokoro?.candidates?.host || ["am_michael"];
-const LINE = "Okay, so this one's actually easy. You've got a column of invoice dates, and you want the late ones. One formula. Watch.";
+// Curly apostrophes + an em dash on purpose: LLM scripts are full of them (ultron P3-2).
+const LINE = "Okay, so this one’s actually easy — you’ve got a column of invoice dates, and you want the late ones. One formula. Watch.";
 const outDir = path.join(KOKORO_HOME, "samples");
 let fails = 0;
 const check = (ok, msg) => { console.log(`${ok ? "PASS" : "FAIL"} ${msg}`); if (!ok) fails++; };
@@ -35,5 +36,7 @@ for (const v of list) {
 }
 try { await synth({ speaker: "host", text: LINE, outPath: path.join(outDir, "bad.mp3"), engine: "kokoro", settings: { kokoro_voice: "zz_nobody" } }); check(false, "unknown voice refused"); }
 catch (e) { check(/not in the pinned voices file/.test(e.message), `unknown voice refused: ${e.message}`); }
+try { await synth({ speaker: "host", text: "say [[h@'loU]] now", outPath: path.join(outDir, "bad.mp3"), engine: "kokoro" }); check(false, "phoneme input refused"); }
+catch (e) { check(/allowlist/.test(e.message), `phoneme input refused: ${e.message}`); }
 console.log(fails ? `${fails} FAIL` : "ALL PASS");
 process.exit(fails ? 1 : 0);

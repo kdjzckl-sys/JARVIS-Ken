@@ -1,55 +1,66 @@
-"""Kokoro-82M synthesis worker. Offline by construction.
+"""Kokoro-82M synthesis worker. No network at synthesis time.
 
 Run ONLY with the Kokoro venv interpreter (see install.py), isolated:
-    <KOKORO_HOME>/venv/Scripts/python.exe -I -B synth.py < request.json
+    <KOKORO_HOME>/venv/Scripts/python.exe -I -B -X utf8 synth.py < request.json
 
-request (stdin, JSON):
+request (stdin, UTF-8 JSON):
     {"text": "...", "voice": "am_michael", "out": "C:/.../s1.wav",
-     "speed": 1.0, "variant": "fp32", "verify": "fast"|"full"}
-reply (stdout, one JSON line):
+     "speed": 1.0, "variant": "fp32", "verify": "fast"|"full", "threads": 0}
+reply (stdout, one ASCII JSON line):
     {"ok": true, "out": ..., "sample_rate": 24000, "seconds": 3.42, "voice": ..., "model": ...,
      "load_s": .., "synth_s": .., "rtf": .., "peak_mb": ..}
     {"ok": false, "error": "..."}   (exit 1)
 
-    ... synth.py --selftest-offline   proves the socket guard is armed (exit 0 = guard holds)
+    ... synth.py --selftest-offline   proves the egress guard holds (localhost probes only; exit 0 = holds)
     ... synth.py --voices             lists the voice ids in the pinned voices file
 
-Guarantees:
-  * Network: the socket layer is disabled BEFORE any third-party import. Any connect, DNS lookup or
-    create_connection from Python code raises. (Native code is not covered by this guard; neither
-    onnxruntime nor espeak-ng opens sockets. The parent also gives this process no secrets.)
+Guarantees (ultron gate os/forge/audits/2026-11-15-kokoro-tts-gate.md, P2-1 / P2-2 / P3-1 / P3-2):
+  * Network: Python-level egress is denied by a PEP 578 audit hook installed before any third-party
+    import (socket connect/bind/sendto/sendmsg/DNS, and ctypes loading a network DLL). An audit hook
+    fires inside the C socket module too and cannot be removed. Native code is NOT covered; ultron
+    verified 2026-11-15 that no DLL or PYD in the pinned closure imports a network library.
+    onnxruntime's Windows telemetry is switched off. Output must be a local path (no UNC -> no SMB).
+  * Text: decoded as UTF-8 and limited to an en-us allowlist (no [[ ]] phoneme input, no SSML '<',
+    no control or foreign-script characters) before it reaches espeak-ng, a C parser.
   * Weights: the model and voices files must match the sha256 pins in weights.json (repo = source of
     truth). install.json may only repeat those pins. "fast" trusts a size+mtime match with the
     install-time stamp; "full" (and any stamp mismatch) re-hashes the bytes. The voices file is
     always fully re-hashed (28 MB) and loaded with numpy's allow_pickle=False default.
 """
-import socket as _socket
+import sys
+
+_NET_EVENTS = {"socket.connect", "socket.bind", "socket.sendto", "socket.sendmsg", "socket.getaddrinfo",
+               "socket.gethostbyname", "socket.gethostbyaddr", "socket.getnameinfo"}
+_NET_DLLS = ("ws2_32", "wsock32", "winhttp", "wininet", "urlmon", "dnsapi", "mswsock")
 
 
-def _no_network(*_a, **_k):
-    raise OSError("kokoro synth.py: network is disabled in this process")
+def _offline(event, args):
+    if event in _NET_EVENTS:
+        raise OSError(f"kokoro synth.py: network is disabled in this process ({event})")
+    if event == "ctypes.dlopen" and args and any(d in str(args[0]).lower() for d in _NET_DLLS):
+        raise OSError(f"kokoro synth.py: network is disabled in this process (ctypes {args[0]})")
 
 
-for _name in ("connect", "connect_ex", "sendto"):
-    setattr(_socket.socket, _name, _no_network)
-_socket.create_connection = _no_network
-_socket.getaddrinfo = _no_network
-_socket.gethostbyname = _no_network
-_socket.gethostbyname_ex = _no_network
+sys.addaudithook(_offline)
 
 import hashlib  # noqa: E402
 import json  # noqa: E402
 import os  # noqa: E402
 import re  # noqa: E402
-import sys  # noqa: E402
 import time  # noqa: E402
 import wave  # noqa: E402
 from pathlib import Path  # noqa: E402
+
+# phonemizer honours these to pick the espeak library; only the bundled, hashed-closure DLL may load.
+for _k in ("PHONEMIZER_ESPEAK_LIBRARY", "PHONEMIZER_ESPEAK_PATH"):
+    os.environ.pop(_k, None)
 
 HERE = Path(__file__).resolve().parent
 WEIGHTS = HERE / "weights.json"
 MAX_CHARS = 2000
 VOICE_RE = re.compile(r"^[a-z]{2}_[a-z]{2,16}$")
+# en-us script text only: no [[ ]] phoneme input, no SSML, no control or foreign-script characters
+TEXT_OK = re.compile(r"[A-Za-z0-9À-ÿ \n.,!?;:'\"()%$&/+=@#*\-‘’“”–—…]+")
 
 
 def home() -> Path:
@@ -130,11 +141,13 @@ def load(req: dict):
     voices = verified_path(pins["voices_file"], pins, stamps, "full")
 
     import onnxruntime as rt
+
+    rt.disable_telemetry_events()
     from kokoro_onnx import Kokoro
 
     so = rt.SessionOptions()
     so.enable_cpu_mem_arena = False   # this box runs near its RAM ceiling; trade a little speed for a flat footprint
-    threads = int(req.get("threads") or 0)
+    threads = max(0, min(int(req.get("threads") or 0), os.cpu_count() or 4))
     if threads > 0:
         so.intra_op_num_threads = threads
     sess = rt.InferenceSession(str(model), sess_options=so, providers=["CPUExecutionProvider"])
@@ -154,18 +167,34 @@ def write_wav(path: Path, audio, rate: int) -> None:
     os.replace(tmp, path)
 
 
-def run(req: dict) -> dict:
-    text = str(req.get("text") or "").strip()
-    voice = str(req.get("voice") or "")
-    out = Path(str(req.get("out") or ""))
+def check_text(text: str) -> str:
+    text = text.strip()
     if not text:
         raise ValueError("empty text")
     if len(text) > MAX_CHARS:
         raise ValueError(f"text is {len(text)} chars, max {MAX_CHARS}")
-    if not VOICE_RE.match(voice):
-        raise ValueError(f"bad voice id {voice!r}")
+    if not TEXT_OK.fullmatch(text):
+        bad = sorted({c for c in text if not TEXT_OK.fullmatch(c)})[:8]
+        raise ValueError(f"text has characters outside the en-us allowlist: {bad!r}")
+    return text
+
+
+def check_out(raw: str) -> Path:
+    s = str(raw or "")
+    if s.startswith(("\\\\", "//")):
+        raise ValueError("out must be a local path (UNC refused)")
+    out = Path(s)
     if not out.is_absolute() or out.suffix.lower() != ".wav":
         raise ValueError("out must be an absolute .wav path")
+    return out
+
+
+def run(req: dict) -> dict:
+    text = check_text(str(req.get("text") or ""))
+    voice = str(req.get("voice") or "")
+    if not VOICE_RE.match(voice):
+        raise ValueError(f"bad voice id {voice!r}")
+    out = check_out(req.get("out"))
     speed = float(req.get("speed") or 1.0)
     if not 0.5 <= speed <= 2.0:
         raise ValueError(f"speed {speed} outside 0.5..2.0")
@@ -186,37 +215,63 @@ def run(req: dict) -> dict:
     }
 
 
+def selftest_offline() -> int:
+    import ctypes
+    import socket
+    import _socket
+    import urllib.request
+
+    def bind_listen():
+        s = socket.socket()
+        s.bind(("127.0.0.1", 0))
+        s.listen(1)
+
+    probes = {
+        "socket.create_connection": lambda: socket.create_connection(("127.0.0.1", 9), timeout=2),
+        "_socket.socket().connect": lambda: _socket.socket().connect(("127.0.0.1", 9)),
+        "_socket.getaddrinfo": lambda: _socket.getaddrinfo("localhost", 80),
+        "socket.bind+listen": bind_listen,
+        "ctypes ws2_32": lambda: ctypes.WinDLL("ws2_32") if os.name == "nt" else ctypes.CDLL("libws2_32"),
+        "urllib": lambda: urllib.request.urlopen("http://127.0.0.1:9/", timeout=2),
+    }
+    held = 0
+    for name, fn in probes.items():
+        try:
+            fn()
+            print(f"LEAK {name} succeeded")
+        except Exception as e:  # urllib wraps the OSError in URLError
+            ok = "network is disabled" in str(e)
+            held += ok
+            print(f"{'held' if ok else 'LEAK?'} {name}: {str(e)[:120]}")
+    for name, fn in {"UNC out": lambda: check_out("\\\\127.0.0.1\\share\\x.wav"),
+                     "phoneme input [[ ]]": lambda: check_text("say [[h@'loU]] now"),
+                     "SSML <": lambda: check_text("<speak>hi</speak>")}.items():
+        try:
+            fn()
+            print(f"LEAK {name} accepted")
+        except ValueError as e:
+            held += 1
+            print(f"held {name}: {e}")
+    try:
+        check_text("It’s easy — one formula… “watch”.")
+        held += 1
+        print("held curly quotes / em dash accepted")
+    except ValueError as e:
+        print(f"FAIL curly quotes / em dash refused: {e}")
+    ok = held == len(probes) + 4
+    print("OK offline guard holds" if ok else f"FAIL offline guard ({held}/{len(probes) + 4})")
+    return 0 if ok else 1
+
+
 def main() -> int:
     if "--selftest-offline" in sys.argv:
-        probes = {
-            "create_connection": lambda: _socket.create_connection(("pypi.org", 443), timeout=3),
-            "getaddrinfo": lambda: _socket.getaddrinfo("huggingface.co", 443),
-            "socket.connect": lambda: _socket.socket().connect(("1.1.1.1", 443)),
-        }
-        held = 0
-        for name, fn in probes.items():
-            try:
-                fn()
-                print(f"LEAK {name} succeeded")
-            except OSError as e:
-                held += "network is disabled" in str(e)
-                print(f"held {name}: {e}")
-        import urllib.request
-        try:
-            urllib.request.urlopen("https://pypi.org/simple/", timeout=3)
-            print("LEAK urllib succeeded")
-        except Exception as e:  # urllib wraps the OSError in URLError
-            held += "network is disabled" in str(e)
-            print(f"held urllib: {e}")
-        ok = held == len(probes) + 1
-        print("OK offline guard holds" if ok else "FAIL offline guard")
-        return 0 if ok else 1
+        return selftest_offline()
     if "--voices" in sys.argv:
         k, _ = load({})
         print(json.dumps(sorted(k.get_voices())))
         return 0
     try:
-        req = json.loads(sys.stdin.read() or "{}")
+        req = json.loads(sys.stdin.buffer.read().decode("utf-8") or "{}")
         print(json.dumps(run(req)))
         return 0
     except Exception as e:
