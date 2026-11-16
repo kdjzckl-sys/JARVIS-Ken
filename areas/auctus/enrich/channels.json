@@ -5709,12 +5709,21 @@
    "last_run": "2026-11-13"
   },
   "coastal-bridge-advisors": {
-   "attempts": 1,
-   "channels": {},
+   "attempts": 2,
+   "channels": {
+    "email": {
+     "value": "jbetzig@coastalbridgeadvisors.com",
+     "confidence": "verified",
+     "method": "mailto on James A. Betzig (CEO, per bmw fix 11-15)'s own page on the firm's site; found by Crawlee-lane profile_hunt.py, re-read by curl (address printed on page)",
+     "sources": [
+      "https://coastalbridgeadvisors.com/james-a-betzig"
+     ],
+     "found_by": "TORQUE crawlee profile_hunt 2026-11-15"
+    }
+   },
    "last_run": "2026-11-15",
    "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
    "not_found": [
-    "email",
     "linkedin",
     "referral"
    ],
@@ -6041,12 +6050,21 @@
    "notes": "No DM address on firm /about (raw HTML checked). Only aggregator pattern claims, not evidence. CEO is Sean McGillivray; Belniak is President/CFO (IB/corp dev/PE background)."
   },
   "composition-wealth": {
-   "attempts": 1,
-   "channels": {},
+   "attempts": 2,
+   "channels": {
+    "email": {
+     "value": "nangelo@composition.com",
+     "confidence": "verified",
+     "method": "mailto on Nate Angelo (CEO per site + ADV)'s own page on the firm's site; found by Crawlee-lane profile_hunt.py, re-read by curl (address printed on page)",
+     "sources": [
+      "https://www.composition.com/team/nate-angelo/"
+     ],
+     "found_by": "TORQUE crawlee profile_hunt 2026-11-15"
+    }
+   },
    "last_run": "2026-11-15",
    "keyed_by": "slug(company) from os/auctus/2026-11-15-pe-vc-niches CSV; NOT in deals.json at write time",
    "not_found": [
-    "email",
     "linkedin",
     "referral"
    ],

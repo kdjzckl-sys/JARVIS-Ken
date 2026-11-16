@@ -1,0 +1,125 @@
+[
+ {
+  "id": "douglass-winthrop-advisors-llc",
+  "firm": "DOUGLASS WINTHROP ADVISORS LLC",
+  "dm": "Lea Paine Highet",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "coastal-bridge-advisors",
+  "firm": "COASTAL BRIDGE ADVISORS",
+  "dm": "James A. Betzig",
+  "hits": [
+   {
+    "email": "jbetzig@coastalbridgeadvisors.com",
+    "via": "mailto",
+    "rule": "name",
+    "page": "https://coastalbridgeadvisors.com/james-a-betzig",
+    "ctx": " James A. Betzig, CIMA ® Partner, Chief Executive Officer Milford, CT <path d=\"m22.798 4.57-6.976 6.93 6.976 6.93c.126-.263.202-.554.202-.866V5.436c0-.312-.076-.603-.202-.866ZM20.978 3.414H2.021c-.31 0-.602.077-.866.203l8.916 8.87c.788.788 2.07",
+    "own_domain": true
+   }
+  ],
+  "pages": 4,
+  "cands": 4
+ },
+ {
+  "id": "rsw-investments",
+  "firm": "RSW INVESTMENTS",
+  "dm": "Robert Steven Waas",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "ashton-thomas-securities-llc",
+  "firm": "ASHTON THOMAS SECURITIES, LLC",
+  "dm": "Joseph Anthony Lanzisera",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "maridea-wealth-management",
+  "firm": "MARIDEA WEALTH MANAGEMENT",
+  "dm": "Mier Wang",
+  "hits": [],
+  "pages": 2,
+  "cands": 2
+ },
+ {
+  "id": "composition-wealth",
+  "firm": "Composition Wealth",
+  "dm": "Nathaniel Angelo",
+  "hits": [
+   {
+    "email": "nangelo@composition.com",
+    "via": "mailto",
+    "rule": "name",
+    "page": "https://www.composition.com/team/nate-angelo/",
+    "ctx": "s.svdcdn.com/production/default/Team-Photos/CWHeadshot_Nate-Angelo.jpg?w=1400&amp;auto=compress%2Cformat&amp;fit=crop&amp;dm=1775166273&amp;s=e52844fdbb7f9cf4289476ce46cad201 1400w\" width=\"500\" height=\"500\" alt=\"Nate Angelo\" sizes=\"100vw\" loading=\"lazy\"> Send an Email <a class=\"c-team__social-link\" ",
+    "own_domain": true
+   }
+  ],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "parallel-advisors",
+  "firm": "Parallel Advisors",
+  "dm": "C.J. Rendic",
+  "hits": [],
+  "pages": 0,
+  "cands": 0,
+  "skip": "no surname"
+ },
+ {
+  "id": "bakeravenue-wealth-management",
+  "firm": "BakerAvenue Wealth Management",
+  "dm": "Tom Ngo",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "pure-financial-advisors",
+  "firm": "Pure Financial Advisors",
+  "dm": "Eugene Elias Jr.",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "the-portfolio-strategy-group-llc",
+  "firm": "THE PORTFOLIO STRATEGY GROUP, LLC",
+  "dm": "Richard Yoken",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "seia-signature-estate-investment-advisors",
+  "firm": "SEIA (Signature Estate & Investment Advisors)",
+  "dm": "Brian D. Holmes",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "westmount-partners",
+  "firm": "Westmount Partners",
+  "dm": "Michael Amash",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "tectonic-engineering",
+  "firm": "Tectonic Engineering",
+  "dm": "Ayman Baki",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ }
+]

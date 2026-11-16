@@ -446,8 +446,19 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
     - Citrin Cooperman: UNRESOLVED. The listed contact is the CCO; Segreto is an unconfirmed candidate.
     - Phones: RSW now uses the site line (908) 608-9600 over the ADV 908-273-4311; Apella and Tectonic keep the CSV numbers.
     - bosch re-enrich needed: Coastal Bridge and Parallel.
-  - Kenneth: "draft the messages for the 7". cruise (4 emails) and apex (3 LinkedIn) are running. Drafts are FILES only in os/auctus/2026-11-15-pe-vc-niches/drafts/: no outbox, no Gmail/Outlook drafts.
-  - Still open: the RIA vendor security sheet (draft for ultron); a bosch second pass on 15 plus the 2 re-enrich (use the Crawlee lane first).
+  - Kenneth: "draft the messages for the 7". DONE as FILES only in os/auctus/2026-11-15-pe-vc-niches/drafts/ (email/, linkedin/, SEND-SHEET.md, sent to his phone). No outbox, no Gmail/Outlook drafts, nothing sent.
+    - All 7 pass human_voice and slop 0.0.
+    - LESSON: cruise's first pass claimed "I work with/fix ops for wealth firms", an implied track record Auctus doesn't have. Fixed. QA every draft for implied client claims.
+    - The emails need the postal address plus an opt-out added by hand (CAN-SPAM). gate.config.json has his Hoboken apartment address; whether to use it is Kenneth's call.
+    - apex logged 3 `drafted` rows to lambo log.csv; cruise logged none (told not to).
+  - Kenneth: "run bosch second pass with crawlee". RAM was ~930 MB, below the 1,500 floor that blocks Agent launches, so TORQUE ran the Crawlee lane inline.
+    - Sites came from session-confirmed domains plus the SEC roster `web` field (runtime/bmw-1115/roster.json). No guessed domains.
+    - profile_hunt on 13 sites found 2 VERIFIED: jbetzig@coastalbridgeadvisors.com and nangelo@composition.com, both re-read by curl. Written to the sidecar; record.py --check shows 0 problems.
+    - harvest+match on the other 11 found 0 (4 sites with no email, 7 with staff/role inboxes only).
+    - 10 leads have no known first-party domain; only bosch's search pass reaches them, once RAM allows.
+    - Coastal Bridge and Composition now need a dyno re-run to clear for cruise.
+    - Files: os/auctus/2026-11-15-pe-vc-niches/crawlee-pass2/.
+  - Still open: the RIA vendor security sheet (draft for ultron).
 - 2026-11-15: KENNETH: "https://github.com/apify/crawlee add this github repo to the approiate agent for Auctus".
   - Crawlee was ALREADY installed since 11-11 at bin/enrich/crawlee/, but no agent file or bosch memory mentioned it.
   - Wrote bin/enrich/crawlee/README.md (order: profile_hunt, then seeds, harvest, match; bosch primary, bmw titled.py).

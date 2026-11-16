@@ -1,0 +1,80 @@
+[
+ {
+  "id": "coastal-bridge-advisors",
+  "firm": "COASTAL BRIDGE ADVISORS",
+  "dm": "James A. Betzig",
+  "site": "https://coastalbridgeadvisors.com/"
+ },
+ {
+  "id": "douglass-winthrop-advisors-llc",
+  "firm": "DOUGLASS WINTHROP ADVISORS LLC",
+  "dm": "Lea Paine Highet",
+  "site": "https://douglasswinthrop.com/"
+ },
+ {
+  "id": "maridea-wealth-management",
+  "firm": "MARIDEA WEALTH MANAGEMENT",
+  "dm": "Mier Wang",
+  "site": "https://marideawealth.com/"
+ },
+ {
+  "id": "rsw-investments",
+  "firm": "RSW INVESTMENTS",
+  "dm": "Robert Steven Waas",
+  "site": "https://rswinvestments.com/"
+ },
+ {
+  "id": "ashton-thomas-securities-llc",
+  "firm": "ASHTON THOMAS SECURITIES, LLC",
+  "dm": "Joseph Anthony Lanzisera",
+  "site": "https://ashtonthomaspw.com/"
+ },
+ {
+  "id": "tectonic-engineering",
+  "firm": "Tectonic Engineering",
+  "dm": "Ayman Baki",
+  "site": "https://tectonicengineering.com/"
+ },
+ {
+  "id": "composition-wealth",
+  "firm": "Composition Wealth",
+  "dm": "Nathaniel Angelo",
+  "site": "https://composition.com/"
+ },
+ {
+  "id": "pure-financial-advisors",
+  "firm": "Pure Financial Advisors",
+  "dm": "Eugene Elias Jr.",
+  "site": "https://purefinancial.com/"
+ },
+ {
+  "id": "bakeravenue-wealth-management",
+  "firm": "BakerAvenue Wealth Management",
+  "dm": "Tom Ngo",
+  "site": "https://bakerave.com/"
+ },
+ {
+  "id": "parallel-advisors",
+  "firm": "Parallel Advisors",
+  "dm": "C.J. Rendic",
+  "site": "https://paralleladvisors.com/"
+ },
+ {
+  "id": "seia-signature-estate-investment-advisors",
+  "firm": "SEIA (Signature Estate & Investment Advisors)",
+  "dm": "Brian D. Holmes",
+  "site": "https://seia.com/"
+ },
+ {
+  "id": "the-portfolio-strategy-group-llc",
+  "firm": "THE PORTFOLIO STRATEGY GROUP, LLC",
+  "dm": "Richard Yoken",
+  "site": "https://psgwealth.com/"
+ },
+ {
+  "id": "westmount-partners",
+  "firm": "Westmount Partners",
+  "dm": "Michael Amash",
+  "site": "https://westmount.com/"
+ }
+]
