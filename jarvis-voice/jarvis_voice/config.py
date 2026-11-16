@@ -115,6 +115,14 @@ class OrchestratorSettings:
     # Ordered ((model, base_url, api_key_env), ...) tried when the primary is
     # rate-limited/unreachable.
     intent_fallbacks: tuple[tuple[str, str, str], ...] = ()
+    # The web orb's own LLM (jarvis-tts/brain.py: the command/conversation gate
+    # AND the spoken conversational reply). Each empty field falls back to the
+    # intent_* value. Split out 2026-11-16: Mistral's free tier went to 0 req/min
+    # and blocks mistral-large (403 tier_not_allowed), so the voice runs on its
+    # own provider while the daemon's classifier keeps its Mistral + fallbacks.
+    converse_model: str = ""
+    converse_api_key_env: str = ""
+    converse_base_url: str = ""
 
 
 @dataclass(frozen=True)
@@ -440,6 +448,12 @@ def _parse_orchestrator(raw: dict) -> OrchestratorSettings:
         intent_base_url=str(raw.get("intent_base_url") or _PROVIDER_DEFAULTS.get(provider, "")),
         confirm_destructive=bool(raw.get("confirm_destructive", True)),
         intent_fallbacks=_parse_intent_fallbacks(raw.get("intent_fallbacks")),
+        converse_model=str(raw.get("converse_model") or ""),
+        converse_api_key_env=str(raw.get("converse_api_key_env") or ""),
+        converse_base_url=str(
+            raw.get("converse_base_url")
+            or _PROVIDER_DEFAULTS.get(str(raw.get("converse_provider") or ""), "")
+        ),
     )
 
 

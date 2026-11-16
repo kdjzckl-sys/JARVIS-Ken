@@ -23,6 +23,25 @@
       "what_worked": null
     },
     {
+      "id": "in-a-meeting",
+      "what_it_is": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+      "observed": 6,
+      "by_segment": {
+        "title": 2,
+        "re-brokerage": 1,
+        "property-mgmt": 2,
+        "other": 1
+      },
+      "real_examples": [
+        "Spoke to the gatekeeper gk; the contact was in a meeting left voicemail",
+        "Spoke to the gatekeeper gk, gave info to her, the contact is in a meeting will call me back",
+        "Got an email, send email or call back; in a meeting",
+        "Spoke to the gatekeeper gk; the contact was in a meeting left voicemail. best way to reach the contact would be email but he will be back in the office August 24/25"
+      ],
+      "source": "mined",
+      "what_worked": null
+    },
+    {
       "id": "not-interested-flat",
       "what_it_is": "A flat refusal with no reason attached, often inside the first ten seconds.",
       "observed": 5,
@@ -37,24 +56,6 @@
         "not interested I'm assuming since he hung up on me",
         "Spoke to gk, supposed not interested",
         "9/1: Spoke to the gatekeeper, not interested"
-      ],
-      "source": "mined",
-      "what_worked": null
-    },
-    {
-      "id": "in-a-meeting",
-      "what_it_is": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
-      "observed": 5,
-      "by_segment": {
-        "title": 2,
-        "re-brokerage": 1,
-        "property-mgmt": 2
-      },
-      "real_examples": [
-        "Spoke to the gatekeeper gk; the contact was in a meeting left voicemail",
-        "Spoke to the gatekeeper gk, gave info to her, the contact is in a meeting will call me back",
-        "Got an email, send email or call back; in a meeting",
-        "Spoke to the gatekeeper gk; the contact was in a meeting left voicemail. best way to reach the contact would be email but he will be back in the office August 24/25"
       ],
       "source": "mined",
       "what_worked": null

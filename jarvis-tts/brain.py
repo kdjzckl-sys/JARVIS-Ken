@@ -181,11 +181,18 @@ Rule of thumb: asking JARVIS to ACT on his files / agents / system → COMMAND. 
 Output only the single word COMMAND or CONVERSATION."""
 
 
+def _voice_llm():
+    """(api_key, base_url, model) for the orb's own LLM: orchestrator.converse_*,
+    each falling back to the intent_* value. Kenneth 2026-11-16."""
+    o = _config().orchestrator
+    key = os.environ.get(o.converse_api_key_env or o.intent_api_key_env)
+    return key, (o.converse_base_url or o.intent_base_url), (o.converse_model or o.intent_model)
+
+
 def _gate(text: str, history: Optional[list[Turn]]) -> str:
     """Return "command" or "conversation". Defaults to "command" with no LLM
     key (so behavior degrades to the orchestrator rather than breaking)."""
-    cfg = _config()
-    key = os.environ.get(cfg.orchestrator.intent_api_key_env)
+    key, base_url, model = _voice_llm()
     if not key:
         return "command"
     from openai import OpenAI
@@ -197,9 +204,9 @@ def _gate(text: str, history: Optional[list[Turn]]) -> str:
             messages.append({"role": role, "content": turn.text})
     messages.append({"role": "user", "content": text})
     try:
-        client = OpenAI(api_key=key, base_url=cfg.orchestrator.intent_base_url)
+        client = OpenAI(api_key=key, base_url=base_url)
         resp = client.chat.completions.create(
-            model=cfg.orchestrator.intent_model,
+            model=model,
             messages=messages,
             temperature=0,
             max_tokens=4,
@@ -213,8 +220,7 @@ def _gate(text: str, history: Optional[list[Turn]]) -> str:
 
 def _converse_reply(text: str, history: Optional[list[Turn]]) -> Optional[str]:
     """Generate a JARVIS-persona conversational reply. None if no LLM key."""
-    cfg = _config()
-    key = os.environ.get(cfg.orchestrator.intent_api_key_env)
+    key, base_url, model = _voice_llm()
     if not key:
         return None
     from openai import OpenAI
@@ -227,9 +233,9 @@ def _converse_reply(text: str, history: Optional[list[Turn]]) -> Optional[str]:
     messages.append({"role": "user", "content": text})
 
     try:
-        client = OpenAI(api_key=key, base_url=cfg.orchestrator.intent_base_url)
+        client = OpenAI(api_key=key, base_url=base_url)
         resp = client.chat.completions.create(
-            model=cfg.orchestrator.intent_model,
+            model=model,
             messages=messages,
             temperature=0.6,
             max_tokens=200,
