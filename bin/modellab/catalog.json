@@ -124,7 +124,7 @@
       "operator": "OpenRouter Inc. (a router: each request is served by a downstream host it picks)",
       "jurisdiction": "US router; downstream hosts vary per model",
       "cost": "free models (ids ending :free) are rate-limited; paid ids are per-token. Some free endpoints log or train on prompts and only serve accounts that opt in under openrouter.ai/settings/privacy.",
-      "list_key_env": "OPENROUTER_API_KEY",
+      "list_key_env": "OPENROUTER_API_KEY_MODELLAB",
       "max_candidates": 15,
       "candidate_patterns": [":free$"],
       "blocked_on": [

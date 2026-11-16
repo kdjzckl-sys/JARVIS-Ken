@@ -23,7 +23,10 @@ import { keyFiles, REPO_ROOT } from '../../revolver/lib/keys.mjs';
  */
 export const ALLOWED_ENV = new Set([
   'CEREBRAS_API_KEY', 'MISTRAL_API_KEY', 'NVIDIA_API_KEY', 'GROQ_API_KEY',
-  'OPENROUTER_API_KEY', // 2026-11-15, staged lane (bin/modellab/catalog.json providers.openrouter)
+  // 2026-11-15, staged lane (catalog.json providers.openrouter). modellab's OWN OpenRouter key, not the
+  // revolver's OPENROUTER_API_KEY: Kenneth runs two keys on one account so probe/bench burn shows up
+  // separately and either key can be revoked alone. Two keys do NOT add free quota (per-account cap).
+  'OPENROUTER_API_KEY_MODELLAB',
   'GOOGLE_API_KEY', 'GOOGLE_AI_STUDIO_KEY',
   'GOOGLE_API_KEY_MERCEDES', 'GOOGLE_API_KEY_FERRARI', 'GOOGLE_API_KEY_LAMBO',
   'GOOGLE_API_KEY_EXTRO', 'GOOGLE_API_KEY_FORD', 'GOOGLE_API_KEY_KENNY',

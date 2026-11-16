@@ -26,7 +26,7 @@ export const PROVIDERS = {
   nvidia: { shape: 'openai', base: 'https://integrate.api.nvidia.com/v1', key: 'NVIDIA_API_KEY' },
   groq: { shape: 'openai', base: 'https://api.groq.com/openai/v1', key: 'GROQ_API_KEY' },
   // Added 2026-11-15 (Kenneth opened an account). Catalog lane is staged until Ultron audits the egress.
-  openrouter: { shape: 'openai', base: 'https://openrouter.ai/api/v1', key: 'OPENROUTER_API_KEY' },
+  openrouter: { shape: 'openai', base: 'https://openrouter.ai/api/v1', key: 'OPENROUTER_API_KEY_MODELLAB' },
   gemini: { shape: 'gemini', base: 'https://generativelanguage.googleapis.com/v1beta', key: 'GOOGLE_API_KEY' },
 };
 

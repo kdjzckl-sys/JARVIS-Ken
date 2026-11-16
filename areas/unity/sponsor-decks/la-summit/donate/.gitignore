@@ -1,0 +1,4 @@
+# The Unity Summit video (77.5 MB) ships with the site but stays out of git: the auto-commit hook would otherwise
+# put it in history twice (assets/ + site/assets/). To restore it, re-download from the Frame.io share
+# (Download > Proxy > MP4 H264 1920x1080). The link is in index.html (#film) and the README.
+*.mp4
