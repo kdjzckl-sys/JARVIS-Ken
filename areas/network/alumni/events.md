@@ -3118,3 +3118,23 @@ at risk: (1) DI goes today on an unconfirmed date; (2) the send verb
 Every spring seat now has both a first touch and a follow-up written except Mortensen (HELD). The follow-ups are void if their parent didn't go out (check the Sent folder; the file is not proof). Don't open a fifth Thursday.
 
 Weekdays: Mon 11-30, Tue 12-01, Wed 12-02, Wed 12-09, Tue 12-15, Wed 12-16 (from Wed 11-11, +7n days); Thu 2027-02-04, Thu 2027-02-11, Mon 2027-01-25 (carried from prior script checks).
+
+
+## 2026-11-16: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb (0 `sent` statuses), then the spring calendar.** No dated event is short on asks. This pass added nine verified wealth seats and opened a Kenneth-hosted Zoom for the two recent grads. It isn't a fund evening, so the Thursday hold rule doesn't apply.
+
+```
+### Recent-grad Zoom (Kenneth-hosted, 2 analysts) — 2027-01-26 (Tue), 6pm ET   [NEW 2026-11-16]
+not a fund-calendar evening: rolling 30-min Zoom format (10-06), no room, no fund sign-off
+gate: Kenneth confirms two analysts for that evening; unconfirmed by Wed 12-09 → hold DS/DT, re-date once
+format: 30-min Zoom per alum · two Hall Street Fund analysts each · 2 sequential seats
+6:00pm ET: Spina, Merrill FA (Princeton)    DS, LinkedIn 293/300, send Thu 12-10
+6:45pm ET: Ulrich, Merrill FA, The Singh Group (Iselin)    DT, LinkedIn 287/300, send Fri 12-11
+next names if a seat opens: O'Reilly (Merrill Bridgewater), Krculic (Merrill Wayne)
+at risk: (1) the send verb; (2) analyst availability that evening
+
+### Every other evening   [UNCHANGED]
+```
+
+Weekdays checked with Python datetime: Wed 12-09, Thu 12-10, Fri 12-11, Thu 12-24, Mon 12-28, Fri 2027-01-15, Tue 2027-01-26.

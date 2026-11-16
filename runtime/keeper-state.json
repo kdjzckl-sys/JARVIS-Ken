@@ -10,7 +10,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "TORQUE",
    "state": "alive",
-   "lastSeen": "2026-11-16T09:23:32"
+   "lastSeen": "2026-11-16T09:47:31"
   },
   "eb2b5eaf-8f29-4421-82b0-2a3227996548": {
    "pid": 24364,
@@ -22,37 +22,31 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-d3",
    "state": "alive",
-   "lastSeen": "2026-11-16T09:23:32"
+   "lastSeen": "2026-11-16T09:47:31"
   },
   "1ed7c753-d4c8-4198-991d-7c7fdd2acf24": {
-   "pid": 10588,
-   "start": "2026-11-15T20:49:21",
-   "shellPid": 30436,
-   "shellStart": "2026-11-15T20:49:17",
+   "pid": 23184,
+   "start": "2026-11-16T09:23:37",
+   "shellPid": 21008,
+   "shellStart": "2026-11-16T09:23:33",
    "type": "tab",
    "sessionId": "1ed7c753-d4c8-4198-991d-7c7fdd2acf24",
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-ff",
-   "state": "reviving",
-   "lastSeen": "2026-11-16T09:11:34",
-   "diedAround": "2026-11-16T09:11:34",
-   "cause": "reboot",
-   "revivedAt": "2026-11-16T09:23:32"
+   "name": "jarvis-c4",
+   "state": "alive",
+   "lastSeen": "2026-11-16T09:47:31"
   },
   "744cdadd-c9b1-420c-a841-b5353a998aa3": {
-   "pid": 25872,
-   "start": "2026-11-15T21:00:33",
-   "shellPid": 34120,
-   "shellStart": "2026-11-15T21:00:28",
+   "pid": 12608,
+   "start": "2026-11-16T09:23:58",
+   "shellPid": 10052,
+   "shellStart": "2026-11-16T09:23:55",
    "type": "tab",
    "sessionId": "744cdadd-c9b1-420c-a841-b5353a998aa3",
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-ef",
-   "state": "reviving",
-   "lastSeen": "2026-11-16T09:11:34",
-   "diedAround": "2026-11-16T09:11:34",
-   "cause": "reboot",
-   "revivedAt": "2026-11-16T09:23:32"
+   "name": "jarvis-80",
+   "state": "alive",
+   "lastSeen": "2026-11-16T09:47:31"
   },
   "23ee1fba-2c58-4b03-9232-0e5036ee21aa": {
    "pid": 16448,
@@ -64,7 +58,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-1a",
    "state": "alive",
-   "lastSeen": "2026-11-16T09:23:32"
+   "lastSeen": "2026-11-16T09:47:31"
   }
  },
  "history": {
@@ -119,5 +113,5 @@
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7",
   "ANVIL-NEW"
  ],
- "lastTick": "2026-11-16T09:23:32"
+ "lastTick": "2026-11-16T09:47:31"
 }

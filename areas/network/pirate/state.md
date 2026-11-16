@@ -206,3 +206,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 3 -->
 - 2026-11-12 10:30 | sourced 3 / drafted 3 (DP Bauer LinkedIn 278/300 Thu 12-03; DQ DeMarzo LinkedIn 290/300 Fri 12-04; DR Pigott LinkedIn 291/300 Mon 12-07; all Spring Zoom 5 Thu 2027-02-25, gated on fund calendar); door = wirehouse advisor team pages (Merrill/MS/UBS/WF/RBC/JPM), 9 searches + 26 fetches, 14 near-misses to unverified (MS blocks fetch, WF 403) | slug: pirate-alumni
 <!-- draft-count: 3 -->
+- 2026-11-16 09:48 | sourced 9 / drafted 2 (DS Spina LinkedIn 293/300 Thu 12-10; DT Ulrich LinkedIn 287/300 Fri 12-11; both Recent-grad Zoom Tue 2027-01-26, Kenneth-hosted, gated on 2 analysts by Wed 12-09); +2 promotions (Doran '89, Campbell MBA '10); door = Merrill structured c_education endDate, 23 NJ offices / 390 profiles / 0 errors | slug: pirate-alumni
+<!-- draft-count: 2 -->

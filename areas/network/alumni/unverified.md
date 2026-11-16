@@ -2773,3 +2773,10 @@ All of these print a Seton Hall tie on a firm page but no class year, unless not
 
 **Re-checked, no change:** Jeffrey Gravenhorst (UBS G2G, Paramus). The page still prints "a graduate of Seton Hall University with a degree in finance" and no year.
 **Excluded, logged so nobody re-derives them:** Peter Gelwarg (MS Taxation, tax seat), Gregory Shanaphy (Seton Hall Law JD), Michael Ricca / Susanne Ricca (MBA, MS, snippet only), Mike Anderson (RBC, Albuquerque NM, out of geography), Richard Cantwell (UBS, Boston), Joseph Ramondini and Michael Barna (Merrill pages 404), Alexandra Bock / Martin Walsh / Angie Pasa / Irene Warner / Trisha Napolitano / Alexandra Vanegas (non-finance degree or support seat).
+
+
+## 2026-11-16: pirate daily pass (Merrill NJ office crawl, structured `c_education` field). One name logged, two promoted out
+
+- **Joseph G. Scorsone**: Merrill Wealth Management, Metro Park / Iselin NJ, The Bauer Scorsone Group. **SHU tie:** "Bachelor's Degree, Seton Hall University" (`c_educationDisplay`, **no endDate**). Also College for Financial Planning (CPWA). **Missing:** class year, and his own title (the team page mixes titles). Source: https://advisor.ml.com/sites/nj/metro-park-nj/the-bauer-scorsone-group/joseph.scorsone
+- **PROMOTED to pipeline.md (2026-11-16):** **Patrick Doran** (structured field prints Bachelor's, Seton Hall, 1989; title SVP, Wealth Management Advisor) and **Michael Campbell** (structured field prints Master's, Seton Hall, 2010; title VP, Senior Financial Advisor). Both were 11-12 rows short on year.
+- **Excluded, logged so nobody re-derives them:** Gregory Shanaphy again (structured field: J.D., Seton Hall Law, 1994; the law-tie exclusion stands). Darren Marcantuone / Peter Ryan / Sen Yen Goh (Short Hills): the Seton Hall mention is a team member's child attending SHU, not an alum. Samuel Wajner (Montclair State, search false positive).

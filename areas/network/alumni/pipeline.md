@@ -7812,3 +7812,55 @@ Weekdays checked with Python datetime: Fri 11-20, Mon 11-23, Fri 12-04, Mon 12-0
 **Next door from this vein:** open the Morgan Stanley pages in a real browser (Kenneth, interactive, firm pages only): McNamee (Finance '97 per the snippet), Moretti, Scavelli, DaCunha, DeMarco, the Riccas, Manuelian. Read the year off the page, and any that print one get promoted. Merrill has more NJ offices than this pass searched (Red Bank, Princeton, Paramus, Morristown). A Merrill-only sweep by office is the cheapest next pass.
 
 **Long-horizon observation:** none. **Handoffs to extro:** none.
+
+
+## 2026-11-16: NINE VERIFIED NET-NEW + TWO PROMOTIONS (DORAN, CAMPBELL), FROM MERRILL'S OWN STRUCTURED EDUCATION FIELD. DRAFTS DS (SPINA) AND DT (ULRICH), A KENNETH-HOSTED RECENT-GRAD ZOOM
+
+**Verdict on sourcing: 9 net-new verified against a 5-10 target, plus 2 promotions out of `unverified.md`.** All 11 are tier-3 wealth seats at Merrill in NJ. None is S&T or buy-side PM. They're in because every one clears all five gate fields from a firm page, not because they outrank the markets rows.
+
+**The door.** The 11-12 run read Merrill bios as prose, and most of the prose skips the year. The same pages also carry a URL-encoded JSON block, `c_education`, with `school`, `degree`, `startDate` and **`endDate`**, and on 10 of the 12 Seton Hall people this pass found, that field prints the graduation date. robots.txt on advisor.ml.com disallows `/` and allows `/sites/`, and the sitemap lists only root slugs (disallowed). So the crawl seeds 23 NJ office pages under `/sites/nj/`, reads the advisor and team links each office page prints, and fetches those: **390 profile pages, 0 errors, 12 Seton Hall people with education printed.** Script: `runtime/pirate/s1116/crawl.py` (declared browser UA, 6-8 threads, `/sites/` only, never LinkedIn).
+
+| Name | Firm | Title / seat | Seton Hall tie (from the page's `c_education` field) | Source (fetched 2026-11-16) | Status |
+|---|---|---|---|---|---|
+| **Michael Spina** | Merrill Wealth Management, Princeton NJ (7 Roszel Rd) | **Financial Advisor** | **Bachelor's, Seton Hall University, 2023** (2019-08 to 2023-05-22) | https://advisor.ml.com/sites/nj/princeton-nj/michael.spina | drafted (DS) |
+| **James Ulrich** | Merrill Wealth Management, Iselin NJ (194 Wood Ave S); The Singh Group | **Financial Advisor** | **Bachelor's, Seton Hall University, 2021** (2017-08 to 2021-05-03) | https://advisor.ml.com/sites/nj/metro-park-nj/the-singh-group/james.ulrich | drafted (DT) |
+| **Connor O'Reilly** | Merrill Wealth Management, Bridgewater NJ (100 Somerset Corporate Center Blvd) | **Financial Advisor** | **Bachelor's, Seton Hall University, 2020** (2016-08 to 2020-05-15) | https://advisor.ml.com/sites/nj/bridgewater-nj/connor.oreilly | sourced |
+| **Benjamin Krculic** | Merrill Wealth Management, Wayne NJ (1700 Route 23) | **Financial Advisor** | **Bachelor's, Seton Hall, 2018; MBA, Seton Hall, 2020** | https://advisor.ml.com/sites/nj/wayne-nj/benjamin.krculic | sourced |
+| **Louis Gorini** | Merrill Wealth Management, Red Bank NJ (77 Broad St) | **Financial Advisor** | **Bachelor's, Seton Hall University, 2005** (2001-09 to 2005-05-20) | https://advisor.ml.com/sites/nj/red-bank-nj/louis.gorini | sourced |
+| **Jeffrey Fedor** | Merrill Wealth Management, Paramus NJ (115 West Century Rd) | **Financial Advisor** | **MBA, Seton Hall University, 2002** (B.S. Montclair State) | https://advisor.ml.com/sites/nj/paramus-nj/jeffrey.fedor | sourced |
+| **Paul DeGrazia** | Merrill Wealth Management, Princeton NJ; Warringer DeGrazia Dudek & Associates | **Senior Vice President, Senior Financial Advisor** | **Bachelor's, Seton Hall University, 1995** (1991-09 to 1995-05-31; also Georgian Court) | https://advisor.ml.com/sites/nj/princeton-nj/warringer-degrazia-dudek-&-associates/paul.degrazia | sourced |
+| **Robert Bendock** | Merrill Wealth Management, Florham Park NJ (100 Campus Dr) | **Financial Advisor** | **Bachelor's, Seton Hall University, 1984** | https://advisor.ml.com/sites/nj/morristown-nj/robert.bendock | sourced |
+| **Thomas Gibbons** | Merrill Wealth Management, Florham Park NJ (100 Campus Dr) | **Vice President, Senior Financial Advisor** | **Bachelor's, Seton Hall University, 1982** | https://advisor.ml.com/sites/nj/morristown-nj/t_gibbons | sourced |
+| **Patrick Doran** *(PROMOTED from unverified 11-12)* | Merrill Wealth Management, Short Hills NJ (51 JFK Pkwy). CFP, CRPC | **Senior Vice President, Wealth Management Advisor** | **Bachelor's, Seton Hall University, 1989** (the year was the missing field) | https://advisor.ml.com/sites/nj/short-hillsnj/patrickdoran | sourced |
+| **Michael Campbell** *(PROMOTED from unverified 11-12)* | Merrill Wealth Management, Short Hills NJ. Career covers sovereign-wealth, mutual-fund, hedge-fund and pension clients | **Vice President, Senior Financial Advisor** | **Master's (MBA, International Business per bio), Seton Hall University, 2010.** B.A. Iona | https://advisor.ml.com/sites/nj/short-hills-nj/michael.p.campbell | sourced |
+
+**Degree caveat for every row:** the structured field prints the degree level ("Bachelor's Degree"), not the major. **No draft names a major or a class year.** No emails print on any page, and none was guessed. Campbell's 2010 MBA end date sits late in a career that started in 1982. That's what the field says, so it's recorded as printed, never put in copy.
+
+### DRAFTS WRITTEN: DS, DT. Two cold first touches, near-peer recent grads, on a Kenneth-hosted Zoom (not a fund-calendar evening)
+
+**Why these two, why this slot:** the calendar's one open fall seat (B overflow, Tue 12-08 7:30pm) already has a claim order (warm Forum yes, then DF responder). Spring Feb 4 / 11 / 18 is fully asked and Feb 25 is HELD. So these two go to a **30-min Zoom Kenneth hosts with two analysts: Tue 2027-01-26 at 6:00 and 6:45pm ET.** No room, no fund sign-off. That's the 10-06 rolling-Zoom format, so the 11-10 "no fifth unconfirmed Thursday" rule doesn't bite. **One gate:** Kenneth confirms two analysts for that evening before either goes out. If they aren't confirmed by **Wed 12-09**, hold both and re-date once. Spina (2023) and Ulrich (2021) are the two closest-to-peer Seton Hall grads in the file. A recent grad is the cheapest cold yes. The ask is the cheapest format and it matches cold temperature.
+**Warm sends still go first:** CV (Advancement), DE (Glory), DF (Gaudenzi). Queue position: after DR (Mon 12-07).
+
+### DRAFT DS: Michael Spina · Merrill, Financial Advisor (Princeton) · COLD FIRST TOUCH · LinkedIn connection note (293/300) · send **Thu 2026-12-10**
+
+- **Ask:** Recent-grad Zoom, **Tue 2027-01-26, 6:00pm ET, 30 min, two Hall Street Fund analysts.** **Fallback:** a 15-min call. **Out:** "a no is fine."
+- **Why him:** the most recent Seton Hall grad in the pipeline who's in a client-facing markets seat. The analysts are a step behind him on the same path.
+- **Guardrails:** no class year, no major, no "fellow Pirate," no Auctus, no Alt. Ego. If the LinkedIn profile can't be found, the same text goes in the "Get in touch" form on the Merrill page.
+- **Follow-up trigger:** accepted, no reply by **Thu 12-24** → one nudge (not yet written). Quiet by **Fri 2027-01-15** → `quiet`, next touch fall 2027.
+
+> Michael: I'm a PM at Hall Street Fund, Seton Hall's student-run fund. Would you do 30 min on Zoom with two of our analysts, Tue Jan 26 at 6pm ET? You went from Seton Hall to a Merrill advisor seat recently, the step our analysts want next. A 15-min call works too; a no is fine. Kenneth Lionel
+
+### DRAFT DT: James Ulrich · Merrill, Financial Advisor, The Singh Group (Iselin) · COLD FIRST TOUCH · LinkedIn connection note (287/300) · send **Fri 2026-12-11**
+
+- **Ask:** Recent-grad Zoom, **Tue 2027-01-26, 6:45pm ET, 30 min, two analysts.** **Fallback:** a 15-min call. **Out:** "a no is fine."
+- **Why him:** he works on a named Merrill team (The Singh Group). How a junior advisor fits inside a team book is a seat none of the spring asks covers.
+- **Guardrails:** no class year, no major, no Auctus, no Alt. Ego. Don't describe his role inside the team beyond what the page prints.
+- **Follow-up trigger:** accepted, no reply by **Mon 12-28** → one nudge. Quiet by **Fri 2027-01-15**.
+
+> James: I'm a PM at Hall Street Fund, Seton Hall's student-run fund. Would you do 30 min on Zoom with two of our analysts, Tue Jan 26 at 6:45pm ET? You work on a Merrill advisor team, a model our analysts haven't seen from the inside. A 15-min call works too; a no is fine. Kenneth Lionel
+
+**Undrafted on purpose:** O'Reilly (2020) and Krculic (2018/MBA 2020) are the next two recent-grad seats if DS or DT says yes and the evening fills out. DeGrazia, Doran and Gibbons (senior, NJ, 10-40 min from campus) are the next wealth-panel names once a `sent` exists. With 0 sends, writing 11 more first touches would only deepen the backlog.
+
+**Next door from this vein:** run `runtime/pirate/s1116/crawl.py` on Merrill's **NY offices** (park-ave-office, midtown-manhattan, 5av-fin-ctr, sd-financial, melville-ny, plus the slugs those pages link) and the **rest of NJ** (offices the 23 seeds didn't reach). Same field, same gate. Scorsone (Metro Park) prints the school without a year, so he goes to `unverified.md`.
+
+**Long-horizon observation:** none. **Handoffs to extro:** none.
