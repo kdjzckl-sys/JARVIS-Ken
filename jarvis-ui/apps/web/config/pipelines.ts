@@ -65,6 +65,8 @@ export interface Deal {
   /** Outbound contact handles (BMW-enriched, dyno-routed). Absent on older deals. */
   channels?: DealChannels;
   notes: string;
+  /** HQ state, 2-letter (BMW `hq_state`). Drives the focus-market tier and the per-lead calling clock (lib/market.mjs). Absent on older deals. */
+  hq_state?: string;
   created: string; // YYYY-MM-DD
   updated: string; // YYYY-MM-DD
   /**

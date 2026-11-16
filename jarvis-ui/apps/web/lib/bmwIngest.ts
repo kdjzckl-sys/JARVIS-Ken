@@ -39,7 +39,10 @@ function num(v: string): number {
  * or nothing; it is DROPPED only when we can positively read a different US state
  * from the structured `hq_state` field (or a "City, ST" tag in the city cell).
  */
-const FOOTPRINT = new Set(["NJ", "NY"]);
+// CA added 2026-11-16 (Kenneth: "find more leads in CA to call"; CA is the
+// focus market in lib/market.mjs). Safe to admit because the dialer's calling
+// window is now per lead (the called party's clock), not a blanket ET.
+const FOOTPRINT = new Set(["NJ", "NY", "CA"]);
 const US_STATES = new Set([
   "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL",
   "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
@@ -159,6 +162,8 @@ function leadToDeal(l: Lead): Partial<Deal> {
     },
     channels: leadToChannels(l),
     notes: noteBits.join(" · "),
+    // Structured state for the focus tier + per-lead clock. Blank stays absent.
+    ...(resolveState(l) ? { hq_state: resolveState(l) } : {}),
   };
 }
 
@@ -184,7 +189,7 @@ export async function ingestBmwLeads(
   const eligible = leads.filter(inFootprint);
   const dropped = leads.length - eligible.length;
   if (dropped > 0) {
-    console.warn(`[bmwIngest] geo gate dropped ${dropped} out-of-footprint lead(s) (non-NJ/NY)`);
+    console.warn(`[bmwIngest] geo gate dropped ${dropped} out-of-footprint lead(s) (not NJ/NY/CA)`);
   }
   let res;
   try {

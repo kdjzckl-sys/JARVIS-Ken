@@ -180,6 +180,10 @@ function normalizeDeal(raw: Partial<Deal>, key: PipelineKey): Deal {
     },
     channels: normChannels(raw.channels),
     notes: raw.notes || "",
+    // Kept only when it is a real 2-letter code; never invented.
+    ...(typeof raw.hq_state === "string" && /^[A-Za-z]{2}$/.test(raw.hq_state.trim())
+      ? { hq_state: raw.hq_state.trim().toUpperCase() }
+      : {}),
     created: raw.created || stamp || "",
     updated: stamp || "",
   };
