@@ -36,7 +36,7 @@
               },
               "at": "CPA firm",
               "dur": 1.4,
-              "x": 0.3,
+              "x": 0.82,
               "y": 0.7
             }
           ]
@@ -54,9 +54,10 @@
               "point": {
                 "sel": "#stat"
               },
-              "at": "industry survey",
-              "dur": 1.8,
-              "x": 0.22
+              "at": "about eighty",
+              "dur": 2.2,
+              "x": 0.1,
+              "y": 0.9
             }
           ]
         }
@@ -74,21 +75,21 @@
                 "sel": "#q1"
               },
               "at": "Who sorts",
-              "x": 0.3
+              "x": 0.045
             },
             {
               "tap": {
                 "sel": "#q2"
               },
               "at": "How long until",
-              "x": 0.3
+              "x": 0.045
             },
             {
               "tap": {
                 "sel": "#q3"
               },
               "at": "How many systems",
-              "x": 0.3
+              "x": 0.045
             }
           ]
         }
@@ -115,15 +116,17 @@
               },
               "at": "one client intake",
               "dur": 1.0,
-              "x": 0.4
+              "x": 0.78,
+              "y": 0.75
             },
             {
               "point": {
-                "sel": "#sit p"
+                "sel": "#sit p b"
               },
               "at": "what fits",
               "dur": 1.0,
-              "x": 0.4
+              "x": 0.5,
+              "y": 1.8
             }
           ]
         },

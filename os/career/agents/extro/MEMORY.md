@@ -4,3 +4,5 @@ Owned by OUTCRY (career). Written by extro only, under the close ritual in its a
 
 ## Live
 
+
+- 2026-11-15: The O'Brien Capital Markets Colloquium bios PDF (shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-bios.pdf) is fully mined: every finance speaker is in contacts/ or pirate's alumni pipeline. Don't re-source it. Boutique team pages (Mischler, Academy) are JS-rendered and return no text to curl.

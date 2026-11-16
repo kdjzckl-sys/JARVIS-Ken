@@ -473,6 +473,17 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Fable 5.2 = script, spec and a post-render EDIT PASS (sheet, frame grabs, check.json, report.json).
   - Open source on the box: faster-whisper ASR, Playwright, ffmpeg.
   - Kokoro-82M TTS (kokoro-onnx) was routed to ANVIL (the forge vendor plus ultron gate): os/auctus/routed/2026-11-15-kokoro-tts.md. Sent to ANVIL's live pipe address.
+  - ANVIL's earlier pipe went stale. The Kokoro brief was routed by route.py: a new ANVIL seat opened in the jarvis window, not messageable.
+  - f2 "First questions" (3 reels, Fable): f2-ria-new-client 22.2 s, f2-ae-proposal-pile 28.6 s, f2-cpa-before-january 25.2 s.
+    - All checks PASS. The Fable 5.2 edit pass is running on them.
+    - Kenneth must OK the 9 questions (Fable's own wording).
+    - The CPA reel says "before January", so post it by about 12-20.
+  - RENDERER FIX (reel.py toks): "%" now reads as "percent", and 21-99 split into tens + units on both sides, so "seventy-two percent" == "72 %". NUMS gained 13-19 and 60-90. All specs re-validated with 0 errors.
+  - bosch pass 2:
+    - +2 verified emails: j.blau@fusionfamilywealth.com and Justin@threadlinewealth.com.
+    - Maridea was DOWNGRADED to pattern-matched: the site serves a Cloudflare challenge and Business Wire is unreachable.
+    - Domains for the 11 came from ADV Item 1.I.
+    - The verified-email total is 8 of 29. Fusion + Threadline need dyno, then cruise.
   - Not used:
     - FLUX via Cloudflare (hosted; needs a class decision);
     - MusicGen (CC-BY-NC);

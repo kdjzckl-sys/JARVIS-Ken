@@ -5574,3 +5574,11 @@ Sourced (A): adam-moszczynski (s-and-t, tier unmapped, went from Stevens HFTC to
 Part B: adam-moszczynski cold note (new); albert-savastano call-ask re-dated to Tue 11/17 / Wed 11/18 (he gates three intro asks).
 
 - 2026-11-14 extro-daily: queue 8/8 worked (Rossi + Novek report-back lines restored in FOLLOWUPS.md, Jordan->Jenny intro ask drafted, Aidan de-dated, Hafer "Hey" fix, Droussiotis re-dated, Langdon/Timm pointers); Frank Hreshko re-engage (Auctus). Sourced 0 (under target; W&L Citi juniors Graysen Doran / Leif Smith need a title from LinkedIn by hand). 0/23 followups sent since 11-04: sending is the bottleneck.
+
+
+## 2026-11-15 extro-daily (evening pass, 2026-11-15 20:10)
+
+- Connect queue (generated 19:46): 8 extro moves. 2 new texts (john-rohe rewrite; omayra-arocho office-hours card), 4 stale drafts re-dated in place (christopher-schuville, courtney-kilarski, darius-grayer, vina-reddy), 1 already staged (john-novak, FOLLOWUPS §19), 1 held (jack-cameron: his 10-29 reply is unread). Darius intro ask via Jordan Cila held until Jordan answers the 11-12 thank-you, which is still in SHU Drafts.
+- Followups: 23 due, all already staged for 11-16..11-20. 0 of them sent since 11-04. The bottleneck is sending, not writing.
+- Sourcing: 0 entered. 2026 O'Brien Colloquium bios: every finance name is already in contacts/ (Stamboulian, Glory, Reddy) or in pirate's pipeline (McLain, Taboada, Patel). Pirate handoff: McLain's title is now Director, Fixed Income Investment Strategist (AICPA bio; BrokerCheck CRD 5050004 active at BlackRock, Princeton).
+- File: connect/drafts/2026-11-15.md. Nothing sent.

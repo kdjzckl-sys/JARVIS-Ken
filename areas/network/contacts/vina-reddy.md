@@ -402,7 +402,7 @@ LinkedIn connection request with note, no sign-off. **Send Wed 2026-10-07.** Mov
 THIS IS THE LIVE SEND. Same move as the 10-04 voice rewrite (Stillman Exchange feature on her Stillman-to-BlackRock path, alumni-board hook, no title named, no sign-off). "Would you do a phone interview this month?" named no length and no day; this names 15 minutes and two days. pirate HSF speaker ask stays out of this 4-week window.
 
 ```
-Hey Vina, you sit on Seton Hall's Alumni Board and went from Stillman '17 to BlackRock. I'm a sophomore staff writer at the Stillman Exchange and want to feature that path in the paper. Could I interview you for 15 minutes by phone Tue 11/10 or Thu 11/12? I can send the questions ahead.
+Hey Vina, you sit on Seton Hall's Alumni Board and went from Stillman '17 to BlackRock. I'm a sophomore staff writer at the Stillman Exchange and want to feature that path in the paper. Could I interview you for 15 minutes by phone Tue 12/1 or Thu 12/3? I can send the questions ahead.
 ```
 
 *Length (len(), 2026-10-15):* 287 characters, 54 words.
@@ -414,3 +414,5 @@ Call days are tied to send date 2026-10-19. If it goes out later, swap in the ne
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): the feature ask now names a 15-minute phone interview (Thu 10/22 or Tue 10/27). 10-04 draft retired, not deleted. Send 2026-10-07 -> 2026-10-19. Gate: SEND (associate). Nothing sent.
 
 - 2026-11-01 - Connect queue served `exchange_feature` (open_draft). Reviewed: the live 10-15 note still carries the right move and hook, but its days (Thu 10/22 or Tue 10/27) had passed. Re-dated in place to Tue 11/10 or Thu 11/12. Re-counted with len() against the new string: **287 characters** (limit 300). Send Mon 11-02. Nothing sent (extro-daily).
+
+- 2026-11-15 (extro-daily): connect queue `exchange_feature`. The 10-15 live note above was never sent and its call days (11/10, 11/12) had passed; re-dated in place to Tue 12/1 or Thu 12/3. Send Mon 11-23. No second draft. Nothing sent.

@@ -51,3 +51,23 @@ Seat is as of the 09-06 export. Before sending, Kenneth glances at the profile: 
 
 - 55 words, 302 characters. Gate `--level analyst`: MASS 8 / SIGNAL 59, REWRITE. Only flag: * ANCHOR (cannot judge: no facts on file for this recipient): nothing here is true only of this person. Add one retrieve
 - After sending: `py -3 bin/network/mark_sent.py john-rohe`.
+
+- 2026-11-15 (extro-daily): connect queue `linkedin_note`, give `auctus_build`. The 10-30 draft scored REWRITE and its send date (11-03) passed unsent. Superseded by the draft below. Nothing sent.
+
+## Draft - 2026-11-15 (LinkedIn in-thread DM, send Fri 11-20) - LIVE, supersedes 2026-10-30
+
+> Hey John,
+>
+> You're a CLO operations analyst at Jefferies; we connected on April 13 and I never followed up.
+>
+> I'm a sophomore at Seton Hall studying Mathematical Finance, and I run Auctus, where I build working AI automations for back-office teams.
+>
+> Which step in a CLO's monthly cycle still takes the most hours by hand? If it's easier to explain by phone, I'm free Mon 11/30 or Thu 12/3.
+>
+> Best regards,
+> Kenneth Lionel
+
+- 73 words incl. greeting and sign-off. Hook: rung 4, his seat (export title). Give first: the Auctus build.
+- Gate `--level analyst` (2026-11-15, after trimming to 73 words and dropping the minutes ask): file mode: `john-rohe               analyst        8      0%      84     2m  SEND | no flags`; stdin: `stdin                   analyst        8      0%      59     2m  REWRITE | flags: * ANCHOR (cannot judge: no facts on file for this recipient): nothing here is true only of this person. Add one retrieved, checkable fact ab`
+- Follow-up trigger: no reply 7 business days after it goes out, one followup-t1, then stop.
+- After sending: `py -3 bin/network/mark_sent.py john-rohe`.

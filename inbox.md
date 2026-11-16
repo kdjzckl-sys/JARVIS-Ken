@@ -474,3 +474,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-15 19:03] feed-puller dropped 3 new clipping(s) into the triage queue
 [2026-11-15 19:41] hunter FAILED — API max_turns: max_turns
 [2026-11-15 19:56] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-11-15-weekly-review.md (turns=17, cost=$0.9258)
+[2026-11-15 20:10] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-15-extro-daily.md (turns=30, cost=$2.8819)

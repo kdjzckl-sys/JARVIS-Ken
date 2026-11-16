@@ -68,3 +68,5 @@ file). Offices (Arocho, Oliveira, Calechman) get one follow-up email, dated in t
 - Private to Kenneth. Do not surface in shared briefs.
 
 - 2026-10-13: Connect queue `office_hours` reviewed by extro. No second draft: forge's O1 copy is the only one, still unsent past its 10-09 date. No office hours are published, so the move can't be filled honestly. Nothing sent.
+
+- 2026-11-15 (extro-daily): connect queue `office_hours`. The CAS contact page (retrieved 2026-11-15) lists office hours: Center for Academic Success, Mooney Hall 111, Mon-Fri 8:45 a.m.-4:45 p.m. Those are the office's hours, not hers personally; her office is Mooney Hall 118. Walk-in card in `connect/drafts/2026-11-15.md`. Forge's O1 email stays the only email copy. Nothing sent.

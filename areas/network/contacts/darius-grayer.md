@@ -47,3 +47,6 @@ Live text in `areas/network/connect/drafts/2026-11-01.md`, section `## darius-gr
 ## Touchpoints
 
 - 2026-11-01 - Entered by extro (daily pass, part A) from Kenneth's LinkedIn export. First touch drafted (Part B). Nothing sent.
+
+- 2026-11-15 (extro-daily): connect queue re-served this move. The 11-01 draft was never sent and its call days had passed; re-dated in place in `connect/drafts/2026-11-01.md`. No second draft. Nothing sent.
+- 2026-11-15: queue move was `ask_for_intro` via jordan-cila. Held: Jordan's 11-12 thank-you is still unsent in SHU Drafts and a jenny-xia intro ask is already queued behind it. One ask per MD at a time. Darius is 1st-degree, so the direct DM stands.

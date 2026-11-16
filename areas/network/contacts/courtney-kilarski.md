@@ -47,3 +47,5 @@ Live text in `areas/network/connect/drafts/2026-11-01.md`, section `## courtney-
 ## Touchpoints
 
 - 2026-11-01 - Entered by extro (daily pass, part A) from Kenneth's LinkedIn export. First touch drafted (Part B). Nothing sent.
+
+- 2026-11-15 (extro-daily): connect queue re-served this move. The 11-01 draft was never sent and its call days had passed; re-dated in place in `connect/drafts/2026-11-01.md`. No second draft. Nothing sent.
