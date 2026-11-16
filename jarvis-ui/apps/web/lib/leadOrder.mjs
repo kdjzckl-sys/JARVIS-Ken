@@ -40,6 +40,8 @@
  * all but one lead — the two screens genuinely produce the same order.
  */
 
+import { focusRank } from "./market.mjs";
+
 /** Manual R/Y/G rank. Mirrors `priorityRank` in config/pipelines.ts. */
 export const PRIORITY_RANK = { green: 0, yellow: 1, red: 3 };
 /** null/unset sits in the middle tier, ordered by band/score within it. */
@@ -61,7 +63,13 @@ export const QUAL_LED_STAGES = new Set(["sourced", "contacted"]);
  *
  * Tiers, in order, each one a real question:
  *   1. disqualified        -> dead, never above a live lead
- *   1b. open today         -> Kenneth 2026-11-14: "all the leads in the pipeline
+ *   1a. focus market       -> Kenneth 2026-11-16: "make the CA leads are at the
+ *                             top of the speed dial and in the pipeline".
+ *                             FOCUS_STATES in lib/market.mjs. Sits above his
+ *                             R/Y/G on purpose (he named the market, so it is
+ *                             his call, not a computed one); R/Y/G and every
+ *                             tier below still order WITHIN the CA block.
+ *   1b. open today        -> Kenneth 2026-11-14: "all the leads in the pipeline
  *                             where the business is open today put them at the
  *                             top of the list". open-now > opens-later >
  *                             likely-open (unverified) > unknown > closed today,
@@ -94,11 +102,16 @@ export const QUAL_LED_STAGES = new Set(["sourced", "contacted"]);
  * @param {(d: any) => number}  [ctx.openRankOf] open-today rank, lower first
  */
 export function compareLeads(a, b, ctx) {
-  const { hasPhone, attemptsOf, rankOf, openRankOf } = ctx;
+  const { hasPhone, attemptsOf, rankOf, openRankOf, focusOf } = ctx;
 
   const da = a.qual?.disqualified ? 1 : 0;
   const db = b.qual?.disqualified ? 1 : 0;
   if (da !== db) return da - db;
+
+  // 1a. Focus market. Computed HERE from the lead itself (lib/market.mjs), not
+  // passed in, so no surface can forget it.
+  const fm = (focusOf ? focusOf(a) : focusRank(a)) - (focusOf ? focusOf(b) : focusRank(b));
+  if (fm !== 0) return fm;
 
   if (openRankOf) {
     const od = openRankOf(a) - openRankOf(b);
@@ -159,6 +172,7 @@ export function sortLeads(leads, ctx) {
     attemptsOf: once(ctx.attemptsOf),
     rankOf: once(ctx.rankOf),
     openRankOf: ctx.openRankOf ? once(ctx.openRankOf) : undefined,
+    focusOf: once(ctx.focusOf || focusRank),
   };
   return [...leads].sort((a, b) => compareLeads(a, b, memo));
 }

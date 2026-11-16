@@ -10,6 +10,9 @@ export interface OrderableLead {
   next_touch?: string;
   priority?: string | null;
   qual?: { disqualified?: boolean; score?: number } | null;
+  /** Read by the focus-market tier (lib/market.mjs stateOf). */
+  hq_state?: string;
+  notes?: string;
 }
 
 export interface OrderContext<T> {
@@ -18,6 +21,8 @@ export interface OrderContext<T> {
   rankOf: (d: T) => number;
   /** Open-today rank (lib/openToday.mjs), lower first. Omit for the old order. */
   openRankOf?: (d: T) => number;
+  /** Focus-market rank, 0 first. Defaults to lib/market.mjs focusRank. */
+  focusOf?: (d: T) => number;
 }
 
 export declare const PRIORITY_RANK: Record<string, number>;
