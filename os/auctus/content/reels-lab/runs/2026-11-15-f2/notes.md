@@ -75,3 +75,32 @@ The usual `results.csv` columns, plus one count Insights can't give: how many ne
 - Specs: `specs/f2-ria-new-client.json`, `specs/f2-ae-proposal-pile.json`, `specs/f2-cpa-before-january.json`
 - Props: `screens/niche/ria.html`, `screens/niche/ae.html`, `screens/niche/cpa.html`
 - All three pass `py -3.14 bin/auctus/reels/reel.py <spec> validate` with exit 0, no ERROR, no WARN.
+
+## Editor pass on the first render (2026-11-15, claude-fable-5-2)
+
+Judged from the contact sheets, the five mid-video frames, `check.json`, `report.json`, `captions.ass` and `vo/asr.json`. I did not hear the audio or re-render. All three specs validate (exit 0) after the edits. No VO text changed.
+
+**Same four finger fixes in all three specs (re-render only):**
+
+| Action | Old | New | Why |
+|---|---|---|---|
+| Three question taps | `x: 0.3` | `x: 0.045` | The finger sat on the question's words as they were spoken. It now lands on the numbered circle |
+| Point on `#stat` | `x: 0.22`, centre height | `x: 0.1, y: 0.9` | The finger covered the end of the number. It now sits under it |
+| Point on `#sit h2` | `x: 0.4`, centre height | `x: 0.78, y: 0.75` | The finger covered the headline ("account,", "proposal, start"). It now sits in the empty end of line 2 |
+| Last point | `#sit p`, `x: 0.4` | `#sit p b`, `x: 0.5, y: 1.8` | It now sits just under the green "your firm" as "what fits" is said |
+
+**Per reel:**
+
+- `f2-ria-new-client`
+  - Prop `ria.html`: `<h1>If you run ops at a wealth firm</h1>` to `<h1>If you run ops<br>at a wealth firm</h1>`. "firm" was alone on line 2 in frame 0.
+  - h1 point `x: 0.3` to `x: 0.8`, so it clears the longer second line.
+  - Stat point `at: "wealth firms", dur: 1.8` to `at: "seventy-two percent", dur: 2.4`. The finger now arrives on the number when it is said.
+- `f2-ae-proposal-pile`
+  - h1 point `x: 0.3` to `x: 0.55` (it sat on "firm"). Stat point `dur: 1.8` to `2.4`, `at` unchanged.
+  - **Scene 2 needs a re-voice with the same text** (`vo --redo 2`). It came back at 9.4 s for 15 words, about half the pace of every other scene, on a different TTS model (`gemini-3.1-flash-tts-preview`). It holds one static shot for 9.7 s. Accept the redo at about 5.5 s or less.
+- `f2-cpa-before-january`
+  - h1 point `x: 0.3` to `x: 0.82` (it sat on "before January"). Stat point `at: "industry survey", dur: 1.8` to `at: "about eighty", dur: 2.2`.
+
+**Not verified:** the new finger positions come from the prop's CSS, not from a render. Check the next contact sheets, mainly the `#sit p b` point.
+
+**For TORQUE, outside my write scope:** the four scenes of the CPA reel were voiced on three different TTS models and AE on three. Same voice id, but worth one listen for a change in tone between scenes.
