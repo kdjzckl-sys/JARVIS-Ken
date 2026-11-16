@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-11-09-business-capital-lead-data.md|23322|20261109231709 -->
+<!-- reflect-artifact: 2026-11-15-pe-vc-niches.md|67133|20261115210606 -->
 ## Lessons (newest first)
 - [les-00010] helpful=0 harmful=0 seen=2026-11-10 [2026-11-10] When a measured count replaces a proxy and the figure moves in opposite directions depending on the cut, report the full funnel (raw -> minus non-target -> deduped -> usable) in one table, and state which stage the headline ceiling uses, so the raw figure can't be mistaken for deliverable volume. Evidence: CT UCC-1 originals ran 1.9x the PA proxy (4,342/mo) but only 0.67x after stripping 34.4% government liens and deduping (~1,551/mo), so a product priced on raw rows would be "a third tax liens."
 - [les-00009] helpful=0 harmful=0 seen=2026-11-03 [2026-11-03] When a headline figure is a share of a client's target (e.g. 5.4% of 50,000), state the ceiling in the first sentences and show its arithmetic inline (32,554 Reg D offerings 12 2,713/mo 50,000 at 100% capture). Then say the contract's stated source ("SEC filings") can't carry the product, name the source that can (UCC), and give a falsifier for the load-bearing proxy (buy one 1,000-record UCC sample for $175 and count by filing date).

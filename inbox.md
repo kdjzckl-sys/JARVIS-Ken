@@ -489,3 +489,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - 2026-11-16 auctus-call-prep: 9 note instruction(s) applied, 2 callback(s) due. DM-first sheet: os/auctus/dial/sheets/2026-11-16.md. Live: /dial -> DM-first.
 
+[2026-11-16 17:45] bmw FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
