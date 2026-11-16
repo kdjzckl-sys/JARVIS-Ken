@@ -130,7 +130,10 @@ async function main() {
   const timeoutMs = Number(args.timeout || 90000);
 
   const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-  const dir = path.join(RUNTIME, 'bench', stamp);
+  // --tag (2026-11-15): parallel per-provider runs started in the same second would otherwise share one
+  // directory and overwrite each other's results.json.
+  const tag = args.tag ? '-' + String(args.tag).replace(/[^A-Za-z0-9_-]/g, '') : '';
+  const dir = path.join(RUNTIME, 'bench', stamp + tag);
   fs.mkdirSync(dir, { recursive: true });
 
   console.log(`${models.length} models x ${tasks.length} tasks x ${repeat} = ${models.length * tasks.length * repeat} calls`);
@@ -226,9 +229,16 @@ async function main() {
         if (paceMs) await sleep(paceMs);
       }
     }
+    // Checkpoint after every task (2026-11-15). The 11-15 21:28 run was killed by the low-memory reaper
+    // before its single end-of-run write and had to be rebuilt from the console log. models.py already
+    // reads results.partial.json; the final write below supersedes it.
+    fs.writeFileSync(path.join(dir, 'results.partial.json'), JSON.stringify({ run: stamp + tag, partial: true, source: 'checkpoint', battery: BATTERY.version, cap: CAP_OVERRIDE, unavailable: [...dropped], results }, null, 2) + '\n');
+    fs.writeFileSync(path.join(dir, 'labels.json'), JSON.stringify(labels, null, 2) + '\n');
+    fs.writeFileSync(path.join(dir, 'judge-input.json'), JSON.stringify({ submissions }, null, 2) + '\n');
   }
 
-  fs.writeFileSync(path.join(dir, 'results.json'), JSON.stringify({ run: stamp, battery: BATTERY.version, cap: CAP_OVERRIDE, unavailable: [...dropped], results }, null, 2) + '\n');
+  fs.writeFileSync(path.join(dir, 'results.json'), JSON.stringify({ run: stamp + tag, battery: BATTERY.version, cap: CAP_OVERRIDE, unavailable: [...dropped], results }, null, 2) + '\n');
+  try { fs.unlinkSync(path.join(dir, 'results.partial.json')); } catch {} // complete run: don't double-count in models.py
   fs.writeFileSync(path.join(dir, 'labels.json'), JSON.stringify(labels, null, 2) + '\n');
   fs.writeFileSync(path.join(dir, 'judge-input.json'), JSON.stringify({ submissions }, null, 2) + '\n');
 

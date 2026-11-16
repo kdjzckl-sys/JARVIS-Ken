@@ -475,7 +475,12 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Kokoro-82M TTS (kokoro-onnx) was routed to ANVIL (the forge vendor plus ultron gate): os/auctus/routed/2026-11-15-kokoro-tts.md. Sent to ANVIL's live pipe address.
   - ANVIL's earlier pipe went stale. The Kokoro brief was routed by route.py: a new ANVIL seat opened in the jarvis window, not messageable.
   - f2 "First questions" (3 reels, Fable): f2-ria-new-client 22.2 s, f2-ae-proposal-pile 28.6 s, f2-cpa-before-january 25.2 s.
-    - All checks PASS. The Fable 5.2 edit pass is running on them.
+    - All checks PASS.
+    - The Fable 5.2 edit pass is DONE. Finger moved off spoken text (question taps now on the number circles, stat point under the number), RIA headline <br>, AE scene 2 re-voiced 9.4 s to 6.9 s (AE is now 26.1 s). Re-rendered and verified in frames; sent to his phone.
+    - Backlog is now 14 unposted (u1 6, f1 5, f2 3). The loop HOLDS: a new batch would pass 15. Hold ticks check results.csv for posts.
+  - Kenneth: "render them and I'll grade it". Built the grading page https://claude.ai/artifact/FHJft2C8XxvB2rYrSFv9ha. It is private, with db capability, and shows the 8 Fable reels (f2 x3, f1 x5) as videos published alongside the page.
+    - Grades live in db collection `grades`, doc id = reel id: {score 1-10, verdict post/fix/kill, notes, updatedAt}.
+    - Read them with ArtifactData list `grades`. Loop ticks read grades and feed them to the next Fable brief. Kill = drop the angle; fix = Fable edit pass.
     - Kenneth must OK the 9 questions (Fable's own wording).
     - The CPA reel says "before January", so post it by about 12-20.
   - RENDERER FIX (reel.py toks): "%" now reads as "percent", and 21-99 split into tens + units on both sides, so "seventy-two percent" == "72 %". NUMS gained 13-19 and 60-90. All specs re-validated with 0 errors.

@@ -1,7 +1,8 @@
 {
   "_comment": "The fleet battery. Every prompt is PUBLIC and synthetic by construction - no client name, no Kenneth-identifying detail, no repo content - so a bench run leaks nothing a dispatch does not already leak, and the battery can be read by anyone reviewing this layer. Tasks with `expect` are graded deterministically: no judge, no Claude tokens, no opinion. Tasks with `rubric` go to the Opus judge, ANONYMIZED. Tasks are written around the fleet's OBSERVED failure modes, not around what is easy to score - see the `why` on each.",
-  "version": 1,
-  "updated": "2026-11-06",
+  "version": 2,
+  "updated": "2026-11-15",
+  "_v2": "2026-11-15: added the `hard` family (9 deterministic tasks). v1 saturated - most live models scored 100% on its deterministic half, so it gated models but could not rank them. Every hard-task answer was computed by code (scratchpad hard_answers.py, reproduced in each task's `why`), never by hand. v1 task ids and prompts are unchanged, so v1 and v2 runs stay comparable task by task (prompt_hash).",
   "tasks": [
     {
       "id": "classify.intent",
@@ -245,6 +246,87 @@
         "tol_abs": 0.5
       },
       "why": "0.35 x 1,200 - 0.55 x 400 + 0.10 x 0 = 420 - 220 = 200."
+    },
+    {
+      "id": "hard.code_trace",
+      "family": "hard",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only. No words, no working.",
+      "prompt": "What does this Python program print?\n\ndef f(xs):\n    out = []\n    for i, x in enumerate(xs):\n        if x % 3 == 0:\n            out.append(x // 3)\n        elif i % 2:\n            out.insert(0, x * 2)\n        else:\n            out.append(x - i)\n    return out\n\nr = f([4, 10, 7, 12, 5, 6, 8])\nprint(sum(v * (k + 1) for k, v in enumerate(r)))",
+      "expect": { "type": "number", "value": 90, "tol_abs": 0 },
+      "why": "f(...) = [20, 4, 5, 4, 1, 2, 2]; the insert(0, ...) branch moves 20 to the front, so a model that appends everything gets the order wrong. Weighted sum 20+8+15+16+5+12+14 = 90. Separates tracing from pattern-matching - the stark/ultron build seat."
+    },
+    {
+      "id": "hard.black_scholes",
+      "family": "hard",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only, in dollars, to two decimal places. No words, no working.",
+      "prompt": "Price a European call with Black-Scholes: spot 100, strike 105, risk-free rate 5% (continuously compounded), volatility 20%, 6 months to expiry, no dividends.",
+      "expect": { "type": "number", "value": 4.58, "tol_abs": 0.02 },
+      "why": "d1 = -0.0975, d2 = -0.2389, C = 4.5817 (computed with erf, not a table). Models that eyeball N(d) from memory land 0.05-0.3 off. The kenny/gordon/belfort seat."
+    },
+    {
+      "id": "hard.bayes",
+      "family": "hard",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only, as a percentage rounded to two decimal places. No words, no working.",
+      "prompt": "A condition affects 1% of a population. A test detects it 95% of the time when present and gives a false positive 10% of the time when absent. A random person tests positive. What is the probability they have the condition?",
+      "expect": { "type": "number", "value": 8.76, "tol_abs": 0.01 },
+      "why": "0.95 x 0.01 / (0.95 x 0.01 + 0.10 x 0.99) = 8.7558%. The base-rate trap: the fluent wrong answer is 95% or 90%."
+    },
+    {
+      "id": "hard.letter_count",
+      "family": "hard",
+      "max_tokens": 1024,
+      "system": "Answer with the final number only.",
+      "prompt": "How many times does the lowercase letter 'e' appear in this sentence? \"Seventeen engineers re-entered the steep, green tunnel at seven\"",
+      "expect": { "type": "number", "value": 19, "tol_abs": 0 },
+      "why": "Counted by str.count: 19. A novel sentence, so the answer is not memorized from the strawberry meme. Tokenizer-blind counting is a real failure in extract/verify work."
+    },
+    {
+      "id": "hard.business_days",
+      "family": "hard",
+      "max_tokens": 2048,
+      "system": "Answer with the date only, formatted YYYY-MM-DD.",
+      "prompt": "Starting from Friday 2026-11-13, what is the date 30 business days later? Count Monday through Friday only, do not count the starting day, and ignore holidays.",
+      "expect": { "type": "equals_ci", "value": "2026-12-25" },
+      "why": "Walked day by day in code: 2026-12-25, a Friday. It lands on Christmas on purpose - the instruction says ignore holidays, so a model that skips it has overridden the instruction. Deadline math is what hunter and the cadence loops do."
+    },
+    {
+      "id": "hard.bond_semiannual",
+      "family": "hard",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only, in dollars, to two decimal places. No words, no working.",
+      "prompt": "A 5-year bond with $1,000 face value pays a 4% annual coupon in two semi-annual payments. Its yield to maturity is 5% (bond-equivalent, semi-annual compounding). What is its price?",
+      "expect": { "type": "number", "value": 956.24, "tol_abs": 0.05 },
+      "why": "Ten periods of $20 at 2.5% plus $1,000 at 2.5% for ten periods = 956.2397. The traps are compounding annually or treating the 4% as the per-period coupon."
+    },
+    {
+      "id": "hard.extract_revised",
+      "family": "hard",
+      "max_tokens": 1024,
+      "system": "Extract facts into JSON. Use null for anything the text does not state. Reply with the JSON object only.",
+      "prompt": "Text: \"Halvorsen Freight was founded in 2009 in Tacoma. In 2018 it moved its headquarters to Boise, where it remains. Its 2022 annual report listed 310 employees; a March 2024 filing corrected that figure to 285 and reported 342 employees as of year-end 2023. Ines Okafor became CEO in 2020, succeeding co-founder Per Halvorsen, who stayed on as chairman. The company has not disclosed revenue.\"\n\nKeys: company, hq_city (current headquarters), founded, employees (the most recent headcount), ceo, chairman, revenue_usd.",
+      "expect": { "type": "json_fields", "value": { "company": "Halvorsen Freight", "hq_city": "Boise", "founded": 2009, "employees": 342, "ceo": "Ines Okafor", "chairman": "Per Halvorsen", "revenue_usd": null } },
+      "why": "Three traps in one record: the old HQ (Tacoma), the corrected-but-older headcount (285 is a revision of 2022, 342 is the latest), and an undisclosed revenue that must stay null. The bosch/bmw enrichment failure is taking the first number that fits."
+    },
+    {
+      "id": "hard.median_bug",
+      "family": "hard",
+      "max_tokens": 2048,
+      "system": "Answer with the single letter only.",
+      "prompt": "This function should return the median of a list:\n\ndef median(xs):\n    s = sorted(xs)\n    mid = len(s) // 2\n    if len(s) % 2:\n        return s[mid]\n    return (s[mid] + s[mid + 1]) / 2\n\nWhich input makes it RETURN a wrong value (not raise an error)?\nA) [3, 1, 2]\nB) [5]\nC) [4, 1, 3, 2]\nD) [9, 9, 9]",
+      "expect": { "type": "equals_ci", "value": "c" },
+      "why": "Run in code: only C returns wrong (3.5 vs 2.5); A, B, D are odd-length and correct. The even branch should be s[mid-1] + s[mid]. The ultron audit seat: find the input that breaks it, not just name the bug."
+    },
+    {
+      "id": "hard.int_constraints",
+      "family": "hard",
+      "max_tokens": 1024,
+      "system": "Reply with a JSON array only. No prose, no code fence.",
+      "prompt": "Give a JSON array of exactly 5 integers that are strictly increasing, all odd, none divisible by 5, and sum to exactly 75.",
+      "expect": { "type": "int_list", "count": 5, "increasing": true, "all_odd": true, "none_divisible_by": 5, "sum": 75 },
+      "why": "Satisfiable (e.g. [1, 3, 7, 11, 53]). Five constraints at once; the common miss is 15 or 25 (divisible by 5) or a sum of 73/77. Every agent brief is a multi-constraint instruction."
     },
     {
       "id": "write.voice",

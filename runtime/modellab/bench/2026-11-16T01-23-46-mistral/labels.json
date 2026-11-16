@@ -1,0 +1,6 @@
+{
+  "mistral:codestral-latest": "A",
+  "mistral:ministral-14b-latest": "B",
+  "mistral:ministral-8b-latest": "C",
+  "mistral:ministral-3b-latest": "D"
+}

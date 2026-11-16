@@ -141,6 +141,26 @@ This is the first batch written under the Fable 5.2 rule. The thinking is in `ru
 - **Review page:** `renders/review-f1.html`.
 - **Owner check before posting:** reel 4's three questions are Fable's wording. Kenneth confirms he owns them.
 
+## Batch f2 (2026-11-15, rendered, not posted): "First questions", aimed at the lead-list niches
+
+Kenneth: "create reels for Auctus on /loop".
+
+Fable 5.2 wrote these, and Fable 5.2 ran the edit pass. The edit pass moved the finger off the spoken text and re-voiced one slow scene. Notes and the edit log are in `runs/2026-11-15-f2/notes.md`.
+
+| # | Reel | Length | Who it's for |
+|---|---|---|---|
+| 1 | `f2-ria-new-client` | 22.2 s | RIA COO or ops lead (onboarding; 72%, F2 Strategy via InvestmentNews) |
+| 2 | `f2-ae-proposal-pile` | 26.1 s | A/E principal (proposals; win rates near 50%, Unanet) |
+| 3 | `f2-cpa-before-january` | 25.2 s | CPA managing partner (about 80% say AI replaced under 15% of tasks, Oliver Wyman) |
+
+Before posting:
+- Kenneth OKs the 9 questions; they are Fable's wording, not a study.
+- Post #3 by about 12-20, because it says "before January".
+
+## Loop backlog gate
+
+The /loop makes no new batch if that batch would push the rendered-but-unposted backlog (u1, f1, f2 and later) past 15. That backlog is 14 as of 11-15.
+
 ## Not built yet (honest list)
 
 - **The Instagram connector token.** Until it's set, results come in by hand through `results.csv`.

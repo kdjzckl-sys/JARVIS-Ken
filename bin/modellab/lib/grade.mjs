@@ -103,6 +103,24 @@ function grade(task, text) {
     return { pass: misses.length === 0, detail: misses.slice(0, 3).join('; ') || 'shape matched' };
   }
 
+  if (e.type === 'int_list') {
+    // Multi-constraint instruction following (battery v2, hard.int_constraints). Every constraint is
+    // checked, and prose around the array fails, same rule as json_shape.
+    const arr = firstJson(raw);
+    if (!Array.isArray(arr)) return { pass: false, detail: 'output is not a JSON array' };
+    const misses = [];
+    if (e.count != null && arr.length !== e.count) misses.push(`wanted ${e.count} items, got ${arr.length}`);
+    if (!arr.every((v) => Number.isInteger(v))) misses.push('not all integers');
+    else {
+      if (e.increasing && !arr.every((v, i) => i === 0 || v > arr[i - 1])) misses.push('not strictly increasing');
+      if (e.all_odd && !arr.every((v) => Math.abs(v % 2) === 1)) misses.push('not all odd');
+      if (e.none_divisible_by && arr.some((v) => v % e.none_divisible_by === 0)) misses.push(`contains a multiple of ${e.none_divisible_by}`);
+      if (e.sum != null) { const s = arr.reduce((a, b) => a + b, 0); if (s !== e.sum) misses.push(`sum ${s}, wanted ${e.sum}`); }
+    }
+    if (!stripFence(raw).startsWith('[')) misses.push('output does not start with the array (prose or fence around it)');
+    return { pass: misses.length === 0, detail: misses.slice(0, 3).join('; ') || `${JSON.stringify(arr)} meets every constraint` };
+  }
+
   if (e.type === 'lines') {
     const lines = stripFence(raw).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     const misses = [];
