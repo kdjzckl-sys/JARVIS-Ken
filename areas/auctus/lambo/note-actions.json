@@ -1,0 +1,371 @@
+{
+ "version": 1,
+ "updated": "2026-11-16T22:20:04.251Z",
+ "applied": {
+  "renaissance-real-estate-of-hoboken-inc:8a2acfef": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "renaissance-real-estate-of-hoboken-inc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail,",
+   "did": []
+  },
+  "the-chen-agency-port-imperial-real-estate-studio:9a41de11": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "the-chen-agency-port-imperial-real-estate-studio",
+   "noteDate": "2026-11-16",
+   "text": "11/16: draft an email to him, but remind me to call back tmr",
+   "did": [
+    "callback 2026-11-17"
+   ]
+  },
+  "corner-property-management:e8a8f956": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "corner-property-management",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail, email draft him",
+   "did": []
+  },
+  "fortune-title-agency:1436cc05": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "fortune-title-agency",
+   "noteDate": "2026-11-12",
+   "text": "11/12: Left voicemail, follow-up tomorrow or email her",
+   "did": [
+    "callback 2026-11-16 (asked for 2026-11-13, now due)",
+    "email draft requested"
+   ]
+  },
+  "kislak-company:e8561a24": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "kislak-company",
+   "noteDate": "2026-11-12",
+   "text": "11/12: Dialed, left voicemail.",
+   "did": []
+  },
+  "jill-guzman-realty-inc:07486b9b": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "jill-guzman-realty-inc",
+   "noteDate": "2026-11-14",
+   "text": "11/14: Not interested",
+   "did": [
+    "moved to Lost (note: \"11/14: Not interested\")"
+   ]
+  },
+  "alliance-community-healthcare:73b4219a": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "alliance-community-healthcare",
+   "noteDate": "2026-11-13",
+   "text": "11/13: Left voicemail",
+   "did": []
+  },
+  "team-francesco-christies-ire-group-hoboken:4aa7418f": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "team-francesco-christies-ire-group-hoboken",
+   "noteDate": "2026-11-16",
+   "text": "11/16: Not interested, was in a conference call.  try again",
+   "did": [
+    "callback 2026-11-17"
+   ]
+  },
+  "ascendia-pharmaceutical-solutions-ascendia-pharmaceuticals-i:46a0d519": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "ascendia-pharmaceutical-solutions-ascendia-pharmaceuticals-i",
+   "noteDate": "2026-11-16",
+   "text": "11/16: no voicemail setupe",
+   "did": []
+  },
+  "north-star-title-agency-llc:5617abb6": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "north-star-title-agency-llc",
+   "noteDate": "2026-11-13",
+   "text": "11/13:left voicemail",
+   "did": []
+  },
+  "cb-title-group-llc:dd80daef": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "cb-title-group-llc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: he wants to be taken out of the system",
+   "did": []
+  },
+  "turnspire-capital-partners-llc:37cb6199": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "turnspire-capital-partners-llc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail",
+   "did": []
+  },
+  "windrose-health-investors-llc:e0aa3832": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "windrose-health-investors-llc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: Email him lastname@windrose.com",
+   "did": [
+    "email draft requested"
+   ]
+  },
+  "librett-real-estate-group:ec25510c": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "librett-real-estate-group",
+   "noteDate": "2026-11-10",
+   "text": "11/10: He's in a meeting; steve@librett.com email him, draft it in my outlook @shu.edu",
+   "did": [
+    "email draft requested"
+   ]
+  },
+  "eclipse-specialty-emergency-pet-care-evms-holdco-llc:35b61970": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "eclipse-specialty-emergency-pet-care-evms-holdco-llc",
+   "noteDate": "2026-11-12",
+   "text": "11/12: gk, not the greatest cold call",
+   "did": []
+  },
+  "oishii-farm-corporation:e6f74df5": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "oishii-farm-corporation",
+   "noteDate": "2026-11-12",
+   "text": "11/12: left voicemail",
+   "did": []
+  },
+  "easy-aerial-inc:37cb6199": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "easy-aerial-inc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: Left voicemail",
+   "did": []
+  },
+  "bathhouse:73b4219a": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "bathhouse",
+   "noteDate": "2026-11-13",
+   "text": "11/13: left voicemail",
+   "did": []
+  },
+  "peachy-corp:4caf9870": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "peachy-corp",
+   "noteDate": "2026-11-16",
+   "text": "11/16: Passing number along",
+   "did": []
+  },
+  "poly-craft-industries:37cb6199": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "poly-craft-industries",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail",
+   "did": []
+  },
+  "faux-slight-ache-llc:37cb6199": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "faux-slight-ache-llc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail",
+   "did": []
+  },
+  "le-botaniste-corp:a7312863": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "le-botaniste-corp",
+   "noteDate": "2026-11-13",
+   "text": "11/13: Mailbox full",
+   "did": []
+  },
+  "camassa-agency-inc:37cb6199": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "camassa-agency-inc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail",
+   "did": []
+  },
+  "jamie-pavlis-real-estate-inc:64834baa": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "jamie-pavlis-real-estate-inc",
+   "noteDate": "2026-11-12",
+   "text": "11/12: Not interested, looking to retire, possible of something in next year or 2",
+   "did": [
+    "moved to Lost (note: \"11/12: Not interested, looking to retire, possible of something in next year or 2\"), revisit 2027-11-12"
+   ]
+  },
+  "alloy-silverstein:58c63bcd": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "alloy-silverstein",
+   "noteDate": "2026-11-16",
+   "text": "11/16: Busy in a meeting, left voicemail",
+   "did": []
+  },
+  "smolin-lupin-co-llc:37cb6199": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "smolin-lupin-co-llc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail",
+   "did": []
+  },
+  "flaherty-salmin-cpas:37cb6199": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "flaherty-salmin-cpas",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail",
+   "did": []
+  },
+  "soundcore-capital-partners:074ae8fb": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "soundcore-capital-partners",
+   "noteDate": "2026-11-16",
+   "text": "11/16: Not a conversation in interested having",
+   "did": []
+  },
+  "dinosaur-financial-group-llc:6d4b08e7": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "dinosaur-financial-group-llc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: Line got cut and there is no directory for Glenn",
+   "did": []
+  },
+  "the-gms-group-llc:fb91f006": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "the-gms-group-llc",
+   "noteDate": "2026-11-16",
+   "text": "11/16: passing message to him",
+   "did": []
+  },
+  "gennx360-capital-partners:153e41c6": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "gennx360-capital-partners",
+   "noteDate": "2026-11-12",
+   "text": "11/12: Keeps hanging up, try tomorrow",
+   "did": [
+    "callback 2026-11-16 (asked for 2026-11-13, now due)"
+   ]
+  },
+  "behrman-capital:ba718b46": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "behrman-capital",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail; busy at the current moment",
+   "did": []
+  },
+  "one-rock-capital-partners:587d8e02": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "one-rock-capital-partners",
+   "noteDate": "2026-11-16",
+   "text": "11/16: Passing it up",
+   "did": []
+  },
+  "silvera-realty-co:ea96ed47": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "silvera-realty-co",
+   "noteDate": "2026-11-12",
+   "text": "11/12: Left voicemail, double dialed",
+   "did": []
+  },
+  "partners-realty-group:37cb6199": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "partners-realty-group",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail",
+   "did": []
+  },
+  "bogota-savings-bank-bogota-financial-corp:55617044": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "bogota-savings-bank-bogota-financial-corp",
+   "noteDate": "2026-11-16",
+   "text": "11/16: in a meeting",
+   "did": []
+  },
+  "onepoint-bfg-wealth-partners-fka-bleakley-financial-group:7be57b1f": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "onepoint-bfg-wealth-partners-fka-bleakley-financial-group",
+   "noteDate": "2026-11-16",
+   "text": "11/16: passing number to him when he has a break",
+   "did": []
+  },
+  "fleetwood-realty:4e45764a": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "fleetwood-realty",
+   "noteDate": "2026-11-13",
+   "text": "11/13: not interested",
+   "did": [
+    "moved to Lost (note: \"11/13: not interested\")"
+   ]
+  },
+  "madison-river-capital:3f3d8844": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "madison-river-capital",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail  dialed twice",
+   "did": []
+  },
+  "aec-advisors:37cb6199": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "aec-advisors",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail",
+   "did": []
+  },
+  "berkshire-global-advisors:55617044": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "berkshire-global-advisors",
+   "noteDate": "2026-11-16",
+   "text": "11/16: in a meeting",
+   "did": []
+  },
+  "gladiator-services-llc-fka-jd-hodges-plumbing-mechanical:73b4219a": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "gladiator-services-llc-fka-jd-hodges-plumbing-mechanical",
+   "noteDate": "2026-11-13",
+   "text": "11/13: left voicemail",
+   "did": []
+  },
+  "force-plumbing-heating-llc:0207eb3e": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "force-plumbing-heating-llc",
+   "noteDate": "2026-11-13",
+   "text": "11/13: left info, will call back",
+   "did": []
+  },
+  "einhorn-barbarito-frost-botwinick-nunn-musmanno-pc:73b4219a": {
+   "at": "2026-11-16T22:20:04.251Z",
+   "id": "einhorn-barbarito-frost-botwinick-nunn-musmanno-pc",
+   "noteDate": "2026-11-13",
+   "text": "11/13: left voicemail",
+   "did": []
+  }
+ },
+ "callbacks": {
+  "the-chen-agency-port-imperial-real-estate-studio": {
+   "date": "2026-11-17",
+   "asked": "2026-11-17",
+   "time": null,
+   "window": null,
+   "overdue": false,
+   "from": "11/16: draft an email to him, but remind me to call back tmr",
+   "set": "2026-11-16T22:20:04.251Z"
+  },
+  "fortune-title-agency": {
+   "date": "2026-11-16",
+   "asked": "2026-11-13",
+   "time": null,
+   "window": null,
+   "overdue": true,
+   "from": "11/12: Left voicemail, follow-up tomorrow or email her",
+   "set": "2026-11-16T22:20:04.251Z"
+  },
+  "team-francesco-christies-ire-group-hoboken": {
+   "date": "2026-11-17",
+   "asked": "2026-11-17",
+   "time": null,
+   "window": null,
+   "overdue": false,
+   "from": "11/16: Not interested, was in a conference call.  try again",
+   "set": "2026-11-16T22:20:04.251Z"
+  },
+  "gennx360-capital-partners": {
+   "date": "2026-11-16",
+   "asked": "2026-11-13",
+   "time": null,
+   "window": null,
+   "overdue": true,
+   "from": "11/12: Keeps hanging up, try tomorrow",
+   "set": "2026-11-16T22:20:04.251Z"
+  }
+ }
+}

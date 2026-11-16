@@ -486,3 +486,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-16 16:10] kenny ran — areas\personal\kenny\podcast-brief.md (turns=17, cost=$1.1888)
 - [2026-11-16 16:22] is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story.
 [2026-11-16 16:44] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-16-markets-close.md (turns=11, cost=$1.1574)
+
+- 2026-11-16 auctus-call-prep: 9 note instruction(s) applied, 2 callback(s) due. DM-first sheet: os/auctus/dial/sheets/2026-11-16.md. Live: /dial -> DM-first.
+
