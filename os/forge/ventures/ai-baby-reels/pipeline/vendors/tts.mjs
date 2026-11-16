@@ -281,6 +281,7 @@ function runKokoro(req, timeoutMs = 180000) {
       if (j?.ok) resolve(j);
       else reject(new Error(`kokoro: ${j?.error || err.trim().split(/\r?\n/).pop() || "no reply"}`.slice(0, 300)));
     });
+    p.stdin.on("error", () => {}); // worker died before reading stdin: the close handler reports why
     p.stdin.end(Buffer.from(JSON.stringify(req), "utf8"));
   });
 }

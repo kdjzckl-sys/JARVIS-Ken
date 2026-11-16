@@ -48,16 +48,20 @@ py -3 -I os/forge/ventures/ai-baby-reels/pipeline/vendors/kokoro/install.py --ch
 
 ## Offline at synthesis time
 
-Python-level egress is denied by a PEP 578 audit hook, installed before anything third-party is imported:
-- **What it blocks:** socket connect, bind, sendto and sendmsg, DNS lookups, and ctypes loading a network DLL.
-- **Why a hook:** it fires inside the C `_socket` module too, and it can't be removed.
+A PEP 578 audit hook is installed before anything third-party is imported.
+- **What it refuses:** socket connect, bind, sendto and sendmsg, and DNS lookups.
+- **Where it fires:** at both the Python and the C `_socket` level. That is the path urllib, http.client, asyncio and pip-installable HTTP clients all take.
 - **Self-test:** `synth.py --selftest-offline`, with localhost probes only.
 
-Native code is not covered. ultron verified on 2026-11-15 that no DLL or PYD in the pinned closure imports a network library.
+**What it isn't.** It is a tripwire for accidental egress, not a sandbox. Code written to evade it can get past it in two ways:
+- through ctypes (`LoadLibraryW` plus `handle=`);
+- through the stdlib `_overlapped` module, which raises no audit events.
+
+Native code isn't covered either. ultron verified on 2026-11-15 that no DLL or PYD in the pinned closure imports a network library.
 
 Three more controls:
 - onnxruntime's Windows telemetry is switched off.
-- `out` must be a local path. A UNC path is refused, so no SMB.
+- `out` must be on a drive-letter path. UNC is refused in any slash spelling, so no SMB.
 - The worker is spawned with a scrubbed environment: no API keys, and a PATH of System32 only.
 
 **Text limits.** Text is decoded as UTF-8 (`-X utf8` plus an explicit decode, because `-I` ignores `PYTHON*` variables). It is then held to an en-us allowlist before it reaches espeak-ng, which is a C parser:

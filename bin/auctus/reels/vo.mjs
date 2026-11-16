@@ -29,22 +29,34 @@ fs.mkdirSync(outDir, { recursive: true });
 const manPath = path.join(outDir, "vo.json");
 const man = fs.existsSync(manPath) ? JSON.parse(fs.readFileSync(manPath, "utf8")) : {};
 const voice = spec.voice || "host";
+// Engine: unset = the vendor's default (Gemini). "kokoro" = the open-source on-box voice (ANVIL, ultron-gated 11-15).
+// The engine is part of the cache key, so a reel switched engines re-voices every scene and never mixes voices.
+// The key for the default engine keeps its old shape, so existing Gemini caches stay valid.
+const engine = spec.voice_engine || null;
 const save = () => fs.writeFileSync(manPath, JSON.stringify(man, null, 2));
 
 let synth = null;
 let failed = 0;
+if (engine === "kokoro") {
+  const { kokoroReady } = await import(pathToFileURL(VENDOR).href);
+  if (!kokoroReady()) {
+    console.log("vo: voice_engine \"kokoro\" is not installed yet (ANVIL: install held; C: needs 1.6 GB free). Nothing voiced.");
+    process.exit(1);
+  }
+}
 for (let i = 0; i < spec.scenes.length; i++) {
   const n = i + 1;
   const sc = spec.scenes[i];
   const key = `s${n}`;
   const outPath = path.join(outDir, `${key}.mp3`);
-  const hash = crypto.createHash("sha1").update(`${voice}|${sc.vo}`).digest("hex").slice(0, 12);
+  const hash = crypto.createHash("sha1").update(engine ? `${engine}|${voice}|${sc.vo}` : `${voice}|${sc.vo}`).digest("hex").slice(0, 12);
   const forced = redo.includes(n);
   if (!forced && fs.existsSync(outPath) && man[key]?.hash === hash) {
     console.log(`${key} cached`);
     continue;
   }
-  if (!forced && sc.vo_file && fs.existsSync(resolve(sc.vo_file))) {
+  // vo_file takes are Gemini clips: reuse them only on the default engine, or the reel mixes voices.
+  if (!forced && !engine && sc.vo_file && fs.existsSync(resolve(sc.vo_file))) {
     fs.copyFileSync(resolve(sc.vo_file), outPath);
     man[key] = { hash, source: "vo_file", file: sc.vo_file };
     console.log(`${key} reused ${sc.vo_file}`);
@@ -53,7 +65,9 @@ for (let i = 0; i < spec.scenes.length; i++) {
   }
   if (!synth) ({ synth } = await import(pathToFileURL(VENDOR).href));
   try {
-    const r = await synth({ speaker: voice, text: sc.vo, outPath, settings: { talk: voice } });
+    const settings = { talk: voice };
+    if (engine === "kokoro" && spec.kokoro_voice) settings.kokoro_voice = spec.kokoro_voice;
+    const r = await synth({ speaker: voice, text: sc.vo, outPath, settings, ...(engine ? { engine } : {}) });
     man[key] = {
       hash, source: "tts", provider: r.provider, model: r.model, voice_id: r.voice_id,
       usd: r.usd ?? 0, duration_s: r.duration_s, at: new Date().toISOString(),

@@ -15,11 +15,14 @@ reply (stdout, one ASCII JSON line):
     ... synth.py --voices             lists the voice ids in the pinned voices file
 
 Guarantees (ultron gate os/forge/audits/2026-11-15-kokoro-tts-gate.md, P2-1 / P2-2 / P3-1 / P3-2):
-  * Network: Python-level egress is denied by a PEP 578 audit hook installed before any third-party
-    import (socket connect/bind/sendto/sendmsg/DNS, and ctypes loading a network DLL). An audit hook
-    fires inside the C socket module too and cannot be removed. Native code is NOT covered; ultron
+  * Network: a PEP 578 audit hook, installed before any third-party import, refuses socket
+    connect/bind/sendto/sendmsg and DNS at both the Python and C `_socket` level, which is the path
+    urllib, http.client, asyncio and pip-installable HTTP clients take. It is a tripwire for accidental
+    egress, not a sandbox: code written to evade it can do so through ctypes (LoadLibraryW + handle=)
+    or the stdlib `_overlapped` module, which raises no audit events, and so can native code. ultron
     verified 2026-11-15 that no DLL or PYD in the pinned closure imports a network library.
-    onnxruntime's Windows telemetry is switched off. Output must be a local path (no UNC -> no SMB).
+    onnxruntime's Windows telemetry is switched off. Output must be on a drive-letter path (no UNC, in
+    any slash spelling -> no SMB).
   * Text: decoded as UTF-8 and limited to an en-us allowlist (no [[ ]] phoneme input, no SSML '<',
     no control or foreign-script characters) before it reaches espeak-ng, a C parser.
   * Weights: the model and voices files must match the sha256 pins in weights.json (repo = source of
@@ -168,7 +171,9 @@ def write_wav(path: Path, audio, rate: int) -> None:
 
 
 def check_text(text: str) -> str:
-    text = text.strip()
+    # Normalize whitespace a script can legitimately carry (CRLF, tab, NBSP, narrow NBSP) before the allowlist.
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = text.replace("\t", " ").replace(" ", " ").replace(" ", " ").strip()
     if not text:
         raise ValueError("empty text")
     if len(text) > MAX_CHARS:
@@ -184,6 +189,8 @@ def check_out(raw: str) -> Path:
     if s.startswith(("\\\\", "//")):
         raise ValueError("out must be a local path (UNC refused)")
     out = Path(s)
+    if os.name == "nt" and not re.fullmatch(r"[A-Za-z]:", out.drive):
+        raise ValueError(f"out must be on a local drive letter, got drive {out.drive!r} (UNC refused)")
     if not out.is_absolute() or out.suffix.lower() != ".wav":
         raise ValueError("out must be an absolute .wav path")
     return out
@@ -234,7 +241,13 @@ def selftest_offline() -> int:
         "ctypes ws2_32": lambda: ctypes.WinDLL("ws2_32") if os.name == "nt" else ctypes.CDLL("libws2_32"),
         "urllib": lambda: urllib.request.urlopen("http://127.0.0.1:9/", timeout=2),
     }
+    refusals = {"UNC out": lambda: check_out("\\\\127.0.0.1\\share\\x.wav"),
+                "UNC out, mixed slashes": lambda: check_out("\\/127.0.0.1/share/x.wav"),
+                "UNC out, mixed slashes 2": lambda: check_out("/\\127.0.0.1\\share\\x.wav"),
+                "phoneme input [[ ]]": lambda: check_text("say [[h@'loU]] now"),
+                "SSML <": lambda: check_text("<speak>hi</speak>")}
     held = 0
+    expected = len(probes) + len(refusals) + 1  # + the curly-quote/whitespace acceptance check
     for name, fn in probes.items():
         try:
             fn()
@@ -243,9 +256,7 @@ def selftest_offline() -> int:
             ok = "network is disabled" in str(e)
             held += ok
             print(f"{'held' if ok else 'LEAK?'} {name}: {str(e)[:120]}")
-    for name, fn in {"UNC out": lambda: check_out("\\\\127.0.0.1\\share\\x.wav"),
-                     "phoneme input [[ ]]": lambda: check_text("say [[h@'loU]] now"),
-                     "SSML <": lambda: check_text("<speak>hi</speak>")}.items():
+    for name, fn in refusals.items():
         try:
             fn()
             print(f"LEAK {name} accepted")
@@ -253,13 +264,13 @@ def selftest_offline() -> int:
             held += 1
             print(f"held {name}: {e}")
     try:
-        check_text("It’s easy — one formula… “watch”.")
+        assert check_text("It’s easy —\r\none\tformula … “watch”.") == "It’s easy —\none formula … “watch”."
         held += 1
-        print("held curly quotes / em dash accepted")
-    except ValueError as e:
-        print(f"FAIL curly quotes / em dash refused: {e}")
-    ok = held == len(probes) + 4
-    print("OK offline guard holds" if ok else f"FAIL offline guard ({held}/{len(probes) + 4})")
+        print("held curly quotes / em dash / CRLF / tab / NBSP accepted and normalized")
+    except (ValueError, AssertionError) as e:
+        print(f"FAIL curly quotes / whitespace: {e!r}")
+    ok = held == expected
+    print("OK offline guard holds" if ok else f"FAIL offline guard ({held}/{expected})")
     return 0 if ok else 1
 
 

@@ -471,3 +471,149 @@ The wheel set has no `.pth` files and no network-DLL imports. `espeak-ng.dll` is
 2. Gate TORQUE's diff when vo.mjs moves to `engine: "kokoro"`: the cache key, and where the script text comes from.
 
 kokoro-verdict: PASS WITH CONDITIONS
+
+## Re-gate (delta) 2026-11-15
+
+**Verdict: PASS. C2 and C3 are closed. C1 stays open.**
+
+- **The install is still blocked on C1 alone.** C: had 0.71 GB free at 20:40 EST. install.py's new preflight now enforces C1 mechanically, and it is stricter than C1: a fresh fp32 install needs 0.60 GB plus the 1.00 GB floor, so 1.60 GB.
+- **Nothing in the code blocks the first real caller** once the install has run and `smoke.mjs` passes.
+- **The delta added no P0, P1 or P2.** It has two new P3s (D1, D2) to ship this month. Both trace to wording or code I supplied in P2-1.
+
+Scope: a delta re-gate of `synth.py`, `tts.mjs` and `install.py`, dispatched by ANVIL. `README.md` and `smoke.mjs` were read for context. Read-only. Nothing installed, nothing downloaded, and every probe went to localhost only.
+
+### Bytes gated
+
+| file | baseline (first gate) | now | status |
+|---|---|---|---|
+| `vendors/kokoro/requirements.lock` | `5baae8b951b937a7333adfa3180957c56cf03bed193ff6a03f0a43513d6c1c4e` | same | **unchanged**, still cleared |
+| `vendors/kokoro/weights.json` | `49838ff329dbc9b80b1eab7e6ba1fd2eebba2018281a5f8a317bcef3c412fcbd` | same | **unchanged**, still cleared |
+| `vendors/kokoro/install.py` | `243bf673…8c950c` | `784a56bcd742287004ca2be5edd61b556261233c98fc66207c1deb5d4117f4d0` | changed, gated here |
+| `vendors/kokoro/synth.py` | `75d43cee…b723` | `60f860ea13cf25fe9d6d2ab90a866d73cf73c423959a828b9efac9fc42dc05f0` | changed, gated here |
+| `vendors/tts.mjs` | `6b820c2b…0614` | `75dddccb7626b2be7de52efac9e48520814d019ddb6a5f4afbf0b2171dae40ec` | changed, gated here |
+| `pipeline/voices.json`, `bin/auctus/reels/vo.mjs` | `8644c2ba…`, `050538df…` | same | unchanged |
+| `vendors/kokoro/README.md`, `smoke.mjs` (context) | `5f86db54…`, `e301158c…` | `e9f34b04…`, `01d77353…` | changed, read |
+
+Two notes on the bytes:
+- **They were stable throughout.** I hashed them at start and at close, and they matched.
+- **The auto-commit landed mid-audit.** The Stop hook committed them as `02ba3569` (20:33 EST). At audit start HEAD was still the first-gate bytes, so I read the delta against those bytes before the commit moved HEAD.
+
+The delta is exactly what ANVIL described, and nothing else.
+
+### ANVIL's evidence, re-run rather than trusted
+
+- **`--selftest-offline`:** 10/10, exit 0, on both py 3.14.3 and uv CPython 3.11.15 (the venv's base), run as `-I -B -X utf8`.
+- **The preflight:** `install.py`, with `JARVIS_KOKORO_HOME` pointed at a scratch dir and a bogus `--python` as a second stop, printed `FAIL disk: 0.71 GB free on C:\, need 0.60 GB + 1.00 GB floor`, exit 1. The scratch home was not created, and `%LOCALAPPDATA%\jarvis\kokoro` does not exist. The preflight runs before mkdir, `uv python find`, venv creation and any network call.
+- **The lock parser:** `--plan` parses the real lock to the same 13 pins. I loaded `lock_pins()` by path and pointed it at 7 crafted locks: `--extra-index-url`, an indented `--index-url`, `-f`, `-e`, `-r`, `--trusted-host`, and a `name @ URL` line. **All 7 were refused**, and a clean 6-pin lock was accepted.
+
+### What I added beyond ANVIL's probes
+
+- **Socket API: the hook holds everywhere** on both interpreters:
+  - `connect_ex`, a UDP `sendto` and `gethostbyname_ex`, all to localhost;
+  - `gethostbyaddr("127.0.0.1")`;
+  - `socket.socketpair()`;
+  - `asyncio.new_event_loop()`. It dies on `socket.bind` in the self-pipe, so nothing asyncio-based can even build a loop in this process.
+- **Two stdlib paths walk around it** (D2, below):
+  - the `_overlapped` C module raises no audit events;
+  - ctypes obtained `ws2_32.connect` via `kernel32.LoadLibraryW` + `WinDLL(handle=)`, with no `ctypes.dlopen` event.
+- **End to end through the real `main()`.** I piped raw UTF-8 requests in, spawned with tts.mjs's argv:
+  - `It’s … — “watch”` passed `check_text` and reached `load()`, both with and without `-X utf8`. Mojibake would carry `€`, which the allowlist refuses, so this proves the decode.
+  - `[[ ]]` was refused.
+  - Invalid UTF-8 failed closed (`UnicodeDecodeError`).
+- **Allowlist edges.** Refused: `\ [ ] { } < > | ^ _ ~`, the backtick, CR, tab, NBSP, a combining accent, U+2028, NUL, U+202E and the BOM. Allowed: `’ — … “ é × ÷`.
+- **The ride-alongs are confirmed by reading:**
+  - `rt.disable_telemetry_events()` runs before `InferenceSession`;
+  - `threads` is clamped to 0..`cpu_count`;
+  - `PHONEMIZER_ESPEAK_LIBRARY` and `PHONEMIZER_ESPEAK_PATH` are popped before any third-party import;
+  - the PYTHON* variables are gone from tts.mjs, and its stdin is written as a UTF-8 Buffer.
+
+### Conditions
+
+| # | Status | Evidence |
+|---|---|---|
+| C1 | **OPEN** | C: has 0.71 GB free (676 MiB). It closes when `py -3 -I install.py` prints `disk … OK`: the preflight needs 1.60 GB for a fresh fp32 install and refuses before touching anything. |
+| C2 | **CLOSED** 2026-11-15 | The hook is in, and the self-test's localhost probes hold 10/10. The docstring and README are reworded. UNC is refused for every path tts.mjs can produce: Node's `path.resolve` canonicalizes mixed slashes to `\\host\…`, and make.mjs builds `outPath` from the run dir. D1 and D2 are P3 tightenings, not reopeners. |
+| C3 | **CLOSED** 2026-11-15 | The UTF-8 decode lands before the allowlist, and both are verified end to end. smoke.mjs now carries `’` and `—`, plus a `[[ ]]` refusal check. |
+| ride-along | P3-1 done, P3-4 done, env pop done, P1-1 preflight done | **Still pending:** P3-3 (`peak_mb` from the first smoke run sets `min_free_ram_gb`). P3-5 stays standing protocol. |
+
+### New findings
+
+#### [P3-D1] `check_out` refuses UNC by string prefix, and two spellings parse as UNC anyway
+- **Where:** `synth.py` `check_out()`. This is the prefix check I gave in P2-1.
+- **What:** `\/127.0.0.1/share/x.wav` and `/\127.0.0.1\share\x.wav` pass the check. pathlib parses both with drive `\\127.0.0.1\share`, both are absolute, and both carry the `.wav` suffix. I confirmed it on both interpreters, and in the real entrypoint, where both reached `load()`. `\\?\UNC\…`, `//…` and `\??\…` are refused.
+- **Why it's only P3:** it can't be reached through tts.mjs, the only spawner, because `path.resolve` rewrites both spellings to `\\host\share\…`, and that form is refused. It matters only to a direct spawner with a crafted `out`. Even so, the worker is the trust boundary, and its validation shouldn't depend on the caller canonicalizing the path.
+- **Fix:** validate the parsed drive, not the string. This refuses every UNC, `\\?\` and `\\.\` form:
+  ```python
+  def check_out(raw: str) -> Path:
+      out = Path(str(raw or ""))
+      if os.name == "nt" and not re.fullmatch(r"[A-Za-z]:", out.drive):
+          raise ValueError("out must be on a local drive letter (UNC and device paths refused)")
+      if not out.is_absolute() or out.suffix.lower() != ".wav":
+          raise ValueError("out must be an absolute .wav path")
+      return out
+  ```
+  Add `"UNC out, mixed slashes": lambda: check_out("\\/127.0.0.1/share/x.wav")` to the self-test's refusal dict, and change the expected total to `len(probes) + len(refusals) + 1`, so it is no longer a hard-coded `+ 4`.
+- **Effort:** XS.
+
+#### [P3-D2] The audit hook is a tripwire for the socket API, not a Python-level sandbox, and the docs say otherwise
+- **Where:** the `synth.py` docstring ("Python-level egress is denied…", "ctypes loading a network DLL") and the README section "Offline at synthesis time". This is the wording I supplied in P2-1.
+- **What I demonstrated**, on both interpreters, against 127.0.0.1:9:
+  - **`_overlapped`.** The stdlib module asyncio uses on Windows raises no audit events. `_overlapped.WSAConnect` made a real connect syscall (WinError 10061). `BindLocal`, `ConnectEx` and a UDP `WSASendTo` all issued.
+  - **ctypes.** `kernel32.LoadLibraryW("ws2_32.dll")` followed by `ctypes.WinDLL("ws2_32", handle=h)` produced a callable `connect` pointer, and no `ctypes.dlopen` event fired.
+- **Why it's only P3:**
+  - **What it does block:** everything that reaches the network through the `socket` API, which is the path of every accidental-egress source: urllib, http.client, asyncio (which can't even build a loop here), requests-style clients and telemetry SDKs.
+  - **What gets past it:** only code written to evade it. That class is equivalent to native code, which the docs already exclude.
+  - **The pinned closure:** it has no network code on the runtime path (first gate).
+
+  So the control does its job. The claim overstates it, and the next person to bump the lock will read the claim.
+- **Fix:** reword, in the synth.py docstring and the same text in the README:
+  > Network: a PEP 578 audit hook, installed before any third-party import, refuses socket connect/bind/sendto/sendmsg and DNS at both the Python and C `_socket` level, which is the path urllib, http.client, asyncio and pip-installable HTTP clients take. It is a tripwire for accidental egress, not a sandbox. Code written to evade it can do so through ctypes (`LoadLibraryW` + `handle=`) or the stdlib `_overlapped` module, which raises no audit events, and so can native code. ultron verified on 2026-11-15 that no DLL or PYD in the pinned closure imports a network library.
+
+  **Do not "close" this by blocking the `_overlapped` import.** asyncio imports it eagerly on Windows, and kokoro-onnx very likely imports asyncio at module top for `create_stream`. I recalled that from its source; I did not verify it against the pinned wheel. Blocking the import would break synthesis.
+- **Effort:** XS.
+
+### Not security, worth fixing
+
+- **Script whitespace fails closed.** CR, tab and NBSP are refused, so a CRLF or NBSP in a Fable script fails the reel instead of voicing it. Normalize before `check_text`, since all of them map to allowed whitespace: `\r\n`/`\r` to `\n`, and `\t`, U+00A0 and U+202F to a space.
+- **The preflight can undercount.** It counts a present but wrong-size model file as nothing to fetch, and an existing venv as no pip work. The 1 GB floor absorbs both: the worst case is about 0.33 GB plus 0.15 GB.
+- **Carried from the first gate and still open:**
+  - `runKokoro` has no `p.stdin.on("error")`;
+  - the vo.mjs cache key doesn't include engine or provider (TORQUE);
+  - the base interpreter is uv's minor-version link.
+
+### Not checked
+
+- **The full synthesis path under the hook.** It needs the install: onnxruntime, kokoro-onnx and phonemizer importing and running with `socket.bind` and network-DLL loads refused. The first smoke run is that test.
+- **ORT's first event.** I didn't check whether ORT emits a process-info event when it creates its environment, before `disable_telemetry_events()` takes effect. That needs an ETW trace on the installed venv.
+- **Direct `_overlapped` use in the 13 wheels.** The first gate's wheel dir is gone, and re-fetching 37 MB was skipped under the disk rule. Any asyncio-based use dies at loop construction (verified).
+- **The `threads` clamp at runtime.** It runs only after weight verification, so I checked it by reading.
+
+### Ledger and Vision
+
+- **For BALLAST** (per `os/forge/routed/2026-11-15-ballast-kokoro-security-ledger.md`): mark the P2-1 and P2-2 open-risk rows **closed 2026-11-15**. P1-1 stays open.
+- **No new ledger rows.** Both new findings are P3.
+- **No new Vision topics.** D1 and D2 are slips in my own recommended text, and the existing in-process-network-denial topic already covers D2's lesson.
+
+kokoro-delta-verdict: PASS. C2 CLOSED, C3 CLOSED, C1 OPEN (C: 0.71 GB, enforced by install.py's preflight); 0 P0 / 0 P1 / 0 P2 / 2 P3 new (D1, D2).
+
+## ANVIL post-gate changes (2026-11-15, after the delta verdict)
+
+ANVIL made these edits after the delta verdict. They only tighten behaviour or fix wording. `requirements.lock` and `weights.json` are untouched (`5baae8b9…` / `49838ff3…`).
+
+- **P3-D1.** `check_out` now refuses anything that isn't a drive letter (`re.fullmatch(r"[A-Za-z]:", out.drive)` on nt). Both mixed-slash spellings are self-test probes.
+- **P3-D2.** The docstring and README use ultron's tripwire wording verbatim in substance, covering both the `_overlapped` route and the ctypes `handle=` route.
+- **Whitespace (from "Not security, worth fixing").** `check_text` now converts CRLF and CR to LF, and tab, U+00A0 and U+202F to a space, before the allowlist. The self-test asserts this.
+- **Self-test total.** The expected total is computed as `len(probes) + len(refusals) + 1`.
+- **`runKokoro`.** It now has `p.stdin.on("error")`.
+
+Self-test: 12/12, exit 0, on py 3.14 and on uv CPython 3.11.15.
+
+| File | sha256 now | was (at the delta gate) |
+|---|---|---|
+| `synth.py` | `568872ffa4927092d7858e292e894dff36936618faac5c63b117067e24366fd3` | `60f860ea…` |
+| `tts.mjs` | `4da37aea738440107c3dc6bdf4831c25901a0332bafc09809f0cddbc50ee751d` | `75dddccb…` |
+| `install.py` | unchanged, `784a56bc…` | |
+
+**Still open, on purpose:** the vo.mjs cache key. It belongs to TORQUE and has been told. The uv minor-version link for the base interpreter is still open too.
+
+**ultron:** confirm these two hashes at the post-install P3-3 check.
