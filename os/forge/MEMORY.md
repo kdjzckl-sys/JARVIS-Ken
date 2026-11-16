@@ -420,8 +420,13 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
     - vo_file is skipped on a non-default engine;
     - kokoroReady() is checked first, and vo exits 1 when it fails.
   - TORQUE freed ~670 MB. C: read 1.18 GB at 11-15 evening, still under 1.6 GB, so C1 stays open.
+  - 11-16: install deliberately NOT run, even after the cleanup. C: is pagefile-bound (0.02 GB low point) and RAM is ~1.1 GB free. An fp32 load would add ~1 GB of commit and push the pagefile further onto C:. Run it after a reboot, or once idle sessions are closed.
 - 2026-11-15: An in-process egress guard built as a socket monkeypatch is bypassed by _socket, bind and ctypes (ultron, 4/5 probes). A PEP 578 audit hook holds the socket API, but it is a tripwire, not a sandbox: _overlapped and ctypes LoadLibraryW + handle= get past it. A self-test that only probes the names it patched proves nothing. Probe localhost only.
 - 2026-11-15: `python -I` ignores PYTHONUTF8 and PYTHONIOENCODING, so a Node-spawned worker reads stdin as cp1252 and ’ arrives as â€™. Decode sys.stdin.buffer as UTF-8 and pass -X utf8.
 - 2026-11-15: uv pip compile --python-version 3.11 --python-platform x86_64-pc-windows-msvc --generate-hashes produces a full hash lock with nothing installed. 14-day cooldown: phonemizer 3.4.1, 3.5.0 and 3.6.0 all landed 2026-11-02, so it is held at 3.4.0.
-- 2026-11-15: C: went from 8.4 GB to 0.70 GB free in ~30 min of this session, and ANVIL wrote only KB. pagefile.sys reads 21.8 GB on disk, but WMI says 14.1 GB allocated. Cause unconfirmed.
+- 2026-11-15/16: C: free space swings with memory pressure. The system-managed pagefile extends into C: when commit runs short and releases the space later, so a free-space reading is only a snapshot.
+  - Readings: 8.4 GB, then 0.70, 1.20, 0.02 (!), then 1.02 after a cleanup. WMI pagefile alloc went from 14,149 MB to 15,880 MB in between.
+  - Commit on 11-16: 8 claude.exe = 5.8 GB, 59 node = 2.6 GB, WindowsTerminal 1.8 GB (open 65 h), chrome 1.7 GB, pythonw 1.1 GB, comet 1.1 GB.
+  - Rule: never land a disk-heavy install or a RAM-heavy model run while C: is pagefile-bound. Clear commit first (close idle sessions, or reboot), then measure.
+- 2026-11-16: Kenneth OK'd a disk cleanup ("Old temp + npm cache"). Removed: %TEMP% entries whose newest file was over 14 days old, never %TEMP%/claude (2,832 entries, 373 MB; 1 was locked), plus `npm cache clean --force` (~240 MB). Directories were aged by the newest file in their tree, not by the folder's own mtime.
 - 2026-11-15: ultron's Kokoro ledger rows belong in areas/learning/, which is self's (BALLAST's); forge walls deny it. Brief: os/forge/routed/2026-11-15-ballast-kokoro-security-ledger.md. Not routed: no BALLAST seat was open, and a new seat (~1.4 GB) on a box with <1 GB of disk was not worth it.
