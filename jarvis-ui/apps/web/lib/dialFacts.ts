@@ -23,6 +23,7 @@
  * Layout stays per-surface. FACTS do not.
  */
 import type { CallTarget, PhoneConfidence } from "@/lib/dialer";
+import { ET, windowFor } from "@/lib/market.mjs";
 
 export const CONF_STYLE: Record<string, string> = {
   direct: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
@@ -65,6 +66,19 @@ export interface Fact {
  */
 export function leadFacts(lead: CallTarget): Fact[] {
   const facts: Fact[] = [];
+  /**
+   * The called party's clock, whenever it is not plain ET (lib/market.mjs). A California lead at the
+   * top of the list is a different call at 11 AM ET (8 AM there) than at 7 PM ET (4 PM there).
+   */
+  if (lead.focus || (lead.zones?.length && lead.zones.some((z) => z !== ET))) {
+    const w = windowFor(lead.zones?.length ? lead.zones : [ET]);
+    facts.push({
+      key: "local",
+      label: lead.focus ? `${lead.state || "Focus"} · local time` : "Local time",
+      value: `${w.local}${w.callable ? (w.polite ? "" : " · outside business hours") : " · not callable now"}`,
+      tone: w.callable && w.polite ? "good" : undefined,
+    });
+  }
   /**
    * A callback his own note asked for. First, because it changes what to say when the line connects
    * ("you asked me to call back at four") and, at its time, it is the best DM signal on the list.

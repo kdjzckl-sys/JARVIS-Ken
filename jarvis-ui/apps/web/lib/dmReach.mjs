@@ -35,6 +35,7 @@
  *
  * Pure: the tape, the lead and the clock are all passed in. dmReach.test.mjs pins it.
  */
+import { windowFor } from "./market.mjs";
 
 export const K = 10;
 
@@ -291,12 +292,32 @@ export function dmTier(lead) {
 
 export const DM_TIER_LABEL = ["Callback due now", "Open now", "Likely open", "Hours unknown", "Opens later today", "Closed now"];
 
-/** Stable DM-first order. Kenneth's red flag ("pushed down") still sinks within a tier. */
-export function orderDmFirst(rows) {
+/**
+ * Stable DM-first order. Kenneth's red flag ("pushed down") still sinks within a tier.
+ *
+ * 2026-11-16, California focus: a callback due now still leads (he promised that call), then every
+ * focus-market lead that is inside ITS OWN calling window, then the tiers as before. A row that
+ * carries `zones` and is outside its local 8 AM-9 PM window drops to "Closed now", whatever its
+ * posted hours say: at 9 AM ET a California office is a 6 AM call. Rows without `zones` (older
+ * callers, the tests) are untouched.
+ *
+ * @param {any[]} rows
+ * @param {Date} [now]
+ */
+export function orderDmFirst(rows, now = new Date()) {
+  const tierOf = (r) => {
+    const t = dmTier(r);
+    if (t !== 0 && Array.isArray(r.zones) && r.zones.length && !windowFor(r.zones, now).callable) return 5;
+    return t;
+  };
   return rows
-    .map((r, i) => ({ r, i }))
+    .map((r, i) => {
+      const t = tierOf(r);
+      return { r, i, t, lead: t === 0 ? 0 : r.focus && t !== 5 ? 1 : 2 };
+    })
     .sort((x, y) =>
-      dmTier(x.r) - dmTier(y.r) ||
+      x.lead - y.lead ||
+      x.t - y.t ||
       (x.r.priority === "red" ? 1 : 0) - (y.r.priority === "red" ? 1 : 0) ||
       (y.r.dmReach?.pReach ?? 0) - (x.r.dmReach?.pReach ?? 0) ||
       x.i - y.i,

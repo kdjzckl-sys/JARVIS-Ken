@@ -9,9 +9,10 @@ import {
   reconcileNotesFromLog,
 } from "@/lib/deals";
 import { ingestBmwLeads } from "@/lib/bmwIngest";
-import { isPipelineKey } from "@/config/pipelines";
+import { isPipelineKey, type Deal } from "@/config/pipelines";
 import { readEnrichment } from "@/lib/enrichment";
 import { readOpenToday } from "@/lib/openTodayServer";
+import { stateOf, zoneOfState } from "@/lib/market.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +57,7 @@ export async function GET(req: Request) {
       pipelines: { [pipeline]: file },
       enrichedPhones: await enrichedPhoneMap(),
       callAttempts: await attemptsMap(pipeline, file.deals),
-      openToday: pipeline === "auctus" ? await openTodayMap() : {},
+      openToday: pipeline === "auctus" ? await openTodayMap(file.deals) : {},
     });
   }
   const all = await readAllDeals();
@@ -65,7 +66,7 @@ export async function GET(req: Request) {
     pipelines: all,
     enrichedPhones: await enrichedPhoneMap(),
     callAttempts: await attemptsMap("auctus", all.auctus?.deals ?? []),
-    openToday: await openTodayMap(),
+    openToday: await openTodayMap(all.auctus?.deals ?? []),
   });
 }
 
@@ -76,9 +77,18 @@ export async function GET(req: Request) {
  * when a shop's hours tick it from "opens later" to "open now", the hash moves
  * and the board's next 6 s poll re-sorts.
  */
-async function openTodayMap(): Promise<Record<string, { s: string; b: string | null }>> {
+async function openTodayMap(
+  deals: Deal[],
+): Promise<Record<string, { s: string; b: string | null }>> {
+  // Each shop's posted hours on its own clock (CA on Pacific), same as the dial queue.
+  const byId = new Map(deals.map((d) => [d.id, d]));
   try {
-    return Object.fromEntries(await readOpenToday());
+    return Object.fromEntries(
+      await readOpenToday(new Date(), (id) => {
+        const d = byId.get(id);
+        return d ? zoneOfState(stateOf(d)) : undefined;
+      }),
+    );
   } catch {
     return {}; // no ranking today; the board keeps its old order
   }

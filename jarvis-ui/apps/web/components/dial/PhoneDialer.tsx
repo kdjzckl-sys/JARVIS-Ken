@@ -31,6 +31,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
 import { GK_OUTCOMES, DISPOSITIONS, type CallTarget } from "@/lib/dialer";
 import { OPEN_COLOR } from "@/lib/openToday.mjs";
+import { windowFor } from "@/lib/market.mjs";
 import { CONF_STYLE, confHint, shortFacts, longFacts } from "@/lib/dialFacts";
 import { useScripts } from "./useScript";
 import { HourCoach, useDialStats } from "./HourCoach";
@@ -537,6 +538,9 @@ export default function PhoneDialer() {
           {filtered.slice(0, visible).map((lead, i, shown) => {
             const isDone = Boolean(done[lead.id]);
             const isOpen = openId === lead.id;
+            // The called party's clock gates this row's CALL button (lib/market.mjs).
+            const rowLW = lead.zones?.length ? windowFor(lead.zones) : null;
+            const rowWin = rowLW ?? win;
             const isDesk = deskId === lead.id;
             /*
               Stage heading at each block boundary.
@@ -592,6 +596,11 @@ export default function PhoneDialer() {
                       <span className="font-mono text-xs tabular-nums text-slate-300">
                         {lead.phoneDisplay}
                       </span>
+                      {lead.focus && rowLW && (
+                        <span className="rounded border border-amber-400/50 px-1 py-px text-[10px] font-semibold text-amber-300">
+                          {lead.state} · {rowLW.local}
+                        </span>
+                      )}
                       <span
                         className={`rounded border px-1 py-px text-[10px] ${
                           CONF_STYLE[lead.phoneConfidence] || CONF_STYLE.unverified
@@ -625,9 +634,9 @@ export default function PhoneDialer() {
                   </button>
 
                   <a
-                    href={win?.callable ? `tel:+1${lead.phone}` : undefined}
+                    href={rowWin?.callable ? `tel:+1${lead.phone}` : undefined}
                     onClick={(e) => {
-                      if (!win?.callable) {
+                      if (!rowWin?.callable) {
                         e.preventDefault();
                         return;
                       }
@@ -635,8 +644,9 @@ export default function PhoneDialer() {
                       setOpenId(lead.id);
                     }}
                     aria-label={`Call ${lead.title}`}
+                    title={rowWin && !rowWin.callable ? rowWin.reason : undefined}
                     className={`flex w-16 shrink-0 items-center justify-center rounded-xl text-xs font-semibold ${
-                      win?.callable
+                      rowWin?.callable
                         ? "bg-emerald-600 text-white active:bg-emerald-700"
                         : "bg-slate-800 text-slate-600"
                     }`}

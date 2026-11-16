@@ -3,6 +3,7 @@ import path from "node:path";
 import { getVaultPath } from "@/lib/vault";
 import { etDay } from "@/lib/day.mjs";
 import { OPEN_RANK, liveStatus, openBadgeText, etMinutes } from "@/lib/openToday.mjs";
+import { ET, localClock } from "@/lib/market.mjs";
 
 /**
  * Read side of the open-today ranking (`areas/auctus/lambo/open-today.json`,
@@ -24,7 +25,15 @@ import { OPEN_RANK, liveStatus, openBadgeText, etMinutes } from "@/lib/openToday
  */
 export type OpenTodayEntry = { s: string; b: string | null };
 
-export async function readOpenToday(now: Date = new Date()): Promise<Map<string, OpenTodayEntry>> {
+export async function readOpenToday(
+  now: Date = new Date(),
+  /**
+   * Lead id -> IANA zone. Posted hours are local hours, so a California shop's
+   * "09:00-17:00" is re-derived on the Pacific clock (2026-11-16). Omitted or
+   * unknown id = ET, the old behaviour.
+   */
+  tzOf?: (id: string) => string | undefined,
+): Promise<Map<string, OpenTodayEntry>> {
   const out = new Map<string, OpenTodayEntry>();
   let raw: string;
   try {
@@ -40,9 +49,11 @@ export async function readOpenToday(now: Date = new Date()): Promise<Map<string,
   }
   if (typeof doc.date !== "string" || doc.date !== etDay(now)) return out;
   if (!Array.isArray(doc.leads)) return out;
-  const nowMin = etMinutes(now);
+  const etMin = etMinutes(now);
   for (const l of doc.leads as Array<Record<string, unknown>>) {
     if (!l || typeof l !== "object" || typeof l.id !== "string" || !l.id) continue;
+    const tz = tzOf?.(l.id);
+    const nowMin = tz && tz !== ET ? localClock(tz, now).min : etMin;
     const s = liveStatus(String(l.status ?? ""), l.hours_today, nowMin);
     if (!(s in OPEN_RANK) || s === "unknown") continue;
     out.set(l.id, { s, b: openBadgeText(s, l.hours_today, nowMin) });

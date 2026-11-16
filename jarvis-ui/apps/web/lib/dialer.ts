@@ -38,6 +38,7 @@ import {
 } from "@/config/pipelines";
 import { sortLeads } from "./leadOrder.mjs";
 import { openRank } from "./openToday.mjs";
+import { focusRank, leadZones, stateOf } from "./market.mjs";
 import type { DmReach } from "./dmReach.mjs";
 import { diagnosticRank, type DiagnosticFit } from "@/lib/diagnosticFit";
 
@@ -45,10 +46,12 @@ import { diagnosticRank, type DiagnosticFit } from "@/lib/diagnosticFit";
 
 /**
  * Hard block outside 08:00–21:00, soft warning outside 09:00–18:00, both in the
- * called party's time. Every lead in this pipeline is NJ/NY by standing rule
- * (CLAUDE.md footprint gate), so America/New_York IS the called party's zone —
- * this is not an approximation for this list, and it stops being correct the
- * moment the footprint changes.
+ * called party's time.
+ *
+ * 2026-11-16: the footprint now includes California, so THIS function is only
+ * the ET (NJ/NY) clock, kept for the page-level banner. The window that gates
+ * an actual dial is per lead: CallTarget.zones + lib/market.mjs windowFor,
+ * computed on the screen at render time.
  */
 export const HARD_WINDOW = { open: 8, close: 21 };
 export const SOFT_WINDOW = { open: 9, close: 18 };
@@ -254,6 +257,17 @@ export interface CallTarget {
    * line type, segment and this lead's own tape, with sample sizes. Attached by /api/dial/queue.
    */
   dmReach?: DmReach;
+  /** HQ state ("" unknown), lib/market.mjs stateOf. */
+  state: string;
+  /**
+   * Every clock that governs this call: the HQ zone, plus a Pacific zone when
+   * the number carries a CA area code. The screens compute the live window
+   * from these at render time (lib/market.mjs windowFor), so a console left
+   * open all afternoon never shows a window computed hours ago.
+   */
+  zones: string[];
+  /** In the focus market (FOCUS_STATES), so it sorts to the top. */
+  focus: boolean;
 }
 
 export interface QueueOptions {
@@ -436,6 +450,9 @@ export function buildQueue(
       sharesNumberWith: [],
       diagnostic: diagnostic.get(deal.id),
       openToday: openToday.get(deal.id),
+      state: stateOf(deal),
+      zones: leadZones(deal, phone),
+      focus: focusRank(deal) === 0,
     });
   }
 

@@ -18,6 +18,7 @@ import { VerificationDots } from "./VerificationDots";
 import { RoutedChips } from "./RoutedChips";
 import { LAMBO_COLOR } from "./channels";
 import { OPEN_COLOR } from "@/lib/openToday.mjs";
+import { focusRank, stateOf } from "@/lib/market.mjs";
 
 const PRIORITY_OPTIONS: Array<"green" | "yellow" | "red"> = ["green", "yellow", "red"];
 
@@ -277,6 +278,15 @@ function DealCardImpl({
                 )}
               </div>
             ) : null}
+            {focusRank(deal) === 0 ? (
+              <span
+                className="mr-1 mt-0.5 inline-block rounded px-1 py-px text-[9.5px] font-semibold leading-tight"
+                style={{ color: "#fbbf24", border: "1px solid color-mix(in srgb, #fbbf24 45%, transparent)" }}
+                title="Focus market (Kenneth, 2026-11-16): California leads sort to the top of every column and the dial queue. Pacific time."
+              >
+                {stateOf(deal)} · PT
+              </span>
+            ) : null}
             {openBadge?.b ? (
               <span
                 className="mt-0.5 inline-block rounded px-1 py-px text-[9.5px] font-medium leading-tight"
@@ -288,7 +298,7 @@ function DealCardImpl({
                 title={
                   openBadge.s === "likely-open"
                     ? "No posted hours. Weekend norm for this industry, so it sorts below verified hours."
-                    : "From the business's own posted hours, checked against the ET clock."
+                    : "From the business's own posted hours, checked against its local clock."
                 }
               >
                 {openBadge.b}

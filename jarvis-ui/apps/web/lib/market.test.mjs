@@ -10,6 +10,19 @@ import {
   PT,
 } from "./market.mjs";
 import { sortLeads } from "./leadOrder.mjs";
+import { orderDmFirst } from "./dmReach.mjs";
+
+test("DM-first: callback due now, then callable CA, then the tiers; a 6 AM CA call sinks", () => {
+  const at4pmET = new Date("2026-11-17T21:00:00Z"); // Tue 16:00 EST = 13:00 PST
+  const rows = [
+    { title: "NJ open", openToday: { s: "open-now" }, zones: [ET], dmReach: { pReach: 0.3 } },
+    { title: "CA unknown", focus: true, zones: [PT], dmReach: { pReach: 0.05 } },
+    { title: "NJ callback", callback: { status: "due-now", label: "4pm" }, zones: [ET] },
+  ];
+  assert.deepEqual(orderDmFirst(rows, at4pmET).map((r) => r.title), ["NJ callback", "CA unknown", "NJ open"]);
+  const at9amET = new Date("2026-11-17T14:00:00Z"); // 06:00 PST
+  assert.deepEqual(orderDmFirst(rows, at9amET).map((r) => r.title), ["NJ callback", "NJ open", "CA unknown"]);
+});
 
 test("stateOf: hq_state wins, codes and names both read", () => {
   assert.equal(stateOf({ hq_state: "ca" }), "CA");

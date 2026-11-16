@@ -33,6 +33,7 @@ import { readOpenToday } from "@/lib/openTodayServer";
 import { readLiveCallbacks } from "@/lib/noteActionsServer";
 import { readDmModel, scoreRows } from "@/lib/dmReachServer";
 import { DM_TIER_LABEL, dmTier, orderDmFirst } from "@/lib/dmReach.mjs";
+import { stateOf, zoneOfState } from "@/lib/market.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -97,7 +98,12 @@ export async function GET(req: Request) {
     const diagnostic = await readDiagnosticFit();
     // Open today (Kenneth 11-14): leads whose business is open now sort to the
     // top. Today's file only, statuses re-derived against the ET clock.
-    const openToday = await readOpenToday();
+    // Each lead's posted hours on its own clock (lib/market.mjs): CA shops on Pacific time.
+    const dealById = new Map(file.deals.map((d) => [d.id, d]));
+    const openToday = await readOpenToday(new Date(), (id) => {
+      const d = dealById.get(id);
+      return d ? zoneOfState(stateOf(d)) : undefined;
+    });
     const phones = new Map(
       [...enriched].flatMap(([id, e]) =>
         e.phone ? [[id, { value: e.phone.value, confidence: e.phone.confidence }] as const] : [],

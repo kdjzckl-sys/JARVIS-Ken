@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { getVaultPath } from "@/lib/vault";
 import { etMinutes } from "@/lib/openToday.mjs";
+import { ET, localClock } from "@/lib/market.mjs";
 import type { Deal } from "@/config/pipelines";
 import {
   buildModel,
@@ -65,7 +66,24 @@ export function etWeekday(now: Date = new Date()): number {
   return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(wd);
 }
 
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/**
+ * Score every row against ITS OWN clock (lib/market.mjs): "outside 9-5 the front desk is gone" is
+ * 5 PM in Irvine, not 5 PM in Newark. Rows without `zones` use ET, the old behaviour.
+ */
 export function scoreRows<T extends ScorableLead>(rows: T[], model: DmModel, now: Date = new Date()): (T & { dmReach: DmReach })[] {
-  const clock = { min: etMinutes(now), weekday: etWeekday(now) };
-  return rows.map((r) => Object.assign(r, { dmReach: scoreLead(r, model, clock) }));
+  const et = { min: etMinutes(now), weekday: etWeekday(now) };
+  const byZone = new Map<string, { min: number; weekday: number }>();
+  const clockFor = (tz: string | undefined) => {
+    if (!tz || tz === ET) return et;
+    let c = byZone.get(tz);
+    if (!c) {
+      const l = localClock(tz, now);
+      c = { min: l.min, weekday: WEEKDAYS.indexOf(l.weekday) };
+      byZone.set(tz, c);
+    }
+    return c;
+  };
+  return rows.map((r) => Object.assign(r, { dmReach: scoreLead(r, model, clockFor(r.zones?.[0])) }));
 }

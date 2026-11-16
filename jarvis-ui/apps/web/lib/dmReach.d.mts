@@ -59,6 +59,10 @@ export interface ScorableLead {
   openToday?: { s: string } | null;
   callback?: { status: string | null; label: string } | null;
   dmReach?: DmReach;
+  /** lib/market.mjs: clocks that govern the call; outside its local window a row ranks "Closed now". */
+  zones?: string[];
+  /** In the focus market (CA): leads the DM-first view while callable. */
+  focus?: boolean;
 }
 
 export declare const K: number;
@@ -78,4 +82,4 @@ export declare function buildModel(
 ): DmModel;
 export declare function scoreLead(lead: ScorableLead, model: DmModel, now: { min: number; weekday: number }): DmReach;
 export declare function dmTier(lead: ScorableLead): number;
-export declare function orderDmFirst<T extends ScorableLead>(rows: T[]): T[];
+export declare function orderDmFirst<T extends ScorableLead>(rows: T[], now?: Date): T[];

@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
 import { DISPOSITIONS, GK_OUTCOMES, sessionRates, type CallTarget } from "@/lib/dialer";
 import { OPEN_COLOR } from "@/lib/openToday.mjs";
+import { windowFor } from "@/lib/market.mjs";
 import { CONF_STYLE, confHint, shortFacts, longFacts } from "@/lib/dialFacts";
 import { useScripts } from "./useScript";
 import { HourCoach, useDialStats } from "./HourCoach";
@@ -92,6 +93,10 @@ export function DialConsole() {
   // The pulse is authoritative for the window once it has ticked — the queue
   // response seeds it so the first paint is never empty.
   const win: WindowState | null = pulse.window ?? seedWin;
+  // What gates the DIAL is the called party's clock, not ET (lib/market.mjs): a CA lead at
+  // 9 AM ET is a 6 AM call. Recomputed every render; the 5 s pulse keeps it fresh.
+  const curLW = current?.zones?.length ? windowFor(current.zones) : null;
+  const leadWin: WindowState | null = curLW ?? win;
   const today = pulse.today;
 
   // Personal records. PUTPAD ranks you against other callers; solo, the only
@@ -147,7 +152,7 @@ export function DialConsole() {
   }, [current, cursor, loading]);
 
   const dial = useCallback(() => {
-    if (!current || !win?.callable) return;
+    if (!current || !leadWin?.callable) return;
     callStartedAt.current = Date.now();
     // tel: is the universal action — it drives Phone Link, Google Voice, Skype,
     // or any registered softphone. If NO handler is registered the browser does
@@ -155,7 +160,7 @@ export function DialConsole() {
     // large type: the console still works when the caller dials from a handset.
     navigator.clipboard?.writeText(current.phone).catch(() => {});
     window.location.href = `tel:+1${current.phone}`;
-  }, [current, win]);
+  }, [current, leadWin]);
 
   const advance = useCallback(() => {
     setNote("");
@@ -312,10 +317,10 @@ export function DialConsole() {
         </span>
       </div>
 
-      {win && !win.callable && (
-        <Banner tone="block">{win.reason} Logging still works.</Banner>
+      {leadWin && !leadWin.callable && (
+        <Banner tone="block">{leadWin.reason} Logging still works.</Banner>
       )}
-      {win && win.callable && win.reason && <Banner tone="warn">{win.reason}</Banner>}
+      {leadWin && leadWin.callable && leadWin.reason && <Banner tone="warn">{leadWin.reason}</Banner>}
       {err && <Banner tone="block">{err}</Banner>}
 
       <HourCoach hour={win?.hour} stats={stats} />
@@ -365,14 +370,21 @@ export function DialConsole() {
                 <h1 className="text-2xl font-semibold tracking-tight">{current.title}</h1>
                 <p className="mt-1 text-slate-400">{current.subtitle || "—"}</p>
               </div>
-              <span className="rounded-md border border-slate-700 px-2 py-1 text-xs text-slate-400">
-                rank {current.rank}
+              <span className="flex flex-col items-end gap-1">
+                {current.focus && curLW && (
+                  <span className="rounded-md border border-amber-400/50 bg-amber-400/10 px-2 py-1 text-xs font-semibold text-amber-300">
+                    {current.state} · {curLW.local}
+                  </span>
+                )}
+                <span className="rounded-md border border-slate-700 px-2 py-1 text-xs text-slate-400">
+                  rank {current.rank}
+                </span>
               </span>
             </div>
 
             <button
               onClick={dial}
-              disabled={!win?.callable}
+              disabled={!leadWin?.callable}
               className="mt-6 w-full rounded-xl bg-emerald-600 py-5 text-3xl font-semibold tabular-nums tracking-wide hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
             >
               {current.phoneDisplay}
