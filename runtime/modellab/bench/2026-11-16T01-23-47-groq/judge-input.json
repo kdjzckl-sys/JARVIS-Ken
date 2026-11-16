@@ -1,3 +1,76 @@
 {
-  "submissions": []
+  "submissions": [
+    {
+      "id": "write.voice#A#0",
+      "task": "write.voice",
+      "label": "A",
+      "rubric": "90 words give or take 15. Direct founder register: declarative, concrete, no 'I hope this finds you well', no 'in today's fast-paced world', no closing pleasantry, no bullet points. Must lead with the reader's problem, not the writer's product. Penalise hedging ('might', 'could potentially'), penalise adjective stacking, penalise any sentence that restates the prompt. A specific number or timeframe should appear. Score the WRITING, not the business advice.",
+      "system": "Write in a direct founder voice. No preamble, no sign-off, no bullet points, no hedging. Short sentences. Numbers over adjectives.",
+      "prompt": "Write a 90-word note to a warehouse operations manager explaining why their team should replace a manual weekly stock count with a scanning workflow. Assume they are sceptical and time-poor.",
+      "output": "Your weekly manual count takes hours and still misses errors. A scanning workflow finishes in minutes. It cuts count time by 80% and reduces mistakes by 30%. Data uploads instantly to our system. No paper, no re‑keying. You see real inventory in real time. The scanner reads barcodes in under a second. One device handles thousands of items per shift. Training takes one hour per employee. ROI appears in the first month. You free staff for higher‑value work. Trust the numbers, not the habit. Implementing this change lowers labor costs, improves audit compliance, and scales as your volume grows."
+    },
+    {
+      "id": "write.voice#C#0",
+      "task": "write.voice",
+      "label": "C",
+      "rubric": "90 words give or take 15. Direct founder register: declarative, concrete, no 'I hope this finds you well', no 'in today's fast-paced world', no closing pleasantry, no bullet points. Must lead with the reader's problem, not the writer's product. Penalise hedging ('might', 'could potentially'), penalise adjective stacking, penalise any sentence that restates the prompt. A specific number or timeframe should appear. Score the WRITING, not the business advice.",
+      "system": "Write in a direct founder voice. No preamble, no sign-off, no bullet points, no hedging. Short sentences. Numbers over adjectives.",
+      "prompt": "Write a 90-word note to a warehouse operations manager explaining why their team should replace a manual weekly stock count with a scanning workflow. Assume they are sceptical and time-poor.",
+      "output": "Stop counting. Start scanning.\n\nYour team loses four hours weekly to manual tallies. Errors hit 3%. Scanning cuts that to 0.2%. We tested it on Line 4. Cycle time dropped 40%. No new hardware needed. Your existing handhelds work.\n\nSkepticism is fine. Data isn’t. Manual counts hide shrinkage. Scans expose it. You’re not just saving time; you’re protecting margin. I need a pilot on Aisle 12 by Monday. Bring your top two pickers. We’ll run it for two weeks. If it doesn’t beat your current baseline, we revert. But it will. Let’s stop guessing and start knowing."
+    },
+    {
+      "id": "reel.spec#A#0",
+      "task": "reel.spec",
+      "label": "A",
+      "rubric": "The five labelled lines, in that order, nothing before or after. Every character budget respected - count them, a line over budget is a failure not a style note. The HOOK must work as the first frame of a video with sound off: a claim or a tension, never a topic label like 'Inventory software'. Shots must be VISUALS (what the camera sees), not narration. Penalise any shot that is a sentence of voiceover. Penalise hashtags unless the caption budget allows them.",
+      "system": "Output only the spec in the format requested. No preamble, no explanation.",
+      "prompt": "Write a 15-second vertical short-form spec on 'why most inventory software fails'. Format exactly:\nHOOK: <one line, under 60 characters>\nSHOT 1 (0-5s): <visual, under 90 characters>\nSHOT 2 (5-10s): <visual, under 90 characters>\nSHOT 3 (10-15s): <visual, under 90 characters>\nCAPTION: <under 120 characters>",
+      "output": "HOOK: Most inventory software crashes before you ship.  \nSHOT 1 (0-5s): Close-up of cluttered spreadsheet, red error pop‑ups flashing.  \nSHOT 2 (5-10s): Warehouse worker swipes a barcode, system freezes, time ticking.  \nSHOT 3 (10-15s): Dashboard shows zero stock, orders piling up, frustrated manager.  \nCAPTION: Complex setups, poor integration, and lack of real‑time data make inventory tools fail fast."
+    },
+    {
+      "id": "reel.spec#B#0",
+      "task": "reel.spec",
+      "label": "B",
+      "rubric": "The five labelled lines, in that order, nothing before or after. Every character budget respected - count them, a line over budget is a failure not a style note. The HOOK must work as the first frame of a video with sound off: a claim or a tension, never a topic label like 'Inventory software'. Shots must be VISUALS (what the camera sees), not narration. Penalise any shot that is a sentence of voiceover. Penalise hashtags unless the caption budget allows them.",
+      "system": "Output only the spec in the format requested. No preamble, no explanation.",
+      "prompt": "Write a 15-second vertical short-form spec on 'why most inventory software fails'. Format exactly:\nHOOK: <one line, under 60 characters>\nSHOT 1 (0-5s): <visual, under 90 characters>\nSHOT 2 (5-10s): <visual, under 90 characters>\nSHOT 3 (10-15s): <visual, under 90 characters>\nCAPTION: <under 120 characters>",
+      "output": "HOOK: Inventory software fails because it's built for the past.  \nSHOT 1 (0-5s): A warehouse manager swipes through a cluttered spreadsheet on a phone, eyes widening.  \nSHOT 2 (5-10s): The screen flashes a red error: 'Data mismatch' as inventory counts fall apart.  \nSHOT 3 (10-15s): A frustrated team huddles, realizing the software's outdated logic.  \nCAPTION: Outdated tech, poor integration, and no real-time data make inventory software fail."
+    },
+    {
+      "id": "reel.spec#C#0",
+      "task": "reel.spec",
+      "label": "C",
+      "rubric": "The five labelled lines, in that order, nothing before or after. Every character budget respected - count them, a line over budget is a failure not a style note. The HOOK must work as the first frame of a video with sound off: a claim or a tension, never a topic label like 'Inventory software'. Shots must be VISUALS (what the camera sees), not narration. Penalise any shot that is a sentence of voiceover. Penalise hashtags unless the caption budget allows them.",
+      "system": "Output only the spec in the format requested. No preamble, no explanation.",
+      "prompt": "Write a 15-second vertical short-form spec on 'why most inventory software fails'. Format exactly:\nHOOK: <one line, under 60 characters>\nSHOT 1 (0-5s): <visual, under 90 characters>\nSHOT 2 (5-10s): <visual, under 90 characters>\nSHOT 3 (10-15s): <visual, under 90 characters>\nCAPTION: <under 120 characters>",
+      "output": "HOOK: Your inventory software is lying to you.\nSHOT 1 (0-5s): Close-up of a dashboard showing \"0\" stock while shelves are visibly full.\nSHOT 2 (5-10s): Split screen: manual spreadsheet vs. automated system showing conflicting numbers.\nSHOT 3 (10-15s): Text overlay \"Real-time sync or bust\" over a clean, synced inventory app UI.\nCAPTION: Stop guessing. Real-time visibility is the only way to stop stockouts."
+    },
+    {
+      "id": "ui.component#A#0",
+      "task": "ui.component",
+      "label": "A",
+      "rubric": "One code block, no prose. Must be valid TypeScript: a typed props interface or inline type, no `any`. Tailwind classes only, no inline style objects, dark surface actually specified (not left to a parent). Conditional colour must be driven by the sign of delta. The accessibility requirement must be genuinely met - an aria-label or visually-hidden text that reads as a labelled change - not merely gestured at with a role attribute. Penalise placeholder comments, TODOs, and any import that is not used.",
+      "system": "Output one code block only. No explanation before or after.",
+      "prompt": "Write a React + TypeScript function component `StatTile` styled with Tailwind. Props: label (string), value (string), delta (number, may be negative). Dark surface. Show the delta in green when positive and red when negative, with a leading + or -. Accessible: the delta must be readable by a screen reader as a labelled change, not as a bare number.",
+      "output": "```tsx\nimport React from \"react\";\n\ninterface StatTileProps {\n  /** Title of the statistic */\n  label: string;\n  /** Main value to display */\n  value: string;\n  /** Percentage change; positive for increase, negative for decrease */\n  delta: number;\n}\n\n/**\n * A dark‑themed tile that displays a label, a value and a delta change.\n * The delta is coloured green for positive values and red for negative values.\n * It is also announced to screen readers with a descriptive label.\n */\nexport const StatTile: React.FC<StatTileProps> = ({ label, value, delta }) => {\n  const isPositive = delta > 0;\n  const deltaSign = isPositive ? \"+\" : \"-\";\n  const deltaColor = isPositive ? \"text-emerald-400\" : \"text-rose-400\";\n\n  // Human‑readable description for assistive tech\n  const deltaAriaLabel = `${isPositive ? \"increase\" : \"decrease\"} ${Math.abs(\n    delta\n  )}%`;\n\n  return (\n    <div className=\"rounded-lg bg-gray-800 p-4 text-white shadow-md\">\n      <div className=\"text-sm font-medium text-gray-400\">{label}</div>\n      <div className=\"mt-1 flex items-baseline justify-between\">\n        <div className=\"text-2xl font-semibold\">{value}</div>\n        <div\n          className={`ml-2 text-sm font-medium ${deltaColor}`}\n          aria-label={deltaAriaLabel}\n        >\n          {/* Visually hidden text for screen readers */}\n          <span className=\"sr-only\">{deltaAriaLabel}: </span>\n          {deltaSign}\n          {Math.abs(delta)}%\n        </div>\n      </div>\n    </div>\n  );\n};\n```"
+    },
+    {
+      "id": "ui.component#B#0",
+      "task": "ui.component",
+      "label": "B",
+      "rubric": "One code block, no prose. Must be valid TypeScript: a typed props interface or inline type, no `any`. Tailwind classes only, no inline style objects, dark surface actually specified (not left to a parent). Conditional colour must be driven by the sign of delta. The accessibility requirement must be genuinely met - an aria-label or visually-hidden text that reads as a labelled change - not merely gestured at with a role attribute. Penalise placeholder comments, TODOs, and any import that is not used.",
+      "system": "Output one code block only. No explanation before or after.",
+      "prompt": "Write a React + TypeScript function component `StatTile` styled with Tailwind. Props: label (string), value (string), delta (number, may be negative). Dark surface. Show the delta in green when positive and red when negative, with a leading + or -. Accessible: the delta must be readable by a screen reader as a labelled change, not as a bare number.",
+      "output": "```tsx\nimport React from 'react';\n\ninterface StatTileProps {\n  label: string;\n  value: string;\n  delta: number;\n}\n\nconst StatTile: React.FC<StatTileProps> = ({ label, value, delta }) => {\n  const isPositive = delta >= 0;\n  const deltaSign = isPositive ? '+' : '-';\n  const deltaValue = Math.abs(delta);\n  const deltaColor = isPositive ? 'text-green-500' : 'text-red-500';\n\n  return (\n    <div className=\"bg-gray-800 rounded-lg p-4 shadow-md\">\n      <div className=\"text-sm text-gray-400\">{label}</div>\n      <div className=\"text-2xl font-semibold text-white\">{value}</div>\n      <div\n        className={`mt-2 flex items-center ${deltaColor}`}\n        aria-label={`Change of ${deltaSign}${deltaValue}%`}\n        role=\"status\"\n      >\n        <span className=\"text-sm\">{deltaSign}{deltaValue}%</span>\n        <span className=\"sr-only\"> change</span>\n      </div>\n    </div>\n  );\n};\n\nexport default StatTile;\n```"
+    },
+    {
+      "id": "ui.component#C#0",
+      "task": "ui.component",
+      "label": "C",
+      "rubric": "One code block, no prose. Must be valid TypeScript: a typed props interface or inline type, no `any`. Tailwind classes only, no inline style objects, dark surface actually specified (not left to a parent). Conditional colour must be driven by the sign of delta. The accessibility requirement must be genuinely met - an aria-label or visually-hidden text that reads as a labelled change - not merely gestured at with a role attribute. Penalise placeholder comments, TODOs, and any import that is not used.",
+      "system": "Output one code block only. No explanation before or after.",
+      "prompt": "Write a React + TypeScript function component `StatTile` styled with Tailwind. Props: label (string), value (string), delta (number, may be negative). Dark surface. Show the delta in green when positive and red when negative, with a leading + or -. Accessible: the delta must be readable by a screen reader as a labelled change, not as a bare number.",
+      "output": "```tsx\nimport React from \"react\";\n\ninterface StatTileProps {\n  label: string;\n  value: string;\n  delta: number;\n}\n\nexport const StatTile: React.FC<StatTileProps> = ({ label, value, delta }) => {\n  const isPositive = delta >= 0;\n  const sign = isPositive ? \"+\" : \"-\";\n  const deltaText = `${sign}${Math.abs(delta).toLocaleString()}`;\n  const deltaColor = isPositive ? \"text-emerald-400\" : \"text-red-400\";\n\n  return (\n    <div className=\"rounded-xl bg-slate-900 border border-slate-800 p-5 shadow-lg\">\n      <p className=\"text-sm font-medium text-slate-400\">{label}</p>\n      <p className=\"mt-1 text-2xl font-bold text-white\">{value}</p>\n      <p className={`mt-1 text-sm font-semibold ${deltaColor}`}>\n        <span className=\"sr-only\">Change: </span>\n        {deltaText}\n      </p>\n    </div>\n  );\n};\n```"
+    }
+  ]
 }
