@@ -32,7 +32,7 @@ Sean Purvis / Sureflow Automation — @seanpurvis.ai · sureflowautomation.com �
 # Instantly.ai (instantly.ai) — AI-powered cold email + outbound platform with a DFY services arm; 15K+ agency clients; competes directly on AI outbound automation layer; closest infrastructure comp to Auctus's cruise channel — COVERED 2026-10-12
 # Clay (clay.com) — AI data enrichment + GTM orchestration platform; agencies build DFY outbound packages on it; ~$500M valuation; widely used by the done-for-you outbound automation market — COVERED 2026-11-03
 # Relevance AI (relevanceai.com) — no-code AI agent builder with explicit agency/white-label tier; $24M Series A 2024; operators sell AI agent workflow installs built on their platform — COVERED 2026-11-09
-Phantombuster (phantombuster.com) — no-code lead-gen automation; agencies build DFY LinkedIn/email outbound sequences on it; widely used in the social outbound DFY delivery layer
+# Phantombuster (phantombuster.com) — no-code lead-gen automation; agencies build DFY LinkedIn/email outbound sequences on it; widely used in the social outbound DFY delivery layer — COVERED 2026-11-16
 
 ## Auto-refilled 2026-11-09
 Make.com (make.com) — no-code automation platform with explicit Teams & Agencies plan and white-label delivery; backbone of many DFY automation builds in the same market as Auctus; direct n8n competitor

@@ -490,3 +490,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-15 14:31 | preclose read: NVDA succession vacuum + 10Y 5.15% bear-steepen + Dec9 hike 100% (ZQ futures) — Mon binary is NVDA Nov17 AH, Brent $95.84 Nov-CPI reloading | slug: markets-preclose
 
 - 2026-11-15 16:36 | postclose read: NVDA Nov17 AC binary + 10Y 5.15% bear-steepen, Dec9 hike 100%, AMD -10.95%/AVGO -6.58% basket sold, Samsung/MOD M&A | slug: markets-postclose
+
+- 2026-11-16 09:05 | premarket read: Dow +0.35%/NQ futs red on Trump Iran "fairly soon", NVDA $162.85 (6th straight weekly loss, interim CEO Kress), 10Y 5.154%, double binary tomorrow: retail sales 8:30 ET + NVDA Q3 AH | slug: markets-premarket
