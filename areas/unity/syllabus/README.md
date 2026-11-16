@@ -21,9 +21,11 @@ course name is **Unity in Action**. The "old one" is `~/Downloads/Unity Draft Sy
   the Summit line, "Strong **student work**" (was "projects"), and "DSS contact details, to be verified" in the pending list.
 - **"Everything should be Unity in Action" (Kenneth 11-15).** The designed edition is renamed too (title, h1, runhead;
   output `Unity-in-Action-Syllabus-Designed.pdf`), but its body is still the 10-21 Leadership in Action copy, not the merge.
-  The two old-name PDFs (`Unity-Leadership-in-Action-Syllabus*.pdf`) are superseded once the new ones render.
-- Output is now `Unity-in-Action-Syllabus.pdf`. The 10-22 `Unity-Leadership-in-Action-Syllabus-Classic.pdf` is left on disk.
-  The facts check runs against the new source text (50 numbers), and John's copy is still checked word for word.
+  The two old-name PDFs (`Unity-Leadership-in-Action-Syllabus*.pdf`) were deleted on 11-16 once the new ones passed
+  (git history has them).
+- Output is now `Unity-in-Action-Syllabus.pdf`, **12 pages**. The merge ran 12 pages against the 9-page ceiling, and
+  Kenneth (11-16): "12 is fine". `MAX_CLASSIC` is 12. The facts check runs against the new source text (50 numbers),
+  and John's copy is still checked word for word.
 
 Built 2026-10-21. Current source: `~/Downloads/Unity_Leadership_Syllabus-2.pdf` (Unity Institute, University
 Review Draft, 11 pp). This is the two-session version: twice weekly for 75 minutes, Session 1 Explore & Challenge
@@ -47,8 +49,8 @@ scorecard and policies; the four experiences in flowing columns so they can star
 
 | Edition | Files | Output | Pages |
 |---|---|---|---|
-| designed | `syllabus.tpl.html` + `syllabus.css` | `Unity-Leadership-in-Action-Syllabus.pdf` | 9 (enforced) |
-| classic | `classic.tpl.html` + `classic.css` + `CLASSIC_WEEKS` | `Unity-Leadership-in-Action-Syllabus-Classic.pdf` | 6 (ceiling 9, enforced) |
+| designed | `syllabus.tpl.html` + `syllabus.css` | `Unity-in-Action-Syllabus-Designed.pdf` | 9 (enforced) |
+| classic | `classic.tpl.html` + `classic.css` + `CLASSIC_WEEKS` | `Unity-in-Action-Syllabus.pdf` | 12 (ceiling 12, enforced) |
 
 **The classic copy is CONDENSED, not verbatim** (Kenneth 2026-10-21: "keep it to 9 pages, remove the unnecessary
 fluff"). It was 14 pages verbatim. The cuts are repetition ("No graded upload" each week, "no extra paper" asides,
@@ -90,7 +92,7 @@ line, which is where leftover copy from the previous version shows up.
 | `build.py` | Week card copy lives in `WEEKS`; splices fonts and the Unity logo, renders the PDF, runs the checks |
 | `syllabus.css` | Tokens and layout. The type overrides for Poppins are the last block |
 | `syllabus.html` | Generated. Never hand-edit |
-| `Unity-Leadership-in-Action-Syllabus.pdf` | The output. It lives here only; Kenneth wants it kept under unity, not copied to Downloads |
+| `Unity-in-Action-Syllabus.pdf`, `-Designed.pdf` | The outputs. They live here only; Kenneth wants them kept under unity, not copied to Downloads |
 | `_preview-NN.png`, `_contact.png` | Pages rasterised from the PDF itself |
 
 ## Build
