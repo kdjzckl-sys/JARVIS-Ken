@@ -1296,3 +1296,60 @@ export async function deleteDeal(key: PipelineKey, id: string): Promise<boolean>
   await writeDeals(key, file);
   return true;
 }
+
+/**
+ * Apply what a call note told JARVIS to do (lib/noteActions.mjs -> lib/noteActionsServer.ts).
+ *
+ * Kenneth 2026-11-16: "whenever I save the notes ... under certain instructions ... you should be
+ * taking care of other things". Its own writer, rather than a second upsertDeal, for two reasons:
+ *   - provenance: the transition is recorded as actor `jarvis` / surface `note-actions`, so the
+ *     afferent store never reads a note-driven move as a drag Kenneth made by hand;
+ *   - the same guards logCall uses: a stage only moves FORWARD, except a terminal move (Lost), which
+ *     is legal from any stage, exactly the "Not interested" key's rule.
+ *
+ * `appendNote` adds his dial-console note (which logCall writes only to the CSV) to the deal under
+ * his own date stamp, logged first like every hand note, so the email lane and the board both see it.
+ */
+export async function applyNotePatch(
+  key: PipelineKey,
+  id: string,
+  patch: { stage?: string; next_touch?: string; phone_verified?: boolean; appendNote?: string },
+  trigger: string,
+): Promise<Deal | null> {
+  const file = await readDeals(key);
+  const deal = file.deals.find((d) => d.id === id);
+  if (!deal) return null;
+  const stages = PIPELINES[key].stages;
+  const idxOf = (k: string) => stages.findIndex((s) => s.key === k);
+  const fromStage = deal.stage;
+  let toStage = "";
+  if (patch.stage && patch.stage !== fromStage && idxOf(patch.stage) >= 0) {
+    const terminal = Boolean(stages[idxOf(patch.stage)].terminal);
+    if (terminal || idxOf(patch.stage) > idxOf(fromStage)) toStage = patch.stage;
+  }
+  if (toStage) deal.stage = toStage;
+  if (patch.next_touch !== undefined) deal.next_touch = patch.next_touch;
+  if (patch.phone_verified === false) deal.channels = { ...(deal.channels || {}), phone_verified: false };
+  if (patch.appendNote && patch.appendNote.trim()) {
+    deal.notes = deal.notes ? `${deal.notes.trimEnd()}\n\n${patch.appendNote.trim()}` : patch.appendNote.trim();
+    await appendNoteEvent(key, deal, deal.notes);
+  }
+  deal.updated = today();
+  await writeDeals(key, file);
+  if (toStage) {
+    await appendStageChange(key, deal, fromStage, toStage);
+    await recordTransition({
+      ts: etTimestamp(),
+      date: today(),
+      pipeline: key,
+      dealId: deal.id,
+      company: deal.title,
+      fromStage,
+      toStage,
+      actor: "jarvis",
+      surface: "note-actions",
+      trigger: `note-instruction:${trigger}`,
+    });
+  }
+  return deal;
+}

@@ -132,6 +132,10 @@ export default function PhoneDialer() {
   // interval out of the dependency array — otherwise every chip tap tears the
   // timer down and rebuilds it, and the poll clock restarts from zero.
   const stageRef = useRef<string | null>(null);
+  // DM-first (Kenneth 11-16): the work order re-sorted by how likely each dial reaches the
+  // decision-maker, open-now first. A sort on the WORK ORDER, so a stage chip overrides it.
+  const [dmFirst, setDmFirst] = useState(false);
+  const dmRef = useRef(false);
 
   // The call script, same generator and same cache the desk uses.
   const { scripts, fetchScript } = useScripts();
@@ -146,7 +150,7 @@ export default function PhoneDialer() {
       // The whole book, so search covers every lead rather than a first page.
       const q = forStage
         ? `/api/dial/queue?limit=2000&stage=${encodeURIComponent(forStage)}`
-        : "/api/dial/queue?limit=2000";
+        : `/api/dial/queue?limit=2000${dmRef.current ? "&order=dm" : ""}`;
       const res = await fetch(q, { cache: "no-store" });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "could not load the queue");
@@ -165,8 +169,9 @@ export default function PhoneDialer() {
 
   useEffect(() => {
     stageRef.current = stage;
+    dmRef.current = dmFirst;
     void load(stage);
-  }, [load, stage]);
+  }, [load, stage, dmFirst]);
 
   /**
    * The shared heartbeat — see components/dial/useDialPulse.ts. Identical
@@ -369,6 +374,21 @@ export default function PhoneDialer() {
             onTap={() => setStage(null)}
             tone="cold"
           />
+          <button
+            type="button"
+            onClick={() => {
+              setStage(null);
+              setDmFirst((v) => !v);
+            }}
+            aria-pressed={dmFirst && stage === null}
+            className={`shrink-0 snap-start rounded-full border px-3 py-2 text-xs whitespace-nowrap ${
+              dmFirst && stage === null
+                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-200"
+                : "border-slate-700 text-slate-400"
+            }`}
+          >
+            DM-first · open now
+          </button>
           {stageRows.map((s) => (
             <StageChip
               key={s.key}

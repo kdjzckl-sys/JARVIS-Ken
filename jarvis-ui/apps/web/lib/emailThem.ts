@@ -1,6 +1,7 @@
 import { spawn } from "child_process";
 import path from "path";
 import { getVaultPath } from "./vault";
+import { instructsEmail, splitSegments } from "./noteActions.mjs";
 
 /**
  * Kenneth 2026-11-12: "when it says email them, her, him ... figure out which is the best and draft an
@@ -16,12 +17,13 @@ import { getVaultPath } from "./vault";
  * kebab slug.
  */
 
-// Keep in step with INSTR in os/auctus/outbound/email-them/build.py.
-const INSTR = /\b(?:e-?mail|send (?:an )?e-?mail to)\s+(?:them|her|him|the (?:owner|broker|contact))\b/i;
+// ONE pattern: lib/noteActions.mjs EMAIL_INSTR_SOURCE, which noteActions.test.mjs pins to INSTR in
+// os/auctus/outbound/email-them/build.py. Widened 2026-11-16 ("send an email", "Send email to x@y").
+
 const SAFE_ID = /^[a-z0-9][a-z0-9-]{0,120}$/;
 
 export function wantsEmailDraft(notes: string | undefined | null): boolean {
-  return !!notes && INSTR.test(notes);
+  return splitSegments(notes).some(instructsEmail);
 }
 
 /** Fire-and-forget. Returns whether a run was started; the result lands in runtime/email-them.log. */

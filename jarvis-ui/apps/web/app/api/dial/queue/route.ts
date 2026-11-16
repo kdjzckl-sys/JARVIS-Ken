@@ -30,6 +30,9 @@ import { STAGE_VIEWS, buildQueue, callingWindow, pipelineKeyOrDefault } from "@/
 import { readEnrichment } from "@/lib/enrichment";
 import { readDiagnosticFit } from "@/lib/diagnostic";
 import { readOpenToday } from "@/lib/openTodayServer";
+import { readLiveCallbacks } from "@/lib/noteActionsServer";
+import { readDmModel, scoreRows } from "@/lib/dmReachServer";
+import { DM_TIER_LABEL, dmTier, orderDmFirst } from "@/lib/dmReach.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -77,6 +80,10 @@ export async function GET(req: Request) {
 
   const stageScope: "cold" | "all" =
     stageParam || url.searchParams.get("scope") === "all" ? "all" : "cold";
+  // order=dm (Kenneth 2026-11-16): "the leads ... that are open right now and have the highest rate
+  // of getting to a DM instead of an assistant or a gatekeeper". A VIEW, like diagnostic ordering:
+  // the standing work order (and the board, which shares its comparator) is untouched.
+  const dmOrder = url.searchParams.get("order") === "dm";
 
   try {
     const file = await readDealsWithActivity(key);
@@ -96,7 +103,7 @@ export async function GET(req: Request) {
         e.phone ? [[id, { value: e.phone.value, confidence: e.phone.confidence }] as const] : [],
       ),
     );
-    const queue = buildQueue(file.deals, todayISO(), attempts, {
+    const built = buildQueue(file.deals, todayISO(), attempts, {
       freshOnly: filter === "fresh",
       callbacksOnly: filter === "callbacks",
       includeCorporate,
@@ -104,8 +111,21 @@ export async function GET(req: Request) {
       stage: stageParam || undefined,
       diagnosticTier,
       diagnosticOrder: Boolean(diagnosticTier),
-      limit,
+      // DM-first re-sorts the WHOLE scoped list, then cuts: limiting first would rank only the top
+      // of the work order.
+      limit: dmOrder ? undefined : limit,
     }, phones, diagnostic, openToday);
+
+    // Callbacks his notes asked for (today's, with live status) and the DM-reach score, on every row,
+    // so both dial screens can show "DM 64% when answered" and "call at 4pm" whatever the order.
+    const callbacks = await readLiveCallbacks();
+    for (const t of built) {
+      const cb = callbacks.get(t.id);
+      if (cb) t.callback = cb;
+    }
+    const model = await readDmModel(file.deals);
+    const scored = scoreRows(built, model);
+    const queue = dmOrder ? orderDmFirst(scored).slice(0, limit) : scored;
 
     // The unfiltered total matters on screen: if the queue is 12 long, the answer
     // to "more calls per hour" is a bigger list, not a faster console.
@@ -143,6 +163,17 @@ export async function GET(req: Request) {
       stage: stageParam || null,
       fromEnrichment,
       diagnostic: diagnosticTier || null,
+      order: dmOrder ? "dm" : "work",
+      // How the DM-first tiers fill right now, over what was returned.
+      dmTiers: dmOrder
+        ? queue.reduce<Record<string, number>>((acc, t) => {
+            const k = DM_TIER_LABEL[dmTier(t)];
+            acc[k] = (acc[k] || 0) + 1;
+            return acc;
+          }, {})
+        : null,
+      callbacksDue: [...callbacks.values()].filter((c) => c.status === "due-now" || c.status === "today" || c.status === "overdue").length,
+      tapeRows: model.rows,
       // Open-today counts over the cold work order. All zero = no ranking today
       // (no file yet, or yesterday's), and the queue is in its old order.
       openTodayCounts: all.reduce<Record<string, number>>((acc, t) => {

@@ -64,7 +64,36 @@ export interface Fact {
  * much to trust the number, where the lead already stands, then history.
  */
 export function leadFacts(lead: CallTarget): Fact[] {
-  const facts: Fact[] = [
+  const facts: Fact[] = [];
+  /**
+   * A callback his own note asked for. First, because it changes what to say when the line connects
+   * ("you asked me to call back at four") and, at its time, it is the best DM signal on the list.
+   */
+  if (lead.callback) {
+    const s = lead.callback.status;
+    facts.push({
+      key: "callback",
+      label: s === "due-now" ? "Callback, due NOW" : s === "overdue" ? "Callback, overdue" : "Callback",
+      value: `${lead.callback.label}${lead.callback.from ? ` · "${lead.callback.from}"` : ""}`,
+      tone: s === "due-now" || s === "overdue" ? "good" : undefined,
+    });
+  }
+  /**
+   * DM reach (lib/dmReach.mjs). "x% when answered" is the number Kenneth asked for; the per-dial
+   * figure is what the DM-first view sorts on. The basis and n are printed because most of this is
+   * still prior: 3 live DM conversations on a 105-call tape (2026-11-16).
+   */
+  if (lead.dmReach) {
+    const r = lead.dmReach;
+    facts.push({
+      key: "dmReach",
+      label: "DM reach",
+      value: `${Math.round(r.pDm * 100)}% when answered · ${Math.round(r.pReach * 100)}% per dial · ${r.basis}${r.n ? `, n=${r.n}` : ""}`,
+      tone: r.pDm >= 0.5 ? "good" : r.pDm < 0.2 ? "warn" : undefined,
+    });
+    facts.push({ key: "dmWhy", label: "Why", value: r.why.join(" · "), long: true });
+  }
+  facts.push(
     { key: "stage", label: "Stage", value: lead.stage || "—" },
     { key: "rank", label: "Work rank", value: String(lead.rank) },
     { key: "band", label: "Band", value: lead.band || "cold" },
@@ -88,7 +117,7 @@ export function leadFacts(lead: CallTarget): Fact[] {
       value: lead.phoneSource === "enrichment" ? "enrichment (bosch)" : "pipeline (bmw)",
       tone: lead.phoneSource === "enrichment" ? "warn" : undefined,
     },
-  ];
+  );
 
   /**
    * Kenneth's manual R/Y/G. Shown because it now DECIDES the position of this

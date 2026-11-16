@@ -11,6 +11,9 @@
 import { NextResponse } from "next/server";
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
 import { logCall } from "@/lib/deals";
+import { runNoteActions } from "@/lib/noteActionsServer";
+import { startEmailDraft } from "@/lib/emailThem";
+import { instructsEmail } from "@/lib/noteActions.mjs";
 import { DISPOSITION_BY_KEY, GK_OUTCOME_KEYS, pipelineKeyOrDefault } from "@/lib/dialer";
 
 export const dynamic = "force-dynamic";
@@ -79,13 +82,22 @@ export async function POST(req: Request) {
     if (!deal) {
       return NextResponse.json({ ok: false, error: `no deal "${id}"` }, { status: 404 });
     }
+    // The note typed on the disposition can carry an instruction ("call back Thursday at 2", "email
+    // him"). The disposition already set its own default follow-up; a day or time he typed is more
+    // specific and wins. Runs AFTER the call is logged, and never fails the call record.
+    const actions = note ? await runNoteActions(key, { id: deal.id, extraText: note, trigger: "dial" }) : [];
+    // runNoteActions copied an instruction-bearing note into the deal, so the email lane can read it.
+    const drafting = key === "auctus" && instructsEmail(note) ? startEmailDraft(deal.id) : false;
+    const after = actions[0]?.patch;
     return NextResponse.json({
       ok: true,
       id: deal.id,
-      stage: deal.stage,
-      next_touch: deal.next_touch,
+      stage: after?.stage ?? deal.stage,
+      next_touch: after?.next_touch ?? deal.next_touch,
       disqualified: deal.qual.disqualified,
       logged: disp.key,
+      noteActions: actions[0]?.summary ?? [],
+      drafting,
     });
   } catch (err) {
     return NextResponse.json(

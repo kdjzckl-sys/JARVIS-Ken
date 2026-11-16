@@ -482,3 +482,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-16)
 [2026-11-16 09:12] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-11-16-sureflow-run15-phantombuster-decode.md (turns=33, cost=$1.3671)
+[2026-11-16 09:48] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-16-pirate-alumni.md (turns=32, cost=$2.4266)

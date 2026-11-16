@@ -35,7 +35,8 @@ export function DialConsole() {
   const [showKeys, setShowKeys] = useState(false);
   // The gatekeeper second axis is open, waiting on one keystroke.
   const [pendingGk, setPendingGk] = useState(false);
-  const [filter, setFilter] = useState<"" | "fresh" | "callbacks">("");
+  // "dm" = DM-first (Kenneth 11-16): open right now, highest chance of reaching the decision-maker.
+  const [filter, setFilter] = useState<"" | "fresh" | "callbacks" | "dm">("");
   const stats = useDialStats();
   const [best, setBest] = useState<{ dials: number; meetings: number }>({ dials: 0, meetings: 0 });
 
@@ -64,7 +65,8 @@ export function DialConsole() {
     setErr("");
     try {
       const qs = new URLSearchParams({ limit: "60" });
-      if (filter) qs.set("filter", filter);
+      if (filter === "dm") qs.set("order", "dm");
+      else if (filter) qs.set("filter", filter);
       const res = await fetch(`/api/dial/queue?${qs}`, { cache: "no-store" });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "queue failed");
@@ -319,7 +321,7 @@ export function DialConsole() {
       <HourCoach hour={win?.hour} stats={stats} />
 
       <div className="flex flex-wrap gap-2 px-6 py-3">
-        {(["", "fresh", "callbacks"] as const).map((f) => (
+        {(["", "dm", "fresh", "callbacks"] as const).map((f) => (
           <button
             key={f || "all"}
             onClick={() => setFilter(f)}
@@ -329,7 +331,7 @@ export function DialConsole() {
                 : "border-slate-700 text-slate-400 hover:text-slate-200"
             }`}
           >
-            {f === "" ? "All" : f === "fresh" ? "Never dialed" : "Callbacks"}
+            {f === "" ? "All" : f === "dm" ? "DM-first · open now" : f === "fresh" ? "Never dialed" : "Callbacks"}
           </button>
         ))}
         <button

@@ -38,6 +38,7 @@ import {
 } from "@/config/pipelines";
 import { sortLeads } from "./leadOrder.mjs";
 import { openRank } from "./openToday.mjs";
+import type { DmReach } from "./dmReach.mjs";
 import { diagnosticRank, type DiagnosticFit } from "@/lib/diagnosticFit";
 
 /* ────────────────────────────── calling window ────────────────────────────── */
@@ -236,6 +237,23 @@ export interface CallTarget {
    * 5pm", "Likely open (unverified)"). Absent = unknown hours, no badge.
    */
   openToday?: { s: string; b: string | null };
+  /**
+   * A callback Kenneth's note asked for, due today or overdue (lib/noteActionsServer.ts), with its
+   * status against the ET clock: "call at 4pm" is due-now at 4, not at 9. Absent = none on file.
+   */
+  callback?: {
+    date: string;
+    time: string | null;
+    window: { from: string; to: string; label: string } | null;
+    status: string | null;
+    label: string;
+    from?: string;
+  };
+  /**
+   * How likely this dial reaches the decision-maker rather than a gatekeeper (lib/dmReach.mjs):
+   * line type, segment and this lead's own tape, with sample sizes. Attached by /api/dial/queue.
+   */
+  dmReach?: DmReach;
 }
 
 export interface QueueOptions {

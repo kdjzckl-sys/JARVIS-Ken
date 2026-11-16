@@ -2861,7 +2861,7 @@
       "id": "renaissance-real-estate-of-hoboken-inc",
       "title": "Renaissance Real Estate of Hoboken Inc",
       "subtitle": "Demetrius Thompson Â· Broker / Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -2869,8 +2869,8 @@
       "priority": null,
       "qual": {
         "fit": 44,
-        "intent": 0,
-        "score": 44,
+        "intent": 4,
+        "score": 48,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -2884,9 +2884,9 @@
       "channels": {
         "email": "info@renaissancerealtors.com"
       },
-      "notes": "Hoboken owner-operator. Hoboken registration window. Phone via DOBI. Â· Signal: CALENDAR: Hoboken independent = Hoboken Jun 30 2026 rent registration exposure; buyer-rep mandate (2026-06-30) Â· src: https://www.zoominfo.com/p/Demetrius-Thompson/-919407108 Â· BMW fit 5 / signal 3 / reach 4 Â· Hoboken, NJ",
+      "notes": "Hoboken owner-operator. Hoboken registration window. Phone via DOBI. Â· Signal: CALENDAR: Hoboken independent = Hoboken Jun 30 2026 rent registration exposure; buyer-rep mandate (2026-06-30) Â· src: https://www.zoominfo.com/p/Demetrius-Thompson/-919407108 Â· BMW fit 5 / signal 3 / reach 4 Â· Hoboken, NJ\n\n11/16: left voicemail,",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-11-16"
     },
     {
       "id": "realty-one-group-hudson-llc",
@@ -6215,7 +6215,7 @@
       "id": "corner-property-management",
       "title": "Corner Property Management",
       "subtitle": "Tony Nardone Â· Founder & CEO",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -6223,8 +6223,8 @@
       "priority": null,
       "qual": {
         "fit": 44,
-        "intent": 0,
-        "score": 44,
+        "intent": 5,
+        "score": 49,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -6239,9 +6239,9 @@
         "email": "tnardone@cp-management.com",
         "linkedin": "https://www.linkedin.com/in/tony-nardone-mba-95528311/"
       },
-      "notes": "AAMC-accredited; all-NJ-county footprint; merged with Access Property Mgmt. Entry: Gap 5/14 multi-jurisdiction compliance; condo/HOA arm = second surface (Gap 3) Â· Signal: Operates across JC + Newark + Englewood rent-control regimes simultaneously Ã¢â‚¬â€ multi-jurisdiction Gap 5 buyer Â· src: https://www.cp-management.com/about/ Â· BMW fit 4 / signal 5 / reach 5 Â· Springfield, NJ",
+      "notes": "AAMC-accredited; all-NJ-county footprint; merged with Access Property Mgmt. Entry: Gap 5/14 multi-jurisdiction compliance; condo/HOA arm = second surface (Gap 3) Â· Signal: Operates across JC + Newark + Englewood rent-control regimes simultaneously Ã¢â‚¬â€ multi-jurisdiction Gap 5 buyer Â· src: https://www.cp-management.com/about/ Â· BMW fit 4 / signal 5 / reach 5 Â· Springfield, NJ\n11/16: left voicemail, email draft him ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-11-16"
     },
     {
       "id": "rem-residential",
@@ -20463,7 +20463,7 @@
       "id": "team-francesco-christies-ire-group-hoboken",
       "title": "Team Francesco / Christie's IRE Group Hoboken",
       "subtitle": "Robert Harris Â· Broker Associate / Managing Partner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -20471,8 +20471,8 @@
       "priority": null,
       "qual": {
         "fit": 48,
-        "intent": 0,
-        "score": 48,
+        "intent": 3,
+        "score": 51,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -20486,9 +20486,9 @@
       "channels": {
         "email": "robert@teamfrancesco.com"
       },
-      "notes": "Phone 646-334-0559. Â· Signal: Team Francesco managing partner Â· src: https://teamfrancesco.com/team Â· BMW fit 5 / signal 4 / reach 5 Â· Hoboken, NJ",
+      "notes": "Phone 646-334-0559. Â· Signal: Team Francesco managing partner Â· src: https://teamfrancesco.com/team Â· BMW fit 5 / signal 4 / reach 5 Â· Hoboken, NJ\n\n11/16: Not interested, was in a conference call.  try again",
       "created": "2026-08-04",
-      "updated": "2026-08-04"
+      "updated": "2026-11-16"
     },
     {
       "id": "cervelli-real-estate-property-management",
@@ -31084,7 +31084,7 @@
       "id": "cb-title-group-llc",
       "title": "CB Title Group LLC",
       "subtitle": "Cliff Bernstein Â· President",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -31108,9 +31108,9 @@
         "phone": "(973) 921-0990 ext. 240",
         "linkedin": "https://www.linkedin.com/in/cliff-bernstein"
       },
-      "notes": "NJ entity #0600087644 formed 2000-04-01 (~26 yrs). 12 named staff (3 mgmt / 5 sales / 4 production). Independent - own Proofpoint mail tenant, no roll-up. NY pricing page updated 2026-05-28. Only published direct extension besides North Star. Â· Signal: Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best Practices Certified with a named third-party auditor (Habif Arogeti & Wynne LLP) - the only third-party-audited Best Practices claim found in the whole NJ sweep. Pillar 3 service-provider assessment is a live process here, not a hypothetical. (2025-07-01) Â· src: https://cbtitlegroup.com/about/alta-best-practices-certified/ Â· BMW fit 5 / signal 4 / reach 5 Â· Springfield, NJ · SIGNAL CHECK 2026-11-12 STRONG: Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best Practices Certified with a named third-party auditor (Habif ",
+      "notes": "NJ entity #0600087644 formed 2000-04-01 (~26 yrs). 12 named staff (3 mgmt / 5 sales / 4 production). Independent - own Proofpoint mail tenant, no roll-up. NY pricing page updated 2026-05-28. Only published direct extension besides North Star. Â· Signal: Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best Practices Certified with a named third-party auditor (Habif Arogeti & Wynne LLP) - the only third-party-audited Best Practices claim found in the whole NJ sweep. Pillar 3 service-provider assessment is a live process here, not a hypothetical. (2025-07-01) Â· src: https://cbtitlegroup.com/about/alta-best-practices-certified/ Â· BMW fit 5 / signal 4 / reach 5 Â· Springfield, NJ · SIGNAL CHECK 2026-11-12 STRONG: Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best Practices Certified with a named third-party auditor (Habif \n\n11/16: he wants to be taken out of the system",
       "created": "2026-09-01",
-      "updated": "2026-09-01"
+      "updated": "2026-11-16"
     },
     {
       "id": "pittman-title-escrow",
@@ -32480,17 +32480,17 @@
       "id": "windrose-health-investors-llc",
       "title": "WindRose Health Investors, LLC",
       "subtitle": "Michael J. Spiciarich Â· CFO / CCO",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
       "source": "bmw:2026-09-04-njny-ib-pe",
       "priority": null,
       "qual": {
-        "fit": 50,
+        "fit": 38,
         "intent": 0,
-        "score": 50,
-        "band": "warm",
+        "score": 38,
+        "band": "cold",
         "checklist": {
           "budget": false,
           "authority": true,
@@ -32504,9 +32504,9 @@
         "phone": "212-887-2195",
         "linkedin": "https://www.linkedin.com/in/michael-spiciarich-7ba31a9"
       },
-      "notes": "HQ 375 Park Ave 28th Fl per ADV Item 1.F (CRD 160311, ACTIVE). Phone is the DIRECT tel: link on Spiciarich's own card at windrose.com/team/ (each team member carries a 212-887-21xx / 212-377-39xx direct dial; the ADV Item 1.F line 212-887-2105 is Director of Finance Teri Myers' card). Spiciarich = 'CCO' on ADV Schedule A (03/2018) and 'CFO / CCO' on the team page; finance bench under him: Director of Finance, Fund Controller, Associate Fund Controller. Twelve Operating Partners on the roster = the value-creation load is real. No CTO/data seat. No email found. NET-NEW this run (from the 09-03 ADV-only queue). Â· Signal: Completed the recapitalization of Verified Clinical Trials 2026-08-06; completed the sale of Altruix to Frazier Healthcare 2026-05-28; launched WindRose Gradient 2026-04-02; Clariness add-on under SubjectWell Feb 2026 - a recap, an exit and a platform launch inside five months on a 22-person firm with twelve Operating Partners (2026-08-06) Â· BMW fit 5 / signal 5 / reach 5 Â· New York, NY",
+      "notes": "HQ 375 Park Ave 28th Fl per ADV Item 1.F (CRD 160311, ACTIVE). Phone is the DIRECT tel: link on Spiciarich's own card at windrose.com/team/ (each team member carries a 212-887-21xx / 212-377-39xx direct dial; the ADV Item 1.F line 212-887-2105 is Director of Finance Teri Myers' card). Spiciarich = 'CCO' on ADV Schedule A (03/2018) and 'CFO / CCO' on the team page; finance bench under him: Director of Finance, Fund Controller, Associate Fund Controller. Twelve Operating Partners on the roster = the value-creation load is real. No CTO/data seat. No email found. NET-NEW this run (from the 09-03 ADV-only queue). Â· Signal: Completed the recapitalization of Verified Clinical Trials 2026-08-06; completed the sale of Altruix to Frazier Healthcare 2026-05-28; launched WindRose Gradient 2026-04-02; Clariness add-on under SubjectWell Feb 2026 - a recap, an exit and a platform launch inside five months on a 22-person firm with twelve Operating Partners (2026-08-06) Â· BMW fit 5 / signal 5 / reach 5 Â· New York, NY \n\n11/16: Email him lastname@windrose.com",
       "created": "2026-09-04",
-      "updated": "2026-09-04"
+      "updated": "2026-11-16"
     },
     {
       "id": "leeds-equity-partners",
@@ -34112,7 +34112,7 @@
       "id": "camassa-agency-inc",
       "title": "Camassa Agency, Inc.",
       "subtitle": "Frank P. Camassa Jr. Â· Broker / Owner (Broker of Record)",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -34136,9 +34136,9 @@
         "email": "frank@camassaagency.com",
         "phone": "732-915-8711"
       },
-      "notes": "RECOVERED FROM LAST RUN'S CUT LIST - this was named as the highest-value gap to close. DIAGNOSIS CORRECTED: last run called it an expired TLS certificate, but https://camassaagency.com actually returns a 26-byte 'Website Disabled' body - this is DEAD VENDOR HOSTING on the HTTPS vhost, not a cert problem. The site serves perfectly over http://, which is how it was recovered. STATE-REGISTRY CONFIRMED, the only such confirmation in this entire run: NJ REC ref 7800471, 'CAMASSA AGENCY INC', 186 Locust Ave / PO Box 338, West Long Branch NJ 07764, Broker of Record 'CAMASSA JR,FRANK P', status ACTIVELY LICENSED, expires 06/30/2027, office 732-222-4100 - name, address, phone and role all match the firm site independently. 732-915-8711 is published as his own mobile in the firm's agent table = verified direct. Email decoded from the site's own Joomla anti-spam obfuscation, not guessed. Published farm list: Eatontown, Fair Haven, Little Silver, Long Branch, Monmouth Beach, Ocean Twp, Oceanport, Red Bank, Rumson, Sea Bright, Shrewsbury, Tinton Falls, West Long Branch. At 8 agents it sits exactly on the floor. Expired TLS + a Joomla site + a 1979 licence = genuine unmet tech need, and two dated ordinances landing on two of its own farm towns inside six weeks. Â· Signal: Eatontown Ord. 17-2026, adopted 2026-08-26, repealed and replaced Chapter 116 (Certificates of Occupancy) IN FULL. Read the 8-page PDF end to end: Sec.116-2(a) makes it unlawful for 'anyone person, owner, agent/broker firm, partnership, association, corporation or the like' to rent or lease without the owner first obtaining a CO; Sec.116-2(b) names 'real estate broker' as a liable party on commercial and industrial; Sec.116-4 imposes a hard per-turnover filing window on the OWNER - not more than 30 days prior nor less than 10 days after a tenant vacates. Camassa's own site names Eatontown in its published farm list. SECOND ordinance on the same firm: Long Branch Ord. O-16-26, adopted 2026-07-22, amends Code Sec.262-25 on issuance of COs for 1-4 family dwellings AND bars rentals of those dwellings for terms under 60 days - Long Branch is also a published Camassa farm town, and their own property search carries a 'Rental' type. (2026-08-26) Â· BMW fit 5 / signal 5 / reach 5 Â· West Long Branch, NJ",
+      "notes": "RECOVERED FROM LAST RUN'S CUT LIST - this was named as the highest-value gap to close. DIAGNOSIS CORRECTED: last run called it an expired TLS certificate, but https://camassaagency.com actually returns a 26-byte 'Website Disabled' body - this is DEAD VENDOR HOSTING on the HTTPS vhost, not a cert problem. The site serves perfectly over http://, which is how it was recovered. STATE-REGISTRY CONFIRMED, the only such confirmation in this entire run: NJ REC ref 7800471, 'CAMASSA AGENCY INC', 186 Locust Ave / PO Box 338, West Long Branch NJ 07764, Broker of Record 'CAMASSA JR,FRANK P', status ACTIVELY LICENSED, expires 06/30/2027, office 732-222-4100 - name, address, phone and role all match the firm site independently. 732-915-8711 is published as his own mobile in the firm's agent table = verified direct. Email decoded from the site's own Joomla anti-spam obfuscation, not guessed. Published farm list: Eatontown, Fair Haven, Little Silver, Long Branch, Monmouth Beach, Ocean Twp, Oceanport, Red Bank, Rumson, Sea Bright, Shrewsbury, Tinton Falls, West Long Branch. At 8 agents it sits exactly on the floor. Expired TLS + a Joomla site + a 1979 licence = genuine unmet tech need, and two dated ordinances landing on two of its own farm towns inside six weeks. Â· Signal: Eatontown Ord. 17-2026, adopted 2026-08-26, repealed and replaced Chapter 116 (Certificates of Occupancy) IN FULL. Read the 8-page PDF end to end: Sec.116-2(a) makes it unlawful for 'anyone person, owner, agent/broker firm, partnership, association, corporation or the like' to rent or lease without the owner first obtaining a CO; Sec.116-2(b) names 'real estate broker' as a liable party on commercial and industrial; Sec.116-4 imposes a hard per-turnover filing window on the OWNER - not more than 30 days prior nor less than 10 days after a tenant vacates. Camassa's own site names Eatontown in its published farm list. SECOND ordinance on the same firm: Long Branch Ord. O-16-26, adopted 2026-07-22, amends Code Sec.262-25 on issuance of COs for 1-4 family dwellings AND bars rentals of those dwellings for terms under 60 days - Long Branch is also a published Camassa farm town, and their own property search carries a 'Rental' type. (2026-08-26) Â· BMW fit 5 / signal 5 / reach 5 Â· West Long Branch, NJ\n\n11/16: left voicemail ",
       "created": "2026-09-09",
-      "updated": "2026-09-09"
+      "updated": "2026-11-16"
     },
     {
       "id": "jamie-pavlis-real-estate-inc",
@@ -36661,7 +36661,7 @@
       "id": "dinosaur-financial-group-llc",
       "title": "Dinosaur Financial Group, L.L.C.",
       "subtitle": "Glenn Grossman · CEO and Founder (FINRA: President/CEO/Managing Member)",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -36685,9 +36685,9 @@
         "phone": "212-448-9944",
         "linkedin": "https://www.linkedin.com/in/glenn-grossman-9855954/"
       },
-      "notes": "LIVE SITE IS dinogroup.com (not dinosaurfinancial.com). FINRA CRD 104446 ACTIVE/Approved, firmSize Small, 6 regulatory + 1 arbitration. X-17A-5 FOCUS filed 2026-03-31 (acc 0001125062-26-000003) = independent proof of current operation. ONLY lead here whose LinkedIn page was actually rendered and content-matched (name + Founder and CEO + Dinosaur Group Holdings all on-page); every other LI on this list is search-index-confirmed only. No in-house eng team. Third dated item: CFO hire Zakhar Suleymanov 2025-09-24. Alt DMs: Suleymanov (CFO), Anthony Joseph Giorgio (CCO/AMLCO). The net-capital AWC is the cleanest cold-open on the list. · Signal: Mar 2 2026: strategic investment and partnership with Quam Plus International Financial Limited - \"has announced a strategic investment by and collaborative partnership with Quam Plus International Financial Limited\". Compounding compliance hook: May 20 2026 FINRA AWC $85,000, firm \"operated below minimum net capital requirements for 19 of 20 months between April 2022 and November 2023\" (2026-03-02) · BMW fit 5 / signal 5 / reach 5 · New York, NY",
+      "notes": "LIVE SITE IS dinogroup.com (not dinosaurfinancial.com). FINRA CRD 104446 ACTIVE/Approved, firmSize Small, 6 regulatory + 1 arbitration. X-17A-5 FOCUS filed 2026-03-31 (acc 0001125062-26-000003) = independent proof of current operation. ONLY lead here whose LinkedIn page was actually rendered and content-matched (name + Founder and CEO + Dinosaur Group Holdings all on-page); every other LI on this list is search-index-confirmed only. No in-house eng team. Third dated item: CFO hire Zakhar Suleymanov 2025-09-24. Alt DMs: Suleymanov (CFO), Anthony Joseph Giorgio (CCO/AMLCO). The net-capital AWC is the cleanest cold-open on the list. · Signal: Mar 2 2026: strategic investment and partnership with Quam Plus International Financial Limited - \"has announced a strategic investment by and collaborative partnership with Quam Plus International Financial Limited\". Compounding compliance hook: May 20 2026 FINRA AWC $85,000, firm \"operated below minimum net capital requirements for 19 of 20 months between April 2022 and November 2023\" (2026-03-02) · BMW fit 5 / signal 5 / reach 5 · New York, NY \n\n11/16: Line got cut and there is no directory for Glenn ",
       "created": "2026-09-20",
-      "updated": "2026-09-20"
+      "updated": "2026-11-16"
     },
     {
       "id": "r-f-lafferty-co-inc",
@@ -37175,17 +37175,17 @@
       "id": "truarc-partners",
       "title": "TruArc Partners",
       "subtitle": "Alan Mantel · Co-Managing Partner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
       "source": "bmw:2026-09-17-njny-ib-pe",
       "priority": null,
       "qual": {
-        "fit": 50,
+        "fit": 37,
         "intent": 0,
-        "score": 50,
-        "band": "warm",
+        "score": 37,
+        "band": "cold",
         "checklist": {
           "budget": false,
           "authority": true,
@@ -37199,9 +37199,9 @@
         "phone": "212-508-3300",
         "linkedin": "https://www.linkedin.com/in/alan-mantel-8930b539/"
       },
-      "notes": "Alt DMs: co-managing partners Ogden Phipps II and John Pless; CFO Jonathan Dworkin. Successor firm to Snow Phipps Group (legacy entity's own ADV shows only 2 employees — treat Snow Phipps as absorbed/renamed, not a separate live lead). · Signal: Closed TruArc Partners Fund V at $1.2B, exceeding its $1.1B target, for specialty-manufacturing and business-services investing (2026-07-21) · BMW fit 5 / signal 5 / reach 5 · New York, NY · SIGNAL CHECK 2026-11-12 STRONG: Closed TruArc Partners Fund V at $1.2B, exceeding its $1.1B target, for specialty-manufacturing and business-services investing (2026-07-21) ",
+      "notes": "Alt DMs: co-managing partners Ogden Phipps II and John Pless; CFO Jonathan Dworkin. Successor firm to Snow Phipps Group (legacy entity's own ADV shows only 2 employees — treat Snow Phipps as absorbed/renamed, not a separate live lead). · Signal: Closed TruArc Partners Fund V at $1.2B, exceeding its $1.1B target, for specialty-manufacturing and business-services investing (2026-07-21) · BMW fit 5 / signal 5 / reach 5 · New York, NY · SIGNAL CHECK 2026-11-12 STRONG: Closed TruArc Partners Fund V at $1.2B, exceeding its $1.1B target, for specialty-manufacturing and business-services investing (2026-07-21) \n\ncontact@truarcpartners.com 11/16: email not in the office today, call Tuesday",
       "created": "2026-09-20",
-      "updated": "2026-09-20"
+      "updated": "2026-11-16"
     },
     {
       "id": "behrman-capital",

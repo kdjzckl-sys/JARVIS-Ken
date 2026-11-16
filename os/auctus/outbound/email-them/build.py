@@ -37,10 +37,35 @@ LEDGER = HERE / "drafted.json"
 TODAY = dt.date(2026, 11, 12) if "--today-fixed" in sys.argv else dt.date.today()
 NL = "\n"
 
-INSTR = re.compile(r"\b(?:e-?mail|send (?:an )?e-?mail to)\s+(?:them|her|him|the (?:owner|broker|contact))\b", re.I)
+# ONE pattern, shared with the cockpit's save hook: EMAIL_INSTR_SOURCE in
+# jarvis-ui/apps/web/lib/noteActions.mjs. noteActions.test.mjs reads this line and fails if the two drift.
+# Widened 2026-11-16: "send an email", "Call back tomorrow or send an email" and "Send email to x@y.com"
+# never matched the old "email them/her/him"-only form, so six instructions sat undrafted.
+INSTR = re.compile(r"\b(?:e-?mail\s+(?:them|her|him|the\s+(?:owner|broker|contact|office|team))|send\s+(?:(?:them|her|him)\s+)?(?:an?\s+)?(?:follow[- ]?up\s+)?e-?mail|(?:shoot|drop)\s+(?:them|her|him)\s+an?\s+e-?mail|e-?mail\s+(?:is|was)\s+(?:the\s+)?(?:best|preferred)|(?:follow[- ]?up|reach\s+out)\s+(?:by|via|over|through)\s+e-?mail|prefers?\s+e-?mail)\b", re.I)
+# "don't email him", "already emailed" ... a negated instruction is not an instruction.
+NEG = re.compile(r"(?:don'?t|do not|no need to|already|never|didn'?t)\s+(?:\w+\s+){0,2}$", re.I)
+# An instruction older than this is reported, not drafted: a follow-up that says "I called" two months
+# after the call reads wrong, and Kenneth has usually moved on. Undated notes use last_contacted/updated.
+STALE_DAYS = 21
 EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,24}")
 TEMPLATE_LOCAL = {"firstname", "first.last", "first_last", "firstlast", "first", "last", "flast", "f.last",
-                  "firstinitiallastname", "name", "yourname", "email"}
+                  "firstinitiallastname", "name", "yourname", "email", "lastname", "last.first", "lastfirst",
+                  "last_first", "firstname.lastname", "firstnamelastname", "first.lastname", "flastname",
+                  "firstinitial.lastname", "firstl", "lastf", "lastnamefirstinitial", "firstname_lastname"}
+# A PATTERN given on the call ("email him lastname@windrose.com") is the firm telling you its address
+# format, so it is resolved against the decision-maker's name. It is never taken literally (the 11-16
+# WindRose draft went to lastname@windrose.com and would have bounced), and a template that was NOT
+# given on the call (an enrichment guess) is still never used.
+PATTERN = {
+    "firstname": "{f}", "first": "{f}", "lastname": "{l}", "last": "{l}",
+    "first.last": "{f}.{l}", "firstname.lastname": "{f}.{l}", "first.lastname": "{f}.{l}",
+    "first_last": "{f}_{l}", "firstname_lastname": "{f}_{l}",
+    "firstlast": "{f}{l}", "firstnamelastname": "{f}{l}",
+    "flast": "{fi}{l}", "flastname": "{fi}{l}", "firstinitiallastname": "{fi}{l}", "f.last": "{fi}.{l}",
+    "firstinitial.lastname": "{fi}.{l}", "firstl": "{f}{li}",
+    "last.first": "{l}.{f}", "lastfirst": "{l}{f}", "last_first": "{l}_{f}", "lastf": "{l}{fi}",
+    "lastnamefirstinitial": "{l}{fi}",
+}
 STATUS_WORDS = {"guessed", "verified", "pattern-matched"}
 GENERIC = re.compile(r"^(info|contact|office|admin|hello|sales|inquiries|inquiry|team|mail|frontdesk|reception|support)\b", re.I)
 NICK = {"richard": ["dick", "rick", "rich"], "robert": ["bob", "rob"], "william": ["bill", "will"],
@@ -64,6 +89,7 @@ LINE = {
     "all-island-property-options": "Every missed call from an owner or tenant costs a management company, and we set up AI that answers, logs and routes those calls when the office is busy.",
     "atl-partners": "Congrats on the COO role. At a 14-person firm the ops seat carries a lot of reporting and back and forth, and I can show you two or three pieces AI could take over first.",
     "librett-real-estate-group": "New Rochelle's lead certificate rule means a lot of inspection dates and re-certifications to track across your rentals, and we set up AI that tracks them and drafts the paperwork.",
+    "windrose-health-investors-llc": "A recap, an exit and the Gradient launch inside five months is a lot of reporting and back and forth for a 22-person team, and I can show you two or three pieces of that AI could take off the finance side first.",
 }
 SUBJECT = {
     "monarch-title-agency-inc": "Order entry at Monarch Title",
@@ -78,11 +104,13 @@ SUBJECT = {
     "atl-partners": "Your first year as COO",
     "librett-real-estate-group": "New Rochelle's lead certificate rule",
 }
+# Order matters: first match wins. Investment firms sit ABOVE health, because a healthcare PE firm
+# ("WindRose Health Investors") is a fund, not a clinic, and got the front-desk line on 2026-11-16.
 VERTICAL = [
     (re.compile(r"title|settlement|abstract", re.I), "Title shops spend a lot of the day on order entry, search follow-ups and closing paperwork, and that's the work we set AI up to handle."),
     (re.compile(r"-pm-|property management|propert(y|ies)", re.I), "Every missed call from an owner or tenant costs a management company, and we set up AI that answers, logs and routes those calls when the office is busy."),
+    (re.compile(r"ib-pe|capital|partners|advis|investors|investment", re.I), "Firms your size carry a lot of reporting and back and forth on a small team, and I can show you two or three pieces AI could take over first."),
     (re.compile(r"health|medical|clinic|dental", re.I), "Scheduling, reminders and intake take up a lot of the front desk's day, and that's the kind of work we set AI up to handle."),
-    (re.compile(r"ib-pe|capital|partners|advis", re.I), "Firms your size carry a lot of reporting and back and forth on a small team, and I can show you two or three pieces AI could take over first."),
     (re.compile(r"re-|real[- ]estate|realt|brokerage|homes", re.I), "Teams your size spend a lot of time on listing paperwork, transaction files and client follow-ups, and that's the kind of work we set AI up to take off the staff."),
 ]
 
@@ -108,6 +136,52 @@ def dm_names(subtitle: str) -> tuple[str, list[str]]:
     return first, toks
 
 
+def instructs(seg: str) -> bool:
+    """The segment tells us to email the lead, and isn't negated ("don't email him")."""
+    m = INSTR.search(seg or "")
+    return bool(m) and not NEG.search(seg[:m.start()][-30:])
+
+
+SUFFIX = {"jr", "sr", "ii", "iii", "iv", "cpa", "esq", "md", "phd", "cfa", "mba", "pe", "jd"}
+
+
+def dm_first_last(subtitle: str) -> tuple[str, str]:
+    """("michael", "spiciarich") from "Michael J. Spiciarich · CFO / CCO". Lowercase letters only, so
+    O'Brien -> obrien. Empty when the subtitle doesn't carry a first AND last name."""
+    head = re.split(r"\s*[·|,;]\s*", subtitle or "")[0]
+    toks = [re.sub(r"[^a-z]", "", t.lower()) for t in head.split()]
+    toks = [t for t in toks if t and t not in SUFFIX]
+    if len(toks) < 2 or len(toks[0]) < 2 or len(toks[-1]) < 2:
+        return "", ""
+    return toks[0], toks[-1]
+
+
+def resolve_pattern(addr: str, subtitle: str) -> str:
+    """lastname@windrose.com + "Michael J. Spiciarich" -> spiciarich@windrose.com. "" when the local
+    part isn't a known pattern or the decision-maker's name isn't on file (then nothing is guessed)."""
+    local, _, dom = addr.strip().rstrip(".,;:").partition("@")
+    tmpl = PATTERN.get(local.lower())
+    if not tmpl or not dom:
+        return ""
+    f, last = dm_first_last(subtitle)
+    if not f or not last:
+        return ""
+    return tmpl.format(f=f, l=last, fi=f[0], li=last[0]) + "@" + dom.lower()
+
+
+def instruction_age(deal: dict, seg: str) -> int | None:
+    """Days since the instruction was written: the note's own date, else the lead's last contact."""
+    day = note_date(seg)
+    if not day:
+        for k in ("last_contacted", "updated"):
+            try:
+                day = dt.date.fromisoformat(str(deal.get(k) or "")[:10])
+                break
+            except ValueError:
+                continue
+    return (TODAY - day).days if day else None
+
+
 def pick(deal: dict, seg: str) -> tuple[str, str, list]:
     """-> (address, why, ranked candidates)"""
     first, toks = dm_names(deal.get("subtitle", ""))
@@ -123,7 +197,11 @@ def pick(deal: dict, seg: str) -> tuple[str, str, list]:
         c[2].append(why)
 
     for a in EMAIL.findall(seg):
-        add(a, 100, "given on the call")
+        resolved = resolve_pattern(a, deal.get("subtitle", ""))
+        if resolved:
+            add(resolved, 100, f"address format given on the call ({a.split('@')[0]}@), filled in with the decision-maker's name")
+        else:
+            add(a, 100, "given on the call")
     for a in EMAIL.findall(deal.get("notes", "")):
         add(a, 5, "in the deal notes")
     ch = str((deal.get("channels") or {}).get("email") or "")
@@ -296,15 +374,24 @@ def main() -> int:
     for d in deals:
         if (d.get("qual") or {}).get("disqualified") or d.get("stage") in ("won", "lost"):
             continue
-        segs = [s for s in segments(d.get("notes", "")) if INSTR.search(s)]
+        segs = [s for s in segments(d.get("notes", "")) if instructs(s)]
         if not segs:
             continue
         seg = segs[-1]  # the latest instruction
         # The key covers the instruction AND every usable address on the deal, so typing the real address
         # into the note later (after a NO ADDRESS) re-runs the lead, while re-saving the same note doesn't.
-        addrs = sorted({a.lower() for a in EMAIL.findall(d.get("notes", "") + " " + str((d.get("channels") or {}).get("email") or "")) if valid(a)})
+        # A pattern given on the call counts in its RESOLVED form, so fixing the DM's name re-runs it too.
+        found = EMAIL.findall(d.get("notes", "") + " " + str((d.get("channels") or {}).get("email") or ""))
+        addrs = sorted({a.lower() for a in found if valid(a)} | {r for a in EMAIL.findall(seg) if (r := resolve_pattern(a, d.get("subtitle", "")))})
         key = d["id"] + ":" + hashlib.sha1((seg + "|" + ",".join(addrs)).encode()).hexdigest()[:10]
         if key in done:
+            continue
+        age = instruction_age(d, seg)
+        if age is not None and age > STALE_DAYS:
+            # Recorded so it is evaluated once, and listed in report.json, never drafted.
+            done[key] = {"status": "stale", "age_days": age, "at": dt.datetime.now().isoformat(timespec="seconds")}
+            report.append({"id": d["id"], "title": d["title"], "instruction": seg[-220:], "key": key,
+                           "status": f"STALE: written {age} days ago (> {STALE_DAYS}); not drafted"})
             continue
         to, why, ranked = pick(d, seg)
         if not to and "--no-web" not in sys.argv:
@@ -349,7 +436,9 @@ def main() -> int:
     for r in report:
         print(f"{r['status'][:9]:9} {r['title'][:44]:44} -> {r.get('to', '-'):38} | {r.get('why', r['status'])[:90]}"
               + (f" | VOICE {r['voice']}" if r.get("voice") not in (None, "ok") else ""))
-    print(f"{len(out)} drafts staged, {sum(1 for r in report if r['status'] != 'DRAFT')} without a usable address")
+    no_addr = sum(1 for r in report if r["status"].startswith("NO ADDRESS"))
+    stale = sum(1 for r in report if r["status"].startswith("STALE"))
+    print(f"{len(out)} drafts staged, {no_addr} without a usable address, {stale} stale (> {STALE_DAYS} days, reported not drafted)")
     return 0
 
 
