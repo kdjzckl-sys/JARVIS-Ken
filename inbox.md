@@ -485,3 +485,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-16 09:48] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-16-pirate-alumni.md (turns=32, cost=$2.4266)
 [2026-11-16 16:10] kenny ran — areas\personal\kenny\podcast-brief.md (turns=17, cost=$1.1888)
 - [2026-11-16 16:22] is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story.
+[2026-11-16 16:44] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-16-markets-close.md (turns=11, cost=$1.1574)

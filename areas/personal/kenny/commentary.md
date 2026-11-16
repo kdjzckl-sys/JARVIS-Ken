@@ -1,39 +1,47 @@
-# Markets read — 2026-11-16 pre-market
+# Markets read — 2026-11-16 close
 
-_As of 09:05 ET._
+_As of 16:39 ET._
 
-**Fed-meeting odds** (ZQ futures + Atlanta Fed SOFR options via engine; quote_date 2026-11-13 / options report_date 2026-11-12; current range 375-400):
-- **Dec 9, 2026:** hike 100% / hold 0% / cut 0%; cumulative vs 375-400: higher 100% (SOFR options 98.38% — gap 1.6pp); ZQ futures ZQZ26 + Atlanta Fed SOFR via engine, quote 2026-11-13
-- **Jan 27, 2027:** hike 74.1% / hold 25.9% / cut 0%; cumulative vs 375-400: higher 100% (SOFR options 92.69% — gap 7.3pp); same sources
-- **Mar 17, 2027:** hike 70.9% / hold 29.1% / cut 0%; cumulative vs 375-400: higher 100% (SOFR options window not available for Mar 17); same sources
-- **Apr 28, 2027:** hike 35.1% / hold 64.9% / cut 0%; cumulative vs 375-400: higher 100% (SOFR options window not available; note: by Jun 9 2027 futures-options gap reaches 11.6pp; by Jul 28, 16.5pp — material divergence at far meetings, flag for council); same sources
+---
+
+**Fed-meeting odds** (snapshot as of 2026-11-15 19:46 ET — engine CLI timed out; fallback: fomc-dashboard-sigma.vercel.app/fed, page generated 2026-11-16 21:40 ET, engine data stale by ~1 day):
+- **2026-12-09:** hike 74.3% / hold 25.7% / cut 0.0% this meeting (model); cumulative vs 3.75–4.00%: higher 74.3% (SOFR options 91.1%, CME futures 100% hike). Note: CME futures pricing 100% Dec 9 hike vs model's 74.3% — 25.7pp gap, instruments disagree.
+- **2027-01-27:** hike 94.1% / hold 5.9% / cut 0.0% (model); cumulative vs 3.75–4.00%: higher ~94.1% (futures 74.1%).
+- **2027-03-17:** hike 100% / hold 0% / cut 0.0% (model); cumulative vs 3.75–4.00%: higher 100% (futures 70.9%).
+- **2027-04-28:** hike 98.7% / hold 1.3% / cut 0.0% (model); cumulative vs 3.75–4.00%: higher 98.7% (futures 35.1%).
+
+_Source: fomc-dashboard-sigma.vercel.app/fed, snapshot of 2026-11-15 engine run. Figures labeled "snapshot as of 2026-11-15 19:46." Secondhand aggregator figures (Robinhood prediction market: Dec 9 hike 72%): broadly consistent with model, unverified secondhand, within 2.3pp of model — no material disagreement._
 
 ---
 
 ## Tape
 
-Bifurcated risk-on into Monday. Dow futures are leading (+0.35%) on Trump's weekend comments that the Iran war will end "fairly soon," while Nasdaq 100 futures are slipping — the same value-over-tech split that defined last week. The S&P snapped a four-week losing streak (+2.51% WoW) but the finish was ugly: S&P closed 7,561.67 on Friday, Nasdaq 25,136.27, with NVDA down its sixth consecutive week (-12.75% WoW) on the Jensen Huang succession vacuum. Today is data-light — no 8:30 ET print — but tomorrow is a double binary: **Oct Retail Sales at 8:30 ET + NVDA Q3 FY27 earnings after close**. Everything in the pre-market is positioning for that. The 10Y closed Friday at 5.154%, a fresh cycle high, with Dec 9 hike locked at 100% (engine). The single variable driving the tape is NVDA: the succession narrative either clarifies or deepens Tuesday, and the basket moves with it.
+Risk-off and accelerating into the close, the third straight down session. The single variable is NVDA: Jensen Huang's resignation and tomorrow's Q3 FY2027 earnings print under interim CEO Colette Kress wiped conviction out of the AI-capex trade. Morgan Stanley cut 2027–2028 data center estimates −10% going into the report; AMD and TSM were added collateral damage from a separate China chip-export compliance investigation out of Singapore. Warsh's "AI might disappoint" comment gave Treasuries a mild bid and pulled the 10Y off Friday's 5.17% high to ~5.13%, but that wasn't enough to form any equity floor. DXY at a 19-month high (highest since April 2025) pressured gold and EM. The market isn't pricing in a thesis reversal — it's pricing in a binary event with leadership uncertainty attached. The read: distribution, not capitulation, ahead of a gate print.
 
 ## Moves that matter
 
-- **NVDA** $162.85 (−12.75% WoW as of Fri Nov 13 close; Yahoo Finance / Weekly review 2026-11-16): Interim CEO Colette Kress (CFO-to-interim), no permanent successor named. Six consecutive weekly declines — longest streak since October 2012. Earnings Tuesday AH: bar elevated post-$96.2B August quarter; succession narrative is as important as the guide. Pre-market direction: flat-to-weak, event vol loading.
-- **10Y UST** 5.154% (Glass Desk weekly review, accessed 2026-11-16; rose from 4.859% over the week): 2Y est. ~4.85% → 2s10s est. +30bps (derived: 5.154 − 4.854; 2Y unconfirmed this run). Oct CPI +0.4%/+0.3% core + PPI +0.3% MoM/+6.5% YoY printed last week; Dec hike 100% priced. If 2Y keeps pace, the bear steepener compresses multiples on rate-sensitive tech.
-- **WTI crude** est. ~$87 area (undated live tracker; Iran risk premium intact, no ceasefire confirmed): Trump's "fairly soon" comments compress the geopolitical bid slightly. No WTI print confirmed this run. Watch direction at cash open — sub-$85 gives rate-sensitive names room to breathe; above $90 re-lights the Aug CPI echo fuse for Dec data.
-- **Dow/value** futures +0.35% (Benzinga Nov 16 2026, Scanx.trade, accessed 2026-11-16): Energy, industrials, pharma are the beneficiaries of the high-rates/Iran-peace setup. The rotation that ran all week sets up again. MRK and LLY (defensive pharma) have been the watchlist outperformers in this high-rate environment.
-- **GEV** ~$774 area (last confirmed Nov 9 state.md; unconfirmed this run): Moratorium-act unwind drove a +10% session on Nov 10. Power/grid names have partially decoupled from silicon — contracted revenue thesis doesn't require NVDA. Watch today's open for confirmation that the bounce held.
+- **S&P 500** ~7,417 (−1.9%): Third straight down day; AI-capex derating + 10Y ≥ 5.1% rate regime are the twin weights. Source: Investrade close recap, 2026-11-16.
+- **Nasdaq** ~24,509 (−2.5%): Semi-led; NDX entered correction ~Nov 5 (−11.9% from ATH per AP/InvestmentNews) and extending. Source: Investrade, 2026-11-16.
+- **VIX** 23.09 (+19.65%): Largest single-day VIX spike in this correction wave — binary fear priced in. Source: Yahoo Finance midday, 2026-11-16.
+- **10Y UST** ~5.13% (from ~5.17% Friday): Warsh "AI might disappoint" bid gave a 4bp pullback. 2Y not sourced for Nov 16 close; estimated ~4.90% based on Oct trajectory. Derived 2s10s ≈ +23bps (10Y 5.13% − 2Y ~4.90% est. = +23bps approximate; 2Y approximate only). Curve has flattened from +36bps on 2026-09-14 — Dec 9 hike front-loading compressing the spread. Source: CNBC bonds desk, 2026-11-16; 2Y estimated from MortgageNewsDaily Sept 14 baseline.
+- **NVDA** ~$155–156 (−4.1% to −4.7%): Jensen Huang resigned; Q3 FY2027 earnings Tuesday AM — consensus rev $109.1B (+91% YoY), EPS $2.47 (CNBC). Chart pricing leadership uncertainty + pre-earnings derisking, not the guide itself. Source: Motley Fool / Finviz, 2026-11-16.
+- **AMD** $504.71 (−5.50%): Singapore data center chip-to-China export compliance investigation adding stock-specific pressure on top of the AI-basket selloff. Source: Motley Fool 3:58 PM close, 2026-11-16.
+- **DXY** ~103.41 (19-month high, highest since April 2025): Dollar strength driven by rate-hike repricing + risk-off flows. Pressuring gold, EM, and commodity complex. Source: Yahoo Finance / Rio Times, 2026-11-16.
+- **Gold** ~$3,853 (−0.85%): Strong dollar + 10Y at 5.13% reducing gold's rate-hedge premium. Source: Yahoo Finance midday, 2026-11-16.
+- **WTI** ~$87.53 (−1.12%): Approximate; source date uncertain. DXY headwind + demand-read softness cited. Source: Schwab market update (approximate date).
 
 ## AI-infra basket
 
-NVDA's succession vacuum is the structural weight. Interim CEO Kress is a CFO transition, not a product visionary — the multiple stays compressed until a named successor arrives. The Sanders/AOC AI Data Center Moratorium Act is a tail risk (not law, but a valuation-repricing catalyst whenever it resurfaces). CEG, GEV, and nuclear-power names have partially decoupled: power demand is real and contracted independent of AI chip leadership. NVDA earnings Tuesday AH is the read-through for the full basket — guide-up with strategic succession commentary could rip AI-infra 8–12%; guide-miss or no CEO update could extend the drawdown toward $140–145 on NVDA and drag the basket another 8–10%.
+Distribution across the full stack: NVDA −4%+, AMD −5.5%, TSM −5% (247WallSt). No confirmed Nov 16 close for GEV, VST, CEG, ANET, or VRT — power/grid names carry a PJM auction policy risk flag per Barron's; treat as likely down on AI-basket sympathy. The offsetting signal today: Blackstone Digital Infrastructure Trust acquiring 75.1% stake in AWS data center joint ventures (~$5B portfolio, Finimize Nov 16) — positive for DLR/EQIX and the data-center REIT sub-basket long-term, but not enough to defend against the NVDA overhang today. The thesis is intact; the NVDA print Tuesday is the credibility gate for the next leg up.
 
 ## Deals & IPOs
 
-Nothing material found in pre-market scan for November 16. No IPO pricings confirmed this run.
+- **LLY** acquiring Calytrix Bio for up to $1.5B — watchlist name, bolt-on pipeline deal. Source: Finimize Monday deal roundup, 2026-11-16.
+- **JNJ** acquiring Ollin Biosciences for up to $3.33B. Source: Finimize, 2026-11-16.
+- **Blackstone Digital Infrastructure Trust** acquiring 75.1% stake in AWS data center JVs, portfolio ~$5B — data-center REIT adjacent, bullish for the buildout narrative. Source: Finimize, 2026-11-16.
+- **Aon** reportedly nearing $17B acquisition of USI from KKR. Source: CNBC, undated.
+- **Windward Bio IPO** priced at $225M; **Rezera** postponed its IPO. IPO market confidence described as "fragile." Source: Citeline, 2026-11-16.
 
 ## The sensitivity
 
-**NVDA Tuesday AH (Nov 17):** guide-up + succession clarity → basket +8–12%, 10Y may ease slightly on risk-on; guide-miss or no CEO update → NVDA $140–145 (−10% from here) + AI-infra basket −8–10% further. Secondary flip: **Oct Retail Sales 8:30 ET tomorrow** — a strong print (+0.5%+ MoM) pushes 10Y above 5.20% and raises Dec 50bp hike odds (currently 9.9% per engine vs 90.1% for 25bp).
-
----
-
-_Sources: Benzinga Nov 16 2026 (pre-market direction, Trump Iran); Yahoo Finance Nov 13 2026 (SPX/NDX/Dow close); Weekly Market Review Glass Desk Nov 13 2026 (10Y 5.154%); NVIDIA 8-K SEC EDGAR Nov 12 2026 (CEO transition); CappNotes / Yahoo Finance Nov 13 2026 (PPI +0.3% MoM, +6.5% YoY); fedratecalc.com economic calendar (retail sales Nov 17). FOMC engine: ZQ futures + Atlanta Fed SOFR options, engine quote 2026-11-13, options report 2026-11-12. WTI est. — no confirmed live pull this run (RAM floor blocked web-fetch agent at 09:05 ET; inline WebSearch returned undated tracker). All Friday closes as of NYSE close Nov 13 2026._
+NVDA Q3 FY2027 earnings Tuesday AM (Colette Kress, first report under interim CEO after Jensen Huang resignation): **guide-down or revenue miss → 10Y re-tests 5.17%+ and NDX extends the correction leg −3% intraday, AI-infra basket down 6–8%**; **in-line + strong compute demand signals → VIX compression from 23 toward 18, AI-infra basket relief bid +4–6%, 10Y rallies ~5bps**. This print is binary for the entire AI-capex thesis through year-end.
