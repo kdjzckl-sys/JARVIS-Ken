@@ -39,6 +39,8 @@ def fill(tpl):
         "{{UT_INK}}": "data:image/svg+xml;base64," + S.b64(os.path.join(S.SHARED, "assets", "ut-lockup-ink.svg")),
         # Kenneth 11-15: the 3D blue LIONSGATE he linked (deadline.com), cut off its white ground by logos/cut_logo.py
         "{{LIONSGATE}}": "data:image/png;base64," + S.b64(os.path.join(HERE, "logos", "lionsgate-2019.png")),
+        # Kenneth 11-16: deck keynote slide, no white plate, blend with the ground; Lionsgate's main (2025) mark in cream
+        "{{LIONSGATE_REV}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "lionsgate-2025-reversed.svg")),
         # Kenneth 11-15: the Soho House West Hollywood logo, built by logos/make_soho_lockup.py
         "{{SOHO_INK}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "soho-house-west-hollywood-ink.svg")),
         "{{SOHO_REV}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "soho-house-west-hollywood-reversed.svg")),

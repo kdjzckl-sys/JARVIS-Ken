@@ -26,7 +26,11 @@ speaker) and `NY_ Unity Schedule.pdf` (letter: photo strip, dark band, timed pro
     venue line, every segment footer (where "Soho House · West Hollywood" used to be), and "Hosted by" on the closing
     slide. Program: the "Hosted by" footer, replacing the set name.
   - LIONSGATE, the 3D blue mark Kenneth linked (deadline.com), cut off its white ground by `logos/cut_logo.py`.
-    Deck: keynote slide, on a cream plate, because the navy disappears on the ink ground. Program: beside the keynote
-    entry (replaces the 2025 stacked mark).
+    Program: beside the keynote entry (replaces the 2025 stacked mark).
+  - **Deck keynote slide, 11-16 (Kenneth: "remove the white box out of the Lionsgate logo ... make sure it blends in
+    with the background", another Lionsgate logo OK "but it should be the main one").** The cream plate is gone. The
+    slide now carries Lionsgate's main mark, the 2025 stacked LIONS/GATE (`logos/lionsgate-2025-reversed.svg`, same
+    path as the Commons file, filled cream #EFE8DC), straight on the ink ground, 190px wide (`{{LIONSGATE_REV}}`).
+    The navy 3D mark can't go on the ink ground without a plate. The program still uses the 3D mark on its light ground.
   - These flow into the .pptx, the PDF and the editable PDF. In the editable PDF the logos sit in the design layer,
     so they're not editable text.

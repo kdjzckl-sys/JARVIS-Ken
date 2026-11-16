@@ -16,8 +16,13 @@
     per-house lockup file, so this is our setting of the house name, not an official asset.
   Both downloads were checked for scripts, links and foreign objects (none).
 
-## Kept, not used
+- `lionsgate-2025-reversed.svg` (11-16): the deck's keynote slide. `lionsgate-2025.svg` below with the Inkscape
+  metadata stripped and the one path refilled cream #EFE8DC (path data unchanged), so it sits on the ink ground with
+  no plate (Kenneth 11-16: the white box had to go; "the main one" Lionsgate logo).
+
+## Source files
 
 - `lionsgate-2025.svg`: Wikimedia Commons, File:Lionsgate_2025.svg (4,502 B, 400x210), public domain on Commons.
-  Lionsgate's current stacked mark (July 2025). Was on the program until Kenneth chose the 3D mark on 11-15.
+  Lionsgate's current stacked mark (July 2025). Was on the program until Kenneth chose the 3D mark on 11-15; the
+  source of the reversed deck mark since 11-16.
 - `lionsgate-wordmark.svg`: Wikimedia Commons, File:Lionsgate_Logo.svg (2,130 B), the pre-2025 single-line wordmark.

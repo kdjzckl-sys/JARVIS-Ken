@@ -31,9 +31,10 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:96px
 .where{font-family:'Poppins',sans-serif;font-weight:500;font-size:20px;letter-spacing:.34em;text-transform:uppercase;color:var(--cream-mute)}
 /* Soho House West Hollywood lockup (Kenneth 11-15), in the footer where the venue line was; dimmed to the old line's tone */
 .venue{display:block;width:290px;height:auto;opacity:.72}
-/* speaker company logo on a cream plate: the linked LIONSGATE is dark navy and disappears on the ink ground */
-.partner{background:var(--cream);border-radius:6px;padding:20px 38px;margin-top:30px}
-.partner img{display:block;width:360px;height:auto}
+/* speaker company logo, no plate (Kenneth 11-16: "remove the white box ... make sure it blends in with the background").
+   Lionsgate's main mark (the 2025 stacked LIONS/GATE), reversed to cream, straight on the ink ground. */
+.partner{margin-top:30px}
+.partner img{display:block;width:190px;height:auto}
 
 /* title slide */
 .cover .lockup{width:420px}
@@ -118,7 +119,7 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:96px
     <div class="time">8:00 PM</div>
     <h1>Keynote: The Journey<br>to Leadership</h1>
     <div class="who block"><p class="name">Adam Fogelson</p><p class="role">Chairman, Lionsgate Motion Picture Group</p></div>
-    <div class="partner"><img src="{{LIONSGATE}}" alt="Lionsgate"></div>
+    <div class="partner"><img src="{{LIONSGATE_REV}}" alt="Lionsgate"></div>
     <p class="desc">A 30-minute fireside chat, followed by 15 minutes of Q&amp;A.</p>
   </div>
   <div class="block"><img class="venue" src="{{SOHO_REV}}" alt="Soho House West Hollywood"></div>
