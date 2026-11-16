@@ -1,858 +1,868 @@
 {
- "updated": "2026-11-15",
- "source": "os/auctus/2026-11-15-pe-vc-niches/2026-11-15-pe-vc-niches.csv",
- "keyed_by": "dealIdFromTitle(company); leads not yet in deals.json",
- "window": {
-  "leads_in_window": 29
- },
- "verified": 7,
- "blocked": 22,
- "blocked_breakdown": {
-  "no_cold_channel": 15,
-  "dm_unverified": 6,
-  "held": 1
- },
- "handed_to_lambo": 0,
- "routed": {
-  "cruise": {
-   "count": 4,
-   "leads": [
-    "douglas-c-lane-associates",
-    "the-wealth-alliance-llc",
-    "joel-isaacson-co-llc",
-    "lvw-advisors-llc"
-   ]
+  "updated": "2026-11-15",
+  "source": "os/auctus/2026-11-15-pe-vc-niches/2026-11-15-pe-vc-niches.csv",
+  "keyed_by": "dealIdFromTitle(company); leads not yet in deals.json",
+  "window": {
+    "leads_in_window": 29
   },
-  "apex": {
-   "count": 3,
-   "leads": [
-    "snowden-capital-advisors-llc",
-    "johnson-brunetti",
-    "mission-wealth-management"
-   ]
+  "verified": 9,
+  "blocked": 20,
+  "blocked_breakdown": {
+    "no_cold_channel": 15,
+    "dm_unverified": 4,
+    "held": 1
   },
-  "paddock": {
-   "count": 0,
-   "leads": []
+  "handed_to_lambo": 0,
+  "routed": {
+    "cruise": {
+      "count": 6,
+      "leads": [
+        "douglas-c-lane-associates",
+        "the-wealth-alliance-llc",
+        "joel-isaacson-co-llc",
+        "lvw-advisors-llc",
+        "coastal-bridge-advisors",
+        "composition-wealth"
+      ]
+    },
+    "apex": {
+      "count": 3,
+      "leads": [
+        "snowden-capital-advisors-llc",
+        "johnson-brunetti",
+        "mission-wealth-management"
+      ]
+    },
+    "paddock": {
+      "count": 0,
+      "leads": []
+    },
+    "spark": {
+      "count": 0,
+      "leads": []
+    }
   },
-  "spark": {
-   "count": 0,
-   "leads": []
-  }
- },
- "leads": [
-  {
-   "id": "coastal-bridge-advisors",
-   "company": "COASTAL BRIDGE ADVISORS",
-   "dm": "Mark Dupont",
-   "status": "blocked",
-   "block_reason": "dm-unverified",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "dm": "Mark Dupont not found on any firm/press page (ADV Sched A only)",
-    "cruise": "no verified email; DM unverified",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "203-683-1530 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: Schedule A shows 5 new officers/titles since 01/2025 (ADV p.Sched A) = leadership turnover; niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "douglass-winthrop-advisors-llc",
-   "company": "DOUGLASS WINTHROP ADVISORS LLC",
-   "dm": "Lea Paine Highet",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "212-557-7680 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "niche-hypothesis only: passive minority, no firm evidence of ops strain"
-    ],
-    "ask_first": [
-     "Which recurring task takes your ops people the most hours per week that nobody enjoys?",
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks."
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "principle-wealth",
-   "company": "PRINCIPLE WEALTH",
-   "dm": "Robert Paolucci",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "203-318-8892 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "niche-hypothesis: capital for growth/M&A after minority stake; no firm-specific job or integration evidence found"
-    ],
-    "ask_first": [
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?",
-     "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "williams-jones-wealth-management-llc",
-   "company": "WILLIAMS JONES WEALTH MANAGEMENT, LLC",
-   "dm": "John Eager",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "212-935-8750 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified; RAUM $12.5B across NY firm: scale vs ops headcount unverified"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "maridea-wealth-management",
-   "company": "MARIDEA WEALTH MANAGEMENT",
-   "dm": "Mier Wang (Founder & CEO); Nick Crow (COO)",
-   "status": "blocked-held",
-   "block_reason": "hold",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "HELD: bosch asked HOLD: email seen only in search excerpts of a Business Wire release that returns 403; sidecar says verified but sourcing is secondhand",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "347-289-5227 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: serial acquirer: Hoot Wealth (2025-08), Pinnacle (2025-07), Hyperion Accounting (2025-12) https://www.businesswire.com/news/home/20251222362712/en/ ; company-evidence: platform now ~$2B per press https://pulse2.com/maridea-wealth-management-expands-into-ohio-with-river-cities-financial-services-and-dfw-insurance-bringing-platform-to-2-billion-in-assets/ ; niche-hypothesis: integration of multi-state acquired books onto one stack"
-    ],
-    "ask_first": [
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?",
-     "How many separate systems did the last acquired firm arrive on?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "apella-wealth",
-   "company": "APELLA WEALTH",
-   "dm": "Patrick Sweeny (CEO); Jim Scanlan (President)",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "860.785.2260 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: 21+ acquisitions, $12B AUM milestone https://www.investmentnews.com/ria-news/apella-wealth-scores-deal-double-sealing-12-billion-aum-milestone-with-bicoastal-additions/268222 ; niche-hypothesis: onboarding load per deal"
-    ],
-    "ask_first": [
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?",
-     "How many acquired firms are still on their old tech stack?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "magnus-financial-group-llc",
-   "company": "MAGNUS FINANCIAL GROUP LLC",
-   "dm": "Michael Schwartz",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "800-339-1367 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: ex-Magnus team departed (WealthManagement article) = turnover ; niche-hypothesis: practice-management workload"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "fusion-family-wealth-llc",
-   "company": "FUSION FAMILY WEALTH, LLC",
-   "dm": "Jonathan Blau",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "(516) 206-1320 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: 8 employees per FINTRX = thin ops bench https://fintrx.com/firms/firm/fusion-family-wealth-llc-168254 ; niche-hypothesis: succession plan implies handoff workload"
-    ],
-    "ask_first": [
-     "Which recurring task takes your ops people the most hours per week that nobody enjoys?",
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks."
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "snowden-capital-advisors-llc",
-   "company": "SNOWDEN CAPITAL ADVISORS LLC",
-   "dm": "Rob Mooney (CEO); Greg Franks (President/COO)",
-   "status": "verified",
-   "block_reason": null,
-   "rank_last": false,
-   "cleared": [
-    "apex"
-   ],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "verified LinkedIn matches DM",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "646-218-9760 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: hired industry veterans for growth 2025-06 https://www.businesswire.com/news/home/20250624555764/en ; company-evidence: buyback of PE stake 2025-01 (capital structure change)"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "moneco-advisors",
-   "company": "MONECO ADVISORS",
-   "dm": "Charlie Rocco",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "203-319-3550 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: shared-equity W-2 conversion from 1099 platform (Republic Capital) = back-office build; company-evidence: merged Lichtenstein Financial"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "rsw-investments",
-   "company": "RSW INVESTMENTS",
-   "dm": "Robert Steven Waas",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "908-273-4311 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "niche-hypothesis only: muni SMA boutique; no firm evidence"
-    ],
-    "ask_first": [
-     "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "the-portfolio-strategy-group-llc",
-   "company": "THE PORTFOLIO STRATEGY GROUP, LLC",
-   "dm": "Richard Yoken",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "914-288-4900 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "ashton-thomas-securities-llc",
-   "company": "ASHTON THOMAS SECURITIES, LLC",
-   "dm": "Joseph Anthony Lanzisera",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "email pattern-matched only; does not route",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "800-323-3746 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: ADV shows Arax ownership chain since 2023-08 (Sched A) ; niche-hypothesis: independent BD/RIA plus platform consolidation workload"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "douglas-c-lane-associates",
-   "company": "DOUGLAS C. LANE & ASSOCIATES",
-   "dm": "Edward Dakin Dewees",
-   "status": "verified",
-   "block_reason": null,
-   "rank_last": false,
-   "cleared": [
-    "cruise"
-   ],
-   "checks": {
-    "cruise": "verified first-party email ndewees@dclainc.com",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "212-262-7670 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
-    ]
-   },
-   "note": "DM title truncated in ADV (Managing [Partner/Director]); confirm title before drafting."
-  },
-  {
-   "id": "the-wealth-alliance-llc",
-   "company": "THE WEALTH ALLIANCE, LLC",
-   "dm": "Robert (Rob) Conzo",
-   "status": "verified",
-   "block_reason": null,
-   "rank_last": false,
-   "cleared": [
-    "cruise"
-   ],
-   "checks": {
-    "cruise": "verified first-party email rconzo@thewealthalliance.com",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "(631) 670-0682 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: investment explicitly to launch M&A growth (press 2025-01-28); niche-hypothesis: first acquisitions strain ops"
-    ],
-    "ask_first": [
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?",
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks."
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "joel-isaacson-co-llc",
-   "company": "JOEL ISAACSON & CO., LLC",
-   "dm": "David Peltz",
-   "status": "verified",
-   "block_reason": null,
-   "rank_last": false,
-   "cleared": [
-    "cruise"
-   ],
-   "checks": {
-    "cruise": "verified first-party email david@joelisaacson.com",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "212-302-6300 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified; tax-heavy practice (tax director partners in ADV) = tax/wealth data handoffs hypothesis"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "johnson-brunetti",
-   "company": "JOHNSON BRUNETTI",
-   "dm": "Joel Johnson",
-   "status": "verified",
-   "block_reason": null,
-   "rank_last": false,
-   "cleared": [
-    "apex"
-   ],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "verified LinkedIn matches DM",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "860-372-4800 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: acquired by Alera Wealth 2022-08 (integration) https://www.investmentnews.com/ria-news/alera-group-notches-third-acquisition-in-as-many-months/224781 ; niche-hypothesis: retirement-plan plus RIA data split"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "lvw-advisors-llc",
-   "company": "LVW ADVISORS, LLC",
-   "dm": "Lori Van Dusen",
-   "status": "verified",
-   "block_reason": null,
-   "rank_last": false,
-   "cleared": [
-    "cruise"
-   ],
-   "checks": {
-    "cruise": "verified first-party email lvandusen@lvwadvisors.com",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "585-267-4900 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "tectonic-engineering",
-   "company": "Tectonic Engineering",
-   "dm": "Ayman Baki, P.E.",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "800.829.6531 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] Sponsor mandate includes add-on acquisitions and geographic expansion: PR Newswire link above",
-     "[company-evidence] Multiple offices plus two in-house labs, 500+ staff, same release"
-    ],
-    "ask_first": [
-     "How many proposals last quarter and what is the win rate?",
-     "How do project hours and budgets reconcile across offices and labs?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "citrin-cooperman-wealth-management-llc",
-   "company": "CITRIN COOPERMAN WEALTH MANAGEMENT, LLC",
-   "dm": "Michael Dooley",
-   "status": "blocked",
-   "block_reason": "dm-unverified",
-   "rank_last": true,
-   "cleared": [],
-   "checks": {
-    "dm": "Contact is Chief Compliance Officer, wrong buyer; sponsor_captive (ranks last)",
-    "cruise": "no verified email; DM unverified",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "212-697-1000 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "company-evidence: parent bolt-on strategy, revenue $351.8M to $900M 2021-24 (press) ; niche-hypothesis: wealth arm shares parent systems"
-    ],
-    "ask_first": [
-     "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
-     "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "kingsview-wealth-management-kingsview-partners",
-   "company": "Kingsview Wealth Management (Kingsview Partners)",
-   "dm": "John Belniak",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "312-870-6701 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] FTV growth investment announced 2026-08-27, closing expected Q4 2026; 100+ advisors, 70+ offices, 23 states to integrate (ftvcapital.com release)",
-     "[company-evidence] Leadership reshuffle: COO Kevin Swanson (Kingsview Investment Mgmt) 01/2026, CIO Peplinski 06/2026, President/CFO Belniak 01/2026 (ADV Sched A)"
-    ],
-    "ask_first": [
-     "What changes first in operations once the FTV capital lands?",
-     "How consistent is client onboarding and service across 70 offices today?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "composition-wealth",
-   "company": "Composition Wealth",
-   "dm": "Nathaniel (Nate) Angelo",
-   "status": "blocked",
-   "block_reason": "dm-unverified",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "dm": "DM mismatch: Nate Angelo is Head of Wealth Management; CEO is Bruce Milam",
-    "cruise": "no verified email; DM unverified",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "(310) 246-1243 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] Active acquirer: Edgewater ($900M) merged, Centricity and Blue Oak added; 125 staff across 9 markets (InvestmentNews, WealthManagement)",
-     "[company-evidence] Hired GC/CCO Gabrielle Glemann and head of advisors Joe Salcido 2026-09 = building institutional infrastructure (https://www.investmentnews.com/ria-news/composition-wealth-names-general-counsel-and-head-of-advisors-in-leadership-push/268281)"
-    ],
-    "ask_first": [
-     "How are acquired firms' client records and workflows brought onto one process today?",
-     "What does the new head of advisors need to run differently?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "pure-financial-advisors",
-   "company": "Pure Financial Advisors",
-   "dm": "Eugene Elias Jr.",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "866-876-7873 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] New President Eugene Elias Jr. added to executive team 08/2026 to drive strategic direction and growth (purefinancial.com/about; ADV Sched A)",
-     "[company-evidence] Lee Equity invested 2021; add-ons Kaufman Kampe and Fairhaven (leeequity.com) = integration across offices"
-    ],
-    "ask_first": [
-     "What is the new President's first operational priority?",
-     "How does a new prospect move from radio or web inquiry to a booked planning meeting today?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "bakeravenue-wealth-management",
-   "company": "BakerAvenue Wealth Management",
-   "dm": "Tom Ngo",
-   "status": "blocked",
-   "block_reason": "dm-unverified",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "dm": "Title conflicts (President vs CEO); CSV email domain wrong, real domain bakeravenue.com",
-    "cruise": "no verified email; DM unverified",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "415-986-1110 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] CWC minority investment announced 2026-10-05; leadership keeps majority and operating control (pulse2.com)",
-     "[company-evidence] 23% organic AUM CAGR 2021-2025 (company release) = growth outpacing ops"
-    ],
-    "ask_first": [
-     "What does the capital change in operations over the next 12 months?",
-     "How does onboarding scale as organic AUM compounds at 20%+?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "parallel-advisors",
-   "company": "Parallel Advisors",
-   "dm": "Jerry Rendic",
-   "status": "blocked",
-   "block_reason": "dm-unverified",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "dm": "Identity inferred: C.J. vs Jerry Rendic",
-    "cruise": "no verified email; DM unverified",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "866-627-6984 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] Roll-up integration load: Jan 2023 Golden Gate recap funded the AUTUS combination (https://www.businesswire.com/news/home/20230105005910/en); ADV Schedule A shows Chief Wealth Officer added 01/2026",
-     "[niche-hypothesis] Advisor back-office rework repeated per acquired firm (50+ advisors across legacy books)"
-    ],
-    "ask_first": [
-     "How do client reporting and onboarding work today across the acquired books?",
-     "Where does an advisor's week go that is not client time?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "westmount-partners",
-   "company": "Westmount Partners",
-   "dm": "Michael Amash",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "310-556-2502 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] Leadership layering: ADV Schedule A 01/2022 shows Chairman (Berliner), President (Amash) and Managing Partner (Cauvel) as separate roles, so owner/ops handoffs matter",
-     "[niche-hypothesis] Small team (about 39 staff per directory) carrying $5.9B, so admin load per head is high"
-    ],
-    "ask_first": [
-     "Who handles client reporting prep and how long does it take?",
-     "Where do manual hand-offs between advisors and ops still happen?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "threadline-wealth",
-   "company": "Threadline Wealth",
-   "dm": "Justin Fisher",
-   "status": "blocked",
-   "block_reason": "no-cold-channel",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "425-650-9500 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] Mar 2026 spin-out from Moss Adams/Baker Tilly means standing up own ops, tech and shared services (https://www.investmentnews.com/ria-news/threadline-wealth-ria-launches-from-moss-adams-breakaway-with-nearly-6b-aum/265788)",
-     "[company-evidence] CEO says M&A is next, so integration capacity is needed"
-    ],
-    "ask_first": [
-     "What did you inherit from Moss Adams that you now have to replace or rebuild?",
-     "Where is the biggest manual process in the new shared-services stack?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "mission-wealth-management",
-   "company": "Mission Wealth Management",
-   "dm": "Matthew Adams",
-   "status": "verified",
-   "block_reason": null,
-   "rank_last": false,
-   "cleared": [
-    "apex"
-   ],
-   "checks": {
-    "cruise": "no verified DM email (role inbox or none)",
-    "apex": "verified LinkedIn matches DM",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "805-882-2360 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] May 2025 Great Hill capital is earmarked for national expansion, technology and M&A integration (https://pulse2.com/mission-wealth-strategic-investment-raised-from-great-hill-partners)",
-     "[company-evidence] New COO (David Lee) on ADV 05/2026, so ops processes are likely under review"
-    ],
-    "ask_first": [
-     "How consistent is client onboarding across your 35+ offices?",
-     "What is the new COO inheriting that is manual today?"
-    ]
-   },
-   "note": null
-  },
-  {
-   "id": "seia-signature-estate-investment-advisors",
-   "company": "SEIA (Signature Estate & Investment Advisors)",
-   "dm": "Brian Holmes",
-   "status": "blocked",
-   "block_reason": "dm-unverified",
-   "rank_last": false,
-   "cleared": [],
-   "checks": {
-    "dm": "Possible second DM: Matthew Matrisian, president since 2025-04",
-    "cruise": "no verified email; DM unverified",
-    "apex": "no verified DM social identity",
-    "paddock": "no real referral path found",
-    "spark": "no SMS consent on file; follow-up only",
-    "phone": "310-712-2323 main-line: lambo warm call on reply only, not a cold channel",
-    "compliance": "not on cruise suppression.txt; no DNC source available"
-   },
-   "first_touch_open_with": {
-    "problems": [
-     "[company-evidence] Targets $100B by 2030 via M&A incl. possible mergers of equals (https://www.investmentnews.com/ria-news/seia-president-calls-30-billion-ria-merger-a-distinct-possibility/263092)",
-     "[company-evidence] Serial integration: Cedar Brook, Select Money Management, Beverly Investment Advisors"
-    ],
-    "ask_first": [
-     "How many systems does an acquired firm touch in its first 90 days?",
-     "Where do the SEIA, Signature and Select entities still run separate processes?"
-    ]
-   },
-   "note": null
-  }
- ],
- "positioning": "Kenneth: listening to their problems and proposing a custom solution, not selling a one size fits all. Nothing dispatched or sent."
+  "leads": [
+    {
+      "id": "coastal-bridge-advisors",
+      "company": "COASTAL BRIDGE ADVISORS",
+      "dm": "James A. Betzig, CIMA (Partner, CEO)",
+      "status": "verified",
+      "block_reason": null,
+      "rank_last": false,
+      "cleared": [
+        "cruise"
+      ],
+      "checks": {
+        "dm": "James A. Betzig confirmed CEO on coastalbridgeadvisors.com/our-team and ADV Sched A (CEO 01/2025); Mark Dupont demoted (ADV only)",
+        "cruise": "verified first-party email jbetzig@coastalbridgeadvisors.com (mailto on firm's own Betzig page, curl re-read 11-15; MX ppe-hosted, valid; personal, not role)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "203-683-1530 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: Schedule A shows 5 new officers/titles since 01/2025 (ADV p.Sched A) = leadership turnover; niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
+        ]
+      },
+      "note": "Re-verified 11-15 after bmw DM fix + TORQUE email. Sidecar notes field still names Dupont (stale). Third-party press names Jeff Fuhrman President, unconfirmed."
+    },
+    {
+      "id": "douglass-winthrop-advisors-llc",
+      "company": "DOUGLASS WINTHROP ADVISORS LLC",
+      "dm": "Lea Paine Highet",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "212-557-7680 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "niche-hypothesis only: passive minority, no firm evidence of ops strain"
+        ],
+        "ask_first": [
+          "Which recurring task takes your ops people the most hours per week that nobody enjoys?",
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks."
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "principle-wealth",
+      "company": "PRINCIPLE WEALTH",
+      "dm": "Robert Paolucci",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "203-318-8892 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "niche-hypothesis: capital for growth/M&A after minority stake; no firm-specific job or integration evidence found"
+        ],
+        "ask_first": [
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?",
+          "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "williams-jones-wealth-management-llc",
+      "company": "WILLIAMS JONES WEALTH MANAGEMENT, LLC",
+      "dm": "John Eager",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "212-935-8750 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified; RAUM $12.5B across NY firm: scale vs ops headcount unverified"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "maridea-wealth-management",
+      "company": "MARIDEA WEALTH MANAGEMENT",
+      "dm": "Mier Wang (Founder & CEO); Nick Crow (COO)",
+      "status": "blocked-held",
+      "block_reason": "hold",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "HELD: bosch asked HOLD: email seen only in search excerpts of a Business Wire release that returns 403; sidecar says verified but sourcing is secondhand",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "347-289-5227 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: serial acquirer: Hoot Wealth (2025-08), Pinnacle (2025-07), Hyperion Accounting (2025-12) https://www.businesswire.com/news/home/20251222362712/en/ ; company-evidence: platform now ~$2B per press https://pulse2.com/maridea-wealth-management-expands-into-ohio-with-river-cities-financial-services-and-dfw-insurance-bringing-platform-to-2-billion-in-assets/ ; niche-hypothesis: integration of multi-state acquired books onto one stack"
+        ],
+        "ask_first": [
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?",
+          "How many separate systems did the last acquired firm arrive on?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "apella-wealth",
+      "company": "APELLA WEALTH",
+      "dm": "Patrick Sweeny (CEO); Jim Scanlan (President)",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "860.785.2260 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: 21+ acquisitions, $12B AUM milestone https://www.investmentnews.com/ria-news/apella-wealth-scores-deal-double-sealing-12-billion-aum-milestone-with-bicoastal-additions/268222 ; niche-hypothesis: onboarding load per deal"
+        ],
+        "ask_first": [
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?",
+          "How many acquired firms are still on their old tech stack?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "magnus-financial-group-llc",
+      "company": "MAGNUS FINANCIAL GROUP LLC",
+      "dm": "Michael Schwartz",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "800-339-1367 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: ex-Magnus team departed (WealthManagement article) = turnover ; niche-hypothesis: practice-management workload"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "fusion-family-wealth-llc",
+      "company": "FUSION FAMILY WEALTH, LLC",
+      "dm": "Jonathan Blau",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "(516) 206-1320 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: 8 employees per FINTRX = thin ops bench https://fintrx.com/firms/firm/fusion-family-wealth-llc-168254 ; niche-hypothesis: succession plan implies handoff workload"
+        ],
+        "ask_first": [
+          "Which recurring task takes your ops people the most hours per week that nobody enjoys?",
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks."
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "snowden-capital-advisors-llc",
+      "company": "SNOWDEN CAPITAL ADVISORS LLC",
+      "dm": "Rob Mooney (CEO); Greg Franks (President/COO)",
+      "status": "verified",
+      "block_reason": null,
+      "rank_last": false,
+      "cleared": [
+        "apex"
+      ],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "verified LinkedIn matches DM",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "646-218-9760 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: hired industry veterans for growth 2025-06 https://www.businesswire.com/news/home/20250624555764/en ; company-evidence: buyback of PE stake 2025-01 (capital structure change)"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "moneco-advisors",
+      "company": "MONECO ADVISORS",
+      "dm": "Charlie Rocco",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "203-319-3550 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: shared-equity W-2 conversion from 1099 platform (Republic Capital) = back-office build; company-evidence: merged Lichtenstein Financial"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "rsw-investments",
+      "company": "RSW INVESTMENTS",
+      "dm": "Robert Steven Waas",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "908-273-4311 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "niche-hypothesis only: muni SMA boutique; no firm evidence"
+        ],
+        "ask_first": [
+          "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "the-portfolio-strategy-group-llc",
+      "company": "THE PORTFOLIO STRATEGY GROUP, LLC",
+      "dm": "Richard Yoken",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "914-288-4900 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "ashton-thomas-securities-llc",
+      "company": "ASHTON THOMAS SECURITIES, LLC",
+      "dm": "Joseph Anthony Lanzisera",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "email pattern-matched only; does not route",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "800-323-3746 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: ADV shows Arax ownership chain since 2023-08 (Sched A) ; niche-hypothesis: independent BD/RIA plus platform consolidation workload"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "douglas-c-lane-associates",
+      "company": "DOUGLAS C. LANE & ASSOCIATES",
+      "dm": "Edward Dakin Dewees",
+      "status": "verified",
+      "block_reason": null,
+      "rank_last": false,
+      "cleared": [
+        "cruise"
+      ],
+      "checks": {
+        "cruise": "verified first-party email ndewees@dclainc.com",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "212-262-7670 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
+        ]
+      },
+      "note": "DM title truncated in ADV (Managing [Partner/Director]); confirm title before drafting."
+    },
+    {
+      "id": "the-wealth-alliance-llc",
+      "company": "THE WEALTH ALLIANCE, LLC",
+      "dm": "Robert (Rob) Conzo",
+      "status": "verified",
+      "block_reason": null,
+      "rank_last": false,
+      "cleared": [
+        "cruise"
+      ],
+      "checks": {
+        "cruise": "verified first-party email rconzo@thewealthalliance.com",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "(631) 670-0682 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: investment explicitly to launch M&A growth (press 2025-01-28); niche-hypothesis: first acquisitions strain ops"
+        ],
+        "ask_first": [
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?",
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks."
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "joel-isaacson-co-llc",
+      "company": "JOEL ISAACSON & CO., LLC",
+      "dm": "David Peltz",
+      "status": "verified",
+      "block_reason": null,
+      "rank_last": false,
+      "cleared": [
+        "cruise"
+      ],
+      "checks": {
+        "cruise": "verified first-party email david@joelisaacson.com",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "212-302-6300 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified; tax-heavy practice (tax director partners in ADV) = tax/wealth data handoffs hypothesis"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "johnson-brunetti",
+      "company": "JOHNSON BRUNETTI",
+      "dm": "Joel Johnson",
+      "status": "verified",
+      "block_reason": null,
+      "rank_last": false,
+      "cleared": [
+        "apex"
+      ],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "verified LinkedIn matches DM",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "860-372-4800 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: acquired by Alera Wealth 2022-08 (integration) https://www.investmentnews.com/ria-news/alera-group-notches-third-acquisition-in-as-many-months/224781 ; niche-hypothesis: retirement-plan plus RIA data split"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "lvw-advisors-llc",
+      "company": "LVW ADVISORS, LLC",
+      "dm": "Lori Van Dusen",
+      "status": "verified",
+      "block_reason": null,
+      "rank_last": false,
+      "cleared": [
+        "cruise"
+      ],
+      "checks": {
+        "cruise": "verified first-party email lvandusen@lvwadvisors.com",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "585-267-4900 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "niche-hypothesis: Focus partner firms share platform tech/ops through Focus; local ops load and integration with Focus services unverified"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "What does a new advisor or acquired book need to be live on your systems, and how long does that take?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "tectonic-engineering",
+      "company": "Tectonic Engineering",
+      "dm": "Ayman Baki, P.E.",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "800.829.6531 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] Sponsor mandate includes add-on acquisitions and geographic expansion: PR Newswire link above",
+          "[company-evidence] Multiple offices plus two in-house labs, 500+ staff, same release"
+        ],
+        "ask_first": [
+          "How many proposals last quarter and what is the win rate?",
+          "How do project hours and budgets reconcile across offices and labs?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "citrin-cooperman-wealth-management-llc",
+      "company": "CITRIN COOPERMAN WEALTH MANAGEMENT, LLC",
+      "dm": "Michael Dooley",
+      "status": "blocked",
+      "block_reason": "dm-unverified",
+      "rank_last": true,
+      "cleared": [],
+      "checks": {
+        "dm": "Contact is Chief Compliance Officer, wrong buyer; sponsor_captive (ranks last)",
+        "cruise": "no verified email; DM unverified",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "212-697-1000 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "company-evidence: parent bolt-on strategy, revenue $351.8M to $900M 2021-24 (press) ; niche-hypothesis: wealth arm shares parent systems"
+        ],
+        "ask_first": [
+          "Describe how the team handles reporting, billing and client onboarding across offices today and where it breaks.",
+          "Which recurring task takes your ops people the most hours per week that nobody enjoys?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "kingsview-wealth-management-kingsview-partners",
+      "company": "Kingsview Wealth Management (Kingsview Partners)",
+      "dm": "John Belniak",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "312-870-6701 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] FTV growth investment announced 2026-08-27, closing expected Q4 2026; 100+ advisors, 70+ offices, 23 states to integrate (ftvcapital.com release)",
+          "[company-evidence] Leadership reshuffle: COO Kevin Swanson (Kingsview Investment Mgmt) 01/2026, CIO Peplinski 06/2026, President/CFO Belniak 01/2026 (ADV Sched A)"
+        ],
+        "ask_first": [
+          "What changes first in operations once the FTV capital lands?",
+          "How consistent is client onboarding and service across 70 offices today?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "composition-wealth",
+      "company": "Composition Wealth",
+      "dm": "Nathaniel (Nate) Angelo (CEO)",
+      "status": "verified",
+      "block_reason": null,
+      "rank_last": false,
+      "cleared": [
+        "cruise"
+      ],
+      "checks": {
+        "dm": "Nate Angelo confirmed CEO on composition.com/about/our-team and ADV Sched A (CEO since 10/2025); 'CEO is Bruce Milam' flag refuted",
+        "cruise": "verified first-party email nangelo@composition.com (mailto on his own page on composition.com, curl re-read 11-15; MX Microsoft 365, valid; personal, not role)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "(310) 246-1243 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] Active acquirer: Edgewater ($900M) merged, Centricity and Blue Oak added; 125 staff across 9 markets (InvestmentNews, WealthManagement)",
+          "[company-evidence] Hired GC/CCO Gabrielle Glemann and head of advisors Joe Salcido 2026-09 = building institutional infrastructure (https://www.investmentnews.com/ria-news/composition-wealth-names-general-counsel-and-head-of-advisors-in-leadership-push/268281)"
+        ],
+        "ask_first": [
+          "How are acquired firms' client records and workflows brought onto one process today?",
+          "What does the new head of advisors need to run differently?"
+        ]
+      },
+      "note": "Re-verified 11-15. Sidecar notes field still carries the wrong Milam flag (stale); dwaid@composition.com is a marketing media contact, not routable."
+    },
+    {
+      "id": "pure-financial-advisors",
+      "company": "Pure Financial Advisors",
+      "dm": "Eugene Elias Jr.",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "866-876-7873 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] New President Eugene Elias Jr. added to executive team 08/2026 to drive strategic direction and growth (purefinancial.com/about; ADV Sched A)",
+          "[company-evidence] Lee Equity invested 2021; add-ons Kaufman Kampe and Fairhaven (leeequity.com) = integration across offices"
+        ],
+        "ask_first": [
+          "What is the new President's first operational priority?",
+          "How does a new prospect move from radio or web inquiry to a booked planning meeting today?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "bakeravenue-wealth-management",
+      "company": "BakerAvenue Wealth Management",
+      "dm": "Tom Ngo",
+      "status": "blocked",
+      "block_reason": "dm-unverified",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "dm": "Title conflicts (President vs CEO); CSV email domain wrong, real domain bakeravenue.com",
+        "cruise": "no verified email; DM unverified",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "415-986-1110 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] CWC minority investment announced 2026-10-05; leadership keeps majority and operating control (pulse2.com)",
+          "[company-evidence] 23% organic AUM CAGR 2021-2025 (company release) = growth outpacing ops"
+        ],
+        "ask_first": [
+          "What does the capital change in operations over the next 12 months?",
+          "How does onboarding scale as organic AUM compounds at 20%+?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "parallel-advisors",
+      "company": "Parallel Advisors",
+      "dm": "Jerry Rendic",
+      "status": "blocked",
+      "block_reason": "dm-unverified",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "dm": "Identity inferred: C.J. vs Jerry Rendic",
+        "cruise": "no verified email; DM unverified",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "866-627-6984 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] Roll-up integration load: Jan 2023 Golden Gate recap funded the AUTUS combination (https://www.businesswire.com/news/home/20230105005910/en); ADV Schedule A shows Chief Wealth Officer added 01/2026",
+          "[niche-hypothesis] Advisor back-office rework repeated per acquired firm (50+ advisors across legacy books)"
+        ],
+        "ask_first": [
+          "How do client reporting and onboarding work today across the acquired books?",
+          "Where does an advisor's week go that is not client time?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "westmount-partners",
+      "company": "Westmount Partners",
+      "dm": "Michael Amash",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "310-556-2502 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] Leadership layering: ADV Schedule A 01/2022 shows Chairman (Berliner), President (Amash) and Managing Partner (Cauvel) as separate roles, so owner/ops handoffs matter",
+          "[niche-hypothesis] Small team (about 39 staff per directory) carrying $5.9B, so admin load per head is high"
+        ],
+        "ask_first": [
+          "Who handles client reporting prep and how long does it take?",
+          "Where do manual hand-offs between advisors and ops still happen?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "threadline-wealth",
+      "company": "Threadline Wealth",
+      "dm": "Justin Fisher",
+      "status": "blocked",
+      "block_reason": "no-cold-channel",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "425-650-9500 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] Mar 2026 spin-out from Moss Adams/Baker Tilly means standing up own ops, tech and shared services (https://www.investmentnews.com/ria-news/threadline-wealth-ria-launches-from-moss-adams-breakaway-with-nearly-6b-aum/265788)",
+          "[company-evidence] CEO says M&A is next, so integration capacity is needed"
+        ],
+        "ask_first": [
+          "What did you inherit from Moss Adams that you now have to replace or rebuild?",
+          "Where is the biggest manual process in the new shared-services stack?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "mission-wealth-management",
+      "company": "Mission Wealth Management",
+      "dm": "Matthew Adams",
+      "status": "verified",
+      "block_reason": null,
+      "rank_last": false,
+      "cleared": [
+        "apex"
+      ],
+      "checks": {
+        "cruise": "no verified DM email (role inbox or none)",
+        "apex": "verified LinkedIn matches DM",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "805-882-2360 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] May 2025 Great Hill capital is earmarked for national expansion, technology and M&A integration (https://pulse2.com/mission-wealth-strategic-investment-raised-from-great-hill-partners)",
+          "[company-evidence] New COO (David Lee) on ADV 05/2026, so ops processes are likely under review"
+        ],
+        "ask_first": [
+          "How consistent is client onboarding across your 35+ offices?",
+          "What is the new COO inheriting that is manual today?"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "seia-signature-estate-investment-advisors",
+      "company": "SEIA (Signature Estate & Investment Advisors)",
+      "dm": "Brian Holmes",
+      "status": "blocked",
+      "block_reason": "dm-unverified",
+      "rank_last": false,
+      "cleared": [],
+      "checks": {
+        "dm": "Possible second DM: Matthew Matrisian, president since 2025-04",
+        "cruise": "no verified email; DM unverified",
+        "apex": "no verified DM social identity",
+        "paddock": "no real referral path found",
+        "spark": "no SMS consent on file; follow-up only",
+        "phone": "310-712-2323 main-line: lambo warm call on reply only, not a cold channel",
+        "compliance": "not on cruise suppression.txt; no DNC source available"
+      },
+      "first_touch_open_with": {
+        "problems": [
+          "[company-evidence] Targets $100B by 2030 via M&A incl. possible mergers of equals (https://www.investmentnews.com/ria-news/seia-president-calls-30-billion-ria-merger-a-distinct-possibility/263092)",
+          "[company-evidence] Serial integration: Cedar Brook, Select Money Management, Beverly Investment Advisors"
+        ],
+        "ask_first": [
+          "How many systems does an acquired firm touch in its first 90 days?",
+          "Where do the SEIA, Signature and Select entities still run separate processes?"
+        ]
+      },
+      "note": null
+    }
+  ],
+  "positioning": "Kenneth: listening to their problems and proposing a custom solution, not selling a one size fits all. Nothing dispatched or sent.",
+  "reverified": [
+    "coastal-bridge-advisors",
+    "composition-wealth"
+  ]
 }

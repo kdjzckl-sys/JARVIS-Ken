@@ -1,0 +1,68 @@
+[
+ {
+  "id": "principle-wealth",
+  "firm": "PRINCIPLE WEALTH",
+  "dm": "Robert Paolucci",
+  "site": "https://principlewealthpartners.com/"
+ },
+ {
+  "id": "williams-jones-wealth-management-llc",
+  "firm": "WILLIAMS JONES",
+  "dm": "John Eager",
+  "site": "https://www.williamsjones.com/"
+ },
+ {
+  "id": "apella-wealth",
+  "firm": "APELLA WEALTH",
+  "dm": "Patrick Sweeny",
+  "site": "https://www.apellawealth.com/"
+ },
+ {
+  "id": "magnus-financial-group-llc",
+  "firm": "MAGNUS",
+  "dm": "Michael Schwartz",
+  "site": "https://magnusfinancial.com/"
+ },
+ {
+  "id": "fusion-family-wealth-llc",
+  "firm": "FUSION",
+  "dm": "Jonathan Blau",
+  "site": "https://www.fusionfamilywealth.com/"
+ },
+ {
+  "id": "snowden-capital-advisors-llc",
+  "firm": "SNOWDEN LANE",
+  "dm": "Rob Mooney",
+  "site": "https://www.snowdenlane.com/"
+ },
+ {
+  "id": "moneco-advisors",
+  "firm": "MONECO",
+  "dm": "Charlie Rocco",
+  "site": "https://www.monecoadvisors.com/"
+ },
+ {
+  "id": "johnson-brunetti",
+  "firm": "JOHNSON BRUNETTI",
+  "dm": "Joel Johnson",
+  "site": "https://johnsonbrunetti.com/"
+ },
+ {
+  "id": "kingsview-wealth-management-kingsview-partners",
+  "firm": "KINGSVIEW",
+  "dm": "John Belniak",
+  "site": "https://www.kingsview.com/"
+ },
+ {
+  "id": "threadline-wealth",
+  "firm": "THREADLINE",
+  "dm": "Justin Fisher",
+  "site": "http://threadlinewealth.com/"
+ },
+ {
+  "id": "mission-wealth-management",
+  "firm": "MISSION WEALTH",
+  "dm": "Matthew Adams",
+  "site": "https://www.missionwealth.com/"
+ }
+]

@@ -5,3 +5,4 @@ Owned by TORQUE (auctus). Written by dyno only, under the close ritual in its ag
 ## Live
 
 - 2026-11-15: PE/VC niches cohort (29 leads, not in deals.json) verified from CSV + bosch sidecar: 4 cruise (Maridea HELD), 3 apex, 0 paddock, 0 spark; record os/auctus/2026-11-15-pe-vc-niches/dyno-routing-2026-11-15.json. Did NOT overwrite areas/auctus/bmw/outbound.json (1534-lead board snapshot). Sidecar can say verified while bosch asks HOLD: honor the hold.
+- 2026-11-15: re-verified coastal-bridge-advisors + composition-wealth after DM fixes: both now cruise-only verified (cohort 6 cruise / 3 apex / 0 paddock / 0 spark; 9 verified, 20 blocked). Sidecar `notes` for both still stale (Dupont; Milam flag): the email entry is authoritative.
