@@ -37,7 +37,8 @@ Why the filters exist (each one is commented where it runs):
     have no owner running client operations, so there is nobody to sell AI ops to.
   - A public-company or foreign parent, or 3+ entity layers above the BD (the pattern of a PE
     sponsor's capital-markets arm), means a corporate decides, not an owner.
-  - Fewer than 3 registered people is a one-person shell (the owner plus a contract FINOP).
+  - Fewer than 3 registered people is a one-person shell (the owner plus a contract FINOP),
+    except at a firm FINRA approved in the last 12 months, which is still registering its people.
 
 v2 next to finra_brokercheck.py (the first cut, which stopped mid-scan on 2026-11-16 and never
 staged): the free approval-date signal ranks the scan, live downloads have a per-run budget
@@ -120,7 +121,7 @@ RANK = [(re.compile(r"CHIEF EXECUTIVE|\bCO-?CEO\b|\bCEO\b"), 0), (re.compile(r"\
 TOP_SEAT = re.compile(r"CHIEF EXECUTIVE|\bCEO\b|\bPRESIDENT\b|CHIEF OPERAT(ING|IONS)|\bCOO\b")
 OPS_SEAT = re.compile(r"CHIEF OPERAT(ING|IONS)|\bCOO\b")
 ACRONYM = {"CEO", "COO", "CFO", "CCO", "CTO", "CIO", "AMLCO", "AML", "FINOP", "PFO", "POO", "GSP", "LLC", "M&A",
-           "II", "III", "IV", "SROP", "CROP", "OSJ", "BD", "IA", "US"}
+           "II", "III", "IV", "SROP", "CROP", "ROP", "OSJ", "BD", "IA", "US", "LP"}
 ENTITY_WORD = re.compile(r"\b(LLC|L\.?L\.?C|INC|CORP|CORPORATION|COMPANY|TRUST|HOLDINGS?|L\.?P\.?|LTD|GROUP|PARTNERS|"
                          r"CAPITAL|FUND|FOUNDATION|ESTATE|PTE|PLC|GMBH|AG|SA)\b", re.I)
 
@@ -134,7 +135,7 @@ PCT_LEVEL = {"Less than 5%": 0, "5% but less than 10%": 1, "10% but less than 25
              "50% but less than 75%": 4, "75% or more": 5, "N/A": 0}
 MONTH = re.compile(r"\b(0[1-9]|1[0-2])/((?:19|20)\d{2})\b")
 YESNO = re.compile(r"(?<![A-Za-z])(Yes|No)(?![A-Za-z])")  # case-sensitive: names and positions are upper-case
-NOISE = re.compile(r"FINRA\. All rights reserved|www\.finra\.org/brokercheck|User Guidance|\(continued\)|"
+NOISE = re.compile(r"FINRA\. All rights reserved|Report about |www\.finra\.org/brokercheck|User Guidance|\(continued\)|"
                    r"^\s*\d{1,3}\s*$|^\s*(Firm Profile|Firm Operations|Firm History)\s*$|^\s*This section provides")
 
 # Area codes for the markets this lane works. A firm line outside its HQ state is still the number
@@ -217,13 +218,20 @@ def _detail(crd: str) -> dict | None:
         return None
 
 
-def _reps(crd: str) -> int | None:
-    """Registered individuals BrokerCheck lists at the firm (the individual search's hit total)."""
-    d = _json(f"{API}/individual?firm={crd}&nrows=1&start=0&wt=json", f"reps-{crd}.json", 24 * 7)
+def _roster(crd: str) -> tuple[int | None, dict[str, int]]:
+    """Registered people at the firm: (BrokerCheck's count, {person CRD: broker-dealers they are registered
+    with right now}). The count is the headcount floor; 2+ BDs marks a contract officer. One request."""
+    d = _json(f"{API}/individual?firm={crd}&nrows=100&start=0&wt=json", f"people-{crd}.json", 24 * 7)
     try:
-        return int(d["hits"]["total"])
+        total = int(d["hits"]["total"])
     except Exception:
-        return None
+        return None, {}
+    bds: dict[str, int] = {}
+    for h in d["hits"].get("hits") or []:
+        s = h.get("_source") or {}
+        emp = s.get("ind_current_employments") or []
+        bds[str(s.get("ind_source_id") or "")] = len({e.get("firm_id") for e in emp if (e.get("ia_only") or "N") == "N"})
+    return total, bds
 
 
 def _report(crd: str) -> list[str] | None:
@@ -265,18 +273,22 @@ def _blocks(sec: list[str]) -> list[dict]:
     out = []
     for b in raw:
         t = "\n".join(b["lines"])
-        crd = next((m.group(1) for s in b["lines"][:4] for m in [re.match(r"^\s*(\d{4,8})\s*$", s)] if m), "")
+        head = [s for s in b["lines"] if s.strip()][:3]  # a page break can put blank lines before the CRD
+        crd = next((m.group(1) for s in head for m in [re.match(r"^\s*(\d{4,8})\s*$", s)] if m), "")
         k, p, m, yn = KIND.search(t), PCT.search(t), MONTH.search(t), YESNO.findall(t)
         out.append({"name": b["name"], "crd": crd, "kind": k.group(1) if k else "",
                     "pct": p.group(1) if p else "", "level": PCT_LEVEL.get(p.group(1), 0) if p else 0,
                     "since": dt.date(int(m.group(2)), int(m.group(1)), 1) if m else None,
-                    "control": bool(yn) and yn[0] == "Yes", "public": len(yn) > 1 and yn[1] == "Yes"})
+                    # Control is the first answer and public-company the LAST: a page break repeats the
+                    # control line ("Yes", "Yes", "No" in the Voleon report), so position 2 is not safe.
+                    "control": bool(yn) and yn[0] == "Yes", "public": len(yn) > 1 and yn[-1] == "Yes"})
     return out
 
 
 def _types(lines: list[str]) -> list[str]:
     """Form BD Item 12 'Types of Business', one string per type, page breaks and wraps re-joined."""
-    a = next((i for i, l in enumerate(lines) if "currently conducts" in l and "types of business" in l), None)
+    # "conducts 9 types of businesses." and, for a one-line firm, "conducts 1 type of business."
+    a = next((i for i, l in enumerate(lines) if re.search(r"currently conducts \d+ types? of business", l)), None)
     if a is None:
         return []
     a = next((i for i in range(a + 1, min(a + 6, len(lines))) if lines[i].strip() == "Types of Business"), None)
@@ -287,7 +299,7 @@ def _types(lines: list[str]) -> list[str]:
         s = l.strip()
         if not s or NOISE.search(l):
             continue
-        if s.startswith(("Other Types of Business", "Clearing Arrangements", "Introducing Arrangements")):
+        if s.startswith(("Other Types of Business", "Clearing Arrangements", "Introducing Arrangements", "This firm")):
             break
         if TYPE_START.match(s) or not items:
             items.append(s)
@@ -328,9 +340,11 @@ def _mdy(s: str) -> dt.date | None:
 
 
 def _firm(name: str) -> str:
-    """common.company_name, plus vowel-less initialisms kept upper-case ('Jcp Securities' -> 'JCP Securities')."""
-    return re.sub(r"\b([B-DF-HJ-NP-TV-Zb-df-hj-np-tv-z]{2,4})\b",
-                  lambda m: m.group(1).upper() if m.group(1)[0].isupper() else m.group(1), company_name(name))
+    """common.company_name, plus vowel-less initialisms kept upper-case ('Jcp Securities' -> 'JCP Securities')
+    and the INC/CORP it upper-cases read as words."""
+    s = re.sub(r"\b([B-DF-HJ-NP-TV-Zb-df-hj-np-tv-z]{2,4})\b",
+               lambda m: m.group(1).upper() if m.group(1)[0].isupper() else m.group(1), company_name(name))
+    return re.sub(r"\b(INC|CORP)\b", lambda m: m.group(1).title(), s)
 
 
 def _seat(position: str) -> int:
@@ -428,6 +442,7 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
     # 1. Search: one pass per state, cheap filters only (no per-firm request yet).
     cands: dict[str, dict] = {}
     seen: set[str] = set()
+    line_firms: dict[str, set[str]] = {}  # phone -> every BD in the searches registered on it
     for st in sorted(states):
         total, firms = _search(st)
         f["registered"] += total
@@ -437,6 +452,8 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
                 addr = json.loads(s.get("firm_address_details") or "{}")
             except ValueError:
                 continue
+            if phone10(addr.get("businessPhoneNumber", "")):
+                line_firms.setdefault(phone10(addr["businessPhoneNumber"]), set()).add(crd)
             office = addr.get("officeAddress") or {}
             hq = (office.get("state") or "").upper()
             # state= is the REGISTRATION state; the lead's market is where the firm is headquartered.
@@ -465,8 +482,8 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
 
     # 2. Scan newest approvals first: the free signal decides who gets the live budget first.
     order = sorted(cands.values(), key=lambda c: c["appr"] or dt.date.min, reverse=True)
-    rows: list[dict] = []
-    phones_used: set[str] = set()
+    out: list[dict] = []
+    pairs_used: set[tuple[str, str]] = set()
     for c in order:
         crd = c["crd"]
         if _LIVE["fail_streak"] >= 6 and not stopped:  # BrokerCheck stopped answering: stop asking
@@ -489,12 +506,18 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
             continue
         f["sized"] += 1
 
-        # Captive / wholesale / infrastructure (CAPTIVE_TYPES, TRADING_ONLY, clearing for other BDs).
+        # Captive / wholesale / infrastructure (CAPTIVE_TYPES, clearing for other BDs), and trading desks:
+        # half or more of the types are market-making / own-account / floor work with no private-placement,
+        # advisory or fund-retail line beside them (a hedge fund's or prop shop's execution arm, e.g. the
+        # 2025 Voleon Securities registration). No clients means no client operations to sell into.
         types = _types(lines)
         nonsec = _non_securities(lines)
+        trading = sum(1 for t in types if TRADING_ONLY.search(t))
+        client = any(t.startswith("Private placements") or MA_IB.search(t) or re.search(
+            r"Mutual fund retailer|annuities|Investment advisory", t, re.I) for t in types)
         if (any(CAPTIVE_TYPES.search(t) for t in types) or CAPTIVE_TYPES.search(nonsec)
                 or "This firm does hold or maintain funds or securities or provide clearing services" in text
-                or (types and all(TRADING_ONLY.search(t) for t in types))):
+                or (types and trading * 2 >= len(types) and not client)):
             continue
         # An affiliated firm (often the owner's RIA) already worked = same owner, usually the same line.
         if _affiliate_crds(lines) & known_crd:
@@ -508,14 +531,14 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         # boutique stays in); no public-company parent; no 25%+ foreign parent (a foreign group's US
         # desk); fewer than 3 entity layers above the BD (a fund sponsor's structure).
         if (not chain or not any(x["kind"] == "Individual" and x["level"] >= 2 for x in chain)
-                or any(x["public"] for x in chain)
+                or any(x["public"] and x["kind"] != "Individual" for x in chain)  # people can't be public cos.
                 or any(x["kind"] == "Foreign Entity" and x["level"] >= 3 for x in chain)
                 or sum(1 for x in indirect if x["kind"] in ("Domestic Entity", "Foreign Entity")) >= 3):
             continue
         f["owned"] += 1
 
-        # Decision-maker from the LIVE Schedule A. Compliance/finance seats are stripped before ranking;
-        # a 25%+ owner ranks as "owner" whatever the position says; outsourced seats never count.
+        # People on the LIVE Schedule A (individuals only). Compliance/finance seats are stripped before
+        # ranking; a 25%+ owner ranks as "owner" whatever the position says; outsourced seats never count.
         people, unreported = [], []
         for o in det.get("directOwners") or []:
             pos = (o.get("position") or "").strip()
@@ -528,96 +551,109 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
             if level >= 3:
                 seat = min(seat, 4)
             p = {"name": _name(o.get("legalName", "")), "pos": pos, "seat": seat, "level": level, "pct": pct,
-                 "since": mine_d[0]["since"] if mine_d else None}
+                 "since": mine_d[0]["since"] if mine_d else None, "crd": (o.get("crdNumber") or "").strip(),
+                 "shared": False}
             people.append(p)
             if not mine_d:
                 unreported.append(p)
-        people.sort(key=lambda p: (p["seat"], -p["level"], -(p["since"] or dt.date.min).toordinal()))
-        dm = next((p for p in people if p["seat"] < 9), None)
-        if not dm:
-            continue
-        f["dm"] += 1
 
-        # Dated signals, every date from the record.
+        # Dated signals, every date from the record: (score, date, text, source url, person or None).
         appr = _mdy(b.get("finraLastApprovalDate", "")) or c["appr"]
         formed = _mdy(b.get("formedDate", ""))
-        sigs: list[tuple[int, dt.date, str, str]] = []  # (score, date, text, source url)
+        sigs: list[tuple] = []
         if appr and appr >= cutoff:
             young = formed and (appr - formed).days <= 3 * 365
             sigs.append((5 if appr >= now - dt.timedelta(days=365) else 4, appr,
                          (f"New broker-dealer: FINRA approved it {appr:%m/%d/%Y} (formed {formed:%m/%d/%Y})" if young
                           else f"FINRA approved the broker-dealer registration {appr:%m/%d/%Y}"
                           + (f" (entity formed {formed:%m/%d/%Y})" if formed else "")),
-                         SUMMARY.format(crd=crd)))
+                         SUMMARY.format(crd=crd), None))
 
         def settled(d):  # a change AFTER the firm was up and running, not its founding roster
             return bool(d and exec_cut <= d <= now and (not appr or d > appr + dt.timedelta(days=90)))
 
-        new_exec = None
         for p in people:  # CEO / President / COO score 5; a new managing partner / member / founder seat 4
             if p["seat"] <= 3 and settled(p["since"]):
-                top = bool(TOP_SEAT.search(p["pos"].upper()))
-                sigs.append((5 if top else 4, p["since"],
-                             f"New {_nice_title(p['pos'])} ({p['name']}) since {p['since']:%m/%Y}", PDF_URL.format(crd=crd)))
-                if top:
-                    new_exec = new_exec or p
+                sigs.append((5 if TOP_SEAT.search(p["pos"].upper()) else 4, p["since"],
+                             f"New {_nice_title(p['pos'])} ({p['name']}) since {p['since']:%m/%Y}",
+                             PDF_URL.format(crd=crd), p))
         months = {z[1] for z in sigs}
         for x in chain:  # a new 25%+ owner after the firm was running = a change of control
             if x["level"] >= 3 and settled(x["since"]) and x["since"] not in months:
                 months.add(x["since"])  # one restructuring = one signal (an entity and its owner share a month)
-                who = _name(x["name"]) if x["kind"] == "Individual" else company_name(x["name"])
-                sigs.append((4, x["since"], f"{who} became a {x['pct']} owner {x['since']:%m/%Y}", PDF_URL.format(crd=crd)))
+                who = _name(x["name"]) if x["kind"] == "Individual" else _firm(x["name"])
+                sigs.append((4, x["since"], f"{who} became a {x['pct']} owner {x['since']:%m/%Y}",
+                             PDF_URL.format(crd=crd), None))
+        if not sigs and not name_only:
+            continue
+
+        # Registered people (one request): the headcount floor AND who else each person works for.
+        # Someone registered at 2+ broker-dealers who owns < 25% here is a contract officer (an outsourced
+        # CEO/CCO or FINOP sitting on many firms; seen 2026-11-17: one CEO/CCO on 6 BDs). Their line and
+        # attention belong to many firms, so they rank below the owners, and their arrival is no signal.
+        n_reps, bds = _roster(crd)
+        for p in people:
+            p["shared"] = bool(p["crd"]) and bds.get(p["crd"], 1) >= 2 and p["level"] < 3
+            if p["shared"]:
+                p["seat"] = max(p["seat"], 7)
+        sigs = [z for z in sigs if not (z[4] and z[4]["shared"])]
         sigs.sort(key=lambda z: (-z[0], -z[1].toordinal()))
         if not sigs and not name_only:
             continue
         f["signal"] += bool(sigs)
+        # Registered-people band; an unknown count is kept, and the notes say so. A firm FINRA approved in
+        # the last 12 months is still registering its people (founder + FINOP on day one), so its floor is 2:
+        # that is the firm building a back office now, which is the signal.
+        floor = 2 if appr and appr >= now - dt.timedelta(days=365) else REPS[0]
+        if n_reps is not None and not (floor <= n_reps <= REPS[1]):
+            continue
+        f["staffed"] += 1
+
+        # Decision-maker: best seat, then biggest stake, then newest in the seat.
+        people.sort(key=lambda p: (p["seat"], -p["level"], -(p["since"] or dt.date.min).toordinal()))
+        dm = next((p for p in people if p["seat"] < 9), None)
+        if not dm:
+            continue
         # A new COO is the operations buyer: ask for them (same rule as the advisers adapter).
-        if new_exec and OPS_SEAT.search(new_exec["pos"].upper()):
-            dm = new_exec
+        new_ops = next((z[4] for z in sigs if z[4] and OPS_SEAT.search(z[4]["pos"].upper())), None)
+        if new_ops:
+            dm = new_ops
+        f["dm"] += 1
 
         ph = phone10((det.get("firmAddressDetails") or {}).get("businessPhoneNumber", "")) or c["phone"]
         if is_toll_free(ph):
             ph = c["phone"]
-        if ph in phones_used:  # two affiliated BDs on one switchboard: one lead
+        if (dm["name"], ph) in pairs_used:  # one person running two BDs off one line: one lead
             continue
-        phones_used.add(ph)
+        pairs_used.add((dm["name"], ph))
+        shared_line = len(line_firms.get(ph, ())) - 1  # other BDs in the searches registered on this number
+        hq = c["hq"]
+        off_area = hq in AREA and ph[:3] not in AREA[hq]
         ma = any(MA_IB.search(t) for t in types) or bool(MA_IB.search(nonsec))
         pp = any(t.startswith("Private placements") for t in types)
         retail = any(RETAIL.search(t) for t in types)
-        yr = re.search(r"((?:19|20)\d{2}) FINRA\. All rights reserved", text)
-        rows.append({"_c": c, "_b": b, "_dm": dm, "_people": people, "_unreported": unreported, "_sigs": sigs,
-                     "_ma": ma, "_pp": pp, "_retail": retail, "_types": types, "_phone": ph,
-                     "_report_year": yr.group(1) if yr else ""})
-
-    # 3. Headcount (one small request per surviving firm), then the rows themselves.
-    out: list[dict] = []
-    for r in rows:
-        c, b, dm, sigs = r["_c"], r["_b"], r["_dm"], r["_sigs"]
-        n_reps = _reps(c["crd"])
-        # Registered-people band; an unknown count is kept, and the notes say so.
-        if n_reps is not None and not (REPS[0] <= n_reps <= REPS[1]):
-            continue
-        f["staffed"] += 1
-        ma, pp, retail = r["_ma"], r["_pp"], r["_retail"]
         industry = ("Investment banking / M&A advisory (broker-dealer)" if ma else
                     "Private placements / capital raising (broker-dealer)" if pp else
                     "Independent retail broker-dealer" if retail else "Broker-dealer")
         fit = 5 if ma else 4 if pp or (retail and (n_reps or 0) >= 5) else 3
-        ph, hq, crd = r["_phone"], c["hq"], c["crd"]
-        off_area = hq in AREA and ph[:3] not in AREA[hq]
-        others = ", ".join(f"{p['name']} ({_nice_title(p['pos'])})" for p in r["_people"]
-                           if p is not dm and p["seat"] < 9)[:240]
-        late = [p for p in r["_unreported"] if p["seat"] <= 3 and p is not dm]
-        types_short = "; ".join(re.sub(r"\s+", " ", t)[:110] for t in r["_types"])[:360]
-        score, sdate, _, ssrc = sigs[0] if sigs else (1, None, "", SUMMARY.format(crd=crd))
+        yr = re.search(r"((?:19|20)\d{2}) FINRA\. All rights reserved", text)
+        report_year = yr.group(1) if yr else ""
+        others = ", ".join(f"{p['name']} ({_nice_title(p['pos'])})" for p in people
+                           if p is not dm and p["seat"] < 7)[:240]
+        contract = ", ".join(f"{p['name']} ({_nice_title(p['pos'])}, registered at {bds.get(p['crd'])} BDs)"
+                             for p in people if p["shared"] and p is not dm and _seat(p["pos"]) <= 4)[:200]
+        late = [p for p in unreported if p["seat"] <= 3 and p is not dm]
+        types_short = "; ".join(re.sub(r"\s+", " ", t)[:110] for t in types)[:360]
+        score, sdate, _, ssrc, _ = sigs[0] if sigs else (1, None, "", SUMMARY.format(crd=crd), None)
         out.append({
-            "company": company_name(c["name"]), "industry": industry, "hq_city": c["city"], "hq_state": hq,
+            "company": _firm(c["name"]), "industry": industry, "hq_city": c["city"], "hq_state": hq,
             "headcount": "" if n_reps is None else str(n_reps),
             "decision_maker_name": dm["name"], "title": _nice_title(dm["pos"]) or "Owner",
             "phone": ph, "phone_confidence": "main-line",
             "signal": "; ".join(z[2] for z in sigs) if sigs else "name-only (no signal)",
             "signal_source": ssrc, "signal_date": sdate.isoformat() if sdate else "",
-            "fit": str(fit), "signal_score": str(score), "reachability": "2" if off_area else "3",
+            "fit": str(fit), "signal_score": str(score),
+            "reachability": "2" if off_area or shared_line > 0 or dm["shared"] else "3",
             "niche": "M&A / IB boutique" if ma else "capital-raising boutique" if pp else "",
             "notes": (f"FINRA broker-dealer, CRD {crd}" + (f" (SEC# 8-{b['bdSECNumber']})" if b.get("bdSECNumber") else "")
                       + (f", {n_reps} registered individuals on BrokerCheck (a floor for staff; contract FINOP/CCO counted)"
@@ -628,13 +664,18 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
                       + f" DM from Form BD Schedule A (live BrokerCheck record): {_nice_title(dm['pos'])}"
                       + (f", owns {dm['pct']} (direct or through a holding entity)" if dm["level"] >= 3 else "")
                       + (f", in the seat since {dm['since']:%m/%Y} per the report" if dm["since"] else "") + "."
+                      + (" The DM is also registered at other broker-dealers (contract officer); no owner-operator is on"
+                         " Schedule A." if dm["shared"] else "")
                       + (f" Also on Schedule A: {others}." if others else "")
+                      + (f" Contract officers, not used as DM: {contract}." if contract else "")
                       + ("".join(f" {p['name']} ({_nice_title(p['pos'])}) is on the live record but not in the "
-                                 f"{r['_report_year'] or 'current'} report, so joined after it (undated)." for p in late[:2]))
+                                 f"{report_year or 'current'} report, so joined after it (undated)." for p in late[:2]))
                       + " Phone = registered business line on Form BD"
-                      + (f" (area code {ph[:3]} is outside {hq})" if off_area else "") + "."
+                      + (f" (area code {ph[:3]} is outside {hq})" if off_area else "")
+                      + (f"; the same number is registered to {shared_line} other broker-dealer(s) in this search"
+                         f" (a shared or outsourced office): ask for {dm['name']} by name" if shared_line > 0 else "") + "."
                       + (" Signal months are month-precision (dated the 1st)." if sigs and sigs[0][3].endswith(".pdf") else "")
-                      + (f" Report snapshot (c){r['_report_year']}." if r["_report_year"] else "") + " Not called yet."),
+                      + (f" Report snapshot (c){report_year}." if report_year else "") + " Not called yet."),
             "market_tier": market_tier(hq), "gate_status": "shipped",
             "phone_source_url": SUMMARY.format(crd=crd),
         })
@@ -657,7 +698,8 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         f"< 3 entity layers above the BD); {f['dm']:,} with a named principal on the live Schedule A",
         f"{f['signal']:,} with a dated signal (FINRA approval in the last {days} days, or a new CEO/President/COO "
         f"or 25%+ owner in the last {exec_days} days)" + ("; name-only firms kept and ranked last" if name_only else ""),
-        f"{f['staffed']:,} with {REPS[0]}-{REPS[1]} registered individuals (or count unavailable); "
+        f"{f['staffed']:,} with {REPS[0]}-{REPS[1]} registered individuals (2+ for a firm approved in the last "
+        f"12 months; or count unavailable); "
         f"{min(len(out), limit) if limit else len(out)} returned",
     ]
     srcs = ["FINRA BrokerCheck firm search (api.brokercheck.finra.org/search/firm)",

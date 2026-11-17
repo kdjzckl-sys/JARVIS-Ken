@@ -315,6 +315,18 @@ def _person_name(raw: str) -> tuple[str, str]:
     return "", s.strip()  # no first name on file: not a named person
 
 
+def _rank(p: dict, seats: Counter) -> int:
+    """Lowest TITLE_RANK among the person's current titles; 9 = never the DM."""
+    r = min((TITLE_RANK.get(t, 9) for t in p["cur"] if t not in NOT_DM), default=9)
+    if r >= 2 and seats[p["seq"]] >= HIRED_QUALIFIER:
+        return 9  # an RMO / LLC member on several licenses is a qualifier for hire, not this firm's owner
+    return r
+
+
+def _best_title(p: dict) -> str:
+    return min((t for t in p["cur"] if t not in NOT_DM), key=lambda t: TITLE_RANK.get(t, 9))
+
+
 def _rows(path: Path):
     """(header, rows) with exactly the header's width; a malformed or cut line is skipped."""
     f = open(path, encoding="utf-8", errors="replace", newline="")
@@ -448,16 +460,8 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
         if len(humans) > MAX_PRINCIPALS:
             stats["corporate"] += 1
             continue
-
-        def rank(p: dict) -> int:
-            r = min((TITLE_RANK.get(t, 9) for t in p["cur"] if t not in NOT_DM), default=9)
-            if r >= 2 and seats[p["seq"]] >= HIRED_QUALIFIER:
-                return 9  # a qualifier for hire across several licenses, not this firm's owner
-            return r
-
-        def best_title(p: dict) -> str:
-            return min((t for t in p["cur"] if t not in NOT_DM), key=lambda t: TITLE_RANK.get(t, 9))
-
+        rank = lambda p: _rank(p, seats)  # noqa: E731
+        best_title = _best_title
         owners = sorted((p for p in humans if rank(p) <= 3),
                         key=lambda p: (rank(p), p["first_seen"] or dt.date.max))
         if not owners:

@@ -143,8 +143,9 @@ export async function runNoteActions(
         // Copy the dial note into the deal only when the note ITSELF carried an instruction.
         const dialNote = `${stamp}${extra}`;
         const dialActed = Boolean(extra) && plan.items.some((it) => dialNote.includes(it.raw) &&
-          (it.actions.email || it.actions.callback || it.actions.notInterested || it.actions.badNumber));
-        if (dialActed) patch.appendNote = dialNote;
+          (it.actions.email || it.actions.callback || it.actions.notInterested || it.actions.badNumber || it.actions.remove));
+        // Keep the plan's own note (a DO NOT CONTACT marker) when the dial note is copied in too.
+        if (dialActed) patch.appendNote = plan.patch.appendNote ? `${dialNote}\n\n${plan.patch.appendNote}` : dialNote;
         if (Object.keys(patch).length) await applyNotePatch(key, deal.id, patch, opts.trigger);
         for (const it of plan.items) {
           store.applied[it.key] = { at, id: deal.id, noteDate: it.noteDate, text: it.raw.slice(0, 240), did: plan.summary };

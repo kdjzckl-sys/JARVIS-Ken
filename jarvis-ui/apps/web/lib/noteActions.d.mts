@@ -27,6 +27,8 @@ export interface InstructionActions {
   badNumber: boolean;
   phoneGiven: string;
   called: boolean;
+  /** The prospect asked to be removed: Lost + DO NOT CONTACT, outranks everything. */
+  remove: boolean;
 }
 
 export interface PlanItem {
@@ -42,6 +44,7 @@ export interface NotePatch {
   stage?: string;
   next_touch?: string;
   phone_verified?: boolean;
+  appendNote?: string;
 }
 
 export interface NotePlan {
@@ -50,6 +53,7 @@ export interface NotePlan {
   callback: Callback | null;
   notInterested: { revisit: string | null; from: string } | null;
   email: boolean;
+  remove: { from: string } | null;
   phonesGiven: string[];
   summary: string[];
 }

@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-11-16",
+  "updated": "2026-11-17",
   "deals": [
     {
       "id": "bond-new-york",
@@ -31084,10 +31084,10 @@
       "id": "cb-title-group-llc",
       "title": "CB Title Group LLC",
       "subtitle": "Cliff Bernstein Â· President",
-      "stage": "contacted",
+      "stage": "lost",
       "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
+      "next_action": "DO NOT CONTACT - asked on the 11/16 call to be taken out of the system",
+      "next_touch": "2026-11-17",
       "source": "bmw:2026-09-01-nj-title-settlement-targets",
       "priority": null,
       "qual": {
@@ -31101,16 +31101,16 @@
           "need": true,
           "timeline": false
         },
-        "disqualified": false,
-        "reason": ""
+        "disqualified": true,
+        "reason": "Asked to be removed (11/16 call): do not contact"
       },
       "channels": {
         "phone": "(973) 921-0990 ext. 240",
         "linkedin": "https://www.linkedin.com/in/cliff-bernstein"
       },
-      "notes": "NJ entity #0600087644 formed 2000-04-01 (~26 yrs). 12 named staff (3 mgmt / 5 sales / 4 production). Independent - own Proofpoint mail tenant, no roll-up. NY pricing page updated 2026-05-28. Only published direct extension besides North Star. Â· Signal: Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best Practices Certified with a named third-party auditor (Habif Arogeti & Wynne LLP) - the only third-party-audited Best Practices claim found in the whole NJ sweep. Pillar 3 service-provider assessment is a live process here, not a hypothetical. (2025-07-01) Â· src: https://cbtitlegroup.com/about/alta-best-practices-certified/ Â· BMW fit 5 / signal 4 / reach 5 Â· Springfield, NJ · SIGNAL CHECK 2026-11-12 STRONG: Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best Practices Certified with a named third-party auditor (Habif \n\n11/16: he wants to be taken out of the system",
+      "notes": "NJ entity #0600087644 formed 2000-04-01 (~26 yrs). 12 named staff (3 mgmt / 5 sales / 4 production). Independent - own Proofpoint mail tenant, no roll-up. NY pricing page updated 2026-05-28. Only published direct extension besides North Star. Â· Signal: Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best Practices Certified with a named third-party auditor (Habif Arogeti & Wynne LLP) - the only third-party-audited Best Practices claim found in the whole NJ sweep. Pillar 3 service-provider assessment is a live process here, not a hypothetical. (2025-07-01) Â· src: https://cbtitlegroup.com/about/alta-best-practices-certified/ Â· BMW fit 5 / signal 4 / reach 5 Â· Springfield, NJ · SIGNAL CHECK 2026-11-12 STRONG: Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best Practices Certified with a named third-party auditor (Habif \n\n11/16: he wants to be taken out of the system · DO NOT CONTACT: asked on the 11/16 call to be taken out of the system (JARVIS, 11/17).",
       "created": "2026-09-01",
-      "updated": "2026-11-16"
+      "updated": "2026-11-17"
     },
     {
       "id": "pittman-title-escrow",
@@ -37177,8 +37177,8 @@
       "subtitle": "Alan Mantel · Co-Managing Partner",
       "stage": "contacted",
       "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
+      "next_action": "Call back today (Tue): not in the office Mon 11/16",
+      "next_touch": "2026-11-17",
       "source": "bmw:2026-09-17-njny-ib-pe",
       "priority": null,
       "qual": {
@@ -37201,7 +37201,7 @@
       },
       "notes": "Alt DMs: co-managing partners Ogden Phipps II and John Pless; CFO Jonathan Dworkin. Successor firm to Snow Phipps Group (legacy entity's own ADV shows only 2 employees — treat Snow Phipps as absorbed/renamed, not a separate live lead). · Signal: Closed TruArc Partners Fund V at $1.2B, exceeding its $1.1B target, for specialty-manufacturing and business-services investing (2026-07-21) · BMW fit 5 / signal 5 / reach 5 · New York, NY · SIGNAL CHECK 2026-11-12 STRONG: Closed TruArc Partners Fund V at $1.2B, exceeding its $1.1B target, for specialty-manufacturing and business-services investing (2026-07-21) \n\ncontact@truarcpartners.com 11/16: email not in the office today, call Tuesday",
       "created": "2026-09-20",
-      "updated": "2026-11-16"
+      "updated": "2026-11-17"
     },
     {
       "id": "behrman-capital",

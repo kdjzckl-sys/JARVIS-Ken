@@ -1,15 +1,15 @@
 [
  {
-  "id": "the-chen-agency-port-imperial-real-estate-studio",
-  "title": "The Chen Agency / Port Imperial Real Estate Studio",
-  "instruction": "11/16: draft an email to him, but remind me to call back tmr",
-  "key": "the-chen-agency-port-imperial-real-estate-studio:01032c0007",
+  "id": "corner-property-management",
+  "title": "Corner Property Management",
+  "instruction": "11/16: left voicemail, email draft him",
+  "key": "corner-property-management:d059235716",
   "considered": [
-   "nelson@chenagency.com"
+   "tnardone@cp-management.com"
   ],
-  "to": "nelson@chenagency.com",
+  "to": "tnardone@cp-management.com",
   "why": "deal's channels.email; decision-maker's own address",
-  "subject": "Following up on my call",
+  "subject": "Following up on my voicemail",
   "voice": "ok",
   "flags": [
    "generic value line (no LINE entry): read before sending"

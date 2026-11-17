@@ -36,14 +36,17 @@
 
 // ONE email-instruction pattern. INSTR in os/auctus/outbound/email-them/build.py is the same string;
 // noteActions.test.mjs reads build.py and fails if they drift.
-export const EMAIL_INSTR_SOURCE = String.raw`\b(?:e-?mail\s+(?:them|her|him|the\s+(?:owner|broker|contact|office|team))|(?:send|draft|write)\s+(?:(?:them|her|him)\s+)?(?:an?\s+)?(?:follow[- ]?up\s+)?e-?mail|(?:shoot|drop)\s+(?:them|her|him)\s+an?\s+e-?mail|e-?mail\s+(?:is|was)\s+(?:the\s+)?(?:best|preferred)|(?:follow[- ]?up|reach\s+out)\s+(?:by|via|over|through)\s+e-?mail|prefers?\s+e-?mail)\b`;
+export const EMAIL_INSTR_SOURCE = String.raw`\b(?:e-?mail\s+(?:them|her|him|the\s+(?:owner|broker|contact|office|team))|(?:send|draft|write)\s+(?:(?:them|her|him)\s+)?(?:an?\s+)?(?:follow[- ]?up\s+)?e-?mail|e-?mail\s+draft|(?:shoot|drop)\s+(?:them|her|him)\s+an?\s+e-?mail|e-?mail\s+(?:is|was)\s+(?:the\s+)?(?:best|preferred)|(?:follow[- ]?up|reach\s+out)\s+(?:by|via|over|through)\s+e-?mail|prefers?\s+e-?mail)\b`;
 export const EMAIL_INSTR = new RegExp(EMAIL_INSTR_SOURCE, "i");
 const NEG_BEFORE = /(?:don'?t|do not|no need to|already|never|didn'?t)\s+(?:\w+\s+){0,2}$/i;
 
 /** Same split as build.py's segments(): " / ", " · " and line breaks. */
 export function splitSegments(notes) {
+  // A stamp can also start mid-line: "contact@truarcpartners.com 11/16: ... call Tuesday" (TruArc,
+  // 11-16) sat after an address on the same line and was read as bmw prose, so the callback never
+  // fired. Split before any "M/D: " so his stamp always opens its own segment.
   return String(notes || "")
-    .split(/\s+\/\s+|\s+·\s+|\n+/)
+    .split(/\s+\/\s+|\s+·\s+|\n+|\s+(?=\d{1,2}\/\d{1,2}:\s)/)
     .map((s) => s.trim())
     .filter(Boolean);
 }
@@ -243,6 +246,10 @@ const CALLED = /\b(?:dialed|called|voicemail|vm|gk|gatekeeper|spoke|picked up|no
 const NOT_INTERESTED = /\b(?:not interested|no go|not a (?:good )?fit|no thanks|not looking|we'?re (?:all )?set|no need for|(?:doesn'?t|don'?t) need)\b/i;
 const SOFT_NO = /\b(?:possibl[ey]|maybe|in the future|down the road|later on|not (?:right )?now|at (?:the|this) (?:moment|time)|yet)\b/i;
 const BAD_NUMBER = /\b(?:bad number|wrong number|disconnected|not in service|no longer in service|number (?:is )?(?:dead|invalid|no good))\b/i;
+// The prospect asked to be removed ("he wants to be taken out of the system", CB Title 11-16). Not a
+// soft no with a revisit date: Lost + DO NOT CONTACT, which the dialer, the script generator and the
+// email lane all already exclude. "don't call until January" is a revisit, not a removal.
+const REMOVE = /\b(?:(?:take|taken|took)\s+(?:me|him|her|them|us)?\s*(?:out of|off)\s+(?:the|your|our|their|his|her)?\s*(?:system|list|database|call list|calls)|remove[sd]?\s+(?:me|him|her|them|us)\s+from|stop calling|do not contact|dnc\b|(?:do not|don'?t)\s+call\s+(?:me|him|her|them|us|again|anymore)(?!\s+(?:back\s+)?(?:until|till|before|for|in|after)\b)|no (?:more )?(?:calls|contact)\s+(?:please|ever)|asked (?:us |me )?not to (?:call|contact))/i;
 const PHONE_GIVEN = /\b(?:call|reach|try|dial|direct(?: line| dial)?|cell|mobile|number is|his number|her number|their number)\b[^.;]{0,40}?(\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b(?:\s*(?:x|ext\.?|extension)\s*\d{1,6})?)/i;
 
 const digits = (s) => String(s || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
@@ -253,7 +260,11 @@ const digits = (s) => String(s || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/
  */
 export function parseInstruction(text, noteDate, today, ownPhone = "") {
   const t = String(text || "");
-  const out = { email: instructsEmail(t), callback: null, notInterested: null, badNumber: BAD_NUMBER.test(t), phoneGiven: "", called: CALLED.test(t) };
+  const out = { email: instructsEmail(t), callback: null, notInterested: null, badNumber: BAD_NUMBER.test(t), phoneGiven: "", called: CALLED.test(t), remove: REMOVE.test(t) };
+  if (out.remove) {
+    out.email = false; // never draft to someone who asked to be removed
+    return out;
+  }
 
   const ours = t.replace(THEY_CALL, " ");
   if (CALL_VERB.test(ours)) {
@@ -327,9 +338,11 @@ export function planNoteActions(deal, ctx) {
   let email = false;
   let badNumber = false;
   let called = false;
+  let remove = null;
   const phonesGiven = [];
   for (const it of items) {
     const a = it.actions;
+    if (a.remove) remove = { from: it.raw };
     if (a.email) email = true;
     if (a.badNumber) badNumber = true;
     if (a.called || a.callback || a.notInterested || a.email) called = true;
@@ -348,6 +361,15 @@ export function planNoteActions(deal, ctx) {
 
   const patch = {};
   const summary = [];
+  if (remove) {
+    // A removal request is terminal and outranks every other instruction, including a later
+    // callback or email: the person asked not to be contacted.
+    if (OPEN_STAGES.has(deal.stage)) patch.stage = "lost";
+    if (deal.next_touch) patch.next_touch = "";
+    if (!/do not contact/i.test(deal.notes || "")) patch.appendNote = `DO NOT CONTACT: asked to be removed ("${remove.from}")`;
+    summary.push(`asked to be removed: Lost + DO NOT CONTACT (note: "${remove.from}")`);
+    return { items, patch, callback: null, notInterested: null, email: false, remove, phonesGiven, summary };
+  }
   if (notInterested && OPEN_STAGES.has(deal.stage)) {
     patch.stage = "lost";
     const nt = notInterested.revisit || "";
@@ -369,7 +391,7 @@ export function planNoteActions(deal, ctx) {
   if (email) summary.push("email draft requested");
   for (const p of phonesGiven) summary.push(`number given on the call: ${p} (not applied; add it if it's the DM's line)`);
 
-  return { items, patch, callback, notInterested, email, phonesGiven, summary };
+  return { items, patch, callback, notInterested, email, remove: null, phonesGiven, summary };
 }
 
 /**

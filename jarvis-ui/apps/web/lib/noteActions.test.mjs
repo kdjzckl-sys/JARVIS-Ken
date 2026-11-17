@@ -130,3 +130,30 @@ test("callback status against the ET clock", () => {
   assert.equal(callbackStatus({ date: "2026-11-13", time: null, window: null }, TODAY, 600), "overdue");
   assert.equal(callbackStatus({ date: TODAY, time: null, window: { from: "13:00", to: "17:00" } }, TODAY, 14 * 60), "due-now");
 });
+
+// 2026-11-17: three of Kenneth's 11-16 notes fell through. Each test is the real note.
+test("a stamp mid-line after an address still counts (TruArc)", () => {
+  const deal = { id: "truarc", stage: "contacted", next_touch: "", notes: "Fund V close (2026-07-21)\n\ncontact@truarcpartners.com 11/16: email not in the office today, call Tuesday" };
+  const p = planNoteActions(deal, { today: "2026-11-17" });
+  assert.equal(p.callback?.date, "2026-11-17");
+  assert.equal(p.patch.next_touch, "2026-11-17");
+});
+
+test("a removal request closes the lead as DO NOT CONTACT and outranks everything (CB Title)", () => {
+  assert.equal(parseInstruction("he wants to be taken out of the system", TODAY, TODAY).remove, true);
+  assert.equal(parseInstruction("stop calling us", TODAY, TODAY).remove, true);
+  assert.equal(parseInstruction("don't call until January", TODAY, TODAY).remove, false);
+  assert.equal(parseInstruction("in a meeting, call back later", TODAY, TODAY).remove, false);
+  const deal = { id: "cbt", stage: "contacted", next_touch: "2026-11-20", notes: "x · 11/16: email him tomorrow\n\n11/16: he wants to be taken out of the system" };
+  const p = planNoteActions(deal, { today: "2026-11-17" });
+  assert.equal(p.patch.stage, "lost");
+  assert.equal(p.patch.next_touch, "");
+  assert.match(p.patch.appendNote, /DO NOT CONTACT/);
+  assert.equal(p.email, false);
+});
+
+test("'email draft him' and 'draft an email to him' are email instructions", () => {
+  assert.equal(instructsEmail("left voicemail, email draft him"), true);
+  assert.equal(instructsEmail("draft an email to him, but remind me to call back tmr"), true);
+  assert.equal(instructsEmail("don't draft an email"), false);
+});

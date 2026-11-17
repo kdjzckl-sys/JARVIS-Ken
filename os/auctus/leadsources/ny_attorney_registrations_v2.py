@@ -227,7 +227,11 @@ def _pretty(s: str) -> str:
 
 
 def _pname(r: dict) -> str:
-    n = person(r.get("first_name", ""), r.get("last_name", ""))
+    first = (r.get("first_name") or "").strip()
+    mid = (r.get("middle_name") or "").strip()
+    if len(first.rstrip(".")) == 1 and len(mid) > 1:  # "R" + "JAMES" -> "R. James": the name they go by
+        first = f"{first.rstrip('.')}. {mid.title() if mid.isupper() else mid}"
+    n = person(first, r.get("last_name", ""))
     sfx = (r.get("suffix") or "").strip().upper().rstrip(".")
     if n and sfx:
         n += " " + (sfx if re.fullmatch(r"[IVX]+", sfx) else sfx.title() + ".")
@@ -324,30 +328,45 @@ def _kind(names: str, has_law: bool) -> str:
 
 # ---------------------------------------------------------------- dated snapshots (derived counts)
 
+# How an office count is made. Two snapshots are compared ONLY when this matches: a change in the
+# counting (statuses, spelling merge, office key) would otherwise read as hiring that never happened.
+METHOD = "v2.1 active=currently+due; all spellings incl. singletons; key=_fkey|_city"
+
+
+def _snap_read(p) -> dict:
+    try:
+        return json.loads(p.read_text("utf-8"))
+    except Exception:
+        return {}
+
+
 def _snap_save(st: str, d: dt.date, counts: dict) -> None:
     SNAP.mkdir(parents=True, exist_ok=True)
     p = SNAP / f"offices-{st}-{d.isoformat()}.json"
-    if not p.exists():
-        p.write_text(json.dumps({"state": st, "data_date": d.isoformat(), "saved": today().isoformat(),
-                                 "statuses": list(ACTIVE), "offices": counts}), encoding="utf-8")
+    if p.exists() and _snap_read(p).get("method") == METHOD:
+        return  # one snapshot per source data date and method
+    p.write_text(json.dumps({"state": st, "data_date": d.isoformat(), "saved": today().isoformat(),
+                             "method": METHOD, "offices": counts}), encoding="utf-8")
 
 
 def _snap_prior(st: str, d: dt.date, days: int) -> tuple[dt.date | None, dict]:
-    """Oldest snapshot for this state that is 21+ days older than d and inside the window."""
-    best: tuple[dt.date, object] | None = None
+    """Oldest same-method snapshot for this state that is 21+ days older than d and inside the window."""
+    found: list[tuple[dt.date, dict]] = []
     for p in SNAP.glob(f"offices-{st}-*.json"):
         try:
             sd = dt.date.fromisoformat(p.stem[len(f"offices-{st}-"):])
         except ValueError:
             continue
-        if d - dt.timedelta(days=days) <= sd <= d - dt.timedelta(days=MIN_GAP_DAYS) and (best is None or sd < best[0]):
-            best = (sd, p)
-    if not best:
+        if d - dt.timedelta(days=days) <= sd <= d - dt.timedelta(days=MIN_GAP_DAYS):
+            data = _snap_read(p)
+            if data.get("method") == METHOD and isinstance(data.get("offices"), dict):
+                found.append((sd, data["offices"]))
+    if not found:
         return None, {}
+    sd, offices = min(found, key=lambda x: x[0])
     try:
-        data = json.loads(best[1].read_text("utf-8"))  # type: ignore[union-attr]
-        return best[0], {k: int(v) for k, v in (data.get("offices") or {}).items()}
-    except Exception:
+        return sd, {k: int(v) for k, v in offices.items()}
+    except (TypeError, ValueError):
         return None, {}
 
 
@@ -370,11 +389,13 @@ def run(states: set[str], limit: int = 60, days: int = 365) -> tuple[list[dict],
 
     # 2. Offices (firm + city) in the requested states. Socrata groups on the exact string, so
     #    spellings are merged here on the firm key and a cleaned city ('Garden City' = 'GARDEN CITY').
+    #    No HAVING: a one-off spelling is a group of 1 ('MILLER MAYER,  LLP' with two spaces holds one
+    #    of that firm's nine attorneys), and dropping it undercounts the office or loses its partner.
     groups = _get_all({"$select": "upper(company_name) as co, upper(city) as ci, state, count(*) as n, "
                                   f"sum(case(year_admitted >= {recent_year}, 1, true, 0)) as nr, "
                                   "count(distinct phone_number) as np",
                        "$where": f"{LIVE} AND company_name IS NOT NULL AND state in ({in_states})",
-                       "$group": "co, ci, state", "$having": "n >= 2", "$order": "co, ci, state"}, f"offices-{dd}")
+                       "$group": "co, ci, state", "$order": "co, ci, state"}, f"offices-{dd}")
     offices: dict[tuple, dict] = {}
     for g in groups:
         co = g.get("co") or ""  # kept byte-exact: matched back with upper(company_name) in (...)
@@ -393,7 +414,7 @@ def run(states: set[str], limit: int = 60, days: int = 365) -> tuple[list[dict],
     prior: dict[str, tuple[dt.date | None, dict]] = {}
     if data_d:
         for st in sorted(states):
-            _snap_save(st, data_d, {f"{k}|{ci}": o["n"] for (k, ci, s), o in offices.items() if s == st})
+            _snap_save(st, data_d, {f"{k}|{ci}": o["n"] for (k, ci, s), o in offices.items() if s == st and o["n"] >= 2})
             prior[st] = _snap_prior(st, data_d, days)
 
     def growth(key) -> tuple[int, int, dt.date] | None:
@@ -407,6 +428,8 @@ def run(states: set[str], limit: int = 60, days: int = 365) -> tuple[list[dict],
     cands = []
     for key, o in offices.items():
         k, _, st = key
+        if o["n"] < 2:
+            continue  # a solo office (after merging spellings) is never in any band
         f["offices"] += 1
         lo, hi = BANDS.get(st, BAND_OTHER)
         if not (lo <= o["n"] <= hi):
@@ -627,10 +650,12 @@ def _row(key, o, has_law, people, recent_year, firm, gr, data_d, f) -> dict | No
         size_note = (f"{n} active NY-admitted attorneys at this {st} office (a floor: attorneys admitted only in "
                      f"{st} are not in this registry)")
     firm_n, firm_states = firm
-    shared_note = (f" {n} attorneys here share {o['np']} phone number{'s' if o['np'] != 1 else ''} (a central line, typical "
-                   "of a small firm)." if o["np"] * 2 <= n else "")
-    addr = ", ".join(x for x in ((dm.get("street_1") or "").strip().title(), (dm.get("city") or "").strip().title(),
-                                 f"{(dm.get('state') or '').strip()} {(dm.get('zip') or '').strip()}".strip()) if x)
+    n_ph = len({phone10(x.get("phone_number", "")) for x in people} - {""})
+    shared_note = (f" {n} attorneys here share {n_ph} phone number{'s' if n_ph != 1 else ''} (a central line, typical "
+                   "of a small firm)." if n_ph and n_ph * 2 <= n else "")
+    addr = ", ".join(re.sub(r"\s+", " ", x) for x in (
+        (dm.get("street_1") or "").strip().title(), (dm.get("city") or "").strip().title(),
+        f"{(dm.get('state') or '').strip()} {(dm.get('zip') or '').strip()}".strip()) if x)
     status = (dm.get("status") or "").strip()
     variants = list(o["variants"])
     notes = (f"NY attorney registration data (data.ny.gov eqw2-r5nb, data as of {data_d.isoformat() if data_d else 'n/a'}): "
