@@ -503,3 +503,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-16 19:30] clipping ingested (auto): **Evaluating Chain-of-Thought Reasoning through Reusability and Verifiability**
 - [2026-11-16 19:37] clipping ingested (auto): **Programmable Distributions of Semantics-Preserving Variants for Evaluating Code Agents**
 - [2026-11-16 19:44] clipping ingested (auto): **ShopGym: An Integrated Framework for Realistic Simulation and Scalable Benchmarking of E-Commerce Web Agents**
+- [2026-11-16 20:16] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
+[2026-11-16 20:17] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.95, turns=11, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-16T20-15-44.log)
