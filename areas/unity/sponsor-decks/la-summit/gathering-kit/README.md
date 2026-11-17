@@ -32,5 +32,10 @@ speaker) and `NY_ Unity Schedule.pdf` (letter: photo strip, dark band, timed pro
     slide now carries Lionsgate's main mark, the 2025 stacked LIONS/GATE (`logos/lionsgate-2025-reversed.svg`, same
     path as the Commons file, filled cream #EFE8DC), straight on the ink ground, 190px wide (`{{LIONSGATE_REV}}`).
     The navy 3D mark can't go on the ink ground without a plate. The program still uses the 3D mark on its light ground.
+  - **Superseded the same day (Kenneth 11-16: "add this logo to the editable pdf for the powerpoint", linking
+    news.cision.com/mtg/i/lionsgate-official-logo,c1967957).** The keynote slide now carries that official Lionsgate logo,
+    the blue 3D horizontal wordmark on a transparent ground (`logos/lionsgate-official-cision.png`, `{{LIONSGATE_OFFICIAL}}`,
+    400px wide). Unlike the deadline.com JPEG it ships with real transparency and lit bevels, so it reads on the ink with
+    no plate. `{{LIONSGATE_REV}}` stays in `build.py` but no template uses it now.
   - These flow into the .pptx, the PDF and the editable PDF. In the editable PDF the logos sit in the design layer,
     so they're not editable text.

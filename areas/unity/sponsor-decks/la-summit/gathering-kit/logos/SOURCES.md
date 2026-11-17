@@ -18,7 +18,12 @@
 
 - `lionsgate-2025-reversed.svg` (11-16): the deck's keynote slide. `lionsgate-2025.svg` below with the Inkscape
   metadata stripped and the one path refilled cream #EFE8DC (path data unchanged), so it sits on the ink ground with
-  no plate (Kenneth 11-16: the white box had to go; "the main one" Lionsgate logo).
+  no plate (Kenneth 11-16: the white box had to go; "the main one" Lionsgate logo). Superseded on the deck later the same
+  day by `lionsgate-official-cision.png`; kept, unused.
+- `lionsgate-official-cision.png` (11-16, the deck's keynote slide): the "Lionsgate Official Logo" image Kenneth linked,
+  news.cision.com/mtg/i/lionsgate-official-logo,c1967957 (MTG press room). Original file
+  mb.cision.com/Public/56/2079414/a92f566655ff4be2_org.png, 9459x1220 RGBA with real transparency. Trimmed to its alpha
+  bounds and scaled to 1600x206. Blue 3D horizontal wordmark with the (R); it reads on the ink ground with no plate.
 
 ## Source files
 

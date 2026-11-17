@@ -3,10 +3,10 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-11-06-diagnosing-and-improving-probabilistic-reasoning-in-large-la, 2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital, 2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb, 2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr, 2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
+sources: [2026-11-16-certified-policy-optimisation-for-nested-causal-bandits-via, 2026-11-06-diagnosing-and-improving-probabilistic-reasoning-in-large-la, 2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital, 2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb, 2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr, 2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
-last_updated: 2026-11-06
+last_updated: 2026-11-16
 ---
 
 # Agentic RL Training
@@ -235,6 +235,7 @@ Abstract only — one source. See [[terminus-4b]] for the entity and [[subagent-
 
 ## Sources
 
+- [[2026-11-16-certified-policy-optimisation-for-nested-causal-bandits-via]] — 21st axis; NCCBs (hierarchical SCM, strategic action sets tactical context), NCTS (mechanism-factorised belief, recursive action), causal PAC-Bayesian deployment certification, progressive certified handover; abstract only
 - [[2026-11-06-diagnosing-and-improving-probabilistic-reasoning-in-large-la]] — 20th axis; decision-theoretic decomposition of LLM probabilistic reasoning into belief formation + belief-to-action translation; RL interventions are component-specific — improve target but do not transfer to other component; joint training requires matched training/eval formats; decision performance can improve without belief improvement; synthetic benchmark with known ground truth; frontier + open-source models; three domains; abstract only
 - [[2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital]] — 19th (survey); RL for GUI agents; Offline/Online/Hybrid taxonomy; three trends: composite multi-tier reward, world-model-based training (GUI I/O latency driver), spontaneous System-2 deliberation; roadmap: process rewards, continual RL, cognitive architectures, safe deployment; abstract only
 - [[2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age]] — 18th axis; SFT+RL post-training of Qwen3-4B for terminal execution subagents; ~30% main-agent token reduction at zero SWE-Bench Pro performance cost; matches/exceeds Claude Sonnet/Opus/GPT-5.3-Codex on terminal execution; founding [[terminus-4b]] entity + [[subagent-context-isolation]] concept; abstract only
@@ -404,6 +405,33 @@ This entry diverges from the prior eighteen axes (each a primary research paper 
 
 Abstract only — survey; treat all trend claims as preliminary pending individual primary-source verification. One source: (2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital).
 
+## Twenty-first axis: NCCBs + NCTS — Causal Hierarchical Bandit RL (2026-11-16)
+
+This axis diverges from the prior twenty axes in problem class: it is the first in this cluster to formalize multi-timescale causal coupling between decision levels. All twenty prior axes address RL training for single-timescale agents (even when multi-step); none treat the causal coupling between strategic and tactical decision timescales as the core modeling object.
+
+**The problem**: critical sequential decisions are rarely single-timescale. A strategic decision causally shapes the context in which every tactical choice is made. Standard bandit and RL theory treats timescales independently and does not capture this causal coupling.
+
+**NCCBs (Nested Contextual Causal Bandits)**: a hierarchical SCM where each level's action sets the next level's context distribution. This is the problem class that formalizes multi-timescale causal coupling. Standard bandit theory is a special case (flat hierarchy, one timescale).
+
+**NCTS (Nested Causal Thompson Sampling)**: draws one mechanism-factorised belief per episode and acts recursively under it. The factorised belief captures the causal mechanism structure rather than a joint distribution over outcomes — the key departure from joint regression baselines.
+
+**Main theoretical result**: a causal PAC-Bayesian excess-risk bound certifying any candidate deployment policy from historic data alone, off-policy and anytime. This directly answers the deployment question: "can we trust this agent here, and at what risk?"
+
+**Progressive certified handover**: each timescale independently flips from a legacy controller to NCTS once the gains are certifiable. No global deployment decision required — each layer of the hierarchy can be certified and flipped independently of the others.
+
+**Key empirical results** (abstract only — treat as preliminary):
+- Factorised SCM-mechanism posterior transfers significantly better zero-shot under exogenous distribution shifts than matched RFF-GP joint regression on the same function class
+- Recursive meta-to-inner commit significantly dominates joint-commit in distribution
+- Certificate contracts as offline data accumulates — anytime certification improves monotonically with data
+
+**Positioning against prior twenty axes**:
+- Axes 1–20 address: training environment design, reward signal quality, batch sampling, retrieval policy, cross-modal generality, formal degradation, inference-time evolution, verifier-guided reward, skill repertoire management, reward-free selection, world model architecture, action space formalization, flow-based training, sub-goal grounding, gradient estimator correctness, budget-adaptive RL, task-class specialization, GUI domain survey, probabilistic reasoning decomposition.
+- This axis addresses: **multi-timescale causal coupling as the problem class** — formalizing the structural relationship between strategic and tactical decision layers, then certifying deployment policies from historic data alone. Orthogonal to all prior axes.
+
+**Implication for JARVIS and Auctus**: JARVIS orchestrates hierarchical agent loops where strategic loop decisions causally shape execution context for downstream agents — the NCCB structure is a formal model of this coupling. Progressive certified handover is the deployment pattern for JARVIS loop components: each timescale can be certified from JARVIS run logs before committing to a new loop component, without requiring a live deployment gate.
+
+Abstract only — one source. See [[nested-causal-bandits]] for the problem class and [[pac-bayes-policy-certification]] for the certification method.
+
 ## Related
 
 - [[jarvis]] — runs Claude-based research agents; Claude-4.5 Sonnet is a comparison baseline in the LiteResearcher paper
@@ -433,3 +461,5 @@ Abstract only — survey; treat all trend claims as preliminary pending individu
 - [[hierarchical-planning]] — concept hub for the 15th axis; Metro-WM; retrieval-based sub-goal grounding via graph-of-frames JEPA world models; founding source arXiv:2609.31868
 - [[world-models]] — broader landscape of world model architectures used in this cluster; JEPA visual / text-based (axis 12) / code-based variants
 - [[counterfactual-coupling]] — concept hub for the 16th axis; OSCC; certified observation-safe coupling for gradient-noise control in imperfect-information environments; founding source arXiv:2609.33543
+- [[nested-causal-bandits]] — concept hub for the 21st axis; hierarchical SCM where each level's action sets the next level's context distribution; founding source arXiv:2605.29788
+- [[pac-bayes-policy-certification]] — concept hub for the 21st axis; causal PAC-Bayesian excess-risk bound for certifying deployment policies from historic data alone, off-policy and anytime; progressive certified handover; founding source arXiv:2605.29788
