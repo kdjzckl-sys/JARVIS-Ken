@@ -36,7 +36,9 @@ PAGE = ("https://www.sec.gov/data-research/sec-markets-data/"
 SOURCE = "sec-advisers"
 BIG = re.compile(r"\b(morgan stanley|merrill|ubs|wells fargo|edward jones|ameriprise|lpl|raymond james|schwab|"
                  r"fidelity|vanguard|blackrock|pimco|capital group|franklin|northern trust|bank|trust company|"
-                 r"insurance|securities)\b", re.I)
+                 r"insurance|securities|guggenheim|nuveen|invesco|apollo|kkr|blackstone|carlyle|ares|oaktree|"
+                 r"jpmorgan|j\.p\. morgan|goldman|citi|barclays|nomura|mizuho|natixis|amundi|pgim|tiaa|"
+                 r"asset-backed)\b", re.I)
 ROW = re.compile(r"^([A-Za-z][A-Za-z' .-]+, [A-Za-z][A-Za-z' .,-]+?)\s{2,}(I|DE|FE)\s{2,}(.+?)\s{2,}(\d{2}/\d{4})\b")
 RANK = [("CHIEF EXECUTIVE", 0), ("CO-CEO", 0), ("CEO", 0), ("PRESIDENT", 1), ("MANAGING PARTNER", 2),
         ("MANAGING MEMBER", 2), ("FOUNDER", 2), ("CHIEF OPERATING", 3), ("COO", 3), ("MANAGING DIRECTOR", 4),

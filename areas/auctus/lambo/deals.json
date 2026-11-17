@@ -49469,6 +49469,966 @@
       "hq_state": "CA",
       "created": "2026-11-16",
       "updated": "2026-11-16"
+    },
+    {
+      "id": "unlockt-brands-inc",
+      "title": "Unlockt Brands Inc",
+      "subtitle": "Sungman Chang · CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "267-809-0258"
+      },
+      "notes": "Form D issuer (CIK 2083409), Retailing, revenue band '$25,000,001 - $100,000,000'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $14,283,643 of $22,883,644 in a private offering (Form D new offering filed 2026-07-23; first sale 2026-07-15) (2026-07-23) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2083409&type=D · BMW fit 4 / signal 5 / reach 3 · La Mirada, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "capna-intellectual",
+      "title": "Capna Intellectual",
+      "subtitle": "Vitaly Mekk · Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "818-259-2332"
+      },
+      "notes": "Form D issuer (CIK 2059555), Other, revenue band '$5,000,001 - $25,000,000'. DM = executive officer listed on the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $1,500,000 (open-ended) in a private offering (Form D new offering filed 2026-09-29; first sale 2026-09-14) (2026-09-29) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2059555&type=D · BMW fit 5 / signal 4 / reach 3 · Sherman Oaks, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "mce-social-capital",
+      "title": "MCE Social Capital",
+      "subtitle": "Ginny Llamzon · General Counsel and Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "415-230-4330"
+      },
+      "notes": "Form D issuer (CIK 1676142), Other, revenue band '$5,000,001 - $25,000,000'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $1,450,000 (open-ended) in a private offering (Form D amended filing filed 2026-09-17; first sale 2021-05-13) (2026-09-17) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1676142&type=D · BMW fit 5 / signal 4 / reach 3 · San Francisco, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "amplifica-holdings-group-inc",
+      "title": "Amplifica Holdings Group, INC.",
+      "subtitle": "Frank Fazio · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "858-485-7700"
+      },
+      "notes": "Form D issuer (CIK 1882915), Biotechnology, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $25,000,000 of $25,000,000 in a private offering (Form D new offering filed 2026-08-20; first sale 2026-04-30) (2026-08-20) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1882915&type=D · BMW fit 3 / signal 5 / reach 3 · San Diego, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "ischemaview-inc",
+      "title": "iSchemaView, Inc.",
+      "subtitle": "Karim Karti · Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "650-388-9767"
+      },
+      "notes": "Form D issuer (CIK 1988367), Other Health Care, revenue band 'Decline to Disclose'. DM = executive officer listed on the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $25,000,000 of $25,000,000 in a private offering (Form D new offering filed 2026-08-14; first sale 2026-02-17) (2026-08-14) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1988367&type=D · BMW fit 3 / signal 5 / reach 3 · Menlo Park, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "flyio-inc",
+      "title": "Fly.io, Inc.",
+      "subtitle": "Scott Johnston · Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "818-726-6438"
+      },
+      "notes": "Form D issuer (CIK 2144091), Computers, revenue band 'Decline to Disclose'. DM = executive officer listed on the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $24,999,937 of $24,999,937 in a private offering (Form D amended filing filed 2026-07-29; first sale 2026-07-07) (2026-07-29) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2144091&type=D · BMW fit 3 / signal 5 / reach 3 · San Francisco, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "mojave-energy-systems-inc",
+      "title": "Mojave Energy Systems, Inc.",
+      "subtitle": "Philip C. Farese · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "408-675-6020"
+      },
+      "notes": "Form D issuer (CIK 2046192), Other Technology, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $24,976,722 of $27,271,728 in a private offering (Form D new offering filed 2026-09-23; first sale 2026-05-08) (2026-09-23) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2046192&type=D · BMW fit 3 / signal 5 / reach 3 · Sunnyvale, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "stimcardio-medical-inc",
+      "title": "StimCardio Medical, Inc.",
+      "subtitle": "Amir Soltianzadeh · Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "818-300-9704"
+      },
+      "notes": "Form D issuer (CIK 2147890), Other Health Care, revenue band 'Decline to Disclose'. DM = executive officer listed on the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $24,949,739 of $25,000,000 in a private offering (Form D new offering filed 2026-07-29; first sale 2025-11-24) (2026-07-29) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2147890&type=D · BMW fit 3 / signal 5 / reach 3 · Los Angeles, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "roger-labs-inc",
+      "title": "Roger Labs, Inc.",
+      "subtitle": "Yusef Iskandar · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "650-838-4434"
+      },
+      "notes": "Form D issuer (CIK 2048683), Other Technology, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $23,779,925 of $24,500,000 in a private offering (Form D new offering filed 2026-07-28; first sale 2026-07-17) (2026-07-28) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2048683&type=D · BMW fit 3 / signal 5 / reach 3 · Berkeley, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "lendonate-ca-llc",
+      "title": "LENDonate CA LLC",
+      "subtitle": "Vivienne Hsu · Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "650-530-0771"
+      },
+      "notes": "Form D issuer (CIK 1750553), Other Banking and Financial Services, revenue band '$1 - $1,000,000'. DM = executive officer listed on the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $22,639,177 of $50,000,000 in a private offering (Form D amended filing filed 2026-09-23; first sale 2018-09-12) (2026-09-23) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1750553&type=D · BMW fit 3 / signal 5 / reach 3 · Los Altos, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "femtosense-inc",
+      "title": "Femtosense, Inc.",
+      "subtitle": "Sam Fok · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "650-262-4373"
+      },
+      "notes": "Form D issuer (CIK 1752536), Other, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $21,618,777 of $22,320,226 in a private offering (Form D new offering filed 2026-09-18; first sale 2026-08-31) (2026-09-18) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1752536&type=D · BMW fit 3 / signal 5 / reach 3 · San Bruno, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "quaestor-technologies-inc",
+      "title": "Quaestor Technologies, Inc.",
+      "subtitle": "John Melas-Kyriazi · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "415-366-8422"
+      },
+      "notes": "Form D issuer (CIK 1818357), Other Technology, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $21,268,098 of $21,268,098 in a private offering (Form D new offering filed 2026-08-25; first sale 2026-08-04) (2026-08-25) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1818357&type=D · BMW fit 3 / signal 5 / reach 3 · San Francisco, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "teal-health-inc",
+      "title": "Teal Health, Inc.",
+      "subtitle": "Kara Egan · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "415-294-0775"
+      },
+      "notes": "Form D issuer (CIK 2046595), Other, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $21,264,213 of $22,999,984 in a private offering (Form D new offering filed 2026-08-13; first sale 2026-08-05) (2026-08-13) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2046595&type=D · BMW fit 3 / signal 5 / reach 3 · San Francisco, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "lone-palm-labs-inc",
+      "title": "Lone Palm Labs, INC.",
+      "subtitle": "Nathan Sharp · CHIEF EXECUTIVE OFFICER",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "415-212-8417"
+      },
+      "notes": "Form D issuer (CIK 2148212), Other Technology, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $21,104,978 of $21,999,978 in a private offering (Form D new offering filed 2026-08-19; first sale 2025-10-17) (2026-08-19) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2148212&type=D · BMW fit 3 / signal 5 / reach 3 · San Francisco, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "kikitora-inc",
+      "title": "Kikitora, Inc.",
+      "subtitle": "Astrid Wilde · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-formd-ca",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "208-353-8351"
+      },
+      "notes": "Form D issuer (CIK 2148534), Other Technology, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $19,743,837 of $19,743,837 in a private offering (Form D new offering filed 2026-08-11; first sale 2026-07-22) (2026-08-11) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2148534&type=D · BMW fit 3 / signal 5 / reach 3 · San Francisco, CA",
+      "hq_state": "CA",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "cc-nmr-global-credit-management-llc",
+      "title": "Cc-Nmr Global Credit Management LLC",
+      "subtitle": "Andrew Rabinowitz · Chief Executive",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-612-3205"
+      },
+      "notes": "SEC-registered adviser, CRD 342500. ~$1,000M regulatory AUM, 18 employees. DM named on Form ADV Schedule A (in the seat since 04/2026). Also on Schedule A: Matthew Skurbe (Chief Operating Officer), Timothy Newville (Chief Financial Officer). Phone = main office line from the ADV. Not called yet. · Signal: New Chief Executive (Andrew Rabinowitz) since 04/2026; headcount 11 -> 18 between the Aug 2026 and Nov 2026 SEC rosters; registered with the SEC 06/18/2026 (2026-04-01) · src: https://adviserinfo.sec.gov/firm/summary/342500 · BMW fit 4 / signal 5 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "blue-horizon-equity-inc",
+      "title": "Blue Horizon Equity, INC.",
+      "subtitle": "Jeffrey Hartman · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "585-641-7900"
+      },
+      "notes": "SEC-registered adviser, CRD 341095. ~$746M regulatory AUM, 45 employees. DM named on Form ADV Schedule A (in the seat since 03/2026). Also on Schedule A: Robert Sansone (Chief Compliance Officer). Phone = main office line from the ADV. Not called yet. · Signal: New President (Jeffrey Hartman) since 03/2026; registered with the SEC 05/06/2026 (2026-03-01) · src: https://adviserinfo.sec.gov/firm/summary/341095 · BMW fit 3 / signal 5 / reach 3 · Pittsford, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "moorstone-lp",
+      "title": "Moorstone, L.P.",
+      "subtitle": "Jason Siegel · Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "646-602-4800"
+      },
+      "notes": "SEC-registered adviser, CRD 339519. ~$3,111M regulatory AUM, 15 employees. DM named on Form ADV Schedule A (in the seat since 10/2023). Also on Schedule A: Krishnan Devidoss (Chief Compliance Officer And Managing Director). Phone = main office line from the ADV. Not called yet. · Signal: Headcount 12 -> 15 between the Aug 2026 and Nov 2026 SEC rosters; registered with the SEC 01/02/2026 (2026-09-14) · src: https://adviserinfo.sec.gov/firm/summary/339519 · BMW fit 4 / signal 4 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "paradigm-investment-advisory-llc",
+      "title": "Paradigm Investment Advisory, LLC",
+      "subtitle": "Joseph White · Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "908-450-7402"
+      },
+      "notes": "SEC-registered adviser, CRD 334370. ~$425M regulatory AUM, 9 employees. DM named on Form ADV Schedule A (in the seat since 01/2025). Also on Schedule A: Andrew Koltunowicz (Managing Partner), David Provinsal (Managing Director/Cco). Phone = main office line from the ADV. Not called yet. · Signal: Headcount 8 -> 9 between the Aug 2026 and Nov 2026 SEC rosters (2026-10-01) · src: https://adviserinfo.sec.gov/firm/summary/334370 · BMW fit 4 / signal 3 / reach 3 · Bridgewater, NJ",
+      "hq_state": "NJ",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "liberty-street-advisors-inc",
+      "title": "Liberty Street Advisors, INC.",
+      "subtitle": "Timothy Reick · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-240-9721"
+      },
+      "notes": "SEC-registered adviser, CRD 142949. ~$2,384M regulatory AUM, 21 employees. DM named on Form ADV Schedule A (in the seat since 11/2006). Also on Schedule A: Victor Fontana (President), Andrew Nowack (Chief Compliance). Phone = main office line from the ADV. Not called yet. · Signal: Headcount 19 -> 21 between the Aug 2026 and Nov 2026 SEC rosters (2026-10-30) · src: https://adviserinfo.sec.gov/firm/summary/142949 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "s3-capital-advisors-llc",
+      "title": "S3 Capital Advisors LLC",
+      "subtitle": "Adam Feit · Chief Compliance Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-300-8800"
+      },
+      "notes": "SEC-registered adviser, CRD 322956. ~$3,640M regulatory AUM, 39 employees. DM named on Form ADV Schedule A (in the seat since 07/2025). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 02/17/2026 (2026-02-17) · src: https://adviserinfo.sec.gov/firm/summary/322956 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "collaborative-fund-management-llc",
+      "title": "Collaborative Fund Management LLC",
+      "subtitle": "Craig Shapiro · Managing Member, Collaborative Fund Management Llc",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "917-275-7559"
+      },
+      "notes": "SEC-registered adviser, CRD 167366. ~$1,844M regulatory AUM, 30 employees. DM named on Form ADV Schedule A (in the seat since 10/2010). Also on Schedule A: David Cohen (Partner And General Counsel). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 09/25/2026 (2026-09-25) · src: https://adviserinfo.sec.gov/firm/summary/167366 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "hark-capital-advisors-llc",
+      "title": "Hark Capital Advisors LLC",
+      "subtitle": "Rafael Castro · Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "332-332-3220"
+      },
+      "notes": "SEC-registered adviser, CRD 339318. ~$1,547M regulatory AUM, 12 employees. DM named on Form ADV Schedule A (in the seat since 09/2021). Also on Schedule A: Richard Davis (Partner), Michael Korengold (Elected Manager Gainsley). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 01/28/2026 (2026-01-28) · src: https://adviserinfo.sec.gov/firm/summary/339318 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "harvey-capital-partners-lp",
+      "title": "Harvey Capital Partners, L.P.",
+      "subtitle": "Daniel Ehrmann · Managing Member, Limited Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-970-5500"
+      },
+      "notes": "SEC-registered adviser, CRD 327590. ~$1,255M regulatory AUM, 15 employees. DM named on Form ADV Schedule A (in the seat since 09/2025). Also on Schedule A: David Cohen (Managing Member, Limited Partner), Paul Goldschmid (Managing Member, Limited Partner). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 11/17/2025 (2025-11-17) · src: https://adviserinfo.sec.gov/firm/summary/327590 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "kr-capital-lp",
+      "title": "Kr Capital LP",
+      "subtitle": "Clayton Otto · Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-317-0409"
+      },
+      "notes": "SEC-registered adviser, CRD 338229. ~$792M regulatory AUM, 20 employees. DM named on Form ADV Schedule A (in the seat since 07/2025). Also on Schedule A: Anthony Monaco (Chief Compliance Officer), Robert Krzyzanowski (Chief Technology Officer). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 11/17/2025 (2025-11-17) · src: https://adviserinfo.sec.gov/firm/summary/338229 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "coefficient-capital",
+      "title": "Coefficient Capital",
+      "subtitle": "Franklin Isacson · Managing Member",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-653-0046"
+      },
+      "notes": "SEC-registered adviser, CRD 299097. ~$735M regulatory AUM, 10 employees. DM named on Form ADV Schedule A (in the seat since 08/2018). Also on Schedule A: Andrew Goletka (Managing Member), Arpon Ray (Member). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 10/01/2026 (2026-10-01) · src: https://adviserinfo.sec.gov/firm/summary/299097 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "jones-hill-capital-lp",
+      "title": "Jones Hill Capital LP",
+      "subtitle": "Timothy Walsh · Cfo",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-328-9320"
+      },
+      "notes": "SEC-registered adviser, CRD 339686. ~$642M regulatory AUM, 8 employees. DM named on Form ADV Schedule A (in the seat since 11/2025). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 01/06/2026 (2026-01-06) · src: https://adviserinfo.sec.gov/firm/summary/339686 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "alpha-partners-management-llc",
+      "title": "Alpha Partners Management, LLC",
+      "subtitle": "Stephen Brotman · Manager And Member",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-381-4411"
+      },
+      "notes": "SEC-registered adviser, CRD 286141. ~$538M regulatory AUM, 10 employees. DM named on Form ADV Schedule A (in the seat since 02/2013). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 01/15/2026 (2026-01-15) · src: https://adviserinfo.sec.gov/firm/summary/286141 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "sage-residential-management-llc",
+      "title": "Sage Residential Management LLC",
+      "subtitle": "Mark Volosov · President, Chief Executive Officer, Elected Manager",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "646-693-6673"
+      },
+      "notes": "SEC-registered adviser, CRD 315039. ~$444M regulatory AUM, 12 employees. DM named on Form ADV Schedule A (in the seat since 04/2021). Also on Schedule A: Damian Pasternak (Chief Investment Officer, Elected Manager). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 06/15/2026 (2026-06-15) · src: https://adviserinfo.sec.gov/firm/summary/315039 · BMW fit 4 / signal 3 / reach 3 · Morristown, NJ",
+      "hq_state": "NJ",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
+    },
+    {
+      "id": "154-partners-investment-management-llc",
+      "title": "154 Partners Investment Management LLC",
+      "subtitle": "Bradley Pietras · Partner, Chief Financial Officer,",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-16-advisers-nj-ny",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "347-629-9140"
+      },
+      "notes": "SEC-registered adviser, CRD 333601. ~$438M regulatory AUM, 13 employees. DM named on Form ADV Schedule A (in the seat since 01/2025). Phone = main office line from the ADV. Not called yet. · Signal: Registered with the SEC 08/05/2026 (2026-08-05) · src: https://adviserinfo.sec.gov/firm/summary/333601 · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-16",
+      "updated": "2026-11-16"
     }
   ]
 }

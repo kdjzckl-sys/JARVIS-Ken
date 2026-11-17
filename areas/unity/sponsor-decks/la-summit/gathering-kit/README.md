@@ -28,6 +28,8 @@ speaker) and `NY_ Unity Schedule.pdf` (letter: photo strip, dark band, timed pro
   Then "make the font bigger for the pamphlet": the override block at the end of the template's style raises every
   size into the freed room (intro 8.9 to 10.6pt, entry titles 11.6 to 14pt, descriptions 9.5 to 11.4pt, title 25 to
   30pt, footer and logos up to match) and sets `text-wrap:pretty` on descriptions so no word sits alone on a line.
+  Then "for the pamphlet remove the address": the street address is gone from both places it appeared, the footer line
+  under the Soho House logo and the intro sentence (now "Join us at Soho House West Hollywood on Thursday, ...").
 - **Third-party logos** (Kenneth 11-15, details in `logos/SOURCES.md`):
   - Soho House West Hollywood lockup (`logos/make_soho_lockup.py`, pure paths, ink + reversed). Deck: the cover's
     venue line, every segment footer (where "Soho House · West Hollywood" used to be), and "Hosted by" on the closing

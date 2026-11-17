@@ -104,7 +104,37 @@ def norm_key(name: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def known_names() -> set[str]:
+GENERIC = set("""american atlantic pacific first capital global national united new north south east west premier
+summit pinnacle alpha blue green golden liberty eagle park river bay coastal metro city royal elite prime advanced
+integrated strategic smart wealth financial investment investments asset management partners group advisors advisory
+realty real estate properties ventures holdings health medical dental care family community""".split())
+
+
+class Known(set):
+    """Normalized names already worked, plus their DISTINCTIVE first words.
+
+    "GenNx360 Management Company" and "GenNx360 Capital Partners" are one firm;
+    exact matching let it through on 2026-11-16. A first word counts only when it
+    is >= 5 chars and not a generic business word, so "Atlantic ..." or
+    "Capital ..." never collide.
+    """
+
+    def __init__(self, names):
+        super().__init__(n for n in names if n)
+        self.heads = {n.split()[0] for n in self if n.split() and _distinct(n.split()[0])}
+
+    def __contains__(self, key) -> bool:  # type: ignore[override]
+        if set.__contains__(self, key):
+            return True
+        parts = str(key).split()
+        return bool(parts) and _distinct(parts[0]) and parts[0] in self.heads
+
+
+def _distinct(w: str) -> bool:
+    return len(w) >= 5 and w not in GENERIC
+
+
+def known_names() -> "Known":
     """Every company already in the pipeline or any prior bmw CSV (dedupe set)."""
     out: set[str] = set()
     try:
@@ -121,7 +151,7 @@ def known_names() -> set[str]:
         except Exception:
             continue
     out.discard("")
-    return out
+    return Known(out)
 
 
 def phone10(raw: str) -> str:

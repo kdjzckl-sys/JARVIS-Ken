@@ -26,7 +26,11 @@ course name is **Unity in Action**. The "old one" is `~/Downloads/Unity Draft Sy
 - Output is now `Unity-in-Action-Syllabus.pdf`. The merge ran 12 pages against the 9-page ceiling, and
   Kenneth (11-16): "12 is fine". Later the same day: "push the 12 page syllabus to 9 page". It is now **9 pages** by
   layout only (the "9-page sizing" block at the end of `classic.css`: margins .58/.7/.6in, body 9.3pt, tighter
-  tables and spacing; the schedule no longer forces a new page). No copy was cut. `MAX_CLASSIC` is back to 9. The facts
+  tables and spacing; the schedule no longer forces a new page). No copy was cut. Kenneth's copy edits, 11-16 (classic):
+  Classification reads just "Professional Development" (the "not a leadership-theory course" aside is gone); "Unity
+  Institute" is removed from the About heading (now "About Unity & the Course Model") and from John's Teaching team line
+  (now "Founder, Unity (Unity Management, Fayetteville, AR)"). Other "Unity Institute" mentions (title, About body, the
+  national delivery section, runhead) were not part of the ask and stay. `MAX_CLASSIC` is back to 9. The facts
   check runs against the new source text (50 numbers), and John's copy is still checked word for word.
 
 Built 2026-10-21. Current source: `~/Downloads/Unity_Leadership_Syllabus-2.pdf` (Unity Institute, University

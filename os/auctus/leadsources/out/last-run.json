@@ -1,13 +1,14 @@
 {
- "nybrokers": {
+ "advisers": {
   "funnel": [
-   "1,884 NY offices with 10-150 active licensees",
-   "926 independent (franchise brands dropped), in the NY metro, not already worked",
-   "100 with a named broker of record; all need a phone"
+   "SEC roster 2026-11-02 vs 2026-08-03",
+   "709 advisers in NJ, NY with 8-60 staff, $250M-$4B AUM, a dialable phone, not already worked",
+   "22 with a dated signal (headcount growth or SEC registration in the last 365 days)",
+   "18 shipped with a named decision-maker from Schedule A"
   ],
-  "staged": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\leadsources\\out\\2026-11-16-nybrokers-ny.csv",
-  "staged_rows": 100,
-  "promoted": 0,
-  "bmw_csv": ""
+  "staged": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\leadsources\\out\\2026-11-16-advisers-nj-ny.csv",
+  "staged_rows": 18,
+  "promoted": 15,
+  "bmw_csv": "C:\\Users\\lionelke\\Downloads\\JARVIS\\JARVIS\\wiki\\raw\\agents\\bmw\\2026-11-16-advisers-nj-ny.csv"
  }
 }

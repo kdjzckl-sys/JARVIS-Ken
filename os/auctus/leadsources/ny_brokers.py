@@ -25,7 +25,8 @@ FRANCHISE = re.compile(r"\b(coldwell|compass|douglas elliman|elliman|keller will
                        r"corcoran|sotheby|exp realty|redfin|berkshire hathaway|better homes|weichert|era |"
                        r"realty one|fathom|real broker|houlihan|william raveis|brown harris|halstead|nest seekers|"
                        r"serhant|engel|christie'?s?|united real estate|homesmart|innovate|signature premier|"
-                       r"marcus & millichap|exit realty|cushman|jll|cbre|newmark|ripco|eastern union)\b", re.I)
+                       r"marcus & millichap|exit realty|cushman|jll|cbre|newmark|ripco|eastern union|colliers|"
+                       r"avison young|savills|kw |lamacchia|realty executives|lpt realty|epique)\b", re.I)
 METRO_COUNTIES = {"NEW YORK", "KINGS", "QUEENS", "BRONX", "RICHMOND", "NASSAU", "SUFFOLK", "WESTCHESTER",
                   "ROCKLAND", "PUTNAM", "ORANGE", "DUTCHESS"}
 
