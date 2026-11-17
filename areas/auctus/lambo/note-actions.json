@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-17T21:11:05.457Z",
+ "updated": "2026-11-17T22:20:03.149Z",
  "applied": {
   "renaissance-real-estate-of-hoboken-inc:8a2acfef": {
    "at": "2026-11-16T22:20:04.251Z",
@@ -513,6 +513,15 @@
    "noteDate": "2026-11-17",
    "text": "draft an email to this email title it as AI",
    "did": []
+  },
+  "truarc-partners:dc13c7ec": {
+   "at": "2026-11-17T22:20:03.149Z",
+   "id": "truarc-partners",
+   "noteDate": "2026-11-16",
+   "text": "11/16: email not in the office today, call Tuesday",
+   "did": [
+    "callback 2026-11-17"
+   ]
   }
  },
  "callbacks": {
@@ -587,6 +596,15 @@
    "overdue": false,
    "from": "11/17: Call after Jan. 1",
    "set": "2026-11-17T20:03:53.909Z"
+  },
+  "truarc-partners": {
+   "date": "2026-11-17",
+   "asked": "2026-11-17",
+   "time": null,
+   "window": null,
+   "overdue": false,
+   "from": "11/16: email not in the office today, call Tuesday",
+   "set": "2026-11-17T22:20:03.149Z"
   }
  }
 }
