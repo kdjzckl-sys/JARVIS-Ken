@@ -2659,3 +2659,53 @@ Carried forward (open ambiguities — 8th-9th sweep):
 
 ---
 - 2026-11-16 19:16 | Conroy commercial-lending kill check is 2026-11-17 TOMORROW. Verify: does Kennet | slug: conroy-commercial-lending-kill-check-is-2026-11
+
+---
+## 2026-11-17 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1617 deals — Sourced 1307, Contacted 301, Proposal 4, Lost 4, Meeting 1. Active (workable): 306._
+
+**Overdue follow-ups** — Thresholds: Proposal/Meeting tier ranked highest; Contacted ranked days-overdue × fit. Capped at 10. Stale callback tier (5+ consecutive sweeps, unchanged) gets decide recommendation, not a call instruction.
+
+Proposal/Meeting tier:
+1. **Conroy (Commercial Lending)** (proposal, 10d overdue, next_touch 2026-11-07) — KILL CHECK IS TODAY. Log 11-16: "no written entity name / spec / deposit found in repo or log. Pending Kenneth confirm; default 11-17 = quoted-unspecified, stop building." 4 missing facts remain: company name/entity, geography/scope, lead definition, exclusivity. Authority still blank = not advanceable. Kenneth must decide: does the written spec exist? If not, log terminal.
+2. **Sawyer Smith (Corcoran)** (proposal, 10d overdue, next_touch 2026-11-07) — No company name, no contact. Fragment: "UNNAMED. Kenneth must provide company name + contact before deal can advance." Not dialable.
+3. **Stanton Company REALTORS** (proposal, 4d overdue, next_touch 2026-11-13) — Trial UNSIGNED. Fragment: "Trial is UNSIGNED — nothing put to Richard Stanton in writing. Need: (1) written trial terms (10 leads free, then monthly fee range), (2) lead definition, (3) ACV confirmation." Call (917) 536-8257.
+4. **EFK Group** (meeting, 73d since Randy meeting, no next_touch) — Stage restored 11-06; no real activity since. Fragment (11-13 sweep note): "Kenneth needs to confirm — advance to proposal or disqualify clean." 9th sweep noting this. Now in stale-callback tier at meeting stage: decide, do not re-dispatch.
+
+Contacted tier (ranked days-overdue × fit):
+5. **Carollo Management** (contacted, 32d overdue, next_touch 2026-10-16) — Anthony Carollo 718-366-6636. HPD lapse opener; multi-borough PM compliance angle.
+6. **TKR Property Services, Inc.** (contacted, 25d overdue, next_touch 2026-10-23) — Howard Mandel (718) 788-7900. MDL s.325 compliance angle. Email 10-19 unreplied.
+7. **KeyVest LLC** (contacted, 5d overdue, next_touch 2026-11-12) — Thomas Santoro 732-597-1840. Long Branch Ord O-16-26 CO angle; signal window closing.
+8. **Team Car Wash Holdings LLC** (contacted, 3d overdue, next_touch 2026-11-14) — (732) 624-9090 is a store line. GK blocking: "sent to voicemail again." Need Tom Fuller direct or different location number.
+9. **Fortune Title Agency** (contacted, 1d overdue, next_touch 2026-11-16) — Phone unknown from board; email nicole@fortunetitle.com.
+10. **GenNx360 Capital Partners** (contacted, 1d overdue, next_touch 2026-11-16) — Phone 212-257-6782.
+
+Stale callback tier (5+ consecutive sweeps, same list — DECIDE not call):
+Blue Wolf Capital Partners (81d), Stone-Goff Partners (81d), Atlantic Westchester Inc. (81d), The Agency Rutherford (79d), O'Neill Logistics (78d), MidCap Advisors (78d), CSG Partners (77d), Levitt-Fuirst Associates (77d), Thalle Industries (77d), Clarion Capital Partners (76d), Tompkins Excavating (76d), Murphy Brothers Contracting (76d), Thompson & Bender (75d), Garnett Station Partners (75d), A Neumann & Associates (75d). Intent=0 on all 15. Appeared unchanged in 11-13 and 11-15 sweeps. Recommend: log terminal outcomes or switch channel (Stone-Goff has a cruise draft live).
+
+---
+
+**Stale deals** — Thresholds applied: Proposal >3d; Meeting >14d; Contacted >21d.
+
+- **Proposal (3 of 4 stale):** Stanton (4d past next_touch, unsigned); Conroy (10d, kill check today); Sawyer Smith (10d, no identity). Brown Harris Stevens NJ-Hoboken (11d stale, explicitly deprioritized 10-22 — no action).
+- **Meeting (1):** EFK Group — 73d since Randy meeting. 9th sweep without resolution. Now in decide tier.
+- **Contacted (21d+ threshold, significant):** Carollo (32d), TKR Property Services (25d), Ed Ryan Real Estate Group (56d, score=89 hot), All Island Property Options (90d), Blue Island Homes (90d), Mission Realty (90d). Board flags 221+ additional stale contacted deals.
+
+---
+
+**Signal changes** — from log entries 2026-11-16 (new since 2026-11-15 sweep):
+
+1. **One Rock Capital Partners** (contacted, log 2026-11-16) — fragment: "11/16: Passing it up." Explicit rejection on first contact. Close-lost candidate; Kenneth to log terminal in deals.json.
+2. **CB Title Group LLC** (contacted, log 2026-11-16) — fragment: "11/16: he wants to be taken out of the system." Explicit removal request. Close-lost + suppress; deals.json update needed.
+3. **Soundcore Capital Partners** (contacted, log 2026-11-16) — fragment: "11/16: Not a conversation in interested having." Explicit rejection. Close-lost candidate.
+4. **TruArc Partners** (contacted, log 2026-11-16) — fragment: "contact@truarcpartners.com 11/16: email not in the office today, call Tuesday." First engagement after cold contact; call back today (Tuesday 2026-11-18 is tomorrow). Phone: 212-508-3300. WARM — highest-value new signal this run.
+5. **NW Financial Group LLC** (contacted, log 2026-11-16) — fragment: "-wants to look into modelling for securitites after the new year potentially." Soft expressed interest; future timing stated. Stage moved to contacted 11-16. Set reminder for January outreach.
+6. **OnePoint BFG Wealth Partners** (contacted, log 2026-11-16) — fragment: "11/16: passing number to him when he has a break." GK warm handoff; pending callback or follow-up call.
+7. **Conroy (Commercial Lending)** — kill check landed today; see overdue #1 above.
+
+Carried forward (open ambiguities — 9th-10th sweep):
+- **EFK Group**: stage=meeting in deals.json vs close-lost-then-restored log. Manual deals.json fix overdue. Now in decide tier.
+- **Brown Harris Stevens NJ-Hoboken**: deprioritized per Kenneth; no action.
+- **TLC Loans**: explicit rejection 11-12 not yet logged as close-lost in deals.json.
+- **One Rock, CB Title Group, Soundcore**: explicit rejections/removals logged 11-16; deals.json updates pending.

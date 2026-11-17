@@ -513,3 +513,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-17)
 - [2026-11-17 14:27] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
 [2026-11-17 09:27] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.84, turns=7, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-17T09-22-51.log)
+- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-17): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+[2026-11-17 09:29] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-17T09-22-51.log) (turns=13, cost=$1.1018)
