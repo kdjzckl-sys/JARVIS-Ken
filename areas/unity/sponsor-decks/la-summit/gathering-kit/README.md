@@ -21,6 +21,13 @@ speaker) and `NY_ Unity Schedule.pdf` (letter: photo strip, dark band, timed pro
   dinner/food/meal/reception/drinks and similar words. The QR is the PayPal donate QR from `../donate/`.
 - The lockup is route 04 reversed, the same as the invitation, the schedule card and the Eventbrite cover. The photos
   are Unity's own Soho House frames (`../photos/`).
+- **Program, 11-16 (Kenneth: "remove the 2 pictures on the pamphlet and it should say West Hollywood Soho House").**
+  The photo strip is gone; the dark band opens the page (padding raised to 44/56/30px) and the timed program spreads
+  into the freed space. The kicker over the title reads "West Hollywood Soho House" (was "Los Angeles Soho House").
+  `{{PHOTO_A}}`/`{{PHOTO_B}}` stay in `build.py` but the program no longer uses them.
+  Then "make the font bigger for the pamphlet": the override block at the end of the template's style raises every
+  size into the freed room (intro 8.9 to 10.6pt, entry titles 11.6 to 14pt, descriptions 9.5 to 11.4pt, title 25 to
+  30pt, footer and logos up to match) and sets `text-wrap:pretty` on descriptions so no word sits alone on a line.
 - **Third-party logos** (Kenneth 11-15, details in `logos/SOURCES.md`):
   - Soho House West Hollywood lockup (`logos/make_soho_lockup.py`, pure paths, ink + reversed). Deck: the cover's
     venue line, every segment footer (where "Soho House · West Hollywood" used to be), and "Hosted by" on the closing

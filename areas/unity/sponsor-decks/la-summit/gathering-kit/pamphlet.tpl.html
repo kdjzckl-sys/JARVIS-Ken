@@ -21,6 +21,8 @@ body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#6d6a66;colo
 .photos .ph{flex:1;background-size:cover;background-position:center}
 .photos .ph+.ph{border-left:3px solid var(--ink)}
 .band{background:radial-gradient(120% 140% at 0% 0%,var(--ink-2) 0%,var(--ink) 60%);color:var(--cream);padding:24px 48px 24px;flex:none}
+/* no photo strip since 11-16, so the band is the page head: more air above the lockup */
+.band{padding:44px 56px 30px}
 .band .top{display:flex;align-items:center;gap:30px}
 .lockup{display:block;width:172px;height:auto;flex:none}
 .band .vr{width:1px;align-self:stretch;background:#4A463F;flex:none}
@@ -50,21 +52,33 @@ body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#6d6a66;colo
 .qr img{display:block;width:92px;height:92px;margin:0 auto}
 .qr .lab{margin-top:6px}
 .qr .url{font-size:6.8pt;color:var(--text-mute);margin-top:2px;white-space:nowrap}
+/* bigger type (Kenneth 11-16: "make the font bigger for the pamphlet"), using the room the photo strip left.
+   Overrides the sizes above. */
+.lockup{width:196px}
+.band .kicker{font-size:17pt}
+.band h1{font-size:30pt}
+.band .intro{font-size:10.6pt;line-height:1.55;margin-top:18px}
+.slot h3{font-size:14pt}
+.slot p{font-size:11.4pt;line-height:1.48;margin-top:5px;text-wrap:pretty}
+.slot .co.ut{width:118px}
+.slot .co.lg{width:190px}
+.foot .lab{font-size:7.4pt}
+.foot .host{width:270px}
+.foot .addr{font-size:9.4pt}
+.foot .line{font-size:12.6pt}
+.qr img{width:100px;height:100px}
+.qr .url{font-size:7.6pt}
 </style></head>
 <body>
 
 <section class="page">
-  <div class="photos">
-    <div class="ph" style="background-image:url('{{PHOTO_A}}');background-position:50% 40%"></div>
-    <div class="ph" style="background-image:url('{{PHOTO_B}}');background-position:50% 35%"></div>
-  </div>
-
+  <!-- photo strip removed (Kenneth 11-16: "remove the 2 pictures on the pamphlet"); the band now opens the page -->
   <div class="band">
     <div class="top">
       <img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters">
       <div class="vr"></div>
       <div class="head">
-        <p class="kicker">Los Angeles Soho House</p>
+        <p class="kicker">West Hollywood Soho House</p>
         <h1>Unity Leadership Gathering</h1>
       </div>
     </div>

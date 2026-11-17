@@ -124,7 +124,8 @@ WEEKS = [
 
 
 PAGES = 9  # Kenneth 2026-10-21: "condense to 7 pages", then "make it 9 pages". The build fails on any other count.
-MAX_CLASSIC = 12  # classic page ceiling: 9 (Kenneth 2026-10-21), raised for the 11-15 merge (Kenneth 2026-11-16: "12 is fine")
+MAX_CLASSIC = 9  # classic page ceiling: 9 (Kenneth 2026-10-21), 12 for the 11-15 merge ("12 is fine"), back to 9 the same
+# day (Kenneth 2026-11-16: "push the 12 page syllabus to 9 page"), by layout only: the 9-page block at the end of classic.css
 
 # CLASSIC edition schedule, Unity in Action (Kenneth 2026-11-15: merge the old classic with John's new review draft,
 # keep the old format; course name "Unity in Action"). Weeks, sessions and deliverables are the new draft's
