@@ -1775,6 +1775,25 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       `goal/2026-10-28-masterpiece...feat/bridge-radar` (only when RAM/box pressure allows starting a
       subagent) re-scoring all 7 original gate criteria; if GO, check this box and this goal's checklist is
       complete.
+      **HELD 2026-11-17 (stark, next pass):** lessons ledgers checked first -- `bin/loops/lessons/propsignal-bridge-radar.md`
+      and `stark-content.md` both still absent (confirmed via `Read`, file-not-found both), nothing to apply.
+      Pre-flight: direct `py -3 -I bin/agents/ram-floor.py --check` reported 2509 MB free against the 1500 MB
+      floor -- ok, above the hard floor; `Get-Volume -DriveLetter C` ~2.06 GB free -- under the 3 GB
+      worktree-creation floor, but moot since no new worktree is needed this pass. Confirmed worktree clean at
+      `cf727c9` on `feat/bridge-radar` via `git status --short`/`git branch --show-current`; main checkout at
+      `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece`, untouched. All three NO-GO criteria from
+      the 2026-11-16 audit (1, 2, 5) are fixed as of the prior pass -- the only remaining action on this item is
+      dispatching a fresh Ultron audit, which is a subagent start. This session's own handoff pulse this turn
+      explicitly flagged box-wide memory pressure (2498 MB free, floor 1500, commit 92%, battery 41%) and said
+      to avoid starting new subagents or renders until it clears -- same discipline the two prior partial-fix
+      passes on this item already applied (holding off on Ultron dispatch under a flagged-pressure pulse even
+      when the direct RAM reading clears the hard floor). Held to that: did not dispatch Ultron, did not touch
+      any file under the worktree, did not check this box. **Item stays unchecked** -- nothing left to fix
+      inline, so this pass is a hold-and-note, not a verified increment. Kenneth: the fix work on this item is
+      done (criteria 1/2/5 all repaired and tested as of `cf727c9`); it only needs one more Ultron audit pass to
+      land a GO, but that audit keeps getting deferred by memory-pressure pulses at dispatch time. If this
+      recurs, arming the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm self`) or freeing more headroom
+      before the next run would let the audit actually fire.
 
 ## Kenneth's hands (the loop builds around these)
 1. ~~Hand-audit 30 bridge rows~~ Kenneth handed the audit to JARVIS 11-02 (decision R3). DONE on the research

@@ -17034,7 +17034,7 @@
       "id": "saint-james-health-inc",
       "title": "Saint James Health, Inc.",
       "subtitle": "Nicole Fields Â· Chief Executive Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -17042,8 +17042,8 @@
       "priority": null,
       "qual": {
         "fit": 44,
-        "intent": 0,
-        "score": 44,
+        "intent": 2,
+        "score": 46,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -17057,9 +17057,9 @@
       "channels": {
         "email": "first.last@saintjameshealth.com"
       },
-      "notes": "3 locations across East/West/South Wards of Newark. CEO controls <$10k buys at this size directly. Founded 2016 Ã¢â‚¬â€ newer FQHC with less vendor inertia. Â· Signal: 8 open jobs on LinkedIn. Dental services launching (Coming Soon) = growth/expansion = new ops capacity needed Â· src: saintjameshealth.com/employment + LinkedIn Â· BMW fit 5 / signal 3 / reach 4 Â· Newark, NJ",
+      "notes": "3 locations across East/West/South Wards of Newark. CEO controls <$10k buys at this size directly. Founded 2016 Ã¢â‚¬â€ newer FQHC with less vendor inertia. Â· Signal: 8 open jobs on LinkedIn. Dental services launching (Coming Soon) = growth/expansion = new ops capacity needed Â· src: saintjameshealth.com/employment + LinkedIn Â· BMW fit 5 / signal 3 / reach 4 Â· Newark, NJ \n\n11/16: passing my info to her, in the meantime can you draft an email to her\n",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-11-17"
     },
     {
       "id": "alliance-community-healthcare",
