@@ -82,10 +82,12 @@ LIVE = "status in (" + ",".join("'" + s + "'" for s in ACTIVE) + ")"
 
 # Office size, in active registered attorneys at one firm + city.
 # NY: the count IS the office's attorney headcount; 5-40 lawyers is roughly 10-120 staff (the ICP).
-# NJ/CT: commuter-belt firms are heavily NY-admitted, so 3 NY admits already means a real office.
-# Elsewhere (CA...): NY admits are rare, so 2 already means a multi-lawyer office. Both are floors.
-BANDS = {"NY": (5, 40), "NJ": (3, 40), "CT": (3, 40)}
-BAND_OTHER = (2, 40)
+# NJ/CT: commuter-belt firms are heavily NY-admitted (often half the bench or more), so 3 NY admits
+#   already means a real office and 25 already means a 40-60 lawyer one.
+# Elsewhere (CA...): NY admits are a small minority, so 2 already means a multi-lawyer office and
+#   9+ means a large one (Keker Van Nest & Peters SF shows 15 NY admits of ~100 lawyers). Floors.
+BANDS = {"NY": (5, 40), "NJ": (3, 25), "CT": (3, 25)}
+BAND_OTHER = (2, 8)
 # Firm-wide cap across every office, state and spelling. Above ~75 NY-registered attorneys a firm
 # is mid/big law with its own ops staff, not an independent firm running on manual operations.
 FIRM_CAP = 75
@@ -221,7 +223,7 @@ def _tok(s: str) -> list[str]:
 def _pretty(s: str) -> str:
     """Casing fixes after title-casing: McX, and law suffixes common_name() does not upper."""
     s = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), s)
-    return re.sub(r"\b(Apc|Aplc|Llp|Pllc)\b", lambda m: m.group(0).upper(), s)
+    return re.sub(r"\b(Apc|Aplc|Llp|Pllc|Ip)\b", lambda m: m.group(0).upper(), s)
 
 
 def _pname(r: dict) -> str:
@@ -619,7 +621,8 @@ def _row(key, o, has_law, people, recent_year, firm, gr, data_d, f) -> dict | No
         headcount = f"{n} attorneys"
         size_note = f"{n} active registered attorneys at this office"
     else:
-        fit = "3"
+        # A floor either way, but a far better one in the NJ/CT commuter belt than in CA (see BANDS).
+        fit = "4" if st in BANDS else "3"
         headcount = f"{n}+ attorneys"
         size_note = (f"{n} active NY-admitted attorneys at this {st} office (a floor: attorneys admitted only in "
                      f"{st} are not in this registry)")

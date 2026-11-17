@@ -1,1 +1,19 @@
-[]
+[
+ {
+  "id": "the-chen-agency-port-imperial-real-estate-studio",
+  "title": "The Chen Agency / Port Imperial Real Estate Studio",
+  "instruction": "11/16: draft an email to him, but remind me to call back tmr",
+  "key": "the-chen-agency-port-imperial-real-estate-studio:01032c0007",
+  "considered": [
+   "nelson@chenagency.com"
+  ],
+  "to": "nelson@chenagency.com",
+  "why": "deal's channels.email; decision-maker's own address",
+  "subject": "Following up on my call",
+  "voice": "ok",
+  "flags": [
+   "generic value line (no LINE entry): read before sending"
+  ],
+  "status": "DRAFT"
+ }
+]
