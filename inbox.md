@@ -502,3 +502,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-16 19:10] clipping ingested (auto): **Certified Policy Optimisation for Nested Causal Bandits via PAC-Bayes Risk**
 - [2026-11-16 19:30] clipping ingested (auto): **Evaluating Chain-of-Thought Reasoning through Reusability and Verifiability**
 - [2026-11-16 19:37] clipping ingested (auto): **Programmable Distributions of Semantics-Preserving Variants for Evaluating Code Agents**
+- [2026-11-16 19:44] clipping ingested (auto): **ShopGym: An Integrated Framework for Realistic Simulation and Scalable Benchmarking of E-Commerce Web Agents**

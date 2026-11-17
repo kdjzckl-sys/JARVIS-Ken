@@ -2,7 +2,7 @@
 source_id: 2026-11-16-shopgym-an-integrated-framework-for-realistic-simulation-and
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-16-shopgym-an-integrated-framework-for-realistic-simulation-and.md
 queued: 2026-11-16 19:44:02
-status: pending
+status: ingested
 ---
 
 # Brief: ShopGym—E-Commerce Web Agent Evaluation Framework
