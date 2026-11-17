@@ -42,16 +42,22 @@ What it does NOT give, and how each gap is handled:
 
 How v2 differs from ny_attorney_registrations.py (built 2026-11-16, left untouched):
 1. Active = 'Currently registered' + 'Due to reregister within 30 days of birthday'. The
-   second status is about 14% of active attorneys. They are in good standing and inside
-   their re-registration window. v1 counted only the first, which undercounts every office
-   and can drop the senior partner from the roster.
+   second status is about 14% of active attorneys. They are not delinquent or suspended, but
+   the court leaves the status in place after the window closes: on 2026-11-17 about a quarter
+   of them were 2+ months past their registration month. v1 counted only the first status,
+   which undercounts every office and can drop the senior partner from the roster. A DM whose
+   registration is 2+ months overdue is flagged in the notes.
 2. The dated snapshot-diff growth signal described above.
 3. The phone is read structurally: the office's shared line versus the DM's own number.
    One-off spellings are kept too ('MILLER MAYER,  LLP' with two spaces is one of that firm's
    nine attorneys). v1 grouped with HAVING n >= 2, which dropped them before the merge.
 4. More false firms are caught: US arms of international firms ("... US LLP"), one-word
    spellings ("BakerHostetler") merged with spaced ones for the firm-wide cap, legal
-   recruiters, and captive staff-counsel offices that say so in their name.
+   recruiters, and captive insurer staff-counsel offices. A captive office rarely says so in
+   its own name ("LAW OFFICES OF KEVIN P. WESTERMAN"), but one of its attorneys usually
+   registered the full name somewhere ("NATIONWIDE TRIAL DIVISION - LAW OFFICES OF KEVIN P.
+   WESTERMAN"). One query collects those self-identified names, and every office whose name
+   appears inside one is dropped.
 
 Why the filters exist: the registry covers every NY-admitted lawyer, so most "offices" in it
 are not buyers. They include in-house legal departments of corporates and funds, government
@@ -105,6 +111,7 @@ LAWMARK = re.compile(r"\b(L\.?\s?L\.?\s?P|P\.?\s?L\.?\s?L\.?\s?C|P\.\s?C\.?|PC|A
                      r"PROFESSIONAL (LAW )?CORPORATION)\b")
 # In-house legal departments, captive staff counsel, law schools and law-school clinics.
 INHOUSE = re.compile(r"\b(LAW|LEGAL) (DEPARTMENT|DEPT|DIVISION)\b|GENERAL COUNSEL|CORPORATION COUNSEL|STAFF COUNSEL|"
+                     r"HOUSE COUNSEL|TRIAL DIVISION|CLIENT LEGAL SERVICES|"
                      r"EMPLOYEES OF|\bCOUNSEL'?S OFFICE|\bIN-?HOUSE\b|"
                      r"\bLAW (SCHOOL|LIBRARY|REVIEW|JOURNAL|CLINIC|CENTER|CENTRE)\b|\b(SCHOOL|COLLEGE|FACULTY) OF LAW\b|"
                      r"\b(BERKELEY|STANFORD|UCLA|USC|UC|HASTINGS|LOYOLA|PEPPERDINE|SOUTHWESTERN|MCGEORGE|SANTA CLARA|"
@@ -158,6 +165,16 @@ IMMIGRATION FAMILY ESTATE ESTATES TRUSTS ELDER BUSINESS DEFENSE CRIMINAL GLOBAL 
 CALIFORNIA CONNECTICUT EMPIRE GOLDEN WEST EAST NORTH SOUTH""".split())
 # Leading words stripped before comparing firm-name prefixes for the firm-wide cap.
 LEAD = re.compile(r"^(the )?(law (offices?|firm|group) of |law offices? |offices? of )")
+# A registration that names its office as an insurer's captive staff counsel. Word-bounded, so
+# "CRAIG" or "VALERIE" never read as AIG or Erie. Used on the names the CAPTIVE_Q query returns.
+CAPTIVE = re.compile(r"STAFF COUNSEL|HOUSE COUNSEL|EMPLOYEES? OF|TRIAL DIVISION|CLIENT LEGAL SERVICES|"
+                     r"\b(GEICO|ALLSTATE|STATE FARM|LIBERTY MUTUAL|TRAVELERS|PROGRESSIVE|NATIONWIDE|HARTFORD|"
+                     r"CHUBB|ZURICH|AMTRUST|INSURANCE|INS\.? CO)\b")
+CAPTIVE_Q = ("(" + " OR ".join(f"upper(company_name) like '%{w}%'" for w in (
+    "STAFF COUNSEL", "HOUSE COUNSEL", "EMPLOYEES OF", "EMPLOYEE OF", "TRIAL DIVISION", "CLIENT LEGAL SERVICES"))
+    + " OR (upper(company_name) like '%LAW OFFICE%' AND (" + " OR ".join(f"upper(company_name) like '%{w}%'" for w in (
+        "INSURANCE", "GEICO", "ALLSTATE", "STATE FARM", "LIBERTY MUTUAL", "TRAVELERS", "PROGRESSIVE",
+        "NATIONWIDE", "HARTFORD", "CHUBB", "ZURICH", "AMTRUST", "INS CO", "INS. CO")) + ")))")
 
 
 # ---------------------------------------------------------------- fetch (untrusted JSON, data only)
@@ -313,6 +330,25 @@ class _Firms:
         # Over the cap, or a multi-state platform: outside NY a national firm's office shows only
         # its few NY-admitted lawyers, so spread is the tell. 5+ states, or 4+ with 10+ NY admits.
         return n > FIRM_CAP or ns >= 5 or (ns >= 4 and n >= 10)
+
+
+def _captives(dd: str) -> list[str]:
+    """Self-identified captive staff-counsel names anywhere in the registry, as padded firm keys."""
+    rows = _get_all({"$select": "upper(company_name) as co, count(*) as n",
+                     "$where": f"{LIVE} AND company_name IS NOT NULL AND {CAPTIVE_Q}",
+                     "$group": "co", "$order": "co"}, f"captive-{dd}")
+    return [f" {_fkey(r['co'])} " for r in rows if CAPTIVE.search(r.get("co") or "")]
+
+
+def _is_captive(variants, captives: list[str]) -> bool:
+    """True when an office's own name (2+ words once 'Law Offices of' is stripped) sits inside a
+    self-identified captive name: 'LAW OFFICES OF JENNIFER S. ADAMS' inside 'PROGRESSIVE INSURANCE -
+    HOUSE COUNSEL (LAW OFFICES OF JENNIFER S. ADAMS)'. Errs toward dropping."""
+    for v in variants:
+        core = LEAD.sub("", _fkey(v))
+        if len(core.split()) >= 2 and any(f" {core} " in c for c in captives):
+            return True
+    return False
 
 
 def _kind(names: str, has_law: bool) -> str:
