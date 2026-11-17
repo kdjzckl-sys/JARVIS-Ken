@@ -67,6 +67,12 @@ Filters, and why (each one is counted in the funnel):
     people on one license (CA corporations list every officer), 4+ current RMEs
     (salaried trade qualifiers), or 15+ people ever on the license (decades of
     officer churn, the shape of Archkey, Penhall and Southland Industries).
+  - The owner behind the license: a company holding a current seat on the personnel file
+    (LLC member/manager, officer, partner) gets the same government/national/franchise/
+    nonprofit name tests, plus a PE acquisition-vehicle test (holdco, buyer, acquisition,
+    intermediate holdings, rollover blocker). The master file never names these parents
+    (Discount Plumbing Rooter = Apex Pacific Region Holdco; Irvine Pacific = Irvine
+    Community Development Co), so the name tests alone let them through.
   - RMEs (Responsible Managing Employees) are qualifying employees, not owners, so
     they are never the DM. A person who is a current RMO or LLC member on 3+
     licenses is a hired qualifier, so he is never the DM either.
@@ -122,7 +128,26 @@ NATIONAL = re.compile(
     r"champion windows|power home remodeling|leaf ?filter|west shore home|five star bath|bath planet|budget blinds|"
     r"california closets|closets by design|floor coverings international|empire today|abm industries|cintas|"
     r"aramark|sodexo|cbre|jll|cushman|1-800|puroclean|rainbow restoration|dryer vent wizard|precision garage door|"
-    r"overhead door corp|ars rescue rooter|horizon services|frontdoor|safelite)\b", re.I)
+    r"overhead door corp|ars rescue rooter|horizon services|frontdoor|safelite|"
+    # Corporate parents that shipped on 2026-11-17 because each license looks small (verifier pass): Ambius is a
+    # DBA of Rentokil North America; Qcells Electrical = Qcells Service Solutions LLC owned by HES America (Hanwha);
+    # Opterra (ENGIE), EFI Global (Sedgwick), Franklin Energy, SCS Engineers, Scenario Cockram (AU), Irvine Pacific
+    # (managed by Irvine Community Development Co), Conserve Landcare (Sperber Landscape Companies), Discount
+    # Plumbing Rooter (Apex Service Partners), Cabinets 2000 (ACProducts), Veev (Lennar's LEN X), Sukut.
+    r"rentokil|ambius|q ?cells|hanwha|hes america|opterra|engie|efi global|franklin energy|"
+    r"stearns,? conrad|scs engineers|cockram|irvine company|irvine community development|sperber landscape|"
+    r"apex service partners|apex pacific region|acproducts|cabinetworks|len x|sukut|"
+    # National home-service franchises (the unit's ops stack is the franchisor's); same evidence run.
+    r"glass doctor|five star painting|mr\.? appliance|grounds guys|window genie|rainbow international|dreammaker|"
+    r"miracle method|g-?force parking|garage force|that 1 painter|certapro|fresh coat painters|"
+    r"brothers that just do gutters|generator supercenter|archadeck|concrete craft|kitchen solvers|bath tune-?up|"
+    r"911 restoration|restoration 1|patch boys|men in kilts|precision door service|mosquito joe|lawn doctor|"
+    r"weed man|of greater)\b", re.I)
+# A private-equity acquisition vehicle holding an ownership seat (APEX PACIFIC REGION HOLDCO LLC, AC IRRIGATION
+# BUYER LLC, BCDI AV ACQUISITION INC, BA INTERMEDIATE HOLDINGS 11 LLC, S2S ROLLOVER BLOCKER LLC): the license is
+# now a platform add-on whose ops stack is set by the platform, not an independent firm.
+PE_VEHICLE = re.compile(r"\b(holdco|hold co|acquisitions?|buyer|intermediate holdings|rollover|blocker|bidco|"
+                        r"midco|topco)\b", re.I)
 # phone10 accepts any NANP number. Canada, the non-US Caribbean and non-geographic/premium codes are not a
 # dialable US line (Katalan Builders Co of Calabasas lists an 819 Quebec number), so they are treated as no phone.
 NON_US_NPA = set("""204 226 236 249 250 257 263 289 306 343 354 365 367 368 382 387 403 416 418 428 431 437 438
@@ -136,7 +161,8 @@ MAX_RMES = 4         # this many salaried trade qualifiers (RMEs) = a large mult
 MAX_EVER = 15        # this many people ever on one license (current + departed) = a corporate's officer churn
 # Nonprofits, associations and volunteer groups hold contractor licenses too; none is an ops-consulting buyer.
 NONPROFIT = re.compile(r"\b(volunteers?|foundation|association|church|ministr(y|ies)|non-?profit|habitat for "
-                       r"humanity|society|council|chamber of commerce|community development|ymca|boy scouts)\b", re.I)
+                       r"humanity|society|council|chamber of commerce|community development|ymca|boy scouts|"
+                       r"economic development|reuse people)\b", re.I)
 HIRED_QUALIFIER = 3  # an RMO/LLC member current on this many licenses is a qualifier for hire
 
 # Personnel titles. Rank 0-1 is the person to call; 2-3 only when nobody ranked higher is on file.
@@ -439,7 +465,7 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
         if g("BusinessType") not in ENTITY_TYPES or g("WorkersCompCoverageType") not in WC_EMPLOYER:
             continue
         fn["employer"] += 1
-        names = " ".join((g("BusinessName"), g("BUS-NAME-2"), g("FullBusinessName")))
+        names = re.sub(r"\s+", " ", " ".join((g("BusinessName"), g("BUS-NAME-2"), g("FullBusinessName"))))
         if GOV.search(names) or NATIONAL.search(names) or NONPROFIT.search(names):
             continue
         fn["independent"] += 1
@@ -485,7 +511,10 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
         cur_dates = [_date(assn[i]) for i, t in enumerate(titles)
                      if t and i < len(assn) and not (dis[i] if i < len(dis) else "")]
         is_entity = row[ix["Name-TP"]].strip().startswith("Business")
-        first, last = ("", row[ix["Name"]].split("|")[0].strip()) if is_entity else _person_name(row[ix["Name"]])
+        # Entity names are fixed-width padded ("BA INTERMEDIATE      HOLDINGS 11 LLC"): collapse the padding so the
+        # name tests below see "intermediate holdings".
+        first, last = (("", re.sub(r"\s+", " ", row[ix["Name"]].split("|")[0]).strip()) if is_entity
+                       else _person_name(row[ix["Name"]]))
         ppl.setdefault(lic, []).append({
             "seq": seq, "entity": is_entity, "first": first, "last": last, "cur": cur,
             "first_seen": min(dates) if dates else None,
@@ -516,6 +545,13 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
         if (sum(1 for p in people if not p["entity"]) > MAX_PRINCIPALS or n_rme >= MAX_RMES
                 or n_ever >= MAX_EVER):
             stats["corporate"] += 1
+            continue
+        # The owner behind the license: a company holding a current seat (LLC member/manager, officer, partner)
+        # gets the same name tests as the license itself, plus the PE acquisition-vehicle test. The master file
+        # never shows these parents; only the personnel file does.
+        if any(GOV.search(p["last"]) or NATIONAL.search(p["last"]) or NONPROFIT.search(p["last"])
+               or PE_VEHICLE.search(p["last"]) for p in people if p["entity"]):
+            stats["corporate_owner"] += 1
             continue
         rank = lambda p: _rank(p, seats)  # noqa: E731
         best_title = _best_title
@@ -647,7 +683,9 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
          f"names also licensed from another state (multi-state operators)",
          f"{stats['no_dm_cut']:,} skipped because their personnel is past the server's cut; {stats['corporate']:,} "
          f"dropped as corporate (over {MAX_PRINCIPALS} current people, {MAX_RMES}+ RMEs or {MAX_EVER}+ people "
-         f"ever on the license); "
+         f"ever on the license); {stats['corporate_owner']:,} dropped because a current owner seat is held by a "
+         f"corporate parent, franchisor, public body or PE acquisition vehicle (holdco, buyer, acquisition, "
+         f"rollover blocker); "
          f"{stats['no_dm']:,} with no owner-level principal on file",
          f"{stats['no_signal']:,} established firms with no dated change in the last {days} days (not shipped)",
          f"{stats['shipped']:,} shipped with a named principal and a dated signal: {stats['sig_new_license']:,} new "
