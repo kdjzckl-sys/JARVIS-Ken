@@ -105,7 +105,7 @@ def adam_card():
     a = src.copy()
     # 1) rebuild the LIONSGATE wordmark rows (x 496-1164, y 281-364) from plain background above/below
     y_a, y_b = 274, 371
-    x_a, x_b = 488, 1180
+    x_a, x_b = 474, 1180  # feather (10px) must finish before the L's left edge at x 496
     above = a.crop((x_a, y_a - 3, x_b, y_a)).resize((x_b - x_a, 1), Image.BOX).filter(ImageFilter.BoxBlur(6))
     below = a.crop((x_a, y_b, x_b, y_b + 3)).resize((x_b - x_a, 1), Image.BOX).filter(ImageFilter.BoxBlur(6))
     patch = Image.new("RGB", (x_b - x_a, y_b - y_a))
