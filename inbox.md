@@ -505,3 +505,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-16 19:44] clipping ingested (auto): **ShopGym: An Integrated Framework for Realistic Simulation and Scalable Benchmarking of E-Commerce Web Agents**
 - [2026-11-16 20:16] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
 [2026-11-16 20:17] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.95, turns=11, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-16T20-15-44.log)
+[2026-11-16 20:25] chairman FAILED — API budget_exhausted: budget_exhausted
+
+- 2026-11-17 auctus-call-prep: 4 callback(s) due. DM-first sheet: os/auctus/dial/sheets/2026-11-17.md. Live: /dial -> DM-first.
+
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-17)
+- [2026-11-17 14:27] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
+[2026-11-17 09:27] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.84, turns=7, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-17T09-22-51.log)

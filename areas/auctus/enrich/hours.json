@@ -10867,5 +10867,407 @@
  "mend-nutrition-inc": {
   "status": "no-site",
   "checked_at": "2026-11-14T17:36:11+00:00"
+ },
+ "douglass-winthrop-advisors-llc": {
+  "site": "https://www.douglasswinthrop.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "williams-jones-wealth-management-llc": {
+  "site": "https://www.focusfinancialpartners.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "maridea-wealth-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "magnus-financial-group-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "fusion-family-wealth-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "snowden-capital-advisors-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "rsw-investments": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "the-portfolio-strategy-group-llc": {
+  "site": "https://psgwealth.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "ashton-thomas-securities-llc": {
+  "site": "https://ashtonthomaspw.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "douglas-c-lane-associates": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "the-wealth-alliance-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "joel-isaacson-co-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "lvw-advisors-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "tectonic-engineering": {
+  "site": "https://www.tectonicengineering.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "citrin-cooperman-wealth-management-llc": {
+  "site": "https://www.goingconcern.com",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "new-venture-escrow": {
+  "site": "https://newventureescrow.com (published general inbox)",
+  "status": "error",
+  "note": "URL can't contain control characters. 'newventureescrow.com (published general inbox)' (found at least ' ')",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "805title-805escrow": {
+  "site": "https://www.independent.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://www.independent.com/about-us/",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "delmorgan-co": {
+  "site": "https://delmorganco.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "llcp": {
+  "site": "https://llcp.com (published general inbox)",
+  "status": "error",
+  "note": "URL can't contain control characters. 'llcp.com (published general inbox)' (found at least ' ')",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "evolve-private-wealth": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "kase-real-estate": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "oakwood-escrow": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "composition-wealth": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "pure-financial-advisors": {
+  "site": "https://www.purefinancial.com",
+  "status": "ok",
+  "weekly": {
+   "mon": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "tue": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "wed": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "thu": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "fri": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "sat": null,
+   "sun": null
+  },
+  "method": "text",
+  "confidence": "medium",
+  "source": "https://purefinancial.com/why-pure/contact-us/",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "bakeravenue-wealth-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "parallel-advisors": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "westmount-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "mission-wealth-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "seia-signature-estate-investment-advisors": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "williams-novak-wealth-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "rvw-wealth": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "knightsbridge-wealth-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "tide-rock": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "wealthspring": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "tamalpais-asset-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "windward-capital-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "vantage-wealth-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "kwb-wealth": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "stonebridge-financial-group": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "jet-wealth-advisors": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "fusion-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "arc-capital-partners": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "olive-partners-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "augnition-global-investors": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "alpha-edison": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "bgv-benhamou-global-ventures": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "meson-quantitative-management": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "unlockt-brands-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "capna-intellectual": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "mce-social-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "amplifica-holdings-group-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "ischemaview-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "flyio-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "mojave-energy-systems-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "stimcardio-medical-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "roger-labs-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "lendonate-ca-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "femtosense-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "quaestor-technologies-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "teal-health-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "lone-palm-labs-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "kikitora-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "cc-nmr-global-credit-management-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "blue-horizon-equity-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "moorstone-lp": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "paradigm-investment-advisory-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "liberty-street-advisors-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "s3-capital-advisors-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "collaborative-fund-management-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "hark-capital-advisors-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "harvey-capital-partners-lp": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "kr-capital-lp": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "coefficient-capital": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "jones-hill-capital-lp": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "alpha-partners-management-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "sage-residential-management-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "154-partners-investment-management-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-17T14:23:13+00:00"
  }
 }
