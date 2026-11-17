@@ -454,7 +454,7 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
     cutoff, exec_cut = now - dt.timedelta(days=days), now - dt.timedelta(days=exec_days)
     known, known_crd = known_names(), _known_crds()
     f = {k: 0 for k in ("registered", "hq", "small", "phone", "new", "scanned", "unscanned", "unreadable", "sized",
-                        "independent", "owned", "dm", "signal", "staffed")}
+                        "independent", "owned", "dm", "signal", "staffed", "folded")}
     stopped = ""
 
     # 1. Search: one pass per state, cheap filters only (no per-firm request yet).
@@ -501,7 +501,7 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
     # 2. Scan newest approvals first: the free signal decides who gets the live budget first.
     order = sorted(cands.values(), key=lambda c: c["appr"] or dt.date.min, reverse=True)
     out: list[dict] = []
-    pairs_used: set[tuple[str, str]] = set()
+    dm_rows: dict[str, dict] = {}  # DM CRD (or name) -> the row that already names them
     for c in order:
         crd = c["crd"]
         if _LIVE["fail_streak"] >= 6 and not stopped:  # BrokerCheck stopped answering: stop asking
@@ -597,13 +597,21 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
                 sigs.append((5 if TOP_SEAT.search(p["pos"].upper()) else 4, p["since"],
                              f"New {_nice_title(p['pos'])} ({p['name']}) since {p['since']:%m/%Y}",
                              PDF_URL.format(crd=crd), p))
+        # A row's date is when that POSITION started, not the stake: a 75% owner who added a FINOPS row in
+        # 01/2026 has owned since his 07/2024 CEO row (Blue Diamond Securities). So an owner is dated by
+        # their earliest row anywhere in the chain.
+        first: dict[str, dt.date] = {}
+        for x in chain:
+            k = x["crd"] or norm_key(x["name"])
+            if x["since"] and (k not in first or x["since"] < first[k]):
+                first[k] = x["since"]
         months = {z[1] for z in sigs}
         for x in chain:  # a new 25%+ owner after the firm was running = a change of control
-            if x["level"] >= 3 and settled(x["since"]) and x["since"] not in months:
-                months.add(x["since"])  # one restructuring = one signal (an entity and its owner share a month)
+            since = first.get(x["crd"] or norm_key(x["name"]))
+            if x["level"] >= 3 and settled(since) and since not in months:
+                months.add(since)  # one restructuring = one signal (an entity and its owner share a month)
                 who = _name(x["name"]) if x["kind"] == "Individual" else _firm(x["name"])
-                sigs.append((4, x["since"], f"{who} became a {x['pct']} owner {x['since']:%m/%Y}",
-                             PDF_URL.format(crd=crd), None))
+                sigs.append((4, since, f"{who} became a {x['pct']} owner {since:%m/%Y}", PDF_URL.format(crd=crd), None))
         if not sigs and not name_only:
             continue
 
@@ -645,9 +653,14 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         ph = phone10((det.get("firmAddressDetails") or {}).get("businessPhoneNumber", "")) or c["phone"]
         if is_toll_free(ph):
             ph = c["phone"]
-        if (dm["name"], ph) in pairs_used:  # one person running two BDs off one line: one lead
+        dm_key = dm["crd"] or dm["name"]
+        if dm_key in dm_rows:  # one principal heading two BDs (a group of sister firms): one buyer, one lead
+            prev = dm_rows[dm_key]
+            prev["notes"] = prev["notes"].replace(
+                " Not called yet.", f" {dm['name']} is also {_nice_title(dm['pos'])} of {_firm(c['name'])} "
+                                    f"(CRD {crd}, line {ph}) on its Form BD. Not called yet.")
+            f["folded"] += 1
             continue
-        pairs_used.add((dm["name"], ph))
         shared_line = len(line_firms.get(ph, ())) - 1  # other BDs in the searches registered on this number
         hq = c["hq"]
         off_area = hq in AREA and ph[:3] not in AREA[hq]
@@ -715,6 +728,7 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
             "market_tier": market_tier(hq), "gate_status": "shipped",
             "phone_source_url": SUMMARY.format(crd=crd),
         })
+        dm_rows[dm_key] = out[-1]
     tier = {"focus": 0, "primary": 1, "secondary": 2}
     out.sort(key=lambda r: (-int(r["signal_score"]), -int(r["fit"]), tier.get(r["market_tier"], 3),
                             -(dt.date.fromisoformat(r["signal_date"]).toordinal() if r["signal_date"] else 0),
@@ -736,7 +750,8 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         f"managing seat or 25%+ owner in the last {exec_days} days; a contract officer's arrival doesn't count)"
         + ("; name-only firms kept and ranked last" if name_only else ""),
         f"{f['staffed']:,} with {REPS[0]}-{REPS[1]} registered individuals (2+ for a firm approved in the last "
-        f"12 months; or count unavailable); {f['dm']:,} with a named principal on the live Schedule A; "
+        f"12 months; or count unavailable); {f['dm']:,} with a named principal on the live Schedule A"
+        + (f" ({f['folded']} folded into a sister firm's row: same principal)" if f["folded"] else "") + "; "
         f"{min(len(out), limit) if limit else len(out)} returned",
     ]
     srcs = ["FINRA BrokerCheck firm search (api.brokercheck.finra.org/search/firm)",
