@@ -10,8 +10,8 @@ Headshots are the ones Kenneth supplied on 11-17 (headshots/*-source.png):
 Adam's banner has the LIONSGATE wordmark beside his head and only ~15px over his hair, so the wordmark rows
 are rebuilt from the plain background above and below it, and headroom is extended from the top rows.
 
-Titles are the gathering kit's (11-16): "Founder, Unity & Trendsetters" and
-"Chairman, Lionsgate Motion Picture Group". Labels come from the schedule: 7:00 Welcome (Gaiters), 8:00 Keynote (Fogelson).
+Titles: "Founder, Unity Brands Management" (Kenneth 11-17; matches the 11-05 invitation and John's LinkedIn,
+not the gathering kit's "Unity & Trendsetters") and "Chairman, Lionsgate Motion Picture Group". Labels come from the schedule: 7:00 Welcome (Gaiters), 8:00 Keynote (Fogelson).
 
     py make_speakers.py
 """
@@ -159,7 +159,7 @@ role_f = font("inter-500.ttf", 27)
 org_f = font("inter-400.ttf", 27)
 
 speakers = [
-    (john_card(), "WELCOME", "John Gaiters", "Founder", "Unity & Trendsetters"),
+    (john_card(), "WELCOME", "John Gaiters", "Founder", "Unity Brands Management"),
     (adam_card(), "KEYNOTE", "Adam Fogelson", "Chairman", "Lionsgate Motion Picture Group"),
 ]
 
