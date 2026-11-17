@@ -525,3 +525,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - 2026-11-17 email-them: Saint James Health, Inc.: the note says to email them, but there's no real address on file (first.last@saintjameshealth.com is a template). Put the address in the deal note and save; the draft writes itself.
 [2026-11-17 14:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-17-markets-preclose.md (turns=12, cost=$1.7188)
+[2026-11-17 15:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-17-markets-preclose-2.md (turns=14, cost=$1.1293)
