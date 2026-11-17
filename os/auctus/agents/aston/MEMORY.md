@@ -4,3 +4,6 @@ Owned by TORQUE (auctus). Written by aston only, under the close ritual in its a
 
 ## Live
 
+- 2026-11-17: `physical_address` in `bin/outbound/gate.config.json` has been set since 2026-10-19. The 11-04, 11-10 and 11-14 state lines that carried it as a blocker were copied forward, not re-checked. Re-read the gate file before listing it as a blocker.
+- 2026-11-17: on aston posts the slop scorer fires on structure (paragraph_length_cv, anaphora, tricolon, sentence_length_cv), not lexical tells. Vary paragraph length and sentence openers, and cap lists at two items, to reach 0.0. `human_voice.py` fails "reaching out to" as a template opener.
+- 2026-11-17: A/E wedge copy (DESK, post slot Thu 12-3, kill check 12-10) lives in `JARVIS/wiki/raw/agents/aston/2026-11-17-ae-proposal-desk.md`.

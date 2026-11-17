@@ -41,7 +41,7 @@ NL = "\n"
 # jarvis-ui/apps/web/lib/noteActions.mjs. noteActions.test.mjs reads this line and fails if the two drift.
 # Widened 2026-11-16: "send an email", "Call back tomorrow or send an email" and "Send email to x@y.com"
 # never matched the old "email them/her/him"-only form, so six instructions sat undrafted.
-INSTR = re.compile(r"\b(?:e-?mail\s+(?:them|her|him|the\s+(?:owner|broker|contact|office|team))|send\s+(?:(?:them|her|him)\s+)?(?:an?\s+)?(?:follow[- ]?up\s+)?e-?mail|(?:shoot|drop)\s+(?:them|her|him)\s+an?\s+e-?mail|e-?mail\s+(?:is|was)\s+(?:the\s+)?(?:best|preferred)|(?:follow[- ]?up|reach\s+out)\s+(?:by|via|over|through)\s+e-?mail|prefers?\s+e-?mail)\b", re.I)
+INSTR = re.compile(r"\b(?:e-?mail\s+(?:them|her|him|the\s+(?:owner|broker|contact|office|team))|(?:send|draft|write)\s+(?:(?:them|her|him)\s+)?(?:an?\s+)?(?:follow[- ]?up\s+)?e-?mail|(?:shoot|drop)\s+(?:them|her|him)\s+an?\s+e-?mail|e-?mail\s+(?:is|was)\s+(?:the\s+)?(?:best|preferred)|(?:follow[- ]?up|reach\s+out)\s+(?:by|via|over|through)\s+e-?mail|prefers?\s+e-?mail)\b", re.I)
 # "don't email him", "already emailed" ... a negated instruction is not an instruction.
 NEG = re.compile(r"(?:don'?t|do not|no need to|already|never|didn'?t)\s+(?:\w+\s+){0,2}$", re.I)
 # An instruction older than this is reported, not drafted: a follow-up that says "I called" two months

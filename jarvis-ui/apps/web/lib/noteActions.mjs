@@ -36,7 +36,7 @@
 
 // ONE email-instruction pattern. INSTR in os/auctus/outbound/email-them/build.py is the same string;
 // noteActions.test.mjs reads build.py and fails if they drift.
-export const EMAIL_INSTR_SOURCE = String.raw`\b(?:e-?mail\s+(?:them|her|him|the\s+(?:owner|broker|contact|office|team))|send\s+(?:(?:them|her|him)\s+)?(?:an?\s+)?(?:follow[- ]?up\s+)?e-?mail|(?:shoot|drop)\s+(?:them|her|him)\s+an?\s+e-?mail|e-?mail\s+(?:is|was)\s+(?:the\s+)?(?:best|preferred)|(?:follow[- ]?up|reach\s+out)\s+(?:by|via|over|through)\s+e-?mail|prefers?\s+e-?mail)\b`;
+export const EMAIL_INSTR_SOURCE = String.raw`\b(?:e-?mail\s+(?:them|her|him|the\s+(?:owner|broker|contact|office|team))|(?:send|draft|write)\s+(?:(?:them|her|him)\s+)?(?:an?\s+)?(?:follow[- ]?up\s+)?e-?mail|(?:shoot|drop)\s+(?:them|her|him)\s+an?\s+e-?mail|e-?mail\s+(?:is|was)\s+(?:the\s+)?(?:best|preferred)|(?:follow[- ]?up|reach\s+out)\s+(?:by|via|over|through)\s+e-?mail|prefers?\s+e-?mail)\b`;
 export const EMAIL_INSTR = new RegExp(EMAIL_INSTR_SOURCE, "i");
 const NEG_BEFORE = /(?:don'?t|do not|no need to|already|never|didn'?t)\s+(?:\w+\s+){0,2}$/i;
 
