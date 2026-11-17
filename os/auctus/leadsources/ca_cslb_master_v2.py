@@ -118,7 +118,8 @@ NATIONAL = re.compile(
     r"aramark|sodexo|cbre|jll|cushman|1-800|puroclean|rainbow restoration|dryer vent wizard|precision garage door|"
     r"overhead door corp|ars rescue rooter|horizon services|frontdoor|safelite)\b", re.I)
 SHARED_PHONE = 3     # a number on >= 3 licenses is an expediter / license service / parent office
-MAX_PRINCIPALS = 10  # more current principals than this on one license reads as a corporate
+MAX_PRINCIPALS = 10  # more current people (officers, qualifiers, RMEs) than this on one license = a corporate
+MAX_RMES = 4         # this many salaried trade qualifiers (RMEs) = a large multi-trade employer
 HIRED_QUALIFIER = 3  # an RMO/LLC member current on this many licenses is a qualifier for hire
 
 # Personnel titles. Rank 0-1 is the person to call; 2-3 only when nobody ranked higher is on file.
@@ -315,6 +316,11 @@ def _person_name(raw: str) -> tuple[str, str]:
     return "", s.strip()  # no first name on file: not a named person
 
 
+def _tidy(name: str) -> str:
+    """str.title() artifacts on the all-caps register: "Ginno'S" -> "Ginno's", "Dba" -> "DBA"."""
+    return re.sub(r"\bDba\b", "DBA", re.sub(r"(\w)'S\b", r"\1's", name))
+
+
 def _rank(p: dict, seats: Counter) -> int:
     """Lowest TITLE_RANK among the person's current titles; 9 = never the DM."""
     r = min((TITLE_RANK.get(t, 9) for t in p["cur"] if t not in NOT_DM), default=9)
@@ -457,7 +463,11 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
         people = [p for p in ppl.get(lic, []) if p["cur"]]
         humans = [p for p in people if not p["entity"] and p["first"]
                   and any(t not in NOT_DM for t in p["cur"])]
-        if len(humans) > MAX_PRINCIPALS:
+        # Size proxy (the file has no headcount): a CA corporation lists every officer, and each RME is a
+        # salaried qualifier for one trade. Southland Industries (#114040, ~16 current people, 8 RMEs) is the
+        # shape this drops; a 5-200 person shop carries one or two of each.
+        n_rme = sum(1 for p in people if "Responsible Managing Employee" in p["cur"])
+        if sum(1 for p in people if not p["entity"]) > MAX_PRINCIPALS or n_rme >= MAX_RMES:
             stats["corporate"] += 1
             continue
         rank = lambda p: _rank(p, seats)  # noqa: E731
@@ -494,8 +504,8 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
 
         cls = [c.strip() for c in d["Classifications(s)"].split("|") if c.strip()]
         lab = _labels(cls)
-        company = company_name(d["BusinessName"])
-        legal = company_name(d["BUS-NAME-2"])
+        company = _tidy(company_name(d["BusinessName"]))
+        legal = _tidy(company_name(d["BUS-NAME-2"]))
         bt, wc, carrier = d["BusinessType"], d["WorkersCompCoverageType"], d["WCInsuranceCompany"]
         age = (t0 - sig_date).days
         if sig_kind == "new_license":
@@ -505,7 +515,8 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
             sig_url = DL.format(host="www.cslb.ca.gov", fname=FILES["master"][0])
         elif sig_kind == "owner_entity":
             sig = (f"Ownership change: {sig_entity} became {sig_seat} of the license on {sig_date.isoformat()} "
-                   f"(firm licensed since {issued.year}), usually an acquisition or a roll-up")
+                   f"(firm licensed since {issued.year}); a company taking an ownership seat is often an "
+                   f"acquisition, a roll-up or a holding-company restructure")
             sig_score = 5 if age <= 180 else 4
             sig_url = DL.format(host="www.cslb.ca.gov", fname=FILES["personnel"][0])
         else:
@@ -580,7 +591,8 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
          f"{fn['new']:,} not already in the pipeline; {fn['unshared']:,} after dropping phones shared by "
          f"{SHARED_PHONE}+ licenses (expediters, license services, parent offices)",
          f"{stats['no_dm_cut']:,} skipped because their personnel is past the server's cut; {stats['corporate']:,} "
-         f"dropped for {MAX_PRINCIPALS}+ current principals; {stats['no_dm']:,} with no owner-level principal on file",
+         f"dropped as corporate (over {MAX_PRINCIPALS} current people or {MAX_RMES}+ RMEs on the license); "
+         f"{stats['no_dm']:,} with no owner-level principal on file",
          f"{stats['no_signal']:,} established firms with no dated change in the last {days} days (not shipped)",
          f"{stats['shipped']:,} shipped with a named principal and a dated signal: {stats['sig_new_license']:,} new "
          f"licenses, {stats['sig_owner_entity']:,} ownership changes, {stats['sig_new_principal']:,} new principals; "

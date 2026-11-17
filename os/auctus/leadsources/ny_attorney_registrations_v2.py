@@ -30,7 +30,9 @@ What it does NOT give, and how each gap is handled:
       %LOCALAPPDATA% (outside the repo). A later run (21+ days on, inside `days`) compares
       against the oldest snapshot in that window. Both counts come from the source, so the
       signal is dated with the newer pull's date, the same method sec_advisers uses for its
-      monthly rosters. The first run only seeds the snapshot and says so in the funnel.
+      monthly rosters. Snapshots carry a counting-method tag (METHOD), and only same-method
+      snapshots are compared, so a change in how offices are counted can never read as
+      hiring. The first run only seeds the snapshot and says so in the funnel.
 - The phone is the attorney's registered business number. At a small firm that is usually
   the firm's main line. At a larger office it is often a direct dial. It is always labeled
   main-line. The notes say whether other attorneys at the office registered the same number
@@ -45,6 +47,8 @@ How v2 differs from ny_attorney_registrations.py (built 2026-11-16, left untouch
    and can drop the senior partner from the roster.
 2. The dated snapshot-diff growth signal described above.
 3. The phone is read structurally: the office's shared line versus the DM's own number.
+   One-off spellings are kept too ('MILLER MAYER,  LLP' with two spaces is one of that firm's
+   nine attorneys). v1 grouped with HAVING n >= 2, which dropped them before the merge.
 4. More false firms are caught: US arms of international firms ("... US LLP"), one-word
    spellings ("BakerHostetler") merged with spaced ones for the firm-wide cap, legal
    recruiters, and captive staff-counsel offices that say so in their name.

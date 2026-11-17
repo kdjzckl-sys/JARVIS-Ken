@@ -12,7 +12,9 @@ Source: the free, keyless endpoints behind brokercheck.finra.org, read as data o
      firm, whether the owner is a public company, plus the indirect owner chain (Schedule B),
      Types of Business, clearing status, suspension status and affiliated firms.
   4. Individual search   search/individual?firm=<CRD>
-     How many registered people BrokerCheck lists at the firm. That is the headcount floor.
+     How many registered people BrokerCheck lists at the firm (the headcount floor), and which
+     other broker-dealers each one is registered with right now. A Schedule A officer registered
+     at several BDs is a contract CEO/CCO/FINOP, not the owner-operator, so the owner is asked for.
 
 What it gives: the principal named on the firm's own Form BD (CEO, President, managing member
 or the owner), the registered business phone, and dated signals:
@@ -33,8 +35,10 @@ Why the filters exist (each one is commented where it runs):
     them headquartered in CA, so rows are kept only when the main office is in `states`.
   - More than 5 branches is a national or independent-contractor network, not a boutique.
   - Captive and wholesale broker-dealers (a sponsor's or issuer's selling arm, fund
-    distributors, clearing firms, ATSs, funding portals, bank programs, trading-only desks)
+    distributors, clearing firms, ATSs, funding portals, bank programs, trading desks)
     have no owner running client operations, so there is nobody to sell AI ops to.
+  - A phone registered to several BDs is a shared or outsourced office: kept (it is the line
+    on Form BD), flagged in the notes, and reachability drops to 2.
   - A public-company or foreign parent, or 3+ entity layers above the BD (the pattern of a PE
     sponsor's capital-markets arm), means a corporate decides, not an owner.
   - Fewer than 3 registered people is a one-person shell (the owner plus a contract FINOP),
@@ -342,7 +346,7 @@ def _mdy(s: str) -> dt.date | None:
 def _firm(name: str) -> str:
     """common.company_name, plus vowel-less initialisms kept upper-case ('Jcp Securities' -> 'JCP Securities')
     and the INC/CORP it upper-cases read as words."""
-    s = re.sub(r"\b([B-DF-HJ-NP-TV-Zb-df-hj-np-tv-z]{2,4})\b",
+    s = re.sub(r"\b([B-DF-HJ-NP-TV-XZb-df-hj-np-tv-xz]{2,4})\b",  # no vowel and no y: "Dry" stays a word
                lambda m: m.group(1).upper() if m.group(1)[0].isupper() else m.group(1), company_name(name))
     return re.sub(r"\b(INC|CORP)\b", lambda m: m.group(1).title(), s)
 
@@ -356,6 +360,7 @@ def _seat(position: str) -> int:
 def _nice_title(position: str) -> str:
     s = re.sub(r"\s+", " ", position or "").strip()
     s = re.sub(r"[A-Za-z&']+", lambda m: m.group(0).upper() if m.group(0).upper() in ACRONYM
+               or re.fullmatch(r"[B-DF-HJ-NP-TV-XZb-df-hj-np-tv-xz]{2,5}", m.group(0))  # vowel-less = initialism
                else m.group(0).lower() if m.group(0).lower() in ("and", "of", "the", "for") else m.group(0).capitalize(), s)
     return s[:1].upper() + s[1:]
 
@@ -648,7 +653,11 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         out.append({
             "company": _firm(c["name"]), "industry": industry, "hq_city": c["city"], "hq_state": hq,
             "headcount": "" if n_reps is None else str(n_reps),
-            "decision_maker_name": dm["name"], "title": _nice_title(dm["pos"]) or "Owner",
+            # An owner whose listed seat is not an executive one ("Investment Banking Representative") is
+            # titled by the stake the report gives them, then the seat, both from the record.
+            "decision_maker_name": dm["name"],
+            "title": (f"Owner ({dm['pct']}), {_nice_title(dm['pos'])}" if dm["level"] >= 3 and _seat(dm["pos"]) > 3
+                      else _nice_title(dm["pos"])) or "Owner",
             "phone": ph, "phone_confidence": "main-line",
             "signal": "; ".join(z[2] for z in sigs) if sigs else "name-only (no signal)",
             "signal_source": ssrc, "signal_date": sdate.isoformat() if sdate else "",
@@ -693,17 +702,18 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         f"{f['unscanned']:,} left for the next run (live budget {max_live}, {_LIVE['n']} live requests used)"
         + (f"; {stopped}" if stopped else ""),
         f"{f['sized']:,} FINRA size 'Small' and not suspended; {f['independent']:,} after dropping captive, wholesale, "
-        f"clearing, fund-distributor, ATS and trading-only firms",
+        f"clearing, fund-distributor, ATS and trading-desk firms",
         f"{f['owned']:,} owner-run (an individual owns 10%+ directly or indirectly; no public or foreign parent; "
-        f"< 3 entity layers above the BD); {f['dm']:,} with a named principal on the live Schedule A",
-        f"{f['signal']:,} with a dated signal (FINRA approval in the last {days} days, or a new CEO/President/COO "
-        f"or 25%+ owner in the last {exec_days} days)" + ("; name-only firms kept and ranked last" if name_only else ""),
+        f"< 3 entity layers above the BD)",
+        f"{f['signal']:,} with a dated signal (FINRA approval in the last {days} days, or a new CEO/President/COO, "
+        f"managing seat or 25%+ owner in the last {exec_days} days; a contract officer's arrival doesn't count)"
+        + ("; name-only firms kept and ranked last" if name_only else ""),
         f"{f['staffed']:,} with {REPS[0]}-{REPS[1]} registered individuals (2+ for a firm approved in the last "
-        f"12 months; or count unavailable); "
+        f"12 months; or count unavailable); {f['dm']:,} with a named principal on the live Schedule A; "
         f"{min(len(out), limit) if limit else len(out)} returned",
     ]
     srcs = ["FINRA BrokerCheck firm search (api.brokercheck.finra.org/search/firm)",
             "BrokerCheck firm detail JSON (live Form BD Schedule A)",
             "BrokerCheck firm report PDF (files.brokercheck.finra.org: start dates, ownership, Types of Business)",
-            "BrokerCheck individual search (registered headcount)"]
+            "BrokerCheck individual search (registered headcount; officers registered at other BDs)"]
     return (out[:limit] if limit else out), funnel, srcs
