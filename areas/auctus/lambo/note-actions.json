@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-17T14:42:15.176Z",
+ "updated": "2026-11-17T16:17:30.691Z",
  "applied": {
   "renaissance-real-estate-of-hoboken-inc:8a2acfef": {
    "at": "2026-11-16T22:20:04.251Z",
@@ -337,6 +337,13 @@
    "did": [
     "callback 2026-11-17 (asked for 2026-11-16, now due)"
    ]
+  },
+  "sydor-optics-inc:644cfd2b": {
+   "at": "2026-11-17T16:17:30.691Z",
+   "id": "sydor-optics-inc",
+   "noteDate": "2026-11-17",
+   "text": "Going out of town, email draft him matthew@sydor.com",
+   "did": []
   }
  },
  "callbacks": {
