@@ -1,18 +1,18 @@
 {
-  "updated": "2026-11-16T22:00:04.320Z",
+  "updated": "2026-11-16T23:00:02.350Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1563
+    "leads_in_window": 1560
   },
-  "verified": 545,
-  "blocked": 1018,
+  "verified": 543,
+  "blocked": 1017,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 400,
+      "count": 398,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -67,7 +67,7 @@
       ]
     },
     "apex": {
-      "count": 291,
+      "count": 289,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -8315,21 +8315,6 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "jill-guzman-realty-inc",
-      "checks": {
-        "icp": "fail",
-        "email": "pass",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": false,
-      "channels": [],
-      "followup": false,
-      "blocked_reason": "icp"
     },
     {
       "lead_id": "wright-bros-real-estate-inc",
@@ -17528,24 +17513,6 @@
       "blocked_reason": null
     },
     {
-      "lead_id": "jamie-pavlis-real-estate-inc",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise",
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
       "lead_id": "katora-realty",
       "checks": {
         "icp": "pass",
@@ -19868,24 +19835,6 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
-    },
-    {
-      "lead_id": "fleetwood-realty",
-      "checks": {
-        "icp": "pass",
-        "email": "pass",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise",
-        "apex"
-      ],
-      "followup": false,
-      "blocked_reason": null
     },
     {
       "lead_id": "double-c-realty",
@@ -24918,7 +24867,7 @@
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
-      "icp": 470,
+      "icp": 469,
       "unreachable": 545,
       "compliance": 3
     },
