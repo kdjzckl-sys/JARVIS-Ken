@@ -497,3 +497,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-16 16:39 | close read: AI-semis distribution (NVDA -4.5%, AMD -5.5%, TSM -5%) on Jensen Huang resignation + NVDA binary tomorrow, 10Y ~5.13%, VIX +19.65% | slug: markets-close
 
 - 2026-11-17 18:15 | podcast read: operator-control binary at NVDA Q3 AC (tonight) — same 5 Jul 2026 episodes, 58th consecutive stale Spotify pull, Venice/succession/claim read carries into first post-Huang earnings call | slug: markets-podcast
+- 2026-11-17 11:47 | midday read: risk-off into NVDA earnings binary, VIX +14.7% to 26.26, chip rules hit AMD/ANET/VRT, 10Y 5.11% at ceiling | slug: markets-midday
