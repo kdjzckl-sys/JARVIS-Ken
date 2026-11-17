@@ -1719,6 +1719,62 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       three undated-document paths kill/count-as-satisfaction instead of skip, updating
       `test_bridge_recheck.py:93` and `test_loan_status.py:109` which currently assert the skip), re-run the
       full suite, then re-request an Ultron audit -- do not check this box until a GO verdict lands.
+      **DONE (pass 3 of 3) 2026-11-17 (stark), criterion 5 of 3, item stays unchecked:** lessons ledgers checked
+      first -- `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` both still absent
+      (confirmed again), nothing to apply. Pre-flight: RAM 3196 MB free (floor 1500, ok); `Get-Volume
+      -DriveLetter C` ~2.08 GB free (under the 3 GB worktree-creation floor, but no new worktree needed --
+      the existing one was reused -- and this is pure-module editing, consistent with the standing note
+      that this class of work is safe under disk pressure). This session's own handoff pulse flagged
+      box-wide memory pressure (2940 MB free) and said to avoid starting new subagents/renders until it
+      clears -- held to that by fixing this criterion inline myself rather than dispatching Ultron this
+      pass, same discipline the prior two partial-fix passes used (only Ultron's own audit can issue the
+      GO that checks this box regardless of who writes the fix). Confirmed worktree clean at `a454eb7` on
+      `feat/bridge-radar` before starting; main checkout at `Prop-Signal-AI` confirmed still on
+      `goal/2026-10-28-masterpiece` via `git branch --show-current`, untouched.
+
+      Fixed criterion 5 (the three undated-document fail-open paths) across all three named modules:
+      `loan_status.still_open()` and `bridge_recheck.recheck()` both used to `continue` (skip) past any
+      lot document with no parsable `recorded_datetime`, even one that would otherwise close the loan;
+      `bridge_signal.lot_has_satisfaction_after()` used to skip an undated SAT/SATI/PSAT the same way,
+      letting a signal fire. All three now treat "no parsable date" as "cannot be proven to predate the
+      loan" rather than "ignore it" -- `still_open()`/`recheck()` still skip a document a parsed date
+      confirms is BEFORE the loan's own MTGE (that part was already correct and untouched), but an undated
+      document is now run through `closes_loan()`/`closes_loan()` and, if it would close the loan, treated
+      as closing it; `lot_has_satisfaction_after()` now returns True on an undated satisfaction instead of
+      skipping it. `bridge_recheck.recheck()`'s KILL label uses the literal `UNKNOWN_DATE` in place of an
+      isoformat date it doesn't have, rather than fabricating one; `closing_recorded` stays `""` in that
+      case (grepped the repo first to confirm no caller parses that field as a real date). Each docstring
+      updated to state the new fail-closed direction (toward satisfied/killed, never toward a false
+      still-open or false bridge signal).
+
+      Verified myself: extended all three modules' own test files with the undated-closing-document case
+      (`test_loan_status.py`: undated DEED now closes the loan, undated different-lender SAT still doesn't;
+      `test_bridge_recheck.py`: undated DEED now reports `KILL:DEED@UNKNOWN_DATE` with empty
+      `closing_recorded`, undated different-lender SAT still CLEAN; `test_bridge_signal.py`: undated
+      SAT/SATI/PSAT now kills the signal) plus a load-bearing mutant per module that restores the OLD
+      skip-on-undated-date behavior and asserts it reproduces the exact NO-GO failure mode (an undated
+      closer wrongly stays open / wrongly reports CLEAN / wrongly lets the signal fire). Ran each edited
+      module's own self-test (`python -m scripts.test_loan_status`, `test_bridge_recheck`,
+      `test_bridge_signal`) -- all green, including the new and mutant cases. Re-ran all 11 bridge-radar
+      suites together via one `pytest` invocation -- 11/11 passed. Ran the broader `pytest scripts/`
+      (excluding the same pre-existing pandas-import-collection-error modules named in checklist item 6,
+      now three of them: `test_agent_class_a_egress.py`, `test_agent_llm_search_fencing.py`,
+      `test_discovery_authz.py`, plus `test_groq_smoke.py`) -- 165 passed, the same single pre-existing
+      `test_signal_provenance.py` failure (NJ sheriff-sale/Daniel's-Law gate, unrelated to this branch,
+      already named by every prior pass) and nothing new broken. Committed on `feat/bridge-radar`
+      (`cf727c9`, worktree only -- main checkout confirmed still on `goal/2026-10-28-masterpiece` after too;
+      push, merge and send all untouched).
+
+      **Leaving this item unchecked**: all three named NO-GO criteria (1, 2, 5) from the 2026-11-16 audit
+      are now fixed, but only a fresh Ultron audit can issue the GO this box requires -- fixing the last
+      criterion is this pass's verified increment, not a passed audit. The four non-blocking P2/P3s Ultron
+      also flagged (case-sensitive signal-literal match in the gate clauses; a torn exclusivity-ledger line
+      silently dropped instead of held forever; owner re-keying entity->person across the 30-day window; a
+      private individual co-lender's name riding through on a receipt) were explicitly marked non-blocking
+      for a later pass and are untouched by this one. **Next pass**: dispatch a fresh Ultron audit against
+      `goal/2026-10-28-masterpiece...feat/bridge-radar` (only when RAM/box pressure allows starting a
+      subagent) re-scoring all 7 original gate criteria; if GO, check this box and this goal's checklist is
+      complete.
 
 ## Kenneth's hands (the loop builds around these)
 1. ~~Hand-audit 30 bridge rows~~ Kenneth handed the audit to JARVIS 11-02 (decision R3). DONE on the research
