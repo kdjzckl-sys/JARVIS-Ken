@@ -6309,7 +6309,7 @@
       "id": "md-squared-property-group",
       "title": "MD Squared Property Group",
       "subtitle": "Michael Mintz Â· Founder & CEO",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -6317,8 +6317,8 @@
       "priority": null,
       "qual": {
         "fit": 42,
-        "intent": 0,
-        "score": 42,
+        "intent": 3,
+        "score": 45,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -6332,9 +6332,9 @@
       "channels": {
         "email": "michael@mdsquaredpropertygroup.com"
       },
-      "notes": "Founded 2014 Brooklyn + NYC multifamily. Entry: Gap 1 after-hours leasing + Gap 3 maintenance triage Â· Signal: Markets 24/7 client availability Ã¢â‚¬â€ feels the after-hours leasing/maintenance leak; 80+ buildings / 3000+ units Â· src: https://www.mdsquaredpropertygroup.com/michaelmintz/ Â· BMW fit 4 / signal 4 / reach 5 Â· Brooklyn, NY · SIGNAL CHECK 2026-11-12: no strong dated buying signal (own careers/news scan + existing signals); SHU draft moved to Drafts\\Auctus hold - no signal · SIGNAL PASS 2026-11-12: web search found no strong dated signal; draft stays held",
+      "notes": "Founded 2014 Brooklyn + NYC multifamily. Entry: Gap 1 after-hours leasing + Gap 3 maintenance triage Â· Signal: Markets 24/7 client availability Ã¢â‚¬â€ feels the after-hours leasing/maintenance leak; 80+ buildings / 3000+ units Â· src: https://www.mdsquaredpropertygroup.com/michaelmintz/ Â· BMW fit 4 / signal 4 / reach 5 Â· Brooklyn, NY · SIGNAL CHECK 2026-11-12: no strong dated buying signal (own careers/news scan + existing signals); SHU draft moved to Drafts\\Auctus hold - no signal · SIGNAL PASS 2026-11-12: web search found no strong dated signal; draft stays held \n\n\n11/16: draft an email, in a meeting right now ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-11-17"
     },
     {
       "id": "mv-management-llc",
@@ -17096,7 +17096,7 @@
       "id": "chemed-health-center",
       "title": "CHEMED Health Center",
       "subtitle": "Dr. Dovid Friedman Â· Chief Executive Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -17104,8 +17104,8 @@
       "priority": null,
       "qual": {
         "fit": 44,
-        "intent": 0,
-        "score": 44,
+        "intent": 1,
+        "score": 45,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -17119,9 +17119,9 @@
       "channels": {
         "email": "dfriedman@chemedhealth.org"
       },
-      "notes": "Highest email-confidence in the list. Physician-CEO = longer first call but final-decision authority. Lakewood NJ (Ocean County). Â· Signal: Email pattern verified: first-initial+last@chemedhealth.org used 72.7% of the time (RocketReach) Â· src: chemedhealth.org + RocketReach Â· BMW fit 5 / signal 2 / reach 5 Â· Lakewood, NJ",
+      "notes": "Highest email-confidence in the list. Physician-CEO = longer first call but final-decision authority. Lakewood NJ (Ocean County). Â· Signal: Email pattern verified: first-initial+last@chemedhealth.org used 72.7% of the time (RocketReach) Â· src: chemedhealth.org + RocketReach Â· BMW fit 5 / signal 2 / reach 5 Â· Lakewood, NJ\n\n11/16: called but no extension to her draft an email",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-11-17"
     },
     {
       "id": "completecare-health-network",
