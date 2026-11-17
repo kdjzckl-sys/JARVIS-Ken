@@ -90,6 +90,8 @@ LINE = {
     "atl-partners": "Congrats on the COO role. At a 14-person firm the ops seat carries a lot of reporting and back and forth, and I can show you two or three pieces AI could take over first.",
     "librett-real-estate-group": "New Rochelle's lead certificate rule means a lot of inspection dates and re-certifications to track across your rentals, and we set up AI that tracks them and drafts the paperwork.",
     "windrose-health-investors-llc": "A recap, an exit and the Gradient launch inside five months is a lot of reporting and back and forth for a 22-person team, and I can show you two or three pieces of that AI could take off the finance side first.",
+    "sydor-optics-inc": "With the second plant coming online next fall while the Jetview line keeps shipping, there's a lot of scheduling and job tracking to keep straight across two buildings, and I can show you two or three pieces of that AI could take off the team first.",
+    "rainforest-distribution": "With Cartersville and Fort Pierce opening this year and 4,000+ retailers ordering, there's a lot of order entry and back and forth, and that's the kind of work we set AI up to take off the team.",
 }
 SUBJECT = {
     "monarch-title-agency-inc": "Order entry at Monarch Title",
@@ -112,7 +114,12 @@ VERTICAL = [
     (re.compile(r"ib-pe|capital|partners|advis|investors|investment", re.I), "Firms your size carry a lot of reporting and back and forth on a small team, and I can show you two or three pieces AI could take over first."),
     (re.compile(r"health|medical|clinic|dental", re.I), "Scheduling, reminders and intake take up a lot of the front desk's day, and that's the kind of work we set AI up to handle."),
     (re.compile(r"re-|real[- ]estate|realt|brokerage|homes", re.I), "Teams your size spend a lot of time on listing paperwork, transaction files and client follow-ups, and that's the kind of work we set AI up to take off the staff."),
+    (re.compile(r"distribut|wholesale|logistics|food|beverage", re.I), "Distributors your size handle a lot of order entry and back and forth with customers, and that's the kind of work we set AI up to take off the team."),
+    (re.compile(r"manufactur|optics|industrial|fabricat|machin|plant", re.I), "Plants your size carry a lot of scheduling, order tracking and paperwork on a small office team, and I can show you two or three pieces AI could take over first."),
 ]
+# No vertical matched. Until 2026-11-17 this fell through to the LAST entry (real estate), so an optics
+# maker and a food distributor were pitched "listing paperwork". The fallback names no industry.
+FALLBACK = "Teams your size carry a lot of repeat admin work, and I can show you two or three pieces AI could take over first."
 
 
 def segments(notes: str) -> list[str]:
@@ -182,6 +189,32 @@ def instruction_age(deal: dict, seg: str) -> int | None:
     return (TODAY - day).days if day else None
 
 
+# Site domains only: the lookbehind skips the domain inside an email address, so the typo itself,
+# written into the note, never counts as "the firm's own".
+DOMAIN = re.compile(r"(?<![@\w.-])(?:https?://)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24})\b", re.I)
+
+
+def fix_domain(addr: str, deal: dict) -> tuple[str, str]:
+    """A typo'd domain typed from the call ("orders@rainforestdistrubtion.com", 2026-11-17) bounces.
+    When the domain doesn't resolve and the firm's own domain on file (its site / source URLs) is a
+    near-identical spelling, use the firm's. Anything else is left exactly as typed."""
+    import difflib
+    import socket
+    local, _, dom = addr.partition("@")
+    dom = dom.lower()
+    known = {m.lower() for m in DOMAIN.findall(deal.get("notes", "") + " " + str((deal.get("channels") or {}).get("email") or ""))}
+    if not dom or dom in known or "--no-web" in sys.argv:
+        return addr, ""
+    close = [k for k in known if abs(len(k) - len(dom)) <= 2 and difflib.SequenceMatcher(None, k, dom).ratio() >= 0.9]
+    if not close:
+        return addr, ""
+    try:
+        socket.getaddrinfo(dom, None)
+        return addr, ""  # it resolves: a real domain, not ours to second-guess
+    except OSError:
+        return f"{local}@{close[0]}", f"domain corrected from {dom} (doesn't exist) to the firm's own {close[0]}"
+
+
 def pick(deal: dict, seg: str) -> tuple[str, str, list]:
     """-> (address, why, ranked candidates)"""
     first, toks = dm_names(deal.get("subtitle", ""))
@@ -201,7 +234,8 @@ def pick(deal: dict, seg: str) -> tuple[str, str, list]:
         if resolved:
             add(resolved, 100, f"address format given on the call ({a.split('@')[0]}@), filled in with the decision-maker's name")
         else:
-            add(a, 100, "given on the call")
+            fixed, note = fix_domain(a, deal)
+            add(fixed, 100, "given on the call" + (f"; {note}" if note else ""))
     for a in EMAIL.findall(deal.get("notes", "")):
         add(a, 5, "in the deal notes")
     ch = str((deal.get("channels") or {}).get("email") or "")
@@ -319,9 +353,20 @@ def call_line(seg: str) -> str:
 def greet_name(subtitle: str, to: str) -> str:
     """First name to greet. A subtitle can carry two people ("Nick Timpanaro; Nicole Timpanaro"): greet
     the one whose name is in the address, else the first listed."""
-    head = re.split(r"\s*[·|,]\s*", subtitle or "")[0]
+    head = re.split(r"\s*[·|,]\s*", (subtitle or "").replace("Â", " "))[0]
     people = [p.strip() for p in re.split(r";|\s+&\s+|\s+and\s+", head) if p.strip()]
     local = to.split("@")[0].lower()
+    # "Dr. Dovid Friedman" greeted "Hi Dr," on 2026-11-17: a doctor is greeted by title + last name,
+    # and Mr./Ms./Mrs. are dropped so the first name is the real one.
+    for i, p in enumerate(people):
+        m = re.match(r"(?i)(dr|mr|mrs|ms|miss)\.?\s+(.+)", p)
+        if not m:
+            continue
+        if m.group(1).lower() == "dr":
+            toks = [t for t in re.split(r"[^A-Za-z'-]+", m.group(2)) if t and t.lower().strip(".") not in SUFFIX]
+            if len(toks) >= 2 and (len(people) == 1 or toks[-1].lower() in local or toks[0].lower() in local):
+                return "Dr. " + toks[-1]
+        people[i] = m.group(2)
     for p in people:
         first = (re.split(r"[^A-Za-z]+", p) or [""])[0]
         if first and len(first) >= 3 and any(n in local for n in [first.lower()] + NICK.get(first.lower(), [])):
@@ -344,7 +389,7 @@ def compose(deal: dict, seg: str, to: str) -> tuple[str, str, list]:
     line = LINE.get(deal["id"])
     if not line:
         hay = f"{deal.get('source', '')} {deal.get('title', '')}"
-        line = next((v for rx, v in VERTICAL if rx.search(hay)), VERTICAL[-1][1])
+        line = next((v for rx, v in VERTICAL if rx.search(hay)), FALLBACK)
         flags.append("generic value line (no LINE entry): read before sending")
     subj = SUBJECT.get(deal["id"]) or ("Following up on my voicemail" if VOICEMAIL.search(seg) else "Following up on my call")
     body = NL.join([hi, "", f"Kenneth Lionel here, founder of Auctus Systems & Ops, an AI consultancy in Hoboken. {call_line(seg)} {line}",

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-17T17:10:06.642Z",
+ "updated": "2026-11-17T20:17:36.735Z",
  "applied": {
   "renaissance-real-estate-of-hoboken-inc:8a2acfef": {
    "at": "2026-11-16T22:20:04.251Z",
@@ -416,6 +416,89 @@
    "noteDate": "2026-11-16",
    "text": "11/16: has everything, handled by his team",
    "did": []
+  },
+  "unlockt-brands-inc:bd2c364c": {
+   "at": "2026-11-17T19:31:48.953Z",
+   "id": "unlockt-brands-inc",
+   "noteDate": "2026-11-17",
+   "text": "Left voicemail, 11/17",
+   "did": []
+  },
+  "williams-novak-wealth-management:711ba866": {
+   "at": "2026-11-17T19:35:30.242Z",
+   "id": "williams-novak-wealth-management",
+   "noteDate": "2026-11-17",
+   "text": "left voicemail 11/17",
+   "did": []
+  },
+  "knightsbridge-wealth-management:1bcdd67e": {
+   "at": "2026-11-17T19:47:49.436Z",
+   "id": "knightsbridge-wealth-management",
+   "noteDate": "2026-11-17",
+   "text": "11/17: left voicemail",
+   "did": []
+  },
+  "new-venture-escrow:03a81dd4": {
+   "at": "2026-11-17T19:50:00.100Z",
+   "id": "new-venture-escrow",
+   "noteDate": "2026-11-17",
+   "text": "11/17: draft an email",
+   "did": []
+  },
+  "rvw-wealth:e3c96c29": {
+   "at": "2026-11-17T19:53:43.702Z",
+   "id": "rvw-wealth",
+   "noteDate": "2026-11-17",
+   "text": "11/17: Passing the information up",
+   "did": []
+  },
+  "wealthspring:de1a8fde": {
+   "at": "2026-11-17T19:59:27.981Z",
+   "id": "wealthspring",
+   "noteDate": "2026-11-17",
+   "text": "11/17: call back Sarah",
+   "did": [
+    "callback 2026-11-18"
+   ]
+  },
+  "jet-wealth-advisors:101c47ae": {
+   "at": "2026-11-17T20:03:53.909Z",
+   "id": "jet-wealth-advisors",
+   "noteDate": "2026-11-17",
+   "text": "11/17: Call after Jan. 1",
+   "did": [
+    "callback 2027-01-01"
+   ]
+  },
+  "stonebridge-financial-group:bed8255a": {
+   "at": "2026-11-17T20:06:08.136Z",
+   "id": "stonebridge-financial-group",
+   "noteDate": "2026-11-17",
+   "text": "blair.martin@sb-fg.com draft an email to him, 11/17",
+   "did": []
+  },
+  "vantage-wealth-management:1bcdd67e": {
+   "at": "2026-11-17T20:10:33.033Z",
+   "id": "vantage-wealth-management",
+   "noteDate": "2026-11-17",
+   "text": "11/17: left voicemail",
+   "did": []
+  },
+  "windward-capital-management:1bcdd67e": {
+   "at": "2026-11-17T20:16:02.496Z",
+   "id": "windward-capital-management",
+   "noteDate": "2026-11-17",
+   "text": "11/17: left voicemail",
+   "did": []
+  },
+  "amplifica-holdings-group-inc:4f4ad34c": {
+   "at": "2026-11-17T20:17:36.735Z",
+   "id": "amplifica-holdings-group-inc",
+   "noteDate": "2026-11-17",
+   "text": "11/17: Wrong number , disconnected number",
+   "did": [
+    "number marked bad (dialer skips it; bosch re-enriches)"
+   ]
   }
  },
  "callbacks": {
@@ -472,6 +555,24 @@
    "overdue": true,
    "from": "11/16: he doesn't own his own buildings, in a meeting/ has other things going on, I'll call back at 2pm",
    "set": "2026-11-17T16:59:52.032Z"
+  },
+  "wealthspring": {
+   "date": "2026-11-18",
+   "asked": "2026-11-18",
+   "time": null,
+   "window": null,
+   "overdue": false,
+   "from": "11/17: call back Sarah",
+   "set": "2026-11-17T19:59:27.981Z"
+  },
+  "jet-wealth-advisors": {
+   "date": "2027-01-01",
+   "asked": "2027-01-01",
+   "time": null,
+   "window": null,
+   "overdue": false,
+   "from": "11/17: Call after Jan. 1",
+   "set": "2026-11-17T20:03:53.909Z"
   }
  }
 }
