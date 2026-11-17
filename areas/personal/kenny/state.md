@@ -501,3 +501,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-17 14:16 | preclose read: NVDA-event vol crushes tape (VIX +14.3%/26.18), AVGO/GEV green vs AMD/MSFT/CEG red, 10Y 5.11% ceiling, Dec9 hike 100% locked | slug: markets-preclose
 
 - 2026-11-17 15:31 | pre-close read: VIX +18.2% to 27 event-vol, NVDA $153.55 -1.66% binary tonight (Kress first call), broad selloff -1.25% SPX, MU -8% export restrictions, 10Y 5.10% | slug: markets-preclose-2
+- 2026-11-17 18:15 | podcast read: 59th consecutive stale Spotify pull (Jul 6 ceiling confirmed, search 2 returned wrong show) — NVDA Q3 AH resolved by now, state.md has no post-close data; structural read: claim-on-cashflow + operator-control repricing + regulatory displacement framing held | slug: markets-podcast

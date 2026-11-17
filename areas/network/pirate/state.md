@@ -210,3 +210,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-11-17 09:58 | sourced 4 / drafted 2 (DU DiMarco LinkedIn 295/300 Mon 12-14; DV Grillo email Tue 12-15; both Recent-grad Zoom 2 Tue 2027-02-02, Kenneth-hosted, gated on 2 analysts by Fri 12-11); door = Merrill NY offices + JSON slug-follow of team members (~3,600 fetches, ~12 errors); 2 to unverified (Duffy no year, Hayek attended no degree); guessed-slug probe dead (fallback 200s); under 5-10 target, not padded | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-11-17 18:36 | sourced 0 / drafted 2 (DW Daly LinkedIn 260/300 Wed 12-16, warm signal, non-alum; DX McCarthy email Thu 12-17; both Advisor Zoom 3 Tue 2027-02-09, Kenneth-hosted, gated on 2 analysts by Mon 12-14); door = Janney sitemap 1,395 pages / 2 err / 5 SHU hits / 0 class years + Ameriprise (403) + NW Mutual + Edward Jones, 7 to unverified; UNDER-DELIVERED on sourcing: advisor doors print no class years | slug: pirate-alumni
+<!-- draft-count: 2 -->

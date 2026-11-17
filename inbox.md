@@ -440,3 +440,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-17 17:55] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-11-17 18:15] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-17-hunter-daily.md (turns=37, cost=$4.1161)
 [2026-11-17 18:21] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-17-extro-daily-refire.md (turns=29, cost=$2.5497)
+[2026-11-17 18:21] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-17-extro-daily-refire.md at 7/20, retry skipped (cap=2 median=2.79) - weakest: actionability (The brief has no new drafts and shows no draft text, and the one draft fixed in place (henry-steck) still got a REWRITE from the gate (SIGNAL 59 against a floor of 60), so there is nothing to send as-is.)
+[2026-11-17 18:36] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-17-pirate-alumni-refire.md (turns=32, cost=$2.3052)
+[2026-11-17 18:53] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.7693)

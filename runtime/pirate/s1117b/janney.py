@@ -18,10 +18,10 @@ pages = [p for p in re.findall(r'<loc>([^<]+sitemap[^<]*\.xml[^<]*)</loc>', sm)]
 for p in pages:
     locs += re.findall(r'<loc>([^<]+)</loc>', get(p))
 locs = sorted(set(l for l in locs if not l.endswith('.xml')))
-keep = [l for l in locs if re.search(r'/(our-team|who-we-are|meet-the-team|team|about|bio)[^/]*(/[^/]+)?$', l) or l.count('/') == 3]
+keep = [l for l in locs if re.search(r"/(our-team|who-we-are)(/[^/]+)?$", l) and "about-janney" not in l and "awards" not in l and "community" not in l or l.count("/") == 3]
 print('sitemap urls', len(locs), 'kept', len(keep), flush=True)
 hits, err = [], 0
-with cf.ThreadPoolExecutor(8) as ex:
+with cf.ThreadPoolExecutor(16) as ex:
     for u, raw in zip(keep, ex.map(get, keep)):
         if raw.startswith('ERR'):
             err += 1

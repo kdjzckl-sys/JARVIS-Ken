@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-17T22:20:03.149Z",
+ "updated": "2026-11-17T23:53:11.820Z",
  "applied": {
   "renaissance-real-estate-of-hoboken-inc:8a2acfef": {
    "at": "2026-11-16T22:20:04.251Z",
@@ -522,6 +522,41 @@
    "did": [
     "callback 2026-11-17"
    ]
+  },
+  "evolve-private-wealth:1bcdd67e": {
+   "at": "2026-11-17T23:37:04.818Z",
+   "id": "evolve-private-wealth",
+   "noteDate": "2026-11-17",
+   "text": "11/17: left voicemail",
+   "did": []
+  },
+  "femtosense-inc:43088d1a": {
+   "at": "2026-11-17T23:40:49.221Z",
+   "id": "femtosense-inc",
+   "noteDate": "2026-11-17",
+   "text": "Form D issuer (CIK 1752536), Other, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not",
+   "did": []
+  },
+  "femtosense-inc:f0b60c1f": {
+   "at": "2026-11-17T23:40:49.221Z",
+   "id": "femtosense-inc",
+   "noteDate": "2026-11-17",
+   "text": "confirmed). Not called yet.",
+   "did": []
+  },
+  "femtosense-inc:e4d089c9": {
+   "at": "2026-11-17T23:40:49.221Z",
+   "id": "femtosense-inc",
+   "noteDate": "2026-11-17",
+   "text": "left voicemail:",
+   "did": []
+  },
+  "805title-805escrow:d842bead": {
+   "at": "2026-11-17T23:53:11.820Z",
+   "id": "805title-805escrow",
+   "noteDate": "2026-11-17",
+   "text": "already pretty much set, run a diganostic on his business he uses groq and claude",
+   "did": []
   }
  },
  "callbacks": {

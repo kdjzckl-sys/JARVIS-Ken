@@ -48479,7 +48479,7 @@
       "id": "805title-805escrow",
       "title": "805title / 805escrow",
       "subtitle": "Sergio Gonzalez · CEO/President, 805title (alt: Galen Callahan, President & CEO 805escrow)",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -48503,10 +48503,10 @@
         "email": "hello@805title.com (published general inbox)",
         "phone": "805-568-6006"
       },
-      "notes": "DM corroborated by Santa Barbara Independent release + ClosE Simple profile; names not on firm homepage. FLAG: footer shows only DOI U6382, no DFPI number; confirm 805escrow holds DFPI escrow license before dialing. Offices Westlake Village, Santa Barbara, Las Vegas. · Signal: CA DOI licensing granted all counties (title+escrow expansion); NV division active since 2025-06; claims 30%+ YoY growth (2026-10-25) · src: https://www.independent.com/?p=775323 · BMW fit 4 / signal 4 / reach 3 · Westlake Village, CA",
+      "notes": "DM corroborated by Santa Barbara Independent release + ClosE Simple profile; names not on firm homepage. FLAG: footer shows only DOI U6382, no DFPI number; confirm 805escrow holds DFPI escrow license before dialing. Offices Westlake Village, Santa Barbara, Las Vegas. · Signal: CA DOI licensing granted all counties (title+escrow expansion); NV division active since 2025-06; claims 30%+ YoY growth (2026-10-25) · src: https://www.independent.com/?p=775323 · BMW fit 4 / signal 4 / reach 3 · Westlake Village, CA\n\nalready pretty much set, run a diganostic on his business he uses groq and claude \n",
       "hq_state": "CA",
       "created": "2026-11-16",
-      "updated": "2026-11-16"
+      "updated": "2026-11-17"
     },
     {
       "id": "delmorgan-co",
@@ -48577,7 +48577,7 @@
       "id": "evolve-private-wealth",
       "title": "Evolve Private Wealth",
       "subtitle": "Zico Parmar · Chief Operating Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -48600,10 +48600,10 @@
       "channels": {
         "phone": "424-500-4601"
       },
-      "notes": "FLAG: a third-party SEC-derived listing names Jorawer Singh Parmar as COO/CCO on the ADV; reconcile before call. Alts: Jonathan Lewis, Brett Cohen (Managing Partners). LA office 10877 Wilshire Ste 1406; also NYC office. · Signal: Hired COO to build scalable platform for national expansion (2026-03-10); outside 6-month window (2026-03-10) · BMW fit 4 / signal 2 / reach 3 · Los Angeles, CA",
+      "notes": "FLAG: a third-party SEC-derived listing names Jorawer Singh Parmar as COO/CCO on the ADV; reconcile before call. Alts: Jonathan Lewis, Brett Cohen (Managing Partners). LA office 10877 Wilshire Ste 1406; also NYC office. · Signal: Hired COO to build scalable platform for national expansion (2026-03-10); outside 6-month window (2026-03-10) · BMW fit 4 / signal 2 / reach 3 · Los Angeles, CA\n\n11/17: left voicemail",
       "hq_state": "CA",
       "created": "2026-11-16",
-      "updated": "2026-11-16"
+      "updated": "2026-11-17"
     },
     {
       "id": "kase-real-estate",
@@ -49602,7 +49602,7 @@
       "id": "ischemaview-inc",
       "title": "iSchemaView, Inc.",
       "subtitle": "Karim Karti · Executive Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -49628,16 +49628,16 @@
       "notes": "Form D issuer (CIK 1988367), Other Health Care, revenue band 'Decline to Disclose'. DM = executive officer listed on the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $25,000,000 of $25,000,000 in a private offering (Form D new offering filed 2026-08-14; first sale 2026-02-17) (2026-08-14) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1988367&type=D · BMW fit 3 / signal 5 / reach 3 · Menlo Park, CA",
       "hq_state": "CA",
       "created": "2026-11-16",
-      "updated": "2026-11-16"
+      "updated": "2026-11-17"
     },
     {
       "id": "flyio-inc",
       "title": "Fly.io, Inc.",
       "subtitle": "Scott Johnston · Executive Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
-      "next_touch": "",
+      "next_touch": "2026-11-21",
       "source": "bmw:2026-11-16-formd-ca",
       "priority": null,
       "qual": {
@@ -49660,7 +49660,7 @@
       "notes": "Form D issuer (CIK 2144091), Computers, revenue band 'Decline to Disclose'. DM = executive officer listed on the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $24,999,937 of $24,999,937 in a private offering (Form D amended filing filed 2026-07-29; first sale 2026-07-07) (2026-07-29) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2144091&type=D · BMW fit 3 / signal 5 / reach 3 · San Francisco, CA",
       "hq_state": "CA",
       "created": "2026-11-16",
-      "updated": "2026-11-16"
+      "updated": "2026-11-17"
     },
     {
       "id": "mojave-energy-systems-inc",
@@ -49794,16 +49794,16 @@
       "id": "femtosense-inc",
       "title": "Femtosense, Inc.",
       "subtitle": "Sam Fok · Chief Executive Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
       "source": "bmw:2026-11-16-formd-ca",
       "priority": null,
       "qual": {
-        "fit": 34,
+        "fit": 36,
         "intent": 0,
-        "score": 34,
+        "score": 36,
         "band": "cold",
         "checklist": {
           "budget": false,
@@ -49817,10 +49817,10 @@
       "channels": {
         "phone": "650-262-4373"
       },
-      "notes": "Form D issuer (CIK 1752536), Other, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not confirmed). Not called yet. · Signal: Raised $21,618,777 of $22,320,226 in a private offering (Form D new offering filed 2026-09-18; first sale 2026-08-31) (2026-09-18) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1752536&type=D · BMW fit 3 / signal 5 / reach 3 · San Bruno, CA",
+      "notes": "Form D issuer (CIK 1752536), Other, revenue band 'Decline to Disclose'. DM = signer of the filing. Phone = issuer phone on the filing (often the founder's line at a small company, not \nconfirmed). Not called yet. · Signal: Raised $21,618,777 of $22,320,226 in a private offering (Form D new offering filed 2026-09-18; first sale 2026-08-31) (2026-09-18) · src: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1752536&type=D · BMW fit 3 / signal 5 / reach 3 · San Bruno, CA\n\nleft voicemail:",
       "hq_state": "CA",
       "created": "2026-11-16",
-      "updated": "2026-11-16"
+      "updated": "2026-11-17"
     },
     {
       "id": "quaestor-technologies-inc",
