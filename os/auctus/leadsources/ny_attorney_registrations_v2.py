@@ -426,6 +426,7 @@ def run(states: set[str], limit: int = 60, days: int = 365) -> tuple[list[dict],
     firms = _Firms(_get_all({"$select": "upper(company_name) as co, count(*) as n, count(distinct state) as ns",
                              "$where": f"{LIVE} AND company_name IS NOT NULL", "$group": "co",
                              "$having": "n >= 3", "$order": "co"}, f"national-{dd}"))
+    captives = _captives(dd)
 
     # 2. Offices (firm + city) in the requested states. Socrata groups on the exact string, so
     #    spellings are merged here on the firm key and a cleaned city ('Garden City' = 'GARDEN CITY').
@@ -480,7 +481,7 @@ def run(states: set[str], limit: int = 60, days: int = 365) -> tuple[list[dict],
         f["cap"] += 1
         names = " | ".join(o["variants"])
         has_law = bool(LAWMARK.search(names))
-        why = _kind(names, has_law)
+        why = _kind(names, has_law) or ("captive" if _is_captive(o["variants"], captives) else "")
         if why:
             f["x_" + why] += 1
             continue
@@ -561,14 +562,16 @@ def run(states: set[str], limit: int = 60, days: int = 365) -> tuple[list[dict],
         f"{f['cap']:,} at firms with no more than {FIRM_CAP} NY-registered attorneys firm-wide and not spread over "
         "4-5+ states (mid/big law, national platforms and their branch offices dropped)",
         f"{f['kind']:,} after dropping {f['x_corporate']:,} corporate/fund/accounting/recruiter, {f['x_gov']:,} government, "
-        f"{f['x_nonprofit']:,} nonprofit, {f['x_inhouse']:,} in-house/law-school and {f['x_intl']:,} US-arm-of-international-firm offices",
+        f"{f['x_nonprofit']:,} nonprofit, {f['x_inhouse']:,} in-house/law-school, {f['x_captive']:,} insurer staff-counsel "
+        f"(the firm name is registered elsewhere as an insurer's staff counsel) and {f['x_intl']:,} US-arm-of-international-firm offices",
         f"{f['new']:,} not already in the pipeline or a prior bmw CSV",
         f"{f['read']:,} rosters read (dated growth first, then a {recent_year}+ admit, then a shared switchboard, "
         f"then 5-25 lawyer NY offices)" + ("" if not want or f["read"] >= f["new"] else f"; stopped once {want} callable rows were in hand"),
         f"{f['notlaw']:,} dropped as not identifiably a law firm (no law suffix and no attorney named in the firm name); "
         f"{f['nodm']:,} dropped with no credible DM (no name match, and in NY no attorney {SENIOR_YEARS}+ years at the bar)",
         f"{len(rows)} firms built: {f['np']} name-partner DMs, {f['senior']} senior-most-admit DMs (NY only), "
-        f"{f['np_recent']} recently admitted surname matches; {f['ph_own_shared']} on the DM's number that is also the "
+        f"{f['np_recent']} recently admitted surname matches; {f['dm_overdue']} DMs 2+ months past their registration "
+        f"month (flagged in notes); {f['ph_own_shared']} on the DM's number that is also the "
         f"office line, {f['ph_own']} on the DM's own number, {f['ph_office']} on the office line, {f['noph']} need a phone",
         f"Signals: {f['sig_growth']} dated office-growth signals (snapshot diff {'; '.join(snap_line)}; a snapshot for "
         f"{dd} was saved for the next run), {f['sig_recent']} with a {recent_year}+ admit (year only)",
@@ -658,8 +661,13 @@ def _row(key, o, has_law, people, recent_year, firm, gr, data_d, f) -> dict | No
 
     # Signals. Growth is dated (two dated pulls of the source); recent admits are year-only.
     city = Counter(p.get("city", "").strip() for p in people).most_common(1)[0][0]
+    # Every spelling and city string that was merged into this office, so the link returns exactly the
+    # roster the counts and the signal were made from (one spelling alone returned 8 of 15 at one firm).
+    spellings = sorted(o["variants"])
+    cities = sorted({(p.get("city") or "").upper() for p in people})
     office_q = API + "?" + urllib.parse.urlencode(
-        {"$where": f"{LIVE} AND upper(company_name)={_q(rep)} AND upper(city)={_q(city.upper())} AND state={_q(st)}"},
+        {"$where": f"{LIVE} AND state={_q(st)} AND upper(company_name) in ({','.join(_q(v) for v in spellings)}) "
+                   f"AND upper(city) in ({','.join(_q(c) for c in cities)})"},
         quote_via=urllib.parse.quote)
     sigs, score, sdate = [], 1, ""
     if gr:
@@ -672,8 +680,12 @@ def _row(key, o, has_law, people, recent_year, firm, gr, data_d, f) -> dict | No
     if recent:
         newest = max(_year(p) for p in recent)
         span = f"{recent_year}" + (f"-{newest}" if newest > recent_year else "")
+        # In NY a new NY admission is almost always a new lawyer. Outside NY it can just as well be someone
+        # already at the firm adding NY (the same reason admission year is no seniority proxy there).
         sigs.append(f"{len(recent)} of the {n} attorneys at this office admitted to the NY bar in {span} "
-                    "(recent hiring; the registry dates admission by year only)")
+                    + ("(likely recent hiring; the registry dates admission by year only)" if st == "NY" else
+                       "(year only; outside NY this can also be an attorney already at the firm adding a NY "
+                       "admission, so it is not proof of a hire)"))
         score = max(score, 3 if newest >= today().year else 2)
         f["sig_recent"] += 1
     signal = "; ".join(sigs)
@@ -697,14 +709,26 @@ def _row(key, o, has_law, people, recent_year, firm, gr, data_d, f) -> dict | No
         (dm.get("street_1") or "").strip().title(), (dm.get("city") or "").strip().title(),
         f"{(dm.get('state') or '').strip()} {(dm.get('zip') or '').strip()}".strip()) if x)
     status = (dm.get("status") or "").strip()
+    # 'Due to reregister' stays on the record after the window closes. 2+ months past the registration
+    # month means the DM has not re-filed: still not delinquent, but a weaker sign they are still there.
+    overdue = ""
+    if status.startswith("Due") and data_d:
+        try:
+            nd = dt.datetime.strptime((dm.get("next_registration") or "").strip(), "%b %Y").date()
+            if (data_d.year - nd.year) * 12 + data_d.month - nd.month >= 2:
+                overdue = (f" That registration month has passed and {dm_name} has not re-filed yet "
+                           "(not delinquent), so confirm they still practice there.")
+                f["dm_overdue"] += 1
+        except ValueError:
+            pass
     variants = list(o["variants"])
     notes = (f"NY attorney registration data (data.ny.gov eqw2-r5nb, data as of {data_d.isoformat() if data_d else 'n/a'}): "
-             f"{size_note}; {max(firm_n, n)} NY-registered firm-wide"
+             f"{size_note}; at least {max(firm_n, n)} NY-registered firm-wide"
              + (f" across {firm_states} states" if firm_states > 1 else "") + "."
              + shared_note
              + f" DM = {how}: {dm_name}, admitted {_year(dm) if _year(dm) != 9999 else 'year n/a'}, registration "
              f"#{dm.get('registration_number', '')}, status '{status}', next registration due "
-             f"{dm.get('next_registration') or 'n/a'}. Registered business address: {addr or 'n/a'}. "
+             f"{dm.get('next_registration') or 'n/a'}.{overdue} Registered business address: {addr or 'n/a'}. "
              "The registry has no role field: partner status is inferred from the firm name, not stated. "
              + ph_note + " Registrations are re-filed every two years, so confirm the DM is still there. "
              + (f"Name variants merged: {'; '.join(variants[:3])}. " if len(variants) > 1 else "")
