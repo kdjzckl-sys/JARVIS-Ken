@@ -13,7 +13,7 @@ sourced: 2026-10-18
 first_touch: ""
 planned_first_touch: 2026-11-02
 last_touch: ""
-next_touch: 2026-11-02
+next_touch: 2026-11-24
 priority: medium
 pirate_overlap: false
 email: ""
@@ -45,9 +45,9 @@ Junior, already connected, in the right building family. The message does not cl
 - 2025-10-28 — Connected on LinkedIn. No messages either way.
 - 2026-10-18 — Entered by extro from the connect queue (`li:ryan-rudnick`, in_crm false). Draft below. Nothing sent.
 
-## Draft - first message, LinkedIn (accepted connection, send Mon 2026-11-02)
+## Draft - first message, LinkedIn (accepted connection, send Tue 2026-11-24; re-dated 2026-11-17 from Mon 11-02, which passed unsent)
 
-> Hey Ryan, it's been a year since we connected here, and we've never spoken. I study Mathematical Finance at Seton Hall. As a senior data analyst at Prudential, which of your data actually reaches the investment side? Glad to hear it by phone Thu 11/5 or Tue 11/10 instead.
+> Hey Ryan, it's been a year since we connected here, and we've never spoken. I study Mathematical Finance at Seton Hall. As a senior data analyst at Prudential, which of your data actually reaches the investment side? Glad to hear it by phone Mon 11/30 or Wed 12/9 instead.
 > Kenneth
 
 - 280 characters, 50 words (len()).

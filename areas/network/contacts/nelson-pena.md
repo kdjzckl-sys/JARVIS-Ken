@@ -12,7 +12,7 @@ sourced: 2026-10-01
 first_touch: ""
 planned_first_touch: 2026-10-23
 last_touch: ""
-next_touch: 2026-11-03
+next_touch: 2026-11-23
 priority: medium
 pirate_overlap: false
 email: ""
@@ -74,7 +74,7 @@ Hey Nelson,
 
 We connected in April and have never actually spoken. I'm a Seton Hall sophomore in Mathematical Finance and co-VP of the Hall Street Fund.
 
-You trade equities on the buy side at Lazard Asset Management. Could we do 10 minutes by phone Tue 11/17 or Thu 11/19 on what that seat decides that the portfolio manager never sees?
+You trade equities on the buy side at Lazard Asset Management. Could we do 10 minutes by phone Wed 12/2 or Mon 12/7 on what that seat decides that the portfolio manager never sees?
 
 Kenneth
 ```

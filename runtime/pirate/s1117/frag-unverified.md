@@ -1,0 +1,7 @@
+
+
+## 2026-11-17: pirate daily pass (Merrill NY office crawl + team-member slug follow). Two names logged, exclusions held
+
+- **Tom (H. Thomas) Duffy**: Merrill, **Wealth Management Advisor**, The Duffy Group, 5th Ave Financial Center office, New York NY 10019. **SHU tie:** bio prose "A graduate of Seton Hall University" + `c_educationDisplay` "Bachelor's Degree, Seton Hall University"; MBA, NYU. **Missing:** class year (no `endDate`; his own profile page `hthomas_duffy` returned no structured education). "Over 30 years in wealth management" is not a class year. **Not the same person as Ryan K. Duffy '93** (around line 2312). Source: https://advisor.ml.com/sites/ny/5av-fin-ctr/the-duffy-group
+- **Rossanna Hayek**: Merrill, **Senior Vice President, Senior Financial Advisor**, The Conley Hayek Pettigrew Group, One Bryant Park NY. **SHU tie:** structured field "**Attended, no Degree Conferred**, Seton Hall University, 1979-09 to 1983-05". Fails the gate on **degree**: attendance isn't a degree. Never call her an alum or a graduate in copy. Source: https://advisor.ml.com/sites/ny/midtown-manhattan/the-conley-hayek-pettigrew-group/rossanna-hayek
+- **Excluded, logged so nobody re-derives them:** Gregory Shanaphy a third time (J.D., Seton Hall Law, 1994; the law-tie exclusion stands). The Snyder Balducci Group (park-ave-office): the Seton Hall mention is **Seton Hall Prep** alumni-association work, not the university. Darren Marcantuone / Peter Ryan / Sen Yen Goh (Short Hills) again: a team member's child attends SHU. Bernie Pigott already in pipeline.

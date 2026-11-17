@@ -21,7 +21,8 @@ A row is built only when all three gate fields come from these two files:
          member/manager, partner or officer of an established license, which is
          usually an acquisition or a roll-up;
       3. new principal: a person first associated with an established license
-         in the window as CEO/President, RMO, managing member/manager or partner.
+         in the window as CEO/President, RMO, managing member/manager or partner,
+         or a sole-owner license reissued to a successor (a family handover).
 
 What it does NOT give: headcount (workers' comp on file proves employees, not how
 many), revenue, email (withheld under B&P Code 27) or a direct dial. The phone is
@@ -415,7 +416,8 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
     bnames: dict[str, set[str]] = {}
     cand: dict[int, dict] = {}
     keep = ("LicenseNo", "BusinessName", "BUS-NAME-2", "FullBusinessName", "City", "State", "County",
-            "BusinessType", "IssueDate", "Classifications(s)", "WorkersCompCoverageType", "WCInsuranceCompany")
+            "BusinessType", "IssueDate", "ReissueDate", "Classifications(s)", "WorkersCompCoverageType",
+            "WCInsuranceCompany")
     header, rows = _rows(Path(mm["path"]))
     ix = {h: i for i, h in enumerate(header)}
     for row in rows:
@@ -564,6 +566,11 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
                    f"acquisition, a roll-up or a holding-company restructure")
             sig_score = 5 if age <= 180 else 4
             sig_url = DL.format(host="www.cslb.ca.gov", fname=FILES["personnel"][0])
+        elif newp_title == "Sole Owner":  # a sole-owner license reissued to a successor (Celie Construction, 1978)
+            sig = (f"Ownership succession: {newp_name} became Sole Owner of the license on {sig_date.isoformat()} "
+                   f"(firm licensed since {issued.year})")
+            sig_score = 4 if age <= 180 else 3
+            sig_url = DL.format(host="www.cslb.ca.gov", fname=FILES["personnel"][0])
         else:
             sig = (f"New principal: {newp_name} added as {newp_title} on {sig_date.isoformat()} "
                    f"(firm licensed since {issued.year})")
@@ -592,8 +599,9 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
             "niche": lab[0] if lab else "",
             "backer": sig_entity if sig_kind == "owner_entity" else "",
             "backer_source_url": sig_url if sig_kind == "owner_entity" else "",
-            "notes": (f"CSLB license #{lic} ({bt}, issued {issued.isoformat()}; classes {', '.join(cls) or 'n/a'}; "
-                      f"{d['County']} County)."
+            "notes": (f"CSLB license #{lic} ({bt}, issued {issued.isoformat()}"
+                      + (f", reissued {_date(d['ReissueDate']).isoformat()}" if _date(d["ReissueDate"]) else "")
+                      + f"; classes {', '.join(cls) or 'n/a'}; {d['County']} County)."
                       + (f" Legal name: {legal}." if legal and norm_key(legal) != norm_key(company) else "")
                       + (f" Workers' comp on file with {carrier} (has employees; headcount not disclosed)."
                          if wc.startswith("Workers") else " Employees via a leasing firm/PEO (headcount not disclosed).")

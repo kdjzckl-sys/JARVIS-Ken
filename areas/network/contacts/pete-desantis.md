@@ -13,7 +13,7 @@ sourced: 2026-10-18
 first_touch: ""
 planned_first_touch: 2026-11-04
 last_touch: ""
-next_touch: 2026-11-04
+next_touch: 2026-11-23
 priority: medium
 pirate_overlap: false
 email: ""
@@ -46,9 +46,9 @@ A credit analyst sits next to the markets business without being on a desk. The 
 - 2026-10-18 — Entered by extro from the connect queue (`li:pete-desantis`, in_crm false). Draft below. Nothing sent.
 - 2026-11-02 — open_draft reviewed and fixed in place: send date 10-30 had passed unsent, and its call days (Tue 11/3, Wed 11/4) would have been 1-2 days after a re-send. Re-dated: send Wed 11-04, call Tue 11/10 or Wed 11/11. Message line re-counted with len(): 272 characters. BofA's other November door (sarah-kouch) is 11-10. Nothing sent.
 
-## Draft - first message, LinkedIn (accepted connection, send Wed 2026-11-04; re-dated 2026-11-02 from Fri 10-30)
+## Draft - first message, LinkedIn (accepted connection, send Mon 2026-11-23; re-dated 2026-11-17 from Wed 11-04, which passed unsent)
 
-> Hey Pete, we connected in January but never actually talked. I'm a Seton Hall sophomore in Math Finance. How much of your credit analyst work at Bank of America ends up in front of the people trading the bonds? If it's easier by phone, Tue 11/10 or Wed 11/11 works for me.
+> Hey Pete, we connected in January but never actually talked. I'm a Seton Hall sophomore in Math Finance. How much of your credit analyst work at Bank of America ends up in front of the people trading the bonds? If it's easier by phone, Wed 12/2 in the morning or Wed 12/9 works for me.
 > Kenneth
 
 - 278 characters, 53 words (len()). Under the 300-character note cap even though this is an in-thread message.
