@@ -1,8 +1,9 @@
 """Eventbrite speaker graphic (2160x1080, 2:1) for the LA Gathering, the companion to make_cover.py.
 
 Left: John Gaiters. Right: Adam Fogelson. Centre: the same invitation crops the cover uses
-(lockup, INVITATION, title, gold rule, date, venue, address, BY INVITATION ONLY), so the words are the
-invitation's own. Same ink ground and gold frame as the cover.
+(lockup, INVITATION, title, gold rule, date, venue, BY INVITATION ONLY), so the words are the
+invitation's own, plus one typeset line "Security & Valet will be provided" (Kenneth 11-17: no street
+address on this graphic). Same ink ground and gold frame as the cover.
 
 Headshots are the ones Kenneth supplied on 11-17 (headshots/*-source.png):
   john-gaiters-source.png   = Downloads/John Gaiters Unity Founder .png (letterboxed screenshot, 597x640)
@@ -10,8 +11,9 @@ Headshots are the ones Kenneth supplied on 11-17 (headshots/*-source.png):
 Adam's banner has the LIONSGATE wordmark beside his head and only ~15px over his hair, so the wordmark rows
 are rebuilt from the plain background above and below it, and headroom is extended from the top rows.
 
-Titles: "Founder, Unity Brands Management" (Kenneth 11-17; matches the 11-05 invitation and John's LinkedIn,
-not the gathering kit's "Unity & Trendsetters") and "Chairman, Lionsgate Motion Picture Group". Labels come from the schedule: 7:00 Welcome (Gaiters), 8:00 Keynote (Fogelson).
+Titles: "Founder, Unity" (Kenneth 11-17, applied across the LA materials) and
+"Chairman, Lionsgate Motion Picture Group". Gold labels: WELCOME (Gaiters, 7:00 on the schedule) and
+FIRESIDE CHAT (Fogelson, 8:00; Kenneth 11-17, replacing KEYNOTE).
 
     py make_speakers.py
 """
@@ -65,7 +67,8 @@ for box in crops:
     c = inv.crop(box)
     parts.append(c.resize((round(c.width * S), round(c.height * S)), Image.LANCZOS))
 
-LINES = ["9200 Sunset Boulevard, West Hollywood, CA 90069", "Valet will be provided on N Cory Ave"]
+# Kenneth 11-17: no street address on this graphic; one logistics line instead.
+LINES = ["Security & Valet will be provided"]
 addr_font = ImageFont.truetype(os.path.join(FONTS, "inter-400.ttf"), 6.8 / 72 * 300 * S)
 ascent, descent = addr_font.getmetrics()
 for k, text in enumerate(LINES):
@@ -73,7 +76,8 @@ for k, text in enumerate(LINES):
     line = Image.new("RGB", (tw + 8, ascent + descent + 4), ground)
     ImageDraw.Draw(line).text((4, 2), text, font=addr_font, fill=MUTE_INK)
     parts.insert(2 + k, line)
-gaps = [round(g * S / 0.9) for g in (26, -10, 1, 22)]
+# after crop 1, after crop 2 (-10: it carries slack under the venue line), between typeset lines, before BY INVITATION ONLY
+gaps = [round(g * S / 0.9) for g in [26, -10] + [1] * (len(LINES) - 1) + [22]]
 total_h = sum(p.height for p in parts) + sum(gaps)
 CX = W // 2
 y = (H - total_h) // 2
@@ -159,8 +163,8 @@ role_f = font("inter-500.ttf", 27)
 org_f = font("inter-400.ttf", 27)
 
 speakers = [
-    (john_card(), "WELCOME", "John Gaiters", "Founder", "Unity Brands Management"),
-    (adam_card(), "KEYNOTE", "Adam Fogelson", "Chairman", "Lionsgate Motion Picture Group"),
+    (john_card(), "WELCOME", "John Gaiters", "Founder", "Unity"),
+    (adam_card(), "FIRESIDE CHAT", "Adam Fogelson", "Chairman", "Lionsgate Motion Picture Group"),
 ]
 
 # block: card, 36, label, 18, name, 14, role, 8, org
