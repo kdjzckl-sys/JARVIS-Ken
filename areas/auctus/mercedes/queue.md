@@ -178,3 +178,7 @@ Three tactics from Spotter 10-26 FDE wave decode, to be woven into the next Auct
 3. **Knowledge-handoff deliverable** — "Operations Handoff Package" as a scope add-on: per-agent runbook + 60-min walkthrough. Pre-empts vendor-dependency objection. Sureflow and peers don't publish one.
 These are positioning/copy tasks for Aston, not research tasks for Mercedes.
 Conroy kill check 2026-11-17: if Kenneth provides client name + written spec by then, prep national UCC-led re-spec. No spec by 11-17 = record as quoted-unspecified, stop building. [chairman 2026-11-12]
+
+## [chairman 2026-11-16] Spotter 11-16 steers -> aston copy tasks
+1. **DFY floor positioning** — add one sentence to discovery/intake script: "There are $500/mo tools that do list extraction — that's not what we build. We wire AI into your existing ops so it does the work your team was already doing, faster." Pre-empts Phantombuster-tier objection.
+2. **LinkedIn ban risk one-liner** — add to cold email copy or site: "No LinkedIn ban risk — we don't automate your social accounts." Differentiates from Phantombuster-stack agencies. Source: Spotter 2026-11-16-sureflow-run15-phantombuster-decode.md

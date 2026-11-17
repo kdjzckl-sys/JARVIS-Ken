@@ -1,56 +1,56 @@
 [auctus · board mode]
 
-_Generated 2026-11-15 by `bin/lambo-board.py` from deals.json (updated 2026-11-14, 1540 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-11-16 by `bin/lambo-board.py` from deals.json (updated 2026-11-16, 1587 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
-* **sourced**: 1261
-* **contacted**: 273
+* **sourced**: 1277
+* **contacted**: 301
 * **proposal**: 4
-* **lost**: 1
+* **lost**: 4
 * **meeting**: 1
 
-Active (workable): **278** · Sourced backlog (not yet contacted): **1261**
+Active (workable): **306** · Sourced backlog (not yet contacted): **1277**
 
 ## ⚠ Needs Action
-* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **79d overdue**. Work / contact
-* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **79d overdue**. Work / contact
-* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **79d overdue**. Work / contact
-* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **77d overdue**. Work / contact
-* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **76d overdue**. Work / contact
-* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **76d overdue**. Work / contact
-* **CSG Partners, LLC** — *contacted*, next_touch 2026-09-01 is **75d overdue**. Work / contact
-* **Levitt-Fuirst Associates, Ltd.** — *contacted*, next_touch 2026-09-01 is **75d overdue**. Work / contact
-* **Thalle Industries, Inc.** — *contacted*, next_touch 2026-09-01 is **75d overdue**. Work / contact
-* **Clarion Capital Partners, LLC** — *contacted*, next_touch 2026-09-02 is **74d overdue**. Work / contact
-* **Tompkins Excavating Corp.** — *contacted*, next_touch 2026-09-02 is **74d overdue**. Work / contact
-* **Murphy Brothers Contracting, Inc.** — *contacted*, next_touch 2026-09-02 is **74d overdue**. Work / contact
-* **Thompson & Bender** — *contacted*, next_touch 2026-09-03 is **73d overdue**. Work / contact
-* **Garnett Station Partners** — *contacted*, next_touch 2026-09-03 is **73d overdue**. Work / contact
-* **A Neumann & Associates, LLC** — *contacted*, next_touch 2026-09-03 is **73d overdue**. Work / contact
-* **Librett Real Estate Group** — *contacted*, next_touch 2026-09-08 is **68d overdue**. Dial Steve Librett 914-636-6100 - NYS Lead Rental Registry HQ ZIP signal (decays today) - Keel Phase-0 operator conversation Day 7
-* **Ed Ryan Real Estate Group** — *contacted*, next_touch 2026-09-22 is **54d overdue**. COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline; score 89 hot
-* **Carollo Management** — *contacted*, next_touch 2026-10-16 is **30d overdue**. CALL: Anthony Carollo 718-366-6636 -- HPD lapse opener; multi-borough PM firm; compliance risk angle. Was overdue 2026-10-08.
-* **TKR Property Services, Inc.** — *contacted*, next_touch 2026-10-23 is **23d overdue**. CALL: Howard Mandel (718) 788-7900 -- MDL s.325 compliance angle. Email sent 10-19 (howard@tkrmgmt.com). HPD urgency window expired 10-20; rent-recovery bar still live.
-* **Sawyer Smith (Corcoran)** — *proposal*, next_touch 2026-11-07 is **8d overdue**. Get company name + contact from Kenneth. No scope goes out without a name.
-* **KeyVest LLC** — *contacted*, next_touch 2026-11-12 is **3d overdue**. Dial Thomas Santoro 732-597-1840 - Long Branch Ord O-16-26 CO angle (decays today) - Keel Phase-0 operator conversation Day 7
-* **Stanton Company REALTORS** — *proposal*, next_touch 2026-11-13 is **2d overdue**. Run the 10-lead trial; set and quote the monthly fee in writing (disclosed pilot, written scope)
-* **Team Car Wash Holdings LLC (Team Car Wash)** — *contacted*, next_touch 2026-11-14 is **1d overdue**. Work / contact
-* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **88 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **88 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **88 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Henry J. Austin Health Center** — *contacted*, warm (fit 50 / intent 10), **27 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
-* **Zufall Health Center** — *contacted*, warm (fit 48 / intent 10), **27 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
-* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **138 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **138 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **138 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **138 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Engel & Volkers Hoboken / Jersey City** — *contacted*, warm (fit 50 / intent 7), **27 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
-* _…and **220** more stale active deals (up to 138d), ranked below. None has a next_touch booked._
+* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **80d overdue**. Work / contact
+* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **80d overdue**. Work / contact
+* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **80d overdue**. Work / contact
+* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **78d overdue**. Work / contact
+* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **77d overdue**. Work / contact
+* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **77d overdue**. Work / contact
+* **CSG Partners, LLC** — *contacted*, next_touch 2026-09-01 is **76d overdue**. Work / contact
+* **Levitt-Fuirst Associates, Ltd.** — *contacted*, next_touch 2026-09-01 is **76d overdue**. Work / contact
+* **Thalle Industries, Inc.** — *contacted*, next_touch 2026-09-01 is **76d overdue**. Work / contact
+* **Clarion Capital Partners, LLC** — *contacted*, next_touch 2026-09-02 is **75d overdue**. Work / contact
+* **Tompkins Excavating Corp.** — *contacted*, next_touch 2026-09-02 is **75d overdue**. Work / contact
+* **Murphy Brothers Contracting, Inc.** — *contacted*, next_touch 2026-09-02 is **75d overdue**. Work / contact
+* **Thompson & Bender** — *contacted*, next_touch 2026-09-03 is **74d overdue**. Work / contact
+* **Garnett Station Partners** — *contacted*, next_touch 2026-09-03 is **74d overdue**. Work / contact
+* **A Neumann & Associates, LLC** — *contacted*, next_touch 2026-09-03 is **74d overdue**. Work / contact
+* **Librett Real Estate Group** — *contacted*, next_touch 2026-09-08 is **69d overdue**. Dial Steve Librett 914-636-6100 - NYS Lead Rental Registry HQ ZIP signal (decays today) - Keel Phase-0 operator conversation Day 7
+* **Ed Ryan Real Estate Group** — *contacted*, next_touch 2026-09-22 is **55d overdue**. COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline; score 89 hot
+* **Carollo Management** — *contacted*, next_touch 2026-10-16 is **31d overdue**. CALL: Anthony Carollo 718-366-6636 -- HPD lapse opener; multi-borough PM firm; compliance risk angle. Was overdue 2026-10-08.
+* **TKR Property Services, Inc.** — *contacted*, next_touch 2026-10-23 is **24d overdue**. CALL: Howard Mandel (718) 788-7900 -- MDL s.325 compliance angle. Email sent 10-19 (howard@tkrmgmt.com). HPD urgency window expired 10-20; rent-recovery bar still live.
+* **Sawyer Smith (Corcoran)** — *proposal*, next_touch 2026-11-07 is **9d overdue**. Get company name + contact from Kenneth. No scope goes out without a name.
+* **KeyVest LLC** — *contacted*, next_touch 2026-11-12 is **4d overdue**. Dial Thomas Santoro 732-597-1840 - Long Branch Ord O-16-26 CO angle (decays today) - Keel Phase-0 operator conversation Day 7
+* **Stanton Company REALTORS** — *proposal*, next_touch 2026-11-13 is **3d overdue**. Run the 10-lead trial; set and quote the monthly fee in writing (disclosed pilot, written scope)
+* **Team Car Wash Holdings LLC (Team Car Wash)** — *contacted*, next_touch 2026-11-14 is **2d overdue**. Work / contact
+* **Brown Harris Stevens NJ - Hoboken** — *proposal*, cold (fit 7 / intent 22), **10 days stale** (last touch 2026-11-06, no next_touch set). DEPRIORITIZED 2026-10-22 per Kenneth: not a priority. Contact is a franchise-office sales associate (no budget, no timeline); not quick money. No action.
+* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **89 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **89 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **89 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Henry J. Austin Health Center** — *contacted*, warm (fit 50 / intent 10), **28 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
+* **Zufall Health Center** — *contacted*, warm (fit 48 / intent 10), **28 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
+* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **139 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **139 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **139 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **139 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* _…and **221** more stale active deals (up to 139d), ranked below. None has a next_touch booked._
 
-## Sourced backlog (1261)
+## Sourced backlog (1277)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.
 
-## Contacted (273)
+## Contacted (301)
 * **Ed Ryan Real Estate Group** — hot (fit 44 / intent 45) · phone 631-647-4100
 * **All Island Property Options** — hot (fit 44 / intent 32) · phone 631-565-7899
 * **Blue Island Homes** — warm (fit 50 / intent 16 via expansion) · phone (646) 678-2875
@@ -96,6 +96,7 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Prestige Title Agency Inc** — warm (fit 48 / intent 3 via bmw_signal_note) · email contact@prestigetitle.net · phone (973) 239-0101
 * **Sutton Property Management** — warm (fit 46 / intent 5 via bmw_signal_note) · email info@suttoneg.com · phone (201) 996-1900
 * **DeFino Realtors** — warm (fit 49 / intent 2 via bmw_signal_note) · email adamdefino201@gmail.com · phone 201-693-0103
+* **Team Francesco / Christie's IRE Group Hoboken** — warm (fit 48 / intent 3) · email robert@teamfrancesco.com
 * **Patrick Parker Realty** — warm (fit 42 / intent 9) · phone 201-788-6182
 * **BOND New York** — warm (fit 46 / intent 4 via bmw_signal_note) · email firstname.lastname@bondnewyork.com · phone (212) 582-2009
 * **Mirador Real Estate** — warm (fit 46 / intent 4 via bmw_signal_note) · email firstname@miradorny.com · phone 347-657-3416
@@ -115,13 +116,15 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **KeyVest LLC** — warm (fit 50 / intent 0) · phone 732-597-1840
 * **Eclipse Specialty & Emergency Pet Care (EVMS Holdco, LLC)** — warm (fit 50 / intent 0) · email @eclipsevetcare.com · phone (862) 404-0991
 * **Oishii Farm Corporation** — warm (fit 50 / intent 0) · email @oishii.com · phone 908-800-2437
-* **Jamie Pavlis Real Estate, Inc.** — warm (fit 50 / intent 0) · email jpavlis732@aol.com · phone 732-778-4558
+* **Camassa Agency, Inc.** — warm (fit 50 / intent 0) · email frank@camassaagency.com · phone 732-915-8711
 * **Cornell Pace Inc.** — warm (fit 50 / intent 0) · email cvasquez@cornellpace.com · phone 914-380-8220
+* **Dinosaur Financial Group, L.L.C.** — warm (fit 50 / intent 0) · phone 212-448-9944
 * **GenNx360 Capital Partners** — warm (fit 50 / intent 0) · phone 212-257-6782
 * **Silvera Realty Co.** — warm (fit 50 / intent 0) · email esther@silverarealtyco.com · phone (347) 697-0010
 * **Einhorn, Barbarito, Frost, Botwinick, Nunn & Musmanno, P.C.** — warm (fit 50 / intent 0) · email gbotwinick@einhornlawyers.com · phone 973-586-4915
 * **Group Twenty Six LLC** — warm (fit 46 / intent 3 via bmw_signal_note) · email info@grouptwentysix.com · phone 201-969-2626
 * **BSG Management Company** — warm (fit 46 / intent 3 via bmw_signal_note) · email info@bsgmanagement.com · phone 201-869-1155
+* **Corner Property Management** — warm (fit 44 / intent 5) · email tnardone@cp-management.com
 * **Power Realty Group** — warm (fit 44 / intent 5 via bmw_signal_note) · email bmorgenweck@gmail.com · phone (201) 546-0040
 * **Exit Realty Lucky Associates** — warm (fit 46 / intent 3 via bmw_signal_note) · phone 973-817-7700
 * **Giner Realty (Giner Real Estate Inc)** — warm (fit 46 / intent 3 via bmw_signal_note) · phone (914) 263-0345
@@ -133,8 +136,10 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Triumph Group Real Estate** — warm (fit 44 / intent 4 via bmw_signal_note) · email info@triumphbrokerage.com · phone 201-918-4222
 * **Smart Realty Inc** — warm (fit 46 / intent 2 via bmw_signal_note) · email info@smart-realty.com · phone 201-886-0800
 * **San Philip Real Estate Agency Inc** — warm (fit 44 / intent 4 via bmw_signal_note) · email info@sanphiliprealtors.com · phone 201-339-7500
+* **Renaissance Real Estate of Hoboken Inc** — warm (fit 44 / intent 4) · email info@renaissancerealtors.com
 * **Riverfront Realty Corp** — warm (fit 44 / intent 4 via bmw_signal_note) · email info@riverfrontrealty.com · phone 201-868-2828
 * **Twill Realty LLC** — warm (fit 44 / intent 4 via bmw_signal_note) · email info@twillrealty.com · phone 201-798-1005
+* **The Chen Agency / Port Imperial Real Estate Studio** — warm (fit 46 / intent 2) · email nelson@chenagency.com
 * **AFRM Title & Abstract LLC** — warm (fit 46 / intent 2 via bmw_signal_note) · email cooper@afrmtitle.com · phone 732-360-9501
 * **Unify Real Estate Team** — warm (fit 42 / intent 6 via bmw_signal_note) · phone (201) 831-7697
 * **Prime Mortgage Company** — warm (fit 40 / intent 8) · email brianchung@primemtgusa.com · phone (201) 482-8011
@@ -162,9 +167,31 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Smolin Lupin & Co.** — warm (fit 48 / intent 0) · phone (973) 439-7200
 * **RRBB (Rosenberg Rich Baker Berman)** — warm (fit 48 / intent 0) · email droth@rrbb.com · phone (908) 395-0851
 * **Botwinick & Company LLC** — warm (fit 48 / intent 0) · email SteveB@Botwinick.com · phone (201) 909-0090
+* **Ascendia Pharmaceutical Solutions (Ascendia Pharmaceuticals, Inc.)** — warm (fit 48 / intent 0) · phone (732) 640-0058
+* **CB Title Group LLC** — warm (fit 48 / intent 0) · phone (973) 921-0990 ext. 240
+* **Turnspire Capital Partners LLC** — warm (fit 48 / intent 0) · phone 646-558-1617
+* **Easy Aerial Inc.** — warm (fit 48 / intent 0) · email @easyaerial.com · phone 1-833-327-9828
 * **Team Car Wash Holdings LLC (Team Car Wash)** — warm (fit 48 / intent 0) · email @theteamcarwash.com · phone (732) 624-9090
+* **Caribbean Food Delights, Inc.** — warm (fit 48 / intent 0) · email @cfdnyinc.com · phone 845-398-3000
 * **Bathhouse** — warm (fit 48 / intent 0) · email @abathhouse.com · phone (929) 489-2284
-* **Fleetwood Realty** — warm (fit 48 / intent 0) · email LRose@fleetwoodrealty.com · phone (914) 447-2975
+* **Peachy Corp.** — warm (fit 48 / intent 0) · email @peachystudio.com · phone (917) 694-8623
+* **Poly Craft Industries** — warm (fit 48 / intent 0) · email @polycraftind.com · phone (631) 234-5300
+* **Candlelight Curated Inc.** — warm (fit 48 / intent 0) · email @candlelightcab.com · phone (716) 415-4382
+* **Faux (Slight Ache LLC)** — warm (fit 48 / intent 0) · email @fauxny.com · phone (917) 227-0540
+* **Alloy Silverstein** — warm (fit 48 / intent 0) · email not-found · phone 856-667-4100
+* **NW Financial Group LLC / NW Capital Markets Inc.** — warm (fit 48 / intent 0) · email hmackey@nwfinancial.com · phone 201-656-0115
+* **Smolin, Lupin & Co., LLC** — warm (fit 48 / intent 0) · phone 877-426-1040
+* **Flaherty Salmin CPAs** — warm (fit 48 / intent 0) · phone 585-279-0120
+* **Soundcore Capital Partners** — warm (fit 48 / intent 0) · phone (212) 812-1180
+* **The GMS Group, LLC** — warm (fit 48 / intent 0) · phone 973-535-5000
+* **Behrman Capital** — warm (fit 48 / intent 0) · phone 212-980-6500
+* **One Rock Capital Partners** — warm (fit 48 / intent 0) · phone 212-605-6000
+* **Partners Realty Group** — warm (fit 48 / intent 0) · email danl@njhomepartners.com · phone 732-762-1582
+* **Bogota Savings Bank (Bogota Financial Corp.)** — warm (fit 48 / intent 0) · phone (201) 862-0660
+* **OnePoint BFG Wealth Partners (fka Bleakley Financial Group)** — warm (fit 48 / intent 0) · phone (973) 575-4180
+* **Madison River Capital** — warm (fit 48 / intent 0) · phone 978-760-2700
+* **AEC Advisors** — warm (fit 48 / intent 0) · email tpomponio@aecadvisors.com · phone 917-547-3459
+* **Berkshire Global Advisors** — warm (fit 48 / intent 0) · phone +1 212-207-1000
 * **MNS Real Estate** — warm (fit 40 / intent 7 via hiring_ops) · email firstname@mns.com · phone 212-475-9000
 * **Living New York** — warm (fit 38 / intent 9 via hiring_ops) · email firstname@livingny.com · phone (212) 760-2690
 * **Keller Williams Park Views (Secaucus MC)** — warm (fit 38 / intent 9 via hiring_ops) · email keith.duffy@kw.com · phone 201-939-0050
@@ -297,6 +324,7 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Star Mountain Capital** — cold (fit 38 / intent 0) · phone (212) 810-9044
 * **Primary Venture Partners** — cold (fit 38 / intent 0) · phone (425) 922-8539
 * **Archer & Greiner P.C.** — cold (fit 38 / intent 0) · phone (856) 795-2121
+* **WindRose Health Investors, LLC** — cold (fit 38 / intent 0) · phone 212-887-2195
 * **Sloane Square NYC** — cold (fit 36 / intent 1 via bmw_signal_note) · email firstname@sloanesquarenyc.com · phone 212-327-3068
 * **Manhattan Boutique Real Estate** — cold (fit 36 / intent 1 via bmw_signal_note) · email firstname@mbreny.com · phone 212-308-2482
 * **Glen Kelly Real Estate LLC** — cold (fit 32 / intent 5 via hiring_ops) · email firstinitiallastname@glenkelly.com · phone (732) 244-0567
@@ -308,6 +336,7 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Varnnin Services Inc** — cold (fit 34 / intent 3 via regulatory) · email firstname@varnnininc.com · phone (908) 222-1100
 * **Elite County Abstract LLC** — cold (fit 34 / intent 3 via regulatory) · email firstname@eliteabstract.com · phone (732) 451-1010
 * **Daunno Realty Services LLC** — cold (fit 36 / intent 1 via bmw_signal_note) · phone (732) 388-7775
+* **TruArc Partners** — cold (fit 37 / intent 0) · phone 212-508-3300
 * **Top Vine Mortgage Services LLC** — cold (fit 34 / intent 2 via bmw_signal_note) · email firstinitiallastname@topvinemtg.com · phone (844) 545-9251
 * **BMS Apartment Management** — cold (fit 34 / intent 2 via bmw_signal_note) · email firstinitiallastname@bmsapartmentmanagement.com · phone (908) 876-8350
 * **Bond Street Mortgage LLC** — cold (fit 34 / intent 2 via bmw_signal_note) · email firstinitiallastname@bondstreetmtg.com · phone 201-523-0026
@@ -319,7 +348,6 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **RupCoe Plumbing, Heating & Air Conditioning** — cold (fit 32 / intent 0) · phone 908-226-1616
 * **KZA Realty Group, Inc.** — cold (fit 17 / intent 14) · email kzama@aol.com · phone 347-386-9452
 * **Force Plumbing & Heating LLC** — cold (fit 26 / intent 0) · phone 732-850-5720
-* **Jill Guzman Realty Inc.** — cold (fit 14 / intent 4) · email info@jillguzmanrealty.com · phone (908) 353-6611
 * **Tverdov Housing** — cold (fit 0 / intent 12) · phone (732) 344-0701
 * **Carolinas Dynamic Realty** — cold (fit 0 / intent 12)
 * **Gold Coast Property Maintenance** — cold (fit 0 / intent 2) · email Service@goldcpm.com · phone 551-689-9582
@@ -341,9 +369,22 @@ Nick Gk, Maria wasn't there yet; he'll pass my number to her.
 * **Sawyer Smith (Corcoran)** — cold (fit 0 / intent 20)
   * UNNAMED. UNSIGNED. Kenneth verbal 2026-11-01: one of two unnamed realtors offered the same 10-free-leads Stanton pilot (10 leads free, then monthly fee range -10k/mo not set). Fit=0: cannot score without company identity. Intent=20: heard the offer verbally same session as Stanton. No phone. See os/auctus/2026-11-01-hot-pipeline.md.
 
-## Lost (1)
+## Lost (4)
+* **Jamie Pavlis Real Estate, Inc.** — warm (fit 50 / intent 0) · email jpavlis732@aol.com · phone 732-778-4558
+  * ARGUABLY THE BEST SINGLE LEAD IN THE RUN, and it is a better Eatontown match than Camassa: Camassa FARMS Eatontown, Pavlis is HEADQUARTERED there and runs a rental book for absentee landlords - the exact population Sec.116-4's per-turnover filing window burdens. 40 years in business. Two dedicated PM/rental staff (Danielle Pavlis, Amanda Koehler). 732-778-4558 is published as his own line on their agents page = verified direct; firm main 732-542-2223. Email is first-party on the same page. HEADCOUNT SITS EXACTLY ON THE 8 FLOOR and is flagged rather than rounded up - the roster shows 8 living licensees (a 9th, Angelo Massaro, is listed as deceased 1952-2024) plus unquantified 'professional staff'. TOOLING NOTE: pavlis.com 403s a curl user-agent but renders fine to WebFetch and in a browser - a curl 403 is not a dead site, which is the same trap that lost Camassa last run. Â· Signal: HEADQUARTERED IN EATONTOWN, the town that repealed and replaced its entire Certificate of Occupancy chapter on 2026-08-26 (Ord. 17-2026). Sec.116-2(a) makes it unlawful for an 'agent/broker firm' to rent or lease without a CO first obtained; Sec.116-4 imposes a per-turnover filing window of not more than 30 days before and not less than 10 days after a tenant vacates. This firm runs an IN-HOUSE PROPERTY MANAGEMENT DEPARTMENT explicitly 'leasing and maintaining them for absentee landlords and investors', with two of its eight agents dedicated to PM/rentals - so the per-turnover window lands on every unit in that book, in the firm's own home municipality. Its published PM service area also names Long Branch, which adopted Ord. O-16-26 on 2026-07-22 amending CO issuance for 1-4 family dwellings and banning sub-60-day rentals. (2026-08-26) Â· BMW fit 5 / signal 5 / reach 5 Â· Eatontown, NJ · SIGNAL CHECK 2026-11-12 STRONG (local regulatory deadline): HEADQUARTERED IN EATONTOWN, the town that repealed and replaced its entire Certificate of Occupancy chapter on 2026-08-26 (Ord. 17-2026). Sec.116-2(a) makes it unlawful for an 'agent/broker firm' to r
+
+11/12: Not interested, looking to retire, possible of something in next year or 2
+
+* **Fleetwood Realty** — warm (fit 48 / intent 0) · email LRose@fleetwoodrealty.com · phone (914) 447-2975
+  * Cell and email are both printed next to 'LINDA ROSE Principal Broker' on fleetwoodrealty.com. Office (914) 664-5000. 19 W Grand St, Mount Vernon NY 10552. NY DOS: Fleetwood Realty LLC broker licence 49RO0945226 in her name. Owned since May 2000 and established 1988. The office is in ZIP 10552 (the covered ZIP is 10550), so the firm's Mount Vernon rental book, not its office, is what's exposed. · Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The firm lists its own rental complexes (Lindenview Terrace) and Linda Rose ran co-op conversions of rental buildings in lower Westchester. (2026-08-12) · BMW fit 5 / signal 4 / reach 5 · Mount Vernon, NY · SIGNAL CHECK 2026-11-12 STRONG (local regulatory deadline): NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + d 
+
+11/13: not interested
 * **Sawyer Smith (Corcoran)** — DQ (fit 0 / intent 32)
   * UNSIGNED. NO DEPOSIT. 50k biz-capital leads/mo discussed at 5-50k/mo (~/usr/bin/bash.70-1.00/lead). Client heard number verbally 2026-11-01. No company name, no DM, no signed agreement. DELIVERY BLOCK: Kenneth 11-01 — cannot deliver on current hardware; do not sign or countersign before compute exists or client puts deposit/month-1 down. Fit=0: cannot score without company identity. Intent=32: client initiated with specific scope and heard a price, but nothing locked. No phone. See os/auctus/2026-11-01-hot-pipeline.md. Log row 2026-11-02. | DUPE-MERGED 2026-11-13: same deal as Conroy (unnamed-commercial-lending-client-nov2026). Disqualified and closed. | DUPE-MERGED 2026-11-13: same deal as Conroy (unnamed-commercial-lending-client-nov2026). Disqualified and closed.
+* **Jill Guzman Realty Inc.** — cold (fit 14 / intent 4) · email info@jillguzmanrealty.com · phone (908) 353-6611
+  * 4 Â· Signal: name-only (no signal) - 30-yr Union County independent (multifamily-heavy Elizabeth (rent-control municipality); rent-control segment tailwind) Â· BMW fit 0 / signal 5 / reach 2 Â· Elizabeth, NJ
+
+11/14: Not interested
 
 ## Meeting (1)
 * **EFK Group** — hot (fit 48 / intent 35) · email hello@efkgroup.com · phone 609-393-5838

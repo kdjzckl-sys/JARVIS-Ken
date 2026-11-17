@@ -491,3 +491,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 [2026-11-16 17:45] bmw FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
 - [2026-11-16 19:09] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-11-16T19:15:04] [P1] chairman escalation — self: Gym 25d+ unconfirmed — 3+ consecutive weeks against 4x/wk non-negotiable. Compass burnout signal active. Outranks every business gap.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
+[2026-11-16T19:15:04] [P1] chairman escalation — auctus: Conroy kill check TOMORROW 11-17: no written name, spec, or deposit confirmed. Get all three in writing today or record as quoted-unspecified.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
+[2026-11-16T19:15:04] [P1] chairman escalation — auctus: 185 email messages unblocked (DMARC PASS, physical_address SET). Kenneth must run send command to fire the batch.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
+[2026-11-16T19:15:25] [P1] chairman escalation — jarvis: Kernel at 78% live error rate (7d). Clipper 327/328 errors. 5 OSes simultaneously live-erring. Kernel P1 threshold breached.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
+[2026-11-16T19:15:26] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 105 + Pagani SILENT 38d. Alt. Ego content chain permanently dark until Stark fixes Hermes profiles.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
+[2026-11-16T19:15:26] [P1] chairman escalation — career: SIG closes ~today 11-16. Evercore ISI S&T + ER + SC closed 11-15 yesterday — submission status unknown. Career lane momentum at risk.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
+[2026-11-16T19:15:26] [P1] chairman escalation — alt-ego: Maybach positioning question (Co-Star vs self-dev register) 10+ days unanswered. Alt. Ego cannot resume content direction without this call.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md

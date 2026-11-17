@@ -2658,3 +2658,4 @@ Carried forward (open ambiguities — 8th-9th sweep):
 - **Jamie Pavlis Real Estate**: near-terminal 11-12 not yet logged.
 
 ---
+- 2026-11-16 19:16 | Conroy commercial-lending kill check is 2026-11-17 TOMORROW. Verify: does Kennet | slug: conroy-commercial-lending-kill-check-is-2026-11

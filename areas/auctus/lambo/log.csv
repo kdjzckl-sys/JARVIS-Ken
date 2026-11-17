@@ -2418,3 +2418,4 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-11-16,Jill Guzman Realty Inc.,stage-change,contacted,lost,,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,via /pipeline board
 2026-11-16,"Jamie Pavlis Real Estate, Inc.",stage-change,contacted,lost,,bmw:2026-09-07-njny-real-estate,via /pipeline board
 2026-11-16,Fleetwood Realty,stage-change,contacted,lost,,bmw:2026-09-28-njny-real-estate,via /pipeline board
+2026-11-16,unnamed-commercial-lending-client-nov2026,note,,,,kenneth-verbal,"Kill-check eve: no written entity name / spec / deposit found in repo or log. Pending Kenneth confirm; default 11-17 = quoted-unspecified, stop building."
