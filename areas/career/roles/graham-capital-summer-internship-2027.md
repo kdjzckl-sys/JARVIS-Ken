@@ -2,7 +2,7 @@
 employer: Graham Capital Management, L.P.
 role: "2027 Graham Capital Summer Internship – CT / NYC"
 lane: s-and-t
-status: open
+status: applied
 term: Summer 2027 (in person, Rowayton CT or New York NY)
 class_years: "\"Prior to the start of your summer internship at Graham, you must have completed at least two (2) years of undergraduate studies\" · \"A minimum cumulative GPA of 3.5\" · \"Bachelors, Masters, or PhD candidate\""
 eligible: yes
@@ -27,7 +27,7 @@ cv_variant: "S&T"
 ats: "pass (2026-10-09) — hard checks pass; 40.0% keyword coverage; misses are Graham's nouns plus discretionary, alpha, risk management, investment management, technology, analytical"
 reviewed: "2026-10-09"
 sourced: 2026-10-09
-applied: ""
+applied: "2026-11-11"
 revisit: ""
 last_verified: 2026-11-08
 resume_as_of: 2026-11-04
@@ -174,3 +174,4 @@ and the non-investment departments.
 - 2026-11-05 08:30 hunter daily: Re-verified: Greenhouse API job 4721074005 live, title unchanged, deadline null (rolling), "minimum cumulative GPA of 3.5" unchanged.
 - 2026-11-06 - Re-verified first-party (Greenhouse API, updated 2026-09-24): live, 'must have completed at least two (2) years of undergraduate studies', 'A minimum cumulative GPA of 3.5'. Rolling, no close stated. Deferred above the cap; next submit after the 11-15/16 closes.
 - 2026-11-08 - Re-verified first-party (Greenhouse API job 4721074005, updated_at 2026-09-24, first_published 2026-09-14): still live, application_deadline null (rolling). Posting text unchanged: 'must have completed at least two (2) years of undergraduate studies', 'A minimum cumulative GPA of 3.5', 'Bachelors, Masters, or PhD candidate'; locations New York, NY and Norwalk, CT; pay '$40/hr to $55/hr'; in-person Mon-Fri. Gate pass, eligible yes, status open unchanged. opens stays 2026-09-14 (the 09-24 date is the posting's last edit, not an open date).
+- 2026-11-17 hunter-daily: status open -> applied. areas/career/drafts/graham-capital-summer-internship-2027.md carries Kenneth's own marks 'review: approved' and 'submitted: yes / submitted_on: 2026-11-11'; the role file was never moved, so queue_query kept counting it as an open undated qualifier.

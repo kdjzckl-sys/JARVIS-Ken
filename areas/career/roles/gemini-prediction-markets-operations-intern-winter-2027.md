@@ -2,7 +2,7 @@
 employer: Gemini
 role: "Prediction Markets Operations Intern (Winter 2027)"
 lane: s-and-t
-status: open
+status: applied
 term: "Spring semester 2027: January to April 2027, 3 days a week in person (in-semester, part-time)"
 class_years: "stated: none ('Currently pursuing a Bachelor's, Associate's, or Master's degree.')"
 eligible: "yes"
@@ -24,7 +24,7 @@ cv_variant: "AI FOUNDER"                 # set by hand 10-20 after review: cv_ro
 ats: "pass (2026-10-20)"
 reviewed: 2026-10-20
 sourced: 2026-10-20
-applied: ""
+applied: "2026-11-11"
 revisit: ""
 program: not-insight
 pay: "$40/hr (stated: 'The hourly pay rate for this role is $40/hour in the State of New York.')"
@@ -134,3 +134,4 @@ verified escalation example on file. Do not use the Fed-model loss here: publish
 - 2026-10-28 (hunter via JARVIS): live. boards-api.greenhouse.io/v1/boards/gemini/jobs/8240204 HTTP 200, "Prediction Markets Operations Intern (Winter 2027)", first_published 2026-10-02, "January to April 2027", 3 days/week NYC; no deadline stated. Start is ~9 weeks out, so selection likely runs through November.
 - 2026-11-04 hunter-daily: Greenhouse 8240204 live via API (sweep MOVED = embed redirect).
 - 2026-11-12 — Drift resolved (sweep MOVED, case 1: same posting, new canonical host). boards.greenhouse.io/embed/job_app?for=gemini&token=8240204 now 301s to job-boards.greenhouse.io/embed/job_app?for=gemini&token=8240204, HTTP 200. boards-api.greenhouse.io/v1/boards/gemini/jobs/8240204 returns HTTP 200 with title "Prediction Markets Operations Intern (Winter 2027)", updated_at 2026-10-02T18:12:16-04:00. apply_url is updated to the job-boards.greenhouse.io URL. source_urls (the API) is unchanged. Status open, packet drafted, closes still blank (no deadline stated).
+- 2026-11-17 hunter-daily: status open -> applied. areas/career/drafts/gemini-prediction-markets-operations-intern-winter-2027.md carries Kenneth's own marks 'review: approved' and 'submitted: yes / submitted_on: 2026-11-11'; the role file was never moved, so queue_query kept counting it as an open undated qualifier.

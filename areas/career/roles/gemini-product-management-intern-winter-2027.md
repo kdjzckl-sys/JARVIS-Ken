@@ -2,7 +2,7 @@
 employer: Gemini
 role: "Product Management Intern (Winter 2027)"
 lane: ai
-status: open
+status: applied
 term: "Spring semester 2027: January to April 2027, hybrid (3 days/week in person per the posting)"
 class_years: "stated: 'Pursuing a Bachelor's, Associate's, or Master's degree in Computer Science, Interactive Design, Business, or a related field.'"
 eligible: "yes"
@@ -24,7 +24,7 @@ cv_variant: "AI FOUNDER"
 ats: "pass (2026-10-20)"
 reviewed: 2026-10-20
 sourced: 2026-10-20
-applied: ""
+applied: "2026-11-11"
 revisit: ""
 program: not-insight
 pay: "$45/hr (stated: 'The hourly pay rate for this role is $45/hour in the State of New York.')"
@@ -111,3 +111,4 @@ deterministic evidence gate that filters every lead before it can be contacted.
 - 2026-10-28 (hunter via JARVIS): LIVE. boards-api.greenhouse.io/v1/boards/gemini/jobs/8214332 returns 200, 'Product Management Intern (Winter 2027)', first_published 2026-09-18, updated_at 2026-10-02. No close date in the content; closes stays blank. Packet now names the CV PDF (AI FOUNDER) so the board can attach it.
 - 2026-11-04 hunter-daily: Greenhouse 8214332 live via API (sweep MOVED = embed redirect).
 - 2026-11-12 — Drift resolved (sweep MOVED, case 1: same posting, new canonical host). boards.greenhouse.io/embed/job_app?for=gemini&token=8214332 now 301s to job-boards.greenhouse.io/embed/job_app?for=gemini&token=8214332, HTTP 200. boards-api.greenhouse.io/v1/boards/gemini/jobs/8214332 returns HTTP 200 with title "Product Management Intern (Winter 2027)", updated_at 2026-10-02T14:40:35-04:00. apply_url is updated to the job-boards.greenhouse.io URL. source_urls (the API) is unchanged. Status open, packet drafted, closes still blank.
+- 2026-11-17 hunter-daily: status open -> applied. areas/career/drafts/gemini-product-management-intern-winter-2027.md carries Kenneth's own marks 'review: approved' and 'submitted: yes / submitted_on: 2026-11-11'; the role file was never moved, so queue_query kept counting it as an open undated qualifier.

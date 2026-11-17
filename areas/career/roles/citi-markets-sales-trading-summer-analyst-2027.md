@@ -2,7 +2,7 @@
 employer: Citi (Citigroup Global Markets Inc.)
 role: Markets - Sales and Trading, Summer Analyst, New York City - US, 2027
 lane: s-and-t
-status: open
+status: closed
 term: Summer 2027 (10 weeks, New York)
 class_years: "\"currently pursuing a Bachelor's degree (graduating in Fall 2027 or Spring 2028)\" · \"GPA of 3.3 or above\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 — applying regardless of the stated graduation window
@@ -194,3 +194,4 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - 2026-11-13 21:40 (hunter daily): anticipated close is TODAY. Workday wd5 returns 521 maintenance at 21:35 ET, platform-wide, so it can't be re-read tonight. Still outside the cap (46, class-year miss). Not applied.
 - 2026-11-14 13:10 ET (hunter daily): STILL TAKING APPLICATIONS past its anticipated close. Workday CXS HTTP 200, canApply True, 'Posted 8 Days Ago', body still reads 'Anticipated Posting Close Date: Nov 13, 2026'. Can come down any hour. Eligibility unchanged, verbatim: 'graduating in Fall 2027 or Spring 2028'. Score 46, outside the cap.
 - 2026-11-15 19:35 ET (hunter daily): Workday CXS still reads canApply: true, posted 9 days ago, "Anticipated Posting Close Date: Nov 13, 2026". Two days past its own date, it can come down any hour. Outside the cap (46). Revisit 11-17.
+- 2026-11-17 hunter-daily: CLOSED, not submitted. jobs.citi.com re-read 11-17: 'no longer open, but there are many other opportunities waiting for you at Citi'. Workday CXS returns 403. Anticipated close was 11-13.

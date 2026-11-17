@@ -25,7 +25,7 @@ lead_urls: ["https://www.builtinnyc.com/job/2027-business-strategy-operations-su
 crm_link: ""
 packet: drafted
 ats: "pass (2026-11-12)"
-reviewed: ""
+reviewed: "2026-11-17"
 resume_as_of: 2026-11-12
 sourced: 2026-11-05
 applied: ""
@@ -59,7 +59,7 @@ GPA 3.9.
 (the job's own page; its Apply button opens the application).
 
 **CV to attach: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - MASTER.pdf`** (cv_variant set by
-`cv_route.py`, check ok). **ATS: PASS 2026-11-12**, exit 0: text layer 4,565 chars, name, email, phone and LinkedIn all parse,
+`cv_route.py`, check ok). **ATS: PASS 2026-11-12, re-run 2026-11-17 against the live posting text (exit 0)**, exit 0: text layer 4,565 chars, name, email, phone and LinkedIn all parse,
 sections in order, prints "GPA: 3.9 / 4.0". Keyword coverage is low at 16.7% of the top 30 terms: the misses are "operations",
 "business processes", "data", "collaboration", "problem-solving" and NYL boilerplate. Nothing was added. The page shows the work
 but not the posting's nouns, and a person reading it will see the process work; the parser won't. A STRATEGY variant exists
@@ -86,15 +86,15 @@ but not the posting's nouns, and a person reading it will see the process work; 
 >
 > The rest of my experience points the same way. At WOW Brand I systematized guest sourcing and grew the verified pool of New York small-business owners from 61 to 1,100+. I also founded Auctus Systems & Ops, an AI consultancy, and have shipped 8 systems through it, among them a Stripe-billed portal. The closest I've come to a corporate stakeholder is as an executive assistant at Unity Brands Management, where I built two partnership decks for Fortune 100 and Fortune 500 companies. Both partnerships closed.
 >
-> Your pathway places interns on a team by business need, and its project list puts pilots next to process documentation. That is what I can't see from my own work: how a Fortune 100 company tests a change on one team before it spreads, and how the results get presented to the people who decide. I'd like to spend a summer inside that.
+> Your pathway places interns on a team by business need, and its project list puts pilots to improve operations and customer experience next to process documentation and data analysis. My own work stops before that point. I've never seen a Fortune 100 company test a change on one team, measure what it did for customers, and present the result to the people who decide whether it spreads. That is the summer I'm applying for.
 >
-> I'm available for all ten weeks of the program, from June 1 to August 5, 2027. I'd welcome the chance to talk about the WOW Brand sourcing rebuild. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.
+> I'm available for all ten weeks of the program, from June 1 to August 5, 2027. I'd welcome the chance to walk through how the WOW Brand sourcing system worked. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.
 >
 > Kenneth Lionel
 
 **Build:** `python os/career/cover-letters/build_pdf.py new-york-life-business-strategy-operations-2027`, then look at the preview.
 
-**PLAYBOOK §8 checklist:** 1. Firm name: "New York Life" only. PASS. 2. 240 words, under 320. PASS. 3. Hook in sentence 1 (70-100 invoices a day), identity in sentence 2. PASS. 4. Swap test: **weak.** P3 rests on the posting's own pathway description (team placement by business need, pilots next to process documentation). Another insurer's ops program could share it. No NYL-specific fact or contact is on file. 5. Numbers map to the MASTER page: 70-100, 61 to 1,100+, 8, 2 decks, Fortune 100/500, 3.9. Kenneth-stated, marked: "sophomore", "as a freshman" (AP ran Oct 2025 - Apr 2026, his freshman year as class of 2029), "available for all ten weeks". 6. Every other claim is on the MASTER page. PASS. 7. Slop: 0.0, clean, after cutting a date-comma tricolon. 8. Close: availability, thanks and contact. PASS. 9. PDF built 11-12 (`Lionel, Kenneth Cover Letter - New York Life.pdf`, 11.5pt, one page). Preview not eyeballed by hunter; look before attaching. 10. Nobody has read it outside hunter. The reviewer pass was NOT RUN.
+**PLAYBOOK §8 checklist:** 1. Firm name: "New York Life" only. PASS. 2. 240 words, under 320. PASS. 3. Hook in sentence 1 (70-100 invoices a day), identity in sentence 2. PASS. 4. Swap test: **weak.** P3 rests on the posting's own pathway description (team placement by business need, pilots next to process documentation). Another insurer's ops program could share it. No NYL-specific fact or contact is on file. 5. Numbers map to the MASTER page: 70-100, 61 to 1,100+, 8, 2 decks, Fortune 100/500, 3.9. Kenneth-stated, marked: "sophomore", "as a freshman" (AP ran Oct 2025 - Apr 2026, his freshman year as class of 2029), "available for all ten weeks". 6. Every other claim is on the MASTER page. PASS. 7. Slop: 0.0, clean, after cutting a date-comma tricolon. 8. Close: availability, thanks and contact. PASS. 9. PDF built 11-12 (`Lionel, Kenneth Cover Letter - New York Life.pdf`, 11.5pt, one page). Preview not eyeballed by hunter; look before attaching. 10. Reviewer pass RUN 2026-11-17 (fresh-context general-purpose; posting + profile + packet + ATS only). Every number it questioned was re-checked against the MASTER PDF text layer and prints there (pre-LOI 100+, both partnerships closed, 61 to 1,100+, 70-100, Unity Brands, Co-Vice President, GPA 3.9 / 4.0). Revised once: 'rebuild/rebuilt' cut to 'systematized' (the page says systematized), the process-answer placeholder removed, P3 re-anchored on the posting's operations-and-customer-experience pilots, the data and teamwork answers tightened. Swap test still weak: no NYL-specific fact or contact is on file.
 
 ### Short-answer bank
 | Question | Answer |
@@ -115,23 +115,23 @@ but not the posting's nouns, and a person reading it will see the process work; 
 > I've worked on operations at a small scale: invoices in a university finance office, a sourcing process at WOW Brand, systems for my own consultancy. I haven't seen how a Fortune 100 company does it. This pathway puts interns on a team by business need and lists pilots, process documentation and data analysis together, which is the full loop from finding a problem to proving the fix. I want to learn how that loop runs when the change has to work across departments, not just for one operator.
 
 **Tell us about a time you improved a process. (~70 words)**
-> At WOW Brand I rebuilt guest acquisition into a systematic sourcing process. The verified pool of New York small-business owners grew from 61 to 1,100+. **(Kenneth adds one sentence: what the process was before. It isn't on file.)**
+> At WOW Brand I systematized guest sourcing, turning it into a repeatable process for finding and verifying New York small-business owners. The verified pool grew from 61 to 1,100+.
 
 **Tell us about a time you used data to find an opportunity. (~70 words)**
-> At Acquisition Network I screened 300+ lower middle-market companies across industrials, automotive and transportation, working from CIMs and financials, and advanced 100+ to the pre-LOI stage against the mandate's criteria. Most of the work was deciding which companies not to advance.
+> At Acquisition Network I screened 300+ lower middle-market companies across industrials, automotive and transportation, working from CIMs and financials, and advanced 100+ to the pre-LOI stage against the mandate's criteria. Each one was read against the mandate's criteria before it moved forward.
 
 **Tell us about a presentation you built for stakeholders. (~50 words)**
 > As executive assistant at Unity Brands Management, I built two partnership decks for Fortune 100 and Fortune 500 companies. Both partnerships closed.
 
 **Teamwork. (~50 words)**
-> As Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I oversee pitches and general meetings and interview incoming analysts alongside the Presidents.
+> As Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I share the running of it with the Presidents. I oversee pitches and general meetings, and we interview incoming analysts together, so who joins the fund is a joint call rather than one officer's.
 
 ### What's missing (you supply)
 - **Applicant account** on New York Life's site (your click).
 - **Full-10-weeks availability** (the letter asserts it; confirm nothing in summer 2027 clashes).
 - **PowerPoint** answer, **how-heard**, **EEO**, location order if you want Jersey City first.
-- The WOW Brand "before" sentence in the process answer.
-- **Reviewer pass not run.** This packet is not queue-eligible until a fresh reviewer reads it.
+- Optional: one sentence in the process answer on how the WOW Brand sourcing actually worked, if you want it more concrete. The answer is complete without it.
+- Reviewer pass run 2026-11-17, one revision applied (checklist item 10).
 
 ## Log
 - 2026-11-05 hunter re-fire: reported by the sourcing subagent (first-party pages read by the subagent; hunter did not re-read them). The first-party page did not render eligibility, dates or pay. Rising sophomores and the $27/hour figure come from an aggregator snippet only. Strategy/ops, a weak fit. Unverified, do not promote.
@@ -149,3 +149,5 @@ but not the posting's nouns, and a person reading it will see the process work; 
 - 2026-11-12 — packet drafted: 5 bullets from MASTER, a 240-word letter (slop 0.0), an 11-row form table and 5 short
   answers. packet: drafted, ats: pass (2026-11-12), resume_as_of: 2026-11-12.
 - 2026-11-12 — reviewer: NOT RUN (budget; not queue-eligible until reviewed). reviewed left "".
+- 2026-11-17 hunter-daily: re-read careers.newyorklife.com 44683320 (HTTP 200): title unchanged, 'December 31st, 2026' still stated. 44 days. Queue slot 4.
+- 2026-11-17 hunter-daily: reviewer: first fresh-context pass. Its unsupported-claim flags were bundle artifacts (it saw only the ATS summary, not the page), and every number re-checked against the MASTER text layer prints. Real fixes, one round: 'rebuilt'/'rebuild' overstated 'Systematized' and was cut; placeholder removed from the process answer; P3 re-anchored on the posting's 'operations and customer experience' pilots; data and teamwork answers tightened. Still unaddressed: Tableau/reporting tool, PowerPoint (Kenneth's answer), anything NYL-specific.

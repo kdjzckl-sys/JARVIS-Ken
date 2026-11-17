@@ -110,6 +110,13 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-27 — reviewer: BLOCKING unsupported claim removed from A3 ("I've run outbound into real-estate brokerages" is on neither the CV nor content.py). A1 rewritten to open on Thrive Holdings, pitch an embed-with-Holdings evaluation project (the posting's own example) and drop the learner framing and generic lines; A3 now takes on the tension between its services-to-software thesis and Holdings' model directly. "The risk is real" filler cut.
 - 2026-10-28 - Re-verified first-party (hunter daily): 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027', 'Based in New York or San Francisco'. 44 days.
 - 2026-11-15 19:35 ET (hunter daily): re-read fellows.thrivecap.com (HTTP 200): "Application Deadline December 11, 2026". 26 days. Enters the queue at slot 5 (Standard Chartered closed). resume_as_of is 10-27, so it is checked against the 11-12 content.py by cv_route claims/prose this pass.
+- 2026-11-17 hunter-daily: re-read https://fellows.thrivecap.com/ (HTTP 200): 'Deadline ... December 11, 2026'. 24 days. Queue slot 2.
+- 2026-11-01 20:55 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. 40 days. Its packet was missing from apply-queue.md (manifest #5 had no inline section since 10-30); the 11-01 rebuild restores it verbatim.
+- 2026-11-04 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', interviews begin January 2027. 37 days.
+- 2026-11-05 08:30 hunter daily: Re-verified first-party: fellows.thrivecap.com "Deadline ... December 11, 2026". 36 days remaining.
+- 2026-11-06 - Re-verified first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027'. 35 days. Deferred above the cap behind five closes inside 10 days.
+- 2026-11-12 — overdue revisit (due 11-10) done (https://fellows.thrivecap.com/): HTTP 200, title 'Thrive Capital Summer Fellowship 2027', Apply button live, verbatim 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. Unchanged, 29 days. revisit 2026-11-10 -> 2026-11-19 (weekly re-verify until inside 14 days, then daily passes carry it).
+- 2026-11-17 hunter-daily: moved 5 dated log bullets out of ## Packet into ## Log; their day-counts were being carried into the queue (les-00007).
 
 ## Packet
 
@@ -170,8 +177,3 @@ Name · `lionelke@shu.edu` · 917-703-1115 · Seton Hall University · Mathemati
 3. **A3 is your thesis, not mine.** Rewrite it if you'd back something else. A generic idea is the fastest way to lose this application.
 4. **Check the actual form prompts** before pasting. The bank above is anticipated, not quoted.
 5. **"Summer in New York"** in A4 assumes you're available June–August 2027. Confirm that before you submit.
-- 2026-11-01 20:55 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. 40 days. Its packet was missing from apply-queue.md (manifest #5 had no inline section since 10-30); the 11-01 rebuild restores it verbatim.
-- 2026-11-04 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', interviews begin January 2027. 37 days.
-- 2026-11-05 08:30 hunter daily: Re-verified first-party: fellows.thrivecap.com "Deadline ... December 11, 2026". 36 days remaining.
-- 2026-11-06 - Re-verified first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027'. 35 days. Deferred above the cap behind five closes inside 10 days.
-- 2026-11-12 — overdue revisit (due 11-10) done (https://fellows.thrivecap.com/): HTTP 200, title 'Thrive Capital Summer Fellowship 2027', Apply button live, verbatim 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. Unchanged, 29 days. revisit 2026-11-10 -> 2026-11-19 (weekly re-verify until inside 14 days, then daily passes carry it).

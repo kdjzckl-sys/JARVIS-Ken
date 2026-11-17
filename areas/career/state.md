@@ -1,17 +1,60 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-14
-last_verified: 2026-11-14
-next_pass: 2026-11-15
+last_pass: 2026-11-17
+last_verified: 2026-11-17
+next_pass: 2026-11-18
 board_status: live
-roles_total: 318
+roles_total: 320
 queue_live: 5
-queue_method: "2026-11-14 daily: Dow Jones CLOSED unsubmitted (11-13). Evercore ISI S&T + ER and Standard Chartered close 11-15 (1d, re-read first-party), SIG 11259 11-16 ESTIMATED (2d), Traders at Berkeley 12-06 (22d) moved into slot 5. Outside the cap: Citi Markets S&T SA still canApply past its 11-13 anticipated close (46); Broadridge 11-27 (13d, 52)."
-sweep_status: "2026-11-14: 55 boards, 6331 postings, 0 net-new. Drift 7, all resolved, none a closure (Belvedere 502 transient, Robinhood host redirect, Future Founders transient + now dated, Citadel 403 bot wall, Berkeley/MIT/Valiant login walls). Old Mission unreachable."
+queue_method: "2026-11-17 daily: Evercore ISI S&T + ER (11-15) and SIG 11259 (est 11-16) CLOSED unsubmitted; Citi Markets S&T SA and HOF Capital closed. Queue refilled by close date: Berkeley 12-06 (19d), Thrive 12-11 (24d), RBC 2028 12-31 (44d), NYL 12-31 (44d), Fox 01-10 (54d). Outside the cap inside 14d: Broadridge 11-27 (10d, 52)."
+sweep_status: "2026-11-17: 55 boards, 6302 postings, 1 net-new (Brex SWE intern, KILLED: seat gate, SF). Drift 12: HOF 410 = closed; 5 Workday 429 rate limits; Citadel 403 bot wall; Future Founders transient; Robinhood host redirect; Berkeley/MIT/Valiant login walls. Old Mission unreachable."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-17 (hunter daily, ~17:00 ET)
+
+No marker was logged for the 11-15 queue rebuild (it wrote apply-queue.md at ~19:40 ET but left nothing in hunter/state.md) or for 11-16. This pass picks up from the 11-15 queue.
+
+**(0) Sweep (16:10).** 55 boards, 6,302 postings, **1 net-new**: Brex "Software Engineer, Intern  (Summer 2027)". Drift 12, read line by line:
+- **HOF Capital 410 is real.** The direct re-read returns HTTP 410 *"no longer available"*. The role is now closed.
+- 5 Workday 429s are rate limits, not closures: Blackstone BXPE, Broadridge, RBC 2027 Delaware, RBC 2028, State Street. Single CXS GETs went through for Broadridge and RBC 2028 (both `canApply: true`). `workday.py scan` was 429 on every tenant.
+- Citadel Securities 403 is the known bot wall.
+- Future Founders RemoteDisconnected is the known transient.
+- Robinhood MOVED is the known Greenhouse host redirect.
+- Berkeley, MIT and Valiant 401 are login walls. The Berkeley competition page itself re-read 200.
+
+The Old Mission board was unreachable again. CV routing: 0 MISSING.
+
+**(A) Deadlines, re-read first-party.**
+- **Evercore ISI 3260 (S&T, 90) + 3262 (ER, 85): CLOSED, not submitted.** Oleeo reads *"close November 15, 2026"* and *"closed to applications."*
+- **SIG 11259 Capital Markets (83): CLOSED, not submitted.** Its close was ESTIMATED at 11-16 from its siblings. 11259, 11148 and 11491 are all gone from careers.sig.com/api/jobs; the live Discovery reqs are Hong Kong April 2027 only.
+- **Citi Markets S&T SA (46): CLOSED.** jobs.citi.com reads *"no longer open"*.
+- **Broadridge (52, outside the cap):** `canApply: true`, *"Application Deadline: November 27th."* **10 days.**
+- **Berkeley 12-06 (19d), Thrive 12-11 (24d), RBC 2028 12-31 (44d), NYL 12-31 (44d), Fox 01-10 (54d):** all re-read first-party, all unchanged.
+
+Not re-read: DTCC x4 (12-04, Oracle Cloud), Rotman (12-04), MIT (12-06, login wall), Future Founders (12-06), NBCU (unverified).
+
+**Status sync.** Four roles moved open -> applied: Graham Capital (89), Gemini Prediction Markets Ops (81), Kalshi GTM-AI (78) and Gemini PM (75). Kenneth marked each draft `approved` + `submitted: yes` on 11-11, but the role files never moved, so `queue_query` kept counting submitted roles as open qualifiers. Applied total: 15.
+
+**(B) Sourced: 1.** Brex, "Software Engineer, Intern  (Summer 2027)", San Francisco hybrid (3 office days a week), June-Sept 2027, $55/hr, class year stated none. Scored 66 on fit, then **KILLED by the NY-only seat gate** (San Francisco, `drop_reason` recorded; `queue_query --check` caught hunter filing it as watch first). No own-portal web sourcing this pass: five packets sit pending review, and the last five queue items drained unsubmitted. More inventory moves nothing. Kills: 1 (Brex).
+
+**(C) Packets: 0 new, 1 revised.** New York Life (70) got its first fresh-context reviewer pass; it had been owed since 11-12.
+- The reviewer's unsupported-claim flags were artifacts of the bundle: it saw only the ATS summary, not the page. Every flagged number prints on the MASTER text layer.
+- Real fixes, one round: "rebuilt" was cut to "systematized", a placeholder was removed from the process answer, P3 was re-anchored on the posting's customer-experience pilots, and the teamwork and data answers were tightened.
+
+Gates:
+- `cv_route check`: 0 MISSING.
+- `claims`: 0.
+- `prose`: 2 (the same two BBVA files as 11-14, left for a human).
+
+**Under-delivered, named.** DTCC Financial Risk & Governance (44) and Model Risk Management (46) are `open`, eligible no (Spring 2028), close 12-04, with no packet. The class-year rule says route open *with* a packet, but drafts/README files them as "no packet by design (<70)". Not built this pass. They'd sit behind five higher-scoring dated items and couldn't enter the cap anyway.
+
+**Queue.** Berkeley 19d, Thrive 24d, RBC 2028 44d, NYL 44d, Fox 54d. All packets were extracted verbatim from the role files by script. Nothing on the board closes inside 14 days except Broadridge (10d, 52, outside the cap).
+
+**Throughput, measured.** Five queue items closed unsubmitted in five days (DJ, SC, EVR x2, SIG). All four drafts marked approved on 11-11 were submitted the same day. Review approval is the conversion step, and all five live queue items read `review: pending`.
+
 
 ## Pass 2026-11-14 (hunter daily, ~13:30 ET)
 

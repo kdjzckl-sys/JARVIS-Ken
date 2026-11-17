@@ -209,3 +209,4 @@ esume-2026-08ionel, kenneth cover letter - rbc.pdf` (one page, preview checked).
   left open and named rather than filled with an invented RBC fact. Letter 305 words, slop 0.0. Not re-reviewed.
   Submit-blocked until the S&T PDF is regenerated and the ATS gate re-runs on it.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-17 hunter-daily: re-read Workday CXS R-0000191757-1 (HTTP 200): canApply true. Close unchanged (2027-01-01, effectively 12-31 11:59 PM). 44 days. Queue slot 3.

@@ -2,7 +2,7 @@
 employer: HOF Capital
 role: Venture Capital Investment Intern Fall 2026
 lane: pe-vc
-status: open
+status: closed
 term: Fall 2026 (stated duration "3 to 12 months")
 class_years: "stated: none — the posting states no class year, graduation window or year of study"
 eligible: yes
@@ -333,3 +333,4 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-17 hunter-daily: CLOSED. The Workstream apply URL returns HTTP 410 with 'no longer available' on a direct re-read 11-17 (the sweep's 410 confirmed). The rolling posting was withdrawn; packet never submitted.

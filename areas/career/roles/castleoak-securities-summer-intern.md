@@ -28,7 +28,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-27
 applied: ""
-revisit: 2026-11-15
+revisit: ""   # cleared 2026-11-17: the revisit was actioned 11-15 (killed on its own kill condition)
 program: not-insight
 ---
 

@@ -26,6 +26,8 @@ reviewed: ""
 sourced: 2026-11-15
 applied: ""
 revisit: 2026-11-18
+seat: unverified
+seat_note: "status unverified: city not read first-party yet"
 ---
 
 # NBCUniversal - Advertising & Partnerships: Sales & Sales Support Internship (Summer 2027) - UNVERIFIED

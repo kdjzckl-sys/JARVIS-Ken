@@ -438,3 +438,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-17 17:39] kenny ran — areas\personal\kenny\podcast-brief.md (turns=8, cost=$0.7708)
 [2026-11-17 17:54] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-17-1755.md (turns=20, cost=$2.1957)
 - [2026-11-17 17:55] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-11-17 18:15] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-17-hunter-daily.md (turns=37, cost=$4.1161)

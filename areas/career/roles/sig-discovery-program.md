@@ -2,7 +2,7 @@
 employer: Susquehanna International Group (SIG)
 role: "Discovery Program: Capital Markets (On-site)"
 lane: s-and-t
-status: open
+status: closed
 term: Spring 2027 programme (duration not stated on the Capital Markets page); on-ramp to Summer 2028 internships
 class_years: "\"This opportunity is open to students who are planning to graduate in the winter of 2028 or the spring of 2029.\""
 eligible: yes
@@ -237,3 +237,4 @@ Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Exec
 - 2026-11-13 21:40 (hunter daily): careers.sig.com/api/jobs HTTP 200. 11259 is still live, update_date 2026-10-06, and still has no close sentence. Siblings 11148 (update 2026-10-27) and 11491 still read verbatim "Applications will close November 16, 2026". The close stays 2026-11-16 ESTIMATED. **3 days.** Not applied.
 - 2026-11-14 13:10 ET (hunter daily): re-read via careers.sig.com/api/jobs (HTTP 200): 11259 still states no close; siblings 11148 and 11491 still 'Applications will close November 16, 2026'. ESTIMATED close 11-16 stands. 2 days.
 - 2026-11-15 19:35 ET (hunter daily): careers.sig.com/api/jobs?keywords=<req> (HTTP 200). 11259 "Discovery Program: Capital Markets (On-site)" applyable true, update_date 2026-10-06, still states no close. Siblings 11148 (update 2026-10-27) and 11491 still read "Applications will close November 16, 2026". The ESTIMATED close 11-16 stands. 1 day. Not applied.
+- 2026-11-17 hunter-daily: CLOSED, not submitted (close was ESTIMATED 11-16 from siblings 11148 + 11491). 11-17: 11259, 11148 and 11491 are all absent from careers.sig.com/api/jobs?query=Discovery Program; the live list now holds only November 2027 internships and the Hong Kong April 2027 Discovery reqs.

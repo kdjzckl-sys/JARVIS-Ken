@@ -2,7 +2,7 @@
 employer: Kalshi
 role: "GTM - AI"
 lane: ai
-status: open
+status: applied
 term: "Full-time (ATS employment type FullTime); start not stated"
 class_years: "stated: none (no degree or years stated; 'WHO YOU ARE: Deeply obsessed with AI · Relentless')"
 eligible: "yes"
@@ -25,7 +25,7 @@ cv_variant: "AI FOUNDER"
 ats: "pass (2026-10-20)"
 reviewed: 2026-10-20
 sourced: 2026-10-20
-applied: ""
+applied: "2026-11-11"
 revisit: ""
 program: not-insight
 pay: "unstated (no comp in the posting or the Ashby compensation field)"
@@ -112,3 +112,4 @@ does not choose this for you.
   location Remote, workplaceType Remote, FullTime, published 2026-07-21). Score 78, packet drafted.
 - 2026-10-20 — reviewer: BLOCKED, fixed. "built 1,100+ packets" -> "built the packaging process behind"; restored "at equal false-alarm cost" on the 18.5-point figure; "two AI companies" and "my own companies" cut to Auctus only; Alt. Ego GTM bullet (no result to show) swapped for the order-book simulator, which answers the posting's liquidity ask. Paid social and an existing AI-Twitter following stay unaddressed: nothing on file supports either.
 - 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/kalshi (curl, HTTP 200) still lists 'GTM - AI' (id d1c3d4eb...), isListed true, Remote, publishedAt 2026-07-21. No close date in the description; closes stays blank. Packet now names the CV PDF (AI FOUNDER) so the board can attach it.
+- 2026-11-17 hunter-daily: status open -> applied. areas/career/drafts/kalshi-gtm-ai.md carries Kenneth's own marks 'review: approved' and 'submitted: yes / submitted_on: 2026-11-11'; the role file was never moved, so queue_query kept counting it as an open undated qualifier.

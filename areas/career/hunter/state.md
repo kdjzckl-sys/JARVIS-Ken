@@ -315,3 +315,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-14 13:35 | sourced 0 / packets 0 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 0 -->
   [daily] Dow Jones CLOSED unsubmitted (stated 11-13, req gone from Workday list). Re-read first-party: Evercore ISI S&T + ER 1d / SC 1d (site back) / SIG 2d est. Berkeley (76, 12-06) into slot 5 by close date. Citi still canApply past 11-13 (46); Broadridge 11-27 confirmed (52); Future Founders now dated 12-06 ED / 01-10 RD (watch 63). Sweep 0 net-new, drift 7 resolved; web pass 0 net-new (Eulerity seen, not boarded). No open >=70 role without a packet. Reviewer still owed on Ramp/Robinhood/NYL. 41 packets live, 4 submitted. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-14-hunter-daily.md
+
+- 2026-11-17 17:05 | sourced 1 / packets 0 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 0 -->
+  [daily] Queue drained, refilled: Evercore ISI S&T (90) + ER (85) CLOSED 11-15 and SIG 11259 (83) CLOSED est 11-16, all unsubmitted; Citi Markets + HOF (410) closed. New queue Berkeley 19d / Thrive 24d / RBC 2028 44d / NYL 44d / Fox 54d, all re-read first-party. Broadridge 10d outside cap. 4 roles synced open->applied (Kenneth submitted 11-11: Graham, Gemini x2, Kalshi). Sourced Brex SWE intern, KILLED (seat gate, SF). NYL reviewer run (first), revised once. 0 new packets. Owed: DTCC FRG/MRM class-year packets. 11-15 rebuild left no marker. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-17-hunter-daily.md

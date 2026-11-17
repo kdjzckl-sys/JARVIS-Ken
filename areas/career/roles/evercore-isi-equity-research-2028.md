@@ -2,7 +2,7 @@
 employer: "Evercore Group L.L.C. (Evercore ISI)"
 role: "2028 Equities: Equity Research Summer Intern Program - New York"
 lane: s-and-t
-status: open
+status: closed
 class_years: "Verbatim: \"Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029\""
 eligible: yes
 seat: nyc
@@ -88,3 +88,4 @@ Evercore allows **two applications per student**. A submitted one counts even if
 - 2026-11-13 21:40 (hunter daily): re-read first-party on evercore.tal.net opp 3262, HTTP 200, verbatim "Applications open September 9, 2026, and close November 15, 2026". **2 days.** Not applied.
 - 2026-11-14 13:10 ET (hunter daily): re-read first-party on Oleeo (opp 3262, HTTP 200): 'Applications open September 9, 2026, and close November 15, 2026'. 1 day.
 - 2026-11-15 19:35 ET (hunter daily): re-read Oleeo 3262 (HTTP 200): still "close November 15, 2026". The time of day is not stated, and the page was still live at 19:33 ET. 0 days. Not submitted.
+- 2026-11-17 hunter-daily: CLOSED, not submitted. Oleeo re-read 11-17 (HTTP 200): 'close November 15, 2026' and 'closed to applications.' Draft review was still pending and submitted empty; no record of a submission anywhere.
