@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-17T16:17:30.691Z",
+ "updated": "2026-11-17T16:23:04.639Z",
  "applied": {
   "renaissance-real-estate-of-hoboken-inc:8a2acfef": {
    "at": "2026-11-16T22:20:04.251Z",
@@ -343,6 +343,13 @@
    "id": "sydor-optics-inc",
    "noteDate": "2026-11-17",
    "text": "Going out of town, email draft him matthew@sydor.com",
+   "did": []
+  },
+  "hanover-bancorp-inc-hanover-bank:a6ef4ee8": {
+   "at": "2026-11-17T16:23:04.639Z",
+   "id": "hanover-bancorp-inc-hanover-bank",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail, can use an agent for voice automation",
    "did": []
   }
  },
