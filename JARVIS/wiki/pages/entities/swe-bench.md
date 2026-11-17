@@ -3,7 +3,7 @@ title: SWE-Bench
 type: entity
 created: 2026-08-28
 last_updated: 2026-11-11
-sources: [2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents, 2026-11-06-openjiuwen-beyond-static-harnesses-for-long-horizon-coding-a, 2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-08-28-swe-prime-fewer-trajectories-better-performance, 2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng]
+sources: [2026-11-16-programmable-distributions-of-semantics-preserving-variants, 2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents, 2026-11-06-openjiuwen-beyond-static-harnesses-for-long-horizon-coding-a, 2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-08-28-swe-prime-fewer-trajectories-better-performance, 2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng]
 tags: [benchmark, coding-agents, software-engineering, evaluation]
 status: stub
 ---
@@ -20,6 +20,7 @@ SWE-Bench is the primary evaluation surface for repository-level code generation
 
 ## Sources
 
+- (2026-11-16-programmable-distributions-of-semantics-preserving-variants) — Programmable Distributions of Semantics-Preserving Variants (arXiv:2608.18389v2): 16 model-scaffold configurations (mini-SWE agent + OpenCode x 4 frontier models) evaluated under semantics-preserving repository rewrites; resolve rates drop up to 6.7pp; "no ranking of models by robustness holds across scaffolds" — jagged robustness frontier; robustness is scaffold-dependent. D147 in [[agentic-evaluation]]. Abstract only.
 - (2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents) — TACT (arXiv:2605.05980v3): test-time activation steering reduces agent drift; SWE-bench Verified used as evaluation surface alongside Terminal-Bench 2.0 and CLAW-Eval; TACT improves resolve rate on SWE-bench Verified without retraining. D132 in [[agentic-evaluation]]. Abstract only.
 - (2026-11-06-openjiuwen-beyond-static-harnesses-for-long-horizon-coding-a) — openJiuwen (arXiv:2608.27969v2): open-source coding agent harness; achieves 82.6% on SWE-bench Verified (+3.4pp over prior leaderboard leader); Rail-based composability + Runtime Adaptivity design; abstract only
 - (2026-08-28-swe-prime-fewer-trajectories-better-performance) — SWE-Prime trains on SWE-Bench trajectories; 10% quality-filtered subset outperforms full resolved dataset by up to 12.2% (Pro) / 24.2% (Verified); abstract only
@@ -28,6 +29,7 @@ SWE-Bench is the primary evaluation surface for repository-level code generation
 
 ## Connections
 
+- [[spt-code-robustness]] — jagged robustness frontier (arXiv:2608.18389v2, D147): resolve rates drop up to 6.7pp under SPT rewrites; robustness is scaffold-dependent, not model-intrinsic
 - [[agent-drift]] — TACT (D132) corrects overthinking/overacting drift on SWE-bench Verified via activation steering
 - [[openjiuwen]] — SOTA result: 82.6% on SWE-bench Verified (+3.4pp); arXiv:2608.27969v2; D127 in [[agentic-evaluation]]
 - [[repository-level-code-generation]] — SWE-Bench is the standard evaluation surface for this concept; paper #106 in JARVIS multi-agent cluster

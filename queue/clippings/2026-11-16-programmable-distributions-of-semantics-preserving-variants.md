@@ -2,7 +2,7 @@
 source_id: 2026-11-16-programmable-distributions-of-semantics-preserving-variants
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-16-programmable-distributions-of-semantics-preserving-variants.md
 queued: 2026-11-16 19:37:57
-status: pending
+status: ingested
 ---
 
 # Brief: Semantics-Preserving Variants Reveal Jagged Robustness Frontier in Code Agents
