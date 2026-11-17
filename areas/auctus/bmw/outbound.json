@@ -1,13 +1,13 @@
 {
-  "updated": "2026-11-17T01:00:02.204Z",
+  "updated": "2026-11-17T14:51:50.209Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1608
+    "leads_in_window": 1607
   },
-  "verified": 544,
+  "verified": 543,
   "blocked": 1064,
   "handed_to_lambo": 0,
   "routed": {
@@ -67,7 +67,7 @@
       ]
     },
     "apex": {
-      "count": 290,
+      "count": 289,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -15920,23 +15920,6 @@
       "verified": true,
       "channels": [
         "cruise"
-      ],
-      "followup": false,
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "cb-title-group-llc",
-      "checks": {
-        "icp": "pass",
-        "email": "fail",
-        "phone": "pass",
-        "social": "pass",
-        "compliance": "pass"
-      },
-      "referral": false,
-      "verified": true,
-      "channels": [
-        "apex"
       ],
       "followup": false,
       "blocked_reason": null

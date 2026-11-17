@@ -54,13 +54,18 @@ Filters, and why (each one is counted in the funnel):
     employees. "Exempt" means no employees (a one-person shop), so it is dropped.
     "Self-insured" is only open to large employers, so it is dropped as corporate.
   - Joint ventures are dropped: a JV license is a project vehicle, not a firm.
-  - Government, schools, tribal enterprises, utilities, national builders,
-    national trade-service franchises and big-box/telecom installers are dropped
-    by name: their operations are set by a headquarters or a public budget.
+  - Government, schools, tribal enterprises, nonprofits/volunteer groups,
+    utilities, national builders, national trade-service franchises and
+    big-box/telecom installers are dropped by name: their operations are set by
+    a headquarters, a board or a public budget.
   - A phone listed on 3 or more licenses is dropped: it belongs to a permit
-    expediter, a license service or a parent office, not to the firm.
-  - More than 10 current principals on one license reads as a corporate (CA
-    corporations list every officer), so it is dropped.
+    expediter, a license service or a parent office, not to the firm. A
+    distinctive business name that also holds a live license mailed from another
+    state is a multi-state operator, so it is dropped too.
+  - Corporate size proxies, since the file has no headcount: more than 10 current
+    people on one license (CA corporations list every officer), 4+ current RMEs
+    (salaried trade qualifiers), or 15+ people ever on the license (decades of
+    officer churn, the shape of Archkey, Penhall and Southland Industries).
   - RMEs (Responsible Managing Employees) are qualifying employees, not owners, so
     they are never the DM. A person who is a current RMO or LLC member on 3+
     licenses is a hired qualifier, so he is never the DM either.
@@ -117,9 +122,20 @@ NATIONAL = re.compile(
     r"california closets|closets by design|floor coverings international|empire today|abm industries|cintas|"
     r"aramark|sodexo|cbre|jll|cushman|1-800|puroclean|rainbow restoration|dryer vent wizard|precision garage door|"
     r"overhead door corp|ars rescue rooter|horizon services|frontdoor|safelite)\b", re.I)
+# phone10 accepts any NANP number. Canada, the non-US Caribbean and non-geographic/premium codes are not a
+# dialable US line (Katalan Builders Co of Calabasas lists an 819 Quebec number), so they are treated as no phone.
+NON_US_NPA = set("""204 226 236 249 250 257 263 289 306 343 354 365 367 368 382 387 403 416 418 428 431 437 438
+450 460 468 474 506 514 519 548 579 581 584 587 604 613 639 647 672 683 705 709 742 753 778 780 782 807 819 825
+867 873 879 902 905 942 242 246 264 268 284 345 441 473 649 658 664 721 758 767 784 809 829 849 868 869 876
+456 500 521 522 523 524 525 526 527 528 529 532 533 535 538 542 543 544 545 546 547 549 566 569 577 588 600
+700 710 900""".split())
 SHARED_PHONE = 3     # a number on >= 3 licenses is an expediter / license service / parent office
 MAX_PRINCIPALS = 10  # more current people (officers, qualifiers, RMEs) than this on one license = a corporate
 MAX_RMES = 4         # this many salaried trade qualifiers (RMEs) = a large multi-trade employer
+MAX_EVER = 15        # this many people ever on one license (current + departed) = a corporate's officer churn
+# Nonprofits, associations and volunteer groups hold contractor licenses too; none is an ops-consulting buyer.
+NONPROFIT = re.compile(r"\b(volunteers?|foundation|association|church|ministr(y|ies)|non-?profit|habitat for "
+                       r"humanity|society|council|chamber of commerce|community development|ymca|boy scouts)\b", re.I)
 HIRED_QUALIFIER = 3  # an RMO/LLC member current on this many licenses is a qualifier for hire
 
 # Personnel titles. Rank 0-1 is the person to call; 2-3 only when nobody ranked higher is on file.
@@ -316,6 +332,20 @@ def _person_name(raw: str) -> tuple[str, str]:
     return "", s.strip()  # no first name on file: not a named person
 
 
+TRADE_WORDS = set("""construction constructors builders building general contractor contractors contracting
+engineering engineers electric electrical plumbing roofing painting landscape landscaping concrete remodeling
+design designs mechanical systems solutions services service enterprises enterprise industries company
+heating cooling energy solar pools paving flooring cabinets windows doors glass fence fencing tile masonry
+drywall framing steel iron welding demolition grading excavation trucking restoration interiors homes
+development developers improvement improvements maintenance installation installations repair repairs
+california socal norcal""".split())
+
+
+def _distinctive(key: str) -> bool:
+    """A normalized name with at least one word that is neither generic nor a trade word ("archkey")."""
+    return any(len(w) >= 5 and w not in common.GENERIC and w not in TRADE_WORDS for w in key.split())
+
+
 def _tidy(name: str) -> str:
     """str.title() artifacts on the all-caps register: "Ginno'S" -> "Ginno's", "Dba" -> "DBA"."""
     return re.sub(r"\bDba\b", "DBA", re.sub(r"(\w)'S\b", r"\1's", name))
@@ -382,6 +412,7 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
     known = known_names()
     fn: Counter = Counter()
     phones: Counter = Counter()
+    bnames: dict[str, set[str]] = {}
     cand: dict[int, dict] = {}
     keep = ("LicenseNo", "BusinessName", "BUS-NAME-2", "FullBusinessName", "City", "State", "County",
             "BusinessType", "IssueDate", "Classifications(s)", "WorkersCompCoverageType", "WCInsuranceCompany")
@@ -396,20 +427,21 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
         ph = phone10(g("BusinessPhone"))
         if ph:
             phones[ph] += 1  # counted over every license, before filters, to catch shared numbers
-        if g("State") not in states:
-            continue
         exp = _date(g("ExpirationDate"))
         if g("PrimaryStatus") != "CLEAR" or (exp and exp < t0):
+            continue
+        bnames.setdefault(norm_key(g("BusinessName")), set()).add(g("State"))  # live licenses, every state
+        if g("State") not in states:
             continue
         fn["active"] += 1
         if g("BusinessType") not in ENTITY_TYPES or g("WorkersCompCoverageType") not in WC_EMPLOYER:
             continue
         fn["employer"] += 1
         names = " ".join((g("BusinessName"), g("BUS-NAME-2"), g("FullBusinessName")))
-        if GOV.search(names) or NATIONAL.search(names):
+        if GOV.search(names) or NATIONAL.search(names) or NONPROFIT.search(names):
             continue
         fn["independent"] += 1
-        if not ph or is_toll_free(ph):
+        if not ph or is_toll_free(ph) or ph[:3] in NON_US_NPA:
             continue
         fn["phone"] += 1
         if norm_key(g("BusinessName")) in known or (g("BUS-NAME-2") and norm_key(g("BUS-NAME-2")) in known):
@@ -421,6 +453,14 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
     for lic in [lic for lic, d in cand.items() if phones[d["_phone"]] >= SHARED_PHONE]:
         cand.pop(lic)
     fn["unshared"] = len(cand)
+    # A distinctive business name that also holds a live license mailed from ANOTHER state is a multi-state
+    # operator (Archkey Solutions: St. Louis #241506 + San Jose #296728, an acquired family firm). Same-name
+    # pairs inside CA are left alone: on 2026-11-17 they were mostly unrelated surname shops ("Ulloa
+    # Construction" x4) or a sole owner who incorporated (same phone), not branches.
+    for lic in [lic for lic, d in cand.items()
+                if len(bnames.get(norm_key(d["BusinessName"]), ())) >= 2 and _distinctive(norm_key(d["BusinessName"]))]:
+        cand.pop(lic)
+    fn["single"] = len(cand)
 
     # ---- Personnel: one pass. People on candidate licenses, plus every person's count of current qualifier seats.
     ppl: dict[int, list[dict]] = {}
@@ -466,8 +506,13 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
         # Size proxy (the file has no headcount): a CA corporation lists every officer, and each RME is a
         # salaried qualifier for one trade. Southland Industries (#114040, ~16 current people, 8 RMEs) is the
         # shape this drops; a 5-200 person shop carries one or two of each.
+        # Officer churn is the other tell: Archkey Solutions (#241506, 21 people on file) and Penhall Company
+        # (#568673, 16) carry only 3-4 current officers, like a small shop, but a professionally managed
+        # corporate rotates officers and qualifiers through the license for decades.
         n_rme = sum(1 for p in people if "Responsible Managing Employee" in p["cur"])
-        if sum(1 for p in people if not p["entity"]) > MAX_PRINCIPALS or n_rme >= MAX_RMES:
+        n_ever = sum(1 for p in ppl.get(lic, []) if not p["entity"])
+        if (sum(1 for p in people if not p["entity"]) > MAX_PRINCIPALS or n_rme >= MAX_RMES
+                or n_ever >= MAX_EVER):
             stats["corporate"] += 1
             continue
         rank = lambda p: _rank(p, seats)  # noqa: E731
@@ -586,12 +631,15 @@ def run(states: set[str], limit: int = 60, days: int = 365, attempts: int = 3,
          f"{', '.join(sorted(states))}",
          f"{fn['employer']:,} with employees (workers' comp or a leasing firm; Exempt one-person shops, "
          f"self-insured corporates and joint ventures dropped)",
-         f"{fn['independent']:,} after dropping government, tribal, utility, national-builder and franchise names; "
+         f"{fn['independent']:,} after dropping government, tribal, utility, nonprofit, national-builder and "
+         f"franchise names; "
          f"{fn['phone']:,} with a dialable non-toll-free phone",
          f"{fn['new']:,} not already in the pipeline; {fn['unshared']:,} after dropping phones shared by "
-         f"{SHARED_PHONE}+ licenses (expediters, license services, parent offices)",
+         f"{SHARED_PHONE}+ licenses (expediters, license services, parent offices); {fn['single']:,} after dropping "
+         f"names also licensed from another state (multi-state operators)",
          f"{stats['no_dm_cut']:,} skipped because their personnel is past the server's cut; {stats['corporate']:,} "
-         f"dropped as corporate (over {MAX_PRINCIPALS} current people or {MAX_RMES}+ RMEs on the license); "
+         f"dropped as corporate (over {MAX_PRINCIPALS} current people, {MAX_RMES}+ RMEs or {MAX_EVER}+ people "
+         f"ever on the license); "
          f"{stats['no_dm']:,} with no owner-level principal on file",
          f"{stats['no_signal']:,} established firms with no dated change in the last {days} days (not shipped)",
          f"{stats['shipped']:,} shipped with a named principal and a dated signal: {stats['sig_new_license']:,} new "

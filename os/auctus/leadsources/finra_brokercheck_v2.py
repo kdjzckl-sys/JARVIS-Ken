@@ -31,8 +31,8 @@ that month. The PDF is a snapshot FINRA regenerates on its own schedule (footers
 (c)2025 or (c)2026). The live JSON decides who holds a seat today; the PDF only dates people.
 
 Why the filters exist (each one is commented where it runs):
-  - state= matches REGISTRATION state, not HQ. A CA query returns 816 firms, about 290 of
-    them headquartered in CA, so rows are kept only when the main office is in `states`.
+  - state= matches REGISTRATION state, not HQ. A CA query returned 814 firms on 2026-11-17,
+    282 of them headquartered in CA, so rows are kept only when the main office is in `states`.
   - More than 5 branches is a national or independent-contractor network, not a boutique.
   - Captive and wholesale broker-dealers (a sponsor's or issuer's selling arm, fund
     distributors, clearing firms, ATSs, funding portals, bank programs, trading desks)
@@ -47,9 +47,10 @@ Why the filters exist (each one is commented where it runs):
 v2 next to finra_brokercheck.py (the first cut, which stopped mid-scan on 2026-11-16 and never
 staged): the free approval-date signal ranks the scan, live downloads have a per-run budget
 (the cache makes the next run pick up where this one stopped), the public-parent and
-suspension answers are read from the report, and the owner-run test takes a 10%+ individual
-so a five-partner boutique isn't dropped. The two modules share one download cache (same
-URLs, same bytes), so neither downloads a firm twice.
+suspension answers are read from the report, the owner-run test takes a 10%+ individual
+so a five-partner boutique isn't dropped, and contract officers (one CEO/CCO was registered
+at 6 BDs) are recognized, so the owner is named instead. The two modules share one download
+cache (same URLs, same bytes), so neither downloads a firm twice.
 """
 from __future__ import annotations
 
@@ -125,7 +126,7 @@ RANK = [(re.compile(r"CHIEF EXECUTIVE|\bCO-?CEO\b|\bCEO\b"), 0), (re.compile(r"\
 TOP_SEAT = re.compile(r"CHIEF EXECUTIVE|\bCEO\b|\bPRESIDENT\b|CHIEF OPERAT(ING|IONS)|\bCOO\b")
 OPS_SEAT = re.compile(r"CHIEF OPERAT(ING|IONS)|\bCOO\b")
 ACRONYM = {"CEO", "COO", "CFO", "CCO", "CTO", "CIO", "AMLCO", "AML", "FINOP", "PFO", "POO", "GSP", "LLC", "M&A",
-           "II", "III", "IV", "SROP", "CROP", "ROP", "OSJ", "BD", "IA", "US", "LP"}
+           "II", "III", "IV", "SROP", "CROP", "ROP", "OSJ", "BD", "IA", "US", "LP", "EVP", "SVP"}
 ENTITY_WORD = re.compile(r"\b(LLC|L\.?L\.?C|INC|CORP|CORPORATION|COMPANY|TRUST|HOLDINGS?|L\.?P\.?|LTD|GROUP|PARTNERS|"
                          r"CAPITAL|FUND|FOUNDATION|ESTATE|PTE|PLC|GMBH|AG|SA)\b", re.I)
 
@@ -222,19 +223,20 @@ def _detail(crd: str) -> dict | None:
         return None
 
 
-def _roster(crd: str) -> tuple[int | None, dict[str, int]]:
-    """Registered people at the firm: (BrokerCheck's count, {person CRD: broker-dealers they are registered
-    with right now}). The count is the headcount floor; 2+ BDs marks a contract officer. One request."""
+def _roster(crd: str) -> tuple[int | None, dict[str, set[str]]]:
+    """Registered people at the firm: (BrokerCheck's count, {person CRD: CRDs of the broker-dealers they are
+    registered with right now}). The count is the headcount floor; the CRDs expose contract officers.
+    One request (the first 100 people; a Small firm rarely has more)."""
     d = _json(f"{API}/individual?firm={crd}&nrows=100&start=0&wt=json", f"people-{crd}.json", 24 * 7)
     try:
         total = int(d["hits"]["total"])
     except Exception:
         return None, {}
-    bds: dict[str, int] = {}
+    bds: dict[str, set[str]] = {}
     for h in d["hits"].get("hits") or []:
         s = h.get("_source") or {}
         emp = s.get("ind_current_employments") or []
-        bds[str(s.get("ind_source_id") or "")] = len({e.get("firm_id") for e in emp if (e.get("ia_only") or "N") == "N"})
+        bds[str(s.get("ind_source_id") or "")] = {str(e.get("firm_id")) for e in emp if (e.get("ia_only") or "N") == "N"}
     return total, bds
 
 
@@ -280,7 +282,7 @@ def _blocks(sec: list[str]) -> list[dict]:
         head = [s for s in b["lines"] if s.strip()][:3]  # a page break can put blank lines before the CRD
         crd = next((m.group(1) for s in head for m in [re.match(r"^\s*(\d{4,8})\s*$", s)] if m), "")
         k, p, m, yn = KIND.search(t), PCT.search(t), MONTH.search(t), YESNO.findall(t)
-        out.append({"name": b["name"], "crd": crd, "kind": k.group(1) if k else "",
+        out.append({"name": b["name"], "crd": crd, "kind": k.group(1) if k else "", "text": re.sub(r"\s+", " ", t),
                     "pct": p.group(1) if p else "", "level": PCT_LEVEL.get(p.group(1), 0) if p else 0,
                     "since": dt.date(int(m.group(2)), int(m.group(1)), 1) if m else None,
                     # Control is the first answer and public-company the LAST: a page break repeats the
@@ -378,15 +380,26 @@ def _name(legal: str) -> str:
 
 
 def _match(owner: dict, blocks: list[dict]) -> list[dict]:
-    """PDF blocks that are this live Schedule A person: by CRD, else by normalized legal name."""
+    """PDF blocks that are this live Schedule A person: by CRD, else the exact normalized legal name, else a
+    prefix of it ("KING, PAUL" must not take "KING, PAUL J" when Paul King has a block of his own)."""
     crd = (owner.get("crdNumber") or "").strip()
     if crd:
         hit = [b for b in blocks if b["crd"] == crd]
         if hit:
             return hit
     nk = norm_key(owner.get("legalName", ""))
-    return [b for b in blocks if len(nk) >= 6 and norm_key(b["name"]) and
-            (norm_key(b["name"]) == nk or norm_key(b["name"]).startswith(nk) or nk.startswith(norm_key(b["name"])))]
+    if len(nk) < 6:
+        return []
+    exact = [b for b in blocks if norm_key(b["name"]) == nk]
+    return exact or [b for b in blocks if norm_key(b["name"]) and
+                     (norm_key(b["name"]).startswith(nk) or nk.startswith(norm_key(b["name"])))]
+
+
+def _seat_block(position: str, blocks: list[dict]) -> dict | None:
+    """One person can hold two Schedule A rows (MEMBER & DIRECTOR, then PRESIDENT): date the row whose
+    block carries this position, not whichever block came first."""
+    key = re.sub(r"\s+", " ", position or "").strip().upper()[:24]
+    return next((b for b in blocks if key and key in b["text"].upper()), blocks[0] if blocks else None)
 
 
 def _is_individual(owner: dict, blks: list[dict]) -> bool:
@@ -525,7 +538,8 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
                 or (types and trading * 2 >= len(types) and not client)):
             continue
         # An affiliated firm (often the owner's RIA) already worked = same owner, usually the same line.
-        if _affiliate_crds(lines) & known_crd:
+        aff = _affiliate_crds(lines)
+        if aff & known_crd:
             continue
         f["independent"] += 1
 
@@ -555,8 +569,9 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
             seat = _seat(pos)
             if level >= 3:
                 seat = min(seat, 4)
+            blk = _seat_block(pos, mine_d)
             p = {"name": _name(o.get("legalName", "")), "pos": pos, "seat": seat, "level": level, "pct": pct,
-                 "since": mine_d[0]["since"] if mine_d else None, "crd": (o.get("crdNumber") or "").strip(),
+                 "since": blk["since"] if blk else None, "crd": (o.get("crdNumber") or "").strip(),
                  "shared": False}
             people.append(p)
             if not mine_d:
@@ -593,12 +608,14 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
             continue
 
         # Registered people (one request): the headcount floor AND who else each person works for.
-        # Someone registered at 2+ broker-dealers who owns < 25% here is a contract officer (an outsourced
-        # CEO/CCO or FINOP sitting on many firms; seen 2026-11-17: one CEO/CCO on 6 BDs). Their line and
-        # attention belong to many firms, so they rank below the owners, and their arrival is no signal.
+        # Someone also registered at a broker-dealer that is NOT this firm's affiliate, and who owns < 25%
+        # here, is a contract officer (an outsourced CEO/CCO or FINOP; seen 2026-11-17: one CEO/CCO on 7
+        # BDs, one principal on 5). Their line and attention belong to many firms, so they rank below the
+        # owners and their arrival is no signal. A COO dual-hatted at the firm's own sister BD is not one.
         n_reps, bds = _roster(crd)
         for p in people:
-            p["shared"] = bool(p["crd"]) and bds.get(p["crd"], 1) >= 2 and p["level"] < 3
+            p["elsewhere"] = len(bds.get(p["crd"], set()) - {crd} - aff) if p["crd"] else 0
+            p["shared"] = p["elsewhere"] >= 1 and p["level"] < 3
             if p["shared"]:
                 p["seat"] = max(p["seat"], 7)
         sigs = [z for z in sigs if not (z[4] and z[4]["shared"])]
@@ -643,12 +660,22 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         fit = 5 if ma else 4 if pp or (retail and (n_reps or 0) >= 5) else 3
         yr = re.search(r"((?:19|20)\d{2}) FINRA\. All rights reserved", text)
         report_year = yr.group(1) if yr else ""
-        others = ", ".join(f"{p['name']} ({_nice_title(p['pos'])})" for p in people
-                           if p is not dm and p["seat"] < 7)[:240]
-        contract = ", ".join(f"{p['name']} ({_nice_title(p['pos'])}, registered at {bds.get(p['crd'])} BDs)"
+        named: dict[str, list[str]] = {}  # one entry per person, all their seats (a person can hold two rows)
+        for p in people:
+            if p["seat"] < 7 and p["name"] != dm["name"]:
+                named.setdefault(p["name"], []).append(_nice_title(p["pos"]))
+        others = ", ".join(f"{n} ({'; '.join(v)})" for n, v in named.items())[:240]
+        contract = ", ".join(f"{p['name']} ({_nice_title(p['pos'])}, also registered at {p['elsewhere']} "
+                             f"unaffiliated BD{'s' if p['elsewhere'] > 1 else ''})"
                              for p in people if p["shared"] and p is not dm and _seat(p["pos"]) <= 4)[:200]
         late = [p for p in unreported if p["seat"] <= 3 and p is not dm]
-        types_short = "; ".join(re.sub(r"\s+", " ", t)[:110] for t in types)[:360]
+        shown, budget = [], 330  # whole types only, then a count of the rest
+        for t in (re.sub(r"\s+", " ", t)[:140] for t in types):
+            if budget - len(t) < 0 and shown:
+                break
+            shown.append(t)
+            budget -= len(t) + 2
+        types_short = "; ".join(shown) + (f" (+{len(types) - len(shown)} more)" if len(types) > len(shown) else "")
         score, sdate, _, ssrc, _ = sigs[0] if sigs else (1, None, "", SUMMARY.format(crd=crd), None)
         out.append({
             "company": _firm(c["name"]), "industry": industry, "hq_city": c["city"], "hq_state": hq,

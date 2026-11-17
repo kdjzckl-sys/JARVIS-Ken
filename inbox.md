@@ -517,3 +517,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-17 09:29] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-17T09-22-51.log) (turns=13, cost=$1.1018)
 - [2026-11-17] **MODEL PIN DEAD.** DEAD SEATS: midas, ultron, structuro - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
 [2026-11-17 09:36] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-17-ae-proposal-desk.md (turns=30, cost=$2.9703)
+[2026-11-17 09:55] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-11-17-re-appraisal-firms.md (turns=19, cost=$4.5244)

@@ -4,3 +4,4 @@ Owned by TORQUE (auctus). Written by mercedes only, under the close ritual in it
 
 ## Live
 
+- 2026-11-17: Real estate appraisal firms (NAICS 531320) are a thin buyer pool: Tri-State 92 establishments at 5-49 employees (CBP 2023), ~50 independent multi-appraiser firms in NY downstate; NY DOS roster (data.ny.gov 3nr4-s9yt) has no phone, ASC registry Telephone field fill rate unmeasured. Detail + kill check 2027-01-31: wiki/raw/agents/mercedes/2026-11-17-re-appraisal-firms.md
