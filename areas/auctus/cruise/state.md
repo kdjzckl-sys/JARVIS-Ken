@@ -31,3 +31,6 @@
 - 2026-11-04 03:41 | Dyno cadence 2026-11-04: 1 cruise lead, ef-hutton-co-llc (Joseph T. Rallo, CEO,  | slug: dyno-cadence-2026-11-04-1-cruise-lead-ef-hutton
 - 2026-11-05 06:58 | Dyno cadence 2026-11-05: 3 cruise leads from bmw:2026-11-02-njny-real-estate - s | slug: dyno-cadence-2026-11-05-3-cruise-leads-from-bmw2
 - 2026-11-06 11:42 | Confirm DMARC/batch outcome from Nov 3 dispatch. physical_address confirmed set  | slug: confirm-dmarcbatch-outcome-from-nov-3-dispatch-p
+- 2026-11-17 17:55 | [Context from JARVIS/wiki/raw/agents/dyno/routing-2026-11-17-1755.md]
+---
+agent: | slug: context-from-jarviswikirawagentsdynorouting-2026
