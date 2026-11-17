@@ -5,6 +5,7 @@ import { PIPELINES, isPipelineKey, type Deal, type PipelineKey } from "@/config/
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
 import { estimateValue, valueLine } from "@/lib/valueModel";
 import { etToday } from "@/lib/day.mjs";
+import { nvidiaChat, nvidiaFailure } from "@/lib/nvidiaChat";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,6 @@ interface ScriptBody {
   channel?: string;
 }
 
-const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
 // Default for every channel = the live id the other cockpit NVIDIA routes use. History: on 2026-07-08
 // meta/llama-3.3-70b-instruct hung on this key and the 8B (meta/llama-3.1-8b-instruct) was the one that
 // served; on 2026-11-06 BOTH return 410 Gone (NVIDIA retired them); on 2026-11-12 diffusiongemma-26b
@@ -434,41 +434,23 @@ export async function POST(req: Request) {
 
   const userMessage = await buildUserMessage(deal, pipeline, channel);
 
-  let upstream: Response;
-  try {
-    upstream = await fetch(NVIDIA_URL, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: modelFor(channel),
-        messages: [
-          { role: "system", content: systemFor(channel) },
-          { role: "user", content: userMessage },
-        ],
-        temperature: 0.55,
-        max_tokens: NVIDIA_MAX_TOKENS,
-        stream: true, // token-by-token — the script renders as it's written
-        ...(SCRIPT_THINKING ? {} : { chat_template_kwargs: { enable_thinking: false } }),
-      }),
-      cache: "no-store",
-    });
-  } catch {
-    return NextResponse.json(
-      { ok: false, error: "Could not reach the NVIDIA API. Try again in a moment." },
-      { status: 502 },
-    );
-  }
-
-  if (!upstream.ok || !upstream.body) {
+  // The pinned model first, then live fallbacks on 404/410/429/5xx (lib/nvidiaChat). 2026-11-17: the
+  // nemotron-3-ultra pin 503'd "Service temporarily overloaded" and this panel showed only the status.
+  const r = await nvidiaChat(apiKey, modelFor(channel), {
+    messages: [
+      { role: "system", content: systemFor(channel) },
+      { role: "user", content: userMessage },
+    ],
+    temperature: 0.55,
+    max_tokens: NVIDIA_MAX_TOKENS,
+    stream: true, // token-by-token — the script renders as it's written
+    ...(SCRIPT_THINKING ? {} : { chat_template_kwargs: { enable_thinking: false } }),
+  });
+  const upstream = r.upstream;
+  if (!upstream || !upstream.ok || !upstream.body) {
     // Do NOT forward the upstream body verbatim — it can echo request detail.
-    // Surface only the status so we never leak header/key material downstream.
-    return NextResponse.json(
-      { ok: false, error: `NVIDIA API returned ${upstream.status}.` },
-      { status: 502 },
-    );
+    // Model ids and status codes only, so we never leak header/key material downstream.
+    return NextResponse.json({ ok: false, error: nvidiaFailure(r) }, { status: 502 });
   }
 
   // Re-emit the OpenAI-style SSE as a plain UTF-8 text stream of just the content

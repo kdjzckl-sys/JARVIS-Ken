@@ -1,22 +1,21 @@
 # Application drafts - review index
 
-Generated 2026-11-15 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-11-17 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-13 | -2 | Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - | no | 46 | S&T | pending | no | [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md) |
-| 2026-11-15 | 0 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 0 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New Y | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [evercore-isi-equity-research-2028](evercore-isi-equity-research-2028.md) |
-| 2026-11-15 | 0 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
-| 2026-11-16 | 1 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
-| 2026-11-27 | 12 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
-| 2026-12-06 | 21 | Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027) | yes | 76 | S&T | pending | no | [traders-at-berkeley-berkeley-trading-competition-2027](traders-at-berkeley-berkeley-trading-competition-2027.md) |
-| 2026-12-11 | 26 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
-| 2026-12-31 | 46 | RBC Capital Markets - 2028 Capital Markets, Global Markets Sales & Trading Summer  | yes | 88 | S&T | pending | no | [rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst](rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md) |
-| 2026-12-31 | 46 | New York Life - 2027 Business Strategy & Operations Summer Internship | yes | 70 | MASTER | pending | no | [new-york-life-business-strategy-operations-2027](new-york-life-business-strategy-operations-2027.md) |
-| 2027-01-10 | 56 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
+| 2026-11-13 | -4 | Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - | no | 46 | S&T | pending | no | [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md) |
+| 2026-11-15 | -2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | -2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New Y | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [evercore-isi-equity-research-2028](evercore-isi-equity-research-2028.md) |
+| 2026-11-16 | -1 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
+| 2026-11-27 | 10 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
+| 2026-12-06 | 19 | Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027) | yes | 76 | S&T | pending | no | [traders-at-berkeley-berkeley-trading-competition-2027](traders-at-berkeley-berkeley-trading-competition-2027.md) |
+| 2026-12-11 | 24 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
+| 2026-12-31 | 44 | RBC Capital Markets - 2028 Capital Markets, Global Markets Sales & Trading Summer  | yes | 88 | S&T | pending | no | [rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst](rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md) |
+| 2026-12-31 | 44 | New York Life - 2027 Business Strategy & Operations Summer Internship | yes | 70 | MASTER | pending | no | [new-york-life-business-strategy-operations-2027](new-york-life-business-strategy-operations-2027.md) |
+| 2027-01-10 | 54 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | approved | yes | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
@@ -63,12 +62,10 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - DTCC (The Depository Trust & Clearing Corporation) - Financial Risk & Governance Intern [2027 Internship Program] (score 44, eligible no, closes 2026-12-04) - `areas/career/roles/dtcc-financial-risk-governance-intern-2027.md`
 - PIMCO - 2027 Summer Intern - Private Strategies Analyst, US (Special (score 44, eligible no, closes none) - `areas/career/roles/pimco-private-strategies-analyst-special-situations-summer-2027.md`
 - Coinbase - Sales Intern (score 43, eligible no, closes none) - `areas/career/roles/coinbase-sales-intern-summer-2027.md`
-- CastleOak Securities, L.P. - Summer Intern [title from Handshake preview; not read first- (score 0, eligible unclear, closes none) - `areas/career/roles/castleoak-securities-summer-intern.md`
 - Citadel Securities - Discover Citadel Securities - US [title from first-party sea (score 0, eligible yes, closes 2027-03-05) - `areas/career/roles/citadel-securities-discover-us-2027.md`
 - Citadel Securities - The Trading Invitational (score 0, eligible unclear, closes none) - `areas/career/roles/citadel-securities-trading-invitational.md`
 - The D. E. Shaw Group - Fundamental Research Analyst Intern (New York) - Summer 2027 (score 0, eligible unclear, closes none) - `areas/career/roles/de-shaw-fundamental-research-analyst-intern-2027.md`
 - MUFG - Discover MUFG Global Markets: Summer Intern Program (score 0, eligible unclear, closes none) - `areas/career/roles/mufg-discover-global-markets-sophomore.md`
-- Nomura Holdings, Inc. (Nomura Americas) - Explore Nomura Freshman & Sophomore Program (score 0, eligible unclear, closes none) - `areas/career/roles/nomura-explore-freshman-sophomore.md`
 
 ## Retired drafts (this run produced no draft: role closed, OR its packet was withdrawn)
 
@@ -126,6 +123,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [richmond-fed-summer-2027-internships](richmond-fed-summer-2027-internships.md)
 - [seo-career-financial-services](seo-career-financial-services.md)
 - [sig-predictions-cup-2026](sig-predictions-cup-2026.md)
+- [standard-chartered-insight-program](standard-chartered-insight-program.md)
 - [state-street-markets-rising-junior-summer-2027](state-street-markets-rising-junior-summer-2027.md)
 - [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md)
 - [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md)

@@ -1,0 +1,172 @@
+[
+ {
+  "firm": "LW HOSPITALITY ADVISORS",
+  "addr": "200 W 41ST STREET, NEW YORK, NY 10036",
+  "county": "NEW YORK",
+  "licensee_count": 7,
+  "license_mix": {
+   "CG": 7
+  },
+  "licensees": [
+   "BLOSE ELIZABETH A",
+   "JAEGER JONATHAN",
+   "KIM DANNY",
+   "LAROCCA MICHELLE T",
+   "LESSER DANIEL H",
+   "VAN LAER ROBERT",
+   "WEISS EVAN"
+  ],
+  "licensed_since": "1992"
+ },
+ {
+  "firm": "MILLER SAMUEL",
+  "addr": "21 W 38TH ST, NEW YORK, NY 10018",
+  "county": "NEW YORK",
+  "licensee_count": 4,
+  "license_mix": {
+   "CR": 2,
+   "CG": 2
+  },
+  "licensees": [
+   "MILLER CHERYL H",
+   "MILLER JONATHAN J",
+   "RAIZER-AMIT SHARON",
+   "ROGERS BRIAN J"
+  ],
+  "licensed_since": "1992"
+ },
+ {
+  "firm": "CREAGH AND ASSOCIATES",
+  "addr": "55 MAPLE AVE, ROCKVILLE CENTRE, NY 11570",
+  "county": "NASSAU",
+  "licensee_count": 3,
+  "license_mix": {
+   "CR": 2,
+   "AS": 1
+  },
+  "licensees": [
+   "CREAGH ROBERT J",
+   "MAGARACI ANTHONY S",
+   "MAINA WILLIAM"
+  ],
+  "licensed_since": "2000"
+ },
+ {
+  "firm": "PRESTIGE APPRAISALS",
+  "addr": "184 HICKORY LN, SMITHTOWN, NY 11787",
+  "county": "SUFFOLK",
+  "licensee_count": 3,
+  "license_mix": {
+   "CR": 2,
+   "AS": 1
+  },
+  "licensees": [
+   "MALDONADO SERGIO",
+   "SUSCO SANDY A",
+   "ZUCKERMAN JESSE G"
+  ],
+  "licensed_since": "2007"
+ },
+ {
+  "firm": "ALL ISLAND VALUATION SERVICES",
+  "addr": "29 CRYSTAL BROOK HOLLOW RD, MOUNT SINAI, NY 11766",
+  "county": "SUFFOLK",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "ESPOSITO KAREN",
+   "ESPOSITO MICHAEL"
+  ],
+  "licensed_since": "2000"
+ },
+ {
+  "firm": "DOMUS APPRAISALS",
+  "addr": "15 HANCOCK AVE, YONKERS, NY 10705",
+  "county": "WESTCHESTER",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 1,
+   "CR": 1
+  },
+  "licensees": [
+   "MCINERNEY RONALD W JR",
+   "PAMPILLONIO ROBERT C"
+  ],
+  "licensed_since": "2012"
+ },
+ {
+  "firm": "HIGHLAND APPRAISALS",
+  "addr": "175 MAIN ST STE 711-8, WHITE PLAINS, NY 10601",
+  "county": "WESTCHESTER",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "HARNAGA DEIRDRE A",
+   "HARNAGA WILLIAM J"
+  ],
+  "licensed_since": "1993"
+ },
+ {
+  "firm": "MCCARTHY APPRAISALS",
+  "addr": "1936 QUINTUS DR, BELLMORE, NY 11710",
+  "county": "NASSAU",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 2
+  },
+  "licensees": [
+   "MCCARTHY BRENDAN T",
+   "MCCARTHY FRANCIS T"
+  ],
+  "licensed_since": "1998"
+ },
+ {
+  "firm": "PRIME TIME APPRAISALS",
+  "addr": "6654 GRAY ST, MIDDLE VILLAGE, NY 11379",
+  "county": "QUEENS",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 1,
+   "AS": 1
+  },
+  "licensees": [
+   "MATOS ROBERT J",
+   "MATOS ROBERT J JR."
+  ],
+  "licensed_since": "2006"
+ },
+ {
+  "firm": "RUSSO APPRAISALS",
+  "addr": "60 WINDEMERE AVE, STATEN ISLAND, NY 10306",
+  "county": "RICHMOND",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 1,
+   "AS": 1
+  },
+  "licensees": [
+   "RUSSO ANTHONY J",
+   "RUSSO CHRISTOPHER"
+  ],
+  "licensed_since": "2005"
+ },
+ {
+  "firm": "VALUTRON APPRAISAL SERVICES",
+  "addr": "115 MIMOSA DR, EAST HILLS, NY 11576",
+  "county": "NASSAU",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 1,
+   "CR": 1
+  },
+  "licensees": [
+   "LIPPE BARRY M",
+   "LIPPE KENNETH H"
+  ],
+  "licensed_since": "1991"
+ }
+]

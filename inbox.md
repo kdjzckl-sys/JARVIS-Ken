@@ -312,6 +312,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - **email-them: Monarch Title Agency Inc** — note says to email them; no real address on file (`firstname@monarchtitlenj.com` is a template). Put the real address in the deal note and save; draft writes itself. (2026-11-12)
 - [P1] **Career: Hunter dispatch broken (2026-11-14)** — Send-AgentDispatch returns error 'hunter' for 72h; cron runs clean; Hermes profile not registering for dispatch. Fix before next deadline cycle. Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-14-executive-brief.md`
 - [P2] **JARVIS: Clipper 327/328 errors in 7d (2026-11-14)** — P2 single-agent threshold crossed. Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-14-executive-brief.md`
+- [P0] **MODEL PIN DEAD (2026-11-17): midas, ultron, structuro** — 3 Hermes seats have no working model; run `/models probe` then `/models bench`. Detail: `runtime/modellab/pin-check.log`
+- [P1] **auctus-site: Design-skill gate — Impeccable engine unsandboxed (Ultron 2026-11-14)** — Impeccable runs an unsandboxed engine every session, built 156 commits behind reviewed SHA, injecting system-prompt/consent override directives; install markdown-only. Design Extract's unpinned npx/npm -g must be pinned. Brief: `JARVIS/wiki/raw/agents/ultron/2026-11-14-auctus-site-design-skills.md`
+- [P1] **JARVIS: Kokoro TTS gate — HOLD, C: too full (Ultron 2026-11-15)** — supply chain PASS but install.py must NOT run yet — C: has 0.67 GB free and install lands ~0.5 GB on pagefile drive; free C: to >=1.5 GB first. Brief: `os/forge/audits/2026-11-15-kokoro-tts-gate.md`
+- [P1] **Alt. Ego: Option A kill check fired 11-15 (0 posts, 0 starts) — confirm park or answer Maybach** — option A kill condition tripped 2d ago; confirm park explicitly OR answer Maybach positioning question at `runtime/agent-replies/20261101-234127-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md`
+- **email-them: Saint James Health, Inc.** — note says to email them; no real address on file (`first.last@saintjameshealth.com` is a template). Put the address in the deal note and save; draft writes itself. (2026-11-17)
 
 ---
 
@@ -428,109 +433,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
 [?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
 [?] [2026-11-12 15:47] — "I have a real word for it. No? And it's a... No? It's a... No. No. No. No." (garbled voice; no context)
-[2026-11-14 12:41] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-14T12-35-36.log) (turns=10, cost=$1.1326)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-14): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-14 13:07] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-14-esai-identity-intelligence.md (turns=37, cost=$2.9034)
-- [2026-11-14 13:10] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-11-14 13:11] clipping ingested (auto): **Agent MechSuits: Mechanistic Subspace Safety Steering for Multi-Turn CLI Agents**
-[2026-11-14 13:16] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-14-hunter-daily.md (turns=27, cost=$2.9196)
-- [2026-11-14 13:16] clipping ingested (auto): **Chronocooked: A Benchmark for Interval Timing in Reinforcement Learning Agents**
-[2026-11-14 13:28] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-14-mobility-global-clears-its-gate-and-the-companion-laws-close-in.md (turns=34, cost=$3.4894)
-- [2026-11-14 13:22] clipping ingested (auto): **Semantic Overlays: Mitigating Prompt Injection with Annotations Beyond Tokens and Steering Vectors**
-[2026-11-14 13:32] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-14-extro-daily.md (turns=31, cost=$2.8145)
-- [2026-11-14 13:30] clipping ingested (auto): **UMER: Unifying Embedding and Ranking via Pair-Aware Discriminative Reasoning for Universal Multimodal Retrieval**
-[2026-11-14 13:38] pirate FAILED — API max_turns: max_turns
-- [2026-11-14 13:38] clipping ingested (auto): **World-Model Collapse as a Phase Transition**
-[2026-11-14 14:07] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-14-markets-preclose.md (turns=13, cost=$1.7652)
-[2026-11-14 15:23] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.52, turns=15, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-14T15-16-57.log)
-[2026-11-14 16:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-14-markets-close.md (turns=14, cost=$1.2657)
-[2026-11-14 17:43] kenny ran — areas\personal\kenny\podcast-brief.md (turns=8, cost=$0.8698)
-[2026-11-14 18:40] kenny ran — areas\personal\kenny\podcast-brief.md (turns=12, cost=$0.738)
-- [2026-11-14 19:10] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-11-14 19:11] clipping ingested (auto): **A Contradiction Judge Counted Reported Teammate Errors as Hallucinations: An Assertion-Aware Re-Score of One Multi-Agent LLM Harness**
-- [2026-11-14 19:19] clipping ingested (auto): **Automata from Agent Traces: Failure and Next-Step Prediction**
-- [2026-11-14 19:32] clipping ingested (auto): **GraphSkillAA: Attribution-Guided Skill-Graph Updating with Targeted Validation and Rollback**
-- [2026-11-14 19:41] clipping ingested (auto): **PAL-Bench: Evidence-Grounded Profile Reconstruction from Longitudinal Personal Albums**
-- [P1] auto-commit FAILED at git commit (2026-11-14): fatal: Unable to create 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock': File exists.. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
-- [2026-11-14 22:42] feed-puller dropped 5 new clipping(s) into the triage queue
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-14)
-[2026-11-14T22:43:41] [P1] ultron escalation — auctus-site: Design-skill gate: Impeccable runs an unsandboxed engine every session (hooks or not), built 156 commits behind the reviewed SHA, injecting system-prompt/consent override directives; install markdown-only. Design Extract's unpinned npx/npm -g must be pinned.  Brief: JARVIS/wiki/raw/agents/ultron/2026-11-14-auctus-site-design-skills.md
-- [2026-11-14 19:52] clipping ingested (auto): **Synthesizing Human Trajectory Anomalies: An LLM-Driven Framework with Map-Constrained Routing and Sensor Noise Simulation**
-- [2026-11-14 22:49] clipping ingested (auto): **AgentRoom: Concurrent Multi-Agent Coding in a CRDT-Backed Shared Workspace**
-- [2026-11-14 22:53] clipping ingested (auto): **LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks**
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-14)
-- [2026-11-14 23:05] clipping ingested (auto): **Multi-Task Self-Evolving Harnesses with the Agent as Its Own Optimizer**
-- [2026-11-14 23:15] clipping ingested (auto): **Tree-Based Formalization of Multi-Agent Complementarity in Human-AI Interactions**
-- [2026-11-14 23:20] [CLIP-REVIEW] **TRL-Bench: Standardizing Cross-Paradigm Representation-Level Evaluation of Tabular Encoders** -- auto-ingest returned no verdict (`SKIPPED — domain mismatch: tabular encoder benchmarks have no live thread in this wiki and no non-category-error entity link.`), run `/ingest 2026-11-14-trl-bench-standardizing-cross-paradigm-representation-level` manually
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-15): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-- [P1] auto-commit FAILED at git commit (2026-11-15): fatal: sha1 file 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock' write error. Out of diskspace. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
-[2026-11-15 14:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-15-markets-preclose.md (turns=11, cost=$0.97)
-[2026-11-15 14:43] bmw FAILED — API max_turns: max_turns
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-15)
-[2026-11-15 16:19] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-15T16-15-39.log) (turns=15, cost=$1.1992)
-[2026-11-15 16:48] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-15-markets-postclose.md (turns=17, cost=$1.1299)
-- [2026-11-15 19:03] feed-puller dropped 3 new clipping(s) into the triage queue
-[2026-11-15 19:41] hunter FAILED — API max_turns: max_turns
-[2026-11-15 19:56] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-11-15-weekly-review.md (turns=17, cost=$0.9258)
-[2026-11-15 20:10] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-15-extro-daily.md (turns=30, cost=$2.8819)
-[2026-11-15T20:27:46] [P1] ultron escalation — jarvis: Kokoro TTS gate: supply chain PASS, but install.py must NOT run yet - C: has 0.67 GB free and the install lands ~0.5 GB on the pagefile drive; free C: to >=1.5 GB first  Brief: os/forge/audits/2026-11-15-kokoro-tts-gate.md
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-15)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-16): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-16)
-[2026-11-16 09:12] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-11-16-sureflow-run15-phantombuster-decode.md (turns=33, cost=$1.3671)
-[2026-11-16 09:48] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-16-pirate-alumni.md (turns=32, cost=$2.4266)
-[2026-11-16 16:10] kenny ran — areas\personal\kenny\podcast-brief.md (turns=17, cost=$1.1888)
-- [2026-11-16 16:22] is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story.
-[2026-11-16 16:44] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-16-markets-close.md (turns=11, cost=$1.1574)
-
-- 2026-11-16 auctus-call-prep: 9 note instruction(s) applied, 2 callback(s) due. DM-first sheet: os/auctus/dial/sheets/2026-11-16.md. Live: /dial -> DM-first.
-
-[2026-11-16 17:45] bmw FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
-- [2026-11-16 19:09] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-11-16T19:15:04] [P1] chairman escalation — self: Gym 25d+ unconfirmed — 3+ consecutive weeks against 4x/wk non-negotiable. Compass burnout signal active. Outranks every business gap.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
-[2026-11-16T19:15:04] [P1] chairman escalation — auctus: Conroy kill check TOMORROW 11-17: no written name, spec, or deposit confirmed. Get all three in writing today or record as quoted-unspecified.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
-[2026-11-16T19:15:04] [P1] chairman escalation — auctus: 185 email messages unblocked (DMARC PASS, physical_address SET). Kenneth must run send command to fire the batch.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
-[2026-11-16T19:15:25] [P1] chairman escalation — jarvis: Kernel at 78% live error rate (7d). Clipper 327/328 errors. 5 OSes simultaneously live-erring. Kernel P1 threshold breached.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
-[2026-11-16T19:15:26] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 105 + Pagani SILENT 38d. Alt. Ego content chain permanently dark until Stark fixes Hermes profiles.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
-[2026-11-16T19:15:26] [P1] chairman escalation — career: SIG closes ~today 11-16. Evercore ISI S&T + ER + SC closed 11-15 yesterday — submission status unknown. Career lane momentum at risk.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
-[2026-11-16T19:15:26] [P1] chairman escalation — alt-ego: Maybach positioning question (Co-Star vs self-dev register) 10+ days unanswered. Alt. Ego cannot resume content direction without this call.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md
-[2026-11-16 19:17] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-16-executive-brief.md (turns=26, cost=$1.8162)
-- [2026-11-16 19:10] clipping ingested (auto): **Certified Policy Optimisation for Nested Causal Bandits via PAC-Bayes Risk**
-- [2026-11-16 19:30] clipping ingested (auto): **Evaluating Chain-of-Thought Reasoning through Reusability and Verifiability**
-- [2026-11-16 19:37] clipping ingested (auto): **Programmable Distributions of Semantics-Preserving Variants for Evaluating Code Agents**
-- [2026-11-16 19:44] clipping ingested (auto): **ShopGym: An Integrated Framework for Realistic Simulation and Scalable Benchmarking of E-Commerce Web Agents**
-- [2026-11-16 20:16] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
-[2026-11-16 20:17] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.95, turns=11, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-16T20-15-44.log)
-[2026-11-16 20:25] chairman FAILED — API budget_exhausted: budget_exhausted
-
-- 2026-11-17 auctus-call-prep: 4 callback(s) due. DM-first sheet: os/auctus/dial/sheets/2026-11-17.md. Live: /dial -> DM-first.
-
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-17)
-- [2026-11-17 14:27] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
-[2026-11-17 09:27] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.84, turns=7, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-17T09-22-51.log)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-17): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-17 09:29] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-17T09-22-51.log) (turns=13, cost=$1.1018)
-- [2026-11-17] **MODEL PIN DEAD.** DEAD SEATS: midas, ultron, structuro - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
-[2026-11-17 09:36] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-17-ae-proposal-desk.md (turns=30, cost=$2.9703)
-[2026-11-17 09:55] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-11-17-re-appraisal-firms.md (turns=19, cost=$4.5244)
-[2026-11-17 09:58] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-17-pirate-alumni.md (turns=32, cost=$2.8425)
-[2026-11-17 10:00] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-17-extro-daily.md (turns=26, cost=$4.3477)
-[2026-11-17 10:28] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7593)
-[2026-11-17 11:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-17-markets-midday.md (turns=14, cost=$1.2758)
-
-- 2026-11-17 email-them: Saint James Health, Inc.: the note says to email them, but there's no real address on file (first.last@saintjameshealth.com is a template). Put the address in the deal note and save; the draft writes itself.
-[2026-11-17 14:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-17-markets-preclose.md (turns=12, cost=$1.7188)
-[2026-11-17 15:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-17-markets-preclose-2.md (turns=14, cost=$1.1293)
-[2026-11-17T15:52:24] [P1] chairman escalation — self: Gym 25d+ unconfirmed — 3+ consecutive weeks against 4x/wk non-negotiable. Compass burnout signal active.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md
-[2026-11-17T15:52:25] [P1] chairman escalation — auctus: Conroy kill check TODAY 11-17: entity name, geography, lead definition, deposit required or close as quoted-unspecified.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md
-[2026-11-17T15:52:25] [P1] chairman escalation — jarvis: 4 OSes simultaneously live-erring (kernel 77%, auctus 14%, career 10%, forge 11%). Clipper 327/328 errors (single-agent P2). Fleet P1 threshold met.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md
-[2026-11-17T15:52:42] [P1] chairman escalation — auctus: 185 email messages staged and unblocked (DMARC PASS, physical_address SET). Kenneth must run the send command to fire the batch.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md
-[2026-11-17T15:52:42] [P1] chairman escalation — alt-ego: Option A kill check fired 11-15 (2d ago): 0 posts, 0 starts. Confirm park explicitly. Answer maybach positioning question (10d+ unanswered).  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md
-[2026-11-17T15:52:42] [P1] chairman escalation — career: Evercore ISI S&T + ER + SC closed 11-15 (yesterday). Submission status unknown. Score 90 is highest in pipeline. Hunter dispatched 11-16 for status.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md
-[2026-11-17T15:52:42] [P1] chairman escalation — auctus: BMW kill check tripped (5 api_max_turns errors since decisions/2026-10-28). Run /decision-retro bmw-maxturns-30 and repoint rotation off killed lanes.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md
-[2026-11-17 15:53] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md (turns=30, cost=$1.6466)
+[?] [2026-11-16 16:22] — "is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story." (ambient voice fragment; no work context)

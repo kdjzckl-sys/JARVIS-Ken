@@ -1,0 +1,187 @@
+[
+ {
+  "firm": "STANDARD VALUATION SERVICES",
+  "addr": "27 E JERICHO TNPKE, MINEOLA, NY 11501",
+  "county": "NASSAU",
+  "licensee_count": 10,
+  "license_mix": {
+   "CG": 4,
+   "CR": 3,
+   "AS": 3
+  },
+  "licensees": [
+   "ALBRO ANDREW W",
+   "BUSCH MATTHEW A",
+   "CHAPMAN KATE T",
+   "CUNNEY GREGORY M",
+   "INTAGLIATA JOANNA H",
+   "MORGENSTERN TIMOTHY J",
+   "NIEMANN KYLE R",
+   "OLSEN THOMAS D",
+   "REED ROBERT",
+   "SMITH PATRICK J"
+  ],
+  "licensed_since": "1991"
+ },
+ {
+  "firm": "AARON VALUATION",
+  "addr": "240 THIRD AVENUE, BROOKLYN, NY 11217",
+  "county": "KINGS",
+  "licensee_count": 4,
+  "license_mix": {
+   "CG": 4
+  },
+  "licensees": [
+   "AARON AMANDA G",
+   "ACEBO HERMILLER JORDAN M",
+   "LIPSITZ RYAN J",
+   "SOHN MELISSA P"
+  ],
+  "licensed_since": "2010"
+ },
+ {
+  "firm": "ADMOR APPRAISALS",
+  "addr": "2019 KINGS HWY, BROOKLYN, NY 11229",
+  "county": "KINGS",
+  "licensee_count": 3,
+  "license_mix": {
+   "AS": 1,
+   "CR": 2
+  },
+  "licensees": [
+   "BENSHABAT ITHAMAR",
+   "BENSHABAT MAYA",
+   "BENSHABAT NATHANEL"
+  ],
+  "licensed_since": "1997"
+ },
+ {
+  "firm": "PLATINUM APPRAISALS",
+  "addr": "235 CANDLEWOOD PATH, DIX HILLS, NY 11746",
+  "county": "SUFFOLK",
+  "licensee_count": 3,
+  "license_mix": {
+   "CR": 3
+  },
+  "licensees": [
+   "BARRERA JEANINE A",
+   "BARRERA ROY",
+   "MATOS DANIEL"
+  ],
+  "licensed_since": "2004"
+ },
+ {
+  "firm": "AFFIRMATIVE APPRAISALS",
+  "addr": "67 ADAMS RD, CENTRAL ISLIP, NY 11722",
+  "county": "SUFFOLK",
+  "licensee_count": 2,
+  "license_mix": {
+   "AS": 1,
+   "CR": 1
+  },
+  "licensees": [
+   "CONTE JUSTIN G",
+   "RUSSO STEPHANIE M"
+  ],
+  "licensed_since": "2003"
+ },
+ {
+  "firm": "BECKMANN APPRAISALS",
+  "addr": "67 MAIN ST, TAPPAN, NY 10983",
+  "county": "ROCKLAND",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "BECKMANN WILLIAM R",
+   "MULHOLLAND ANN MARIE"
+  ],
+  "licensed_since": "1991"
+ },
+ {
+  "firm": "HERITAGE VALUATION  CONSULTING",
+  "addr": "267 REINHARDT ROAD, MIDDLETOWN, NY 10940",
+  "county": "ORANGE",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "DONDIEGO NEWSOME JOELLE",
+   "NEWSOME MARK A"
+  ],
+  "licensed_since": "1996"
+ },
+ {
+  "firm": "LAURITANO APPRAISAL SERVICES",
+  "addr": "500 W MAIN ST, BABYLON, NY 11702",
+  "county": "SUFFOLK",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 2
+  },
+  "licensees": [
+   "HAMLIN ANDREW J",
+   "LAURITANO THOMAS E"
+  ],
+  "licensed_since": "1991"
+ },
+ {
+  "firm": "PEARSON REALTY SERVICES",
+  "addr": "630 FIFTH AVE STE 2820, NEW YORK, NY 10111",
+  "county": "NEW YORK",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "PEARSON DAVID A",
+   "PEARSON JOHN M"
+  ],
+  "licensed_since": "1992"
+ },
+ {
+  "firm": "ROSIN  ASSOCIATES",
+  "addr": "39 W 14TH STREET, NEW YORK, NY 10011",
+  "county": "NEW YORK",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "CARLACCI ALEXANDER A",
+   "ROSIN MICHAEL L"
+  ],
+  "licensed_since": "2023"
+ },
+ {
+  "firm": "URBAN APPRAISALS NEW YORK",
+  "addr": "55 WEST 45TH STREET, NEW YORK, NY 10036",
+  "county": "NEW YORK",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 2
+  },
+  "licensees": [
+   "BLAKE BRENDAN T",
+   "BLAKE SEAN PAUL"
+  ],
+  "licensed_since": "2008"
+ },
+ {
+  "firm": "21ST CENTURY APPRAISERS",
+  "addr": "83 FOXHURST RD, OCEANSIDE, NY 11572",
+  "county": "NASSAU",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 1,
+   "AS": 1
+  },
+  "licensees": [
+   "INTRABARTOLA RICHARD",
+   "VENTIMIGLIA DAVID S"
+  ],
+  "licensed_since": "1994"
+ }
+]

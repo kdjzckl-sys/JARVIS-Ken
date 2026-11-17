@@ -3,6 +3,7 @@ import { readVaultMarkdown, getVaultPath } from "@/lib/vault";
 import { getQuotesFor } from "@/lib/markets";
 import type { Quote } from "@/config/markets";
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
+import { nvidiaChat, nvidiaFailure } from "@/lib/nvidiaChat";
 import { etToday } from "@/lib/day.mjs";
 import { readCards, recordResult, upsertWeakSpot } from "@/lib/deckStore.mjs";
 import {
@@ -82,10 +83,10 @@ export const dynamic = "force-dynamic";
  * a file.
  */
 
-const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
-// The old default, meta/llama-3.3-70b-instruct, returns 410 Gone (NVIDIA retired it). This is the live id the
-// other cockpit NVIDIA routes use (.env.local, 2026-11-06), so a missing env line degrades to a working model.
-const NVIDIA_MODEL = process.env.NVIDIA_BELFORT_MODEL || "google/diffusiongemma-26b-a4b-it";
+// The old defaults, meta/llama-3.3-70b-instruct and then google/diffusiongemma-26b-a4b-it, both return 410
+// Gone (NVIDIA retired them; the second on 2026-11-17's check). lib/nvidiaChat falls through to live models
+// when the pin can't serve, so this default only has to name the preferred one.
+const NVIDIA_MODEL = process.env.NVIDIA_BELFORT_MODEL || "nvidia/nemotron-3-ultra-550b-a55b";
 const NVIDIA_MAX_TOKENS = Number(process.env.NVIDIA_BELFORT_MAX_TOKENS) || 1100;
 const LESSON_MAX_TOKENS = Math.max(NVIDIA_MAX_TOKENS, 1400);
 
@@ -247,28 +248,18 @@ const ctx = (lines: string[]): string[] => [
 type Built = { user: string; temperature: number; maxTokens: number; prefix?: string };
 
 async function streamModel(apiKey: string, b: Built, record?: (text: string) => Promise<string | null>): Promise<Response> {
-  let upstream: Response;
-  try {
-    upstream = await fetch(NVIDIA_URL, {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: NVIDIA_MODEL,
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: b.user },
-        ],
-        temperature: b.temperature,
-        max_tokens: b.maxTokens,
-        stream: true,
-      }),
-      cache: "no-store",
-    });
-  } catch {
-    return Response.json({ ok: false, error: "Couldn't reach the model. Try again in a moment." }, { status: 502 });
-  }
-  if (!upstream.ok || !upstream.body) {
-    return Response.json({ ok: false, error: `The model API returned ${upstream.status}.` }, { status: 502 });
+  const r = await nvidiaChat(apiKey, NVIDIA_MODEL, {
+    messages: [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: b.user },
+    ],
+    temperature: b.temperature,
+    max_tokens: b.maxTokens,
+    stream: true,
+  });
+  const upstream = r.upstream;
+  if (!upstream || !upstream.ok || !upstream.body) {
+    return Response.json({ ok: false, error: nvidiaFailure(r, "model API") }, { status: 502 });
   }
 
   const reader = upstream.body.getReader();

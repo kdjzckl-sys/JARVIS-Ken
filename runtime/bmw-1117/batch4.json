@@ -1,0 +1,171 @@
+[
+ {
+  "firm": "ROGERS AND TAYLOR APPRAISERS",
+  "addr": "300 WHEELER DRIVE, HAUPPAUGE, NY 11788",
+  "county": "SUFFOLK",
+  "licensee_count": 5,
+  "license_mix": {
+   "CG": 3,
+   "CR": 1,
+   "AS": 1
+  },
+  "licensees": [
+   "BIRCH MARIO L",
+   "CONLON JACK P",
+   "MALONE KEVIN M",
+   "MORRIS HOWARD S",
+   "NAPOLITANO STACI W",
+   "MOJALLALI BENJAMIN T",
+   "VILLANUEVA MIKEE T"
+  ],
+  "licensed_since": "1992"
+ },
+ {
+  "firm": "THE LANDMARK APPRAISAL GROUP",
+  "addr": "555 E BOSTON POST RD, MAMARONECK, NY 10543",
+  "county": "WESTCHESTER",
+  "licensee_count": 4,
+  "license_mix": {
+   "CR": 1,
+   "CG": 2,
+   "AS": 1
+  },
+  "licensees": [
+   "FERRARONE MICHAEL E",
+   "RENZ RICHARD",
+   "WHITTEMORE RICHARD F",
+   "WYCKOFF EVAN S"
+  ],
+  "licensed_since": "1992"
+ },
+ {
+  "firm": "KTR REAL ESTATE ADVISORS",
+  "addr": "551 MADISON AVE STE 301, NEW YORK, NY 10022",
+  "county": "NEW YORK",
+  "licensee_count": 3,
+  "license_mix": {
+   "CG": 3
+  },
+  "licensees": [
+   "NYGARD THERESA M",
+   "TENER TERENCE T",
+   "TENER THOMAS J"
+  ],
+  "licensed_since": "1991"
+ },
+ {
+  "firm": "RICHARD HAHN APPRAISAL",
+  "addr": "514 BEACH 141ST ST, ROCKAWAY, NY 11694",
+  "county": "QUEENS",
+  "licensee_count": 3,
+  "license_mix": {
+   "CR": 3
+  },
+  "licensees": [
+   "CHOW AMY",
+   "HAHN HAROLD D",
+   "HAHN RICHARD H"
+  ],
+  "licensed_since": "2006"
+ },
+ {
+  "firm": "APPRAISERS  PLANNERS",
+  "addr": "233 BROADWAY, NEW YORK, NY 10279",
+  "county": "NEW YORK",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "VENTUNELLI EDWARD P",
+   "WALD ADAM L"
+  ],
+  "licensed_since": "2010"
+ },
+ {
+  "firm": "EMERALD APPRAISAL SERVICE",
+  "addr": "111 HOBSON AVE, SAINT JAMES, NY 11780",
+  "county": "SUFFOLK",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 2
+  },
+  "licensees": [
+   "DOLCE CHRISTINE",
+   "DOLCE CHRISTOPHER C"
+  ],
+  "licensed_since": "2006"
+ },
+ {
+  "firm": "JOSEPH J BLAKE  ASSOCIATES",
+  "addr": "55 WEST 39 STREET, NEW YORK, NY 10018",
+  "county": "NEW YORK",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "HILLSBERG MATTHEW K",
+   "LEPROHON KEVIN J"
+  ],
+  "licensed_since": "1992"
+ },
+ {
+  "firm": "MCGRATH AND COMPANY",
+  "addr": "1010 MAIN STREET, FISHKILL, NY 12524",
+  "county": "DUTCHESS",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 1,
+   "AS": 1
+  },
+  "licensees": [
+   "DESIENA SALVATORE",
+   "MCGRATH BRENDAN C"
+  ],
+  "licensed_since": "2016"
+ },
+ {
+  "firm": "PROPERTY APPRAISAL SERVICES",
+  "addr": "1500 ASTOR AVENUE 2ND FL, BRONX, NY 10469",
+  "county": "BRONX",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "COLLINS PETER J",
+   "EVANS RICHARD"
+  ],
+  "licensed_since": "1991"
+ },
+ {
+  "firm": "TAFT APPRAISAL SERVICE",
+  "addr": "293 SKIDMORE RD, PLEASANT VALLEY, NY 12569",
+  "county": "DUTCHESS",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 2
+  },
+  "licensees": [
+   "TAFT ROBERT",
+   "TAFT ROBERT JR"
+  ],
+  "licensed_since": "1992"
+ },
+ {
+  "firm": "WHITE WOOD APPRAISALS",
+  "addr": "10 NEW KING ST STE 106, WHITE PLAINS, NY 10604",
+  "county": "WESTCHESTER",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 1,
+   "AS": 1
+  },
+  "licensees": [
+   "DRAGO JOHN A",
+   "MEISNER GREGORY T"
+  ],
+  "licensed_since": "2008"
+ }
+]

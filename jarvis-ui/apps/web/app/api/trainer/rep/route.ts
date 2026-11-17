@@ -1,4 +1,5 @@
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
+import { nvidiaChat, nvidiaFailure } from "@/lib/nvidiaChat";
 
 export const dynamic = "force-dynamic";
 
@@ -35,10 +36,10 @@ export const dynamic = "force-dynamic";
  * guarded because each call spends the server-held NVIDIA key.
  */
 
-const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
-// meta/llama-3.3-70b-instruct was the default and returns 410 Gone (measured 2026-11-06): that was the /reps
-// error whenever NVIDIA_MAVERICK_MODEL was unset. Default to the live id the other cockpit routes use.
-const NVIDIA_MODEL = process.env.NVIDIA_MAVERICK_MODEL || "google/diffusiongemma-26b-a4b-it";
+// meta/llama-3.3-70b-instruct was the default and returns 410 Gone (measured 2026-11-06), and so does
+// google/diffusiongemma-26b-a4b-it (2026-11-17). lib/nvidiaChat falls through to live models when the pin
+// can't serve, so this default only has to name the preferred one.
+const NVIDIA_MODEL = process.env.NVIDIA_MAVERICK_MODEL || "nvidia/nemotron-3-ultra-550b-a55b";
 const NVIDIA_MAX_TOKENS = Number(process.env.NVIDIA_MAVERICK_MAX_TOKENS) || 900;
 
 const MAX_TURN = 2500;
@@ -270,29 +271,18 @@ export async function POST(req: Request) {
   const temperature = intent === "debrief" ? 0.3 : 0.9;
   const maxTokens = intent === "debrief" ? NVIDIA_MAX_TOKENS : 160;
 
-  let upstream: Response;
-  try {
-    upstream = await fetch(NVIDIA_URL, {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: NVIDIA_MODEL,
-        messages: [
-          { role: "system", content: intent === "debrief" ? SYSTEM_DEBRIEF : SYSTEM_TURN },
-          { role: "user", content: userMessage },
-        ],
-        temperature,
-        max_tokens: maxTokens,
-        stream: true,
-      }),
-      cache: "no-store",
-    });
-  } catch {
-    return Response.json({ ok: false, error: "Couldn't reach the NVIDIA API. Try again." }, { status: 502 });
-  }
-
-  if (!upstream.ok || !upstream.body) {
-    return Response.json({ ok: false, error: `NVIDIA API returned ${upstream.status}.` }, { status: 502 });
+  const r = await nvidiaChat(apiKey, NVIDIA_MODEL, {
+    messages: [
+      { role: "system", content: intent === "debrief" ? SYSTEM_DEBRIEF : SYSTEM_TURN },
+      { role: "user", content: userMessage },
+    ],
+    temperature,
+    max_tokens: maxTokens,
+    stream: true,
+  });
+  const upstream = r.upstream;
+  if (!upstream || !upstream.ok || !upstream.body) {
+    return Response.json({ ok: false, error: nvidiaFailure(r) }, { status: 502 });
   }
 
   const reader = upstream.body.getReader();

@@ -1,52 +1,40 @@
 {
  "kept": {
   "eb2b5eaf-8f29-4421-82b0-2a3227996548": {
-   "pid": 16904,
-   "start": "2026-11-16T17:33:37",
-   "shellPid": 17200,
-   "shellStart": "2026-11-16T17:33:35",
+   "pid": 23812,
+   "start": "2026-11-17T16:21:50",
+   "shellPid": 17860,
+   "shellStart": "2026-11-17T16:21:49",
    "type": "tab",
    "sessionId": "eb2b5eaf-8f29-4421-82b0-2a3227996548",
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-4d",
+   "name": "jarvis-cd",
    "state": "alive",
-   "lastSeen": "2026-11-17T15:53:30"
+   "lastSeen": "2026-11-17T16:25:41"
   },
   "1ed7c753-d4c8-4198-991d-7c7fdd2acf24": {
-   "pid": 18640,
-   "start": "2026-11-16T17:33:57",
-   "shellPid": 19036,
-   "shellStart": "2026-11-16T17:33:55",
+   "pid": 5260,
+   "start": "2026-11-17T16:22:11",
+   "shellPid": 25584,
+   "shellStart": "2026-11-17T16:22:09",
    "type": "tab",
    "sessionId": "1ed7c753-d4c8-4198-991d-7c7fdd2acf24",
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-2c",
+   "name": "jarvis-02",
    "state": "alive",
-   "lastSeen": "2026-11-17T15:53:30"
+   "lastSeen": "2026-11-17T16:25:41"
   },
   "23ee1fba-2c58-4b03-9232-0e5036ee21aa": {
-   "pid": 21856,
-   "start": "2026-11-16T17:34:56",
-   "shellPid": 21896,
-   "shellStart": "2026-11-16T17:34:54",
+   "pid": 14812,
+   "start": "2026-11-17T16:23:45",
+   "shellPid": 15180,
+   "shellStart": "2026-11-17T16:23:40",
    "type": "tab",
    "sessionId": "23ee1fba-2c58-4b03-9232-0e5036ee21aa",
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-35",
+   "name": "jarvis-10",
    "state": "alive",
-   "lastSeen": "2026-11-17T15:53:30"
-  },
-  "86f1aa38-fa0a-487e-b7ea-0d065d9a66b9": {
-   "pid": 18828,
-   "start": "2026-11-17T15:23:44",
-   "shellPid": 30308,
-   "shellStart": "2026-11-17T15:23:42",
-   "type": "tab",
-   "sessionId": "86f1aa38-fa0a-487e-b7ea-0d065d9a66b9",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-c5",
-   "state": "alive",
-   "lastSeen": "2026-11-17T15:53:30"
+   "lastSeen": "2026-11-17T16:25:41"
   }
  },
  "history": {
@@ -78,16 +66,16 @@
    "2026-11-16T09:21:54"
   ],
   "eb2b5eaf-8f29-4421-82b0-2a3227996548": [
-   "2026-11-16T17:33:33"
+   "2026-11-17T16:21:44"
   ],
   "1ed7c753-d4c8-4198-991d-7c7fdd2acf24": [
-   "2026-11-16T17:33:33"
+   "2026-11-17T16:21:44"
   ],
   "744cdadd-c9b1-420c-a841-b5353a998aa3": [
    "2026-11-16T09:23:32"
   ],
   "23ee1fba-2c58-4b03-9232-0e5036ee21aa": [
-   "2026-11-16T17:34:53"
+   "2026-11-17T16:23:35"
   ]
  },
  "released": [
@@ -104,5 +92,5 @@
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7",
   "ANVIL-NEW"
  ],
- "lastTick": "2026-11-17T15:53:30"
+ "lastTick": "2026-11-17T16:25:41"
 }

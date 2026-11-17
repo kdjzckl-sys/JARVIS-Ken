@@ -1,0 +1,189 @@
+[
+ {
+  "firm": "GOODMAN MARKS ASSOCIATES",
+  "addr": "170 OLD COUNTRY RD, MINEOLA, NY 11501",
+  "county": "NASSAU",
+  "licensee_count": 10,
+  "license_mix": {
+   "CG": 8,
+   "AS": 2
+  },
+  "licensees": [
+   "BONERI JOSEPH J",
+   "BOYLAN MATTHEW F",
+   "DEUTSCH STEPHEN S",
+   "GUZOWSKI MATTHEW J",
+   "GUZOWSKI MICHAEL J",
+   "HASHEM JOSEPH",
+   "HENDRICKSON ZACHARY M",
+   "HOLTERMANN CLIFFORD E JR",
+   "LITVINCHUK ULADZISLAU",
+   "RANDAZZO VINCE J"
+  ],
+  "licensed_since": "1992"
+ },
+ {
+  "firm": "SALERNO APPRAISAL SERVICES",
+  "addr": "315 OSER AVE STE 2, HAUPPAUGE, NY 11788",
+  "county": "SUFFOLK",
+  "licensee_count": 5,
+  "license_mix": {
+   "CG": 2,
+   "AS": 2,
+   "CR": 1
+  },
+  "licensees": [
+   "JOYCE SEAN P",
+   "SALERNO JOLYN",
+   "SALERNO JUSTIN R",
+   "SALERNO THOMAS C",
+   "YANKE CHRISTOPHER E II"
+  ],
+  "licensed_since": "1991"
+ },
+ {
+  "firm": "VALUATION PLUS",
+  "addr": "875 MAMARONECK AVENUE, MAMARONECK, NY 10543",
+  "county": "WESTCHESTER",
+  "licensee_count": 4,
+  "license_mix": {
+   "CG": 4
+  },
+  "licensees": [
+   "SHERWOOD STEVEN T",
+   "SHERWOOD STEVEN T JR",
+   "SPAGNOLO JOSEPH J",
+   "VERRILLI GERALD J"
+  ],
+  "licensed_since": "1993"
+ },
+ {
+  "firm": "PARTNER VALUATION ADVISORS",
+  "addr": "21 WEST 38TH STREET, NEW YORK, NY 10018",
+  "county": "NEW YORK",
+  "licensee_count": 3,
+  "license_mix": {
+   "CG": 3
+  },
+  "licensees": [
+   "GAJRA ISHAN V",
+   "PALUMBO BRIAN R",
+   "SCHAAF JOHN"
+  ],
+  "licensed_since": "2009"
+ },
+ {
+  "firm": "ACKERLY  HUBBELL APPRAISAL",
+  "addr": "1072 MAIN ST, FISHKILL, NY 12524",
+  "county": "DUTCHESS",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "BRESLIN PATRICK J",
+   "WARD ANDREW W"
+  ],
+  "licensed_since": "2008"
+ },
+ {
+  "firm": "BCS VALUATIONS",
+  "addr": "998C OLD COUNTRY ROAD, PLAINVIEW, NY 11803",
+  "county": "NASSAU",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "HOFMANN JANNETTE R",
+   "SCHWARTZ BRUCE C"
+  ],
+  "licensed_since": "1991"
+ },
+ {
+  "firm": "EMPIRE STATE APPRAISALS",
+  "addr": "77 QUAKER RIDGE RD STE 103, NEW ROCHELLE, NY 10804",
+  "county": "WESTCHESTER",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 2
+  },
+  "licensees": [
+   "BERLIN LOUIS M",
+   "DIORIO ANDREW T"
+  ],
+  "licensed_since": "2015"
+ },
+ {
+  "firm": "LANE APPRAISALS",
+  "addr": "178 MYRTLE BLVD, LARCHMONT, NY 10538",
+  "county": "WESTCHESTER",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 1,
+   "AS": 1
+  },
+  "licensees": [
+   "ALFIERI PAUL A III",
+   "ALFIERI PAUL A IV"
+  ],
+  "licensed_since": "1992"
+ },
+ {
+  "firm": "NASSAU APPRAISAL SERVICES",
+  "addr": "32 HAMILTON PL, GARDEN CITY, NY 11530",
+  "county": "NASSAU",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 2
+  },
+  "licensees": [
+   "AVILES CAROLINE F",
+   "EATON DANA L"
+  ],
+  "licensed_since": "1993"
+ },
+ {
+  "firm": "REGIONAL REAL ESTATE APPRAISAL SERVICE",
+  "addr": "30 VAN BUREN STREET, STONY POINT, NY 10980",
+  "county": "ROCKLAND",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 2
+  },
+  "licensees": [
+   "CALLANAN JOHN P",
+   "CALLANAN KERRI ANN"
+  ],
+  "licensed_since": "2006"
+ },
+ {
+  "firm": "TAMBURELLO APPRAISAL SERVICES",
+  "addr": "236 LINCOLN AVE, ST JAMESN, NY 11780",
+  "county": "SUFFOLK",
+  "licensee_count": 2,
+  "license_mix": {
+   "CG": 1,
+   "CR": 1
+  },
+  "licensees": [
+   "TAMBURELLO VINCENT S",
+   "WHITE DANIELLE G"
+  ],
+  "licensed_since": "2002"
+ },
+ {
+  "firm": "WSD APPRAISALS",
+  "addr": "734 FRANKLIN AVE, GARDEN CITY, NY 11530",
+  "county": "NASSAU",
+  "licensee_count": 2,
+  "license_mix": {
+   "CR": 2
+  },
+  "licensees": [
+   "DEWEY WILLIAM S",
+   "STEFFEN PATRICIA M"
+  ],
+  "licensed_since": "1995"
+ }
+]
