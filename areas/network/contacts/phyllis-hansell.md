@@ -66,3 +66,5 @@ file). Offices (Arocho, Oliveira, Calechman) get one follow-up email, dated in t
 ## Notes
 
 - Private to Kenneth. Do not surface in shared briefs.
+
+- 2026-11-17 (extro-daily re-fire): Queue 18:05 `office_hours` (open_draft). Not drafted: no published hours on file (the profile gives only IHS Room 4213). The open draft is forge's Holdfast F2, a venture lane. Kenneth's call before the 12-15 kill check. Nothing sent.

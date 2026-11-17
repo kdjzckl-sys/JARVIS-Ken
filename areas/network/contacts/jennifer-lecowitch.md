@@ -50,3 +50,5 @@ Junior seat, already connected, never messaged: the cheapest door the lane has. 
 ## Notes
 - **Kenneth's move (2 minutes):** open the profile, note the desk/group and school in this file. A desk or a shared affiliation unblocks a first-touch draft on the next pass.
 - House check: Guggenheim: no other CRM contact (firm: grep 2026-11-02).
+
+- 2026-11-17 (extro-daily re-fire): Queue 18:05 `linkedin_note`. Not drafted: no hook. A public web search (name + Guggenheim) returned only museum hits. She connected 03-19, the day of the 30 Rock visit, but no meeting is on file, so that isn't used. Kenneth's profile check unblocks it. Nothing sent.

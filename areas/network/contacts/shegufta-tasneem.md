@@ -65,3 +65,5 @@ Pre-send: her profile still shows EY-Parthenon, or rewrite the firm line.
 - 2026-03-05 | cold note -> 03-10 her window -> 03-13 missed Zoom -> Kenneth's slot list -> booked in 3 min -> call 03-17 12:30 ET -> "Take care!" 03-18.
 - 2026-10-13 (retry) | file created from Kenneth's export; slot-specific report-back drafted for 10-26.
 - 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Fri 2026-11-20.
+
+- 2026-11-17 (extro-daily re-fire): Queue 18:05 `report_back`. No second text: #22 in FOLLOWUPS.md (send Fri 11-20). Call content still not on file, so the draft doesn't claim it. Nothing sent.

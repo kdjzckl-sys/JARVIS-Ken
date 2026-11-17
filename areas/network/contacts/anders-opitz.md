@@ -60,3 +60,5 @@ Pre-send: profile still shows Regions; if it shows Seton Hall, Kenneth may add "
 - 2026-10-13 | extro gone-quiet ledger: file created, close-the-loop drafted for 10-22.
 - 2026-10-13 (retry) | draft rewritten to offer concrete slots instead of asking him to pick a time; superseded text kept in the brief.
 - 2026-11-14 — follow-up drafted 2026-11-14, NOT sent. Text: `outbox/2026-11-14-li-followups/FOLLOWUPS.md`, send Thu 2026-11-19.
+
+- 2026-11-17 (extro-daily re-fire): Queue 18:05 `report_back`. No second text: #17 in `outbox/2026-11-14-li-followups/FOLLOWUPS.md` (send Thu 11-19) already closes the March loop. Nothing sent.

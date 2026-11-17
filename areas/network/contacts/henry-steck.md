@@ -11,9 +11,9 @@ how_kenneth_knows: "LinkedIn 1st-degree since 2026-04-13. Never messaged (thread
 status: cold
 sourced: 2026-10-05
 first_touch: ""
-planned_first_touch: 2026-10-27
+planned_first_touch: 2026-12-01
 last_touch: ""
-next_touch: 2026-10-27
+next_touch: 2026-12-01
 priority: high
 pirate_overlap: true
 email: ""
@@ -131,3 +131,22 @@ Call days are tied to send date 2026-10-27. If it goes out later, swap in the ne
 **Follow-up:** If no reply 10 business days after it goes out, one in-thread follow-up with something new (the Exchange feature offer, if the editor has said yes); then stop.
 
 - 2026-10-20: Queue `exchange_feature`. Reviewed the 10-15 live draft, unchanged. The Exchange feature stays the second touch until the editor confirms. Send Tue 10-27. Nothing sent (extro-daily).
+
+## 2026-11-17: call ask RE-DATED (extro-daily re-fire). THIS IS THE LIVE SEND. Supersedes the 10-15 call-ask text above.
+
+The 10-15 text's send date (10-27) and call days (Wed 11/4, Thu 11/5) both passed unsent. Wording unchanged, days moved. **Send Tue 2026-12-01** via LinkedIn message (1st-degree, never messaged). Thanksgiving week skipped. Morgan Stanley spacing: Tong 11-16, Carswell 11-18, Hoffman 11-20, Steck 12-01.
+
+> Hey Henry,
+>
+> Seton Hall's class of 2020 feature has you in leadership roles in Stillman's Student Managed Investment Fund before Morgan Stanley's rotational program. I run that fund now as co-VP, under its new name, the Hall Street Fund.
+>
+> Do you have 10 minutes by phone Thursday 12/3 or Tuesday 12/8? I'd like to hear how the rotation landed you in Transportation & Infrastructure.
+>
+> Kenneth
+
+- Gate `--level associate` (stdin, 2026-11-17): OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60 / id                      level       MASS  boiler  SIGNAL    ask  verdict / -------------------------------------------------------------------------- / stdin                   associate     30      0%      59     2m  REWRITE / 1 of 1 would not clear the gate. / --- stdin (associate)
+- 65 words, 390 characters (len()).
+- The queue's `exchange_feature` move stays the SECOND touch until a Stillman Exchange editor confirms an alumni feature.
+- Pre-send: pirate overlap. No Hall Street Fund ask may reach him in the same 4-week window.
+- Follow-up trigger: no reply 10 business days after it goes out -> one in-thread note with something new (the Exchange feature, if the editor has said yes), then stop.
+- After sending: `py -3 bin/network/mark_sent.py henry-steck`. Nothing sent.

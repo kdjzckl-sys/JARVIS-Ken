@@ -1733,3 +1733,6 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 
 - 2026-11-17 10:00 | sourced 3 / drafted 3 | slug: extro-daily -- new text: matthew-a-johnson, casey-kenny, gabriella-gambino (connect/drafts/2026-11-17.md). Re-dated in place: pete-desantis, ryan-rudnick, nelson-pena. Pointers: nicholas-nelson + michael-carswell (11-14 FOLLOWUPS #11/#13, Wed 11-18). Not drafted: paige-fisher (no hours), ayaki-okubo (seat unconfirmed). Followups 23/23 already staged. Nothing sent.
 <!-- draft-count: 3 -->
+
+- 2026-11-17 18:20 | sourced 0 / drafted 0 | slug: extro-daily -- re-fire on the 18:05 queue. 1 fixed in place (henry-steck -> send 12-01); 3 pointers to FOLLOWUPS.md (#16/#17/#22); 4 held (scott-posner behind Al; phyllis-hansell no hours; hasan-choudhry + jennifer-lecowitch no hook). Part A blocked: Chang failed the tier gate, Galan is pirate's, TRADE blocked. UNDER-DELIVERED. Nothing sent.
+<!-- draft-count: 0 -->

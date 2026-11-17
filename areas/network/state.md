@@ -5592,3 +5592,7 @@ Part B: adam-moszczynski cold note (new); albert-savastano call-ask re-dated to 
 - Part A: 3 sourced, all s-and-t, from Markets Media 2025 Rising Star profiles, with the firm re-checked on FINRA BrokerCheck: casey-kenny (associate, Tradeweb, house of elisabeth-kirby MD), gabriella-gambino (analyst by the floor of her printed title, Virtu; first Virtu file), ayaki-okubo (analyst, Barclays equity financing; CURRENT SEAT UNCONFIRMED, no BrokerCheck record, held from drafting). Split: 2 analyst / 1 associate / 0 vp / 0 md. Quota met. No Seton Hall alum found in a junior markets seat.
 - Still open (zero CRM files): Mizuho, Natixis, KeyBanc, Raymond James, Neuberger Berman, AllianceBernstein, Franklin Templeton.
 - contacts_total re-counted: 744. Nothing sent, nothing automated.
+
+## 2026-11-17 18:20 (extro-daily re-fire on the 18:05 queue)
+- Queue rebuilt 18:05: 8 new extro moves, same 23 followups. **New text 0. Fixed in place 1** (henry-steck, re-dated to send Tue 12-01). Pointers: anders-opitz #17, grayson-stier #16, shegufta-tasneem #22 (FOLLOWUPS.md 11-19/11-20). Held: scott-posner (behind Al's unlogged report-back), phyllis-hansell (no hours, Holdfast lane), hasan-choudhry + jennifer-lecowitch (no hook, public search empty).
+- Part A **0**: Josephine Chang (Mizuho EQD/QIS sales) failed the tier gate because no rank is printed. Lauren Galan is already pirate's. The TRADE's Rising Stars page was Cloudflare-blocked. Part B 0. Brief: `JARVIS/wiki/raw/agents/extro/2026-11-17-extro-daily-refire.md`. Nothing sent.

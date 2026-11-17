@@ -112,3 +112,5 @@ Call days are tied to send date 2026-10-22. If it goes out later, swap in the ne
 After sending: `py -3 bin/network/mark_sent.py grayson-stier` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
 
 - 2026-10-20: Queue `linkedin_note`. The 10-15 live draft is restated unchanged, send Thu 10-22 (JPM stagger). Nothing sent (extro-daily).
+
+- 2026-11-17 (extro-daily re-fire): Queue 18:05 `linkedin_note`. No second text: #16 in FOLLOWUPS.md (Thu 11-19). Flag: 6 JPM messages are staged 11-16 to 11-20 (Rizzo, Rossi, Nelson, Rodriguez, Stier, Hart). Kenneth may push Stier to Tue 11-24. Nothing sent.

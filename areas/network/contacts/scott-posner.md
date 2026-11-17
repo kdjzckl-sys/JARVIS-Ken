@@ -56,3 +56,5 @@ The queue issued `ask_for_intro` via Albert Savastano. Not drafted, for three re
 - 2026-10-06: Queue re-issued `ask_for_intro` via albert-savastano. Held again: Al's report-back is still unsent (re-issued today, send 10-07). Revisit no earlier than 2026-11-16. Nothing sent.
 
 - 2026-10-20: Queue re-issued `ask_for_intro` via albert-savastano. Still held: Al's report-back is unsent. Revisit no earlier than 2026-11-16. Nothing sent (extro-daily).
+
+- 2026-11-17 (extro-daily re-fire): Queue 18:05 `ask_for_intro` via albert-savastano. Still held: Al's report-back (#3, FOLLOWUPS.md, 11-16) has no logged send (his last_touch is still 2026-03-19), and Pena / Sadineni wait on Al first. Nothing sent.

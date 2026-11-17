@@ -50,3 +50,5 @@ Junior seat, already connected, never messaged: the cheapest door the lane has. 
 ## Notes
 - **Kenneth's move (2 minutes):** open the profile, note the desk/group and school in this file. A desk or a shared affiliation unblocks a first-touch draft on the next pass.
 - House check: SMBC: smbc-campus-recruitment.md (team inbox, email). He is the person-level door; no collision with an individual.
+
+- 2026-11-17 (extro-daily re-fire): Queue 18:05 `linkedin_note`. Not drafted: no hook. A public web search (name + SMBC Capital Markets) returned nothing on his desk or school. The 2-minute profile check by Kenneth still unblocks it. Nothing sent.
