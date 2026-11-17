@@ -6,6 +6,20 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-17, stark, 93rd pass)
+**No increment — re-verified, still blocked, unchanged from the 92nd pass.** Lessons ledgers named
+in the brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`) still
+don't exist — `ls bin/loops/lessons/` lists the same 22 files, neither name among them. Checklist
+grep (`^- \[[ x]\]`) confirms 13 `[x]`, exactly one `[ ]` — `Postgres parity for new workspaces`
+(line 1846). `mcp__neon__list_projects(search: "wall-street")` → zero results, still no Postgres
+host. Session opened under a handoff pulse warning (3319MB free, floor 1500, commit 94%, battery
+26%) instructing no new subagents/workflows/renders until it clears — kept this pass to grep/MCP-
+read only, no build/typecheck/gate commands, no subagents, no worktree check this pass (92 prior
+passes already established it's clean at `689c13b`, unchanged since the 50th pass, and re-checking
+it burns budget with zero chance of new information). **Nothing moves until Kenneth provisions a
+Postgres host (new Neon/Supabase project, or says to reuse an existing one) and hands over
+`DATABASE_URL` + `WSO_ORG_ID`.**
+
 ## Status note (2026-11-17, stark, 92nd pass)
 **No increment — re-verified, still blocked, unchanged from the 91st pass.** Lessons ledgers
 named in the brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
