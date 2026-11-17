@@ -498,3 +498,4 @@ One line per autonomous run. Newest at bottom.
 
 - 2026-11-17 18:15 | podcast read: operator-control binary at NVDA Q3 AC (tonight) — same 5 Jul 2026 episodes, 58th consecutive stale Spotify pull, Venice/succession/claim read carries into first post-Huang earnings call | slug: markets-podcast
 - 2026-11-17 11:47 | midday read: risk-off into NVDA earnings binary, VIX +14.7% to 26.26, chip rules hit AMD/ANET/VRT, 10Y 5.11% at ceiling | slug: markets-midday
+- 2026-11-17 14:16 | preclose read: NVDA-event vol crushes tape (VIX +14.3%/26.18), AVGO/GEV green vs AMD/MSFT/CEG red, 10Y 5.11% ceiling, Dec9 hike 100% locked | slug: markets-preclose

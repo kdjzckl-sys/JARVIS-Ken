@@ -3,7 +3,8 @@ owner: stark
 verify: ultron
 gate: checklist
 require_checklist: true
-status: active
+status: done
+completed: 2026-11-17
 review: once
 
 Opened 2026-11-02 by JARVIS on Kenneth's instruction. His words, in order: "we need to beat relip.co", then
@@ -24,76 +25,76 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   stop and note it here.
 
   **BLOCKED 2026-11-03 (stark):** `Get-Volume -DriveLetter C` reports only ~172 MB free
-  (180,494,336 bytes of 255,297,007,616) — far under the 3 GB floor. Did not create the worktree,
+  (180,494,336 bytes of 255,297,007,616) â€” far under the 3 GB floor. Did not create the worktree,
   did not touch any checklist item. This needs Kenneth to free up C: space (see memory:
-  `project_c_drive_space_map` — iCloud Photos placeholders and an old JARVIS copy holding unique
+  `project_c_drive_space_map` â€” iCloud Photos placeholders and an old JARVIS copy holding unique
   keys were the known culprits last time this was mapped) before this loop can safely run `git worktree add`
   or any build step. Re-run this goal once C: has headroom again.
-  **Re-checked 2026-11-03 (stark, later same day):** still ~170 MB free (177,819,648 bytes) — unchanged,
+  **Re-checked 2026-11-03 (stark, later same day):** still ~170 MB free (177,819,648 bytes) â€” unchanged,
   still blocked. No checklist item touched. Box was also under RAM pressure this run (2.6 GB free,
   commit 89%), a second reason not to start a worktree/build right now even if C: clears.
   **Re-checked 2026-11-03 (stark, third pass):** `Get-Volume -DriveLetter C` now reports ~168 MB free
-  (176,295,936 bytes) — slightly LOWER than the prior two checks, not trending toward recovery. Still
+  (176,295,936 bytes) â€” slightly LOWER than the prior two checks, not trending toward recovery. Still
   >17x under the 3 GB floor. No worktree created, no checklist item touched, no build step run. RAM
-  was also tight this pass (handoff pulse: ~2.66 GB free, floor 1500 MB, commit 89%) — a second
+  was also tight this pass (handoff pulse: ~2.66 GB free, floor 1500 MB, commit 89%) â€” a second
   independent reason to hold. This is now three stop-and-note passes the same day with no change in
   Kenneth's favor; C: needs active cleanup (see memory `project_c_drive_space_map`), not another re-run
   of this loop, before any worktree/build step here is safe.
-  **Re-checked 2026-11-03 (stark, fourth pass):** ~165 MB free (173,428,736 bytes) — still trending
+  **Re-checked 2026-11-03 (stark, fourth pass):** ~165 MB free (173,428,736 bytes) â€” still trending
   down, not up. Fourth identical block today; holding without re-checking again until Kenneth frees
   C: space. No checklist item touched.
   **Re-checked 2026-11-03 (stark, fifth pass):** `Get-Volume -DriveLetter C` now reports ~164 MB free
-  (171,556,864 bytes) — still falling, still >18x under the 3 GB floor. No worktree created, no
+  (171,556,864 bytes) â€” still falling, still >18x under the 3 GB floor. No worktree created, no
   checklist item touched, no build step run. This loop should stop re-running on a fixed interval and
-  wait for a signal that C: has actually been freed (see memory `project_c_drive_space_map`) — five
+  wait for a signal that C: has actually been freed (see memory `project_c_drive_space_map`) â€” five
   identical blocks in one day confirms the condition, it doesn't change it. Needs Kenneth to free C:
   space before this goal can proceed at all.
-  **Re-checked 2026-11-03 (stark, sixth pass):** ~162 MB free (169,558,016 bytes) — effectively flat
+  **Re-checked 2026-11-03 (stark, sixth pass):** ~162 MB free (169,558,016 bytes) â€” effectively flat
   vs. pass five, still >18x under the 3 GB floor. Still blocked; no worktree, no checklist item, no
-  build step. Not re-logging full detail again — nothing has changed since pass five and repeating
+  build step. Not re-logging full detail again â€” nothing has changed since pass five and repeating
   the same block six times a day is noise, not signal. Holding until Kenneth frees C: space; do not
   re-run this goal on a timer in the meantime, only on an actual signal that C: has headroom.
-  **Re-checked 2026-11-03 (stark, seventh pass):** ~154 MB free (161,316,864 bytes) — still falling,
+  **Re-checked 2026-11-03 (stark, seventh pass):** ~154 MB free (161,316,864 bytes) â€” still falling,
   still >20x under the 3 GB floor. Box also under RAM pressure this pass (2.2 GB free, floor 1.5 GB).
   Still blocked, no checklist item touched. Same condition as passes 5-6; holding, not re-logging
   further until C: actually clears.
   **Re-checked 2026-11-04 (stark):** `Get-Volume -DriveLetter C` reports ~187.7 MB free (196,804,608
-  bytes) — a slight tick up from yesterday's low (~154 MB) but still >17x under the 3 GB floor, nowhere
+  bytes) â€” a slight tick up from yesterday's low (~154 MB) but still >17x under the 3 GB floor, nowhere
   near enough to run `git worktree add`. RAM is fine (3.4 GB free). Still blocked; no worktree, no
   checklist item touched. Still waiting on Kenneth to free real C: space (see memory
-  `project_c_drive_space_map`) — not re-running this on a timer until there's an actual signal of
+  `project_c_drive_space_map`) â€” not re-running this on a timer until there's an actual signal of
   headroom.
-  **Re-checked 2026-11-04 (stark, later same day):** ~189.4 MB free (189,431,808 bytes) — flat, still
+  **Re-checked 2026-11-04 (stark, later same day):** ~189.4 MB free (189,431,808 bytes) â€” flat, still
   >15x under the 3 GB floor. RAM also tight this pass (handoff pulse: ~1.78 GB free, floor 1.5 GB).
   Still blocked, no checklist item touched. Same unresolved condition as every prior pass; holding
   until Kenneth frees C: space.
   **Re-checked 2026-11-04 (stark, third pass same day):** `Get-Volume -DriveLetter C` reports ~182.3 MB
-  free (182,300,672 bytes) — still falling, still >16x under the 3 GB floor. RAM is now also BELOW its
-  own floor: 1,221,376 KB (~1.19 GB) free of 16,197,056 KB total, against a 1.5 GB floor — worse than
+  free (182,300,672 bytes) â€” still falling, still >16x under the 3 GB floor. RAM is now also BELOW its
+  own floor: 1,221,376 KB (~1.19 GB) free of 16,197,056 KB total, against a 1.5 GB floor â€” worse than
   the prior pass's 1.78 GB. Two independent stop conditions now, both trending the wrong way. No
   worktree created, no checklist item touched, no build step run. Not re-running this on a timer;
   needs Kenneth to free real C: space (see memory `project_c_drive_space_map`) before this goal can
   move at all.
   **Re-checked 2026-11-04 (stark, fourth pass same day):** `Get-Volume -DriveLetter C` reports ~167.6 MB free
-  (175,751,168 bytes) — still falling, still >17x under the 3 GB floor. This session's RAM pulse was also
-  critical (358 MB free, floor 1500 MB, commit 99%, battery 27%) — a third, severe, independent stop condition.
+  (175,751,168 bytes) â€” still falling, still >17x under the 3 GB floor. This session's RAM pulse was also
+  critical (358 MB free, floor 1500 MB, commit 99%, battery 27%) â€” a third, severe, independent stop condition.
   No worktree created, no checklist item touched, no build step run. Holding; not re-running on a timer.
-  **Re-checked 2026-11-04 (stark, fifth pass same day):** ~172.6 MB free — same critical range as every
+  **Re-checked 2026-11-04 (stark, fifth pass same day):** ~172.6 MB free â€” same critical range as every
   pass today, still >17x under the 3 GB floor. RAM fine this pass (2.6 GB free). Unchanged condition;
   still blocked, no checklist item touched. Needs Kenneth to free real C: space before this goal can move.
   **Re-checked 2026-11-04 (stark, sixth pass same day):** ~162 MB free, unchanged, still >18x under the
   3 GB floor. No lessons ledgers exist yet for this goal (`propsignal-bridge-radar.md`, `stark-content.md`
-  both absent from `bin/loops/lessons/`). Sixth identical block today — holding per the standing note
+  both absent from `bin/loops/lessons/`). Sixth identical block today â€” holding per the standing note
   above; this loop should stop firing on a timer until Kenneth frees C: space.
   **UNBLOCKED 2026-11-04 (stark, seventh pass same day):** `Get-Volume -DriveLetter C` now reports
-  ~3.31 GB free (3,306,258,432 bytes) — cleared the 3 GB floor for the first time since this goal opened
+  ~3.31 GB free (3,306,258,432 bytes) â€” cleared the 3 GB floor for the first time since this goal opened
   (prior low was ~154 MB). RAM also fine (2.27 GB free, floor 1.5 GB; `ram-floor.py --check` confirmed
   ok). Worktree created: `git worktree add ../propsignal-worktree-bridge -b feat/bridge-radar
   goal/2026-10-28-masterpiece`, run from the main checkout but not switching its branch (confirmed
   `git worktree list` shows the main checkout still on `goal/2026-10-28-masterpiece`, untouched). Free
-  space after the worktree checkout was still ~3.31 GB — worktrees share the object store, so the
+  space after the worktree checkout was still ~3.31 GB â€” worktrees share the object store, so the
   checkout itself cost almost nothing. Checklist item 1 done this pass (see above). Margin above the
-  floor is thin (~300 MB) — re-check `Get-Volume -DriveLetter C` before any future pass that might add
+  floor is thin (~300 MB) â€” re-check `Get-Volume -DriveLetter C` before any future pass that might add
   real weight (anything that touches `node_modules` or a build step).
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
@@ -114,34 +115,34 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       Mortgage, Emigrant Funding) and the exclusions that broke the regex (MERS short forms, United Wholesale, ICE
       Lender, FM Home Loans, HDC). Tests include each exclusion.
       **DONE 2026-11-04 (stark):** C: finally cleared the 3 GB floor (~3.31 GB free, up from ~162 MB this
-      morning) and RAM was fine (2.27 GB free) — `git worktree add ../propsignal-worktree-bridge -b
+      morning) and RAM was fine (2.27 GB free) â€” `git worktree add ../propsignal-worktree-bridge -b
       feat/bridge-radar goal/2026-10-28-masterpiece` ran clean from `C:\Users\lionelke\Downloads\Prop-Signal-AI`
       (main checkout untouched, still on `goal/2026-10-28-masterpiece` with Kenneth's hand-off files intact).
-      Wrote `lender_classify.py` (pure, no network, no I/O — zero imports beyond `re`) with
+      Wrote `lender_classify.py` (pure, no network, no I/O â€” zero imports beyond `re`) with
       `classify_lender`/`classify_parties`. Design: PRIVATE_BRIDGE is a closed-world curated allow-list seeded
-      from the 8 named lenders (never inferred from an entity suffix — that was the original bug); the 4 named
+      from the 8 named lenders (never inferred from an entity suffix â€” that was the original bug); the 4 named
       exclusions (HDC, United Wholesale, ICE Lender, FM Home Loans) plus MERS short forms are curated into
       RESIDENTIAL_OR_PUBLIC / MERS_NOMINEE so they can never be promoted to PRIVATE_BRIDGE; bank/GSE stays
-      pattern-matched (safe direction — missing one only loses a true positive, never fabricates a signal); any
+      pattern-matched (safe direction â€” missing one only loses a true positive, never fabricates a signal); any
       other entity-suffixed name fails closed to UNCLASSIFIED_ENTITY. Verified myself: `scripts/test_lender_classify.py`
-      (31 checks — every seed name, every named exclusion, bank/GSE, individual, the unseen-entity fail-closed
+      (31 checks â€” every seed name, every named exclusion, bank/GSE, individual, the unseen-entity fail-closed
       case, `classify_parties` co-party precedence, and a mutant that empties the curated RESIDENTIAL_OR_PUBLIC
       set to prove the check is load-bearing) passes both as `python -m scripts.test_lender_classify` and
       `python -m pytest scripts/test_lender_classify.py`. Committed on `feat/bridge-radar`
-      (`746d980`, worktree only — main checkout, push, merge and send all untouched). No Ultron audit run yet —
+      (`746d980`, worktree only â€” main checkout, push, merge and send all untouched). No Ultron audit run yet â€”
       that's the standing last checklist item, gating hand-off, not this module in isolation.
 - [x] **Bridge signal behind the flag**: ACRIS `MTGE` from a private/bridge lender to an entity borrower, recorded
       9-24 months before the run day, no `SAT`/`SATI`/`PSAT` on the lot after it -> `"Private Loan Maturing"`, added
       to `SIGNAL_TIERS` with a provisional tier flagged for Kenneth. Receipts on the row: document_id, CRFN, lender,
       amount, recorded date, payoff-check timestamp. Offline fixtures; a mutant of each filter clause fails a test.
       **DONE 2026-11-04 (stark):** RAM recovered (1873 MB free, floor 1500) and C: held ~3.0 GB free (right at the
-      3 GB floor — thin margin, re-check before any future heavy step). Wrote `bridge_signal.py` (pure, no network;
+      3 GB floor â€” thin margin, re-check before any future heavy step). Wrote `bridge_signal.py` (pure, no network;
       one local import of `signals.SIGNAL_TIERS` inside `evaluate()`, mirroring `connectors/acris.py`'s own pattern
       so the tier has exactly one source of truth instead of a second copy that could drift). `evaluate()` fails
       closed on seven independent clauses: flag off (`PROPSIGNAL_BRIDGE_SIGNAL`, default off), `doc_type != "MTGE"`,
       lender not `lender_classify.PRIVATE_BRIDGE`, borrower has no entity suffix, `recorded_datetime` missing or
       unparseable, outside the 9-24 month window, or a `SAT`/`SATI`/`PSAT` recorded on the LOT on or after the MTGE
-      (deliberately lot-level only — checklist item 1's simpler read; the loan-level refinement the 11-02 audit
+      (deliberately lot-level only â€” checklist item 1's simpler read; the loan-level refinement the 11-02 audit
       proved necessary is checklist item 4, not this one). Added `"Private Loan Maturing": 3` to `signals.SIGNAL_TIERS`
       with a comment marking it PROVISIONAL pending Kenneth's ratification; `connectors.acris.PRODUCTION_DOC_TYPES`
       is untouched (asserted by a regression check in the test). Verified myself: `scripts/test_bridge_signal.py`
@@ -150,9 +151,9 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       satisfaction codes at same-day and day-after, the receipt shape, the SIGNAL_TIERS consistency invariant, and
       the PRODUCTION_DOC_TYPES regression check) passes both as `python -m scripts.test_bridge_signal` and
       `python -m pytest scripts/test_bridge_signal.py`; re-ran `scripts/test_lender_classify.py` alongside it to
-      confirm checklist item 1 is still green. Committed on `feat/bridge-radar` (`3f6a100`, worktree only — main
+      confirm checklist item 1 is still green. Committed on `feat/bridge-radar` (`3f6a100`, worktree only â€” main
       checkout at `C:\Users\lionelke\Downloads\Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` via
-      `git worktree list`; push, merge and send all untouched). No Ultron audit run yet — that's the standing last
+      `git worktree list`; push, merge and send all untouched). No Ultron audit run yet â€” that's the standing last
       checklist item.
 - [x] **LLC -> person via HPD** (existing connector): HeadOfficer / IndividualOwner / Officer / JointOwner with first
       and last name -> named owner with the registration id as receipt, ONLY when that registration's CorporateOwner
@@ -161,75 +162,75 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       (11-02 audit: named 33%, strict tie 17%, live-registration tie 3%; see RELIP-WEDGES.md "Audit".)
       **DONE 2026-11-04 (stark):** RAM ok (2092 MB free, floor 1500) and C: ~3.03 GB free (thin, right at the
       3 GB floor) at the start of this pass. Wrote `llc_to_person.py` (pure, no network/IO beyond an optional
-      clock read — mirrors `bridge_signal.py`'s shape), built on `connectors/nyc_hpd_registrations.py`'s
+      clock read â€” mirrors `bridge_signal.py`'s shape), built on `connectors/nyc_hpd_registrations.py`'s
       `fetch_snapshot()` output (reused, not forked). `trace()`: a registration ties to the borrower ONLY on an
       exact normalized match (`_norm`: uppercase, periods/commas dropped, whitespace collapsed) between a
       borrower name and one of that registration's CorporateOwner contacts; a "near match" (same base once the
       legal-entity suffix is stripped via `_base`, e.g. "123 Main St LLC" vs "123 Main St Corp") is NEVER
-      auto-accepted as a tie — it returns `near_match_needs_human_check` with the registration id and candidate
+      auto-accepted as a tie â€” it returns `near_match_needs_human_check` with the registration id and candidate
       name instead. On a tied registration, a HeadOfficer/IndividualOwner/Officer/JointOwner contact with BOTH a
       first and last name is the named owner, receipted by `registration_id`; a tie with no such contact still
       reads `entity_only` (a tie alone is not a person). Each named match carries its own `registration_status`
-      (CURRENT/LAPSED/UNKNOWN from `registrationenddate` vs `today`) and `registration_end_date` — a missing end
+      (CURRENT/LAPSED/UNKNOWN from `registrationenddate` vs `today`) and `registration_end_date` â€” a missing end
       date is UNKNOWN, never defaulted to CURRENT, and a past end date is LAPSED with its date shown, never
       CURRENT. Verified myself: `scripts/test_llc_to_person.py` (24 checks: exact tie + named officer,
       punctuation/case/whitespace normalization, a tie with no named-type contact, the near-match path, no tie,
       empty snapshot, no borrower names given, all three registration-status branches, an end-to-end
       lapsed-and-named case, first-name-only/last-name-only rejected, a non-named contact type (Agent) on a tie
       rejected, two registrations on one BBL judged independently, a co-borrower list, plus two load-bearing
-      mutants — emptying the suffix-strip collapses the near-match path, and removing the first+last check lets
+      mutants â€” emptying the suffix-strip collapses the near-match path, and removing the first+last check lets
       a bare contact through as named) passes both as `python -m scripts.test_llc_to_person` and
       `python -m pytest scripts/test_llc_to_person.py`; re-ran `test_lender_classify.py` and `test_bridge_signal.py`
-      alongside it via pytest — all 3 suites green together. Committed on `feat/bridge-radar` (`55c4d8e`, worktree
-      only — main checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` via
+      alongside it via pytest â€” all 3 suites green together. Committed on `feat/bridge-radar` (`55c4d8e`, worktree
+      only â€” main checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` via
       `git worktree list`, its modified/untracked files are Kenneth's own pre-existing hand-off work, untouched by
       this pass; push, merge and send all untouched). By the end of this pass RAM had dropped sharply (597 MB
-      free, BELOW the 1500 MB floor) and C: was back down to ~2.03 GB (under the 3 GB floor) — re-check both
+      free, BELOW the 1500 MB floor) and C: was back down to ~2.03 GB (under the 3 GB floor) â€” re-check both
       before any future heavy step (checklist items 4-7 are all pure-module work like this one, so likely fine,
-      but check first). No Ultron audit run yet — that's the standing last checklist item.
+      but check first). No Ultron audit run yet â€” that's the standing last checklist item.
       **HELD 2026-11-04 (stark, next pass):** Before starting checklist item 4 (loan-level payoff/refinance
       rules), ran the standing pre-flight: `ram-floor.py --check` reported 836 MB free against the 1500 MB
-      floor — BELOW, same stop condition this goal has hit repeatedly on the C: side. `Get-Volume -DriveLetter C`
-      also back down to ~2.01 GB free (2,160,738,304 bytes) — under the 3 GB floor again too. Two independent
+      floor â€” BELOW, same stop condition this goal has hit repeatedly on the C: side. `Get-Volume -DriveLetter C`
+      also back down to ~2.01 GB free (2,160,738,304 bytes) â€” under the 3 GB floor again too. Two independent
       stop conditions. This session's own handoff pulse separately flagged critical RAM for the thread itself.
       Did not touch any file under the worktree, did not start item 4. No lessons ledgers exist yet for this
-      goal (`bin/loops/lessons/propsignal-bridge-radar.md` / `stark-content.md` both still absent) — none to
+      goal (`bin/loops/lessons/propsignal-bridge-radar.md` / `stark-content.md` both still absent) â€” none to
       apply. Holding; not re-running on a timer, only on a signal that RAM/C: have actually recovered.
       **HELD 2026-11-04 (stark, next pass):** Standing pre-flight again before starting item 4:
-      `ram-floor.py --check` reported 453 MB free against the 1500 MB floor — BELOW, worse than the prior
+      `ram-floor.py --check` reported 453 MB free against the 1500 MB floor â€” BELOW, worse than the prior
       pass (836 MB) and worse than this session's own handoff pulse warning. `Get-Volume -DriveLetter C`
-      reports ~2.01 GB free (2,154,594,304 bytes) — also under the 3 GB floor again. Both independent stop
+      reports ~2.01 GB free (2,154,594,304 bytes) â€” also under the 3 GB floor again. Both independent stop
       conditions still active, same pattern as every prior hold today. Did not touch any file under the
-      worktree, did not start item 4. Lessons ledgers still absent — none to apply. Holding; not re-running
+      worktree, did not start item 4. Lessons ledgers still absent â€” none to apply. Holding; not re-running
       on a timer, only on a signal that RAM/C: have actually recovered.
       **HELD 2026-11-04 (stark, next pass):** Standing pre-flight again before starting item 4:
-      `ram-floor.py --check` reported 975 MB free against the 1500 MB floor — BELOW (this session's own
+      `ram-floor.py --check` reported 975 MB free against the 1500 MB floor â€” BELOW (this session's own
       handoff pulse separately flagged 959 MB free, critical). `Get-Volume -DriveLetter C` reports ~1.98 GB
-      free (2,127,933,440 bytes) — also under the 3 GB floor again. Both independent stop conditions still
+      free (2,127,933,440 bytes) â€” also under the 3 GB floor again. Both independent stop conditions still
       active, third consecutive hold on item 4 today for the same reason. Did not touch any file under the
-      worktree, did not start item 4. Lessons ledgers still absent — none to apply (confirmed again:
+      worktree, did not start item 4. Lessons ledgers still absent â€” none to apply (confirmed again:
       `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` do not exist). Holding; not
       re-running on a timer, only on a signal that RAM/C: have actually recovered. Kenneth: this box needs
-      real headroom freed (RAM and C:) before this goal can move past item 3 — see memory
+      real headroom freed (RAM and C:) before this goal can move past item 3 â€” see memory
       `project_c_drive_space_map`.
       **HELD 2026-11-04 (stark, next pass):** Standing pre-flight again before starting item 4:
-      `ram-floor.py --check` reported 280 MB free against the 1500 MB floor — BELOW, the worst reading
+      `ram-floor.py --check` reported 280 MB free against the 1500 MB floor â€” BELOW, the worst reading
       yet (this session's own handoff pulse separately flagged the thread itself at critical RAM,
       437 MB free, commit 96%, battery 42%, warning it may be killed). `Get-Volume -DriveLetter C`
-      reports ~1.50 GB free (1,607,237,632 bytes) — also under the 3 GB floor. Both independent stop
+      reports ~1.50 GB free (1,607,237,632 bytes) â€” also under the 3 GB floor. Both independent stop
       conditions still active. Did not touch any file under the worktree, did not start item 4. Lessons
       ledgers confirmed still absent (`bin/loops/lessons/propsignal-bridge-radar.md` and
-      `stark-content.md` do not exist) — none to apply. Holding; not re-running on a timer, only on a
+      `stark-content.md` do not exist) â€” none to apply. Holding; not re-running on a timer, only on a
       signal that RAM/C: have actually recovered.
       **HELD 2026-11-04 (stark, next pass):** Standing pre-flight again before starting item 4:
-      `ram-floor.py --check` reported 405 MB free against the 1500 MB floor — BELOW (this session's own
+      `ram-floor.py --check` reported 405 MB free against the 1500 MB floor â€” BELOW (this session's own
       handoff pulse separately flagged the thread itself critical: 477 MB free, floor 1500, commit 95%,
-      battery 40%). `Get-Volume -DriveLetter C` reports ~1.48 GB free (1,590,870,016 bytes) — also under
+      battery 40%). `Get-Volume -DriveLetter C` reports ~1.48 GB free (1,590,870,016 bytes) â€” also under
       the 3 GB floor. Both independent stop conditions still active, same pattern as every prior hold
       today. Did not touch any file under the worktree, did not start item 4. Lessons ledgers still
-      absent — none to apply. Holding; not re-running on a timer, only on a signal that RAM/C: have
+      absent â€” none to apply. Holding; not re-running on a timer, only on a signal that RAM/C: have
       actually recovered. Kenneth: this box still needs real headroom freed (RAM and C:) before this
-      goal can move past item 3 — see memory `project_c_drive_space_map`.
+      goal can move past item 3 â€” see memory `project_c_drive_space_map`.
 - [x] **Loan-level payoff and refinance rules** (11-02 audit corrected the lot-level rule, which was wrong 5 of 8
       times): a satisfaction closes the loan only if it names this loan's lender; a newer MTGE from the same lender
       is an advance (still open); a DEED or a different lender's MTGE closes it. Fixture tests for all four.
@@ -356,35 +357,35 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
 - [x] **Still-true recheck at hand-off**: the existing hand-off gate refuses a bridge row whose lot gained a
       satisfaction since its `checked_at`, alongside the existing listing and DOS-zone rechecks. Test proves it.
       **DONE (stark, found already-committed 2026-11-05 01:54:40, verified this pass):** this increment was built
-      and committed on `feat/bridge-radar` (`38359b8`, "checklist item 5" in the commit message — a numbering slip,
+      and committed on `feat/bridge-radar` (`38359b8`, "checklist item 5" in the commit message â€” a numbering slip,
       the content matches checklist item 6 exactly) by an earlier pass that never updated this file. Pre-flight
-      this pass: RAM ok (2591 MB free, floor 1500); C: ~1.86 GB free (2,000,936,960 bytes) — under the 3 GB
+      this pass: RAM ok (2591 MB free, floor 1500); C: ~1.86 GB free (2,000,936,960 bytes) â€” under the 3 GB
       worktree-creation floor, but no worktree/build step needed since one already exists and this was pure
-      verification. Read `bridge_recheck.py` (pure, no network/IO, one import of `loan_status.closes_loan` —
+      verification. Read `bridge_recheck.py` (pure, no network/IO, one import of `loan_status.closes_loan` â€”
       deliberately does NOT reuse `bridge_signal.py`'s cruder `lot_has_satisfaction_after()`, the lot-level filter
       checklist item 4's audit found wrong 5/8 times): `recheck()` walks `lot_documents` fetched fresh at
       hand-off time, applies `loan_status.closes_loan()` per document on/after the receipt's own
       `recorded_datetime`, and returns CLEAN or a receipted `KILL:<DOC_TYPE>@<date>` label; an unparseable/missing
       receipt date fails closed to `KILL:UNPARSEABLE_RECORDED_DATE`, never CLEAN. Read the gate wiring in
       `scripts/verify_rtxl_handoff.py::gate_check()`: imports `bridge_signal.SIGNAL_NAME` (confirmed it exists,
-      `"Private Loan Maturing"`) and adds two new reasons — `bridge_recheck_missing` (a bridge row with no
-      `bridge_recheck_status`/`_source`/`_checked_at`) and `bridge_recheck_kill` (status starts with `KILL`) —
+      `"Private Loan Maturing"`) and adds two new reasons â€” `bridge_recheck_missing` (a bridge row with no
+      `bridge_recheck_status`/`_source`/`_checked_at`) and `bridge_recheck_kill` (status starts with `KILL`) â€”
       alongside the existing `post_rtxl_status`/`post_signal_status` listing/DOS-zone rechecks, gated only on rows
       where `signal_literal == SIGNAL_NAME` so non-bridge rows are untouched. Verified myself: ran
       `scripts/test_bridge_recheck.py` and `scripts/test_bridge_recheck_gate.py` both as `python -m pytest` (2
       passed) and as their own `python -m scripts.test_*` self-test mode (all named cases green, including the
       load-bearing mutants: removing the receipt-date fail-closed check breaks two ways, removing the date floor
       lets a prior document wrongly close a loan, removing the new gate clause lets a receipt-less or KILL bridge
-      row pass — each mutant test asserts the original clean test would now fail). Re-ran the full prior suite
-      (`test_loan_status`, `test_bridge_signal`, `test_lender_classify`, `test_llc_to_person`) alongside it — all
+      row pass â€” each mutant test asserts the original clean test would now fail). Re-ran the full prior suite
+      (`test_loan_status`, `test_bridge_signal`, `test_lender_classify`, `test_llc_to_person`) alongside it â€” all
       green. Ran the repo's broader `pytest scripts/` to check for regressions from this wiring: 157 passed, 1
-      pre-existing failure (`test_signal_provenance.py`, NJ sheriff-sale/Daniel's-Law gate — last touched by
+      pre-existing failure (`test_signal_provenance.py`, NJ sheriff-sale/Daniel's-Law gate â€” last touched by
       commits `35a34c4`/`4b2ca66`, long before this branch existed, unrelated to bridge-radar) and 4 pre-existing
-      collection errors (`pandas` missing — `test_groq_smoke.py` etc., unrelated files, consistent with this
+      collection errors (`pandas` missing â€” `test_groq_smoke.py` etc., unrelated files, consistent with this
       goal's own hard rule that `pandas` is unsafe on this box). Nothing in this item's scope regressed. No new
-      commit needed — `38359b8` already captures the verified work; main checkout at `Prop-Signal-AI` confirmed
-      untouched, still on `goal/2026-10-28-masterpiece`. No Ultron audit run yet — that's the standing last
-      checklist item. **Process note for Kenneth:** this goal file went stale by one full checklist item — a prior
+      commit needed â€” `38359b8` already captures the verified work; main checkout at `Prop-Signal-AI` confirmed
+      untouched, still on `goal/2026-10-28-masterpiece`. No Ultron audit run yet â€” that's the standing last
+      checklist item. **Process note for Kenneth:** this goal file went stale by one full checklist item â€” a prior
       pass did real, verified, committed work and stopped without recording it here. Worth checking whether that
       pass's write to this file failed/raced, since the same gap could recur on the next item.
 - [x] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
@@ -1063,174 +1064,174 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       licensed data vendor). No file touched, no network call, no commit this pass. Stopping here per
       instruction: this is the first unchecked objective and it is blocked on something only Kenneth can do.
       **RE-CHECKED 2026-11-10 (stark):** lessons ledgers re-confirmed absent (`bin/loops/lessons/`
-      directory listing — neither `propsignal-bridge-radar.md` nor `stark-content.md` present), nothing to
+      directory listing â€” neither `propsignal-bridge-radar.md` nor `stark-content.md` present), nothing to
       apply. Pre-flight clear: RAM 3616 MB free (floor 1500, ok), C: ~9.57 GB free, well clear. `DECISIONS.md`
-      tail re-read in full — still ends at R3 (2026-11-02), no new entry answering the three-way lender-list
+      tail re-read in full â€” still ends at R3 (2026-11-02), no new entry answering the three-way lender-list
       question. Worktree confirmed clean at `ff48042` on `feat/bridge-radar`; main checkout confirmed via
       `git branch --show-current` still on `goal/2026-10-28-masterpiece`, untouched. Two calendar days have
-      passed since the 2026-11-08 full-parity sweep — still short of the "several more days" bar that pass's
+      passed since the 2026-11-08 full-parity sweep â€” still short of the "several more days" bar that pass's
       own stopping rule set before another live window is worth testing on its own merits, and the 2026-11-07
       diagnostic already isolated lender-clause scarcity (not timing or sample size) as the binding constraint,
       so re-paging today would not be a meaningful new test. Did not touch any file under the worktree, did
       not touch the network, did not start the Coverage report script. **Item stays unchecked, genuinely
-      blocked on Kenneth** — same unresolved three-way choice. No file touched, no network call, no commit
+      blocked on Kenneth** â€” same unresolved three-way choice. No file touched, no network call, no commit
       this pass. Stopping here per instruction: the first unchecked objective is blocked on something only
       Kenneth can do.
       **RE-CHECKED 2026-11-10 (stark, same day, next pass):** lessons ledgers still absent; `DECISIONS.md`
       unchanged since R3; worktree clean at `ff48042`, main checkout untouched on `goal/2026-10-28-masterpiece`;
-      RAM ok (3118 MB free). No change since the RE-CHECKED note directly above (same calendar day) — holding
+      RAM ok (3118 MB free). No change since the RE-CHECKED note directly above (same calendar day) â€” holding
       without re-paging or re-logging further detail, per that note's own stopping rule. **Still blocked on
       Kenneth** (widen curated `PRIVATE_BRIDGE` / wait several more days / licensed vendor). No file touched
       beyond this line, no network call, no commit.
       **RE-CHECKED 2026-11-12 (stark):** lessons ledgers checked first (`bin/loops/lessons/propsignal-bridge-radar.md`,
-      `stark-content.md`) — both still absent via directory listing, nothing to apply. Pre-flight:
-      `py -3 -I bin/agents/ram-floor.py --check` reported 1326 MB free against the 1500 MB floor — BELOW (this
+      `stark-content.md`) â€” both still absent via directory listing, nothing to apply. Pre-flight:
+      `py -3 -I bin/agents/ram-floor.py --check` reported 1326 MB free against the 1500 MB floor â€” BELOW (this
       session's own handoff pulse separately flagged the same box critical: 1024 MB free, floor 1500, commit 90%,
       battery 63%). Per this goal's own established discipline (every prior below-floor RAM reading has held,
       regardless of how light the pending step looked), held rather than starting anything. Independent of RAM:
-      re-read `DECISIONS.md` tail in full — still ends at R3 (2026-11-02), no new entry answers the three-way
+      re-read `DECISIONS.md` tail in full â€” still ends at R3 (2026-11-02), no new entry answers the three-way
       lender-list question (widen curated `PRIVATE_BRIDGE` with named lenders / wait several more days before
       re-testing / licensed data vendor). Worktree confirmed clean at `ff48042` on `feat/bridge-radar`; main
       checkout confirmed via `git branch --show-current` still on `goal/2026-10-28-masterpiece`, untouched. Four
       calendar days have passed since the 2026-11-08 full-parity sweep, which may now clear the "several more
-      days" bar that sweep's own stopping rule set — but with RAM below floor this pass, a fresh live network
+      days" bar that sweep's own stopping rule set â€” but with RAM below floor this pass, a fresh live network
       call is held regardless (the goal's RAM-floor discipline is independent of and does not defer to the
       days-elapsed question). Did not touch any file under the worktree, did not touch the network, did not
       start the Coverage report script. **Item stays unchecked, blocked on two independent conditions this
       pass**: Kenneth's unanswered three-way choice, and this box's RAM below its own floor. No file touched
       beyond this line, no network call, no commit. Stopping here per instruction: the first unchecked objective
       is blocked. Kenneth: box is under memory pressure again (1024-1326 MB free, floor 1500 MB, commit 90%,
-      battery 63%) — worth freeing RAM or arming the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm self`)
+      battery 63%) â€” worth freeing RAM or arming the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm self`)
       before the next pass; separately, if you want to test a live window now that 4 days have passed since the
       last full-parity sweep, that still needs RAM above floor first.
       **RE-CHECKED 2026-11-12 (stark, same day, next pass):** lessons ledgers re-confirmed absent
       (`bin/loops/lessons/propsignal-bridge-radar.md`, `stark-content.md` both file-not-found), nothing to apply.
-      Pre-flight: `py -3 -I bin/agents/ram-floor.py --check` reported 620 MB free against the 1500 MB floor —
+      Pre-flight: `py -3 -I bin/agents/ram-floor.py --check` reported 620 MB free against the 1500 MB floor â€”
       BELOW, worse than this same day's earlier re-check (1326 MB) and worse than this session's own handoff
-      pulse (795 MB free, commit 92%, battery 62% — flagged the thread itself at risk of being killed). Per this
+      pulse (795 MB free, commit 92%, battery 62% â€” flagged the thread itself at risk of being killed). Per this
       goal's own established discipline (every prior below-floor RAM reading has held), held rather than starting
-      anything or touching the network. Independent of RAM: `DECISIONS.md` unchanged since R3 — Kenneth has still
+      anything or touching the network. Independent of RAM: `DECISIONS.md` unchanged since R3 â€” Kenneth has still
       not answered the three-way lender-list question (widen curated `PRIVATE_BRIDGE` with named lenders / wait
       several more days before re-testing / licensed data vendor). Did not touch any file under the worktree, did
       not touch the network, did not start the Coverage report script. **Item stays unchecked, blocked on two
       independent conditions**: Kenneth's unanswered three-way choice, and this box's RAM now critically below its
       own floor (620 MB free). No worktree file touched, no network call, no commit this pass. Stopping here per
-      instruction — this is the first unchecked objective and it is blocked. Kenneth: this session flagged itself
+      instruction â€” this is the first unchecked objective and it is blocked. Kenneth: this session flagged itself
       at risk of being killed (795 MB free at pulse time, now 620 MB); worth arming the handoff lifeboat
       (`py -3 os/forge/keeper/handoff.py arm self`) or freeing RAM before any further pass on this goal.
       **RE-CHECKED 2026-11-12 (stark, third pass same day):** lessons ledgers re-confirmed absent, nothing to
-      apply. `py -3 -I bin/agents/ram-floor.py --check` reported 980 MB free against the 1500 MB floor — still
+      apply. `py -3 -I bin/agents/ram-floor.py --check` reported 980 MB free against the 1500 MB floor â€” still
       BELOW (this session's own handoff pulse separately flagged the thread critical: 596 MB free, floor 1500,
-      commit 93%). `DECISIONS.md` tail re-read — still ends at R3 (2026-11-02), Kenneth has not answered the
+      commit 93%). `DECISIONS.md` tail re-read â€” still ends at R3 (2026-11-02), Kenneth has not answered the
       three-way lender-list question. Main checkout confirmed via `git branch --show-current` still on
       `goal/2026-10-28-masterpiece`, untouched. Both blocking conditions from this same day's two prior
       re-checks are unchanged. Did not touch any file under the worktree, did not touch the network, did not
-      start the Coverage report script, made no commit. Stopping here per instruction — the first unchecked
+      start the Coverage report script, made no commit. Stopping here per instruction â€” the first unchecked
       objective is blocked on something only Kenneth can do (plus this box's RAM, now worse than either
       earlier check today). Not logging further near-duplicate detail; next pass should check for an actual
       change in one of: Kenneth's answer, RAM clearing the floor, or several more days having passed.
       **RE-CHECKED 2026-11-12 (stark, fourth pass same day):** lessons ledgers re-confirmed absent
       (`bin/loops/lessons/propsignal-bridge-radar.md`, `stark-content.md` both file-not-found), nothing to
       apply. Pre-flight: `py -3 -I bin/agents/ram-floor.py --check` reported 1410 MB free against the 1500 MB
-      floor — still BELOW (this session's own handoff pulse separately flagged the thread itself critical: 928
+      floor â€” still BELOW (this session's own handoff pulse separately flagged the thread itself critical: 928
       MB free, commit 93%, battery 60%, warning it may be killed). Per this goal's own established discipline
       (every prior below-floor reading has held), held rather than starting anything or touching the network.
       Independent of RAM: re-read `Prop-Signal-AI/docs/goal-2026-10-28/DECISIONS.md` in full (58 lines, #1-9 +
-      R1-R3) — still ends at R3 (2026-11-02), Kenneth has still not answered the three-way lender-list question
+      R1-R3) â€” still ends at R3 (2026-11-02), Kenneth has still not answered the three-way lender-list question
       (widen curated `PRIVATE_BRIDGE` with named lenders / wait several more days before re-testing / licensed
       data vendor). Did not touch any file under the worktree, did not touch the network, did not start the
-      Coverage report script, made no commit. Stopping here per instruction — the first unchecked objective is
+      Coverage report script, made no commit. Stopping here per instruction â€” the first unchecked objective is
       blocked on two independent conditions (Kenneth's unanswered choice, and this box's RAM below its own
       floor). Kenneth: this thread itself flagged near-critical memory this pass (928 MB free at pulse time,
-      1410 MB on direct check moments later) — worth arming the handoff lifeboat
+      1410 MB on direct check moments later) â€” worth arming the handoff lifeboat
       (`py -3 os/forge/keeper/handoff.py arm self`) or freeing RAM before the next pass on this goal.
       **RE-CHECKED 2026-11-12 (stark, fifth pass same day):** lessons ledgers re-confirmed absent. Direct
-      `ram-floor.py --check`: 715 MB free, floor 1500 — BELOW, same stop condition as every pass today.
-      `DECISIONS.md` re-read in full: still ends at R3, unchanged — Kenneth has not answered the three-way
+      `ram-floor.py --check`: 715 MB free, floor 1500 â€” BELOW, same stop condition as every pass today.
+      `DECISIONS.md` re-read in full: still ends at R3, unchanged â€” Kenneth has not answered the three-way
       lender-list question. No file touched, no network call, no commit. Holding per the standing stopping
       rule; this session's own handoff pulse separately flagged critical RAM (419 MB free, commit 97%,
-      battery 59%) — Kenneth, consider arming the lifeboat (`py -3 os/forge/keeper/handoff.py arm self`).
+      battery 59%) â€” Kenneth, consider arming the lifeboat (`py -3 os/forge/keeper/handoff.py arm self`).
       **RE-CHECKED 2026-11-12 (stark, sixth pass same day):** lessons ledgers re-confirmed absent, nothing to
-      apply. Direct `ram-floor.py --check`: 569 MB free, floor 1500 — still BELOW, same two-way block as every
+      apply. Direct `ram-floor.py --check`: 569 MB free, floor 1500 â€” still BELOW, same two-way block as every
       pass today (RAM floor + Kenneth's unanswered three-way lender-list choice). This session's own handoff
-      pulse separately flagged the thread itself in DANGER (212 MB free, commit 99%, battery 58%) — more
+      pulse separately flagged the thread itself in DANGER (212 MB free, commit 99%, battery 58%) â€” more
       severe than the box-level RAM reading, a second independent reason to do nothing heavier than this note.
       Not re-reading `DECISIONS.md` again this pass (unchanged on five straight checks today); not repeating
       the full prior detail per this item's own standing discipline against noise. No file touched, no network
       call, no commit. Holding. Kenneth: arm the lifeboat (`py -3 os/forge/keeper/handoff.py arm self`) or
-      `/exit` this thread before the next pass — it is at higher risk of dying than the box's RAM floor alone
+      `/exit` this thread before the next pass â€” it is at higher risk of dying than the box's RAM floor alone
       would suggest.
       **RE-CHECKED 2026-11-12 (stark, seventh pass same day):** direct `ram-floor.py --check`: 737 MB free,
-      floor 1500 — still BELOW, same two-way block (RAM floor + Kenneth's unanswered three-way lender-list
+      floor 1500 â€” still BELOW, same two-way block (RAM floor + Kenneth's unanswered three-way lender-list
       choice). This session's own handoff pulse flagged DANGER again (592 MB free, commit 93%, battery 57%).
       No file touched, no network call, no commit. Holding; not re-logging further detail per standing
       discipline against noise until RAM clears or Kenneth answers.
       **RE-CHECKED 2026-11-12 (stark, eighth pass same day):** direct `ram-floor.py --check`: 894 MB free,
-      floor 1500 — still BELOW, same two-way block (RAM floor + Kenneth's unanswered three-way lender-list
+      floor 1500 â€” still BELOW, same two-way block (RAM floor + Kenneth's unanswered three-way lender-list
       choice). This thread's own handoff pulse flagged DANGER (975 MB free, commit 93%, battery 57%) before
       this pass even started. No file touched, no network call, no commit. Holding; not re-logging further
       detail per standing discipline against noise until RAM clears or Kenneth answers.
       **RE-CHECKED 2026-11-13 (stark):** lessons ledgers checked first (`bin/loops/lessons/propsignal-bridge-radar.md`,
-      `stark-content.md`) — both confirmed absent (file-not-found), nothing to apply. Pre-flight: direct
-      `py -3 -I bin/agents/ram-floor.py --check` reported 201 MB free against the 1500 MB floor — BELOW, the
+      `stark-content.md`) â€” both confirmed absent (file-not-found), nothing to apply. Pre-flight: direct
+      `py -3 -I bin/agents/ram-floor.py --check` reported 201 MB free against the 1500 MB floor â€” BELOW, the
       most severe reading logged anywhere in this goal's history (prior worst was 212 MB on 2026-11-12). This
       session's own handoff pulse separately flagged the thread itself in DANGER (980 MB free at pulse time,
       commit 90%, battery 16%, explicit warning it may be killed). Per this goal's own established discipline
       (every prior below-floor RAM reading has held, regardless of how light the pending step looked), held
       rather than starting anything, touching the network, or starting the Coverage report script. Independent
-      of RAM: re-read `DECISIONS.md` in full — still ends at R3 (2026-11-02), Kenneth has still not answered the
+      of RAM: re-read `DECISIONS.md` in full â€” still ends at R3 (2026-11-02), Kenneth has still not answered the
       three-way lender-list question (widen curated `PRIVATE_BRIDGE` with named lenders / wait several more days
       before re-testing / licensed data vendor) blocking the Exclusivity ledger item. No file touched beyond this
-      note, no network call, no commit. Stopping here per instruction — the first unchecked objective is blocked
+      note, no network call, no commit. Stopping here per instruction â€” the first unchecked objective is blocked
       on two independent conditions (Kenneth's unanswered choice, and this box's RAM, now critically below its
       own floor with a dying-battery thread on top). Kenneth: battery is at 16% and this thread flagged itself at
-      risk of being killed — worth plugging in and/or arming the handoff lifeboat
+      risk of being killed â€” worth plugging in and/or arming the handoff lifeboat
       (`py -3 os/forge/keeper/handoff.py arm self`) before the next pass on this or any other goal.
-      **RE-CHECKED 2026-11-13 (stark, next pass):** lessons ledgers checked first — both
+      **RE-CHECKED 2026-11-13 (stark, next pass):** lessons ledgers checked first â€” both
       `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` still absent, nothing to apply.
       Pre-flight: direct `py -3 -I bin/agents/ram-floor.py --check` reported 1435 MB free against the 1500 MB
-      floor — still BELOW (this session's own handoff pulse separately flagged DANGER on the thread itself:
-      311 MB free, commit 89%, battery 11%, explicit warning it may be killed — worse than the 980 MB/16%
+      floor â€” still BELOW (this session's own handoff pulse separately flagged DANGER on the thread itself:
+      311 MB free, commit 89%, battery 11%, explicit warning it may be killed â€” worse than the 980 MB/16%
       reading the pass above logged). Per this goal's own established discipline, held rather than starting
       anything, touching the network, or starting the Coverage report script. Independent of RAM: re-read
-      `DECISIONS.md` tail in full — still ends at R3 (2026-11-02), Kenneth has still not answered the
+      `DECISIONS.md` tail in full â€” still ends at R3 (2026-11-02), Kenneth has still not answered the
       three-way lender-list question (widen curated `PRIVATE_BRIDGE` with named lenders / wait several more
       days before re-testing / licensed data vendor) blocking the Exclusivity ledger item. Confirmed via
       `git branch --show-current`: worktree still on `feat/bridge-radar`, main checkout at `Prop-Signal-AI`
       still on `goal/2026-10-28-masterpiece`, both untouched. No file touched beyond this note, no network
-      call, no commit. Stopping here per instruction — the first unchecked objective is blocked on two
+      call, no commit. Stopping here per instruction â€” the first unchecked objective is blocked on two
       independent conditions (Kenneth's unanswered choice, and this box's RAM below its own floor), with this
       session's own thread now at higher risk (311 MB free, battery 11%) than the box-level reading alone
       suggests. Kenneth: plug in and/or arm the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm self`)
       or `/exit` this thread before the next pass on this or any other goal.
       **RE-CHECKED 2026-11-13 (stark, next pass):** lessons ledgers re-confirmed absent, nothing to apply.
-      Direct `ram-floor.py --check`: 926 MB free, floor 1500 — still BELOW, same block as both prior passes
-      today. `DECISIONS.md` re-read in full: still ends at R3 (2026-11-02), unchanged — Kenneth has not
+      Direct `ram-floor.py --check`: 926 MB free, floor 1500 â€” still BELOW, same block as both prior passes
+      today. `DECISIONS.md` re-read in full: still ends at R3 (2026-11-02), unchanged â€” Kenneth has not
       answered the three-way lender-list question. Five calendar days have now passed since the 2026-11-08
-      full-parity sweep, crossing into "several more days" for the first time — but per the 2026-11-12 note,
+      full-parity sweep, crossing into "several more days" for the first time â€” but per the 2026-11-12 note,
       the RAM-floor discipline is independent of and does not defer to the days-elapsed question, so that
       alone doesn't authorize a fresh live network call while RAM stays below floor. No file touched, no
       network call, no commit. Holding. Kenneth: box RAM is critically low again this session (926 MB free,
-      floor 1500) — worth freeing RAM or arming the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm
+      floor 1500) â€” worth freeing RAM or arming the handoff lifeboat (`py -3 os/forge/keeper/handoff.py arm
       self`) before the next pass; separately, once RAM clears, five days elapsed may now be enough to
       justify one more live window test on "wait for a later day," independent of whether you've answered
       the lender-list question yet.
       **RE-CHECKED 2026-11-13 (stark, next pass):** lessons ledgers re-confirmed absent
       (`bin/loops/lessons/propsignal-bridge-radar.md`, `stark-content.md` both file-not-found), nothing to
       apply. Pre-flight: direct `py -3 -I bin/agents/ram-floor.py --check` reported 1082 MB free against the
-      1500 MB floor — still BELOW, same block as every pass today (this session's own handoff pulse separately
+      1500 MB floor â€” still BELOW, same block as every pass today (this session's own handoff pulse separately
       flagged 1097 MB free, commit 88%, battery 10%). Per this goal's own established discipline (every prior
       below-floor RAM reading has held, regardless of how light the pending step looked, and independent of the
       days-elapsed question per the 2026-11-12 note), held rather than starting anything or touching the
-      network. Independent of RAM: re-read `DECISIONS.md` tail in full — still ends at R3 (2026-11-02), Kenneth
+      network. Independent of RAM: re-read `DECISIONS.md` tail in full â€” still ends at R3 (2026-11-02), Kenneth
       has still not answered the three-way lender-list question (widen curated `PRIVATE_BRIDGE` with named
       lenders / wait several more days before re-testing / licensed data vendor). Confirmed via
       `git branch --show-current`/`git worktree list`: worktree still clean at `ff48042` on `feat/bridge-radar`,
       main checkout at `Prop-Signal-AI` still on `goal/2026-10-28-masterpiece`, both untouched. No file touched
-      beyond this note, no network call, no commit. Stopping here per instruction — the first unchecked
+      beyond this note, no network call, no commit. Stopping here per instruction â€” the first unchecked
       objective is blocked on two independent conditions (Kenneth's unanswered choice, and this box's RAM below
       its own floor). Kenneth: battery is at 10% and this box's RAM is critically low (1082-1097 MB free, floor
-      1500) — worth plugging in and freeing RAM, or arming the handoff lifeboat
+      1500) â€” worth plugging in and freeing RAM, or arming the handoff lifeboat
       (`py -3 os/forge/keeper/handoff.py arm self`), before the next pass on this or any other goal.
       **RE-CHECKED 2026-11-13 (stark, next pass):** lessons ledgers checked first -- both
       `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` still absent (confirmed via `Read`,

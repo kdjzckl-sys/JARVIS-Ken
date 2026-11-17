@@ -1,15 +1,79 @@
 [
  {
-  "id": "corner-property-management",
-  "title": "Corner Property Management",
-  "instruction": "11/16: left voicemail, email draft him",
-  "key": "corner-property-management:d059235716",
+  "id": "md-squared-property-group",
+  "title": "MD Squared Property Group",
+  "instruction": "11/16: draft an email, in a meeting right now",
+  "key": "md-squared-property-group:bb612e4b33",
   "considered": [
-   "tnardone@cp-management.com"
+   "michael@mdsquaredpropertygroup.com"
   ],
-  "to": "tnardone@cp-management.com",
+  "to": "michael@mdsquaredpropertygroup.com",
   "why": "deal's channels.email; decision-maker's own address",
-  "subject": "Following up on my voicemail",
+  "subject": "Following up on my call",
+  "voice": "ok",
+  "flags": [
+   "generic value line (no LINE entry): read before sending"
+  ],
+  "status": "DRAFT"
+ },
+ {
+  "id": "saint-james-health-inc",
+  "title": "Saint James Health, Inc.",
+  "instruction": "11/16: passing my info to her, in the meantime can you draft an email to her",
+  "key": "saint-james-health-inc:6b7c1ea4ec",
+  "considered": [
+   "first.last@saintjameshealth.com"
+  ],
+  "status": "NO ADDRESS: site read, no usable address published (6 pages). Not guessed."
+ },
+ {
+  "id": "chemed-health-center",
+  "title": "CHEMED Health Center",
+  "instruction": "11/16: called but no extension to her draft an email",
+  "key": "chemed-health-center:b44bed9955",
+  "considered": [
+   "dfriedman@chemedhealth.org",
+   "first-initial+last@chemedhealth.org"
+  ],
+  "to": "dfriedman@chemedhealth.org",
+  "why": "deal's channels.email; decision-maker's own address",
+  "subject": "Following up on my call",
+  "voice": "ok",
+  "flags": [
+   "generic value line (no LINE entry): read before sending"
+  ],
+  "status": "DRAFT"
+ },
+ {
+  "id": "sydor-optics-inc",
+  "title": "Sydor Optics, Inc.",
+  "instruction": "Going out of town, email draft him matthew@sydor.com",
+  "key": "sydor-optics-inc:d3b611ab8c",
+  "considered": [
+   "matthew@sydor.com",
+   "@sydor.com",
+   "sales@sydor.com"
+  ],
+  "to": "matthew@sydor.com",
+  "why": "given on the call; in the deal notes; decision-maker's own address",
+  "subject": "Following up on my call",
+  "voice": "ok",
+  "flags": [
+   "generic value line (no LINE entry): read before sending"
+  ],
+  "status": "DRAFT"
+ },
+ {
+  "id": "rainforest-distribution",
+  "title": "Rainforest Distribution",
+  "instruction": "orders@rainforestdistrubtion.com draft an email to this one",
+  "key": "rainforest-distribution:9b984daa05",
+  "considered": [
+   "orders@rainforestdistrubtion.com"
+  ],
+  "to": "orders@rainforestdistrubtion.com",
+  "why": "given on the call; in the deal notes",
+  "subject": "Following up on my call",
   "voice": "ok",
   "flags": [
    "generic value line (no LINE entry): read before sending"

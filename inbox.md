@@ -522,3 +522,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-17 10:00] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-17-extro-daily.md (turns=26, cost=$4.3477)
 [2026-11-17 10:28] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7593)
 [2026-11-17 11:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-17-markets-midday.md (turns=14, cost=$1.2758)
+
+- 2026-11-17 email-them: Saint James Health, Inc.: the note says to email them, but there's no real address on file (first.last@saintjameshealth.com is a template). Put the address in the deal note and save; the draft writes itself.
+[2026-11-17 14:23] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-17-markets-preclose.md (turns=12, cost=$1.7188)

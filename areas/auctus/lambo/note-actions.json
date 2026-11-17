@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-17T16:59:52.032Z",
+ "updated": "2026-11-17T17:10:06.642Z",
  "applied": {
   "renaissance-real-estate-of-hoboken-inc:8a2acfef": {
    "at": "2026-11-16T22:20:04.251Z",
@@ -395,6 +395,27 @@
    "did": [
     "callback 2026-11-17 at 2pm (asked for 2026-11-16, now due)"
    ]
+  },
+  "pure-financial-advisors:37cb6199": {
+   "at": "2026-11-17T17:04:39.950Z",
+   "id": "pure-financial-advisors",
+   "noteDate": "2026-11-16",
+   "text": "11/16: left voicemail",
+   "did": []
+  },
+  "capna-intellectual:2d2bbda2": {
+   "at": "2026-11-17T17:08:36.156Z",
+   "id": "capna-intellectual",
+   "noteDate": "2026-11-16",
+   "text": "11/16: voicemail",
+   "did": []
+  },
+  "capna-intellectual:ab2e474c": {
+   "at": "2026-11-17T17:10:06.642Z",
+   "id": "capna-intellectual",
+   "noteDate": "2026-11-16",
+   "text": "11/16: has everything, handled by his team",
+   "did": []
   }
  },
  "callbacks": {
