@@ -92,7 +92,7 @@ line, which is where leftover copy from the previous version shows up.
 | `build.py` | Week card copy lives in `WEEKS`; splices fonts and the Unity logo, renders the PDF, runs the checks |
 | `syllabus.css` | Tokens and layout. The type overrides for Poppins are the last block |
 | `syllabus.html` | Generated. Never hand-edit |
-| `Unity-in-Action-Syllabus.pdf`, `-Designed.pdf` | The outputs. They live here only; Kenneth wants them kept under unity, not copied to Downloads |
+| `Unity-in-Action-Syllabus.pdf`, `-Designed.pdf` | The outputs. Built here; the build does not copy them anywhere. Kenneth asked for copies in `~/Downloads` on 2026-11-16 ("download them on to my computer"), so after a rebuild, copy both there again |
 | `_preview-NN.png`, `_contact.png` | Pages rasterised from the PDF itself |
 
 ## Build
