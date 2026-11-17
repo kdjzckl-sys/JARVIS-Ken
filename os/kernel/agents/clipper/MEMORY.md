@@ -4,3 +4,7 @@ Owned by KERNEL (kernel). Written by clipper only, under the close ritual in its
 
 ## Live
 
+- 2026-11-16: `wiki/log.md` uses Windows-1252 encoding (not UTF-8). Use `Add-Content -Path $logPath -Value $entry -Encoding Default` for appends; pure ASCII content is safe in both encodings.
+- 2026-11-16: `agentic-evaluation.md` frontmatter accumulates duplicate `last_updated` fields across ingests. When updating, use `replace_all: true` on the Edit tool so both instances are replaced.
+- 2026-11-16: As of this ingest, the agentic-evaluation cluster is at D145; Auctus delivery surface at #160; JARVIS cluster Paper at #235. These are code-state facts — verify by reading the most recent index.md entry before assigning the next number.
+

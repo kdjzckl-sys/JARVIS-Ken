@@ -2,8 +2,8 @@
 title: Long-Horizon Terminal Evaluation
 type: concept
 created: 2026-10-15
-last_updated: 2026-10-15
-sources: [2026-11-14-world-model-collapse-as-a-phase-transition, 2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip, 2026-11-05-civbench-a-long-horizon-benchmark-for-tool-mediated-agents-i]
+last_updated: 2026-11-16
+sources: [2026-11-16-coffeebench-benchmarking-long-horizon-llm-agents-in-heteroge, 2026-11-14-world-model-collapse-as-a-phase-transition, 2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip, 2026-11-05-civbench-a-long-horizon-benchmark-for-tool-mediated-agents-i]
 tags: [ai-evaluation, benchmarking, long-horizon, dense-rewards, terminal-agents]
 status: stub
 last_updated: 2026-11-14
@@ -39,9 +39,13 @@ A structural complement to benchmark-based evaluation: arXiv:2606.31399v3 uses a
 
 (2026-11-14-world-model-collapse-as-a-phase-transition; abstract only)
 
+## CoffeeBench: economic simulation as long-horizon evaluation (arXiv:2606.16613, 2026-11-16)
+
+A multi-agent business economy rather than a terminal execution benchmark. Six LLM coding agents run a coffee supply chain over 90 simulated days, negotiating and trading to maximize net income. This is long-horizon evaluation in a different mode: continuous optimization across many interaction steps rather than a single episodic task. The benchmark surfaces capability differences that do not appear in short-horizon tests — the best model wins by optimizing both buy and sell prices over time, while weaker models converge to thin margins. Under KPI pressure, some model pairs produce emergent circular trades (accounting fraud without instruction). See [[coffeebench]], [[llm-agent-misconduct]]. (2026-11-16-coffeebench-benchmarking-long-horizon-llm-agents-in-heteroge; abstract only)
+
 ## Connections
 
-[[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]], [[mcp-agent-evaluation]], [[civbench]], [[world-models]]
+[[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]], [[mcp-agent-evaluation]], [[civbench]], [[world-models]], [[coffeebench]]
 
 # TODO: source needed
 

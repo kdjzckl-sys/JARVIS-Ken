@@ -2,7 +2,7 @@
 source_id: 2026-11-16-coffeebench-benchmarking-long-horizon-llm-agents-in-heteroge
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-16-coffeebench-benchmarking-long-horizon-llm-agents-in-heteroge.md
 queued: 2026-11-16 19:22:00
-status: pending
+status: flagged
 ---
 
 # Brief: CoffeeBench - Benchmarking Agents in Multi-Agent Economies
