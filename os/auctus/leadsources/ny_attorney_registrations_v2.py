@@ -146,6 +146,12 @@ CORP_SOFT = re.compile(r"\b(INC|INCORPORATED|CORP|CORPORATION|COMPANY|CO|LTD|LIM
 # US arms of international firms ("Hogan Lovells US LLP", "Clyde & Co US LLP"): a branch of a
 # 500+ lawyer platform whose NY count looks small because the rest of the firm is abroad.
 FOREIGN_ARM = re.compile(r"(?:\bUS|\bU\.S\.|\(US\)|\bUSA|\bAMERICAS?|\bNORTH AMERICA)\s*,?\s*(?:LLP|L\.L\.P\.|PLLC|LLC|P\.C\.)")
+# Global firms whose New York office passes every size test because most of the firm is abroad or
+# re-registered under a new name. The first four sat in the 2026-11-17 NY candidate pool and would
+# have shipped through the senior-most-admit fallback (Shearman's oldest active registrant: 1958).
+KNOWN_INTL = re.compile(r"\b(KENNEDYS|DAC BEACHCROFT|WATSON,? FARLEY|SHEARMAN (&|AND) STERLING|A&O SHEARMAN|"
+                        r"HOLMAN FENWICK|HFW|STEPHENSON HARWOOD|HILL DICKINSON|MISHCON|WITHERS ?BERGMAN|"
+                        r"BIRD (&|AND) BIRD|TAYLOR WESSING|FIELDFISHER|OSBORNE CLARKE|GOWLING)\b")
 # "X & Y" corporates and professional-services LLPs with no corporate word in the name, so a
 # same-surname attorney or the LLP suffix would make them look like a law firm.
 KNOWN_NONLAW = re.compile(r"\b(JOHNSON & JOHNSON|PROCTER & GAMBLE|MARSH & MCLENNAN|ERNST & YOUNG|BARNES & NOBLE|"
@@ -359,7 +365,7 @@ def _kind(names: str, has_law: bool) -> str:
         return "gov"
     if NONPROFIT.search(names):
         return "nonprofit"
-    if FOREIGN_ARM.search(names):
+    if FOREIGN_ARM.search(names) or KNOWN_INTL.search(names):
         return "intl"
     if CORP_HARD.search(names) or KNOWN_NONLAW.search(names) or (CORP_SOFT.search(names) and not has_law):
         return "corporate"
@@ -563,7 +569,7 @@ def run(states: set[str], limit: int = 60, days: int = 365) -> tuple[list[dict],
         "4-5+ states (mid/big law, national platforms and their branch offices dropped)",
         f"{f['kind']:,} after dropping {f['x_corporate']:,} corporate/fund/accounting/recruiter, {f['x_gov']:,} government, "
         f"{f['x_nonprofit']:,} nonprofit, {f['x_inhouse']:,} in-house/law-school, {f['x_captive']:,} insurer staff-counsel "
-        f"(the firm name is registered elsewhere as an insurer's staff counsel) and {f['x_intl']:,} US-arm-of-international-firm offices",
+        f"(the firm name is registered elsewhere as an insurer's staff counsel) and {f['x_intl']:,} international-firm offices",
         f"{f['new']:,} not already in the pipeline or a prior bmw CSV",
         f"{f['read']:,} rosters read (dated growth first, then a {recent_year}+ admit, then a shared switchboard, "
         f"then 5-25 lawyer NY offices)" + ("" if not want or f["read"] >= f["new"] else f"; stopped once {want} callable rows were in hand"),

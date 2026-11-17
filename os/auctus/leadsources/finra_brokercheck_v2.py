@@ -35,8 +35,9 @@ Why the filters exist (each one is commented where it runs):
     282 of them headquartered in CA, so rows are kept only when the main office is in `states`.
   - More than 5 branches is a national or independent-contractor network, not a boutique.
   - Captive and wholesale broker-dealers (a sponsor's or issuer's selling arm, fund
-    distributors, clearing firms, ATSs, funding portals, bank programs, trading desks)
-    have no owner running client operations, so there is nobody to sell AI ops to.
+    distributors, clearing firms, ATSs, funding portals, bank programs, trading desks, and a BD
+    whose only business is a revenue share with an affiliate) have no owner running client
+    operations, so there is nobody to sell AI ops to.
   - A phone registered to several BDs is a shared or outsourced office: kept (it is the line
     on Form BD), flagged in the notes, and reachability drops to 2.
   - A public-company or foreign parent, or 3+ entity layers above the BD (the pattern of a PE
@@ -95,6 +96,10 @@ CAPTIVE_NAME = re.compile(
 CAPTIVE_TYPES = re.compile(
     r"only one issuer or associate issuers|Mutual fund underwriter or sponsor|networking, kiosk|"
     r"ALTERNATIVE TRADING SYSTEM|\bATS\b|FUNDING PORTAL|WHOLESAL|DEALER[- ]MANAGER|CARRYING CUSTOMER", re.I)
+# A BD whose ONLY business is a revenue share with an affiliate (Solara Wealth: "Other - REVENUE SHARING";
+# Wolfpack Brokerage: revenue sharing with its affiliate "in regards to certain technology usage") is a
+# captive pass-through with no clients. Dropped only when every type is revenue sharing.
+REV_SHARE = re.compile(r"REVENUE[- ]SHAR", re.I)
 # Prop trading / floor / market-making only: no clients, so no client operations to automate.
 TRADING_ONLY = re.compile(r"^(Exchange member engaged in floor activities|Exchange member engaged in exchange "
                           r"commission|Broker or dealer making inter-dealer markets|Trading securities for own "
@@ -379,6 +384,17 @@ def _name(legal: str) -> str:
     return " ".join([full, *[s.title() if s.upper() in ("JR", "SR") else s.upper() for s in suffix]])
 
 
+def _name_mid(p: dict) -> str:
+    """_name plus middle initials, only to tell two Schedule A legal names apart ('Paul J King')."""
+    legal = p.get("raw", "")
+    if "," not in legal:
+        return p["name"]
+    parts = [x.strip(".") for x in legal.split(",", 1)[1].replace(",", " ").split()]
+    mids = [x[0].upper() for x in parts[1:] if x.upper() not in ("JR", "SR", "II", "III", "IV")]
+    first, _, rest = p["name"].partition(" ")
+    return " ".join([first, *mids, rest]).strip() if mids else p["name"]
+
+
 def _match(owner: dict, blocks: list[dict]) -> list[dict]:
     """PDF blocks that are this live Schedule A person: by CRD, else the exact normalized legal name, else a
     prefix of it ("KING, PAUL" must not take "KING, PAUL J" when Paul King has a block of his own)."""
@@ -535,7 +551,8 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
             r"Mutual fund retailer|annuities|Investment advisory", t, re.I) for t in types)
         if (any(CAPTIVE_TYPES.search(t) for t in types) or CAPTIVE_TYPES.search(nonsec)
                 or "This firm does hold or maintain funds or securities or provide clearing services" in text
-                or (types and trading * 2 >= len(types) and not client)):
+                or (types and trading * 2 >= len(types) and not client)
+                or (types and all(REV_SHARE.search(t) for t in types))):
             continue
         # An affiliated firm (often the owner's RIA) already worked = same owner, usually the same line.
         aff = _affiliate_crds(lines)
@@ -570,7 +587,9 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
             if level >= 3:
                 seat = min(seat, 4)
             blk = _seat_block(pos, mine_d)
-            p = {"name": _name(o.get("legalName", "")), "pos": pos, "seat": seat, "level": level, "pct": pct,
+            p = {"name": _name(o.get("legalName", "")), "legal": norm_key(o.get("legalName", "")),
+                 "raw": o.get("legalName", ""),
+                 "pos": pos, "seat": seat, "level": level, "pct": pct,
                  "since": blk["since"] if blk else None, "crd": (o.get("crdNumber") or "").strip(),
                  "shared": False}
             people.append(p)
@@ -653,9 +672,12 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         ph = phone10((det.get("firmAddressDetails") or {}).get("businessPhoneNumber", "")) or c["phone"]
         if is_toll_free(ph):
             ph = c["phone"]
-        dm_key = dm["crd"] or dm["name"]
-        if dm_key in dm_rows:  # one principal heading two BDs (a group of sister firms): one buyer, one lead
-            prev = dm_rows[dm_key]
+        # Fold by CRD. A principal with no CRD (not registered) folds only when the name AND the line or a
+        # FINRA affiliation match: two unrelated "Paul King"s at two firms are two leads, not one.
+        dm_key = dm["crd"] or dm["legal"]
+        prev = dm_rows.get(dm_key)
+        if prev and (dm["crd"] or prev["phone"] == ph
+                     or prev["phone_source_url"].rsplit("/", 1)[-1] in aff):  # one principal, sister BDs: one lead
             prev["notes"] = prev["notes"].replace(
                 " Not called yet.", f" {dm['name']} is also {_nice_title(dm['pos'])} of {_firm(c['name'])} "
                                     f"(CRD {crd}, line {ph}) on its Form BD. Not called yet.")
@@ -673,15 +695,22 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         fit = 5 if ma else 4 if pp or (retail and (n_reps or 0) >= 5) else 3
         yr = re.search(r"((?:19|20)\d{2}) FINRA\. All rights reserved", text)
         report_year = yr.group(1) if yr else ""
-        named: dict[str, list[str]] = {}  # one entry per person, all their seats (a person can hold two rows)
+        # One entry per LEGAL name, all their seats (a person can hold two rows). Two legal names that print
+        # the same ("KING, PAUL" the Chairman and "KING, PAUL J" a Member & Director at Pacific Point) keep
+        # their middle initial, so one person's seat is never shown as the other's.
+        disp: dict[str, set[str]] = {}
         for p in people:
-            if p["seat"] < 7 and p["name"] != dm["name"]:
-                named.setdefault(p["name"], []).append(_nice_title(p["pos"]))
+            disp.setdefault(p["name"], set()).add(p["legal"])
+        label = lambda p: p["name"] if len(disp[p["name"]]) < 2 else _name_mid(p)  # noqa: E731
+        named: dict[str, list[str]] = {}
+        for p in people:
+            if p["seat"] < 7 and p["legal"] != dm["legal"]:
+                named.setdefault(label(p), []).append(_nice_title(p["pos"]))
         others = ", ".join(f"{n} ({'; '.join(v)})" for n, v in named.items())[:240]
-        contract = ", ".join(f"{p['name']} ({_nice_title(p['pos'])}, also registered at {p['elsewhere']} "
+        contract = ", ".join(f"{label(p)} ({_nice_title(p['pos'])}, also registered at {p['elsewhere']} "
                              f"unaffiliated BD{'s' if p['elsewhere'] > 1 else ''})"
-                             for p in people if p["shared"] and p is not dm and _seat(p["pos"]) <= 4)[:200]
-        late = [p for p in unreported if p["seat"] <= 3 and p is not dm]
+                             for p in people if p["shared"] and p["legal"] != dm["legal"] and _seat(p["pos"]) <= 4)[:200]
+        late = [p for p in unreported if p["seat"] <= 3 and p["legal"] != dm["legal"]]
         shown, budget = [], 330  # whole types only, then a count of the rest
         for t in (re.sub(r"\s+", " ", t)[:140] for t in types):
             if budget - len(t) < 0 and shown:
@@ -743,7 +772,7 @@ def run(states: set[str], limit: int = 60, days: int = 730, exec_days: int = 365
         f"{f['unscanned']:,} left for the next run (live budget {max_live}, {_LIVE['n']} live requests used)"
         + (f"; {stopped}" if stopped else ""),
         f"{f['sized']:,} FINRA size 'Small' and not suspended; {f['independent']:,} after dropping captive, wholesale, "
-        f"clearing, fund-distributor, ATS and trading-desk firms",
+        f"clearing, fund-distributor, ATS, revenue-share-only and trading-desk firms",
         f"{f['owned']:,} owner-run (an individual owns 10%+ directly or indirectly; no public or foreign parent; "
         f"< 3 entity layers above the BD)",
         f"{f['signal']:,} with a dated signal (FINRA approval in the last {days} days, or a new CEO/President/COO, "

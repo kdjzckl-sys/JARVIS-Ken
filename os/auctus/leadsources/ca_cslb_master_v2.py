@@ -135,12 +135,14 @@ NATIONAL = re.compile(
     # (managed by Irvine Community Development Co), Conserve Landcare (Sperber Landscape Companies), Discount
     # Plumbing Rooter (Apex Service Partners), Cabinets 2000 (ACProducts), Veev (Lennar's LEN X), Sukut.
     r"rentokil|ambius|q ?cells|hanwha|hes america|opterra|engie|efi global|franklin energy|"
-    r"stearns,? conrad|scs engineers|cockram|irvine company|irvine community development|sperber landscape|"
+    r"stearns,? conrad|scs engineers|scenario cockram|irvine company|irvine community development|sperber landscape|"
     r"apex service partners|apex pacific region|acproducts|cabinetworks|len x|sukut|"
-    # National home-service franchises (the unit's ops stack is the franchisor's); same evidence run.
-    r"glass doctor|five star painting|mr\.? appliance|grounds guys|window genie|rainbow international|dreammaker|"
-    r"miracle method|g-?force parking|garage force|that 1 painter|certapro|fresh coat painters|"
-    r"brothers that just do gutters|generator supercenter|archadeck|concrete craft|kitchen solvers|bath tune-?up|"
+    # National home-service franchises (the unit's ops stack is the franchisor's); same evidence run. Brands whose
+    # words a local independent could also use ("Five Star Painting & Construction") match only in the franchise
+    # unit form "<brand> of <territory>".
+    r"glass doctor|five star painting of|mr\.? appliance|grounds guys|window genie|rainbow international|dreammaker|"
+    r"miracle method|g-?force parking|garage force|that 1 painter|certapro|fresh coat painters of|"
+    r"brothers that just do gutters|generator supercenter|archadeck|concrete craft of|kitchen solvers|bath tune-?up|"
     r"911 restoration|restoration 1|patch boys|men in kilts|precision door service|mosquito joe|lawn doctor|"
     r"weed man|of greater)\b", re.I)
 # A private-equity acquisition vehicle holding an ownership seat (APEX PACIFIC REGION HOLDCO LLC, AC IRRIGATION

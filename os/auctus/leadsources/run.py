@@ -24,6 +24,10 @@ SOURCES = {
     "advisers": ("sec_advisers", "SEC-registered advisers with a dated signal", {"days": 365}),
     "npi": ("npi_practices", "New independent healthcare practices (NPPES)", {"days": 365}),
     "nybrokers": ("ny_brokers", "NY boutique brokerages: broker of record + size", {}),
+    # Added 2026-11-17 by the auctus-lead-sources-expand workflow (scouted, built, adversarially verified).
+    "finra": ("finra_brokercheck_v2", "Owner-run broker-dealers / IB boutiques (FINRA BrokerCheck)", {"days": 730}),
+    "lawfirms": ("ny_attorney_registrations_v2", "Independent law firms (NYS attorney registrations)", {"days": 365}),
+    "contractors": ("ca_cslb_master_v2", "CA contractors with a new license, owner or principal (CSLB)", {"days": 365}),
 }
 LIMITS = {
     "formd": ["The phone is the issuer phone on the filing: at a small company often the founder's line, not confirmed.",
@@ -32,6 +36,14 @@ LIMITS = {
     "advisers": ["Main office lines only; no direct dials.", "A headcount jump between monthly snapshots can be a late amendment, not hiring."],
     "npi": ["Front-desk phone: expect a gatekeeper.", "A new NPI can be a re-org of an existing practice, not a new one.", "No headcount in the registry."],
     "nybrokers": ["No phones: these are targets for bmw/bosch, never routed as-is."],
+    "finra": ["Firm's registered business line on Form BD, never a direct dial.",
+              "'New X since' dates are Form BD 'title acquired' dates: a re-filed title can look like a new hire.",
+              "A cold NY scan is ~1,260 live requests (~15 min); max_live=500 spreads it over runs, cache makes re-runs free."],
+    "lawfirms": ["DM = the attorney whose surname is in the firm name: common surnames can't be confirmed.",
+                 "Only NY-admitted lawyers are counted, so out-of-state firms look smaller than they are.",
+                 "Dated growth signals start 21+ days after the first run (it seeds a snapshot to diff against)."],
+    "contractors": ["No headcount in the source: size is inferred from people on the license.",
+                    "Big-brand, PE add-on and franchise filters are pattern lists: review before promoting at scale."],
 }
 
 

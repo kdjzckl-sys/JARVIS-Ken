@@ -495,3 +495,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-16 09:05 | premarket read: Dow +0.35%/NQ futs red on Trump Iran "fairly soon", NVDA $162.85 (6th straight weekly loss, interim CEO Kress), 10Y 5.154%, double binary tomorrow: retail sales 8:30 ET + NVDA Q3 AH | slug: markets-premarket
 
 - 2026-11-16 16:39 | close read: AI-semis distribution (NVDA -4.5%, AMD -5.5%, TSM -5%) on Jensen Huang resignation + NVDA binary tomorrow, 10Y ~5.13%, VIX +19.65% | slug: markets-close
+
+- 2026-11-17 18:15 | podcast read: operator-control binary at NVDA Q3 AC (tonight) — same 5 Jul 2026 episodes, 58th consecutive stale Spotify pull, Venice/succession/claim read carries into first post-Huang earnings call | slug: markets-podcast

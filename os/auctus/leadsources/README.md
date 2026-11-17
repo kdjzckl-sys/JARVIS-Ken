@@ -12,6 +12,9 @@ Class C: no model, stdlib Python plus `pdftotext`. Nothing contacts anyone.
 | `advisers` | SEC monthly adviser roster + Form ADV Schedule A PDF | Schedule A officers (title + start month) | Main office line on the ADV | New exec in the last 12 months, headcount up vs ~3 months ago, new SEC registration | RIAs, PE/VC/credit managers |
 | `npi` | CMS NPPES NPI Registry API | Authorized official (usually the owner) | Practice location line | New organization NPI (new practice, location or entity) | Dental, PT, chiro, optometry, behavioral, derm, podiatry |
 | `nybrokers` | NY DOS licensing on data.ny.gov | Principal broker (never an associate broker) | **none** | none (size only: active licensees per office) | Sizing NY brokerages; target list for bmw/bosch |
+| `finra` | FINRA BrokerCheck: firm search, detail JSON, report PDF (Form BD Schedule A) | Owner/CEO on Schedule A (contract officers ranked below owners) | Firm's registered business line | FINRA approval in the last 2 years, or a new CEO/President/COO, managing seat or 25%+ owner in the last year | Owner-run broker-dealers and IB/M&A boutiques (CA/NJ/NY) |
+| `lawfirms` | NYS Attorney Registrations (data.ny.gov) | Name partner (surname matches the firm name) | Registered office phone | Office headcount growth vs a stored snapshot (dated from the 2nd run, 21+ days later); recent NY admits (year only) | Independent 3-25 attorney firms in NY/NJ/CT/CA offices |
+| `contractors` | CA CSLB License Master + Personnel | Owner-level principal (RMO/RME, CEO/President, LLC manager) | License phone | New license, ownership change or new principal in the last year | CA contractors with employees (corporates, PE add-ons and franchises filtered) |
 
 First runs (2026-11-16):
 - `formd`, CA: 184 qualifying companies.
@@ -52,9 +55,21 @@ py -3 os/auctus/leadsources/run.py advisers --states NJ,NY --promote 15
 - NPI gives no headcount and the phone is the front desk. A new NPI can be a re-organization rather than a new practice.
 - The `advisers` headcount signal compares two monthly snapshots. A jump can be a late amendment rather than new hiring.
 
-## Not yet wired
+## Backlog (scouted 2026-11-17, buildable, not built yet), best first
 
-- **FINRA BrokerCheck** (boutique broker-dealers / IB, Form BD Schedule A): its API answered "Search unavailable" on 2026-11-16.
-- **CA DRE broker roster and CA DFPI escrow licensees.**
-- **NJ licensing:** no open-data API.
-- **Press-release feeds** for dated signals on existing leads.
+- **SBA DSBS** (Dynamic Small Business Search): a named contact plus principals with titles and a phone on ~91% of profiles, CA/NJ/NY.
+- **USASpending x DSBS:** a dated federal award joined to a DSBS contact on UEI (~80% match).
+- **CA DRE CurrList:** the biggest CA brokerage source, a daily 20 MB zip with designated officers, no key.
+- **NYC DOB permits:** a named licensee, phone and dated permit in one row.
+- **NYC HPD registration contacts:** NY property managers sized by building count, named contact, needs a phone.
+- **NJ NJSAVI:** NJ SBE-certified firms with a named contact and a phone on every row.
+- **NYC DCWP licenses:** a phone and a new-license date, but no named principal.
+- **Overture Places:** fills phones for ~51% of the staged NY brokerages by name.
+
+## Dead ends (don't re-scout)
+
+- **No bulk or open path:** NMLS, HUD/FHA lenders, NY DFS, NJ DOBI/CPA, CA DOI producers, NYSED CPA firms, CA DFPI escrow (per-name widget only).
+- **Wrong population:** CA DFPI regulated entities (banks, credit unions, money transmitters), ProPublica nonprofits.
+- **Fails the gate on its own:** USASpending without DSBS, CMS DAC, LA permits.
+- **Coverage too thin:** Greenhouse/Lever/Ashby/BambooHR (~0.2-0.5% of SMBs), OSM phone fill (~1.5%).
+- **Corporate or marketing skew:** PR Newswire, Business Wire, GlobeNewswire, PRWeb.
