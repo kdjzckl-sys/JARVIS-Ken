@@ -13,7 +13,7 @@ status: spoke
 sourced: 2026-10-04
 first_touch: 2026-10-04
 last_touch: 2026-10-04
-next_touch: 2026-11-03
+next_touch: 2026-11-20
 priority: high
 pirate_overlap: false
 email: ""
@@ -93,3 +93,17 @@ Thread not in the 09-06 export (the 10-04 exchange post-dates it; `linkedin_grap
 
 **Follow-up trigger:** No reply in 10 business days: one followup-t1 with something new, then stop. Next touch after that no sooner than 4 weeks (S&T cadence).
 After sending: `py -3 bin/network/mark_sent.py matthew-a-johnson`. Nothing sent.
+
+## Draft - report-back, LinkedIn existing thread (written 2026-11-17, send Fri 2026-11-20). Supersedes the 11-02 text.
+
+> Hey Matthew,
+>
+> Back on October 4 you said I could come back with questions, so here's one. On the UBS convertibles desk, when a new issue prices, how much of the day goes to setting up the hedge versus quoting the paper that already trades?
+>
+> Happy to take it by phone instead, Monday 11/30 or Wednesday 12/9 after the close.
+>
+> Kenneth
+
+- 332 characters. Gate --level analyst: only ANCHOR (stdin artifact). What was discussed 10-04 is still NOT on file: if Kenneth remembers it, swap it into sentence one.
+- Follow-up trigger: no reply 7 business days after send, one note with new information, then stop.
+- After sending: log the touchpoint here (first_touch already set 2026-10-04).

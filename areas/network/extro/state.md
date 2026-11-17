@@ -1730,3 +1730,6 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 
 - 2026-11-15 20:10 | sourced 0 / drafted 2 | slug: extro-daily -- queue regenerated 19:46 (8 moves, 23 followups). New text: john-rohe rewrite + omayra-arocho office-hours card (CAS hours now published). Fixed in place (stale call days, never sent): christopher-schuville, courtney-kilarski, darius-grayer (2026-11-01.md), vina-reddy. Held: jack-cameron (10-29 reply unread), darius intro ask (Jordan 11-12 thank-you unsent; one ask per MD). Followups: all 23 already staged (FOLLOWUPS.md 11-16..11-20). Part A 0 (every gate-passing public name already in contacts/ or pirate's alumni pipeline); Part B 0. Drafts: connect/drafts/2026-11-15.md. Nothing sent.
 <!-- draft-count: 2 -->
+
+- 2026-11-17 10:00 | sourced 3 / drafted 3 | slug: extro-daily -- new text: matthew-a-johnson, casey-kenny, gabriella-gambino (connect/drafts/2026-11-17.md). Re-dated in place: pete-desantis, ryan-rudnick, nelson-pena. Pointers: nicholas-nelson + michael-carswell (11-14 FOLLOWUPS #11/#13, Wed 11-18). Not drafted: paige-fisher (no hours), ayaki-okubo (seat unconfirmed). Followups 23/23 already staged. Nothing sent.
+<!-- draft-count: 3 -->

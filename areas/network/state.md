@@ -1,11 +1,11 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-11-12
-next_pass: 2026-11-13
+last_pass: 2026-11-17
+next_pass: 2026-11-18
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
-contacts_total: 738     # RE-COUNTED FROM DISK 2026-11-12 13:5x re-fire (.md in contacts/ minus README). The 09:27 pass read 711; this re-fire wrote 2 (gracie-sunoo, jon-rather), and the other +25 landed between passes from writers this pass did not identify. Re-derive, do not increment.
+contacts_total: 744     # RE-COUNTED FROM DISK 2026-11-17 10:00 (.md in contacts/ minus README). Re-derive, do not increment.
 sends_ever_by_extro: 0   # Messages DRAFTED BY THIS AGENT that Kenneth has sent: ZERO, after 55 passes. Only Kenneth's hand changes this. THIS is what the old `sends_ever: 0` was actually measuring.
 sends_ever_by_kenneth: 5 # Messages KENNETH SENT HIMSELF that are recorded in this CRM: FIVE. Re-derived from disk 2026-09-18 - `first_touch` is non-empty on albert-savastano, anthony-rizzo, chris-bracco, david-bradley, ryan-mcneilly. **The single `sends_ever: 0` field was REPLACED by these two because one number cannot carry both meanings and the collapse produced a FALSE BRIEF.** The 09-17 comment read "0 of 247 files carry a non-empty `first_touch`" while `contacts_total` in the same block read 257 - a copied-forward 09-11 denominator asserted as a fresh re-derivation (les-00012). Timestamps pin it: the five files were written 2026-09-17 11:40; the brief denying they exist was written 2026-09-17 17:56. Six hours apart, same day, same agent. From that false zero the brief derived "no contact can have lapsed", which is why a 255-day-dormant Santander MD who had taken Kenneth's phone call appeared on no overdue list.
 overdue: 75          # RE-DERIVED 2026-10-04 by script (`next_touch` < 2026-10-04).
@@ -5582,3 +5582,13 @@ Part B: adam-moszczynski cold note (new); albert-savastano call-ask re-dated to 
 - Followups: 23 due, all already staged for 11-16..11-20. 0 of them sent since 11-04. The bottleneck is sending, not writing.
 - Sourcing: 0 entered. 2026 O'Brien Colloquium bios: every finance name is already in contacts/ (Stamboulian, Glory, Reddy) or in pirate's pipeline (McLain, Taboada, Patel). Pirate handoff: McLain's title is now Director, Fixed Income Investment Strategist (AICPA bio; BrokerCheck CRD 5050004 active at BlackRock, Princeton).
 - File: connect/drafts/2026-11-15.md. Nothing sent.
+
+## 2026-11-17 10:00 extro-daily
+- Queue: the 11-16 08:57 build (no 11-17 build on disk). 8 extro moves, 23 followups. All 8 last drafted 11-02; every date in them had passed unsent.
+- New text (3): matthew-a-johnson (report_back; the 10-04 content is still not on file, so it asks his standing-offer question instead), casey-kenny, gabriella-gambino. File: connect/drafts/2026-11-17.md.
+- Fixed in place (stale dates, never sent): pete-desantis (send 11-23), ryan-rudnick (11-24), nelson-pena (11-23; the intro via albert-savastano is still blocked behind Al's unsent report-back).
+- Pointers, no second text: nicholas-nelson and michael-carswell are staged for Wed 11-18 in outbox/2026-11-14-li-followups/FOLLOWUPS.md (#11, #13). michael-waldron's feature ask (12-01) is unchanged. paige-fisher is not drafted (no published hours on file).
+- Followups: all 23 already staged, 6 in the 11-14 LI FOLLOWUPS.md and 17 named in outbox/2026-11-09-shu-redraft/roster.json.
+- Part A: 3 sourced, all s-and-t, from Markets Media 2025 Rising Star profiles, with the firm re-checked on FINRA BrokerCheck: casey-kenny (associate, Tradeweb, house of elisabeth-kirby MD), gabriella-gambino (analyst by the floor of her printed title, Virtu; first Virtu file), ayaki-okubo (analyst, Barclays equity financing; CURRENT SEAT UNCONFIRMED, no BrokerCheck record, held from drafting). Split: 2 analyst / 1 associate / 0 vp / 0 md. Quota met. No Seton Hall alum found in a junior markets seat.
+- Still open (zero CRM files): Mizuho, Natixis, KeyBanc, Raymond James, Neuberger Berman, AllianceBernstein, Franklin Templeton.
+- contacts_total re-counted: 744. Nothing sent, nothing automated.

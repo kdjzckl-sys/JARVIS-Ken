@@ -13,7 +13,7 @@ status: not-contacted
 sourced: 2026-11-17
 first_touch: ""
 last_touch: ""
-next_touch: ""
+next_touch: 2026-11-19
 priority: medium
 pirate_overlap: false
 pirate_note: "Not in areas/network/alumni/ (grep 2026-11-17). No Seton Hall tie on file."
@@ -46,3 +46,12 @@ lane_note: "Virtu is a market-maker / execution firm, not a bank. Sales seat on 
 
 ## Touchpoints
 - 2026-11-17: sourced (Markets Media profile + BrokerCheck). Nothing drafted, nothing sent.
+
+## Draft - first touch, LinkedIn connection note (written 2026-11-17, send 2026-11-19)
+
+> Hey Gabriella, your Rising Star profile called your journey through financial services winding. I'm a Seton Hall sophomore in Math Finance aiming for an S&T seat. Which turn on that road led you to fixed income sales at Virtu? If a call is easier, I'm free Wed 12/9 at noon.
+> Kenneth
+
+- 282 characters incl. sign-off (300 cap). Gate: only ANCHOR (stdin artifact). Also filed in connect/drafts/2026-11-17.md.
+- Follow-up trigger: accepted but no reply in 7 business days, one in-thread note with something new, then stop; not accepted in 3 weeks, drop.
+- After sending: `py -3 bin/network/mark_sent.py gabriella-gambino`.
