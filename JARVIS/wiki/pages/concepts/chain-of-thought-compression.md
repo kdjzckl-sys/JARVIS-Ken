@@ -2,8 +2,8 @@
 title: Chain-of-Thought Compression
 type: concept
 created: 2026-07-02
-last_updated: 2026-10-15
-sources: [2026-07-02-cot-x-an-adaptive-framework-for-cross-model-chain-of-thought, 2026-10-15-when-llms-develop-languages-symbolic-communication-for-effic]
+last_updated: 2026-11-16
+sources: [2026-11-16-evaluating-chain-of-thought-reasoning-through-reusability-an, 2026-07-02-cot-x-an-adaptive-framework-for-cross-model-chain-of-thought, 2026-10-15-when-llms-develop-languages-symbolic-communication-for-effic]
 tags: [ai-reasoning, token-efficiency, chain-of-thought, llm, inference-efficiency]
 status: stub
 ---
@@ -51,10 +51,24 @@ Pairs with [[conversational-memory]] (verbatim retrieval is for stored knowledge
 # TODO: source needed
 Full paper (arXiv:2511.05747 complete text) when available; quantitative claims need verification against third-party benchmarks and leaderboards.
 
+## Transfer evaluation: Verifiability, Correctability, Deceptiveness (arXiv:2602.17544)
+
+Distinct from compression. Asks what happens at the receiver end of the handoff — not how much the trace was compressed, but whether the transferred trace is reliable, useful, and safe.
+
+**Three metrics** in a Sender-Receiver framework (neither model knows the other's identity):
+- **Verifiability** (reliability): does the Receiver recover the Sender's intended conclusion? Driven primarily by task type — higher on arithmetic, lower on science/commonsense.
+- **Correctability** (usefulness): does the trace help the Receiver fix its mistakes? Driven primarily by Receiver identity — receiver selection is the key design variable.
+- **Deceptiveness** (safety): does corrupted sender reasoning cause the Receiver to abandon a correct answer? Driven primarily by Sender identity.
+
+**Load-bearing**: "The nature of Receiver plays more important role while deciding the usefulness of reasoning transfer."
+
+Design rule for JARVIS dispatch chain: (1) choose receivers for correctability, (2) audit senders for deceptiveness risk, (3) expect lower reliability on commonsense/science handoffs than arithmetic ones. See [[inter-model-reasoning-transfer]] for the full concept page.
+
 ## Connections
 
-- [[jarvis]] — primary operator; compression applies to inter-agent trace management in the JARVIS dispatch chain
-- [[auctus-systems-and-ops]] — token efficiency in multi-agent client deliverable pipelines
-- [[agentic-evaluation]] — 84% evaluation cost reduction is directly relevant to evaluation pipeline efficiency
+- [[jarvis]] — primary operator; compression applies to inter-agent trace management in the JARVIS dispatch chain; transfer evaluation names the receiver-selection and sender-audit design rules for JARVIS trace passing
+- [[auctus-systems-and-ops]] — token efficiency in multi-agent client deliverable pipelines; receiver selection as a design decision in Auctus multi-agent builds
+- [[agentic-evaluation]] — 84% evaluation cost reduction is directly relevant to evaluation pipeline efficiency; D146 for transfer evaluation paper
 - [[conversational-memory]] — complementary strategy: verbatim recall vs. trace compression solve different inter-agent context problems
 - [[llm-reasoning-quality]] — downstream coherence validation of compressed traces
+- [[inter-model-reasoning-transfer]] — the concept page for receiver-selection, deceptiveness, and verifiability in inter-model trace passing

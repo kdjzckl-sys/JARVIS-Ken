@@ -1,0 +1,13 @@
+{
+ "nybrokers": {
+  "funnel": [
+   "1,884 NY offices with 10-150 active licensees",
+   "926 independent (franchise brands dropped), in the NY metro, not already worked",
+   "100 with a named broker of record; all need a phone"
+  ],
+  "staged": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\leadsources\\out\\2026-11-16-nybrokers-ny.csv",
+  "staged_rows": 100,
+  "promoted": 0,
+  "bmw_csv": ""
+ }
+}
