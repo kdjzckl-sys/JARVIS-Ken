@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md|21133|20260906010100 -->
+<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
 ## Lessons (newest first)
 - [les-00107] helpful=0 harmful=0 seen=2026-11-17 [2026-11-17] A brief that stages new contacts must check each draft's send-date against the contact's channel and gating prerequisites, and must record every new contact's lane-spacing check as a per-date `next_touch:` sweep, not a general claim. Evidence: the 09-04 pass swept `next_touch:` for each new send date (09-11 carried 0, 09-15 carried 2, 09-18 carried 0, 09-21 carried 1), confirmed none shared a lane, and then checked the junior-band week against Makino (09-09) and Burns (09-10), so each new date was placed on a verified-light day.
 - [les-00106] helpful=0 harmful=0 seen=2026-11-17 [2026-11-17] A brief that quotes a count or length for a draft ("260 ch by `len()`", "~120 words") must compute it from the literal final string after the last edit and tag the count with that string's version. Evidence: the 09-02 pass found Roche's recorded 280 was never recomputed after the 08-10 rewrite and the string was really 286. It then ran `len()` on every new draft, but Makino's email carries only an estimated "~120 words" with no verified figure. Any draft edited after its count was written can ship an over-limit LinkedIn note (300-character cap), and Brescia's 9-character margin shows how little slack exists.
