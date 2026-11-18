@@ -460,3 +460,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-18 09:17] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-18-extro-daily.md (turns=27, cost=$2.5955)
 [2026-11-18 09:19] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-11-18-re-appraisal-firms.md (turns=48, cost=$3.0232)
 [2026-11-18 09:23] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-18-executive-brief.md (turns=21, cost=$1.9452)
+[2026-11-18 09:26] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
+[2026-11-18 09:27] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.87, turns=7, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-18T09-25-38.log)
