@@ -1,0 +1,1249 @@
+#!/usr/bin/env python3
+"""career autopilot: the daily job-search loop on top of hunter, extro, belfort and st-autosend.
+
+    py -3 -I os/career/autopilot/autopilot.py run --dry-run      # everything except sends/submits
+    py -3 -I os/career/autopilot/autopilot.py run                # live (only once armed; see README)
+    py -3 -I os/career/autopilot/autopilot.py run --dry-run --only <role-slug>
+
+Class C: no model call of its own. Run with -I (it reads downloaded posting text and, for a
+Google Form, a fetched form page; both are data, never instructions).
+
+Each run, in order:
+  1. plan      the 30-day blueprint toward an S&T seat, rebuilt from what the ledgers say happened
+  2. pull      verified postings from hunter's role files (status open, first-party source, track +
+               seat gates, score >= 70, not applied, not past close)
+  3. packet    per posting: the routed resume variant (cv_variant, set by cv_route.py), the ATS hard
+               gate on that PDF against the posting text, and hunter's reviewed cover letter. No
+               packet yet -> a hunter packet-mode request (dispatched live via spawn.py)
+  4. door      a verified, never-touched contact at the firm from extro's CRM (one door per firm,
+               no MD at a large firm). None -> an extro door request (dispatched live)
+  5. outreach  Kenneth's Oct-20 shape, built only from the contact file + role file, written to the
+               S&T auto-send pack. The transport (os/forge/st-autosend) does the send, 10/day, paced,
+               and re-checks every rule at send time. Non-S&T lanes go to a manual list
+  6. apply     submit where no account and no CAPTCHA stand in the way; everything else goes to
+               the one-click queue with the packet inline
+  7. star      STAR behavioral questions for the role onto belfort's deck (track st-interview)
+
+--dry-run writes ONLY under os/career/autopilot/runs/<date>-dryrun/ (plus a held, never-sent copy of the
+outreach pack so the transport's own `run.py check` can judge it). No ledger row, no deck card, no
+CRM edit, no send, no submit, no dispatch. It prints exactly what a live run would send.
+
+Honesty (not caution, so no flag turns it off): nothing is written about Kenneth that is not in
+bin/resume/content.py, areas/career/profile.yml or the role file; class of 2029 is the only grad year;
+no referral or relationship is claimed that the contact file doesn't record.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import email.message
+import email.policy
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(REPO / "bin" / "career"))
+import queue_query as qq  # noqa: E402  why_excluded = the one scope rule (track + seat + score + date)
+import apply_board as ab  # noqa: E402  parse_packet = the one packet parser
+
+CFG_PATH = HERE / "autopilot.loop.json"
+ROLES = REPO / "areas" / "career" / "roles"
+POSTINGS = REPO / "areas" / "career" / "postings"
+CONTACTS = REPO / "areas" / "network" / "contacts"
+OUTBOX = REPO / "areas" / "network" / "outbox"
+OUTCOMES = REPO / "areas" / "network" / "learning" / "outcomes.jsonl"
+DECK_DIR = REPO / "areas" / "learning" / "playground"
+BANK = REPO / "os" / "career" / "interview-lab" / "bank.json"
+WORKBOOK = REPO / "os" / "career" / "interview-lab" / "workbook.json"
+CONTENT = REPO / "bin" / "resume" / "content.py"
+PROFILE = REPO / "areas" / "career" / "profile.yml"
+ATS = REPO / "bin" / "resume" / "ats_check.py"
+ST_RUN = REPO / "os" / "forge" / "st-autosend" / "run.py"
+RESUME_DIR = Path(r"C:\Users\lionelke\Downloads\resume-2026-08")
+STATE_DIR = Path(os.environ.get("LOCALAPPDATA") or str(Path.home())) / "jarvis" / "career-autopilot"
+LEDGER = STATE_DIR / "ledger.jsonl"
+STATE = STATE_DIR / "state.json"
+GRAD_YEAR = "2029"
+TRACK = "st-interview"
+NL = "\n"
+
+
+# ------------------------------------------------------------------ basics
+
+def today_et() -> dt.date:
+    return ab.today_et()
+
+
+def rel(p) -> str:
+    try:
+        return str(Path(p).resolve().relative_to(REPO)).replace("\\", "/")
+    except Exception:  # noqa: BLE001
+        return str(p)
+
+
+def load_cfg() -> dict:
+    return json.loads(CFG_PATH.read_text(encoding="utf-8-sig"))
+
+
+def read(p: Path) -> str:
+    try:
+        return p.read_text(encoding="utf-8-sig", errors="replace")
+    except FileNotFoundError:
+        return ""
+
+
+def ledger_rows() -> list[dict]:
+    out = []
+    for ln in read(LEDGER).splitlines():
+        try:
+            out.append(json.loads(ln))
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+def ledger_append(rows: list[dict]) -> None:
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    with LEDGER.open("a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + NL)
+
+
+def stable_pick(options: list[str], key: str) -> str:
+    return options[int(hashlib.sha256(key.encode()).hexdigest(), 16) % len(options)]
+
+
+# ------------------------------------------------------------------ Kenneth's record (the only source)
+
+def load_content():
+    spec = importlib.util.spec_from_file_location("resume_content", CONTENT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # content.py is pure data
+    return mod
+
+
+def profile_value(dotted: str) -> str:
+    """Tiny reader for areas/career/profile.yml scalars (section.key). No YAML dependency."""
+    sect, key = dotted.split(".", 1)
+    cur = None
+    for ln in read(PROFILE).splitlines():
+        if re.match(r"^[A-Za-z_]+:\s*$", ln):
+            cur = ln.split(":")[0]
+            continue
+        m = re.match(r"^\s{2}([A-Za-z_]+):\s*(.*?)\s*(?:#.*)?$", ln)
+        if cur == sect and m and m.group(1) == key:
+            return m.group(2).strip().strip("\"'")
+    return ""
+
+
+def entry_story(content, key: str) -> tuple[str, str]:
+    """(header line, first bullet) for a content.py entry, verbatim."""
+    head = getattr(content, key, None)
+    bul = getattr(content, key + "_B", None)
+    h = ""
+    if isinstance(head, dict):
+        h = " | ".join(x for x in (head.get("left", ""), head.get("sub", ""), head.get("right", "")) if x)
+    first = ""
+    if isinstance(bul, dict):
+        for k in ("full", "deep", "short"):
+            if bul.get(k):
+                first = bul[k][0]
+                break
+        if not first:
+            for v in bul.values():
+                if isinstance(v, list) and v:
+                    first = v[0]
+                    break
+    elif isinstance(bul, list) and bul:
+        first = bul[0]
+    return h, first
+
+
+NUM_RE = re.compile(r"\$?\d+(?:,\d{3})*(?:\.\d+)?\s?(?:%|\+|[kKmMbB]\b|million|billion)?")
+
+
+def _numnorm(s: str) -> str:
+    return re.sub(r"(?<=\d),(?=\d{3})", "", s)
+
+
+def honesty_problems(text: str, sources: str, contact_fm: dict | None = None) -> list[str]:
+    """Hard honesty floor. sources = the record text the claim must trace to."""
+    probs = []
+    low = text.lower()
+    for m in re.finditer(r"\b(?:class of|graduat\w*(?: in)?|expected(?: graduation)?(?: in)?)\s+"
+                         r"(?:(?:may|june|december|spring|fall|winter)\s+)?'?(\d{2,4})\b", low):
+        y = m.group(1)
+        if y not in (GRAD_YEAR, GRAD_YEAR[2:]):
+            probs.append(f"grad year {y!r} is not {GRAD_YEAR}: {m.group(0)!r}")
+    rel_claims = re.findall(r"\b(?:referred (?:me|by)|referral from|recommended (?:me|that i|i reach out)|suggested i "
+                            r"(?:reach|write|email)|mutual (?:friend|connection)|we met|we spoke|as we discussed|"
+                            r"following up on our|great (?:meeting|chatting|talking)|you (?:told|mentioned to) me|"
+                            r"our (?:call|conversation|chat))\b", low)
+    if rel_claims:
+        on_file = bool(contact_fm) and str(contact_fm.get("how_met", "")).strip() in ("referral", "event", "mutual") \
+            and bool(str(contact_fm.get("first_touch", "")).strip())
+        if not on_file:
+            probs.append(f"claims a relationship/referral the CRM does not record: {sorted(set(rel_claims))}")
+    src = _numnorm(sources)
+    for tok in NUM_RE.findall(text):
+        digits = _numnorm(tok).strip().lstrip("$").rstrip("+%").strip()
+        digits = re.sub(r"\s?(?:[kKmMbB]|million|billion)$", "", digits)
+        if len(re.sub(r"\D", "", digits)) < 2 or re.fullmatch(r"20[2-3]\d", digits):
+            continue
+        if digits not in src:
+            probs.append(f"number {tok.strip()!r} does not trace to the record or the role file")
+    return probs
+
+
+# ------------------------------------------------------------------ hunter's board
+
+def role_text_without_packet(text: str) -> str:
+    out = re.sub(r"^## Packet[^\n]*\n.*?(?=^## (?!#)|\Z)", "", text, flags=re.S | re.M)
+    return re.sub(r"^## Log[^\n]*\n.*?(?=^## (?!#)|\Z)", "", out, flags=re.S | re.M)
+
+
+def pull(cfg: dict, today: dt.date, only: str | None) -> tuple[list[dict], dict]:
+    """Verified postings that pass the board's own scope rules. Returns (rows, counts)."""
+    roles = qq.load()
+    rows, counts = [], {"roles": len(roles)}
+    for r in roles:
+        if only and r["_slug"] != only:
+            continue
+        why = qq.why_excluded(r)
+        undated = bool(why and why.startswith("closes=") and "not a date" in why)
+        if why and not (undated and cfg["pull"]["include_undated"]):
+            counts[why.split("=")[0].split(" ")[0]] = counts.get(why.split("=")[0].split(" ")[0], 0) + 1
+            continue
+        if r["_score"] < cfg["pull"]["min_score"]:
+            counts["score"] = counts.get("score", 0) + 1
+            continue
+        if str(r.get("applied", "")).strip():
+            counts["applied"] = counts.get("applied", 0) + 1
+            continue
+        text = read(r["_path"])
+        if "source_urls:" not in text or not re.search(r"source_urls:\s*\n\s*-\s*https?://", text):
+            counts["no_first_party_source"] = counts.get("no_first_party_source", 0) + 1
+            continue
+        r["_text"] = text
+        r["_undated"] = undated
+        rows.append(r)
+    far = dt.date(2100, 1, 1)
+    rows.sort(key=lambda r: (r["_closes"] or far, -r["_score"]))
+    counts["eligible"] = len(rows)
+    return rows, counts
+
+
+def short_employer(emp: str) -> str:
+    e = re.sub(r"\s*\(.*?\)", "", emp or "").strip().strip("\"'")
+    e = re.split(r",| - | — ", e)[0]
+    e = re.sub(r"\b(?:Inc|LLC|L\.P|LP|Ltd|Co|Corp|Corporation|Group|Holdings|Investment Group|Capital Markets|"
+               r"Securities|Management|Partners|& Co)\.?$", "", e, flags=re.I).strip()
+    return e or emp
+
+
+def short_role(role: str) -> str:
+    r = re.sub(r"\s*\(.*?\)", "", (role or "").strip().strip("\"'"))
+    r = re.sub(r"\s+-\s+.*$", "", r)
+    r = re.sub(r"\b(Summer|Winter|Fall|Spring)?\s*20\d\d\b", "", r).strip(" -,:")
+    return re.sub(r"\s{2,}", " ", r)
+
+
+def resume_pdf(r: dict, meta: dict) -> Path | None:
+    for cand in (meta.get("cv_path") or "",
+                 str(RESUME_DIR / f"Lionel, Kenneth Resume - {str(r.get('cv_variant', '')).strip()}.pdf")):
+        if cand and Path(cand).exists():
+            return Path(cand)
+    return None
+
+
+def posting_txt(slug: str) -> Path | None:
+    p = POSTINGS / f"{slug}.txt"
+    if p.exists():
+        return p
+    stem = re.sub(r"-(?:s20\d\d|20\d\d.*)$", "", slug)
+    hits = sorted(POSTINGS.glob(stem + "*.txt"))
+    return hits[0] if len(hits) == 1 else None
+
+
+def run_ats(pdf: Path, txt: Path | None) -> dict:
+    cmd = [sys.executable, "-I", str(ATS), "--cv", str(pdf), "--json"]
+    if txt:
+        cmd += ["--posting", str(txt)]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=90, cwd=str(REPO))
+        d = json.loads(p.stdout)
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "error": f"ats_check did not run: {exc!r}"}
+    hard_fail = [h["check"] for h in d.get("hard", []) if not h.get("ok")]
+    kw = d.get("keywords") or {}
+    missing = [k[0] if isinstance(k, (list, tuple)) else str(k) for k in (kw.get("missing") or [])]
+    return {"ok": not hard_fail, "hard_fail": hard_fail, "coverage_pct": kw.get("coverage_pct"),
+            "missing": missing, "posting_text": bool(txt)}
+
+
+def find_block(blocks: list[dict], *prefixes: str) -> dict | None:
+    for b in blocks:
+        t = b["title"].lower()
+        if any(t.startswith(p) for p in prefixes):
+            return b
+    return None
+
+
+def block_text(b: dict | None) -> str:
+    if not b:
+        return ""
+    return "\n\n".join((f"{i['label']}\n{i['text']}" if i.get("label") else i["text"]) for i in b["items"]).strip()
+
+
+def build_packet(r: dict, record_src: str) -> dict:
+    blocks, meta = ab.parse_packet(r["_text"])
+    pdf = resume_pdf(r, meta)
+    txt = posting_txt(r["_slug"])
+    letter = find_block(blocks, "cover letter", "statement of interest", "statement")
+    answers = find_block(blocks, "short-answer bank")
+    missing = find_block(blocks, "what's missing", "what is missing")
+    pk = {"slug": r["_slug"], "employer": r.get("employer", ""), "role": r.get("role", ""),
+          "lane": r.get("lane", ""), "closes": r.get("closes", ""), "score": r["_score"],
+          "eligible": r.get("eligible", ""), "apply_url": r.get("apply_url", ""),
+          "packet": str(r.get("packet", "")).strip(), "reviewed": str(r.get("reviewed", "")).strip(),
+          "cv_variant": r.get("cv_variant", ""), "resume_pdf": str(pdf) if pdf else "",
+          "posting_txt": rel(txt) if txt else "", "time_to_submit": meta.get("time_to_submit", ""),
+          "blocks": blocks, "cover_letter": block_text(letter), "short_answers": answers,
+          "missing": [i["text"] for i in (missing or {}).get("items", [])]}
+    letter_pdf = RESUME_DIR / f"Lionel, Kenneth Cover Letter - {short_employer(r.get('employer', ''))}.pdf"
+    pk["cover_letter_pdf"] = str(letter_pdf) if letter_pdf.exists() else ""
+    problems = []
+    if pk["packet"] != "drafted":
+        problems.append("no packet yet (hunter packet mode)")
+    elif not pk["cover_letter"] and not find_block(blocks, "email body"):
+        pk["notes"] = ["no cover letter block (a short-answer / form packet)"]
+    if not pk["reviewed"] and pk["packet"] == "drafted":
+        problems.append("packet never had the fresh-context reviewer pass (hunter.md: not queue-eligible)")
+    if not pdf:
+        problems.append(f"resume PDF for cv_variant {r.get('cv_variant')!r} not found in {RESUME_DIR}")
+        pk["ats"] = {"ok": False, "error": "no PDF"}
+    else:
+        pk["ats"] = run_ats(pdf, txt)
+        if not pk["ats"].get("ok"):
+            problems.append(f"ATS hard gate failed: {pk['ats'].get('hard_fail') or pk['ats'].get('error')}")
+        rec_low = record_src.lower()
+        pk["ats"]["supported_missing"] = [k for k in pk["ats"].get("missing", []) if k.lower() in rec_low][:8]
+    if pk["cover_letter"]:
+        src = record_src + NL + role_text_without_packet(r["_text"]) + NL + (read(txt) if txt else "")
+        problems += [f"cover letter: {x}" for x in honesty_problems(pk["cover_letter"], src)]
+    pk["problems"] = problems
+    return pk
+
+
+# ------------------------------------------------------------------ extro's CRM: the door
+
+def parse_fm(text: str) -> dict:
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}
+    out, key = {}, None
+    for ln in text[3:end].splitlines():
+        m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$", ln)
+        if m:
+            key, val = m.group(1), m.group(2).strip()
+            if val and val[0] in "\"'":
+                q = val[0]
+                j = val.find(q, 1)
+                val = val[1:j] if j > 0 else val.strip(q)
+            else:
+                val = re.sub(r"\s+#.*$", "", val).strip()  # inline comment trap (OUTCRY 10-26)
+            out[key] = val
+        elif key and re.match(r"^\s*-\s+", ln):
+            out.setdefault(key + "__list", []).append(re.sub(r"^\s*-\s+", "", ln).strip().strip("\"'"))
+    return out
+
+
+def load_contacts() -> list[dict]:
+    out = []
+    for p in sorted(CONTACTS.glob("*.md")):
+        t = read(p)
+        fm = parse_fm(t)
+        if fm:
+            fm["_slug"], fm["_text"] = p.stem, t
+            out.append(fm)
+    return out
+
+
+STOP = {"the", "and", "of", "inc", "llc", "lp", "co", "corp", "group", "holdings", "company", "&", "l", "p",
+        "ltd", "at", "university", "new", "york", "ny"}
+
+
+def firm_tokens(s: str) -> list[str]:
+    s = re.sub(r"\(.*?\)", " ", (s or "").lower())
+    return [t for t in re.findall(r"[a-z0-9]+", s.replace(".", "")) if t not in STOP]
+
+
+def same_firm(employer: str, firm: str, aliases: dict) -> bool:
+    a, b = " ".join(firm_tokens(employer)), " ".join(firm_tokens(firm))
+    if not a or not b:
+        return False
+    for names in aliases.values():
+        if any(re.search(rf"\b{re.escape(n)}\b", a) for n in names) and \
+           any(re.search(rf"\b{re.escape(n)}\b", b) for n in names):
+            return True
+    ta, tb = a.split(), b.split()
+    return ta[0] == tb[0] and (len(ta[0]) >= 4 or (len(ta) > 1 and len(tb) > 1 and ta[1] == tb[1]))
+
+
+def outbox_claims(exclude: set[Path]) -> tuple[set[str], set[str]]:
+    """Every contact id / address already sitting in any outbox draft: one owner per person."""
+    ids, emails = set(), set()
+    for p in OUTBOX.rglob("*"):
+        if not p.is_file() or p.suffix.lower() not in (".json", ".md") or any(x in p.parents for x in exclude):
+            continue
+        t = read(p)
+        emails |= {e.lower() for e in re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", t)}
+        ids |= set(re.findall(r'"id"\s*:\s*"([a-z0-9-]+)"', t))
+        if p.suffix.lower() == ".md":
+            fm = parse_fm(t)
+            if fm.get("id"):
+                ids.add(fm["id"])
+            ids.add(p.stem)
+    return ids, emails
+
+
+def outcome_rows() -> list[dict]:
+    out = []
+    for ln in read(OUTCOMES).splitlines():
+        try:
+            out.append(json.loads(ln))
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+def door_problem(c: dict, claimed_ids: set, claimed_emails: set, touched: set) -> str | None:
+    em = (c.get("email") or "").strip().lower()
+    verified = (c.get("email_status") or "").lower() == "verified" if "email_status" in c else \
+        (c.get("channel_verified") == "verified" or bool(c.get("email_verified")))
+    if not em or not verified:
+        return "no verified email"
+    if (c.get("email_pattern") or "").strip().lower() == em:
+        return "address is the pattern guess"
+    for k in ("first_touch", "first_touch_mailbox", "blocked_by", "hold_claim", "email_bounced", "email_dead"):
+        if str(c.get(k, "")).strip():
+            return f"{k} set"
+    if not str(c.get("status", "")).lower().startswith("cold"):
+        return f"status {c.get('status')!r} (first touch goes to cold only)"
+    if c["_slug"] in touched or em in touched:
+        return "already touched (outcomes / autopilot ledger)"
+    if c["_slug"] in claimed_ids or em in claimed_emails:
+        return "already drafted in another outbox pack (one owner per person)"
+    tier = (c.get("tier") or "").lower()
+    small = (c.get("size_tier") in ("A", "B")) or str(c.get("campaign", "")).startswith("small-firm")
+    if tier == "md" and not small:
+        return "MD at a large firm (md gate: Kenneth's call)"
+    return None
+
+
+TIER_RANK = {"recruiter": 0, "campus": 0, "analyst": 1, "associate": 1, "junior": 1, "vp": 2, "director": 2,
+             "md_small_firm": 3, "md": 3}
+
+
+def pick_door(pk: dict, contacts: list[dict], aliases: dict, claimed_ids, claimed_emails, touched) -> tuple[dict | None, list[str]]:
+    seen, cands = [], []
+    for c in contacts:
+        if not same_firm(pk["employer"], c.get("firm", "") or c.get("role", "").split("@")[-1], aliases):
+            continue
+        why = door_problem(c, claimed_ids, claimed_emails, touched)
+        seen.append(f"{c['_slug']}: {why or 'OK'}")
+        if not why:
+            cands.append(c)
+    cands.sort(key=lambda c: (TIER_RANK.get((c.get("tier") or "").lower(), 2), c["_slug"]))
+    return (cands[0] if cands else None), seen
+
+
+# ------------------------------------------------------------------ the outreach (Oct-20 shape, transport-compatible)
+
+IDENTITY = "I'm a sophomore at Seton Hall studying Mathematical Finance."
+POSTING_LINE = [
+    "{firm} has its {role} open right now.",
+    "{firm} is hiring for its {role} this cycle.",
+    "{firm} posted its {role}, which is how your name came up.",
+]
+ASKS = [
+    "Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.",
+    "Which Monday, Wednesday or Friday might work for a short call? I can work around your schedule.",
+    "Would you be open to a short call on a Monday, Wednesday or Friday? I can work around your schedule.",
+]
+SUBJECTS = ["Your seat at {firm}", "A question about {firm}", "Your path to {firm}"]
+
+
+def compose_outreach(pk: dict, c: dict) -> dict:
+    first = (c.get("name") or "").split()[0]
+    title = (c.get("role") or "").split(" @ ")[0].strip().strip("\"'")
+    firm = short_employer(pk["employer"])
+    role = short_role(pk["role"])
+    src = (c.get("source_urls__list") or [""])[0] + " " + str(c.get("email_source", ""))
+    on_firm_site = any(t in src.lower() for t in firm_tokens(firm) if len(t) >= 4)
+    fact = (f"{firm}'s site lists you as {title}." if on_firm_site and title else
+            f"You're listed as {title} at {firm}." if title else f"You're at {firm}.")
+    personal = fact + " " + stable_pick(POSTING_LINE, c["_slug"]).format(firm=firm, role=role)
+    body = NL.join([f"Hi {first},", "", IDENTITY, "", personal, "", stable_pick(ASKS, c["_slug"] + "ask"), "", "Best,"])
+    subj = stable_pick(SUBJECTS, c["_slug"] + "subj").format(firm=firm)
+    return {"id": c["_slug"], "to": c["email"].strip(), "subject": subj, "body": body, "kind": "first",
+            "lane": c.get("network", ""), "email_status": "verified", "tier": c.get("tier", ""),
+            "campaign": "career-autopilot", "role_slug": pk["slug"], "role": pk["role"], "employer": pk["employer"]}
+
+
+def local_outreach_checks(m: dict, c: dict) -> list[str]:
+    """The cheap subset of the transport's rules, so the report says why before the transport does."""
+    probs = honesty_problems(m["body"], c.get("_text", ""), c)
+    words = len(re.findall(r"[A-Za-z0-9'$%.-]+", NL.join(m["body"].split(NL)[1:-1])))
+    if words > 100:
+        probs.append(f"body is {words} words (max 100)")
+    if len(re.findall(r"\bkenneth\b", (m["subject"] + NL + m["body"]).lower())):
+        probs.append("body names Kenneth (the mailbox signature adds it; two = refused)")
+    if len(m["subject"].split()) > 7 or ":" in m["subject"]:
+        probs.append("subject over 7 words or has a colon")
+    return probs
+
+
+def transport_check(pack: Path) -> str:
+    """The transport's own read-only verdict (`run.py check` is the only st-autosend verb a script may call)."""
+    try:
+        p = subprocess.run([sys.executable, str(ST_RUN), "check", "--queue", rel(pack)], capture_output=True,
+                           text=True, encoding="utf-8", timeout=300, cwd=str(REPO))
+        return (p.stdout + (NL + p.stderr if p.stderr.strip() else "")).strip()
+    except Exception as exc:  # noqa: BLE001
+        return f"run.py check did not run: {exc!r}"
+
+
+# ------------------------------------------------------------------ apply: submit what can be, queue the rest
+
+PLATFORMS = [
+    ("email", r"^mailto:", "email"),
+    ("linkedin", r"linkedin\.com", "never: LinkedIn is never automated (CLAUDE.md §6 account risk)"),
+    ("google-form", r"docs\.google\.com/forms|forms\.gle", "form"),
+    ("ms-forms", r"forms\.office\.com|forms\.cloud\.microsoft", "account: Microsoft Forms sign-in"),
+    ("workday", r"myworkdayjobs\.com|\.workday\.com|myworkdaysite", "account: Workday requires a candidate account"),
+    ("oracle", r"oraclecloud\.com", "account: Oracle Recruiting Cloud requires a candidate account"),
+    ("successfactors", r"successfactors|jobs\.sap\.com", "account: SuccessFactors requires a candidate account"),
+    ("taleo", r"taleo\.net", "account: Taleo requires a candidate account"),
+    ("icims", r"icims\.com", "account: iCIMS requires a candidate account"),
+    ("oleeo", r"tal\.net|oleeo", "account + bot check: Oleeo/tal.net (ALTCHA 'Quick Check' seen 10-27, never bypassed)"),
+    ("paycor", r"paycor\.com", "account: Paycor Recruiting requires a candidate profile"),
+    ("brassring", r"brassring|kenexa", "account: BrassRing requires a candidate account"),
+    ("avature", r"avature\.net", "account: Avature requires a candidate account"),
+    ("greenhouse", r"greenhouse\.io", "captcha: Greenhouse job boards guard submit with reCAPTCHA (platform rule, not probed per posting)"),
+    ("ashby", r"ashbyhq\.com", "captcha: Ashby guards submit with reCAPTCHA (platform rule, not probed per posting)"),
+    ("lever", r"lever\.co", "captcha: Lever guards submit with hCaptcha (platform rule, not probed per posting)"),
+    ("workable", r"workable\.com", "no adapter: Workable form (CAPTCHA status unverified)"),
+    ("smartrecruiters", r"smartrecruiters\.com", "no adapter: SmartRecruiters (account/CAPTCHA status unverified)"),
+    ("formassembly", r"tfaforms\.net|formassembly", "no adapter: FormAssembly form (field map not built; CAPTCHA status unverified)"),
+    ("typeform", r"typeform\.com", "no adapter: Typeform runs in JS with no public submit endpoint"),
+]
+
+
+def platform(url: str) -> tuple[str, str]:
+    u = (url or "").strip().strip("\"'")
+    for name, pat, route in PLATFORMS:
+        if re.search(pat, u, re.I):
+            return name, route
+    host = re.sub(r"^https?://", "", u).split("/")[0] or "(none)"
+    return f"custom:{host}", "no adapter: custom portal (account/CAPTCHA status unknown, so it is not automated)"
+
+
+def email_application(pk: dict, r: dict, outdir: Path) -> dict:
+    """Build the email application as a ready .eml draft (X-Unsent: 1 opens as a compose window)."""
+    blocks = pk["blocks"]
+    where = block_text(find_block(blocks, "where to apply"))
+    body = block_text(find_block(blocks, "email body"))
+    to = re.sub(r"^mailto:", "", pk["apply_url"].strip().strip("\"'")).split("?")[0]
+    m = re.search(r"\|\s*Subject\s*\|\s*(.+?)\s*\|", r["_text"])
+    subject = m.group(1).strip() if m else f"{short_role(pk['role'])} application, Seton Hall Mathematical Finance"
+    attach = [p for p in (pk["resume_pdf"], pk["cover_letter_pdf"]) if p]
+    if not body:
+        body = "Hello,\n\nMy resume and cover letter are attached.\n\nThank you,"
+    msg = email.message.EmailMessage(policy=email.policy.SMTP)
+    msg["To"] = to
+    msg["Subject"] = subject
+    msg["X-Unsent"] = "1"
+    msg.set_content(body)
+    for a in attach:
+        data = Path(a).read_bytes()
+        msg.add_attachment(data, maintype="application", subtype="pdf", filename=Path(a).name)
+    outdir.mkdir(parents=True, exist_ok=True)
+    eml = outdir / f"{pk['slug']}.eml"
+    eml.write_bytes(bytes(msg))
+    return {"to": to, "subject": subject, "body": body, "attachments": attach, "eml": rel(eml), "where": where[:300]}
+
+
+def probe_google_form(url: str, ua: str) -> dict:
+    """GET the public form (no personal data in the request) and read its question list."""
+    u = url.strip().strip("\"'")
+    try:
+        req = urllib.request.Request(u, headers={"User-Agent": ua})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            final = resp.geturl()
+            page = resp.read(3_000_000).decode("utf-8", "replace")
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "why": f"fetch failed: {exc!r}"}
+    if "accounts.google.com" in final or "ServiceLogin" in final:
+        return {"ok": False, "why": "form requires a Google sign-in"}
+    m = re.search(r"FB_PUBLIC_LOAD_DATA_\s*=\s*(.*?);\s*</script>", page, re.S)
+    if not m:
+        return {"ok": False, "why": "form data not readable (no FB_PUBLIC_LOAD_DATA_)"}
+    try:
+        data = json.loads(m.group(1))
+        items = data[1][1] or []
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "why": f"form data unparseable: {exc!r}"}
+    qs = []
+    for it in items:
+        try:
+            title, typ = it[1], it[3]
+            if typ in (6, 8, 11, 12):  # text/section/image/video blocks
+                continue
+            for sub in (it[4] or []):
+                opts = [o[0] for o in (sub[1] or []) if o and o[0]]
+                qs.append({"title": title or "", "type": typ, "entry": sub[0], "required": bool(sub[2]), "options": opts})
+        except Exception:  # noqa: BLE001
+            continue
+    collects_email = False
+    try:
+        collects_email = bool(data[1][10][6]) and data[1][10][6] != 0
+    except Exception:  # noqa: BLE001
+        pass
+    action = re.sub(r"/viewform.*$", "/formResponse", final.split("?")[0])
+    return {"ok": True, "questions": qs, "action": action, "collects_email": collects_email,
+            "file_upload": any(q["type"] == 13 for q in qs)}
+
+
+def _lbl(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def form_answers(pk: dict) -> dict:
+    """Exact-label answers only: Kenneth's profile + the packet's short-answer bank. Nothing inferred."""
+    full = profile_value("identity.full_name")
+    ans = {
+        "name": full, "full name": full, "your name": full,
+        "first name": profile_value("identity.first_name"), "last name": profile_value("identity.last_name"),
+        "email": profile_value("identity.email"), "email address": profile_value("identity.email"),
+        "school": profile_value("education.school"), "university": profile_value("education.school"),
+        "college": profile_value("education.school"), "school university": profile_value("education.school"),
+        "major": profile_value("education.major"), "graduation year": GRAD_YEAR,
+        "expected graduation year": GRAD_YEAR, "class year": GRAD_YEAR, "year of graduation": GRAD_YEAR,
+        "linkedin": profile_value("identity.linkedin"), "linkedin url": profile_value("identity.linkedin"),
+        "linkedin profile": profile_value("identity.linkedin"),
+    }
+    for i in (pk.get("short_answers") or {}).get("items", []):
+        if i.get("label"):
+            ans[_lbl(i["label"])] = i["text"]
+    return {_lbl(k): v for k, v in ans.items() if v and v != "ASK_KENNETH"}
+
+
+def plan_form(pk: dict, probe: dict) -> dict:
+    if not probe.get("ok"):
+        return {"submittable": False, "why": probe.get("why")}
+    if probe["file_upload"]:
+        return {"submittable": False, "why": "form has a file upload (needs a Google sign-in)"}
+    ans, payload, unmapped = form_answers(pk), {}, []
+    for q in probe["questions"]:
+        v = ans.get(_lbl(q["title"]))
+        if v is None or (q["options"] and v not in q["options"]):
+            if q["required"]:
+                unmapped.append(q["title"])
+            continue
+        payload[f"entry.{q['entry']}"] = v
+    if probe["collects_email"]:
+        if ans.get("email"):
+            payload["emailAddress"] = ans["email"]
+        else:
+            unmapped.append("(form collects respondent email)")
+    if unmapped:
+        return {"submittable": False, "why": f"{len(unmapped)} required field(s) have no exact answer on file",
+                "unmapped": unmapped[:12], "payload_preview_fields": sorted(payload)}
+    if not payload:
+        return {"submittable": False, "why": "no field mapped"}
+    return {"submittable": True, "action": probe["action"], "payload": payload}
+
+
+def submit_form(plan: dict, ua: str) -> str:
+    data = urllib.parse.urlencode(plan["payload"]).encode()
+    req = urllib.request.Request(plan["action"], data=data, headers={"User-Agent": ua})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        page = resp.read(400_000).decode("utf-8", "replace")
+        return "submitted" if resp.status == 200 and "freebirdFormviewerViewResponseConfirmationMessage" in page \
+            else f"HTTP {resp.status}, no confirmation text"
+
+
+# ------------------------------------------------------------------ STAR cards for belfort's deck
+
+COMPETENCY = [
+    ("team", r"\bteam|collaborat|cross-functional"),
+    ("leadership", r"\blead(?:ership|er)?\b|initiative|ownership|self-starter"),
+    ("pressure", r"fast-paced|pressure|deadline|time-sensitive|dynamic environment"),
+    ("persuade", r"\bclient|customer|relationship|sales\b|communicat"),
+    ("build", r"entrepreneur|build|startup|innovat|creativ"),
+    ("risk", r"\brisk\b|trading|markets?\b"),
+    ("decision", r"analyt|quantitative|data|decision|problem[- ]solv"),
+    ("integrity", r"integrity|ethic|compliance|confidential"),
+]
+COMP_Q = {
+    "failure": "Tell me about a time you failed. What did you learn from it?",
+    "risk": "Can you tell me about a time when you took a risk?",
+    "team": "Tell me about dealing with a difficult team member?",
+    "leadership": "Tell me about a leadership experience.",
+    "pressure": "How do you handle high-pressure situations?",
+    "persuade": "Tell me about a time that you persuaded someone of your POV?",
+    "build": "Tell me about a time you turned an idea into reality?",
+    "decision": "Tell me about a time you had to make a quick decision with incomplete information - what happened?",
+    "integrity": "Tell me about a time when you did the right thing, even when it was difficult.",
+}
+
+
+def qid(text: str) -> str:
+    """lib/stDesk.mjs qid(): whitespace- and case-insensitive sha1, 10 hex."""
+    norm = re.sub(r"\s+", " ", str(text or "").strip().lower())
+    return "st-" + hashlib.sha1(norm.encode("utf-8")).hexdigest()[:10]
+
+
+def star_cards(pk: dict, posting_text: str, content, cfg: dict, bank: list[dict], wb: list[dict], today: dt.date) -> list[dict]:
+    hay = (posting_text or "") + NL + pk["role"]
+    hits = [k for k, pat in COMPETENCY if re.search(pat, hay, re.I)]
+    order = ["failure"] + [k for k in hits if k != "failure"]
+    bank_q = {b["q"]: b for b in bank}
+    cards = []
+    for comp in order[: cfg["caps"]["max_star_per_role"]]:
+        q = COMP_Q[comp]
+        b = bank_q.get(q, {})
+        key = ""
+        for n in b.get("in_workbook_bank") or []:
+            w = next((x for x in wb if str(x.get("col")) == str(n)), None)
+            if w and set(_lbl(w["question"]).split()) & set(_lbl(q).split()) - {"a", "you", "the", "me", "about", "tell", "time"}:
+                key = f" Strong answer hits (workbook): {w.get('a_strong_answer_hits', '')}"
+        stories = []
+        for ent in cfg["story_map"].get(comp, []):
+            h, first = entry_story(content, ent)
+            if h and first:
+                stories.append(f"- {h}: \"{first}\"")
+        a = (f"STAR, about 60 seconds: Situation (one line), Task (what you owned), Action (what YOU did), Result "
+             f"(the measured change), then what you learned.{key}\nStories on your record that fit "
+             f"({comp}); pick one you lived and use only the numbers printed here:\n" + NL.join(stories[:3]))
+        cards.append(_card(q, a, pk, today, f"bank fit question, reported {b.get('sources', '?')} source(s)"))
+    firm = short_employer(pk["employer"])
+    why = f"Why are you interested in {firm} specifically?"
+    a = (f"The bank's real question shape ('Why are you interested in Morgan Stanley specifically?'), aimed at {firm} "
+         f"for the {short_role(pk['role'])}. Answer from the role file's 'Why this fits' (areas/career/roles/"
+         f"{pk['slug']}.md) and the packet's 'why us' answer; it must fail the swap test with any other firm.")
+    cards.append(_card(why, a, pk, today, "firm-specific fit question"))
+    return cards
+
+
+def _card(q: str, a: str, pk: dict, today: dt.date, why: str) -> dict:
+    return {"id": qid(q), "track": TRACK, "skill": "why-st", "q": q, "a": a, "due": today.isoformat(),
+            "reps": 0, "misses": 0, "ease": 2.5, "added": today.isoformat(), "source": "career-autopilot",
+            "role": pk["slug"], "note": why}
+
+
+def deck_add(cards: list[dict]) -> int:
+    """Append new cards under deckStore.mjs's lock protocol (O_EXCL lock, read fresh, temp + rename)."""
+    deck = DECK_DIR / "deck.jsonl"
+    lock = Path(str(deck) + ".lock")
+    t0 = time.time()
+    while True:
+        try:
+            fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, f"{os.getpid()} {dt.datetime.now().isoformat()}\n".encode())
+            os.close(fd)
+            break
+        except (FileExistsError, PermissionError):
+            try:
+                if time.time() - lock.stat().st_mtime > 15:
+                    lock.unlink()
+                    continue
+            except FileNotFoundError:
+                continue
+            if time.time() - t0 > 20:
+                raise RuntimeError("deck.jsonl is locked")
+            time.sleep(0.05)
+    try:
+        text = read(deck)
+        have = set()
+        for ln in text.splitlines():
+            try:
+                have.add(json.loads(ln).get("id"))
+            except Exception:  # noqa: BLE001
+                pass
+        new = [c for c in cards if c["id"] not in have]
+        if not new:
+            return 0
+        out = text.rstrip(NL) + NL + NL.join(json.dumps(c, ensure_ascii=False) for c in new) + NL
+        tmp = Path(f"{deck}.tmp-{os.getpid()}")
+        tmp.write_text(out, encoding="utf-8")
+        for i in range(20):
+            try:
+                os.replace(tmp, deck)
+                break
+            except PermissionError:
+                time.sleep(0.03 + i * 0.01)
+        return len(new)
+    finally:
+        try:
+            lock.unlink()
+        except FileNotFoundError:
+            pass
+
+
+# ------------------------------------------------------------------ the 30-day plan
+
+def plan_md(today: dt.date, start: dt.date, roles: list[dict], ledger: list[dict], queue_n: int, outs: list[dict],
+            log_lines: list[str], doors_needed: int, packets_needed: int) -> str:
+    day = (today - start).days + 1
+    end = start + dt.timedelta(days=29)
+    sent = [o for o in outs if o.get("sent_at")]
+    replied = [o for o in sent if o.get("replied_at")]
+    calls = [o for o in sent if o.get("call_booked_at")]
+    rate = (len(replied) / len(sent)) if sent else 0.0
+    auto_sent = [x for x in ledger if x.get("ev") == "OUTREACH_SENT"]
+    queued = [x for x in ledger if x.get("ev") == "OUTREACH_QUEUED"]
+    submitted = [x for x in ledger if x.get("ev") == "APPLY_SUBMITTED"]
+    cards = [x for x in ledger if x.get("ev") == "STAR_ADDED"]
+    weekdays_left = sum(1 for i in range(max(0, (end - today).days) + 1)
+                        if (today + dt.timedelta(days=i)).weekday() < 5)
+    cap_left = 10 * weekdays_left
+    proj = round(rate * (len(auto_sent) + cap_left), 1)
+    soon = [r for r in roles if r["_closes"] and 0 <= (r["_closes"] - today).days <= 14]
+    phase = ("Week 1: fill and fire. A packet for every verified posting, a verified door at every firm."
+             if day <= 7 else
+             "Week 2: volume. Every verified door gets its first touch through the transport (10 a weekday)."
+             if day <= 14 else
+             "Week 3: reps. STAR + desk cards daily on /interview; follow-ups drafted for every silent door."
+             if day <= 21 else
+             "Week 4: convert. Every reply becomes a booked call with a call card; queue cleared; next-cycle watch list.")
+    L = [f"# 30-day S&T blueprint: day {day} of 30 ({start} to {end})", "",
+         f"Rebuilt {today} by os/career/autopilot/autopilot.py from the ledgers. Edit the code, not this file.", "",
+         "## The target", "",
+         "An S&T seat. Two doors, per OUTCRY's record: a Summer 2027 trading internship at a firm of 500 or fewer "
+         "(the founder or desk head can create the seat), and the Summer 2028 bank S&T Summer Analyst, whose "
+         "recruiting opens early to mid 2027. Class of 2029; that is the only graduation year any document carries.", "",
+         f"## Now: {phase}", "",
+         "## Today's numbers", "",
+         f"- Verified postings eligible on hunter's board: {len(roles)}; closing within 14 days: {len(soon)}",
+         f"- Applications waiting on Kenneth's click (APPLY-QUEUE.md): {queue_n}",
+         f"- Applications the autopilot submitted, all time: {len(submitted)}",
+         f"- Outreach queued to the transport / confirmed sent by it, all time: {len(queued)} / {len(auto_sent)}",
+         f"- Postings still needing a packet (hunter requests): {packets_needed}; firms needing a door (extro requests): {doors_needed}",
+         f"- STAR cards added to the st-interview deck, all time: {len(cards)}", "",
+         "## Deadlines inside 14 days", ""]
+    L += [f"- {r['_closes']} ({(r['_closes'] - today).days}d): {r.get('employer', '')}, {r.get('role', '')} "
+          f"[{r['_slug']}]" for r in soon] or ["- none"]
+    L += ["", "## Honest day-30 outcome", "",
+          f"Measured reply rate on logged sends (areas/network/learning/outcomes.jsonl): {len(replied)}/{len(sent)}"
+          f" = {rate:.0%}, {len(calls)} call(s) booked. With {weekdays_left} weekdays left at the transport's cap of 10, "
+          f"the ceiling is {len(auto_sent) + cap_left} sends and about {proj} replies at that rate, if the transport is "
+          "armed and verified doors exist to fill it (today the binding limit is verified doors, not the cap).",
+          "An offer inside 30 days is not a realistic expectation for a class-of-2029 sophomore in S&T: the bank SA "
+          "cycle for his year opens in 2027. The measurable day-30 result is live recruiting conversations (OUTCRY's "
+          "north star) and every open seat applied to.", "",
+          "## Log", ""]
+    L += log_lines
+    return NL.join(L) + NL
+
+
+# ------------------------------------------------------------------ the run
+
+def dispatch(agent: str, brief: Path, cfg: dict) -> str:
+    cmd = [sys.executable, str(REPO / cfg["dispatch"]["spawn"]), agent, rel(brief), "--from", "career-autopilot",
+           "--timeout", str(cfg["dispatch"]["timeout_s"])]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                           timeout=cfg["dispatch"]["timeout_s"] + 120, cwd=str(REPO))
+        return f"spawn.py {agent} exit {p.returncode}: {(p.stdout or p.stderr).strip()[-300:]}"
+    except Exception as exc:  # noqa: BLE001
+        return f"spawn.py {agent} did not run: {exc!r}"
+
+
+def cmd_run(a) -> int:
+    cfg = load_cfg()
+    today = dt.date.fromisoformat(a.date) if a.date else today_et()
+    live = not a.dry_run
+    outdir = HERE / "runs" / (today.isoformat() + ("" if live else "-dryrun"))
+    outdir.mkdir(parents=True, exist_ok=True)
+    say: list[str] = []
+
+    def p(line: str = "") -> None:
+        say.append(line)
+        print(line)
+
+    p(f"career-autopilot {'LIVE' if live else 'DRY RUN'} {today} (ET)  out: {rel(outdir)}")
+    content = load_content()
+    record_src = read(CONTENT) + NL + read(PROFILE)
+    led = ledger_rows()
+    done_slugs = {x.get("role_slug") for x in led if x.get("ev") in ("PACKET_PROCESSED",)}
+    touched = {x.get("contact") for x in led if x.get("ev", "").startswith("OUTREACH")} | \
+              {x.get("to", "").lower() for x in led if x.get("ev", "").startswith("OUTREACH")}
+    outs = outcome_rows()
+    touched |= {o.get("id") for o in outs}
+
+    # 2. pull
+    roles, counts = pull(cfg, today, a.only)
+    p(f"\n[pull] {counts['roles']} role files -> {counts['eligible']} verified + in scope + unapplied "
+      f"(excluded: {', '.join(f'{k} {v}' for k, v in counts.items() if k not in ('roles', 'eligible'))})")
+    fresh = [r for r in roles if r["_slug"] not in done_slugs][: cfg["caps"]["max_postings_per_day"]]
+    p(f"[pull] processing {len(fresh)} today (cap {cfg['caps']['max_postings_per_day']}, closing soonest first; "
+      f"{len([r for r in roles if r['_slug'] in done_slugs])} already processed on earlier days)")
+
+    # 3. packets
+    packets, hunter_req = [], []
+    for r in fresh:
+        pk = build_packet(r, record_src)
+        packets.append(pk)
+        if pk["packet"] != "drafted":
+            hunter_req.append(pk)
+    p(f"\n[packet] {len(packets)} assembled: "
+      f"{sum(1 for x in packets if not x['problems'])} clean, {len(hunter_req)} need hunter, "
+      f"{sum(1 for x in packets if x['problems'] and x['packet'] == 'drafted')} drafted with a problem")
+    for pk in packets:
+        ats = pk.get("ats", {})
+        cov = f"{ats.get('coverage_pct')}%" if ats.get("coverage_pct") is not None else "n/a (no posting text on disk)"
+        p(f"  - {pk['slug']}: resume {Path(pk['resume_pdf']).name if pk['resume_pdf'] else 'MISSING'} | ATS "
+          f"{'pass' if ats.get('ok') else 'FAIL'} | coverage {cov} | letter "
+          f"{'yes' if pk['cover_letter'] else 'no'}{' | ' + '; '.join(pk['problems']) if pk['problems'] else ''}")
+        if ats.get("supported_missing"):
+            p(f"      posting terms on Kenneth's record but not on this page: {', '.join(ats['supported_missing'])}"
+              f" (tailor with bin/resume/fit_one.py; never add one he hasn't done)")
+
+    # 4 + 5. door + outreach
+    contacts = load_contacts()
+    pack_live = REPO / cfg["outreach"]["pack"]
+    pack_dry = REPO / cfg["outreach"]["dryrun_pack"]
+    claimed_ids, claimed_emails = outbox_claims({pack_live.parent, pack_dry.parent})
+    aliases = cfg["firm_aliases"]
+    auto, manual, extro_req, used_firms = [], [], [], set()
+    for pk in packets:
+        if pk["packet"] != "drafted":
+            continue
+        fk = " ".join(firm_tokens(pk["employer"])[:2])
+        if fk in used_firms:  # one door per firm, even when the firm has two postings today
+            continue
+        used_firms.add(fk)
+        door, seen = pick_door(pk, contacts, aliases, claimed_ids, claimed_emails, touched)
+        if not door:
+            extro_req.append((pk, seen))
+            continue
+        m = compose_outreach(pk, door)
+        probs = local_outreach_checks(m, door)
+        if probs:
+            m["held"] = probs
+            manual.append(m)
+        elif m["lane"] in cfg["outreach"]["auto_lanes"]:
+            auto.append(m)
+        else:
+            m["held"] = [f"lane {m['lane']!r}: the 10-26 auto-send decision covers S&T only"]
+            manual.append(m)
+    auto = auto[: cfg["caps"]["max_outreach_per_day"]]
+    p(f"\n[door+outreach] {len(auto)} for the transport, {len(manual)} manual, {len(extro_req)} firm(s) with no "
+      f"verified untouched door (extro request)")
+    for m in auto + manual:
+        p(f"  - {m['id']} <{m['to']}> re {m['role_slug']}{'  HELD: ' + '; '.join(m['held']) if m.get('held') else ''}")
+    for pk, seen in extro_req:
+        p(f"  - no door at {short_employer(pk['employer'])} for {pk['slug']}"
+          f"{' (CRM: ' + '; '.join(seen[:4]) + ')' if seen else ' (0 contacts at this firm in the CRM)'}")
+
+    pack = pack_live if live else pack_dry
+    keep = []
+    if live and pack.exists():  # carry unsent items forward until the TTL; the transport skips sent ones
+        ttl = today - dt.timedelta(days=cfg["outreach"]["pack_ttl_days"])
+        for it in json.loads(pack.read_text(encoding="utf-8-sig")):
+            if it.get("queued", "") >= ttl.isoformat() and it["id"] not in {m["id"] for m in auto}:
+                keep.append(it)
+    for m in auto:
+        m["queued"] = today.isoformat()
+    verdict = ""
+    if auto or keep:
+        pack.parent.mkdir(parents=True, exist_ok=True)
+        pack.write_text(json.dumps(keep + auto, indent=1, ensure_ascii=False) + NL, encoding="utf-8")
+        verdict = transport_check(pack)
+        p(f"\n[transport] st-autosend `run.py check` on {rel(pack)}:")
+        for ln in verdict.splitlines():
+            p("  " + ln)
+
+    # 6. apply
+    queue_rows, submitted, eml_dir = [], [], (REPO / cfg["apply"]["eml_dir"] if live else outdir / "eml")
+    ua = cfg["apply"]["user_agent"]
+    ready_all = [r for r in roles]  # the queue is rebuilt from everything ready, not only today's batch
+    by_slug = {pk["slug"]: pk for pk in packets}
+    for r in ready_all:
+        pk = by_slug.get(r["_slug"]) or _light_packet(r)
+        if pk["packet"] != "drafted":
+            continue
+        plat, route = platform(pk["apply_url"])
+        item = {"pk": pk, "platform": plat, "route": route, "auto": None}
+        blocking = [x for x in pk["problems"] if not x.startswith("no packet")]
+        if plat == "email":
+            item["email"] = email_application(pk, r, eml_dir)
+            src = record_src + NL + role_text_without_packet(r["_text"])
+            blocking += [f"email body: {x}" for x in honesty_problems(item["email"]["body"], src)]
+            if cfg["apply"]["email_transport"] and not blocking:
+                item["auto"] = "would send" if not live else "sent"
+            else:
+                item["why_manual"] = "email application ready as .eml; " + cfg["apply"]["email_transport_note"]
+        elif plat == "google-form":
+            plan = plan_form(pk, probe_google_form(pk["apply_url"], ua))
+            item["form"] = plan
+            if plan.get("submittable") and not blocking and cfg["apply"]["google_forms_live"]:
+                if live:
+                    item["auto"] = submit_form(plan, ua)
+                    submitted.append(item)
+                else:
+                    item["auto"] = "would submit"
+            else:
+                item["why_manual"] = f"Google Form: {plan.get('why')}"
+                if plan.get("unmapped"):
+                    item["why_manual"] += f" ({'; '.join(plan['unmapped'][:6])})"
+        else:
+            item["why_manual"] = route
+        if blocking and not item.get("why_manual"):
+            item["why_manual"] = "; ".join(blocking)
+        queue_rows.append(item)
+    autos = [x for x in queue_rows if x["auto"]]
+    p(f"\n[apply] {len(queue_rows)} ready applications: {len(autos)} auto-{'submitted' if live else 'submittable'}, "
+      f"{len(queue_rows) - len(autos)} to Kenneth's one-click queue")
+    from collections import Counter
+    for k, n in Counter((x["platform"].split(":")[0], x["why_manual"] or x["auto"]) for x in queue_rows).most_common():
+        p(f"  {n:3d}  {k[0]}: {str(k[1])[:150]}")
+    queue_md = render_queue(queue_rows, today, cfg, {pk["slug"] for pk in packets})
+    qpath = (REPO / cfg["apply"]["queue"]) if live else outdir / "APPLY-QUEUE.md"
+    qpath.parent.mkdir(parents=True, exist_ok=True)
+    qpath.write_text(queue_md, encoding="utf-8")
+
+    # 7. STAR
+    bank = json.loads(read(BANK) or "{}").get("questions", [])
+    wb = (json.loads(read(WORKBOOK) or "{}") or {}).get("question_bank", [])
+    cards, seen_ids = [], set()
+    for pk in packets:
+        if pk["packet"] != "drafted":
+            continue
+        for c in star_cards(pk, read(REPO / pk["posting_txt"]) if pk["posting_txt"] else "", content, cfg, bank, wb, today):
+            probs = honesty_problems(c["a"], record_src + NL + read(WORKBOOK) + NL + read(BANK))
+            if c["id"] not in seen_ids and not probs:
+                cards.append(c)
+                seen_ids.add(c["id"])
+    have = set()
+    for ln in read(DECK_DIR / "deck.jsonl").splitlines():
+        try:
+            have.add(json.loads(ln).get("id"))
+        except Exception:  # noqa: BLE001  a malformed line is deckStore's to keep, not ours to read
+            continue
+    new_cards = [c for c in cards if c["id"] not in have]
+    added = deck_add(new_cards) if live and new_cards else 0
+    p(f"\n[star] {len(new_cards)} new STAR card(s) for track {TRACK} ({len(cards) - len(new_cards)} already on the deck)"
+      f"{'; added ' + str(added) if live else '; staged in deck-additions.jsonl'}")
+    (outdir / "deck-additions.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + NL for c in new_cards),
+                                                 encoding="utf-8")
+
+    # dispatch briefs (hunter packets, extro doors)
+    hb = outdir / "hunter-packet-request.md"
+    eb = outdir / "extro-door-request.md"
+    hreq = hunter_req[: cfg["caps"]["max_hunter_packets_per_day"]]
+    ereq = extro_req[: cfg["caps"]["max_extro_doors_per_day"]]
+    if hreq:
+        hb.write_text(hunter_brief(hreq, today), encoding="utf-8")
+    if ereq:
+        eb.write_text(extro_brief(ereq, today), encoding="utf-8")
+    disp = []
+    if live:
+        if hreq:
+            disp.append(dispatch("hunter", hb, cfg))
+        if ereq:
+            disp.append(dispatch("extro", eb, cfg))
+    p(f"\n[dispatch] hunter packet mode: {len(hreq)} role(s); extro doors: {len(ereq)} firm(s)"
+      f"{'' if live else ' (dry run: briefs written, nothing spawned)'}")
+    for d in disp:
+        p("  " + d)
+
+    # 1. plan (last, so it reads what this run did)
+    st = json.loads(read(STATE) or "{}")
+    start = dt.date.fromisoformat(st.get("plan_start", today.isoformat()))
+    log_line = (f"- {today}: {len(fresh)} postings processed, {len(auto)} outreach to the transport, "
+                f"{len(manual)} manual, {len(autos)} applications auto, {len(queue_rows) - len(autos)} queued for "
+                f"Kenneth, {len(new_cards)} STAR cards, {len(hreq)} hunter + {len(ereq)} extro requests"
+                f"{'' if live else ' (dry run)'}")
+    plan_path = HERE / "PLAN-30.md"
+    old_log = [ln for ln in read(plan_path).split("## Log", 1)[-1].splitlines() if ln.startswith("- ")] \
+        if plan_path.exists() else []
+    old_log = [ln for ln in old_log if not ln.startswith(f"- {today}:")]
+    plan = plan_md(today, start, roles, led, len(queue_rows) - len(autos), outs, old_log + [log_line],
+                   len(extro_req), len(hunter_req))
+    (plan_path if live else outdir / "PLAN-30.preview.md").write_text(plan, encoding="utf-8")
+    p(f"\n[plan] day {(today - start).days + 1} of 30 -> {rel(plan_path if live else outdir / 'PLAN-30.preview.md')}")
+
+    # what goes out, exactly
+    outbound = {"date": today.isoformat(), "mode": "live" if live else "dry-run",
+                "emails_to_transport": [{k: m[k] for k in ("id", "to", "subject", "body")} for m in auto],
+                "emails_manual": [{k: m.get(k) for k in ("id", "to", "subject", "body", "held")} for m in manual],
+                "applications_auto": [_app_out(x) for x in autos],
+                "applications_queued": [_app_out(x) for x in queue_rows if not x["auto"]],
+                "transport_check": verdict}
+    (outdir / "outbound.json").write_text(json.dumps(outbound, indent=1, ensure_ascii=False) + NL, encoding="utf-8")
+    p("\n================ WHAT WOULD GO OUT" if not live else "\n================ WHAT WENT OUT")
+    if not auto and not autos:
+        p("Nothing. No email and no application clears every rule today (reasons above).")
+    for m in auto:
+        p(f"\n--- EMAIL via st-autosend (Gmail kenneth.lionel73@, paced 10/day) to {m['to']}")
+        p(f"Subject: {m['subject']}")
+        p(m["body"] + "\n[mailbox signature]")
+    for x in autos:
+        p(f"\n--- APPLICATION {x['pk']['slug']} ({x['platform']}): {x['auto']}")
+        if x.get("form"):
+            p(f"POST {x['form']['action']}  fields: {sorted(x['form']['payload'])}")
+    if live:
+        rows = [{"ts": dt.datetime.now().isoformat(timespec="seconds"), "day": today.isoformat(),
+                 "ev": "PACKET_PROCESSED", "role_slug": pk["slug"]} for pk in packets if pk["packet"] == "drafted"]
+        rows += [{"ts": dt.datetime.now().isoformat(timespec="seconds"), "day": today.isoformat(),
+                  "ev": "OUTREACH_QUEUED", "contact": m["id"], "to": m["to"].lower(), "role_slug": m["role_slug"]}
+                 for m in auto]
+        rows += [{"ts": dt.datetime.now().isoformat(timespec="seconds"), "day": today.isoformat(),
+                  "ev": "APPLY_SUBMITTED", "role_slug": x["pk"]["slug"], "result": x["auto"]} for x in submitted]
+        rows += [{"ts": dt.datetime.now().isoformat(timespec="seconds"), "day": today.isoformat(),
+                  "ev": "STAR_ADDED", "id": c["id"], "role_slug": c["role"]} for c in new_cards[:added]]
+        rows += reconcile_sends(led, today)
+        ledger_append(rows)
+        if "plan_start" not in st:
+            STATE_DIR.mkdir(parents=True, exist_ok=True)
+            STATE.write_text(json.dumps({"plan_start": today.isoformat()}), encoding="utf-8")
+    (outdir / "REPORT.md").write_text("# career-autopilot " + ("live" if live else "dry run") + f" {today}\n\n```\n"
+                                      + NL.join(say) + "\n```\n", encoding="utf-8")
+    return 0
+
+
+def reconcile_sends(led: list[dict], today: dt.date) -> list[dict]:
+    """A queued email counts as sent once the transport's write-through stamped the contact file."""
+    sent = {x.get("contact") for x in led if x.get("ev") == "OUTREACH_SENT"}
+    out = []
+    for x in led:
+        if x.get("ev") != "OUTREACH_QUEUED" or x.get("contact") in sent:
+            continue
+        fm = parse_fm(read(CONTACTS / f"{x['contact']}.md"))
+        if fm.get("first_touch"):
+            out.append({"ts": dt.datetime.now().isoformat(timespec="seconds"), "day": today.isoformat(),
+                        "ev": "OUTREACH_SENT", "contact": x["contact"], "to": x.get("to"),
+                        "first_touch": fm["first_touch"], "by": fm.get("first_touch_by", "")})
+            sent.add(x["contact"])
+    return out
+
+
+def _light_packet(r: dict) -> dict:
+    blocks, meta = ab.parse_packet(r["_text"])
+    pk = {"slug": r["_slug"], "employer": r.get("employer", ""), "role": r.get("role", ""), "lane": r.get("lane", ""),
+          "closes": r.get("closes", ""), "score": r["_score"], "eligible": r.get("eligible", ""),
+          "apply_url": r.get("apply_url", ""), "packet": str(r.get("packet", "")).strip(),
+          "reviewed": str(r.get("reviewed", "")).strip(), "cv_variant": r.get("cv_variant", ""),
+          "resume_pdf": str(resume_pdf(r, meta) or ""), "posting_txt": "", "time_to_submit": meta.get("time_to_submit", ""),
+          "blocks": blocks, "cover_letter": block_text(find_block(blocks, "cover letter", "statement")),
+          "short_answers": find_block(blocks, "short-answer bank"), "missing": [], "problems": [], "ats": {}}
+    letter_pdf = RESUME_DIR / f"Lionel, Kenneth Cover Letter - {short_employer(r.get('employer', ''))}.pdf"
+    pk["cover_letter_pdf"] = str(letter_pdf) if letter_pdf.exists() else ""
+    if not pk["reviewed"]:
+        pk["problems"].append("packet never had the fresh-context reviewer pass (hunter.md: not queue-eligible)")
+    return pk
+
+
+def _app_out(x: dict) -> dict:
+    pk = x["pk"]
+    o = {"slug": pk["slug"], "employer": pk["employer"], "role": pk["role"], "closes": pk["closes"],
+         "platform": x["platform"], "apply_url": pk["apply_url"], "resume_pdf": pk["resume_pdf"],
+         "why_manual": x.get("why_manual"), "auto": x.get("auto")}
+    if x.get("email"):
+        o["email"] = {k: x["email"][k] for k in ("to", "subject", "body", "attachments", "eml")}
+    if x.get("form"):
+        o["form"] = x["form"]
+    return o
+
+
+def render_queue(rows: list[dict], today: dt.date, cfg: dict, todays: set[str]) -> str:
+    far = "9999-12-31"
+    rows = sorted(rows, key=lambda x: (str(x["pk"]["closes"]) if re.match(r"\d{4}-", str(x["pk"]["closes"])) else far,
+                                       -x["pk"]["score"]))
+    inline_until = today + dt.timedelta(days=cfg["caps"]["full_packet_inline_days"])
+    L = [f"# Apply queue ({today}): one click each", "",
+         "Built by os/career/autopilot/autopilot.py from hunter's role files. Every item passed the board's scope "
+         "rules and has a finished packet. Why each one is here and not auto-submitted is on its first line. "
+         "The same packets have copy buttons on areas/career/apply-board/APPLY.html.", "",
+         f"{len(rows)} items. Email applications: double-click the .eml (it opens as a ready compose window with "
+         "both PDFs attached) and press Send.", ""]
+    for i, x in enumerate(rows, 1):
+        pk = x["pk"]
+        c = str(pk["closes"])
+        days = (dt.date.fromisoformat(c) - today).days if re.match(r"\d{4}-\d\d-\d\d$", c) else None
+        L += [f"## {i}. {pk['employer']}: {pk['role']}", "",
+              f"- Closes: {c or 'not stated'}{f' ({days} days)' if days is not None else ''} | score {pk['score']} | "
+              f"eligible: {str(pk['eligible']).split('#')[0].strip() or '?'} | {pk['time_to_submit'] or 'time not stated'}",
+              f"- Not auto-submitted because: {x.get('why_manual') or x.get('auto')}",
+              f"- Apply: {pk['apply_url']}",
+              f"- Resume: `{pk['resume_pdf'] or 'MISSING: regenerate the cv_variant PDF'}`"
+              + (f" | Cover letter PDF: `{pk['cover_letter_pdf']}`" if pk.get("cover_letter_pdf") else ""),
+              f"- Packet: areas/career/roles/{pk['slug']}.md"]
+        if x.get("email"):
+            e = x["email"]
+            L += [f"- Email draft: `{e['eml']}` (To {e['to']}, Subject \"{e['subject']}\")"]
+        if pk["problems"]:
+            L += [f"- Check first: {'; '.join(pk['problems'])}"]
+        full = (days is not None and dt.date.fromisoformat(c) <= inline_until) or pk["slug"] in todays
+        if full or x.get("email"):
+            for b in pk["blocks"]:
+                if b["kind"] in ("copy", "answers"):
+                    L += ["", f"### {b['title']}", "", block_text(b)]
+        L += [""]
+    return NL.join(L) + NL
+
+
+def hunter_brief(reqs: list[dict], today: dt.date) -> str:
+    L = [f"# career-autopilot -> hunter, {today}: [packet mode]", "",
+         "Build the complete packet for each role below, in the role file, with the fixed sequence from "
+         ".claude/agents/hunter.md: draft -> ATS gate -> fresh-context reviewer -> revise once -> set packet: drafted "
+         "and reviewed: <date>. Cover letters follow os/career/cover-letters/PLAYBOOK.md. Only Kenneth's real record "
+         "(bin/resume/content.py, the attached PDF's text); class of 2029; no referral or relationship that isn't in "
+         "the CRM. Do not submit anything. The autopilot picks the packet up on its next run.", ""]
+    L += [f"- areas/career/roles/{pk['slug']}.md ({pk['employer']}, {pk['role']}, closes {pk['closes'] or 'not stated'}, "
+          f"score {pk['score']})" for pk in reqs]
+    return NL.join(L) + NL
+
+
+def extro_brief(reqs: list, today: dt.date) -> str:
+    L = [f"# career-autopilot -> extro, {today}: [CRM mode] one verified door per firm", "",
+         "For each firm below, find the campus/early-careers recruiter or the hiring manager for the named posting "
+         "(analyst-to-VP on the desk if no recruiter is printed). Five-field sourced gate (name, firm, seat verbatim, "
+         "why-them, retrieved first-party URL), email only if printed first-party (email_status: verified, never a "
+         "pattern guess), network s-and-t only for markets roles, crm: st, status cold, one door per firm (blocked_by "
+         "for any second name). Write the contact file only; do not draft or send: the autopilot drafts the Oct-20 "
+         "shape on its next run and the transport sends it. Public pages only, never logged-in LinkedIn.", ""]
+    for pk, seen in reqs:
+        L.append(f"- {pk['employer']}: {pk['role']} (areas/career/roles/{pk['slug']}.md, apply {pk['apply_url']})"
+                 + (f". CRM already has: {'; '.join(seen[:5])}" if seen else ". CRM has nobody at this firm."))
+    return NL.join(L) + NL
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--dry-run", action="store_true", help="everything except sends, submits, dispatches and shared-state writes")
+    r.add_argument("--date", help="ET day override, YYYY-MM-DD")
+    r.add_argument("--only", help="one role slug")
+    a = ap.parse_args(argv)
+    return cmd_run(a)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
