@@ -23,7 +23,7 @@ An S&T seat. Two doors, per OUTCRY's record: a Summer 2027 trading internship at
 
 ## Honest day-30 outcome
 
-Measured reply rate on logged sends (areas/network/learning/outcomes.jsonl): 5/29 = 17%, 3 call(s) booked. With 22 weekdays left at the transport's cap of 10, the ceiling is 220 sends and about 37.9 replies at that rate, if the transport is armed and verified doors exist to fill it (today the binding limit is verified doors, not the cap).
+Measured reply rate on logged sends (areas/network/learning/outcomes.jsonl): 5/29 = 17%, 3 call(s) booked. With 22 weekdays left at the transport's cap of 10, the ceiling is 220 sends and about 38 replies at that rate, if the transport is armed and verified doors exist to fill it (today the binding limit is verified doors, not the cap).
 An offer inside 30 days is not a realistic expectation for a class-of-2029 sophomore in S&T: the bank SA cycle for his year opens in 2027. The measurable day-30 result is live recruiting conversations (OUTCRY's north star) and every open seat applied to.
 
 ## Log

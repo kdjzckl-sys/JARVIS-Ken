@@ -260,7 +260,7 @@ As Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund,
 - Closes: 2027-01-10 (53 days) | score 73 | eligible: yes | ~15 minutes
 - Not auto-submitted because: no adapter: custom portal (account/CAPTCHA status unknown, so it is not automated)
 - Apply: https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US
-- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Fox.pdf`
+- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - FOX.pdf`
 - Packet: areas/career/roles/fox-ad-sales-intern-s2027.md
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
@@ -440,7 +440,7 @@ nobody tells you. Live since 2026-07-24 — 38 days.
 - Closes: not stated | score 87 | eligible: yes | time not stated
 - Not auto-submitted because: account: Paycor Recruiting requires a candidate profile
 - Apply: https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01ae5c98413e5&source=&lang=en
-- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
+- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Loop Capital (Taxable S&T).pdf`
 - Packet: areas/career/roles/loop-capital-taxable-sales-trading-intern-2027.md
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
@@ -811,7 +811,7 @@ Answer this one yourself, honestly.
 - Closes: not stated | score 78 | eligible: yes | ~45 min
 - Not auto-submitted because: captcha: Greenhouse job boards guard submit with reCAPTCHA (platform rule, not probed per posting)
 - Apply: https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8779957002
-- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`
+- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Bridgewater.pdf`
 - Packet: areas/career/roles/bridgewater-investment-associate-intern-2028.md
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
@@ -1166,7 +1166,7 @@ Use the FOMC work, not Merck. Take the next scheduled meeting, say what the fed 
 - Closes: not stated | score 74 | eligible: yes | time not stated
 - Not auto-submitted because: account: Paycor Recruiting requires a candidate profile
 - Apply: https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01add43940fbc&source=&lang=en
-- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
+- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Loop Capital (Municipal S&T).pdf`
 - Packet: areas/career/roles/loop-capital-municipal-sales-trading-intern-2027.md
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)

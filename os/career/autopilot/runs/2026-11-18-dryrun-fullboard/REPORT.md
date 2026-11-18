@@ -39,29 +39,29 @@ career-autopilot DRY RUN 2026-11-18 (ET)  out: os/career/autopilot/runs/2026-11-
   - brownstone-investment-group-internship-2027: resume Lionel, Kenneth Resume - S&T.pdf | ATS pass | coverage n/a (no posting text on disk) | letter yes
 
 [door+outreach] 0 for the transport, 0 manual, 23 firm(s) with no verified untouched door (extro request)
-  - no door at Traders at Berkeley for traders-at-berkeley-berkeley-trading-competition-2027 (0 contacts at this firm in the CRM)
-  - no door at Thrive Capital for thrive-capital-summer-fellowship (0 contacts at this firm in the CRM)
-  - no door at RBC for rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst (CRM: andy-ansel: no verified email; blake-gwinn: no verified email; braden-edwards: no verified email; brendan-krebs: no verified email)
-  - no door at New York Life for new-york-life-business-strategy-operations-2027 (CRM: amrita-tiwari: no verified email)
-  - no door at Fox for fox-ad-sales-intern-s2027 (0 contacts at this firm in the CRM)
-  - no door at Quadrillion Labs for quadrillion-labs-swe-intern-s2027 (0 contacts at this firm in the CRM)
-  - no door at Loop Capital Markets for loop-capital-taxable-sales-trading-intern-2027 (CRM: kevin-di-russa: no verified email; loop-capital-recruiting: no verified email)
-  - no door at BNP Paribas for bnp-paribas-open-sophomore-opportunity-summit (CRM: alexa-brennan: no verified email; lillian-chiu: no verified email; maria-scaminaci: blocked_by set; mark-harrel: no verified email)
-  - no door at Lazard Asset Management for lazard-am-portfolio-manager-summer-internship-2027 (CRM: albert-savastano: no verified email; ashok-kumar-muthusamy: no verified email; claudia-scheuren: no verified email; jack-ortner: no verified email)
-  - no door at Tudor Investment for tudor-summer-internship-2027-revenue-infrastructure (0 contacts at this firm in the CRM)
-  - no door at Mercatus Center at George Mason University for emergent-ventures (0 contacts at this firm in the CRM)
-  - no door at SpaceXAI for xai-business-operations-intern-s2027 (0 contacts at this firm in the CRM)
-  - no door at Susquehanna International for sig-discovery-event-virtual-2026 (CRM: devang-patel: no verified email; nalin-khanna: no verified email; nicholas-brinkmann: no verified email)
-  - no door at Bridgewater Associates for bridgewater-investment-associate-intern-2028 (0 contacts at this firm in the CRM)
-  - no door at Ramp for ramp-risk-strategy-intern (0 contacts at this firm in the CRM)
-  - no door at Simular for simular-gtm-intern-growth-ops (0 contacts at this firm in the CRM)
-  - no door at Robert W. Baird & for baird-institutional-equities-st-shadow-week-may-2027 (CRM: joanna-wang: no verified email)
-  - no door at Flow Traders for flow-traders-quantitative-trading-intern-s2027 (0 contacts at this firm in the CRM)
-  - no door at Revise Robotics for revise-robotics-bd-intern (0 contacts at this firm in the CRM)
-  - no door at Rilla for rilla-generalist-intern-2027 (0 contacts at this firm in the CRM)
-  - no door at Auctor for auctor-swe-intern (0 contacts at this firm in the CRM)
-  - no door at Robinhood Markets for robinhood-corporate-finance-intern-s2027 (0 contacts at this firm in the CRM)
-  - no door at Brownstone for brownstone-investment-group-internship-2027 (CRM: tony-mcdevitt: no verified email)
+  - no email door at Traders at Berkeley for traders-at-berkeley-berkeley-trading-competition-2027 (0 contacts at this firm in the CRM)
+  - no email door at Thrive Capital for thrive-capital-summer-fellowship (0 contacts at this firm in the CRM)
+  - no email door at RBC Capital for rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst (CRM: andy-ansel: no verified email; blake-gwinn: no verified email; braden-edwards: no verified email; brendan-krebs: no verified email); LinkedIn-only door(s), sent by hand: brendan-krebs, karmina-ayoub
+  - no email door at New York Life for new-york-life-business-strategy-operations-2027 (CRM: amrita-tiwari: no verified email)
+  - no email door at Fox for fox-ad-sales-intern-s2027 (0 contacts at this firm in the CRM)
+  - no email door at Quadrillion Labs for quadrillion-labs-swe-intern-s2027 (0 contacts at this firm in the CRM)
+  - no email door at Loop Capital for loop-capital-taxable-sales-trading-intern-2027 (CRM: kevin-di-russa: no verified email; loop-capital-recruiting: no verified email); LinkedIn-only door(s), sent by hand: kevin-di-russa
+  - no email door at BNP Paribas for bnp-paribas-open-sophomore-opportunity-summit (CRM: alexa-brennan: no verified email; lillian-chiu: no verified email; maria-scaminaci: blocked_by set; mark-harrel: no verified email); LinkedIn-only door(s), sent by hand: alexa-brennan, lillian-chiu
+  - no email door at Lazard for lazard-am-portfolio-manager-summer-internship-2027 (CRM: albert-savastano: no verified email; ashok-kumar-muthusamy: no verified email; claudia-scheuren: no verified email; jack-ortner: no verified email); LinkedIn-only door(s), sent by hand: nelson-pena
+  - no email door at Tudor Investment for tudor-summer-internship-2027-revenue-infrastructure (0 contacts at this firm in the CRM)
+  - no email door at Mercatus Center at George Mason University for emergent-ventures (0 contacts at this firm in the CRM)
+  - no email door at SpaceXAI for xai-business-operations-intern-s2027 (0 contacts at this firm in the CRM)
+  - no email door at Susquehanna International for sig-discovery-event-virtual-2026 (CRM: devang-patel: no verified email; nalin-khanna: no verified email; nicholas-brinkmann: no verified email); LinkedIn-only door(s), sent by hand: nicholas-brinkmann
+  - no email door at Bridgewater Associates for bridgewater-investment-associate-intern-2028 (0 contacts at this firm in the CRM)
+  - no email door at Ramp for ramp-risk-strategy-intern (0 contacts at this firm in the CRM)
+  - no email door at Simular for simular-gtm-intern-growth-ops (0 contacts at this firm in the CRM)
+  - no email door at Robert W. Baird for baird-institutional-equities-st-shadow-week-may-2027 (CRM: joanna-wang: no verified email); LinkedIn-only door(s), sent by hand: joanna-wang
+  - no email door at Flow Traders for flow-traders-quantitative-trading-intern-s2027 (0 contacts at this firm in the CRM)
+  - no email door at Revise Robotics for revise-robotics-bd-intern (0 contacts at this firm in the CRM)
+  - no email door at Rilla for rilla-generalist-intern-2027 (0 contacts at this firm in the CRM)
+  - no email door at Auctor for auctor-swe-intern (0 contacts at this firm in the CRM)
+  - no email door at Robinhood for robinhood-corporate-finance-intern-s2027 (0 contacts at this firm in the CRM)
+  - no email door at Brownstone for brownstone-investment-group-internship-2027 (CRM: tony-mcdevitt: no verified email); LinkedIn-only door(s), sent by hand: tony-mcdevitt
 
 [apply] 24 ready applications: 0 auto-submittable, 24 to Kenneth's one-click queue
     6  ashby: captcha: Ashby guards submit with reCAPTCHA (platform rule, not probed per posting)

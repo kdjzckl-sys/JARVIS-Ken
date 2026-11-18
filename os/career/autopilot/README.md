@@ -17,7 +17,7 @@ blueprint, an ATS resume, cold outreach to hiring managers and STAR practice. Ke
 | 3 packet | the routed resume PDF (`cv_variant`, set by `cv_route.py`), the ATS hard gate (`bin/resume/ats_check.py`) against the posting text when it is on disk, the reviewed cover letter from the packet (checklist notes stripped), posting terms on his record but not on the page (a tailoring hint; nothing is added). No packet -> a hunter packet-mode brief | `Downloads/resume-2026-08/`, `areas/career/postings/` |
 | 4 door | a verified-email, never-touched, unblocked contact at the firm (aliases for corporate families, one door per firm, no MD at a large firm, nobody already in any outbox pack). None -> an extro door brief; LinkedIn-only doors are listed for Kenneth to send by hand | `areas/network/contacts/` |
 | 5 outreach | Oct-20 shape: `Hi <First>,` / the SAFE identity line / one plain fact about them + the posting / a call ask / `Best,` (the mailbox signature adds his name). Written to the transport's pack; the transport re-checks every rule at send time | `areas/network/outbox/career-autopilot/drafts.json` |
-| 6 apply | auto-submit only where no account and no CAPTCHA stand in the way; everything else goes to the one-click queue with the packet inline | `queue/APPLY-QUEUE.md`, `queue/eml/` |
+| 6 apply | auto-submit only where no account and no CAPTCHA stand in the way; everything else goes to the one-click queue with the packet inline | `queue/APPLY-QUEUE.md`; `.eml` drafts in `%LOCALAPPDATA%\jarvis\career-autopilot\eml\` (they embed both PDFs, so they stay out of the auto-pushed repo) |
 | 7 star | 3 real reported behavioral questions per role from `interview-lab/bank.json`, matched to the posting's competencies, plus "Why <firm> specifically?"; the answer key quotes his own resume bullets verbatim and the workbook's "strong answer hits" | belfort's deck, track `st-interview`, under deckStore's lock protocol |
 
 Live runs also dispatch hunter (2 packets a day) and extro (4 firms a day) through
@@ -38,8 +38,9 @@ py -3 -I os/career/autopilot/test_autopilot.py                          # 11 tes
 powershell -NoProfile -ExecutionPolicy Bypass -File os\career\autopilot\run-autopilot.ps1 -DryRun
 ```
 
-A dry run writes only to `runs/<date>-dryrun/` (REPORT.md, outbound.json, APPLY-QUEUE.md, eml/,
-deck-additions.jsonl, PLAN-30.preview.md, the hunter/extro briefs) plus, when there is email to
+A dry run writes only to `runs/<date>-dryrun/` (REPORT.md, outbound.json, APPLY-QUEUE.md,
+deck-additions.jsonl, PLAN-30.preview.md, the hunter/extro briefs), its own `.eml` previews under
+`%LOCALAPPDATA%\jarvis\career-autopilot\dryrun\<date>\eml\`, and, when there is email to
 judge, a held copy of the pack at `areas/network/outbox/held/career-autopilot-dryrun/drafts.json`
 for the transport's `run.py check` (send_day and the hook-reuse check never read `held/`). No ledger
 row, deck card, CRM edit, send, submit or spawn.

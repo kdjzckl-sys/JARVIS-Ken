@@ -33,7 +33,7 @@
   },
   "apply": {
     "queue": "os/career/autopilot/queue/APPLY-QUEUE.md",
-    "eml_dir": "os/career/autopilot/queue/eml",
+    "eml_dir": "%LOCALAPPDATA%\\jarvis\\career-autopilot\\eml (dry run: ...\\dryrun\\<date>\\eml); outside the auto-pushed repo because each draft embeds both PDFs",
     "email_transport": null,
     "email_transport_note": "No audited send path carries attachments: st-autosend composes plain first touches only, and bin/network/mailbox_cdp.py is draft-only by assertion. Email applications are built as ready-to-send .eml drafts (X-Unsent: 1, opens as a compose window in Outlook) until ANVIL ships and Ultron audits one.",
     "google_forms_live": true,

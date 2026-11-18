@@ -1042,7 +1042,9 @@ def cmd_run(a) -> int:
             p("  " + ln)
 
     # 6. apply
-    queue_rows, submitted, eml_dir = [], [], (REPO / cfg["apply"]["eml_dir"] if live else outdir / "eml")
+    # .eml drafts embed both PDFs (~0.5 MB each): kept outside the auto-pushed repo, like the ledger.
+    queue_rows, submitted = [], []
+    eml_dir = STATE_DIR / "eml" if live else STATE_DIR / "dryrun" / today.isoformat() / "eml"
     ua = cfg["apply"]["user_agent"]
     ready_all = [r for r in roles]  # the queue is rebuilt from everything ready, not only today's batch
     by_slug = {pk["slug"]: pk for pk in packets}
