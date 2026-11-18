@@ -2,17 +2,7 @@
  "date": "2026-11-18",
  "mode": "dry-run",
  "emails_to_transport": [],
- "emails_manual": [
-  {
-   "id": "daniel-w-chen",
-   "to": "daniel@mylifenote.ai",
-   "subject": "Your path to New York Life",
-   "body": "Hi Daniel,\n\nI'm a sophomore at Seton Hall studying Mathematical Finance.\n\nNew York Life's site lists you as Founder — Life Note (mylifenote.ai). New York Life is hiring for its Business Strategy & Operations Summer Internship this cycle.\n\nWhich Monday, Wednesday or Friday might work for a short call? I can work around your schedule.\n\nBest,",
-   "held": [
-    "lane 'alt-ego': the 10-26 auto-send decision covers S&T only"
-   ]
-  }
- ],
+ "emails_manual": [],
  "applications_auto": [],
  "applications_queued": [
   {
@@ -23,11 +13,11 @@
    "platform": "google-form",
    "apply_url": "https://docs.google.com/forms/d/e/1FAIpQLSduW_v7cIvBFvkImfNs2jzSWnlc9pXykZYE4oukNb1S6KQpnw/viewform",
    "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
-   "why_manual": "Google Form: fetch failed: <HTTPError 401: 'Unauthorized'>",
+   "why_manual": "Google Form: form requires a Google sign-in (HTTP 401 to an anonymous read)",
    "auto": null,
    "form": {
     "submittable": false,
-    "why": "fetch failed: <HTTPError 401: 'Unauthorized'>"
+    "why": "form requires a Google sign-in (HTTP 401 to an anonymous read)"
    }
   },
   {

@@ -208,13 +208,12 @@ def honesty_problems(text: str, sources: str, contact_fm: dict | None = None) ->
             and bool(str(contact_fm.get("first_touch", "")).strip())
         if not on_file:
             probs.append(f"claims a relationship/referral the CRM does not record: {sorted(set(rel_claims))}")
-    src = _numnorm(sources)
+    src = re.sub(r"(\d)\s+(%|million|billion)", r"\1\2", _numnorm(sources).lower())
     for tok in NUM_RE.findall(text):
-        digits = _numnorm(tok).strip().lstrip("$").rstrip("+%").strip()
-        digits = re.sub(r"\s?(?:[kKmMbB]|million|billion)$", "", digits)
-        if len(re.sub(r"\D", "", digits)) < 2 or re.fullmatch(r"20[2-3]\d", digits):
-            continue
-        if digits not in src:
+        t = re.sub(r"\s+", "", _numnorm(tok).lower()).rstrip(".,")
+        if re.fullmatch(r"\d", t) or re.fullmatch(r"20[2-3]\d", t):
+            continue  # a bare single digit or a year carries no claim on its own
+        if t not in src:
             probs.append(f"number {tok.strip()!r} does not trace to the record or the role file")
     return probs
 
@@ -262,7 +261,7 @@ def short_employer(emp: str) -> str:
     e = re.split(r",| - | — ", e)[0]
     for _ in range(3):
         e = re.sub(r"\s*(?:\b(?:Inc|LLC|L\.P|LP|Ltd|Co|Corp|Corporation|Incorporated|Group|Holdings|Investment Group|"
-                   r"Capital Markets|Securities|Management|Partners)\.?|&)$", "", e, flags=re.I).strip()
+                   r"Markets|Securities|Asset Management|Management|Partners)\.?|&)$", "", e, flags=re.I).strip()
     return e or emp
 
 
@@ -279,6 +278,27 @@ def resume_pdf(r: dict, meta: dict) -> Path | None:
         if cand and Path(cand).exists():
             return Path(cand)
     return None
+
+
+def cover_letter_pdf(r: dict) -> str:
+    """The built letter PDF (os/career/cover-letters/build_pdf.py names it by firm, plus the seat when a
+    firm has two). Ambiguous = none: attaching the wrong seat's letter is worse than attaching none."""
+    named = re.findall(r"Lionel, Kenneth Cover Letter - [^`*\n]+?\.pdf", r.get("_text", ""))
+    named = sorted({n for n in named if (RESUME_DIR / n).exists()})
+    if len(named) == 1:  # the packet names its own letter: authoritative
+        return str(RESUME_DIR / named[0])
+    toks = firm_tokens(short_employer(r.get("employer", "")))
+    if not toks:
+        return ""
+    hits = [p for p in RESUME_DIR.glob("Lionel, Kenneth Cover Letter - *.pdf")
+            if firm_tokens(p.stem.split(" - ", 1)[-1])[:1] == toks[:1]]
+    if len(hits) > 1:
+        role = str(r.get("role", "")).lower() + " " + r.get("_slug", "")
+        hits = [p for p in hits if all(w in role for w in
+                                       re.findall(r"[a-z]{4,}", (re.search(r"\((.*?)\)", p.stem) or [None, ""])[1].lower())
+                                       if w not in ("and", "capital"))
+                and re.search(r"\(", p.stem)]
+    return str(hits[0]) if len(hits) == 1 else ""
 
 
 def posting_txt(slug: str) -> Path | None:
@@ -349,8 +369,7 @@ def build_packet(r: dict, record_src: str) -> dict:
           "posting_txt": rel(txt) if txt else "", "time_to_submit": meta.get("time_to_submit", ""),
           "blocks": blocks, "cover_letter": letter_only(block_text(letter)), "short_answers": answers,
           "missing": [i["text"] for i in (missing or {}).get("items", [])]}
-    letter_pdf = RESUME_DIR / f"Lionel, Kenneth Cover Letter - {short_employer(r.get('employer', ''))}.pdf"
-    pk["cover_letter_pdf"] = str(letter_pdf) if letter_pdf.exists() else ""
+    pk["cover_letter_pdf"] = cover_letter_pdf(r)
     problems = []
     if pk["packet"] != "drafted":
         problems.append("no packet yet (hunter packet mode)")
@@ -1196,8 +1215,7 @@ def _light_packet(r: dict) -> dict:
           "resume_pdf": str(resume_pdf(r, meta) or ""), "posting_txt": "", "time_to_submit": meta.get("time_to_submit", ""),
           "blocks": blocks, "cover_letter": letter_only(block_text(find_block(blocks, "cover letter", "statement"))),
           "short_answers": find_block(blocks, "short-answer bank"), "missing": [], "problems": [], "ats": {}}
-    letter_pdf = RESUME_DIR / f"Lionel, Kenneth Cover Letter - {short_employer(r.get('employer', ''))}.pdf"
-    pk["cover_letter_pdf"] = str(letter_pdf) if letter_pdf.exists() else ""
+    pk["cover_letter_pdf"] = cover_letter_pdf(r)
     if not pk["reviewed"]:
         pk["problems"].append("packet never had the fresh-context reviewer pass (hunter.md: not queue-eligible)")
     return pk

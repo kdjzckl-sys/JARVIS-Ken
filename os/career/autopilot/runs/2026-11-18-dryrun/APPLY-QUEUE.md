@@ -7,7 +7,7 @@ Built by os/career/autopilot/autopilot.py from hunter's role files. Every item p
 ## 1. Traders at Berkeley (student org, UC Berkeley): Berkeley Trading Competition 2027 (BTC 2027)
 
 - Closes: 2026-12-06 (18 days) | score 76 | eligible: yes | about 15-20 minutes if the form is contact fields, a resume upload and one or two short answers
-- Not auto-submitted because: Google Form: fetch failed: <HTTPError 401: 'Unauthorized'>
+- Not auto-submitted because: Google Form: form requires a Google sign-in (HTTP 401 to an anonymous read)
 - Apply: https://docs.google.com/forms/d/e/1FAIpQLSduW_v7cIvBFvkImfNs2jzSWnlc9pXykZYE4oukNb1S6KQpnw/viewform
 - Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Packet: areas/career/roles/traders-at-berkeley-berkeley-trading-competition-2027.md
@@ -101,7 +101,6 @@ Name · `lionelke@shu.edu` · 917-703-1115 · Seton Hall University · Mathemati
 - Apply: https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Capital-Markets--Global-Markets-Sales---Trading-Analyst_R-0000191757-1
 - Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - RBC.pdf`
 - Packet: areas/career/roles/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md
-- Check first: cover letter: number '305' does not trace to the record or the role file; cover letter: number '320' does not trace to the record or the role file; cover letter: number '11.5' does not trace to the record or the role file
 
 ### Resume bullets that carry this application (on the S&T page; trimmed here, full text on the PDF)
 
@@ -192,7 +191,6 @@ a markets form is worse than none. If the form asks, use the Merck thesis with t
 - Apply: https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states
 - Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - MASTER.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - New York Life.pdf`
 - Packet: areas/career/roles/new-york-life-business-strategy-operations-2027.md
-- Check first: cover letter: number '11.5' does not trace to the record or the role file
 
 ### Resume bullets that carry this application (already on the MASTER page, verbatim)
 
@@ -262,7 +260,7 @@ As Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund,
 - Closes: 2027-01-10 (53 days) | score 73 | eligible: yes | ~15 minutes
 - Not auto-submitted because: no adapter: custom portal (account/CAPTCHA status unknown, so it is not automated)
 - Apply: https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US
-- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Fox.pdf`
+- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - FOX.pdf`
 - Packet: areas/career/roles/fox-ad-sales-intern-s2027.md
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
@@ -442,7 +440,7 @@ nobody tells you. Live since 2026-07-24 — 38 days.
 - Closes: not stated | score 87 | eligible: yes | time not stated
 - Not auto-submitted because: account: Paycor Recruiting requires a candidate profile
 - Apply: https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01ae5c98413e5&source=&lang=en
-- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
+- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Loop Capital (Taxable S&T).pdf`
 - Packet: areas/career/roles/loop-capital-taxable-sales-trading-intern-2027.md
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
@@ -710,7 +708,7 @@ Pitch me a stock.
 - Closes: not stated | score 78 | eligible: yes | ~45 min
 - Not auto-submitted because: captcha: Greenhouse job boards guard submit with reCAPTCHA (platform rule, not probed per posting)
 - Apply: https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8779957002
-- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`
+- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Bridgewater.pdf`
 - Packet: areas/career/roles/bridgewater-investment-associate-intern-2028.md
 
 ## 15. Ramp: Risk Strategy Intern
@@ -751,7 +749,7 @@ Pitch me a stock.
 - Closes: not stated | score 74 | eligible: yes | time not stated
 - Not auto-submitted because: account: Paycor Recruiting requires a candidate profile
 - Apply: https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01add43940fbc&source=&lang=en
-- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
+- Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Loop Capital (Municipal S&T).pdf`
 - Packet: areas/career/roles/loop-capital-municipal-sales-trading-intern-2027.md
 
 ## 20. Revise Robotics: Business Development Intern – Summer/Fall 2026

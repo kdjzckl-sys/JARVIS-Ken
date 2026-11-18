@@ -225,6 +225,17 @@
       "why_career": "Pitches, the Hall Street Fund and S&T interviews are all argued from a model. A model that ties, sources every input and survives an audit is the difference between defending a call and being taken apart on the WACC tab.",
       "honest_limit": "audit_xlsx.py judges mechanics, not judgment: a model can pass with zero errors and still rest on a bad margin path. Forward EBITDA and consensus come from free sources until FactSet / CapIQ is pulled through school. edgar.py's live path was verified 2026-10-11 on STRL (SEC_USER_AGENT set at User scope); an LTM cell can come from a stale quarter when a tag stopped being filed, so read the @date next to it.",
       "landed": "2026-10-11"
+    },
+    {
+      "id": "career-autopilot",
+      "path": "os/career/autopilot",
+      "what": "The daily job-search loop (OUTCRY-Career-Autopilot, NOT installed): a 30-day S&T plan rebuilt from the ledgers, verified postings from hunter's role files, packets (routed resume + ATS gate + reviewed letter), a verified door per firm from extro's CRM, Oct-20-shape S&T email handed to the st-autosend transport, no-account/no-CAPTCHA submits, a one-click apply queue for the rest, STAR cards on belfort's deck, hunter/extro dispatch via spawn.py.",
+      "class": "A",
+      "class_reason": "The script makes no model call (Class C), but it reads contact files and Kenneth's record, and live it dispatches hunter and extro (Anthropic lane, their tiers.json models).",
+      "front_door": "os/career/autopilot/README.md; dry run: py -3 -I os/career/autopilot/autopilot.py run --dry-run",
+      "why_career": "The north star is live recruiting conversations; this turns hunter's finished packets and extro's verified doors into sends and submits every day instead of a pile.",
+      "honest_limit": "Dry-run verified 2026-11-18, not armed. Arming acts against this manifest's hard rules (Kenneth submits every application; nothing sends), hunter.md's never-submit rule and the 10-28 auto-submit decline until a kernel decision supersedes them. Sends need the st-autosend Ultron re-pin. On 11-18: 0 of 24 firms had a verified email door and 0 of 24 applications could be submitted without an account or a CAPTCHA.",
+      "landed": "2026-11-18"
     }
   ],
   "external": [
