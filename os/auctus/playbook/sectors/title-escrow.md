@@ -30,6 +30,12 @@ Title and escrow gets some Google reviews, mostly from agents, buyers and seller
 
 **The sector fix.** A text or email within minutes to every new order and every missed call, naming the officer and the next step. A backup officer for each file with an automatic hand-off when the primary does not respond within a set time. A status page or message the agent can use without calling.
 
+**The most documented version of "nobody called back" in your business: the wire-change email.** The FBI's Internet Crime Complaint Center (IC3) 2025 report counts 24,768 Business Email Compromise complaints and $3,046,598,558 in reported losses, and, in its separate "Real Estate" category, 12,368 complaints and $275,110,419. Two limits. IC3 defines that Real Estate category narrowly, as real estate investment, rental or timeshare fraud, and labels closing-wire spoofs as BEC, so neither figure isolates losses at title and escrow firms. And they are self-reported complaints, not total incidence. Source: https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf
+
+The title industry's own survey is closer to home but weaker. ALTA's cybercrime survey (360 participants, sponsored by the wire-verification vendor CertifID, published February 27, 2025, covering 2023 activity) found that more than 40% of title companies received at least one email a month trying to change wiring or payoff instructions. It also found 7% of the companies had wired funds to a fraudulent account themselves, and 13% of respondents said at least one of their customers had. That 13% is respondents with one or more defrauded customers, not 13% of customers or of transactions. The sample was self-selected and has no stated margin of error. Source: https://alta.org/news-and-publications/news/20250227-Title-Companies-Help-Mitigate-Risk-of-Wire-Fraud-ALTA-Cybercrime-Study-Shows
+
+Why it belongs in a playbook about responsiveness: a fast, reliable way for an agent or client to reach a named officer and confirm wiring instructions by phone is part of the answer. That link is my inference, not a finding of either source.
+
 ### Leak 2: Nobody showed up on time
 
 **What the review sounds like.** "The closing was delayed because the documents were not ready." "The notary was late to the signing." "We found out the closing was pushed after we had arrived."
@@ -53,6 +59,10 @@ Title and escrow gets some Google reviews, mostly from agents, buyers and seller
 **Where it shows.** A title exception, a lien or a curative item described in terms only an officer understands. A file waiting on a payoff or a seller with no update to the agent.
 
 **The sector fix.** A short plain-language note for each title issue: what it is, what clears it, who does it and by when. A routine update to the agent at each milestone so the call to ask is not needed.
+
+**Closing delays from silence, from the federal regulator.** The Consumer Financial Protection Bureau's annual report on 2024 consumer complaints (about 26,100 mortgage complaints) says consumers "frequently reported that representatives were unresponsive during purchase, refinance, and assumption processing," and some said "lack of communication from companies increased frustration and led to closing delays." The 2025 edition (about 30,400 mortgage complaints, published March 2026) repeats nearly the same sentence. This is a theme, not a count: the CFPB's categories have no communication code. And the complaints are about mortgage lenders and servicers, not title companies. Treat it as nearby evidence for the same pain. Sources: https://files.consumerfinance.gov/f/documents/cfpb_cr-annual-report_2025-05.pdf and https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf
+
+I found no verified figure on how often fee estimates differ from the final settlement statement. That leak runs on your own data.
 
 ### If your file contains customer financial data
 

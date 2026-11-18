@@ -22,6 +22,8 @@ The reader of this edition is the CEO, president or COO of a contractor or build
 
 Be honest about the review data. Residential and light commercial work produces Google reviews from homeowners, and they are specific. Heavy commercial and subcontract work produces almost none: your customers are general contractors, owners and developers who do not post. For that work the same four leaks show up in your own records instead: unanswered bid invitations, RFI response times, change-order disputes and schedule-slip notices. If your reviews are thin, pull those. The lines below are composites I wrote to show the pattern, not quotes of real reviews.
 
+**What I could and could not find.** The Consumer Federation of America's 2025 survey of consumer agencies (a small sample, 23 to 25 agencies depending on which page you read) ranked Professional Services, a category that includes home improvement contractors, third among complaint categories, behind Automotive. The ranks come from ordinal points, not complaint counts or shares, so read it as "contractors are near the top of what agencies hear about," not as a number. Source: https://consumerfed.org/news/reports/consumer-agency-survey-report-2025/ . I found no verified figure on how often change orders are disputed or how much they cost, or on homeowner complaint mix in construction. Leak 3 runs on your own job-cost and change-order records.
+
 ### Leak 1: Nobody called back
 
 **What the review sounds like.** Homeowner: "Called for an estimate and no one called back." "We filled out the form and heard nothing for days." Commercial customer: "Slow to respond to RFIs." "Took too long to get back to us on the bid."

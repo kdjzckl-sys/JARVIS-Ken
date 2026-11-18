@@ -22,6 +22,8 @@ The reader of this edition is the owner, managing partner, CEO or COO.
 
 Where there are no public reviews, build the section 3 sheet from your own records: client and customer complaints, emails to the account manager, credit memos, order corrections, lost-bid notes and the reasons clients gave for leaving. Tag each item to one of the four leaks. The lines below are composites I wrote to show the pattern, not quotes of real customers.
 
+I found no verified published figure for any of the four leaks in professional services, wholesale distribution or manufacturing: not response times, not quote-to-invoice variance, not what late deliveries cost. This edition runs entirely on your own records. The general response-time number everyone quotes, and what it actually measures, is explained in the core edition under Leak 1.
+
 ### Leak 1: Nobody called back
 
 **What it sounds like.** Prospect or client: "I sent a request for a quote and heard nothing for three days." "I left a message for our attorney, no call back." "We needed a price by Friday and your competitor got back to us first."

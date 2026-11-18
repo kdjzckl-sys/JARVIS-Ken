@@ -22,6 +22,8 @@ The reader of this edition is the CEO, principal or COO of a brokerage or commer
 
 Real estate has the best review data of any sector in this playbook. Buyers and sellers review agents and brokerages on Google and on the listing portals, and the complaints are specific. The lines below are composites I wrote to show the pattern. They are not quotes of real reviews.
 
+**What I could not find, and how to read buyer surveys.** I found no verified, current figure on how fast residential brokerages or agents respond to inquiries, and none on how often terms or closing costs change. Those leaks run on your own CRM and transaction data. If you quote National Association of Realtors figures, read their method first. NAR's 2025 Profile of Home Buyers and Sellers mailed 173,250 recent buyers and received 6,103 responses, an adjusted response rate of 3.5%, with a stated margin of ±1.25% at 95% confidence. That margin covers sampling error only, not nonresponse bias at a 3.5% response rate. Seller data comes only from buyers who also sold a home. No NAR figure on agent responsiveness or communication survived my checking. Source: https://www.nar.realtor/sites/default/files/2025-11/2025-profile-of-home-buyers-and-sellers-highlights-11-04-2025.pdf
+
 ### Leak 1: Nobody called back
 
 **What the review sounds like.** "Submitted an inquiry on a listing, never heard from anyone." "Called the agent's number three times, went to voicemail." "Our agent disappeared for two weeks after we met."
@@ -53,6 +55,8 @@ Real estate has the best review data of any sector in this playbook. Buyers and 
 **Where it shows.** The 30 to 60 days between a signed contract and closing, when inspection, appraisal, financing and title each have their own timeline and nobody tells the client in one place.
 
 **The sector fix.** A transaction status message at each milestone, in plain language: what happened, what is next, what the client has to do and by when. A weekly check-in message when nothing has changed, because silence reads as trouble.
+
+**Silence in the middle of a closing, from the federal regulator.** The Consumer Financial Protection Bureau's annual report on 2024 mortgage complaints (about 26,100) says consumers "frequently reported that representatives were unresponsive during purchase, refinance, and assumption processing," and some said "lack of communication from companies increased frustration and led to closing delays." The 2025 edition (about 30,400 mortgage complaints) repeats nearly the same sentence. It is a theme, not a count, and it concerns mortgage lenders and servicers, not brokerages. It is nearby evidence for the same pain between contract and close. Source: https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf
 
 ## data
 

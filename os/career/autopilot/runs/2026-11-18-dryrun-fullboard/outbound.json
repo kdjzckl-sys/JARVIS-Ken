@@ -1,0 +1,288 @@
+{
+ "date": "2026-11-18",
+ "mode": "dry-run",
+ "emails_to_transport": [],
+ "emails_manual": [],
+ "applications_auto": [],
+ "applications_queued": [
+  {
+   "slug": "traders-at-berkeley-berkeley-trading-competition-2027",
+   "employer": "Traders at Berkeley (student org, UC Berkeley)",
+   "role": "Berkeley Trading Competition 2027 (BTC 2027)",
+   "closes": "2026-12-06",
+   "platform": "google-form",
+   "apply_url": "https://docs.google.com/forms/d/e/1FAIpQLSduW_v7cIvBFvkImfNs2jzSWnlc9pXykZYE4oukNb1S6KQpnw/viewform",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "why_manual": "Google Form: form requires a Google sign-in (HTTP 401 to an anonymous read)",
+   "auto": null,
+   "form": {
+    "submittable": false,
+    "why": "form requires a Google sign-in (HTTP 401 to an anonymous read)"
+   }
+  },
+  {
+   "slug": "thrive-capital-summer-fellowship",
+   "employer": "Thrive Capital",
+   "role": "Thrive Capital Summer Fellowship",
+   "closes": "2026-12-11",
+   "platform": "custom:fellows.thrivecap.com",
+   "apply_url": "https://fellows.thrivecap.com/",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
+   "why_manual": "no adapter: custom portal (account/CAPTCHA status unknown, so it is not automated)",
+   "auto": null
+  },
+  {
+   "slug": "rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst",
+   "employer": "RBC Capital Markets",
+   "role": "2028 Capital Markets, Global Markets Sales & Trading Summer Analyst",
+   "closes": "2026-12-31",
+   "platform": "workday",
+   "apply_url": "https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Capital-Markets--Global-Markets-Sales---Trading-Analyst_R-0000191757-1",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "why_manual": "account: Workday requires a candidate account",
+   "auto": null
+  },
+  {
+   "slug": "new-york-life-business-strategy-operations-2027",
+   "employer": "New York Life",
+   "role": "2027 Business Strategy & Operations Summer Internship",
+   "closes": "2026-12-31",
+   "platform": "custom:careers.newyorklife.com",
+   "apply_url": "https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - MASTER.pdf",
+   "why_manual": "no adapter: custom portal (account/CAPTCHA status unknown, so it is not automated)",
+   "auto": null
+  },
+  {
+   "slug": "fox-ad-sales-intern-s2027",
+   "employer": "Fox Corporation",
+   "role": "Summer 2027 FOX Corporation Internship Program - Ad Sales",
+   "closes": "2027-01-10",
+   "platform": "custom:www.foxcareers.com",
+   "apply_url": "https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - SALES.pdf",
+   "why_manual": "no adapter: custom portal (account/CAPTCHA status unknown, so it is not automated)",
+   "auto": null
+  },
+  {
+   "slug": "quadrillion-labs-swe-intern-s2027",
+   "employer": "Quadrillion Labs",
+   "role": "Software Engineering Intern (Summer 2027)",
+   "closes": "",
+   "platform": "ashby",
+   "apply_url": "https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05/application",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
+   "why_manual": "captcha: Ashby guards submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "loop-capital-taxable-sales-trading-intern-2027",
+   "employer": "Loop Capital Markets LLC",
+   "role": "Taxable Sales & Trading 2027 Summer Intern",
+   "closes": "",
+   "platform": "paycor",
+   "apply_url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01ae5c98413e5&source=&lang=en",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "why_manual": "account: Paycor Recruiting requires a candidate profile",
+   "auto": null
+  },
+  {
+   "slug": "bnp-paribas-open-sophomore-opportunity-summit",
+   "employer": "BNP Paribas",
+   "role": "Open Sophomore Opportunity Summit",
+   "closes": "",
+   "platform": "custom:bwelcome.hr.bnpparibas",
+   "apply_url": "https://bwelcome.hr.bnpparibas/en_US/externalcareers/JobDetails?jobId=105634&source=BNP+Paribas+website",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "why_manual": "no adapter: custom portal (account/CAPTCHA status unknown, so it is not automated)",
+   "auto": null
+  },
+  {
+   "slug": "lazard-am-portfolio-manager-summer-internship-2027",
+   "employer": "Lazard Asset Management LLC",
+   "role": "2027 Portfolio Manager Summer Internship",
+   "closes": "rolling",
+   "platform": "oracle",
+   "apply_url": "https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LazardStudentCareers/job/6613",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
+   "why_manual": "account: Oracle Recruiting Cloud requires a candidate account",
+   "auto": null
+  },
+  {
+   "slug": "tudor-summer-internship-2027-revenue-infrastructure",
+   "employer": "Tudor Investment Corporation (Tudor Group)",
+   "role": "Summer Internship 2027 (Revenue and Infrastructure)",
+   "closes": "",
+   "platform": "greenhouse",
+   "apply_url": "https://job-boards.greenhouse.io/tudorgroup/jobs/8103095",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
+   "why_manual": "captcha: Greenhouse job boards guard submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "emergent-ventures",
+   "employer": "Mercatus Center at George Mason University",
+   "role": "Emergent Ventures",
+   "closes": "",
+   "platform": "formassembly",
+   "apply_url": "https://mercatus.tfaforms.net/5099527",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
+   "why_manual": "no adapter: FormAssembly form (field map not built; CAPTCHA status unverified)",
+   "auto": null
+  },
+  {
+   "slug": "xai-business-operations-intern-s2027",
+   "employer": "SpaceXAI (xAI)",
+   "role": "Summer 2027 Business Operations Internship/Co-op",
+   "closes": "",
+   "platform": "greenhouse",
+   "apply_url": "https://job-boards.greenhouse.io/xai/jobs/5255116007",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
+   "why_manual": "captcha: Greenhouse job boards guard submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "sig-discovery-event-virtual-2026",
+   "employer": "Susquehanna International Group, LLP (SIG)",
+   "role": "Discovery Event:  High School + First Year College Students (Virtual)",
+   "closes": "",
+   "platform": "icims",
+   "apply_url": "https://careers-sig.icims.com/jobs/11571/discovery-event%3a--high-school-%2b-first-year-college-students-%28virtual%29/job",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "why_manual": "account: iCIMS requires a candidate account",
+   "auto": null
+  },
+  {
+   "slug": "bridgewater-investment-associate-intern-2028",
+   "employer": "Bridgewater Associates, LP",
+   "role": "2028 Investment Associate Intern",
+   "closes": "",
+   "platform": "greenhouse",
+   "apply_url": "https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8779957002",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
+   "why_manual": "captcha: Greenhouse job boards guard submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "ramp-risk-strategy-intern",
+   "employer": "Ramp",
+   "role": "Risk Strategy Intern",
+   "closes": "rolling",
+   "platform": "ashby",
+   "apply_url": "https://jobs.ashbyhq.com/ramp/b87e898f-8d8b-447d-b3d5-9073ccf7d109/application",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
+   "why_manual": "captcha: Ashby guards submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "simular-gtm-intern-growth-ops",
+   "employer": "Simular",
+   "role": "GTM Intern, Growth Operations",
+   "closes": "",
+   "platform": "ashby",
+   "apply_url": "https://jobs.ashbyhq.com/simular/0597dd82-d5e7-4d3d-b434-7396a81c91d4/application",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - SALES.pdf",
+   "why_manual": "captcha: Ashby guards submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "baird-institutional-equities-st-shadow-week-may-2027",
+   "employer": "Robert W. Baird & Co.",
+   "role": "Institutional Equities Sales & Trading Shadow Week (May 2027) – New York City",
+   "closes": "",
+   "platform": "workday",
+   "apply_url": "https://wd1.myworkdaysite.com/en-US/recruiting/baird/Careers/job/NY-New-York/Institutional-Equities-Sales---Trading-Shadow-Week--May-2027----New-York-City_R20261061-1",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "why_manual": "account: Workday requires a candidate account",
+   "auto": null
+  },
+  {
+   "slug": "flow-traders-quantitative-trading-intern-s2027",
+   "employer": "Flow Traders",
+   "role": "Quantitative Trading Intern Summer 2027",
+   "closes": "rolling",
+   "platform": "greenhouse",
+   "apply_url": "https://job-boards.greenhouse.io/flowtraders/jobs/8047166",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "why_manual": "captcha: Greenhouse job boards guard submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "loop-capital-municipal-sales-trading-intern-2027",
+   "employer": "Loop Capital Markets LLC",
+   "role": "Municipal Sales & Trading 2027 Summer Intern",
+   "closes": "",
+   "platform": "paycor",
+   "apply_url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01add43940fbc&source=&lang=en",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "why_manual": "account: Paycor Recruiting requires a candidate profile",
+   "auto": null
+  },
+  {
+   "slug": "revise-robotics-bd-intern",
+   "employer": "Revise Robotics",
+   "role": "Business Development Intern – Summer/Fall 2026",
+   "closes": "",
+   "platform": "ashby",
+   "apply_url": "https://jobs.ashbyhq.com/reviserobotics/406e99a2-51df-4229-adb9-451755691e77/application",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - SALES.pdf",
+   "why_manual": "captcha: Ashby guards submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "rilla-generalist-intern-2027",
+   "employer": "Rilla",
+   "role": "Generalist Intern, 2027",
+   "closes": "",
+   "platform": "ashby",
+   "apply_url": "https://jobs.ashbyhq.com/rilla/450c6d61-15d8-40b8-8f72-bfbe49935831",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - SALES.pdf",
+   "why_manual": "captcha: Ashby guards submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "auctor-swe-intern",
+   "employer": "Auctor",
+   "role": "Software Engineering Intern",
+   "closes": "",
+   "platform": "ashby",
+   "apply_url": "https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607/application",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
+   "why_manual": "captcha: Ashby guards submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "robinhood-corporate-finance-intern-s2027",
+   "employer": "Robinhood Markets, Inc.",
+   "role": "Corporate Finance Intern (Summer 2027)",
+   "closes": "rolling",
+   "platform": "greenhouse",
+   "apply_url": "https://boards.greenhouse.io/robinhood/jobs/8357464?gh_jid=8357464",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - FINANCE.pdf",
+   "why_manual": "captcha: Greenhouse job boards guard submit with reCAPTCHA (platform rule, not probed per posting)",
+   "auto": null
+  },
+  {
+   "slug": "brownstone-investment-group-internship-2027",
+   "employer": "Brownstone Investment Group, LLC",
+   "role": "Internships (rolling; resume and cover letter to interns@brownstone.com)",
+   "closes": "rolling",
+   "platform": "email",
+   "apply_url": "mailto:interns@brownstone.com",
+   "resume_pdf": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "why_manual": "email application ready as .eml; No audited send path carries attachments: st-autosend composes plain first touches only, and bin/network/mailbox_cdp.py is draft-only by assertion. Email applications are built as ready-to-send .eml drafts (X-Unsent: 1, opens as a compose window in Outlook) until ANVIL ships and Ultron audits one.",
+   "auto": null,
+   "email": {
+    "to": "interns@brownstone.com",
+    "subject": "Summer 2027 internship: Kenneth Lionel, Seton Hall Mathematical Finance",
+    "body": "Hello,\n\nI'd like to be considered for a Summer 2027 internship on your trading desk, in fixed income or equities. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business, based in Hoboken. My resume and cover letter are attached.\n\nThank you,\nKenneth Lionel\n917-703-1115 · lionelke@shu.edu",
+    "attachments": [
+     "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+     "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Cover Letter - Brownstone.pdf"
+    ],
+    "eml": "os/career/autopilot/runs/2026-11-18-dryrun-fullboard/eml/brownstone-investment-group-internship-2027.eml"
+   }
+  }
+ ],
+ "transport_check": ""
+}

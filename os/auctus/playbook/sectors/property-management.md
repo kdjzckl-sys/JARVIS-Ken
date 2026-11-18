@@ -22,6 +22,8 @@ The reader of this edition is the CEO, COO or VP of Operations. The branch or re
 
 Property management has two review audiences. Tenants review on Google and apartment sites. Owners review on Google and in referral conversations that never show up as reviews at all. Read both. The lines below are composites I wrote to show the pattern, not quotes of real reviews.
 
+**How big is the complaint pile, and what it does not tell you.** The Better Business Bureau's 2025 statistics (US and Canada combined) list Property Management, under category code 60732-000, as the 11th-largest complaint category with 16,565 complaints, and 80.05% of them settled, close to the 79.98% across all industries. Apartments drew 6,656 complaints, with 46.82% settled. BBB does not define "settled," and a settled complaint does not mean the customer was satisfied. The file also appears to hold a second row labeled Property Management under another code, so treat 16,565 as one row, not the total. BBB breaks complaints down by industry and outcome, not by type, so these numbers say nothing about how many are about communication. Source: https://a-us.storyblok.com/f/572873604220023/x/4f802874b1/2025annualstatsoverall-bycomplaints.pdf
+
 ### Leak 1: Nobody called back
 
 **What the review sounds like.** Tenant: "I submitted a maintenance request and heard nothing for a week." "Called the emergency line at night and no one picked up." Owner: "I could never reach my property manager." Prospect: "Asked about a unit and nobody got back to me."
@@ -29,6 +31,8 @@ Property management has two review audiences. Tenants review on Google and apart
 **Where it shows.** A maintenance request enters a portal with no alert to the dispatcher. An after-hours line goes to a voicemail box checked once a day. A leasing inquiry from a listing site goes to a shared inbox with no owner.
 
 **The sector fix.** An acknowledgment sent the minute a request or inquiry comes in, with an expected response time. Emergency routing with a named on-call and an escalation if nobody picks up. A leasing inquiry reply within minutes, with a link to book a showing.
+
+**What renters say they expect, from a software vendor's survey.** Buildium, which sells property management software, surveyed 1,500 US renters in spring 2026. Of them, 61% said they expect a reply from their property manager the same day or faster (17% within 1 to 2 hours, 44% the same day). The survey's own 84% "within 24 hours" figure includes people who said "next business day," so I use 61%. These are stated expectations, not measured response times, and the survey's methodology is one sentence long. Use it to set a target to measure against, not as proof of anything. Source: https://www.buildium.com/resource/2026-renters-report/
 
 ### Leak 2: Nobody showed up on time
 
@@ -46,6 +50,8 @@ Property management has two review audiences. Tenants review on Google and apart
 
 **The sector fix.** An owner approval step for any repair above the agreed threshold, sent as a text or portal link and timestamped, before the vendor is dispatched. A written notice for any charge to a tenant. An invoice that carries the approved estimate beside the final amount, so a variance is visible to the owner and the manager at once.
 
+I found no verified figure on how often repair estimates or tenant charges change after approval, so Leak 3 here runs on your own estimate-versus-invoice data.
+
 ### Leak 4: Nobody explained what was going on
 
 **What the review sounds like.** Tenant: "I never knew what was happening with my request." "No one told me why the rent changed." Owner: "I could not understand my monthly statement." "No one told me my unit was vacant."
@@ -53,6 +59,8 @@ Property management has two review audiences. Tenants review on Google and apart
 **Where it shows.** Work-order status the tenant cannot see. An owner statement that lists charges without saying why. Vacancy and turnover events the owner learns about late.
 
 **The sector fix.** A plain-language note when a work order is completed: what was done, by whom, what it cost and why. A short summary with each owner statement of what changed that month. A message to the owner at move-out and re-lease milestones.
+
+**What two vendor surveys link to renewal.** Both come from software vendors, both measure what renters say they plan to do, not what they did, and both are correlations. AppFolio's 2026 Renter Preferences Report (3,002 renters, fielded January 26 to February 4, 2026) found that renters satisfied with maintenance were 81% more likely to plan to renew (56% against 31%) and 36% less likely to plan to move (44% against 69%). Buildium's 2026 survey found renters satisfied with communication were 58% more likely to plan to renew and 77% more likely to recommend their property manager. Among the 24% of Buildium's renters who were undecided about moving, 35% said they would stay if responsiveness improved. That 35% applies to the undecided group only, not to renters overall. Use these as direction. They are not a retention-lift or cost figure, and I am not using them as one. Sources: https://www.appfolio.com/blog/renter-preferences-report-2026 and https://www.buildium.com/resource/2026-renters-report/
 
 ## data
 

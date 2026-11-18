@@ -2,37 +2,40 @@
 
 _As of 08:49 ET._
 
-## Tape
+---
 
-NVDA Q3 beat is driving this morning's tape. Nasdaq futures +0.87%, S&P +0.40%, while Dow is flat and RTY -0.25% — a narrow AI-earnings bid, not a broad macro rally. NVDA printed a beat with a solid outlook overnight (board confirmed it will not reinstate Jensen Huang as CEO, so leadership overhang persists, but the demand confirmation is overriding it). Gold -2.07% to $3,784 is the clearest risk-on tell — genuine safe-haven rotation out, not a rates trade, since the 10Y barely moved (5.10–5.11%). VIX easing 4.5% to 24.31, though at that level the market still prices meaningful event risk. No major 8:30 ET economic print this morning — the only release was MBA mortgage applications (index 199.8 from 204.6; 30-yr rate 7.35% from 7.21%), a soft housing read with no macro consequence for the equity open. The APEC summit in Shenzhen (Xi, Trump, Putin) adds geopolitical optionality, but no resolution headline has crossed.
+**Fed-meeting odds** (ZQ strip via FOMC engine, quote_date 2026-11-17; SOFR options = Atlanta Fed tracker):
+- **Dec 9, 2026:** hike 100.0% (25bp 98.5% / 50bp 1.5%) / hold 0% / cut 0% this meeting; cumulative vs 375-400: higher 100.0% (SOFR options 97.9% — gap 2.1pp, within threshold)
+- **Jan 27, 2027:** hike 70.5% / hold 29.5% / cut 0% this meeting; cumulative vs 375-400: higher 100.0% (SOFR options 92.3% — gap 7.7pp, within threshold)
+- **Mar 17, 2027:** hike 66.4% / hold 33.6% / cut 0% this meeting; cumulative vs 375-400: higher 100.0% (no SOFR options row)
+- **Apr 28, 2027:** hike 23.6% / hold 76.4% / cut 0% this meeting; cumulative vs 375-400: higher 100.0% (no SOFR options row)
 
-## Moves that matter
-
-- **NVDA** 160.15 (+3.02% pre-mkt): Q3 beat + solid outlook. CEO question (board won't reinstate Huang) persists but demand is the driver. Pulls NQ +0.87%. (Yahoo Finance, ~08:49 ET)
-- **Gold (GC=F)** $3,784.40 (−$79.80, −2.07%): Largest pre-mkt safe-haven unwind in several sessions. Risk-on signal — 10Y didn't move, so this is appetite rotation not a rate squeeze. (Yahoo Finance, ~08:49 ET)
-- **WTI crude (CL=F)** $83.91 (−$0.74, −0.87%): Mild decline with no specific oil headline. APEC wildcard (Trump-Putin) could affect sanctioned-supply calculus. (Yahoo Finance, ~08:49 ET)
-- **10Y Treasury** ~5.11% (+1 bp from 5.10% Nov 17 close): Rates barely moved overnight — the NVDA beat did not materially reprice the Fed path. 2Y: 4.80% (−3 bp from Nov 16). 2s10s: 5.11 − 4.80 = **+31 bp** steepener. (Treasury.gov daily par yield 11/17; live ^TNX Yahoo ~08:49 ET)
-- **VIX** 24.31 (−1.15, −4.52%): Easing on earnings relief, but 24+ still embeds more tail risk than the index level would suggest. (Yahoo Finance, ~08:49 ET)
-- **MBA Mortgage** rate 7.35% (prior 7.21%), index 199.8 (prior 204.6) — the 8:30 ET print was housing: rate up, volume down. No macro catalyst; no equity consequence.
-- **GEV, BLK, MRK, LLY pre-mkt moves**: unsourced this run.
-
-## AI-infra basket
-
-NVDA +3% is the only confirmed basket mover pre-market. The read-through: Q3 beat with solid guidance validates the AI capex cycle. AI-networking and power names (ANET, VRT, GEV, CEG) should follow higher at the open. NVDA's CEO situation is live but clearly not offsetting the demand confirmation. AMD, AVBO, TSM pre-market moves unsourced this run.
-
-## Deals & IPOs
-
-No M&A or IPO headlines found pre-market this run. Xi-Trump-Putin at APEC (Shenzhen) is the geopolitical headline; no deal specifically crossed.
-
-## The sensitivity
-
-NVDA's behavior in the first 20 minutes post-open is the single variable. NVDA has faded on earnings beats before (Jul 31, Aug 26 patterns). If it extends: basket (silicon, networking, power) follows and the day is risk-on with 10Y pinned ~5.10–5.11%. If it fades: the RTY divergence (small-cap red pre-mkt) becomes the tell that the bid was narrow, and you give most of the NQ gap back. APEC (Xi-Trump-Putin) has binary optionality on trade/sanctions with no resolution headline yet.
+No cross-instrument disagreements above 10pp threshold. Modal path: 25bp hike at Dec 9 locking 400-425, with the market pricing roughly two more 25bp hikes by Mar 17, 2027 (450-475 most-likely by then), then a pause by Apr 28.
 
 ---
 
-**Fed-meeting odds** (ZQ futures via FOMC engine, quote_date: 2026-11-17; Atlanta Fed SOFR options, report_date: 2026-11-16):
+## Tape
+Recovery bid underway after Monday's broad S&P selloff (-1.03%, per Nov 17 close), driven by a single catalyst: NVDA Q3 beat under interim CEO Kress — the market's first post-Jensen-Huang earnings call. NQ futs lead at +0.87% (27,311) while ES is +0.40% (7,388) and YM near-flat; RTY is the exception at -0.25%, consistent with rates staying sticky at the ceiling (10Y 5.11%, +1bp). Housing Starts beat hard at 08:30 ET (1.309M vs 1.25M est., +9.9% MoM), adding a constructive macro data point, but the bond market is not responding — DXY firms +0.27% to 103.77, and the 2s10s sits at +28bp (5.11 − 4.826; arithmetic: 5.110 − 4.826 = +28.4bp). VIX drops 4.52% to 24.31, coming off yesterday's event-vol spike of 26-27. The day's single variable: copper -4.71% is running the wrong direction for a true risk-on session — if that's a China demand signal and not a fund unwind, the NVDA-led bounce will fade at the open.
 
-- **Dec 9, 2026 FOMC:** hike 100% / hold 0% / cut 0% this meeting (+25 bp: 98.5%, +50 bp: 1.5%); cumulative vs 375-400: higher 100%. SOFR options: options_p_higher 97.86% — gap 2.1 pp, instruments agree.
-- **Jan 27, 2027 FOMC:** hike 70.5% / hold 29.5% / cut 0% this meeting; cumulative vs 375-400: higher 100%. SOFR options: options_p_higher 92.26% — gap 7.7 pp, instruments agree.
-- **Mar 17, 2027 FOMC:** hike 66.4% / hold 33.6% / cut 0% this meeting; cumulative vs 375-400: higher 100%. (Nearest SOFR options window is Jun 2027; direct comparison unavailable.)
-- **Apr 28, 2027 FOMC:** hike 23.6% / hold 76.4% / cut 0% this meeting; cumulative vs 375-400: higher 100%; most likely range 450-475.
+## Moves that matter
+- **NVDA** $160.05 (+2.95% PM, Yahoo Finance 08:51 ET): Q3 beat under interim CEO Kress, first post-Huang call. Demand narrative intact. Export restrictions (MU -8% yesterday on chip rules) and succession vacuum are structural overhangs — not resolved by one quarter.
+- **10Y UST** 5.11% (+1bp, Yahoo Finance 08:35 ET): Unchanged from the ceiling level that has held since Nov 12. Dec 9 hike locked at 100% by ZQ strip. Bond market not celebrating Housing Starts.
+- **Gold** $3,778.90 (-2.21%, Yahoo Finance 08:38 ET): Cleanest risk-on tell — selling the fear premium built in Monday's selloff. Coming off Monday's safe-haven bid.
+- **Copper** $5.70/lb (-4.71%, Yahoo Finance 08:38 ET): The read's counter-signal. A 5% single-session copper move is macro-sized and inconsistent with a pure risk-on day. If this is China demand decel, not a position unwind, the setup is borrowed.
+- **Housing Starts (Oct 2026)** 1.309M vs 1.25M est. (+9.9% MoM beat, TradingEconomics, Nov 18 release): Three consecutive weak months reversed. Durability question mark given mortgage rates embedded at 10Y 5.11%.
+- **VIX** 24.31 (-4.52%, Yahoo Finance 08:36 ET): From 26-27 event-vol yesterday. Still above 20 — market is not fully risk-on.
+
+## AI-infra basket
+Physical layer leading pre-open: NVDA +2.95%, AVGO +2.35%, VRT +2.39%, ANET +1.95%, PWR +1.75% all bid. Power/grid names more muted (VST +1.01%, CEG +0.22%, ETN +0.71%) — the Sanders/AOC Data Center Moratorium Act continues to cap energy upside at every bounce. Data-center REITs still under pressure (DLR -1.25%, EQIX -0.79% prior Nov 17 closes, no pre-market recovery). Hyperscalers mixed: GOOGL +1.10%, AMZN flat (+0.05%), MSFT -0.20%, META -0.22%. GEV prior close ~$780 (no pre-market data); watch for the open — the Moratorium Act has been a ceiling on every bounce. Overnight context: KOSPI +1.99% (Samsung/SK Hynix HBM read-through) and TAIEX +0.26% (TSMC-driven) are supportive for silicon; Hang Seng -0.91% is the concern.
+
+## Deals & IPOs
+No confirmed Nov 18 morning press releases surfaced. WDAY Silver Lake LBO ($43B) remains unresolved. FTC vs Covetrus ($3.5B MWI block) is the live regulatory deal risk. Alfa Laval/NAVTOR $700M (Nov 9) and Xylem/$1.46B pump acquisition are the recent deal signposts — nothing material crossing pre-open today.
+
+## The sensitivity
+**Copper -4.71% is the flip variable.** A sustained close below $5.50/lb would signal China demand decel — the commodity market calling the bluff on the AI capex narrative. That scenario drives: NVDA recovery cap at or just above the open, Brent holds near $90 (reloading Nov CPI, which follows Oct's +0.4% hot print), 10Y tests 5.20%+ → AI-infra basket -5-8%. Conversely, if copper is a large fund unwind (not demand-driven), NQ's +0.87% PM setup confirms at the open and the Dec 9 hike risk is already priced.
+
+APEC geopolitics (Xi-Trump-Putin) is the secondary wildcard — any Iran escalation or fresh export-restriction announcement rewrites the tape.
+
+---
+
+_Sources: Yahoo Finance (futures, yields, FX, commodities, equities — 08:32–08:52 ET); TradingEconomics (Housing Starts, Nov 18 release); FOMC engine ZQ strip (quote_date 2026-11-17); Atlanta Fed SOFR-options tracker (quote_date 2026-11-17)._

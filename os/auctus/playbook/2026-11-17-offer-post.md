@@ -14,7 +14,7 @@ Reader: CEO, COO or PE operating partner of a US middle-market company ($10M-$1B
 
 If you run 20 locations, nobody at your company reads all 20 sets of 1-star reviews.
 
-Somebody should. Most of them are not about the work. They are one of four things:
+Somebody should. My bet, which you can test in an afternoon, is that many of them are not about the work. They tend to be one of four things:
 
 1. Nobody called back
 2. Nobody showed up when they said
@@ -33,7 +33,7 @@ Free. Comment "LEAKS" and tell me your industry, and I will send the edition for
 
 PE operating partners: pick the portfolio company with the most locations and sort its Google reviews by lowest, location by location.
 
-Expect the same four complaints to repeat. Nobody called back. Nobody showed up. The quote changed. Nobody explained.
+Test whether the same four complaints repeat. Nobody called back. Nobody showed up. The quote changed. Nobody explained.
 
 Those are operations gaps, not craft gaps, and the gap between your best and worst location shows whether the fix already exists inside the company.
 

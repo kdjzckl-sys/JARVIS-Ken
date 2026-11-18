@@ -58,6 +58,10 @@ Because public reviews are thin, the sheet from section 3 of the core edition is
 
 **The sector fix.** A plain-language summary with each report: what changed, why, what it means and what happens next. A status update at a set rhythm during a mandate. Compliance reviews the template once, then it is reused.
 
+### What the public complaint data does and does not say
+
+FINRA's 2025 arbitration statistics list customer controversy types as legal causes of action: Breach of Fiduciary Duty 1,162, Negligence 1,113, Failure to Supervise 1,022, Misrepresentation 1,015, and so on. One case can carry several types. None is a communication, responsiveness or service category, so these numbers cannot tell you how much of what clients complain about is the four leaks. The category closest to fee and billing disputes is "Errors-charges," with 125 customer arbitrations in 2025, which is a small and extreme slice of client unhappiness. I found no verified figure on RIA or broker-dealer fee disputes more broadly, on client response time, or on what drives client attrition. Those run on your own records. Source: https://www.finra.org/arbitration-mediation/dispute-resolution-statistics/2025
+
 ### Rules I checked, so you can bring them to compliance
 
 - **SEC.** The Investment Advisers Act marketing rule is 17 CFR 275.206(4)-1, titled "Investment adviser marketing." It sets general prohibitions on what an advertisement may do, and it defines a testimonial as a statement by a current client or investor. Source: https://www.law.cornell.edu/cfr/text/17/275.206(4)-1

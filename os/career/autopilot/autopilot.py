@@ -46,6 +46,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -146,27 +147,40 @@ def profile_value(dotted: str) -> str:
     return ""
 
 
-def entry_story(content, key: str) -> tuple[str, str]:
-    """(header line, first bullet) for a content.py entry, verbatim."""
+STORY_PREF = {
+    "failure": r"\bloss\b|lost|falsif|fail|rebuilt|replac",
+    "risk": r"founded|launch|bet|own",
+    "leadership": r"officer|president|oversee|co-vice|lead|organiz",
+    "team": r"team|group|alongside|with the|mentor",
+    "pressure": r"deadline|week|day|advanced|screened",
+    "persuade": r"closed|pitch|present|sponsor|partner|outreach",
+    "build": r"built|shipped|founded",
+    "decision": r"screen|prioritiz|weigh|advanced|thesis",
+    "integrity": r"invoice|payable|compliance|reconcil",
+}
+
+
+def entry_story(content, key: str, comp: str = "") -> tuple[str, str]:
+    """(header line, the best-fitting bullet) for a content.py entry, verbatim."""
     head = getattr(content, key, None)
     bul = getattr(content, key + "_B", None)
     h = ""
     if isinstance(head, dict):
         h = " | ".join(x for x in (head.get("left", ""), head.get("sub", ""), head.get("right", "")) if x)
-    first = ""
+    lst: list[str] = []
     if isinstance(bul, dict):
         for k in ("full", "deep", "short"):
             if bul.get(k):
-                first = bul[k][0]
+                lst = list(bul[k])
                 break
-        if not first:
-            for v in bul.values():
-                if isinstance(v, list) and v:
-                    first = v[0]
-                    break
-    elif isinstance(bul, list) and bul:
-        first = bul[0]
-    return h, first
+        if not lst:
+            lst = next((list(v) for v in bul.values() if isinstance(v, list) and v), [])
+    elif isinstance(bul, list):
+        lst = list(bul)
+    lst = [x for x in lst if isinstance(x, str)]
+    pref = STORY_PREF.get(comp)
+    best = next((x for x in lst if pref and re.search(pref, x, re.I)), lst[0] if lst else "")
+    return h, best
 
 
 NUM_RE = re.compile(r"\$?\d+(?:,\d{3})*(?:\.\d+)?\s?(?:%|\+|[kKmMbB]\b|million|billion)?")
@@ -246,8 +260,9 @@ def pull(cfg: dict, today: dt.date, only: str | None) -> tuple[list[dict], dict]
 def short_employer(emp: str) -> str:
     e = re.sub(r"\s*\(.*?\)", "", emp or "").strip().strip("\"'")
     e = re.split(r",| - | — ", e)[0]
-    e = re.sub(r"\b(?:Inc|LLC|L\.P|LP|Ltd|Co|Corp|Corporation|Group|Holdings|Investment Group|Capital Markets|"
-               r"Securities|Management|Partners|& Co)\.?$", "", e, flags=re.I).strip()
+    for _ in range(3):
+        e = re.sub(r"\s*(?:\b(?:Inc|LLC|L\.P|LP|Ltd|Co|Corp|Corporation|Incorporated|Group|Holdings|Investment Group|"
+                   r"Capital Markets|Securities|Management|Partners)\.?|&)$", "", e, flags=re.I).strip()
     return e or emp
 
 
@@ -305,6 +320,20 @@ def block_text(b: dict | None) -> str:
     return "\n\n".join((f"{i['label']}\n{i['text']}" if i.get("label") else i["text"]) for i in b["items"]).strip()
 
 
+META_PARA = re.compile(r"^(?:PLAYBOOK|§\s?8|pre-ship|checklist|reviewer|slop\b|word count|ats\b|note:|notes:|"
+                       r"tailored resume|built |log\b|swap test|\(?\d+ words)", re.I)
+
+
+def letter_only(text: str) -> str:
+    """The pasteable letter: hunter's checklist / reviewer notes after it are not part of what gets sent."""
+    keep = []
+    for para in re.split(r"\n\s*\n", text.strip()):
+        if META_PARA.search(para.strip()) or para.count("PASS") >= 2:
+            break
+        keep.append(para.strip())
+    return "\n\n".join(keep).strip()
+
+
 def build_packet(r: dict, record_src: str) -> dict:
     blocks, meta = ab.parse_packet(r["_text"])
     pdf = resume_pdf(r, meta)
@@ -318,7 +347,7 @@ def build_packet(r: dict, record_src: str) -> dict:
           "packet": str(r.get("packet", "")).strip(), "reviewed": str(r.get("reviewed", "")).strip(),
           "cv_variant": r.get("cv_variant", ""), "resume_pdf": str(pdf) if pdf else "",
           "posting_txt": rel(txt) if txt else "", "time_to_submit": meta.get("time_to_submit", ""),
-          "blocks": blocks, "cover_letter": block_text(letter), "short_answers": answers,
+          "blocks": blocks, "cover_letter": letter_only(block_text(letter)), "short_answers": answers,
           "missing": [i["text"] for i in (missing or {}).get("items", [])]}
     letter_pdf = RESUME_DIR / f"Lionel, Kenneth Cover Letter - {short_employer(r.get('employer', ''))}.pdf"
     pk["cover_letter_pdf"] = str(letter_pdf) if letter_pdf.exists() else ""
@@ -382,7 +411,7 @@ def load_contacts() -> list[dict]:
 
 
 STOP = {"the", "and", "of", "inc", "llc", "lp", "co", "corp", "group", "holdings", "company", "&", "l", "p",
-        "ltd", "at", "university", "new", "york", "ny"}
+        "ltd", "at"}
 
 
 def firm_tokens(s: str) -> list[str]:
@@ -399,7 +428,10 @@ def same_firm(employer: str, firm: str, aliases: dict) -> bool:
            any(re.search(rf"\b{re.escape(n)}\b", b) for n in names):
             return True
     ta, tb = a.split(), b.split()
-    return ta[0] == tb[0] and (len(ta[0]) >= 4 or (len(ta) > 1 and len(tb) > 1 and ta[1] == tb[1]))
+    if ta[0] != tb[0]:
+        return False
+    # "Loop Capital" = "Loop Capital Markets"; "New York Life" != "Life Note"; "Fox" = "FOX".
+    return len(ta[0]) >= 5 or ta[:2] == tb[:2] or len(ta) == 1 or len(tb) == 1
 
 
 def outbox_claims(exclude: set[Path]) -> tuple[set[str], set[str]]:
@@ -459,6 +491,7 @@ TIER_RANK = {"recruiter": 0, "campus": 0, "analyst": 1, "associate": 1, "junior"
 
 def pick_door(pk: dict, contacts: list[dict], aliases: dict, claimed_ids, claimed_emails, touched) -> tuple[dict | None, list[str]]:
     seen, cands = [], []
+    pk["linkedin_doors"] = []
     for c in contacts:
         if not same_firm(pk["employer"], c.get("firm", "") or c.get("role", "").split("@")[-1], aliases):
             continue
@@ -466,6 +499,10 @@ def pick_door(pk: dict, contacts: list[dict], aliases: dict, claimed_ids, claime
         seen.append(f"{c['_slug']}: {why or 'OK'}")
         if not why:
             cands.append(c)
+        elif why == "no verified email" and (c.get("channel") or "").lower() == "linkedin" \
+                and not any(str(c.get(k, "")).strip() for k in ("first_touch", "blocked_by", "hold_claim")) \
+                and str(c.get("status", "")).lower().startswith("cold"):
+            pk["linkedin_doors"].append(c["_slug"])  # Kenneth sends LinkedIn by hand; never automated
     cands.sort(key=lambda c: (TIER_RANK.get((c.get("tier") or "").lower(), 2), c["_slug"]))
     return (cands[0] if cands else None), seen
 
@@ -594,6 +631,10 @@ def probe_google_form(url: str, ua: str) -> dict:
         with urllib.request.urlopen(req, timeout=20) as resp:
             final = resp.geturl()
             page = resp.read(3_000_000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        if exc.code in (401, 403):
+            return {"ok": False, "why": f"form requires a Google sign-in (HTTP {exc.code} to an anonymous read)"}
+        return {"ok": False, "why": f"fetch failed: HTTP {exc.code}"}
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "why": f"fetch failed: {exc!r}"}
     if "accounts.google.com" in final or "ServiceLogin" in final:
@@ -733,7 +774,7 @@ def star_cards(pk: dict, posting_text: str, content, cfg: dict, bank: list[dict]
                 key = f" Strong answer hits (workbook): {w.get('a_strong_answer_hits', '')}"
         stories = []
         for ent in cfg["story_map"].get(comp, []):
-            h, first = entry_story(content, ent)
+            h, first = entry_story(content, ent, comp)
             if h and first:
                 stories.append(f"- {h}: \"{first}\"")
         a = (f"STAR, about 60 seconds: Situation (one line), Task (what you owned), Action (what YOU did), Result "
@@ -821,7 +862,7 @@ def plan_md(today: dt.date, start: dt.date, roles: list[dict], ledger: list[dict
     weekdays_left = sum(1 for i in range(max(0, (end - today).days) + 1)
                         if (today + dt.timedelta(days=i)).weekday() < 5)
     cap_left = 10 * weekdays_left
-    proj = round(rate * (len(auto_sent) + cap_left), 1)
+    proj = round(rate * (len(auto_sent) + cap_left))
     soon = [r for r in roles if r["_closes"] and 0 <= (r["_closes"] - today).days <= 14]
     phase = ("Week 1: fill and fire. A packet for every verified posting, a verified door at every firm."
              if day <= 7 else
@@ -875,9 +916,11 @@ def dispatch(agent: str, brief: Path, cfg: dict) -> str:
 
 def cmd_run(a) -> int:
     cfg = load_cfg()
+    if a.max_postings:
+        cfg["caps"]["max_postings_per_day"] = a.max_postings
     today = dt.date.fromisoformat(a.date) if a.date else today_et()
     live = not a.dry_run
-    outdir = HERE / "runs" / (today.isoformat() + ("" if live else "-dryrun"))
+    outdir = HERE / "runs" / (today.isoformat() + ("" if live else "-dryrun") + (f"-{a.label}" if a.label else ""))
     outdir.mkdir(parents=True, exist_ok=True)
     say: list[str] = []
 
@@ -957,8 +1000,9 @@ def cmd_run(a) -> int:
     for m in auto + manual:
         p(f"  - {m['id']} <{m['to']}> re {m['role_slug']}{'  HELD: ' + '; '.join(m['held']) if m.get('held') else ''}")
     for pk, seen in extro_req:
-        p(f"  - no door at {short_employer(pk['employer'])} for {pk['slug']}"
-          f"{' (CRM: ' + '; '.join(seen[:4]) + ')' if seen else ' (0 contacts at this firm in the CRM)'}")
+        p(f"  - no email door at {short_employer(pk['employer'])} for {pk['slug']}"
+          f"{' (CRM: ' + '; '.join(seen[:4]) + ')' if seen else ' (0 contacts at this firm in the CRM)'}"
+          f"{'; LinkedIn-only door(s), sent by hand: ' + ', '.join(pk['linkedin_doors'][:3]) if pk.get('linkedin_doors') else ''}")
 
     pack = pack_live if live else pack_dry
     keep = []
@@ -1150,7 +1194,7 @@ def _light_packet(r: dict) -> dict:
           "apply_url": r.get("apply_url", ""), "packet": str(r.get("packet", "")).strip(),
           "reviewed": str(r.get("reviewed", "")).strip(), "cv_variant": r.get("cv_variant", ""),
           "resume_pdf": str(resume_pdf(r, meta) or ""), "posting_txt": "", "time_to_submit": meta.get("time_to_submit", ""),
-          "blocks": blocks, "cover_letter": block_text(find_block(blocks, "cover letter", "statement")),
+          "blocks": blocks, "cover_letter": letter_only(block_text(find_block(blocks, "cover letter", "statement"))),
           "short_answers": find_block(blocks, "short-answer bank"), "missing": [], "problems": [], "ats": {}}
     letter_pdf = RESUME_DIR / f"Lionel, Kenneth Cover Letter - {short_employer(r.get('employer', ''))}.pdf"
     pk["cover_letter_pdf"] = str(letter_pdf) if letter_pdf.exists() else ""
@@ -1241,6 +1285,8 @@ def main(argv: list[str]) -> int:
     r.add_argument("--dry-run", action="store_true", help="everything except sends, submits, dispatches and shared-state writes")
     r.add_argument("--date", help="ET day override, YYYY-MM-DD")
     r.add_argument("--only", help="one role slug")
+    r.add_argument("--max-postings", type=int, help="override caps.max_postings_per_day for this run")
+    r.add_argument("--label", help="suffix for the run folder (dry runs side by side)")
     a = ap.parse_args(argv)
     return cmd_run(a)
 
