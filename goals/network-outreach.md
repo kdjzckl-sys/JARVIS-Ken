@@ -1226,3 +1226,34 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   untouched. Gate FAIL remains Kenneth's action (send from the staged backlog) or a dedicated
   sourcing/drafting pass for today's first genuine draft. Files written:
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-18 (goal-run, 2nd invocation today).** This session carries an
+  active handoff-pulse memory advisory (3503 MB free, 1500 MB floor) plus a 14% battery warning —
+  flagged once per instruction, no subagents or renders started. No checklist box open (12/12).
+  Gate re-run independently: `people=907/20 PASS (contacts=744 alumni=163), draftsToday=0/2 FAIL`,
+  unchanged from the 1st invocation today. `connect/queue.json` unchanged (`generated:
+  2026-11-17T18:05:41`, already fully audited) — no re-sweep, per les-00071. Applied **les-00109**
+  (newest in the ledger, never before exercised, surfaced directly in this run's briefing): a
+  first-touch draft resting on a conditional claim needs a falsifiable precondition naming the
+  exact line to cut if unsatisfied, plus a recorded send-date check that the claim still holds.
+  Opened the live case the lesson's own evidence names — `peter-tchir.md`'s call-ask draft (staged
+  send 2026-10-26, now 23 days overdue, still unsent). Found a real defect: the honesty condition
+  read "Read at least two Academy Macro Strategy notes before 10-26" — an absolute date now 23
+  days in the past, the same dead-date-precondition class already fixed elsewhere on hooks
+  (les-00094) but never applied to a *prerequisite* line before. **Fixed:** reworded the condition
+  to check against whichever day Kenneth actually sends (not the stale 10-26 target), named the
+  exact clause to cut verbatim ("I've been reading the notes as a Seton Hall Math Finance
+  sophomore") if he hasn't read two notes by then, and added the les-00109-required send-date
+  check: WebSearched Tchir's current standing and confirmed he still holds "Head of Macro
+  Strategy" at Academy Securities with the desk still publishing as of October 2026 (Bloomberg
+  Jan 2026, Academy's own CNBC video page Jul 2026, his TheStreet Pro author page posting through
+  2026-10-12) — so the underlying claim remains satisfiable, the defect was purely the dead date,
+  not a stale fact. Left `next_touch`/the call-day pair untouched — that staleness is already
+  self-correcting via the file's own existing "swap in the next Tue/Wed/Thu pair" line, outside
+  les-00109's scope. **A real verified increment — a defect fix on an already-drafted,
+  now-overdue file, applying a lesson this run's own briefing had never exercised before — not a
+  new checklist box (none open) and not a new draft (`draftsToday` still 0/2, unchanged — a
+  precondition repair, not a new send-ready message).** Nothing sent, queued, scheduled, or
+  automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
+  untouched. Gate FAIL remains Kenneth's action (send from the staged backlog, including this
+  23-days-overdue Tchir draft). Files written: `peter-tchir.md`, `goals/network-outreach.md`
+  (this addendum), `areas/network/extro/state.md`.

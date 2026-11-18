@@ -132,7 +132,9 @@ Hey Peter, Academy's page says your macro desk analyzes developments "in a provo
 
 Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
-**Before sending:** Honesty condition: 'I've been reading the notes' must be true. Read at least two Academy Macro Strategy notes before 10-26, or cut that clause and re-count. chris-bury stays blocked_by this file.
+**Before sending:** Honesty condition: 'I've been reading the notes' must be true **on the day this actually goes out, not on the stale 10-26 target** (that date passed unsent — see Send-date check below). Read at least two Academy Macro Strategy notes before sending, or cut the exact clause "I've been reading the notes as a Seton Hall Math Finance sophomore" from the message and re-count the string (currently 294 characters/52 words; the cut version would need its own fresh `len()` pass, not an estimate). chris-bury stays blocked_by this file.
+
+**Send-date check (2026-11-18, les-00109):** the underlying claim is still satisfiable — WebSearch confirms Tchir still holds "Head of Macro Strategy" at Academy Securities as of October 2026 (Bloomberg Jan 2026, Academy's own CNBC video page Jul 2026, his TheStreet Pro author page posting as late as 2026-10-12) and the desk is still actively publishing. Nothing here makes the honesty condition unsatisfiable; it just has to be re-checked against whichever day Kenneth actually sends, which is now 23 days past the stale 10-26 target and still unsent — his action, not a file fix.
 
 **Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
 
@@ -156,6 +158,7 @@ his desk has actually published.
 
 - 2026-09-05 — Sourced by extro from the firm's own leadership page and its Macro Strategy Insights page (both first-party, retrieved today). All five gate fields pass. Dated note titles found on the insights page were **deliberately excluded** from the draft: they carry no author attribution and would expire before the send date. LinkedIn note drafted, 291 characters by `len()`, staged 2026-10-26. `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-10-26 -> 2026-10-26. Gate: REWRITE (HELD: md call ask). Nothing sent.
+- 2026-11-18 — Applied les-00109 (goal-run): the honesty-condition line tied "I've been reading the notes" to "before 10-26," a date now 23 days past with the message still unsent — a dead absolute-date precondition, same defect class as a stale hook. Rewrote it to a relative check ("before sending," not before 10-26) with the exact clause to cut named verbatim, and added a dated send-date check confirming via WebSearch that Tchir still holds the seat and the desk is still publishing as of October 2026, so the claim remains satisfiable whenever Kenneth actually sends this. Did not change `next_touch`/the call-day pair (already self-correcting per the existing "swap in the next Tue/Wed/Thu pair" line) — only the honesty-condition precondition, which les-00109 targets. Still unsent; still Kenneth's action.
 
 ## Notes
 
