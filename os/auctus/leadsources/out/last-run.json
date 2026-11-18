@@ -1,14 +1,18 @@
 {
- "advisers": {
+ "finra": {
   "funnel": [
-   "SEC roster 2026-11-02 vs 2026-08-03",
-   "709 advisers in NJ, NY with 8-60 staff, $250M-$4B AUM, a dialable phone, not already worked",
-   "22 with a dated signal (headcount growth or SEC registration in the last 365 days)",
-   "18 shipped with a named decision-maker from Schedule A"
+   "814 active broker-dealers registered in CA (BrokerCheck firm search, filter active=true,broker=true)",
+   "282 headquartered in CA; 218 with <= 5 branches and no bank/insurer/fund/clearing/national-brand name; 197 with a dialable non-toll-free phone",
+   "175 not already in deals.json, a bmw CSV or the advisers output (by name, former name or CRD)",
+   "175 scanned (detail JSON + report PDF), newest FINRA approval first; 0 unreadable; 0 left for the next run (live budget 500, 0 live requests used)",
+   "175 FINRA size 'Small' and not suspended; 160 after dropping captive, wholesale, clearing, fund-distributor, ATS, revenue-share-only and trading-desk firms",
+   "135 owner-run (an individual owns 10%+ directly or indirectly; no public or foreign parent; < 3 entity layers above the BD)",
+   "13 with a dated signal (FINRA approval in the last 730 days, or a new CEO/President/COO, managing seat or 25%+ owner in the last 365 days; a contract officer's arrival doesn't count)",
+   "12 with 3-200 registered individuals (2+ for a firm approved in the last 12 months; or count unavailable); 12 with a named principal on the live Schedule A; 12 returned"
   ],
-  "staged": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\leadsources\\out\\2026-11-16-advisers-nj-ny.csv",
-  "staged_rows": 18,
-  "promoted": 15,
-  "bmw_csv": "C:\\Users\\lionelke\\Downloads\\JARVIS\\JARVIS\\wiki\\raw\\agents\\bmw\\2026-11-16-advisers-nj-ny.csv"
+  "staged": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\leadsources\\out\\2026-11-17-finra-ca.csv",
+  "staged_rows": 12,
+  "promoted": 12,
+  "bmw_csv": "C:\\Users\\lionelke\\Downloads\\JARVIS\\JARVIS\\wiki\\raw\\agents\\bmw\\2026-11-17-finra-ca.csv"
  }
 }
