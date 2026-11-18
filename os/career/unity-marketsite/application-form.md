@@ -36,7 +36,10 @@ Kenneth: keep "why they want to go and what they're hoping to get out of it" as 
 - **3 responses existed before the delete.** Deleting a question erases its answers, so the full export was saved first: `Downloads/Nasdaq-Visit-Applications-backup-2026-11-13.xlsx` (static `formapi/DownloadExcelFile.ashx` download; 3 rows, every essay column filled). Score those 3 applicants from that file. The form keeps only Q14 for them. "Open results in Excel" was NOT used, because it creates a synced OneDrive workbook rather than a file.
 - Read-back: 11 questions, status Active, rowCount 3. Designer tab closed after the write.
 
-## Deadline change #2 (Kenneth 11-11, in JARVIS): LIVE, API-verified 2026-11-11 ~16:10 ET
+## Deadline change #3 (Kenneth 11-17, in JARVIS): LIVE, API-verified 2026-11-17 ~22:05 ET
+Kenneth: "move it to the friday" (matches the r12 flyers, "APPLY BY FRI 11.20 / HEAR BACK MON 11.23"). The deadline is now **Fri Nov 20, 11:59 p.m. ET** (`settings.EndTime` `2026-11-18T04:59Z` -> `2026-11-21T04:59Z`). Decisions are by **Mon Nov 23**. One guarded PATCH to the plain `.../users/<user>/forms('<id>')` path. Each old string had to appear exactly once in `description`, `formsProRTDescription` and `thankYouMessage`, and the old EndTime had to match. It returned 204. Read-back: EndTime was the only changed setting, no other top-level field changed, the RT description has no "Tuesday, November 17" left, status is Active, rowCount is 5. The account was verified as lionelke@shu.edu before the write. The designer tab was closed after. It was done about 2 hours before the old close. Chrome had to be signed into SHU Okta first, which Kenneth did by hand.
+
+## Deadline change #2 (Kenneth 11-11, in JARVIS): SUPERSEDED 11-17, was LIVE, API-verified 2026-11-11 ~16:10 ET
 Kenneth: "move it to Next Tuesday". The deadline is now **Tue Nov 17, 11:59 p.m. ET** (`settings.EndTime` `2026-11-14T04:59Z` -> `2026-11-18T04:59Z`). Decisions are by **Fri Nov 20** (Kenneth picked it, since the old Mon 11-16 fell before the close). Same three fields as 11-09. The write was guarded: each old string had to appear exactly once, and the old EndTime had to match. It returned 204. A fresh read-back showed EndTime as the only changed setting, no other top-level field changed, the questions were untouched, and status is Active. The designer tab was closed right after. It matches the r11 flyers ("APPLY BY TUE 11.17").
 **API lesson (11-11):** the designer now loads the form from `.../users/<user>/light/forms('<id>')`, and `prefetchFormUrl` carries that `/light/` path. **PATCH to `/light/` returns 405 and changes nothing.** PATCH the plain `.../users/<user>/forms('<id>')` path, which GETs the same form.
 
@@ -46,8 +49,8 @@ To match the r10 flyers ("Apply by Fri 11.13") and the Mon 11-16 decision date, 
 ## Settings
 - Who can fill it out: only people in my organization (Seton Hall)
 - Record name: on. One response per person: on.
-- End date: Tue Nov 17 2026, 11:59 p.m. ET (API `2026-11-18T04:59Z`)
-- Thank-you message: "Thanks for applying. We'll email everyone by Friday, November 20."
+- End date: Fri Nov 20 2026, 11:59 p.m. ET (API `2026-11-21T04:59Z`)
+- Thank-you message: "Thanks for applying. We'll email everyone by Monday, November 23."
 
 ## Title
 Nasdaq Visit: Student Application
@@ -59,7 +62,7 @@ Please note: there is a select number of seats for this visit. Submission of the
 
 There are no interviews, so your resume and answers are how we'll get to know you. Plan on about 5 minutes.
 
-Applications close Tuesday, November 17 at 11:59 p.m. We'll email everyone by Friday, November 20.
+Applications close Friday, November 20 at 11:59 p.m. We'll email everyone by Monday, November 23.
 
 ## Questions (R = required)
 
