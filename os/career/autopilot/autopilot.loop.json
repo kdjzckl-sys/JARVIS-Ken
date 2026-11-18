@@ -1,0 +1,68 @@
+{
+  "id": "career-autopilot",
+  "os": "career",
+  "operator": "hunter",
+  "class": "A",
+  "class_reason": "Reads contact files (names, verified emails), role packets and Kenneth's record. The script itself is Class C (no model). The two LLM seats it dispatches (hunter packet mode, extro door finding) run through bin/agents/spawn.py on their bin/agents/tiers.json models, inside the Anthropic lane.",
+  "what": "Daily job-search autopilot: 30-day S&T plan, pull verified postings from hunter's role files, assemble packets (routed resume variant + ATS gate + reviewed cover letter), find a verified door at the firm, compose Oct-20-shape outreach for the S&T auto-send transport, submit what can be submitted without an account or a CAPTCHA, queue the rest for Kenneth, add STAR cards to belfort's deck.",
+  "cadence": {
+    "task": "OUTCRY-Career-Autopilot",
+    "daily_at": "10:40",
+    "tz": "America/New_York",
+    "why_that_time": "after JARVIS-Career-Sweep (06:30) and JARVIS-Agent-Hunter (08:00), so it reads the morning's role files; inside the st-autosend send window (weekdays 09:00-16:00 ET) so the day's pack can go out the same day"
+  },
+  "caps": {
+    "max_postings_per_day": 10,
+    "max_outreach_per_day": 10,
+    "max_star_per_role": 3,
+    "max_hunter_packets_per_day": 2,
+    "max_extro_doors_per_day": 4,
+    "full_packet_inline_days": 21
+  },
+  "pull": {
+    "min_score": 70,
+    "include_undated": true
+  },
+  "outreach": {
+    "pack": "areas/network/outbox/career-autopilot/drafts.json",
+    "dryrun_pack": "areas/network/outbox/held/career-autopilot-dryrun/drafts.json",
+    "auto_lanes": ["s-and-t"],
+    "transport": "os/forge/st-autosend (Gmail kenneth.lionel73@, 10/day, weekdays 09:00-16:00 ET, >=20 min apart, verified addresses only, Ultron pin required)",
+    "transport_python": "C:\\Users\\lionelke\\browser-use-agent\\.venv\\Scripts\\python.exe",
+    "pack_ttl_days": 10
+  },
+  "apply": {
+    "queue": "os/career/autopilot/queue/APPLY-QUEUE.md",
+    "eml_dir": "os/career/autopilot/queue/eml",
+    "email_transport": null,
+    "email_transport_note": "No audited send path carries attachments: st-autosend composes plain first touches only, and bin/network/mailbox_cdp.py is draft-only by assertion. Email applications are built as ready-to-send .eml drafts (X-Unsent: 1, opens as a compose window in Outlook) until ANVIL ships and Ultron audits one.",
+    "google_forms_live": true,
+    "user_agent": "career-autopilot/1.0 (+form probe; no personal data in requests)"
+  },
+  "dispatch": {
+    "live_only": true,
+    "spawn": "bin/agents/spawn.py",
+    "timeout_s": 1500
+  },
+  "firm_aliases": {
+    "pgim": ["prudential", "pgim"],
+    "evercore": ["evercore", "evercore isi"],
+    "bbva": ["bbva", "bbva securities", "bbva cib", "bbva global markets"],
+    "tiaa": ["churchill", "tiaa", "nuveen"],
+    "jpmorgan": ["jpmorgan", "j p morgan", "jp morgan", "jpmorganchase", "jpmorgan chase"],
+    "bnp": ["bnp", "bnp paribas"],
+    "rbc": ["rbc", "rbc capital markets", "royal bank of canada"],
+    "loop": ["loop capital", "loop capital markets"]
+  },
+  "story_map": {
+    "failure": ["AUCTUS", "FOMC", "WOW"],
+    "risk": ["AUCTUS", "ALTEGO"],
+    "leadership": ["HSF", "UNITY_LEAD", "ECLUB"],
+    "team": ["HFC", "CROWE", "HSF"],
+    "pressure": ["ACQ", "CROWE", "WOW"],
+    "persuade": ["WOW", "ECLUB", "AUCTUS"],
+    "build": ["AUCTUS", "TFLOOR", "FOMC"],
+    "decision": ["ACQ", "FOMC", "PITCHES"],
+    "integrity": ["SHU_FIN", "HSF"]
+  }
+}

@@ -19,7 +19,7 @@ import first_touch as FT  # noqa: E402
 G = FT.gate
 
 REVIEWS = [
-    ("r1", 1, "3 months ago", "Called four times and left two voicemails, nobody ever called me back about the leak under my sink."),
+    ("r1", 1, "3 months ago", "Called 4 times and left two voicemails, nobody called me back about the leak under my sink."),
     ("r2", 1, "5 months ago", "Left a voicemail twice and nobody got back to us for a week while water sat in the basement."),
     ("r3", 2, "2 years ago", "No call back after the estimate visit, had to find another company."),
     ("r4", 1, "3 years ago", "Bill came to double the quote with hidden fees for parts."),
