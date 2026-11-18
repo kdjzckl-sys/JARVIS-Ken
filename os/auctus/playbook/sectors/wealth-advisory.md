@@ -40,7 +40,7 @@ Because public reviews are thin, the sheet from section 3 of the core edition is
 
 **Where it shows.** Client deliverables, account openings and transfers waiting on operations or the custodian, meeting scheduling, quarterly reporting, and closing timelines for advisory mandates.
 
-**The sector fix.** Status tracking for each deliverable with a due date and a named owner, a reminder to the owner before it is due, and a proactive message to the client when a date will slip, with the reason and the new date.
+**The sector fix.** Status tracking for each deliverable with a due date and a named owner, a reminder to the owner before it is due, and an early message to the client when a date will slip, with the reason and the new date.
 
 ### Leak 3: The quote changed
 

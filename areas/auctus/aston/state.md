@@ -182,3 +182,4 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-08-27
 - 2026-11-17 15:54 | Two Phantombuster copy steers from Spotter 11-16 brief. Task 1: add anti-commodi | slug: two-phantombuster-copy-steers-from-spotter-11-16
 2026-11-17 | four-leaks review-audit playbook + offer posts (lead magnet for $2,499 diagnostic) | LinkedIn+Instagram | LinkedIn leads | slug: os/auctus/playbook/2026-11-17
 2026-11-18 | RETARGET middle-market | playbook + offer-post rewritten in place | slug: os/auctus/playbook/2026-11-17
+2026-11-18 | sector editions + size/scope pricing | 6 sector files + core markers + offer posts | slug: os/auctus/playbook/

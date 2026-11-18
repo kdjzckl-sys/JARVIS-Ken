@@ -36,7 +36,7 @@ Where there are no public reviews, build the section 3 sheet from your own recor
 
 **Where it shows.** Engagement deadlines kept in an individual's calendar. Orders promised for a date the warehouse or plant had not confirmed. A backorder or production delay that the customer learns about at the dock.
 
-**The sector fix.** A deadline or ship-date tracker visible to the account owner, an alert before a date is missed, and a proactive message to the client or buyer when a date will slip, with the reason and the new date. Order-confirmation and shipping notices for distribution, with a tracking link.
+**The sector fix.** A deadline or ship-date tracker visible to the account owner, an alert before a date is missed, and an early message to the client or buyer when a date will slip, with the reason and the new date. Order-confirmation and shipping notices for distribution, with a tracking link.
 
 ### Leak 3: The quote changed
 

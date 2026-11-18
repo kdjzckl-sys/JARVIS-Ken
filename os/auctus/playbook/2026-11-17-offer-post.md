@@ -45,7 +45,7 @@ Comment "LEAKS" and I will send it.
 
 ### Real estate
 
-Open your brokerage's lowest-rated offices on Google and read the 1-stars. "Submitted an inquiry, never heard back." "No update since we signed." Those are lead response and transaction silence, and they vary office to office more than the market does. I wrote a free playbook for brokerage and CRE leaders: pull every office's low reviews into one sheet, check them against your CRM response times, and put your own numbers on the gap between your best office and your worst. No client results in it, because I do not have any to quote. Comment "LEAKS" and I will send the real estate edition.
+Open your brokerage's lowest-rated offices on Google and read the 1-stars. "Submitted an inquiry, never heard back." "No update since we signed." Those are lead response and transaction silence,. Check how much they vary from one office to the next. I wrote a free playbook for brokerage and CRE leaders: pull every office's low reviews into one sheet, check them against your CRM response times, and put your own numbers on the gap between your best office and your worst. No client results in it, because I do not have any to quote. Comment "LEAKS" and I will send the real estate edition.
 
 ### Property management
 
@@ -61,7 +61,7 @@ A wealth firm does not get 1-star reviews. It gets a client who stops answering 
 
 ### Title and escrow
 
-"Where is my file?" is the call that costs your officers the most time. The agents who stop sending you business are usually the ones who stopped getting answers. I wrote a free playbook for title and escrow companies: compare your offices on callback, closing delays, estimate-to-settlement variance and status calls, and price the gap between your best office and your worst. No client results in it. Comment "LEAKS" and I will send the title and escrow edition.
+"Where is my file?" is the call that costs your officers the most time. An agent decides whether to send the next file based on how the last one felt. I wrote a free playbook for title and escrow companies: compare your offices on callback, closing delays, estimate-to-settlement variance and status calls, and price the gap between your best office and your worst. No client results in it. Comment "LEAKS" and I will send the title and escrow edition.
 
 ### Professional services and distribution
 

@@ -106,28 +106,59 @@ def find_lead(q: str) -> dict | None:
     except Exception:
         deals = []
     hits = [d for d in deals if ql == str(d.get("id", "")).lower() or ql in str(d.get("title", "")).lower()]
-    if hits:
-        d = hits[0]
-        return {"company": d.get("title", ""), "text": " ".join(str(d.get(k) or "") for k in ("title", "subtitle", "source", "notes"))}
     import csv
+    industry = ""
+    company = hits[0].get("title", "") if hits else ""
     for p in sorted(glob.glob(str(REPO / "JARVIS/wiki/raw/agents/bmw/*.csv")), reverse=True):
         try:
             for r in csv.DictReader(open(p, encoding="utf-8-sig", newline="")):
-                if ql in (r.get("company") or "").lower():
-                    return {"company": r["company"], "text": " ".join(r.get(k, "") for k in ("company", "industry", "niche", "signal", "notes"))}
+                name = (r.get("company") or "")
+                if (company and name.lower() == company.lower()) or (not company and ql in name.lower()):
+                    company = company or name
+                    industry = " ".join(r.get(k, "") for k in ("industry", "niche"))
+                    raise StopIteration
+        except StopIteration:
+            break
         except Exception:
             continue
+    if not company:
+        return None
+    d = hits[0] if hits else {}
+    # primary = what the COMPANY is; secondary = the contact's role line ("Jane Doe · Principal Broker").
+    return {"company": company,
+            "primary": " ".join(x for x in (company, str(d.get("source") or ""), industry) if x),
+            "secondary": str(d.get("subtitle") or "")}
+
+
+# Most specific first: a title company that also does closings for brokers is title-escrow, a property
+# manager owned by a brokerage is property-management, a "Capital Realty" is real estate, not wealth.
+PRECEDENCE = ["title-escrow", "property-management", "construction", "real-estate", "wealth-advisory",
+              "professional-services-distribution"]
+
+
+def _patterns(match: str) -> list[re.Pattern]:
+    out = []
+    for w in (x.strip() for x in match.split("|")):
+        if not w:
+            continue
+        if len(w) <= 4 and w.upper() == w:  # RIA, CRE, HOA, A/E: whole word, exact case ("material" is not an RIA)
+            out.append(re.compile(r"(?<![A-Za-z])" + re.escape(w) + r"(?![A-Za-z])"))
+        else:                               # stems allowed at the end ("manufactur", "advis"), word start required
+            out.append(re.compile(r"(?<![A-Za-z])" + re.escape(w), re.I))
+    return out
+
+
+def match_sector(lead: dict) -> dict | None:
+    by = {s["slug"]: s for s in sectors()}
+    order = [by[k] for k in PRECEDENCE if k in by] + [s for k, s in by.items() if k not in PRECEDENCE]
+    for field, skip in (("primary", set()), ("secondary", {"title-escrow"})):  # a job title is never "title"
+        text = lead.get(field, "")
+        for s in order:
+            if s["slug"] in skip:
+                continue
+            if any(p.search(text) for p in _patterns(s.get("match", ""))):
+                return s
     return None
-
-
-def match_sector(text: str) -> dict | None:
-    best, score = None, 0
-    for s in sectors():
-        words = [w.strip() for w in re.split(r"[|,]", s.get("match", "")) if w.strip()]
-        n = sum(1 for w in words if re.search(w, text, re.I))
-        if n > score:
-            best, score = s, n
-    return best
 
 
 def lead_diagnosis(company: str) -> str:
@@ -294,19 +325,19 @@ def main() -> int:
     if a.all:
         jobs.append((None, "", "", "The Four Leaks at Scale"))
         for s in sectors():
-            jobs.append((s, "", "", f"The Four Leaks at Scale - {s.get('name', s['slug'])}"))
+            jobs.append((s, "", "", f"The Four Leaks at Scale {s.get('title_suffix') or '- ' + s['slug']}"))
     elif a.lead:
         lead = find_lead(a.lead)
         if not lead:
             raise SystemExit(f"no lead matching {a.lead!r} in deals.json or bmw CSVs")
-        s = match_sector(lead["text"])
+        s = match_sector(lead)
         diag = lead_diagnosis(lead["company"])
         print(f"lead: {lead['company']} -> edition: {s['slug'] if s else 'generic'}"
               f"{' + its own review diagnosis' if diag else ''}")
         jobs.append((s, lead["company"], diag, f"The Four Leaks - prepared for {lead['company']}"))
     else:
         s = read_sector(a.sector) if a.sector else None
-        jobs.append((s, "", "", f"The Four Leaks at Scale - {s.get('name', s['slug'])}" if s else "The Four Leaks at Scale"))
+        jobs.append((s, "", "", f"The Four Leaks at Scale {s.get('title_suffix') or '- ' + s['slug']}" if s else "The Four Leaks at Scale"))
     for s, company, diag, name in jobs:
         md = assemble(s, company, diag)
         left = re.findall(r"<!-- sector:\w+ -->", md)
