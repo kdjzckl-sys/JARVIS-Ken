@@ -1,0 +1,13 @@
+{
+  "_note": "Weekly batch for JARVIS-Auctus-ReviewMine. The task reads the 3 least recently read targets each Monday (--rotate 3), so all 8 come round every 3 weeks. Tri-State (NJ/NY/CT) is the primary market, California the focus market; CA trades are CSLB-licensed so owners can be named from the license. Keep the list short: Google's terms restrict automated access.",
+  "targets": [
+    {"trade": "plumber", "area": "Montclair NJ"},
+    {"trade": "hvac contractor", "area": "Irvine CA"},
+    {"trade": "roofing contractor", "area": "Paramus NJ"},
+    {"trade": "electrician", "area": "White Plains NY"},
+    {"trade": "garage door repair", "area": "Stamford CT"},
+    {"trade": "roofing contractor", "area": "San Jose CA"},
+    {"trade": "auto repair", "area": "Huntington NY"},
+    {"trade": "electrician", "area": "Pasadena CA"}
+  ]
+}

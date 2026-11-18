@@ -225,7 +225,8 @@
     "JARVIS-Agent-Rolls",
     "JARVIS-Agent-Spotter",
     "JARVIS-Auctus-Boutique-Filter",
-    "JARVIS-Auctus-Call-Prep"
+    "JARVIS-Auctus-Call-Prep",
+    "JARVIS-Auctus-ReviewMine"
   ],
   "hard_rules": [
     "Nothing auto-sends. Every channel agent drafts; the send verb is Kenneth's.",
