@@ -46,6 +46,8 @@ first_touch_mailbox: outlook
 - 2026-11-05 14:58 ET: Maggie moved the call: "confirmed for your call with Jordan Cila on 11/12 at 10:30am EST. Please call him at 305-753-5836." (Kenneth dials.)
 - 2026-11-12 10:30 ET: **CALL HELD, about 15 min.** From Kenneth's call notes (the note-taker swapped the two names; this is the corrected version): he took the Goldman offer without picking a desk and grew into rates. Get the seat first, then the product. Differentiate with something you can speak to. Learn how equities, credit and rates differ. Early career is shaped by mentors more than by the desk, so take different traits from several of them. Look beyond NY (Houston, Florida hedge funds). On the OpenAI IPO and AI boom/bust: forming and articulating a view matters more than being right. **His asks: send the resume, then email him to set up intro calls with two colleagues** (names not in the notes).
 - 2026-11-12: Thank-you + resume (S&T variant) + intro ask drafted for Kenneth's empty SHU draft to Jordan (opened 10:50 ET). Slop 0.0. NOT SENT.
+- 2026-11-12 11:18 ET: **Thank-you SENT** from SHU ("Kenneth from Seton Hall - Thank you", resume "Lionel, Kenneth Resume - MASTER.pdf" attached, asks for the two colleague intros). Confirmed in SHU Sent Items 11-17. No reply as of 11-17 evening.
+- 2026-11-17: Follow-up drafted at Kenneth's request, threaded reply to the 11-12 thank-you, To Jordan only: nudges the two-colleague intros, offers Maggie to set times. In SHU Drafts, NOT SENT. The Jenny Xia intro ask (connect/drafts/2026-11-14.md) still waits for Jordan's reply.
 
 ## Next
 
