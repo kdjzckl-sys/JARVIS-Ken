@@ -1,14 +1,14 @@
 {
-  "updated": "2026-11-18T00:30:02.418Z",
+  "updated": "2026-11-18T14:11:54.641Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1659
+    "leads_in_window": 1660
   },
   "verified": 543,
-  "blocked": 1116,
+  "blocked": 1117,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
@@ -26347,13 +26347,28 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "gryphon-investors",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
       "icp": 469,
-      "unreachable": 644,
+      "unreachable": 645,
       "compliance": 3
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."

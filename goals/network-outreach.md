@@ -1192,3 +1192,37 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   (send from the staged backlog) or a dedicated sourcing/drafting pass once this session clears
   the low-memory advisory or runs in a fresh window with headroom. Files written:
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-18 (goal-run).** No checklist box open (12/12). This session carries
+  an active handoff-pulse memory advisory (3528 MB free, 1500 MB floor — above the floor, less
+  severe than the 11-15 785 MB case, but still flagged once per instruction and no subagents
+  spawned). Gate re-run independently: `people=907/20 PASS (contacts=744 alumni=163),
+  draftsToday=0/2 FAIL` — correctly 0, nothing drafted yet today; the 11-17 batches count toward
+  11-17. `connect/queue.json` (`generated: 2026-11-17T18:05:41`) is already fully accounted for by
+  the real pipeline's own 2026-11-17 18:20 re-fire entry in `state.md` — not re-swept (les-00071).
+  Applied the two newest, never-before-exercised lessons (les-00106, les-00107) to the one
+  genuinely new, unaudited batch no goal-run entry had checked: the 2026-11-17 10:00 `extro-daily`
+  run's three new-text drafts (`matthew-a-johnson.md` report-back rewrite, `casey-kenny.md` and
+  `gabriella-gambino.md` first touches). **les-00106** (recompute every stated count with `len()`
+  against the literal final string): ran a clean Python `len()`/`split()` pass under `-I` against
+  each quoted draft exactly as it appears in-file — Johnson 332 chars/61 words, Kenny 295 chars/51
+  words, Gambino 282 chars/51 words — **all three match the file's own stated figures exactly,
+  zero drift**. **les-00107** (per-date `next_touch:` sweep against channel/gating prerequisites,
+  not a general claim): swept `next_touch: 2026-11-19` (12 files) and `next_touch: 2026-11-20` (9
+  files) across the full CRM and read every firm/tier/role on both dates — Gambino (Virtu Financial,
+  analyst, fixed income sales) shares neither firm nor desk with any other 11-19 contact (Regions
+  Bank, Vanguard, Morgan Stanley, RBC, JPMorganChase, Wells Fargo, Matrix Executions, Roberts & Ryan,
+  Mackenzie, Lazard, Jacobs Levy); Kenny (Tradeweb, associate, AVP Treasuries) and Johnson (UBS,
+  analyst, convertibles) share neither firm nor desk with any other 11-20 contact (DropShot, Morgan
+  Stanley, Santander, ClearBridge, JPMorgan Chase, EY-Parthenon, Jane Street) or with each other — no
+  les-00076 lookalike collision introduced by this batch. Separately checked the gating-prerequisite
+  half of les-00107 on Kenny/Gambino, both `channel_verified: none`: confirmed this is the standing,
+  widely-used CRM convention (20+ other sourced contacts carry the identical
+  `channel_verified: none` + live draft pairing, Kenneth locates the LinkedIn profile himself before
+  sending), not an isolated gap specific to this batch — a genuine negative result, not a skip.
+  **Zero defects found across both lessons — a genuine verification pass with a documented negative
+  result**, not a new checklist box (none open) and not a new draft (`draftsToday` still 0/2,
+  unchanged — a verification, not a new send-ready message). Nothing sent, queued, scheduled, or
+  automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
+  untouched. Gate FAIL remains Kenneth's action (send from the staged backlog) or a dedicated
+  sourcing/drafting pass for today's first genuine draft. Files written:
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
