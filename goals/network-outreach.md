@@ -1257,3 +1257,38 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   untouched. Gate FAIL remains Kenneth's action (send from the staged backlog, including this
   23-days-overdue Tchir draft). Files written: `peter-tchir.md`, `goals/network-outreach.md`
   (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-18 (goal-run, 3rd invocation today).** Session under an active
+  handoff-pulse advisory (3190 MB free / 1500 MB floor, 88% commit, 13% battery) — flagged once
+  per instruction, no subagents or renders started. No checklist box open (12/12). Gate re-run
+  independently, not carried forward from the two addenda above: `people=911/20 PASS
+  (contacts=748 alumni=163), draftsToday=4/2 PASS` — the gate is **GREEN today**, because the
+  2026-11-18 09:17 `extro-daily` pass (4 real drafts, logged above in `state.md`) landed between
+  this invocation and the prior two, which both read `draftsToday=0/2 FAIL` before that pass had
+  fired. `connect/queue.json` unchanged (`generated: 2026-11-17T18:05:41`, already fully
+  audited) — no re-sweep (les-00071).
+  The prior invocation's les-00109 fix covered only the one file its own evidence named
+  (`peter-tchir.md`); this invocation swept the rest of the CRM for the same gap — a conditional,
+  first-person claim about Kenneth with no recorded send-date check — rather than re-auditing
+  already-closed ground. `grep -i "before 10-|before 11-|before 09-|read at least two|honesty
+  condition"` across `areas/network/contacts/*.md` returned 9 files; 8 were false positives
+  (chase-trigger or reply-window dates, a different defect class already covered by les-00088,
+  not a conditional first-person claim). **One real hit: `matthew-raskin.md`'s HELD LinkedIn
+  call-ask draft.** Its honesty condition — "Kenneth must have listened to the 2026-08-31 Macro
+  MATTers episode; listen first or do not send" — is exactly the shape les-00109 targets, and the
+  draft is tied to send date 2026-10-23, now 26 days overdue, still unsent, with no send-date
+  check ever recorded on it. **Fixed:** added a dated send-date check — WebSearched and confirmed
+  Matthew Raskin still co-hosts "Macro MATTers" and is still introduced as Deutsche Bank's Head of
+  US Rates Research through at least mid-2026 (episodes dated Jan/Mar/Apr/May 2026, the Aug 31
+  Mester episode itself still listed on one aggregator, DB Research's podcast feed still active
+  as of an October 2026 spin-off episode), with no reporting of a role change or the show ending —
+  so the claim stays satisfiable whenever Kenneth actually sends it. Unlike Tchir's defect, the
+  honesty condition's own fallback ("listen first or do not send") was already correctly specified
+  and needed no clause-cut rewrite — only the missing send-date check, which is what was added.
+  **A real verified increment — a second, previously-unaudited file closed against the newest
+  lesson in the ledger — not a new checklist box (none open) and not a new draft (`draftsToday`
+  unaffected — a precondition repair on an already-HELD draft, not a new send-ready message).**
+  Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Gate: PASS today — the send-side backlog
+  (ratifying the HELD md-call-ask gate on this file, or sending from the staged backlog generally)
+  remains Kenneth's action regardless of today's gate color. Files written:
+  `matthew-raskin.md`, `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
