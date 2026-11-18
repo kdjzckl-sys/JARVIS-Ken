@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-17T23:57:37.134Z",
+ "updated": "2026-11-18T00:56:59.455Z",
  "applied": {
   "renaissance-real-estate-of-hoboken-inc:8a2acfef": {
    "at": "2026-11-16T22:20:04.251Z",
@@ -564,6 +564,50 @@
    "noteDate": "2026-11-17",
    "text": "left voicemail",
    "did": []
+  },
+  "oakwood-escrow:01b23eba": {
+   "at": "2026-11-18T00:30:27.256Z",
+   "id": "oakwood-escrow",
+   "noteDate": "2026-11-17",
+   "text": "call back in december",
+   "did": [
+    "callback 2026-12-01"
+   ]
+  },
+  "annatto-llc:8258d089": {
+   "at": "2026-11-18T00:37:37.753Z",
+   "id": "annatto-llc",
+   "noteDate": "2026-11-17",
+   "text": "left voicemail",
+   "did": []
+  },
+  "c5-plumbing-and-piping-services-llc:a144dc4d": {
+   "at": "2026-11-18T00:39:25.029Z",
+   "id": "c5-plumbing-and-piping-services-llc",
+   "noteDate": "2026-11-17",
+   "text": "accounting@c5plumbingandpiping.com",
+   "did": []
+  },
+  "a-b-construction:8258d089": {
+   "at": "2026-11-18T00:54:41.881Z",
+   "id": "a-b-construction",
+   "noteDate": "2026-11-17",
+   "text": "left voicemail",
+   "did": []
+  },
+  "care-stone-builders-llc:8258d089": {
+   "at": "2026-11-18T00:55:07.943Z",
+   "id": "care-stone-builders-llc",
+   "noteDate": "2026-11-17",
+   "text": "left voicemail",
+   "did": []
+  },
+  "a-t-a-plumbing-construction-inc:bd31eef8": {
+   "at": "2026-11-18T00:56:59.455Z",
+   "id": "a-t-a-plumbing-construction-inc",
+   "noteDate": "2026-11-17",
+   "text": "mailbox full",
+   "did": []
   }
  },
  "callbacks": {
@@ -647,6 +691,15 @@
    "overdue": false,
    "from": "11/16: email not in the office today, call Tuesday",
    "set": "2026-11-17T22:20:03.149Z"
+  },
+  "oakwood-escrow": {
+   "date": "2026-12-01",
+   "asked": "2026-12-01",
+   "time": null,
+   "window": null,
+   "overdue": false,
+   "from": "call back in december",
+   "set": "2026-11-18T00:30:27.256Z"
   }
  }
 }
