@@ -793,7 +793,7 @@ Pitch me a stock.
 - Apply: mailto:interns@brownstone.com
 - Resume: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf` | Cover letter PDF: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Brownstone.pdf`
 - Packet: areas/career/roles/brownstone-investment-group-internship-2027.md
-- Email draft: `os/career/autopilot/runs/2026-11-18-dryrun/eml/brownstone-investment-group-internship-2027.eml` (To interns@brownstone.com, Subject "Summer 2027 internship: Kenneth Lionel, Seton Hall Mathematical Finance")
+- Email draft: `C:\Users\lionelke\AppData\Local\jarvis\career-autopilot\dryrun\2026-11-18\eml\brownstone-investment-group-internship-2027.eml` (To interns@brownstone.com, Subject "Summer 2027 internship: Kenneth Lionel, Seton Hall Mathematical Finance")
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
 
