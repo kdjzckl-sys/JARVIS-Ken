@@ -152,6 +152,8 @@ Call days are tied to send date 2026-10-23. If it goes out later, swap in the ne
 
 **Before sending:** Honesty condition: Kenneth must have listened to the 2026-08-31 Macro MATTers episode; listen first or do not send. Do not mention DB's FIC STS program. Tue 10/27 is FOMC day one: if he offers one slot, take 10/29.
 
+**Send-date check (2026-11-18, les-00109):** the draft is tied to send date 2026-10-23 and is now 26 days overdue, unsent — the underlying claim must still hold whenever Kenneth actually sends it, not on the stale target date. WebSearch confirms Matthew Raskin still co-hosts "Macro MATTers" and is still introduced as Deutsche Bank's Head of US Rates Research through at least mid-2026 (episodes dated Jan, Mar, Apr and May 2026; the Aug 31 Mester episode itself still listed, re-dated 8/30/2026 on one aggregator), with no reporting of a role change or the podcast ending. No evidence surfaced through the show's October 2026 activity (a Leveraged Finance Conference spin-off episode, not Macro MATTers itself, so DB Research's podcast feed is still active that month). Nothing here makes the honesty condition unsatisfiable — it just has to be re-checked against whichever day Kenneth actually sends, which is his action, not a file fix.
+
 **Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
 
 After sending: `py -3 bin/network/mark_sent.py matthew-raskin`. A reply or booked call: `py -3 bin/network/mark_reply.py matthew-raskin [--booked]`.
@@ -173,6 +175,7 @@ like a pretext.
 - 2026-10-22 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-08 — Sourced by extro from Deutsche Bank Research's Expert Voices page; the page was fetched directly and the title and episode name read verbatim rather than taken from a relay. The relay had carried a shortened episode title ("A conversation with Loretta Mester") — the actual printed title adds "on the Fed's inflation frameworks", which is the half the draft's question is built on. All five gate fields pass. Channel resolved to LinkedIn; no personal email published, none constructed. Draft staged 2026-10-23. No contact made.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-23 -> 2026-10-23. Gate: REWRITE (HELD: md call ask). Nothing sent.
+- 2026-11-18 — Applied les-00109 (goal-run): the HELD LinkedIn call-ask draft's honesty condition ("Kenneth must have listened to the 2026-08-31 Macro MATTers episode") carried no recorded send-date check, and the draft is tied to 2026-10-23, now 26 days overdue, still unsent. Added a dated send-date check: WebSearch confirms Raskin still co-hosts Macro MATTers and is still introduced as DB's Head of US Rates Research through at least mid-2026, with no reporting of a role change or the show ending. The honesty condition itself ("listen first or do not send") already names its fallback correctly and needed no clause-cut rewrite, unlike `peter-tchir.md`'s dead-date defect. Still HELD, still unsent; still Kenneth's action (ratify the call-ask gate, or send).
 
 ## Notes
 

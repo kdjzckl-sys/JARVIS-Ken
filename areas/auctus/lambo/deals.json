@@ -52125,6 +52125,444 @@
       "hq_state": "CA",
       "created": "2026-11-18",
       "updated": "2026-11-18"
+    },
+    {
+      "id": "standard-valuation-services",
+      "title": "Standard Valuation Services",
+      "subtitle": "Andrew W. Albro · Senior Certified General Appraiser (principal title unconfirmed)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "516-248-6922"
+      },
+      "notes": "Largest independent multi-licensee firm in the downstate NY roster (13). 4 trainees on file (Niemann 2022, Olsen 2023, Cunney 2026 + 1) = Gap 6 Trainee Pre-Review fit; Nassau base = Gap 3 Appeal Season Desk. Phone is on Albro's NJ credential (42RG00265000) in the ASC registry. Conflict: MapQuest marks the address Closed; the registry and roster both show active. Confirm on the call. DM is the longest-tenured CG (NY license 1991-11-18); title not published, single-source. · Signal: Added 2 licensees in 2026: Gary K. DeClark (Certified General, licensed 2026-06-12) and trainee Gregory M. Cunney (Licensed Appraiser Assistant, 2026-07-30). A new entity, Smith & Salerno Valuation, shows up at the same 27 E Jericho Tpke address on a credential dated 2026-06-20 (Albert Babino, CG). The firm sits in Nassau, where the 2028-29 grievance window opens 2027-01-04. (2026-07-30) · src: https://data.ny.gov/resource/3nr4-s9yt.json · BMW fit 4 / signal 4 / reach 3 · Mineola, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "goodman-marks-associates-inc",
+      "title": "Goodman-Marks Associates Inc",
+      "subtitle": "Matthew J. Guzowski · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "516-248-9777"
+      },
+      "notes": "Straight Gap 3 fit: tax-cert appraisal is the Appeal Season Desk buyer. Size risk: 5 offices may push it above 49 employees. Verify headcount before quoting the sprint. DM corroborated by ALM Experts bio + NY DOS roster (CG since 1992-03-23). Also has a NJ line, 973-285-3195 (Morristown), per the ALM 2025 directory page, but the page layout is jumbled, so it is unconfirmed. · Signal: Lists ad valorem (certiorari) proceedings as a practice line in the ALM Experts 2025 NY directory. Its Nassau base faces the 2028-29 grievance window, 2027-01-04 to 2027-03-01. Newest licensee is Anthony M. Savino, CG, 2023-09-08. (2026-01-04) · BMW fit 4 / signal 3 / reach 3 · Mineola, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "lw-hospitality-advisors-llc",
+      "title": "LW Hospitality Advisors LLC",
+      "subtitle": "Daniel H. Lesser · President & CEO (co-founder)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "firstname.lastname@lwhadvisors.com",
+        "phone": "212-300-6684 x101"
+      },
+      "notes": "Commercial narrative shop, so it's a Gap 4 Narrative Assembly candidate only if not already on Valcre Professional (unknown; ask). Main line + Lesser's extension x101 and email daniel.lesser@lwhadvisors.com come from a 2021 GlobeNewswire release (could be stale). 200 W 41st St Ste 602. Multi-office (FL/CA/Midwest) and also runs asset management, so the appraisal desk is one line of business. · Signal: Added Christopher R. Ballou, Certified General, licensed 2025-12-24. That makes 9 NY CGs, 4 of them licensed since 2022 (LaRocca, Cline, Kim, Blose). (2025-12-24) · src: https://data.ny.gov/resource/3nr4-s9yt.json · BMW fit 3 / signal 3 / reach 4 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "miller-samuel-inc",
+      "title": "Miller Samuel Inc",
+      "subtitle": "Jonathan J. Miller · President & CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-768-8100"
+      },
+      "notes": "Gap 2 Revision Desk + UAD 3.6 exposure. Caveat: Miller authors the Elliman market reports, so the firm may have in-house data/analytics capacity. Check it isn't an in-house-AI shape before pitching. DM corroborated: CRE member page + NY roster (CG since 1992-12-28). Generic inbox orders@millersamuel.com. Address: About page says 135 W 41st St 5F; an older contact page says 21 W 38th St. · Signal: Added Sharon Raizer-Amit, Certified General, licensed 2024-08-08. Lender residential work faces UAD 3.6, mandatory for new UCDP submissions since 2026-11-02. (2024-08-08) · src: https://millersamuel.com/about/ · BMW fit 3 / signal 2 / reach 3 · New York, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "salerno-appraisal-services-inc",
+      "title": "Salerno Appraisal Services Inc",
+      "subtitle": "Thomas C. Salerno · Senior Certified General Appraiser (founder-era license; title unconfirmed)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "(no phone found): the ASC NY credential record 752295 has a blank Telephone field, salernoappraisal.com didn't resolve, and web directories carry no number. Route to bosch. The hiring post plus 2 trainees = capacity strain = Gap 6 Trainee Pre-Review + Gap 4. 315 Oser Ave Ste 2. DM single-source (NY roster, CG since 1991-11-18). · Signal: Posted a full-time Commercial Real Estate Appraiser role (fee split, Boroughs + Long Island) on the Appraisal Institute Career Center, dated 2026-05-18. Trainee Justin R. Salerno was licensed 2024-08-15. (2026-05-18) · src: https://careercenter.appraisalinstitute.org/jobs/state_province/new-york · BMW fit 4 / signal 4 / reach 1 · Hauppauge, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "beckmann-appraisals-inc",
+      "title": "Beckmann Appraisals Inc",
+      "subtitle": "William R. Beckmann · Principal, MAI",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "845-359-0070"
+      },
+      "notes": "Phone is consistent across 3 sources: the firm site beckmannappraisals.com (fetched 2026-11-18), ZoomInfo and his ASC record 749543. Did casino-site appraisal work (Beckmann Appraisals resumes appear in a NY Gaming Commission Cordish filing), so commercial narrative = Gap 4. 67 Main St. Co-licensee Ann Marie Mulholland (CG). · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 4 · Tappan, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "aaron-valuation-inc",
+      "title": "Aaron Valuation Inc",
+      "subtitle": "Amanda G. Aaron · Principal",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "firstname@aaronvaluation.com",
+        "phone": "347-696-7600"
+      },
+      "notes": "DM corroborated: her 2025 Counselors of Real Estate resume + NY roster (CG since 2010-08-09). amanda@aaronvaluation.com is published on that resume. Address conflict: the roster says 240 Third Ave 6Z; ASC and ZoomInfo say 1 Hanson Pl Ste 201. 4 CGs (Sohn, Acebo Hermiller, Lipsitz) = commercial narrative shop = Gap 4. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · Brooklyn, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "creagh-and-associates",
+      "title": "Creagh and Associates",
+      "subtitle": "Robert J. Creagh · Principal (firm namesake)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "(no phone found): the ASC records 746512 and the 45000018264 company record have blank Telephone fields, and creaghassociates.com didn't resolve. Route to bosch. Nassau + tax grievance + a new trainee = Gap 3 + Gap 6. 55 Maple Ave (Ste 308). · Signal: Added 2 licensees in 13 months: Anthony S. Magaraci (Licensed Residential, 2025-06-16) and trainee William Maina (Licensed Appraiser Assistant, 2025-07-09). The firm also does tax grievance appraisals per its MapQuest listing. (2025-07-09) · src: https://data.ny.gov/resource/3nr4-s9yt.json · BMW fit 3 / signal 3 / reach 1 · Rockville Centre, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "platinum-appraisals-inc",
+      "title": "Platinum Appraisals Inc",
+      "subtitle": "Roy Barrera · Senior Certified Residential Appraiser (title unconfirmed)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "(no phone found): the only number (631-242-1213) sits on an INACTIVE ASC record that expired 2019-12-31 at a Dix Hills NY address, so it wasn't shipped. NY roster now shows 524 Lorhan Dr, Piscataway NJ 08854 on one record (Dix Hills on older ones). Likely relocated; possible name collision with other 'Platinum Appraisal' entities, so confirm. The firm's NJ credential on ASC should carry a phone (NJ records do). Route to bosch. · Signal: Added Srivatsa Kota, Certified General, licensed 2026-06-05 (NY roster). Residential lender work faces UAD 3.6, mandatory since 2026-11-02. (2026-06-05) · src: https://data.ny.gov/resource/3nr4-s9yt.json · BMW fit 3 / signal 3 / reach 1 · Piscataway, NJ",
+      "hq_state": "NJ",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "valutron-appraisal-services-inc",
+      "title": "Valutron Appraisal Services Inc",
+      "subtitle": "Kenneth H. Lippe · Senior Certified General Appraiser (title unconfirmed)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 20,
+        "intent": 0,
+        "score": 20,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "516-621-4477"
+      },
+      "notes": "Phone pulled from valutron.com, fetched 2026-11-18. Family firm (Kenneth H. CG 1991, Barry M. CR, Eric J. CR). Nassau = Gap 3 window. Roster address 115 Mimosa Dr East Hills; mailing PO Box 340 Roslyn Heights. · Signal: name-only (no signal) · BMW fit 2 / signal 1 / reach 3 · Roslyn Heights, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "domus-appraisals",
+      "title": "Domus Appraisals",
+      "subtitle": "Ronald W. McInerney Jr. · Principal",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 20,
+        "intent": 0,
+        "score": 20,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "914-969-2890"
+      },
+      "notes": "Phone on an active ASC record 751800 + BBB (BBB address PO Box Bronxville 10708). Also a REALTOR on OneKey MLS at 15 Hancock Ave. Co-licensee Robert C. Pampillonio (LR, 2022-10-25). · Signal: name-only (no signal) · BMW fit 2 / signal 1 / reach 3 · Yonkers, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "all-island-valuation-services-llc",
+      "title": "All Island Valuation Services LLC",
+      "subtitle": "Karen Esposito · Principal (title unconfirmed)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 20,
+        "intent": 0,
+        "score": 20,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "631-732-8500"
+      },
+      "notes": "Phone on her ASC registry record 774873. Co-licensee Michael Esposito (CG 2002). 29 Crystal Brook Hollow Rd. Don't confuse with 'All Island Appraisal' in Eastport (631-880-6773). · Signal: name-only (no signal) · BMW fit 2 / signal 1 / reach 3 · Mount Sinai, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "bcs-valuations-inc",
+      "title": "BCS Valuations Inc",
+      "subtitle": "Bruce C. Schwartz · Principal (firm initials)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 18,
+        "intent": 0,
+        "score": 18,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "516-472-7400"
+      },
+      "notes": "Phone sits on an INACTIVE ASC credential record at 998C Old Country Rd, which matches the NY roster address. BBB now lists 255 Executive Dr, Plainview, so the number may be stale. Confirm before a cadence. Co-licensee Jannette R. Hofmann (CG). Nassau. · Signal: name-only (no signal) · BMW fit 2 / signal 1 / reach 2 · Plainview, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "the-landmark-appraisal-group-inc",
+      "title": "The Landmark Appraisal Group Inc",
+      "subtitle": "Richard F. Whittemore · Senior Certified General Appraiser (title unconfirmed)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-11-18-re-appraisal-firms",
+      "priority": null,
+      "qual": {
+        "fit": 22,
+        "intent": 0,
+        "score": 22,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "notes": "(no phone found): ASC NY record 751761 has a blank Telephone field; no firm site found. Route to bosch. 555 E Boston Post Rd. Co-senior Richard D. Ferrarone (CG 1992); trainee Michael E. Ferrarone (2017). · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 1 · Mamaroneck, NY",
+      "hq_state": "NY",
+      "created": "2026-11-18",
+      "updated": "2026-11-18"
     }
   ]
 }
