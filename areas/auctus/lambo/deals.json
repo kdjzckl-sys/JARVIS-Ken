@@ -48833,10 +48833,10 @@
       "id": "mission-wealth-management",
       "title": "Mission Wealth Management",
       "subtitle": "Matthew Adams · Managing Partner / Chief Executive",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
-      "next_touch": "",
+      "next_touch": "2026-11-21",
       "source": "bmw:2026-11-15-pe-vc-niches",
       "priority": null,
       "qual": {
@@ -48859,7 +48859,7 @@
       "notes": "CRD 113057. Majority employee-owned; Great Hill minority. Press mentions technology investment: check for in-house AI build before calling. | dm_sources: ADV Schedule A, runtime/bmw-1115/wc_ria/adv/113057.txt | phone is the firm main line, not a direct dial; email not found (bosch) | region label: west-coast RIA PE/growth-backed · Signal: 05/2026 COO David Lee per ADV Schedule A; May 2025 Great Hill investment · src: runtime/bmw-1115/wc_ria/adv/113057.txt · BMW fit 4 / signal 3 / reach 2 · Santa Barbara, CA",
       "hq_state": "CA",
       "created": "2026-11-16",
-      "updated": "2026-11-16"
+      "updated": "2026-11-17"
     },
     {
       "id": "seia-signature-estate-investment-advisors",
@@ -49154,7 +49154,7 @@
       "id": "kwb-wealth",
       "title": "KWB Wealth",
       "subtitle": "Quentin Bubb · Owner & Chief Operating Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -49177,10 +49177,10 @@
       "channels": {
         "phone": "909-307-8220"
       },
-      "notes": "SEC-registered adviser, CRD 300921. ~1,235M regulatory AUM, 11 employees (Form ADV filed 2026-10-19). DM named on Form ADV Schedule A. Phone = firm's main office line from the ADV. Inland Empire. The DM is the COO himself. Not called yet. · Signal: Headcount 10 -> 11 between the Aug and Nov 2026 SEC rosters (2026-10-19) · src: https://adviserinfo.sec.gov/firm/summary/300921 · BMW fit 4 / signal 2 / reach 3 · Redlands, CA",
+      "notes": "SEC-registered adviser, CRD 300921. ~1,235M regulatory AUM, 11 employees (Form ADV filed 2026-10-19). DM named on Form ADV Schedule A. Phone = firm's main office line from the ADV. Inland Empire. The DM is the COO himself. Not called yet. · Signal: Headcount 10 -> 11 between the Aug and Nov 2026 SEC rosters (2026-10-19) · src: https://adviserinfo.sec.gov/firm/summary/300921 · BMW fit 4 / signal 2 / reach 3 · Redlands, CA\n\nleft voicemail",
       "hq_state": "CA",
       "created": "2026-11-16",
-      "updated": "2026-11-16"
+      "updated": "2026-11-17"
     },
     {
       "id": "stonebridge-financial-group",
