@@ -140,7 +140,7 @@ def test_good_draft_builds_and_logs_once(world):
 
 
 @pytest.mark.parametrize("mutate,expect", [
-    (lambda b, o: b + "\n\nCalled four times and left two voicemails, sound familiar?", "words copied from a captured review"),
+    (lambda b, o: b + "\n\nCalled 4 times and left two voicemails, sound familiar?", "words copied from a captured review"),
     (lambda b, o: b.replace("today?", "today? Free Tuesday at 2?"), "question marks"),
     (lambda b, o: b.replace(o + "\n\n", "").replace("\n\nKenneth", "\n\n" + o + "\n\nKenneth"), "first paragraph"),
     (lambda b, o: b.replace(o, o + " Another says the price changed from the quote."), "second leak"),

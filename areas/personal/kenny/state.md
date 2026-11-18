@@ -502,3 +502,4 @@ One line per autonomous run. Newest at bottom.
 
 - 2026-11-17 15:31 | pre-close read: VIX +18.2% to 27 event-vol, NVDA $153.55 -1.66% binary tonight (Kress first call), broad selloff -1.25% SPX, MU -8% export restrictions, 10Y 5.10% | slug: markets-preclose-2
 - 2026-11-17 18:15 | podcast read: 59th consecutive stale Spotify pull (Jul 6 ceiling confirmed, search 2 returned wrong show) — NVDA Q3 AH resolved by now, state.md has no post-close data; structural read: claim-on-cashflow + operator-control repricing + regulatory displacement framing held | slug: markets-podcast
+- 2026-11-18 08:49 | premarket read: NVDA Q3 beat drives NQ futs +0.87%, gold -2.07% risk-on unwind, 10Y 5.11% flat, RTY lagging — APEC Xi-Trump-Putin wildcard | slug: markets-premarket

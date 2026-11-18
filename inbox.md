@@ -452,3 +452,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - 2026-11-18 auctus-call-prep: 8 callback(s) due, 1 Lost lead(s) at their revisit date. DM-first sheet: os/auctus/dial/sheets/2026-11-18.md. Live: /dial -> DM-first.
 
+[2026-11-18 08:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-18-markets-premarket.md (turns=13, cost=$0.9156)

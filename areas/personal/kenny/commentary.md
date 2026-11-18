@@ -1,39 +1,38 @@
-# Markets read — 2026-11-17 pre-close
+# Markets read — 2026-11-18 pre-market
 
-_As of 15:31 ET._
-
----
-
-**Fed-meeting odds (fallback: fomc-dashboard-sigma.vercel.app/fed, snapshot ~08:31 PM page time / engine run 04:49 AM ET 11/17/26 — labeled snapshot per fallback protocol. FOMC CLI exited non-zero this run. Current target range: 3.75–4.00%, hold on 10/28/26.)**
-
-- Dec 9, 2026: hike 100% / hold 0% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 100% (SOFR options above 375–400: 98.4% for 12/16/26 window, Atlanta Fed report 2026-11-12; gap vs futures 1.6pp — no material disagreement)
-- Jan 27, 2027: hike 72.5% / hold 27.5% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher (implied EFFR 4.315%, most likely 425–450)
-- Mar 17, 2027: hike 70.9% / hold 29.1% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher (implied EFFR 4.492%, most likely 450–475)
-- Apr 28, 2027: hike 29.1% / hold 70.9% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher (implied EFFR 4.565%, most likely 450–475)
-
----
+_As of 08:49 ET._
 
 ## Tape
 
-Broad risk-off ahead of a binary night — no sector safe harbor, no rotation tell. VIX +18% to 27 is event-vol, not regime-fear: the market is hedging NVDA Q3 (Colette Kress's first call as interim CEO since Jensen Huang's resignation) and the Anthropic IPO debut simultaneously. All four major indices -1.1% to -1.8% with no defensive pockets catching bids. Gold flat, oil flat — this is not a macro shock session. The single variable driving every move is **NVDA tonight at ~5:00 PM ET AC**: semiconductor export restriction tightening, elevated rates (10Y 5.10%, Dec 9 hike 100% priced into ZQ futures), and the new-leadership uncertainty at NVDA are pointing in the same direction, so there is no hedge inside the basket. The power-hour MOC setup will reflect whether institutions are pre-loading the downside or staying flat into the binary.
+NVDA Q3 beat is driving this morning's tape. Nasdaq futures +0.87%, S&P +0.40%, while Dow is flat and RTY -0.25% — a narrow AI-earnings bid, not a broad macro rally. NVDA printed a beat with a solid outlook overnight (board confirmed it will not reinstate Jensen Huang as CEO, so leadership overhang persists, but the demand confirmation is overriding it). Gold -2.07% to $3,784 is the clearest risk-on tell — genuine safe-haven rotation out, not a rates trade, since the 10Y barely moved (5.10–5.11%). VIX easing 4.5% to 24.31, though at that level the market still prices meaningful event risk. No major 8:30 ET economic print this morning — the only release was MBA mortgage applications (index 199.8 from 204.6; 30-yr rate 7.35% from 7.21%), a soft housing read with no macro consequence for the equity open. The APEC summit in Shenzhen (Xi, Trump, Putin) adds geopolitical optionality, but no resolution headline has crossed.
 
 ## Moves that matter
 
-- **S&P 500** ~7,324 (-1.25%, Yahoo Finance ~15:31 ET): broad breadth negative, not rotation; nine sectors expected red
-- **VIX** 27.09 (+18.22%, Yahoo Finance ~15:31 ET): event-vol bid compressing any defensive support; well above the 19–20 range from early November
-- **10Y UST** ~5.10% (-2bps, Yahoo Finance bonds ~15:31 ET): slight relief into risk-off consistent with flight-to-duration bid; 30Y 5.46% (-1bp); 5Y 4.90% (-3bps); 2Y not retrieved this run, 2s10s not computable
-- **MU** ~-8% (Yahoo Finance news headline, ~15:31 ET): semiconductor export restrictions + memory oversupply narrative — directly degrades the HBM demand read-through for NVDA's data-center guide tonight
-- **NVDA** $153.55 (-1.66%, Yahoo Finance ~15:31 ET): pinned pre-earnings with execution-uncertainty premium from leadership transition; Jensen Huang's return speculation (ARM CEO Rene Haas as candidate per news) adds noise, not support
-- **MSFT** $505.66 (-2.38%, Yahoo Finance ~15:31 ET): rates + AI capex/FCF narrative; no session-specific catalyst
+- **NVDA** 160.15 (+3.02% pre-mkt): Q3 beat + solid outlook. CEO question (board won't reinstate Huang) persists but demand is the driver. Pulls NQ +0.87%. (Yahoo Finance, ~08:49 ET)
+- **Gold (GC=F)** $3,784.40 (−$79.80, −2.07%): Largest pre-mkt safe-haven unwind in several sessions. Risk-on signal — 10Y didn't move, so this is appetite rotation not a rate squeeze. (Yahoo Finance, ~08:49 ET)
+- **WTI crude (CL=F)** $83.91 (−$0.74, −0.87%): Mild decline with no specific oil headline. APEC wildcard (Trump-Putin) could affect sanctioned-supply calculus. (Yahoo Finance, ~08:49 ET)
+- **10Y Treasury** ~5.11% (+1 bp from 5.10% Nov 17 close): Rates barely moved overnight — the NVDA beat did not materially reprice the Fed path. 2Y: 4.80% (−3 bp from Nov 16). 2s10s: 5.11 − 4.80 = **+31 bp** steepener. (Treasury.gov daily par yield 11/17; live ^TNX Yahoo ~08:49 ET)
+- **VIX** 24.31 (−1.15, −4.52%): Easing on earnings relief, but 24+ still embeds more tail risk than the index level would suggest. (Yahoo Finance, ~08:49 ET)
+- **MBA Mortgage** rate 7.35% (prior 7.21%), index 199.8 (prior 204.6) — the 8:30 ET print was housing: rate up, volume down. No macro catalyst; no equity consequence.
+- **GEV, BLK, MRK, LLY pre-mkt moves**: unsourced this run.
 
 ## AI-infra basket
 
-Silicon is the red pocket: MU -8%, AMD down (export restrictions), NVDA -1.66% defensive. The lone counter-bid is **optical** — Lumentum and Corning up on Chinese import restriction news (re-shoring read-through). GEV and power/grid names not explicitly retrieved this run; prior context (Nov 12 read: GEV ~$774–821 Moratorium-ceiling range) has them correlated with hyperscaler capex sentiment — which resolves tonight with NVDA's guide. The hike path (100% Dec 9, 72.5% Jan 27, 70.9% Mar) structurally caps the multiple on the entire basket into 2027.
+NVDA +3% is the only confirmed basket mover pre-market. The read-through: Q3 beat with solid guidance validates the AI capex cycle. AI-networking and power names (ANET, VRT, GEV, CEG) should follow higher at the open. NVDA's CEO situation is live but clearly not offsetting the demand confirmation. AMD, AVBO, TSM pre-market moves unsourced this run.
 
 ## Deals & IPOs
 
-**Anthropic debut** — IPO in market today (Reuters: "Wall Street falters ahead of Nvidia earnings, Anthropic debut"). Trading private (ANTH.PVT per Yahoo); no public equity level. Sentiment loading negative on AI-sector-stress day. **SpaceX** — debt offering for AI chips reportedly timing this week (Bloomberg). No M&A headlines retrieved this run.
+No M&A or IPO headlines found pre-market this run. Xi-Trump-Putin at APEC (Shenzhen) is the geopolitical headline; no deal specifically crossed.
 
 ## The sensitivity
 
-**NVDA Q3 data-center guide tonight (~5:00 PM ET AC, Colette Kress hosting):** guide below $38B Q4 sequential, or any margin compression signal → NVDA -6%+ gap open + MU/AMD/ANET cascading basket -4–7% on top of today's losses; 10Y could retrace back through 5.00%. Guide in-line or above → silicon relief +3–5% NVDA, but Dec 9 hike 100% priced + semiconductor restriction structural headwind caps the ceiling. Key watch: *data-center sequential revenue growth* and *any mention of Blackwell supply pull-forward*.
+NVDA's behavior in the first 20 minutes post-open is the single variable. NVDA has faded on earnings beats before (Jul 31, Aug 26 patterns). If it extends: basket (silicon, networking, power) follows and the day is risk-on with 10Y pinned ~5.10–5.11%. If it fades: the RTY divergence (small-cap red pre-mkt) becomes the tell that the bid was narrow, and you give most of the NQ gap back. APEC (Xi-Trump-Putin) has binary optionality on trade/sanctions with no resolution headline yet.
+
+---
+
+**Fed-meeting odds** (ZQ futures via FOMC engine, quote_date: 2026-11-17; Atlanta Fed SOFR options, report_date: 2026-11-16):
+
+- **Dec 9, 2026 FOMC:** hike 100% / hold 0% / cut 0% this meeting (+25 bp: 98.5%, +50 bp: 1.5%); cumulative vs 375-400: higher 100%. SOFR options: options_p_higher 97.86% — gap 2.1 pp, instruments agree.
+- **Jan 27, 2027 FOMC:** hike 70.5% / hold 29.5% / cut 0% this meeting; cumulative vs 375-400: higher 100%. SOFR options: options_p_higher 92.26% — gap 7.7 pp, instruments agree.
+- **Mar 17, 2027 FOMC:** hike 66.4% / hold 33.6% / cut 0% this meeting; cumulative vs 375-400: higher 100%. (Nearest SOFR options window is Jun 2027; direct comparison unavailable.)
+- **Apr 28, 2027 FOMC:** hike 23.6% / hold 76.4% / cut 0% this meeting; cumulative vs 375-400: higher 100%; most likely range 450-475.

@@ -1,0 +1,461 @@
+{
+ "built": "2026-11-18T08:53:19",
+ "today": "2026-11-18",
+ "window_business_days": 3,
+ "cadence": {
+  "max_touches": 3,
+  "gaps_business_days": [
+   3,
+   5
+  ]
+ },
+ "workspace_inbox_last_read": "2026-10-27",
+ "untracked_sends": 0,
+ "rows": [
+  {
+   "to": "adamdefino201@gmail.com",
+   "company": "DeFino Realtors",
+   "lead": "defino-realtors",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-10-20",
+     "subject": "Not using AI yet",
+     "batch": "2026-10-20-w43-followup",
+     "template": "C-pulse",
+     "via": "Workspace (auto lane)"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-10-20",
+   "last_subject": "Not using AI yet",
+   "via": "Workspace (auto lane)",
+   "template": "C-pulse",
+   "next_touch": "2",
+   "due": "2026-10-23",
+   "status": "CHECK",
+   "why": "Auctus inbox last read 2026-10-27: run auctus_mail_triage.py (or search Gmail) before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "jarlynnhyde@midrealty.com",
+   "company": "Mid-Realty Inc",
+   "lead": "mid-realty-inc",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-10-20",
+     "subject": "AI and your 50 agents",
+     "batch": "2026-10-20-w43-followup",
+     "template": "A-nar-46",
+     "via": "Workspace (auto lane)"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-10-20",
+   "last_subject": "AI and your 50 agents",
+   "via": "Workspace (auto lane)",
+   "template": "A-nar-46",
+   "next_touch": "2",
+   "due": "2026-10-23",
+   "status": "CHECK",
+   "why": "Auctus inbox last read 2026-10-27: run auctus_mail_triage.py (or search Gmail) before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "jason@rentaloptionsmgmt.com",
+   "company": "All Island Property Options",
+   "lead": "all-island-property-options",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "After speaking with Mya",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "After speaking with Mya",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "ldibartolomeo@atlpartners.com",
+   "company": "ATL Partners",
+   "lead": "atl-partners",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "Your first year as COO",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "Your first year as COO",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "christina@christinagibbonsgroup.com",
+   "company": "Christina Gibbons Group",
+   "lead": "christina-gibbons-group",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "$240M last year from one team",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "$240M last year from one team",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "nicole@fortunetitle.com",
+   "company": "Fortune Title Agency",
+   "lead": "fortune-title-agency",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "Following up on my voicemail",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "Following up on my voicemail",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "info@henryjaustin.org",
+   "company": "Henry J. Austin Health Center",
+   "lead": "henry-j-austin-health-center",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "Scheduling at the call center",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "Scheduling at the call center",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "steve@librett.com",
+   "company": "Librett Real Estate Group",
+   "lead": "librett-real-estate-group",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "New Rochelle's lead certificate rule",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "New Rochelle's lead certificate rule",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "contact@tarvinrealtors.com",
+   "company": "Tarvin Realtors",
+   "lead": "tarvin-realtors",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "Passaic rent control and your rentals",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "Passaic rent control and your rentals",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "info@teamfrancesco.com",
+   "company": "Team Francesco / Christie's International Real Estate Group Hoboken",
+   "lead": "team-francesco-christies-international-real-estate-group-hob",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "Following up on today's call",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "Following up on today's call",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "justinassociates@theagencyre.com",
+   "company": "The Agency Rutherford",
+   "lead": "the-agency-rutherford",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "After speaking with Maria",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "After speaking with Maria",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "peter@yacapital.com",
+   "company": "Young America Capital, LLC",
+   "lead": "young-america-capital-llc",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "Your intern program",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "Your intern program",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "dick.zona@zonaproperties.com",
+   "company": "Zona Properties",
+   "lead": "zona-properties",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-11-13",
+     "subject": "After-hours leasing calls",
+     "batch": "",
+     "template": "",
+     "via": "SHU Outlook"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-11-13",
+   "last_subject": "After-hours leasing calls",
+   "via": "SHU Outlook",
+   "template": "",
+   "next_touch": "2",
+   "due": "2026-11-18",
+   "status": "CHECK",
+   "why": "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending",
+   "hint": "reply in the same thread: one new fact about them or a specific day and time"
+  },
+  {
+   "to": "info@costanzarealtors.com",
+   "company": "Costanza Realtors Inc",
+   "lead": "costanza-realtors-inc",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-10-20",
+     "subject": "B22 and Prospect Crossing",
+     "batch": "2026-10-20-w43-followup",
+     "template": "B-lease-up",
+     "via": "Workspace (auto lane)"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-10-20",
+   "last_subject": "B22 and Prospect Crossing",
+   "via": "Workspace (auto lane)",
+   "template": "B-lease-up",
+   "next_touch": "",
+   "due": "",
+   "status": "STOPPED",
+   "why": "bounced (bounced 2026-10-20 (mail-triage th=1a15aad31cf58260))"
+  },
+  {
+   "to": "lisa.troyano@evrealestate.com",
+   "company": "Engel & Volkers Hoboken / Jersey City",
+   "lead": "engel-volkers-hoboken-jersey-city",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-10-20",
+     "subject": "The new Jersey City office",
+     "batch": "2026-10-20-w43-followup",
+     "template": "B-second-office",
+     "via": "Workspace (auto lane)"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-10-20",
+   "last_subject": "The new Jersey City office",
+   "via": "Workspace (auto lane)",
+   "template": "B-second-office",
+   "next_touch": "",
+   "due": "",
+   "status": "STOPPED",
+   "why": "bounced (bounced 2026-10-20 (mail-triage th=1a15a9f605c254c2))"
+  },
+  {
+   "to": "success@joinexitrealtyurbanliving.com",
+   "company": "EXIT Realty Urban Living",
+   "lead": "exit-realty-urban-living",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-10-20",
+     "subject": "Recruiting and AI",
+     "batch": "2026-10-20-w43-followup",
+     "template": "C-pulse",
+     "via": "Workspace (auto lane)"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-10-20",
+   "last_subject": "Recruiting and AI",
+   "via": "Workspace (auto lane)",
+   "template": "C-pulse",
+   "next_touch": "",
+   "due": "",
+   "status": "STOPPED",
+   "why": "bounced (bounced 2026-10-23 (mail-triage th=1a15aab53a31e553))"
+  },
+  {
+   "to": "info@haussdwell.com",
+   "company": "Hauss & Dwell Real Estate",
+   "lead": "hauss-dwell-real-estate",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-10-20",
+     "subject": "AI at Hauss & Dwell",
+     "batch": "2026-10-20-w43-followup",
+     "template": "C-pulse",
+     "via": "Workspace (auto lane)"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-10-20",
+   "last_subject": "AI at Hauss & Dwell",
+   "via": "Workspace (auto lane)",
+   "template": "C-pulse",
+   "next_touch": "",
+   "due": "",
+   "status": "STOPPED",
+   "why": "bounced (bounced 2026-10-20 (mail-triage th=1a15aa21507aa9f9))"
+  },
+  {
+   "to": "hiring@hudsondigsrealty.com",
+   "company": "Hudson Digs Realty LLC",
+   "lead": "hudson-digs-realty-llc",
+   "stage": "contacted",
+   "touches": [
+    {
+     "date": "2026-10-20",
+     "subject": "Lofty and the MLS",
+     "batch": "2026-10-20-w43-followup",
+     "template": "B-crm-double-entry",
+     "via": "Workspace (auto lane)"
+    }
+   ],
+   "n": 1,
+   "last_sent": "2026-10-20",
+   "last_subject": "Lofty and the MLS",
+   "via": "Workspace (auto lane)",
+   "template": "B-crm-double-entry",
+   "next_touch": "",
+   "due": "",
+   "status": "STOPPED",
+   "why": "bounced (bounced 2026-10-20 (mail-triage th=1a15aa96d6aa515e))"
+  }
+ ]
+}
