@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|58752|20261116004043 -->
+<!-- reflect-artifact: apply-queue.md|50385|20261117231437 -->
 ## Lessons (newest first)
 - [les-00033] helpful=0 harmful=0 seen=2026-11-16 [2026-11-16] When a posting's close date has no stated time and sits on a UK-hosted portal (Oleeo/tal.net), treat the true close as the preceding midnight UK time, which is 19:00 ET the prior evening. Label the row "assume already closed" and tell Kenneth to try anyway, but not to plan around it. Evidence: Standard Chartered's UK-hosted posting stating 15/11 came down at 19:00 ET on 11-15 with the packet unsubmitted. The Evercore 3260/3262 rows, which state "close November 15, 2026" on Oleeo, were re-read at 19:33 ET and still carried "last safe evening: NOW" and "~35 min" budgets.
 - [les-00032] helpful=0 harmful=0 seen=2026-11-14 [2026-11-14] Before a packet ships, grep it for runs of `?` where an en dash, em dash or middot should be (`???`, `??`) and restore the real characters, because Kenneth pastes these blocks straight into forms. In the 11-13 queue, the Dow Jones title reads "Internship Program ??? B2B Sales Intern", the form-answer line reads "Kenneth ?? Lionel ?? lionelke@shu.edu ?? 917-703-1115", and the cover letter and short answers say "10???15 appointments" and "May ??? Aug 2026". Pasted as-is, those corrupt the applicant's own numbers and the employer's role name.
