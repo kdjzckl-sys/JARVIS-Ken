@@ -133,6 +133,37 @@ def load_content():
     return mod
 
 
+def _flatten(v, out: list[str]) -> None:
+    if isinstance(v, str):
+        out.append(v)
+    elif isinstance(v, (int, float)) and not isinstance(v, bool):
+        out.append(str(v))
+    elif isinstance(v, dict):
+        for x in v.values():
+            _flatten(x, out)
+    elif isinstance(v, (list, tuple, set)):
+        for x in v:
+            _flatten(x, out)
+
+
+def record_source(content) -> str:
+    """Kenneth's record as DATA VALUES only. content.py's comments still hold rejected values (a 3.8
+    'expected' GPA, superseded counts), so the raw file text must never be the trace source (verifier #4)."""
+    out: list[str] = []
+    for k in dir(content):
+        if not k.startswith("_"):
+            _flatten(getattr(content, k), out)
+    prof = [re.sub(r"\s+#.*$", "", ln) for ln in read(PROFILE).splitlines() if not ln.lstrip().startswith("#")]
+    return NL.join(out) + NL + NL.join(prof)
+
+
+def class_standing(today: dt.date) -> str:
+    """Year in school from the class-of-2029 grad year, recomputed every fall (profile.yml says so)."""
+    ay_end = today.year + (1 if today.month >= 8 else 0)  # academic year Aug-May ends in ay_end
+    left = int(GRAD_YEAR) - ay_end                         # 2029 grad: 2026-27 (ends 2027) -> 2 left -> sophomore
+    return {3: "freshman", 2: "sophomore", 1: "junior", 0: "senior"}.get(left, "student")
+
+
 def profile_value(dotted: str) -> str:
     """Tiny reader for areas/career/profile.yml scalars (section.key). No YAML dependency."""
     sect, key = dotted.split(".", 1)
@@ -438,19 +469,32 @@ def firm_tokens(s: str) -> list[str]:
     return [t for t in re.findall(r"[a-z0-9]+", s.replace(".", "")) if t not in STOP]
 
 
+# Words that never tell two firms apart: "Citadel" = "Citadel Securities", "Loop" = "Loop Capital Markets".
+GENERIC_FIRM = {"capital", "markets", "partners", "management", "advisors", "advisers", "financial", "investments",
+                "investment", "securities", "trading", "asset", "global", "international", "usa", "us", "america",
+                "americas", "na", "plc", "sa", "ag", "nv", "se", "corporation", "incorporated", "limited"}
+
+
 def same_firm(employer: str, firm: str, aliases: dict) -> bool:
-    a, b = " ".join(firm_tokens(employer)), " ".join(firm_tokens(firm))
-    if not a or not b:
+    """Same firm only when one name opens the other. Sharing a first word is NOT enough (verifier #2):
+    Hudson River Trading != Hudson Bay Capital, Bessemer Venture Partners != Bessemer Trust,
+    State Street != State of New Jersey, University of Chicago != University of Miami."""
+    ta, tb = firm_tokens(employer), firm_tokens(firm)
+    if not ta or not tb:
         return False
+    a, b = " ".join(ta), " ".join(tb)
     for names in aliases.values():
         if any(re.search(rf"\b{re.escape(n)}\b", a) for n in names) and \
            any(re.search(rf"\b{re.escape(n)}\b", b) for n in names):
             return True
-    ta, tb = a.split(), b.split()
-    if ta[0] != tb[0]:
+    if ta == tb:
+        return True
+    short, long_ = sorted((ta, tb), key=len)
+    if long_[: len(short)] != short:
         return False
-    # "Loop Capital" = "Loop Capital Markets"; "New York Life" != "Life Note"; "Fox" = "FOX".
-    return len(ta[0]) >= 5 or ta[:2] == tb[:2] or len(ta) == 1 or len(tb) == 1
+    if len(short) >= 2:
+        return True  # "loop capital" opens "loop capital markets"
+    return all(t in GENERIC_FIRM for t in long_[len(short):])  # "fox" = "fox"; "hudson" != "hudson river trading"
 
 
 def outbox_claims(exclude: set[Path]) -> tuple[set[str], set[str]]:
@@ -482,10 +526,14 @@ def outcome_rows() -> list[dict]:
 
 def door_problem(c: dict, claimed_ids: set, claimed_emails: set, touched: set) -> str | None:
     em = (c.get("email") or "").strip().lower()
-    verified = (c.get("email_status") or "").lower() == "verified" if "email_status" in c else \
-        (c.get("channel_verified") == "verified" or bool(c.get("email_verified")))
-    if not em or not verified:
+    status_ok = (c.get("email_status") or "").lower() == "verified" if "email_status" in c else \
+        c.get("channel_verified") == "verified"
+    # The transport requires a verification DATE; "true" or "first-party" gets queued and silently never sent.
+    dated = bool(re.match(r"\d{4}-\d{2}-\d{2}", str(c.get("email_verified") or "").strip()))
+    if not em or not status_ok:
         return "no verified email"
+    if not dated:
+        return "email_verified is not a date (the transport would refuse it)"
     if (c.get("email_pattern") or "").strip().lower() == em:
         return "address is the pattern guess"
     for k in ("first_touch", "first_touch_mailbox", "blocked_by", "hold_claim", "email_bounced", "email_dead"):
@@ -949,7 +997,7 @@ def cmd_run(a) -> int:
 
     p(f"career-autopilot {'LIVE' if live else 'DRY RUN'} {today} (ET)  out: {rel(outdir)}")
     content = load_content()
-    record_src = read(CONTENT) + NL + read(PROFILE)
+    record_src = record_source(content)
     led = ledger_rows()
     done_slugs = {x.get("role_slug") for x in led if x.get("ev") in ("PACKET_PROCESSED",)}
     touched = {x.get("contact") for x in led if x.get("ev", "").startswith("OUTREACH")} | \

@@ -11269,5 +11269,307 @@
  "154-partners-investment-management-llc": {
   "status": "no-site",
   "checked_at": "2026-11-17T14:23:13+00:00"
+ },
+ "annatto-llc": {
+  "site": "https://brokercheck.finra.org",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "care-stone-builders-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "c5-plumbing-and-piping-services-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "a-t-a-plumbing-construction-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "a-b-construction": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "pacific-point-securities-llc": {
+  "site": "https://files.brokercheck.finra.org",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "hill-securities-llc": {
+  "site": "https://brokercheck.finra.org",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "hvm-deal-partners": {
+  "site": "https://brokercheck.finra.org",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "zenith-alternative-capital-llc": {
+  "site": "https://brokercheck.finra.org",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "kayan-securities-inc": {
+  "site": "https://files.brokercheck.finra.org",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "bayridge-securities-llc": {
+  "site": "https://files.brokercheck.finra.org",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "copley-alternative-investments-inc": {
+  "site": "https://brokercheck.finra.org",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "blue-capay-ventures": {
+  "site": "https://brokercheck.finra.org",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "us-capital-global-securities-llc": {
+  "site": "https://files.brokercheck.finra.org",
+  "status": "blocked",
+  "note": "HTTP 403",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "wildridge-securities": {
+  "site": "https://brokercheck.finra.org",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "canguru-capital-advisors": {
+  "site": "https://brokercheck.finra.org",
+  "status": "no-hours",
+  "note": "1 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "professional-asbestos-lead-services-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "bouchard-communications-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "ginnos-kitchen-appliance-systems-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "l-c-services": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "midstate-residential-construction-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "baldwin-j-c-construction-co": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "partners-contracting-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "tulip-remodeling-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "carpet-u-s-a-ltd": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "desert-mechanical-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "east-coast-builders-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "grid-titans-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "r-j-gordon-construction-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "bezemer-industries-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "rhinestone-construction-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "john-lambe-construction-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "artfull-install-prefabricated-equipment": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "diversified-communications-services-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "amone-corp": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "custom-carpentry": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "mv-piping-services-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "the-crawl-space-guys": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "apex-home-builders-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "torres-brothers-construction-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "v-j-construction-enterprises-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "bkm-office-environments-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "positive-energy": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "triangle-enterprises-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "howell-general-engineering-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "a1-sun-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "nazz-cali-construction-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "davda-construction": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "full-barrel-home-warranty-services-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "k-urban-builders-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "born-construction-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "grade-a-builders": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "gryphon-investors": {
+  "site": "https://www.gryphon-inv.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "standard-valuation-services": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "goodman-marks-associates-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "lw-hospitality-advisors-llc": {
+  "site": "https://lwhadvisors.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "miller-samuel-inc": {
+  "site": "https://millersamuel.com",
+  "status": "no-hours",
+  "note": "3 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "salerno-appraisal-services-inc": {
+  "site": "https://careercenter.appraisalinstitute.org",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "beckmann-appraisals-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "aaron-valuation-inc": {
+  "site": "https://aaronvaluation.com",
+  "status": "no-hours",
+  "note": "2 page(s) read, no posted hours",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "creagh-and-associates": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "platinum-appraisals-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "valutron-appraisal-services-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "domus-appraisals": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "all-island-valuation-services-llc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "bcs-valuations-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
+ },
+ "the-landmark-appraisal-group-inc": {
+  "status": "no-site",
+  "checked_at": "2026-11-19T03:00:37+00:00"
  }
 }
