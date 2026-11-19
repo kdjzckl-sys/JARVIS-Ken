@@ -16,29 +16,39 @@ try {
     $sent = $ns.GetDefaultFolder(5)
     $since = (Get-Date).AddDays(-$Days).ToString("MM/dd/yyyy HH:mm")
     $items = $sent.Items.Restrict("[SentOn] >= '$since'")
-    $addrs = New-Object System.Collections.Generic.HashSet[string]
+    $last = @{}
     $n = 0
     foreach ($it in $items) {
         if ($it.Class -ne 43) { continue }
         $n++
+        $d = $it.SentOn.ToString("yyyy-MM-dd")
         foreach ($r in $it.Recipients) {
             $a = $null
             try { $a = $r.PropertyAccessor.GetProperty($PR_SMTP) } catch {}
             if (-not $a) { try { $u = $r.AddressEntry.GetExchangeUser(); if ($u) { $a = $u.PrimarySmtpAddress } } catch {} }
             if (-not $a) { $a = $r.Address }
-            if ($a -and $a -match "@") { [void]$addrs.Add($a.Trim().ToLower()) }
+            if ($a -and $a -match "@") {
+                $k = $a.Trim().ToLower()
+                if (-not $last.ContainsKey($k) -or $last[$k] -lt $d) { $last[$k] = $d }
+            }
         }
     }
+    $store = ""
+    try { $store = $sent.Store.DisplayName } catch {}
+    $ls = [ordered]@{}
+    foreach ($k in ($last.Keys | Sort-Object)) { $ls[$k] = $last[$k] }
     $obj = [ordered]@{
         exported = (Get-Date).ToString("yyyy-MM-dd")
         exported_at = (Get-Date).ToString("s")
         mailbox = "SHU Outlook Sent Items"
+        store = $store
         days = $Days
         messages_read = $n
-        addresses = @($addrs | Sort-Object)
+        addresses = @($last.Keys | Sort-Object)
+        last_sent = $ls
     }
     $obj | ConvertTo-Json -Depth 3 | Out-File -FilePath $Out -Encoding utf8
-    Write-Host ("shu-sent: {0} messages, {1} addresses -> {2}" -f $n, $addrs.Count, $Out)
+    Write-Host ("shu-sent: {0} messages, {1} addresses from '{2}' -> {3}" -f $n, $last.Count, $store, $Out)
     exit 0
 } catch {
     Write-Host ("shu-sent: FAILED, outreach will stay held: " + $_.Exception.Message)

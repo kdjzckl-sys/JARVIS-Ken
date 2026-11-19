@@ -27,7 +27,8 @@
     "include_undated": true
   },
   "outreach": {
-    "pack": "areas/network/outbox/career-autopilot/drafts.json",
+    "pack": "areas/network/outbox/career-autopilot/autopilot-queue.json",
+    "_pack_note": "NOT named drafts.json: bin/career/send_day.py reads every outbox/*/drafts.json as FOLLOW-UP bodies, which would put these first touches on SEND.html as follow-ups (checker 11-18 new #1).",
     "dryrun_pack": "areas/network/outbox/held/career-autopilot-dryrun/drafts.json",
     "auto_lanes": ["s-and-t"],
     "transport": "os/forge/st-autosend (Gmail kenneth.lionel73@, 10/day, weekdays 09:00-16:00 ET, >=20 min apart, verified addresses only, Ultron pin required)",
@@ -37,7 +38,9 @@
     "firm_cooldown_days": 30,
     "door_retry_days": 21,
     "rerequest_days": 5,
-    "shu_sent_max_age_days": 2
+    "shu_sent_max_age_days": 0,
+    "shu_sent_min_messages": 50,
+    "shu_sent_mailbox": "student.shu.edu"
   },
   "apply": {
     "queue": "os/career/autopilot/queue/APPLY-QUEUE.md",
@@ -60,7 +63,10 @@
     "jpmorgan": ["jpmorgan", "j p morgan", "jp morgan", "jpmorganchase", "jpmorgan chase"],
     "bnp": ["bnp", "bnp paribas"],
     "rbc": ["rbc", "rbc capital markets", "royal bank of canada"],
-    "loop": ["loop capital", "loop capital markets"]
+    "loop": ["loop capital", "loop capital markets"],
+    "citi": ["citi", "citigroup", "citigroup global markets", "citibank"],
+    "citadel": ["citadel", "citadel securities"],
+    "stifel": ["stifel", "stifel nicolaus", "stifel financial"]
   },
   "story_map": {
     "failure": ["AUCTUS", "FOMC", "WOW"],

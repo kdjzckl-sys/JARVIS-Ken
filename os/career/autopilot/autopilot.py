@@ -24,7 +24,8 @@ Each run, in order:
                the one-click queue with the packet inline
   7. star      STAR behavioral questions for the role onto belfort's deck (track st-interview)
 
---dry-run writes ONLY under os/career/autopilot/runs/<date>-dryrun/ (plus a held, never-sent copy of the
+--dry-run writes ONLY under os/career/autopilot/runs/<date>-dryrun/ (plus .eml previews under
+%LOCALAPPDATA%/jarvis/career-autopilot/dryrun/<date>/eml/, outside the repo, and a held, never-sent copy of the
 outreach pack so the transport's own `run.py check` can judge it). No ledger row, no deck card, no
 CRM edit, no send, no submit, no dispatch. It prints exactly what a live run would send.
 
@@ -230,23 +231,36 @@ def honesty_problems(text: str, sources: str, contact_fm: dict | None = None) ->
         y = m.group(1)
         if y not in (GRAD_YEAR, GRAD_YEAR[2:]):
             probs.append(f"grad year {y!r} is not {GRAD_YEAR}: {m.group(0)!r}")
-    rel_claims = re.findall(r"\b(?:referred (?:me|by)|referral from|recommended (?:me|that i|i reach out)|suggested i "
-                            r"(?:reach|write|email)|mutual (?:friend|connection)|we met|we spoke|as we discussed|"
-                            r"following up on our|great (?:meeting|chatting|talking)|you (?:told|mentioned to) me|"
-                            r"our (?:call|conversation|chat))\b", low)
+    rel_claims = re.findall(r"\b(?:referred (?:me|by|you)|referral from|recommended (?:me|that i|i reach out|reaching out|"
+                            r"(?:that )?i (?:reach|write|email|contact))|suggested (?:i|that i|reaching|writing|emailing) |"
+                            r"mutual (?:friend|connection)|we met|we spoke|as we discussed|following up on our|"
+                            r"great (?:meeting|chatting|talking|seeing|to see|connecting)|good (?:seeing|meeting|to see)|"
+                            r"you (?:told|mentioned to) me|mentioned (?:you|that you)|passed (?:along|on) your|"
+                            r"gave me your|pointed me|put me in touch|introduced (?:me|us)|our (?:call|conversation|chat))", low)
     if rel_claims:
         on_file = bool(contact_fm) and str(contact_fm.get("how_met", "")).strip() in ("referral", "event", "mutual") \
             and bool(str(contact_fm.get("first_touch", "")).strip())
         if not on_file:
             probs.append(f"claims a relationship/referral the CRM does not record: {sorted(set(rel_claims))}")
-    src = re.sub(r"(\d)\s+(%|million|billion)", r"\1\2", _numnorm(sources).lower())
+    # Year in school: only the computed standing is true (ultron RG4-P2-3: "freshman" / "first-year" passed).
+    want = class_standing(today_et())
+    for w in re.findall(r"\b(?:i'?m|i am)\s+(?:now\s+|currently\s+)?an?\s+(freshman|sophomore|junior|senior|first[- ]year|second[- ]year|"
+                        r"third[- ]year|fourth[- ]year)\b", low):
+        if w != want:
+            probs.append(f"says {w!r}; Kenneth is a {want} this year (class of {GRAD_YEAR})")
+    # Numbers trace as WHOLE tokens (checker: "70+" sat inside "970+" and passed as a substring).
+    src_nums = {_numkey(t) for t in NUM_RE.findall(re.sub(r"(\d)\s+(%|million|billion)", r"\1\2", _numnorm(sources).lower()))}
     for tok in NUM_RE.findall(text):
-        t = re.sub(r"\s+", "", _numnorm(tok).lower()).rstrip(".,")
+        t = _numkey(tok)
         if re.fullmatch(r"\d", t) or re.fullmatch(r"20[2-3]\d", t):
             continue  # a bare single digit or a year carries no claim on its own
-        if t not in src:
+        if t not in src_nums and t.rstrip("+") not in {s.rstrip("+") for s in src_nums}:
             probs.append(f"number {tok.strip()!r} does not trace to the record or the role file")
     return probs
+
+
+def _numkey(tok: str) -> str:
+    return re.sub(r"\s+", "", _numnorm(tok).lower()).rstrip(".,").lstrip("$")
 
 
 # ------------------------------------------------------------------ hunter's board
@@ -385,6 +399,12 @@ def letter_only(text: str) -> str:
     return "\n\n".join(keep).strip()
 
 
+def reviewed_ok(v: str) -> str:
+    """hunter.md requires a FRESH-CONTEXT reviewer pass. A self-review is recorded but doesn't count (checker #12)."""
+    v = (v or "").strip()
+    return "" if re.search(r"self[- ]review|not a fresh|no reviewer|by hunter itself", v, re.I) else v
+
+
 def build_packet(r: dict, record_src: str) -> dict:
     blocks, meta = ab.parse_packet(r["_text"])
     pdf = resume_pdf(r, meta)
@@ -395,7 +415,7 @@ def build_packet(r: dict, record_src: str) -> dict:
     pk = {"slug": r["_slug"], "employer": r.get("employer", ""), "role": r.get("role", ""),
           "lane": r.get("lane", ""), "closes": r.get("closes", ""), "score": r["_score"],
           "eligible": r.get("eligible", ""), "apply_url": r.get("apply_url", ""),
-          "packet": str(r.get("packet", "")).strip(), "reviewed": str(r.get("reviewed", "")).strip(),
+          "packet": str(r.get("packet", "")).strip(), "reviewed": reviewed_ok(str(r.get("reviewed", ""))),
           "cv_variant": r.get("cv_variant", ""), "resume_pdf": str(pdf) if pdf else "",
           "posting_txt": rel(txt) if txt else "", "time_to_submit": meta.get("time_to_submit", ""),
           "blocks": blocks, "cover_letter": letter_only(block_text(letter)), "short_answers": answers,
@@ -484,8 +504,9 @@ def same_firm(employer: str, firm: str, aliases: dict) -> bool:
         return False
     a, b = " ".join(ta), " ".join(tb)
     for names in aliases.values():
-        if any(re.search(rf"\b{re.escape(n)}\b", a) for n in names) and \
-           any(re.search(rf"\b{re.escape(n)}\b", b) for n in names):
+        ns = [" ".join(firm_tokens(n)) for n in names]  # same normalization as the names ("royal bank of canada")
+        if any(n and re.search(rf"\b{re.escape(n)}\b", a) for n in ns) and \
+           any(n and re.search(rf"\b{re.escape(n)}\b", b) for n in ns):
             return True
     if ta == tb:
         return True
@@ -526,14 +547,14 @@ def outcome_rows() -> list[dict]:
 
 def door_problem(c: dict, claimed_ids: set, claimed_emails: set, touched: set) -> str | None:
     em = (c.get("email") or "").strip().lower()
-    status_ok = (c.get("email_status") or "").lower() == "verified" if "email_status" in c else \
-        c.get("channel_verified") == "verified"
-    # The transport requires a verification DATE; "true" or "first-party" gets queued and silently never sent.
-    dated = bool(re.match(r"\d{4}-\d{2}-\d{2}", str(c.get("email_verified") or "").strip()))
-    if not em or not status_ok:
+    # Mirror the transport exactly (policy.check_message): email_status, when present, decides alone; older files
+    # need channel_verified or a DATED email_verified ("true"/"first-party" would be queued and never sent).
+    if "email_status" in c:
+        verified = (c.get("email_status") or "").strip().lower() == "verified"
+    else:
+        verified = c.get("channel_verified") == "verified" or bool(_date(c.get("email_verified")))
+    if not em or not verified:
         return "no verified email"
-    if not dated:
-        return "email_verified is not a date (the transport would refuse it)"
     if (c.get("email_pattern") or "").strip().lower() == em:
         return "address is the pattern guess"
     for k in ("first_touch", "first_touch_mailbox", "blocked_by", "hold_claim", "email_bounced", "email_dead"):
@@ -607,13 +628,42 @@ def outreach_from_draft(d: dict, c: dict, pk: dict) -> dict:
             "written": d.get("written", "")}
 
 
+NOTE_MARKS = re.compile(r"\((?:bio|via|source|per|brokercheck|linkedin|crm|series)\b|\bbrokercheck\b|\bvia (?:aol|bi|"
+                        r"linkedin|efinancial)|\b20\d\d-\d\d-\d\d\b|site lists you|listed as|\bcrm\b|\bseries \d+\b", re.I)
+
+
+def _dirty_role(role: str) -> bool:
+    return bool(re.search(r"[();:]|\bvia\b|\bbio\b|20\d\d-\d\d|brokercheck|series \d", role or "", re.I))
+
+
+def first_names(c: dict) -> set[str]:
+    names = {(c.get("name") or "").split()[0].lower()} if (c.get("name") or "").split() else set()
+    for k in ("goes_by", "nickname", "first_name", "preferred_name"):
+        if str(c.get(k) or "").strip():
+            names.add(str(c[k]).split()[0].lower())
+    return {n.strip(".,") for n in names if n}
+
+
 def local_outreach_checks(m: dict, c: dict, record_src: str = "") -> list[str]:
-    """The cheap subset of the transport's rules, so the report says why before the transport does."""
+    """The cheap subset of the transport's rules, so the report says why before the transport does. Also the
+    recipient-truth checks the transport doesn't have (checker 11-18: a wrong greeting name and CRM-note text
+    both passed every transport gate)."""
     probs = honesty_problems(m["body"], c.get("_text", "") + NL + record_src, c)
-    if not m["body"].lstrip().lower().startswith(("hi ", "hello ", "dear ")):
-        probs.append("body does not open with a greeting")
+    g = re.match(r"\s*(?:hi|hello|dear)\s+([A-Za-z][A-Za-z'.-]*)\s*,", m["body"], re.I)
+    if not g:
+        probs.append("body does not open with 'Hi <first name>,'")
+    elif g.group(1).lower().strip(".") not in first_names(c):
+        probs.append(f"greeting names {g.group(1)!r}, but the contact file's name is {c.get('name')!r}")
     if "@" in m["subject"] or re.search(r"https?://", m["body"]):
         probs.append("subject has an address or the body has a link")
+    if NOTE_MARKS.search(m["body"]):
+        probs.append(f"body carries CRM-note text ({NOTE_MARKS.search(m['body']).group(0)!r}), not a sentence about the person")
+    role = (c.get("role") or "").split(" @ ")[0]
+    if _dirty_role(role):
+        w = re.findall(r"[a-z0-9']+", role.lower())
+        body_w = " ".join(re.findall(r"[a-z0-9']+", m["body"].lower()))
+        if any(" ".join(w[i:i + 4]) in body_w for i in range(max(0, len(w) - 3))):
+            probs.append("body copies the contact's `role:` field, which holds CRM notes")
     words = len(re.findall(r"[A-Za-z0-9'$%.-]+", NL.join(m["body"].split(NL)[1:-1])))
     if words > 100:
         probs.append(f"body is {words} words (max 100)")
@@ -991,20 +1041,35 @@ def _date(s) -> dt.date | None:
         return None
 
 
-def firms_touched(led: list[dict], contacts: list[dict], today: dt.date, days: int) -> list[tuple[str, str]]:
-    """(firm, why) for every firm someone was first-emailed at in the last `days` days: by this autopilot (ledger)
-    or by hand (a contact's first_touch / last_touch). One door per firm across runs (verifier #9)."""
+def live_queued(led: list[dict], today: dt.date, ttl_days: int) -> list[dict]:
+    """OUTREACH_QUEUED rows that still count: sent (OUTREACH_SENT), or queued within the pack TTL. A queued item the
+    transport never sent stops counting once it ages out, so a denied draft doesn't burn the door, the role and the
+    firm forever (checker 11-18 new #4)."""
+    sent = {x.get("contact") for x in ev_rows(led, "OUTREACH_SENT")}
+    since = today - dt.timedelta(days=ttl_days)
+    return [x for x in ev_rows(led, "OUTREACH_QUEUED")
+            if x.get("contact") in sent or (_date(x.get("day")) or today) >= since]
+
+
+def firms_touched(led: list[dict], contacts: list[dict], today: dt.date, days: int, ttl_days: int = 10,
+                  sent_dates: dict | None = None) -> list[tuple[str, str]]:
+    """(firm, why) for every firm someone was first-emailed at in the last `days` days: by this autopilot (ledger),
+    by hand (a contact's first_touch / last_touch), or from SHU Outlook (the Sent dump). One door per firm across
+    runs (verifier #9; checker 11-18: SHU-only sends didn't cool their firms)."""
     since = today - dt.timedelta(days=days)
     out = []
-    for x in ev_rows(led, "OUTREACH_QUEUED"):
+    for x in live_queued(led, today, ttl_days):
         d = _date(x.get("day"))
         if d and d >= since and x.get("employer"):
             out.append((x["employer"], f"autopilot emailed {x.get('contact')} there on {d}"))
+    sent_dates = sent_dates or {}
     for c in contacts:
-        d = max([v for v in (_date(c.get("first_touch")), _date(c.get("last_touch"))) if v], default=None)
+        em = (c.get("email") or "").strip().lower()
+        dates = [v for v in (_date(c.get("first_touch")), _date(c.get("last_touch")), sent_dates.get(em)) if v]
+        d = max(dates, default=None)
         firm = c.get("firm") or (c.get("role", "").split(" @ ")[-1] if " @ " in c.get("role", "") else "")
         if d and d >= since and firm:
-            out.append((firm, f"{c['_slug']} touched {d}"))
+            out.append((firm, f"{c['_slug']} emailed {d}" + (" (SHU Sent)" if d == sent_dates.get(em) else "")))
     return out
 
 
@@ -1012,11 +1077,11 @@ SHU_SENT = STATE_DIR / "shu-sent.json"
 LEGACY_SENT = REPO / "areas" / "network" / "learning" / "outlook-sent.json"
 
 
-def shu_sent(today: dt.date, max_age_days: int) -> tuple[set[str], str]:
-    """Every address in SHU Sent Items (written by shu_sent_dump.ps1, which run-autopilot.ps1 runs first).
-    Returns (addresses, problem). A missing or stale dump is a problem: the CRM alone missed five people
-    Kenneth emailed from SHU on 11-10 (verifier #10), so outreach fails closed without it."""
-    addrs: set[str] = set()
+def shu_sent(today: dt.date, ocfg: dict) -> tuple[dict[str, dt.date | None], str]:
+    """{address: last date Kenneth emailed it from SHU} from shu_sent_dump.ps1 (run-autopilot.ps1 runs it first).
+    Returns (addresses, problem). The CRM alone missed five people emailed from SHU on 11-10 (verifier #10), so
+    outreach fails CLOSED unless today's dump came from the SHU mailbox and read a plausible number of messages."""
+    addrs: dict[str, dt.date | None] = {}
     for p in (SHU_SENT, LEGACY_SENT):
         try:
             d = json.loads(read(p) or "{}")
@@ -1024,16 +1089,22 @@ def shu_sent(today: dt.date, max_age_days: int) -> tuple[set[str], str]:
             continue
         for x in d.get("addresses", []) + [r for m in d.get("messages", []) for r in (m.get("to") or [])]:
             if isinstance(x, str) and "@" in x:
-                addrs.add(x.strip().lower())
+                addrs.setdefault(x.strip().lower(), None)
+        for k, v in (d.get("last_sent") or {}).items():
+            addrs[k.strip().lower()] = _date(v)
     try:
         dump = json.loads(read(SHU_SENT) or "{}")
-        exported = _date(dump.get("exported"))
     except Exception:  # noqa: BLE001
-        exported = None
+        dump = {}
+    exported = _date(dump.get("exported"))
     if not exported:
         return addrs, f"SHU Sent Items have not been read ({rel(SHU_SENT)} missing): run shu_sent_dump.ps1"
-    if (today - exported).days > max_age_days:
-        return addrs, f"SHU Sent Items last read {exported} (older than {max_age_days} days): run shu_sent_dump.ps1"
+    if (today - exported).days > ocfg["shu_sent_max_age_days"]:
+        return addrs, f"SHU Sent Items last read {exported}, not today: the dump failed or didn't run"
+    if int(dump.get("messages_read") or 0) < ocfg["shu_sent_min_messages"]:
+        return addrs, f"SHU Sent dump read only {dump.get('messages_read')} messages (wrong store or empty read)"
+    if ocfg["shu_sent_mailbox"].lower() not in str(dump.get("store", "")).lower():
+        return addrs, f"SHU Sent dump read store {dump.get('store')!r}, not the SHU mailbox"
     return addrs, ""
 
 
@@ -1085,12 +1156,12 @@ def cmd_run(a) -> int:
     record_src = record_source(content)
     done_slugs = {x.get("role_slug") for x in ev_rows(led, "PACKET_PROCESSED")}
     processed_on = {x.get("role_slug"): _date(x.get("day")) for x in ev_rows(led, "PACKET_PROCESSED")}
-    touched = {x.get("contact") for x in led if x.get("ev", "").startswith("OUTREACH")} | \
-              {x.get("to", "").lower() for x in led if x.get("ev", "").startswith("OUTREACH")}
+    still = live_queued(led, today, cfg["outreach"]["pack_ttl_days"]) + ev_rows(led, "OUTREACH_SENT")
+    touched = {x.get("contact") for x in still} | {(x.get("to") or "").lower() for x in still}
     outs = outcome_rows()
     touched |= {o.get("id") for o in outs}
-    sent_addrs, sent_problem = shu_sent(today, cfg["outreach"]["shu_sent_max_age_days"])
-    touched |= sent_addrs
+    sent_addrs, sent_problem = shu_sent(today, cfg["outreach"])
+    touched |= set(sent_addrs)
     p(f"[guard] SHU Sent Items: {len(sent_addrs)} addresses on file"
       f"{'; OUTREACH HELD: ' + sent_problem if sent_problem else ''}")
 
@@ -1110,8 +1181,11 @@ def cmd_run(a) -> int:
         packets.append(pk)
         if pk["packet"] != "drafted":
             hunter_req.append(pk)
-    log([{"ts": now_iso(), "day": today.isoformat(), "ev": "PACKET_PROCESSED", "role_slug": pk["slug"]}
-         for pk in packets if pk["packet"] == "drafted"])
+    log([{"ts": now_iso(), "day": today.isoformat(), "ev": "PACKET_PROCESSED", "role_slug": pk["slug"],
+          "problems": pk["problems"]} for pk in packets if pk["packet"] == "drafted"])
+    prior_probs: dict[str, list[str]] = {}
+    for x in ev_rows(led, "PACKET_PROCESSED"):  # latest row wins
+        prior_probs[x.get("role_slug")] = list(x.get("problems") or [])
     p(f"\n[packet] {len(packets)} assembled: "
       f"{sum(1 for x in packets if not x['problems'])} clean, {len(hunter_req)} need hunter, "
       f"{sum(1 for x in packets if x['problems'] and x['packet'] == 'drafted')} drafted with a problem")
@@ -1133,21 +1207,20 @@ def cmd_run(a) -> int:
     aliases = cfg["firm_aliases"]
     ocfg = cfg["outreach"]
     drafts = load_drafts(REPO / ocfg["extro_drafts"])
-    recent = firms_touched(led, contacts, today, ocfg["firm_cooldown_days"])
+    recent = firms_touched(led, contacts, today, ocfg["firm_cooldown_days"], ocfg["pack_ttl_days"], sent_addrs)
     # Postings processed on an earlier day still wait for a door until one is found (verifier #5): extro's door
     # lands in the CRM after the run that asked for it, so the next runs must look again.
-    queued_roles = {x.get("role_slug") for x in ev_rows(led, "OUTREACH_QUEUED")}
+    queued_roles = {x.get("role_slug") for x in live_queued(led, today, ocfg["pack_ttl_days"])}
     retry_from = today - dt.timedelta(days=ocfg["door_retry_days"])
-    pending = [_light_packet(r) for r in roles if r["_slug"] in done_slugs and r["_slug"] not in queued_roles
+    pending = [_light_packet(r, prior_probs.get(r["_slug"])) for r in roles if r["_slug"] in done_slugs and r["_slug"] not in queued_roles
                and r["_slug"] not in {pk["slug"] for pk in packets}
                and (processed_on.get(r["_slug"]) or today) >= retry_from]
     pool = [pk for pk in packets + pending if pk["packet"] == "drafted"]
-    auto, manual, extro_req, draft_req, cooled, used_firms = [], [], [], [], [], set()
+    auto, manual, extro_req, draft_req, cooled, used_firms = [], [], [], [], [], []
     for pk in pool:
-        fk = " ".join(firm_tokens(pk["employer"]))
-        if fk in used_firms:  # one door per firm, even when the firm has two postings today
-            continue
-        used_firms.add(fk)
+        if any(same_firm(pk["employer"], f, aliases) for f in used_firms):
+            continue  # one door per firm, even when the firm has two postings today ("Citi" = "Citigroup Global Markets")
+        used_firms.append(pk["employer"])
         hit = next((why for f, why in recent if same_firm(pk["employer"], f, aliases)), None)
         if hit:  # one door per firm ACROSS runs (verifier #9)
             cooled.append((pk, hit))
@@ -1164,6 +1237,10 @@ def cmd_run(a) -> int:
         probs = local_outreach_checks(m, door, record_src)
         if sent_problem:
             probs.append(sent_problem)
+        if class_standing(today) not in ("freshman", "sophomore"):
+            # policy.SAFE's identity template knows only freshman/sophomore: the true line would be denied and the
+            # door burned. Hold until ANVIL widens it (checker #10 / ultron RG4-P2-3).
+            probs.append(f"transport's identity allowlist doesn't accept '{class_standing(today)}' yet")
         if probs:
             m["held"] = probs
             manual.append(m)
@@ -1190,24 +1267,50 @@ def cmd_run(a) -> int:
           f"{'; LinkedIn-only door(s), sent by hand: ' + ', '.join(pk['linkedin_doors'][:3]) if pk.get('linkedin_doors') else ''}")
 
     pack = pack_live if live else pack_dry
-    keep = []
-    if live and pack.exists():  # carry unsent items forward until the TTL; the transport skips sent ones
-        ttl = today - dt.timedelta(days=cfg["outreach"]["pack_ttl_days"])
-        for it in json.loads(pack.read_text(encoding="utf-8-sig")):
-            if it.get("queued", "") >= ttl.isoformat() and it["id"] not in {m["id"] for m in auto}:
-                keep.append(it)
+    keep, dropped = [], []
+    if live and pack.exists():
+        # Carried items are RE-CHECKED every run, and the pack is rewritten even on quiet days, so the TTL holds
+        # (checker 11-18 new #3) and nobody emailed since from SHU or by hand gets a second first touch (ultron
+        # RG4-P2-2). A stale SHU dump drops every carried item.
+        try:
+            old = json.loads(read(pack) or "[]")
+        except Exception:  # noqa: BLE001
+            old = []
+        ttl = (today - dt.timedelta(days=ocfg["pack_ttl_days"])).isoformat()
+        eligible = {r["_slug"] for r in roles}
+        cmap = {c["_slug"]: c for c in contacts}
+        sent_ids = {x.get("contact") for x in ev_rows(led, "OUTREACH_SENT")}
+        new_ids = {m["id"] for m in auto}
+        out_ids = {o.get("id") for o in outs}
+        for it in old if isinstance(old, list) else []:
+            cid, c = it.get("id"), cmap.get(it.get("id"))
+            if cid in new_ids:
+                continue
+            why = ("sent" if cid in sent_ids else
+                   "past the pack TTL" if str(it.get("queued", "")) < ttl else
+                   sent_problem if sent_problem else
+                   "posting no longer eligible" if it.get("role_slug") not in eligible else
+                   "contact file missing" if not c else
+                   "emailed outside the autopilot" if (it.get("to", "").lower() in sent_addrs or cid in out_ids) else
+                   "contact file now has first_touch/blocked_by/bounce" if any(
+                       str(c.get(k, "")).strip() for k in ("first_touch", "blocked_by", "email_bounced", "email_dead")) else
+                   "contact no longer cold" if not str(c.get("status", "")).lower().startswith("cold") else None)
+            (dropped.append((cid, why)) if why else keep.append(it))
     for m in auto:
         m["queued"] = today.isoformat()
+    if dropped:
+        p(f"[pack] dropped {len(dropped)} carried item(s): " + "; ".join(f"{i} ({w})" for i, w in dropped[:8]))
     verdict = ""
-    if auto or keep:
+    if auto or keep or (live and pack.exists()):
         pack.parent.mkdir(parents=True, exist_ok=True)
         pack.write_text(json.dumps(keep + auto, indent=1, ensure_ascii=False) + NL, encoding="utf-8")
         log([{"ts": now_iso(), "day": today.isoformat(), "ev": "OUTREACH_QUEUED", "contact": m["id"],
               "to": m["to"].lower(), "role_slug": m["role_slug"], "employer": m["employer"]} for m in auto])
-        verdict = transport_check(pack)
-        p(f"\n[transport] st-autosend `run.py check` on {rel(pack)}:")
-        for ln in verdict.splitlines():
-            p("  " + ln)
+        if keep or auto:
+            verdict = transport_check(pack)
+            p(f"\n[transport] st-autosend `run.py check` on {rel(pack)}:")
+            for ln in verdict.splitlines():
+                p("  " + ln)
 
     # 6. apply
     # .eml drafts embed both PDFs (~0.5 MB each): kept outside the auto-pushed repo, like the ledger.
@@ -1219,9 +1322,12 @@ def cmd_run(a) -> int:
     # A form is attempted at most ONCE, ever (verifier #3): an attempt is ledgered before the POST, so a crash or a
     # second run the same day can never post it again. Unconfirmed = Kenneth checks it by hand.
     attempted = {x.get("role_slug") for x in ev_rows(led, ("APPLY_ATTEMPT", "APPLY_SUBMITTED", "APPLY_FAILED"))}
+    confirmed = {x.get("role_slug") for x in ev_rows(led, "APPLY_SUBMITTED")}
     form_left = left("max_form_submits_per_day", "APPLY_ATTEMPT")
     for r in ready_all:
-        pk = by_slug.get(r["_slug"]) or _light_packet(r)
+        if r["_slug"] in confirmed:
+            continue  # submitted and confirmed: never listed again, so it can't invite a manual duplicate
+        pk = by_slug.get(r["_slug"]) or _light_packet(r, prior_probs.get(r["_slug"]))
         if pk["packet"] != "drafted":
             continue
         plat, route = platform(pk["apply_url"])
@@ -1408,18 +1514,23 @@ def reconcile_sends(led: list[dict], today: dt.date) -> list[dict]:
     return out
 
 
-def _light_packet(r: dict) -> dict:
+def _light_packet(r: dict, prior: list[str] | None = None) -> dict:
+    """A packet rebuilt on a later day without the ATS run. `prior` = the problems the full build found on the day
+    it was processed (from its PACKET_PROCESSED row), so the queue's "Check first" line survives (checker #6)."""
     blocks, meta = ab.parse_packet(r["_text"])
     pk = {"slug": r["_slug"], "employer": r.get("employer", ""), "role": r.get("role", ""), "lane": r.get("lane", ""),
           "closes": r.get("closes", ""), "score": r["_score"], "eligible": r.get("eligible", ""),
           "apply_url": r.get("apply_url", ""), "packet": str(r.get("packet", "")).strip(),
-          "reviewed": str(r.get("reviewed", "")).strip(), "cv_variant": r.get("cv_variant", ""),
+          "reviewed": reviewed_ok(str(r.get("reviewed", ""))), "cv_variant": r.get("cv_variant", ""),
           "resume_pdf": str(resume_pdf(r, meta) or ""), "posting_txt": "", "time_to_submit": meta.get("time_to_submit", ""),
           "blocks": blocks, "cover_letter": letter_only(block_text(find_block(blocks, "cover letter", "statement"))),
           "short_answers": find_block(blocks, "short-answer bank"), "missing": [], "problems": [], "ats": {}}
     pk["cover_letter_pdf"] = cover_letter_pdf(r)
     if not pk["reviewed"]:
         pk["problems"].append("packet never had the fresh-context reviewer pass (hunter.md: not queue-eligible)")
+    for x in prior or []:
+        if x not in pk["problems"]:
+            pk["problems"].append(x)
     return pk
 
 
@@ -1528,6 +1639,31 @@ def extro_brief(reqs: list, today: dt.date, drafts: list | None = None, drafts_p
     return NL.join(L) + NL
 
 
+LOCK = STATE_DIR / "run.lock"
+
+
+def with_lock(fn, a) -> int:
+    """One live run at a time (checker #9: a manual live run overlapping the scheduled one could POST a form twice).
+    A lock older than 3 hours is a dead run's and is taken over."""
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        if LOCK.exists() and time.time() - LOCK.stat().st_mtime > 3 * 3600:
+            LOCK.unlink()
+        fd = os.open(str(LOCK), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        print(f"another live run holds {LOCK}; exiting without doing anything")
+        return 3
+    try:
+        os.write(fd, str(os.getpid()).encode())
+        os.close(fd)
+        return fn(a)
+    finally:
+        try:
+            LOCK.unlink()
+        except OSError:
+            pass
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1539,7 +1675,7 @@ def main(argv: list[str]) -> int:
     r.add_argument("--label", help="suffix for the run folder (dry runs side by side)")
     r.add_argument("--force", action="store_true", help="run live again after today's run finished (per-day caps still hold)")
     a = ap.parse_args(argv)
-    return cmd_run(a)
+    return cmd_run(a) if a.dry_run else with_lock(cmd_run, a)
 
 
 if __name__ == "__main__":

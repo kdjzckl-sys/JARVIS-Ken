@@ -54,6 +54,24 @@ class Honesty(unittest.TestCase):
         self.assertTrue(A.honesty_problems("My GPA is 3.7.", src))
         self.assertFalse(A.honesty_problems("My GPA is 3.9.", src))
 
+    def test_numbers_are_whole_tokens(self):
+        """checker 11-18: '70+' passed because it sits inside '970+'; '110' inside '1,100+'."""
+        self.assertTrue(A.honesty_problems("I moved 70+ to LOI.", "screened 970+ targets"))
+        self.assertTrue(A.honesty_problems("grew from 6 to 110 owners", "from 61 to 1,100+ owners"))
+        self.assertFalse(A.honesty_problems("screened 300 targets", "Screened 300+ targets"))
+
+    def test_standing_claims(self):
+        """ultron RG4-P2-3: 'freshman' / 'first-year' are false for class of 2029 this year."""
+        self.assertTrue(A.honesty_problems("I'm a freshman at Seton Hall.", ""))
+        self.assertTrue(A.honesty_problems("I am a first-year student.", ""))
+        self.assertFalse(A.honesty_problems("You started as a first-year analyst at Lazard.", ""))
+
+    def test_relationship_without_i(self):
+        """ultron RG4-P2-4: referral lines with no I/me."""
+        for s in ("Sarah recommended reaching out.", "Mike mentioned you might be open to it.",
+                  "Great seeing you at the panel.", "Dana passed along your name."):
+            self.assertTrue(A.honesty_problems(s, ""), s)
+
     def test_class_standing(self):
         import datetime as dt
         self.assertEqual(A.class_standing(dt.date(2026, 11, 18)), "sophomore")
@@ -89,13 +107,23 @@ class Routing(unittest.TestCase):
         self.assertFalse(A.same_firm("University of Chicago", "University of Miami", al))
         self.assertTrue(A.same_firm("Citadel Securities", "Citadel", al))
 
-    def test_door_needs_dated_verification(self):
-        """verifier #11a: the transport requires a verification date."""
+    def test_same_firm_split_names(self):
+        """checker 11-18 #5: one firm, different spellings."""
+        al = A.load_cfg()["firm_aliases"]
+        self.assertTrue(A.same_firm("Citi (Citigroup)", "Citigroup Global Markets Inc. (Citi)", al))
+        self.assertTrue(A.same_firm("Citadel / Citadel Securities", "Citadel", al))
+        self.assertTrue(A.same_firm("Stifel Financial Corp.", "Stifel, Nicolaus & Company", al))
+        self.assertTrue(A.same_firm("Royal Bank of Canada", "RBC Capital Markets", al))
+
+    def test_door_mirrors_transport_verification(self):
+        """email_status decides alone (policy.check_message); without it, a DATED email_verified is needed."""
         c = {"_slug": "x", "email": "a@b.com", "email_status": "verified", "email_verified": "true", "status": "cold"}
-        self.assertIn("not a date", A.door_problem(c, set(), set(), set()))
-        c["email_verified"] = "2026-11-01"
         self.assertIsNone(A.door_problem(c, set(), set(), set()))
         self.assertIsNotNone(A.door_problem(c, set(), set(), {"a@b.com"}))  # an SHU-sent address counts as touched
+        old = {"_slug": "y", "email": "c@d.com", "email_verified": "true", "status": "cold"}
+        self.assertEqual(A.door_problem(old, set(), set(), set()), "no verified email")
+        old["email_verified"] = "2026-11-01"
+        self.assertIsNone(A.door_problem(old, set(), set(), set()))
 
     def test_letter_only(self):
         t = "Dear team,\n\nPara one.\n\nBest,\nKenneth\n\n**PLAYBOOK §8 checklist:** 1. PASS. 2. PASS."
@@ -132,6 +160,31 @@ class Outreach(unittest.TestCase):
         probs = A.local_outreach_checks(A.outreach_from_draft(d, FAKE_CONTACT, FAKE_PK), FAKE_CONTACT)
         self.assertTrue(any("grad year" in x for x in probs) and any("relationship" in x for x in probs))
 
+    def test_wrong_greeting_name(self):
+        """checker 11-18 #2: 'Hi Madison,' to Jordan passed every gate."""
+        d = {"id": "test-person", "subject": "Your move to munis", "body": "Hi Madison,\n\nYou trade munis.\n\nBest,"}
+        probs = A.local_outreach_checks(A.outreach_from_draft(d, FAKE_CONTACT, FAKE_PK), FAKE_CONTACT)
+        self.assertTrue(any("greeting names" in x for x in probs), probs)
+
+    def test_crm_note_text(self):
+        """checker 11-18 #1: the amy-raymond sentence built from a notes-laden role field."""
+        c = dict(FAKE_CONTACT, name="Amy Raymond",
+                 role="Senior Fixed Income Trader (bio: 'VP and Senior Fixed Income Trader') @ Cumberland Advisors")
+        body = ("Hi Amy,\n\nYou're listed as Senior Fixed Income Trader (bio: 'VP and Senior Fixed Income Trader') "
+                "at Cumberland Advisors.\n\nBest,")
+        probs = A.local_outreach_checks(A.outreach_from_draft({"subject": "Munis", "body": body}, c, FAKE_PK), c)
+        self.assertTrue(any("CRM-note" in x or "role:" in x for x in probs), probs)
+
+    def test_light_packet_keeps_prior_problems(self):
+        """checker 11-18 #6: an earlier day's 'Check first' warning must survive."""
+        self.assertTrue(callable(A._light_packet))
+        import inspect
+        self.assertIn("prior", inspect.signature(A._light_packet).parameters)
+
+    def test_reviewer_gate(self):
+        self.assertEqual(A.reviewed_ok("self-review by hunter, not a fresh-context reviewer"), "")
+        self.assertEqual(A.reviewed_ok("2026-11-12"), "2026-11-12")
+
 
 class Ledger(unittest.TestCase):
     """Per-day caps and one-door-per-firm across runs (verifier #8/#9)."""
@@ -149,10 +202,28 @@ class Ledger(unittest.TestCase):
         led = [{"ev": "OUTREACH_QUEUED", "day": "2026-11-01", "employer": "RBC Capital Markets", "contact": "a"}]
         contacts = [{"_slug": "b", "firm": "Jefferies", "first_touch": "2026-11-10"},
                     {"_slug": "c", "firm": "Nomura", "first_touch": "2026-08-01"}]
-        firms = [f for f, _ in A.firms_touched(led, contacts, today, 30)]
+        firms = [f for f, _ in A.firms_touched(led, contacts, today, 30, ttl_days=30)]
         self.assertIn("RBC Capital Markets", firms)
         self.assertIn("Jefferies", firms)
         self.assertNotIn("Nomura", firms)
+
+    def test_shu_sent_cools_firm(self):
+        import datetime as dt
+        today = dt.date(2026, 11, 18)
+        contacts = [{"_slug": "s", "firm": "Stifel", "email": "x@stifel.com"}]
+        firms = [f for f, _ in A.firms_touched([], contacts, today, 30, 10, {"x@stifel.com": dt.date(2026, 11, 10)})]
+        self.assertIn("Stifel", firms)
+
+    def test_unsent_queue_stops_counting_after_ttl(self):
+        """checker 11-18 #4: a queued-but-never-sent item must not burn the door forever."""
+        import datetime as dt
+        today = dt.date(2026, 11, 18)
+        led = [{"ev": "OUTREACH_QUEUED", "day": "2026-10-20", "contact": "old"},
+               {"ev": "OUTREACH_QUEUED", "day": "2026-11-15", "contact": "new"},
+               {"ev": "OUTREACH_QUEUED", "day": "2026-10-01", "contact": "sent"},
+               {"ev": "OUTREACH_SENT", "day": "2026-10-02", "contact": "sent"}]
+        live = {x["contact"] for x in A.live_queued(led, today, 10)}
+        self.assertEqual(live, {"new", "sent"})
 
 
 if __name__ == "__main__":

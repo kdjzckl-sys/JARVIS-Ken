@@ -15,9 +15,12 @@ if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir | Out
 $Log = Join-Path $LogDir "career-autopilot.log"
 
 Set-Location $RepoRoot
-# 1. SHU Sent Items -> touched list (read-only). If it fails the autopilot holds all outreach (fails closed).
-$dump = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "shu_sent_dump.ps1") 2>&1 | Out-String
-Add-Content -Path $Log -Value ("[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $dump.Trim())
+# 1. SHU Sent Items -> touched list (read-only), with a 3-minute cap so a hung Outlook COM call can't block the
+#    task. On failure or timeout the dump stays dated an earlier day and the autopilot holds ALL outreach.
+$dumpLog = Join-Path $env:TEMP "career-autopilot-shu-dump.log"
+$p = Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $PSScriptRoot "shu_sent_dump.ps1")) -PassThru -WindowStyle Hidden -RedirectStandardOutput $dumpLog
+if (-not $p.WaitForExit(180000)) { try { $p.Kill() } catch {}; $dumpMsg = "shu-sent: TIMED OUT after 180 s, outreach held" } else { $dumpMsg = ("shu-sent rc={0}: {1}" -f $p.ExitCode, ((Get-Content $dumpLog -ErrorAction SilentlyContinue) -join " ")) }
+Add-Content -Path $Log -Value ("[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $dumpMsg)
 # 2. Live only: refresh the S&T supply file for today. The transport denies every item when supply.json is
 #    dated another day (verifier #6). send_day.py is offline and sends nothing.
 if (-not $DryRun) {

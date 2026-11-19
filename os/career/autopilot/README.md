@@ -16,7 +16,7 @@ blueprint, an ATS resume, cold outreach to hiring managers and STAR practice. Ke
 | 2 pull | role files with `status: open`, a first-party `source_urls`, the track + seat gates, score >= 70, not applied, not past close (`queue_query.why_excluded`, the board's one scope rule); closing soonest first, 10 a day | `areas/career/roles/` |
 | 3 packet | the routed resume PDF (`cv_variant`, set by `cv_route.py`), the ATS hard gate (`bin/resume/ats_check.py`) against the posting text when it is on disk, the reviewed cover letter from the packet (checklist notes stripped), posting terms on his record but not on the page (a tailoring hint; nothing is added). No packet -> a hunter packet-mode brief | `Downloads/resume-2026-08/`, `areas/career/postings/` |
 | 4 door | a verified-email, never-touched, unblocked contact at the firm (aliases for corporate families, one door per firm, no MD at a large firm, nobody already in any outbox pack). None -> an extro door brief; LinkedIn-only doors are listed for Kenneth to send by hand | `areas/network/contacts/` |
-| 5 outreach | Oct-20 shape: `Hi <First>,` / the SAFE identity line / one plain fact about them + the posting / a call ask / `Best,` (the mailbox signature adds his name). Written to the transport's pack; the transport re-checks every rule at send time | `areas/network/outbox/career-autopilot/drafts.json` |
+| 5 outreach | extro writes each first touch from the contact file's fact sections (Oct-20 shape: `Hi <First>,` / the computed identity line / one paragraph about them / a M-W-F call ask / `Best,`) into `extro-drafts.json`. The autopilot gates it (honesty, greeting name, no CRM-note text, firm cooldown, SHU Sent) and queues it; the transport re-checks every rule at send time. Carried items are re-checked every run. Not named `drafts.json`: send_day.py reads those as follow-ups | `areas/network/outbox/career-autopilot/autopilot-queue.json` |
 | 6 apply | auto-submit only where no account and no CAPTCHA stand in the way; everything else goes to the one-click queue with the packet inline | `queue/APPLY-QUEUE.md`; `.eml` drafts in `%LOCALAPPDATA%\jarvis\career-autopilot\eml\` (they embed both PDFs, so they stay out of the auto-pushed repo) |
 | 7 star | 3 real reported behavioral questions per role from `interview-lab/bank.json`, matched to the posting's competencies, plus "Why <firm> specifically?"; the answer key quotes his own resume bullets verbatim and the workbook's "strong answer hits" | belfort's deck, track `st-interview`, under deckStore's lock protocol |
 
@@ -34,7 +34,7 @@ checks its own ledger and Gmail Sent again at the click.
 py -3 -I os/career/autopilot/autopilot.py run --dry-run                 # everything except sends/submits/dispatch
 py -3 -I os/career/autopilot/autopilot.py run --dry-run --max-postings 24 --label fullboard
 py -3 -I os/career/autopilot/autopilot.py run --dry-run --only <role-slug>
-py -3 -I os/career/autopilot/test_autopilot.py                          # 11 tests, incl. the transport's own content rules
+py -3 -I os/career/autopilot/test_autopilot.py                          # the honesty, firm, gate and ledger tests
 powershell -NoProfile -ExecutionPolicy Bypass -File os\career\autopilot\run-autopilot.ps1 -DryRun
 ```
 
@@ -49,12 +49,14 @@ row, deck card, CRM edit, send, submit or spawn.
 
 1. **The autopilot task:** `powershell -NoProfile -ExecutionPolicy Bypass -File os\career\autopilot\install-autopilot-cron.ps1`
    registers `OUTCRY-Career-Autopilot`, daily 10:40 ET. It sends nothing by itself.
-2. **The sends** are the transport's own go-live (`os/forge/st-autosend/README.md`, "Going live"):
-   Ultron re-pins (today `run.py status` says NOT LIVE, `bin/loops/agent-loop.ps1` changed since the
-   manifest), Kenneth adds the one allow-rule, and the transport's task runs
-   `C:\Users\lionelke\browser-use-agent\.venv\Scripts\python.exe os/forge/st-autosend/run.py send-next --live --queue areas/network/outbox/career-autopilot/drafts.json`
-   weekdays every 10 minutes 09:00-16:00 ET with the arm variable that README names. The pacing and
-   the 10/day cap live in the transport's ledger and are shared with every other S&T send.
+2. **The sends** are the transport's own go-live. The current list is in Ultron's
+   `os/forge/audits/2026-11-18-st-autosend-regate4.md` (SHIP-WITH-FIXES, no pin): an ANVIL batch in the
+   transport, guard wiring for spawn.py, Kenneth's settings denies, a delta re-pin, one supervised run, then
+   the task. The task's action must name the queue explicitly and use `-I`:
+   `cmd.exe /d /c set "ST_AUTOSEND_ALLOW=1" && "C:\Users\lionelke\browser-use-agent\.venv\Scripts\python.exe" -I os\forge\st-autosend\run.py send-next --live --queue areas/network/outbox/career-autopilot/autopilot-queue.json`
+   Without `--queue` it defaults to send_day's `send-day/<date>.json`, which run-autopilot.ps1 regenerates
+   daily, so the same people would get mail from two mailboxes. Without `-I`, run.py refuses `--live`. No
+   permission allow-rule is needed (the task runs python, not Claude). Weekdays every 10 min 09:00-16:00 ET.
 
 ## What it cannot automate, and why
 
