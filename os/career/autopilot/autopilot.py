@@ -576,40 +576,44 @@ def pick_door(pk: dict, contacts: list[dict], aliases: dict, claimed_ids, claime
 
 # ------------------------------------------------------------------ the outreach (Oct-20 shape, transport-compatible)
 
-IDENTITY = "I'm a sophomore at Seton Hall studying Mathematical Finance."
-POSTING_LINE = [
-    "{firm} has its {role} open right now.",
-    "{firm} is hiring for its {role} this cycle.",
-    "{firm} posted its {role}, which is how your name came up.",
-]
-ASKS = [
-    "Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.",
-    "Which Monday, Wednesday or Friday might work for a short call? I can work around your schedule.",
-    "Would you be open to a short call on a Monday, Wednesday or Friday? I can work around your schedule.",
-]
-SUBJECTS = ["Your seat at {firm}", "A question about {firm}", "Your path to {firm}"]
+# The template composer is gone (verifier #1 and #7): it pasted CRM notes in as job titles, claimed "<firm>'s site
+# lists you" off any URL containing a firm word, and its fixed lines failed the transport's anti-template checks.
+# extro now writes each first touch from the contact file's own fact sections (os/forge/st-autosend/policy.py
+# personal_anchors: two recipient-specific anchors or a verbatim 5-word fact phrase). The autopilot only gates
+# what extro wrote and queues it; the transport re-checks everything at send time.
+
+def identity_line(today: dt.date) -> str:
+    return f"I'm a {class_standing(today)} at Seton Hall studying Mathematical Finance."
 
 
-def compose_outreach(pk: dict, c: dict) -> dict:
-    first = (c.get("name") or "").split()[0]
-    title = (c.get("role") or "").split(" @ ")[0].strip().strip("\"'")
-    firm = short_employer(pk["employer"])
-    role = short_role(pk["role"])
-    src = (c.get("source_urls__list") or [""])[0] + " " + str(c.get("email_source", ""))
-    on_firm_site = any(t in src.lower() for t in firm_tokens(firm) if len(t) >= 4)
-    fact = (f"{firm}'s site lists you as {title}." if on_firm_site and title else
-            f"You're listed as {title} at {firm}." if title else f"You're at {firm}.")
-    personal = fact + " " + stable_pick(POSTING_LINE, c["_slug"]).format(firm=firm, role=role)
-    body = NL.join([f"Hi {first},", "", IDENTITY, "", personal, "", stable_pick(ASKS, c["_slug"] + "ask"), "", "Best,"])
-    subj = stable_pick(SUBJECTS, c["_slug"] + "subj").format(firm=firm)
-    return {"id": c["_slug"], "to": c["email"].strip(), "subject": subj, "body": body, "kind": "first",
-            "lane": c.get("network", ""), "email_status": "verified", "tier": c.get("tier", ""),
-            "campaign": "career-autopilot", "role_slug": pk["slug"], "role": pk["role"], "employer": pk["employer"]}
+def load_drafts(path: Path) -> dict[str, dict]:
+    """extro's written first touches, keyed by contact slug. Malformed items are skipped, never repaired."""
+    try:
+        items = json.loads(read(path) or "[]")
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    for d in items if isinstance(items, list) else []:
+        if isinstance(d, dict) and d.get("id") and d.get("subject") and d.get("body"):
+            out[str(d["id"])] = d
+    return out
 
 
-def local_outreach_checks(m: dict, c: dict) -> list[str]:
+def outreach_from_draft(d: dict, c: dict, pk: dict) -> dict:
+    return {"id": c["_slug"], "to": c["email"].strip(), "subject": str(d["subject"]).strip(),
+            "body": str(d["body"]).strip(), "kind": "first", "lane": c.get("network", ""),
+            "email_status": "verified", "tier": c.get("tier", ""), "campaign": "career-autopilot",
+            "role_slug": pk["slug"], "role": pk["role"], "employer": pk["employer"], "written_by": "extro",
+            "written": d.get("written", "")}
+
+
+def local_outreach_checks(m: dict, c: dict, record_src: str = "") -> list[str]:
     """The cheap subset of the transport's rules, so the report says why before the transport does."""
-    probs = honesty_problems(m["body"], c.get("_text", ""), c)
+    probs = honesty_problems(m["body"], c.get("_text", "") + NL + record_src, c)
+    if not m["body"].lstrip().lower().startswith(("hi ", "hello ", "dear ")):
+        probs.append("body does not open with a greeting")
+    if "@" in m["subject"] or re.search(r"https?://", m["body"]):
+        probs.append("subject has an address or the body has a link")
     words = len(re.findall(r"[A-Za-z0-9'$%.-]+", NL.join(m["body"].split(NL)[1:-1])))
     if words > 100:
         probs.append(f"body is {words} words (max 100)")
@@ -968,6 +972,71 @@ def plan_md(today: dt.date, start: dt.date, roles: list[dict], ledger: list[dict
     return NL.join(L) + NL
 
 
+# ------------------------------------------------------------------ ledger-backed state (caps per DAY, not per run)
+
+def now_iso() -> str:
+    return dt.datetime.now().isoformat(timespec="seconds")
+
+
+def ev_rows(led: list[dict], ev: str | tuple, day: dt.date | None = None) -> list[dict]:
+    evs = (ev,) if isinstance(ev, str) else ev
+    return [x for x in led if x.get("ev") in evs and (day is None or x.get("day") == day.isoformat())]
+
+
+def _date(s) -> dt.date | None:
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", str(s or "").strip())
+    try:
+        return dt.date.fromisoformat(m.group(1)) if m else None
+    except ValueError:
+        return None
+
+
+def firms_touched(led: list[dict], contacts: list[dict], today: dt.date, days: int) -> list[tuple[str, str]]:
+    """(firm, why) for every firm someone was first-emailed at in the last `days` days: by this autopilot (ledger)
+    or by hand (a contact's first_touch / last_touch). One door per firm across runs (verifier #9)."""
+    since = today - dt.timedelta(days=days)
+    out = []
+    for x in ev_rows(led, "OUTREACH_QUEUED"):
+        d = _date(x.get("day"))
+        if d and d >= since and x.get("employer"):
+            out.append((x["employer"], f"autopilot emailed {x.get('contact')} there on {d}"))
+    for c in contacts:
+        d = max([v for v in (_date(c.get("first_touch")), _date(c.get("last_touch"))) if v], default=None)
+        firm = c.get("firm") or (c.get("role", "").split(" @ ")[-1] if " @ " in c.get("role", "") else "")
+        if d and d >= since and firm:
+            out.append((firm, f"{c['_slug']} touched {d}"))
+    return out
+
+
+SHU_SENT = STATE_DIR / "shu-sent.json"
+LEGACY_SENT = REPO / "areas" / "network" / "learning" / "outlook-sent.json"
+
+
+def shu_sent(today: dt.date, max_age_days: int) -> tuple[set[str], str]:
+    """Every address in SHU Sent Items (written by shu_sent_dump.ps1, which run-autopilot.ps1 runs first).
+    Returns (addresses, problem). A missing or stale dump is a problem: the CRM alone missed five people
+    Kenneth emailed from SHU on 11-10 (verifier #10), so outreach fails closed without it."""
+    addrs: set[str] = set()
+    for p in (SHU_SENT, LEGACY_SENT):
+        try:
+            d = json.loads(read(p) or "{}")
+        except Exception:  # noqa: BLE001
+            continue
+        for x in d.get("addresses", []) + [r for m in d.get("messages", []) for r in (m.get("to") or [])]:
+            if isinstance(x, str) and "@" in x:
+                addrs.add(x.strip().lower())
+    try:
+        dump = json.loads(read(SHU_SENT) or "{}")
+        exported = _date(dump.get("exported"))
+    except Exception:  # noqa: BLE001
+        exported = None
+    if not exported:
+        return addrs, f"SHU Sent Items have not been read ({rel(SHU_SENT)} missing): run shu_sent_dump.ps1"
+    if (today - exported).days > max_age_days:
+        return addrs, f"SHU Sent Items last read {exported} (older than {max_age_days} days): run shu_sent_dump.ps1"
+    return addrs, ""
+
+
 # ------------------------------------------------------------------ the run
 
 def dispatch(agent: str, brief: Path, cfg: dict) -> str:
@@ -996,22 +1065,43 @@ def cmd_run(a) -> int:
         print(line)
 
     p(f"career-autopilot {'LIVE' if live else 'DRY RUN'} {today} (ET)  out: {rel(outdir)}")
+    led = ledger_rows()
+    if live and ev_rows(led, "RUN_DONE", today) and not a.force:
+        p(f"A live run already finished today ({today}); nothing to do. --force runs again (caps still hold per day).")
+        return 0
+    caps = cfg["caps"]
+
+    def left(cap_key: str, ev) -> int:
+        return max(0, caps[cap_key] - len(ev_rows(led, ev, today)))
+
+    def log(rows: list[dict]) -> None:  # side effects are ledgered the moment they happen (crash-safe re-runs)
+        if live and rows:
+            ledger_append(rows)
+            led.extend(rows)
+
+    if live:
+        log([{"ts": now_iso(), "day": today.isoformat(), "ev": "RUN_START"}])
     content = load_content()
     record_src = record_source(content)
-    led = ledger_rows()
-    done_slugs = {x.get("role_slug") for x in led if x.get("ev") in ("PACKET_PROCESSED",)}
+    done_slugs = {x.get("role_slug") for x in ev_rows(led, "PACKET_PROCESSED")}
+    processed_on = {x.get("role_slug"): _date(x.get("day")) for x in ev_rows(led, "PACKET_PROCESSED")}
     touched = {x.get("contact") for x in led if x.get("ev", "").startswith("OUTREACH")} | \
               {x.get("to", "").lower() for x in led if x.get("ev", "").startswith("OUTREACH")}
     outs = outcome_rows()
     touched |= {o.get("id") for o in outs}
+    sent_addrs, sent_problem = shu_sent(today, cfg["outreach"]["shu_sent_max_age_days"])
+    touched |= sent_addrs
+    p(f"[guard] SHU Sent Items: {len(sent_addrs)} addresses on file"
+      f"{'; OUTREACH HELD: ' + sent_problem if sent_problem else ''}")
 
     # 2. pull
     roles, counts = pull(cfg, today, a.only)
     p(f"\n[pull] {counts['roles']} role files -> {counts['eligible']} verified + in scope + unapplied "
       f"(excluded: {', '.join(f'{k} {v}' for k, v in counts.items() if k not in ('roles', 'eligible'))})")
-    fresh = [r for r in roles if r["_slug"] not in done_slugs][: cfg["caps"]["max_postings_per_day"]]
-    p(f"[pull] processing {len(fresh)} today (cap {cfg['caps']['max_postings_per_day']}, closing soonest first; "
-      f"{len([r for r in roles if r['_slug'] in done_slugs])} already processed on earlier days)")
+    post_left = left("max_postings_per_day", "PACKET_PROCESSED")
+    fresh = [r for r in roles if r["_slug"] not in done_slugs][:post_left]
+    p(f"[pull] processing {len(fresh)} today ({post_left} of {caps['max_postings_per_day']} left for {today}, "
+      f"closing soonest first; {len([r for r in roles if r['_slug'] in done_slugs])} already processed on earlier days)")
 
     # 3. packets
     packets, hunter_req = [], []
@@ -1020,6 +1110,8 @@ def cmd_run(a) -> int:
         packets.append(pk)
         if pk["packet"] != "drafted":
             hunter_req.append(pk)
+    log([{"ts": now_iso(), "day": today.isoformat(), "ev": "PACKET_PROCESSED", "role_slug": pk["slug"]}
+         for pk in packets if pk["packet"] == "drafted"])
     p(f"\n[packet] {len(packets)} assembled: "
       f"{sum(1 for x in packets if not x['problems'])} clean, {len(hunter_req)} need hunter, "
       f"{sum(1 for x in packets if x['problems'] and x['packet'] == 'drafted')} drafted with a problem")
@@ -1039,33 +1131,59 @@ def cmd_run(a) -> int:
     pack_dry = REPO / cfg["outreach"]["dryrun_pack"]
     claimed_ids, claimed_emails = outbox_claims({pack_live.parent, pack_dry.parent})
     aliases = cfg["firm_aliases"]
-    auto, manual, extro_req, used_firms = [], [], [], set()
-    for pk in packets:
-        if pk["packet"] != "drafted":
-            continue
-        fk = " ".join(firm_tokens(pk["employer"])[:2])
+    ocfg = cfg["outreach"]
+    drafts = load_drafts(REPO / ocfg["extro_drafts"])
+    recent = firms_touched(led, contacts, today, ocfg["firm_cooldown_days"])
+    # Postings processed on an earlier day still wait for a door until one is found (verifier #5): extro's door
+    # lands in the CRM after the run that asked for it, so the next runs must look again.
+    queued_roles = {x.get("role_slug") for x in ev_rows(led, "OUTREACH_QUEUED")}
+    retry_from = today - dt.timedelta(days=ocfg["door_retry_days"])
+    pending = [_light_packet(r) for r in roles if r["_slug"] in done_slugs and r["_slug"] not in queued_roles
+               and r["_slug"] not in {pk["slug"] for pk in packets}
+               and (processed_on.get(r["_slug"]) or today) >= retry_from]
+    pool = [pk for pk in packets + pending if pk["packet"] == "drafted"]
+    auto, manual, extro_req, draft_req, cooled, used_firms = [], [], [], [], [], set()
+    for pk in pool:
+        fk = " ".join(firm_tokens(pk["employer"]))
         if fk in used_firms:  # one door per firm, even when the firm has two postings today
             continue
         used_firms.add(fk)
+        hit = next((why for f, why in recent if same_firm(pk["employer"], f, aliases)), None)
+        if hit:  # one door per firm ACROSS runs (verifier #9)
+            cooled.append((pk, hit))
+            continue
         door, seen = pick_door(pk, contacts, aliases, claimed_ids, claimed_emails, touched)
         if not door:
             extro_req.append((pk, seen))
             continue
-        m = compose_outreach(pk, door)
-        probs = local_outreach_checks(m, door)
+        d = drafts.get(door["_slug"])
+        if not d or str(d.get("role_slug") or pk["slug"]) != pk["slug"]:
+            draft_req.append((pk, door))  # extro writes it from the contact file; picked up next run
+            continue
+        m = outreach_from_draft(d, door, pk)
+        probs = local_outreach_checks(m, door, record_src)
+        if sent_problem:
+            probs.append(sent_problem)
         if probs:
             m["held"] = probs
             manual.append(m)
-        elif m["lane"] in cfg["outreach"]["auto_lanes"]:
+        elif m["lane"] in ocfg["auto_lanes"]:
             auto.append(m)
         else:
             m["held"] = [f"lane {m['lane']!r}: the 10-26 auto-send decision covers S&T only"]
             manual.append(m)
-    auto = auto[: cfg["caps"]["max_outreach_per_day"]]
-    p(f"\n[door+outreach] {len(auto)} for the transport, {len(manual)} manual, {len(extro_req)} firm(s) with no "
-      f"verified untouched door (extro request)")
+    out_left = left("max_outreach_per_day", "OUTREACH_QUEUED")
+    auto = auto[:out_left]
+    p(f"\n[door+outreach] {len(pool)} postings looking for a door ({len(pending)} carried from earlier days): "
+      f"{len(auto)} for the transport ({out_left} left today), {len(manual)} held, {len(draft_req)} door(s) waiting "
+      f"for extro's draft, {len(extro_req)} firm(s) with no verified untouched door, {len(cooled)} firm(s) in the "
+      f"{ocfg['firm_cooldown_days']}-day cooldown")
     for m in auto + manual:
         p(f"  - {m['id']} <{m['to']}> re {m['role_slug']}{'  HELD: ' + '; '.join(m['held']) if m.get('held') else ''}")
+    for pk, c in draft_req:
+        p(f"  - door {c['_slug']} at {short_employer(pk['employer'])} for {pk['slug']}: extro writes the first touch")
+    for pk, why in cooled:
+        p(f"  - {short_employer(pk['employer'])} ({pk['slug']}) skipped: {why}")
     for pk, seen in extro_req:
         p(f"  - no email door at {short_employer(pk['employer'])} for {pk['slug']}"
           f"{' (CRM: ' + '; '.join(seen[:4]) + ')' if seen else ' (0 contacts at this firm in the CRM)'}"
@@ -1084,6 +1202,8 @@ def cmd_run(a) -> int:
     if auto or keep:
         pack.parent.mkdir(parents=True, exist_ok=True)
         pack.write_text(json.dumps(keep + auto, indent=1, ensure_ascii=False) + NL, encoding="utf-8")
+        log([{"ts": now_iso(), "day": today.isoformat(), "ev": "OUTREACH_QUEUED", "contact": m["id"],
+              "to": m["to"].lower(), "role_slug": m["role_slug"], "employer": m["employer"]} for m in auto])
         verdict = transport_check(pack)
         p(f"\n[transport] st-autosend `run.py check` on {rel(pack)}:")
         for ln in verdict.splitlines():
@@ -1096,6 +1216,10 @@ def cmd_run(a) -> int:
     ua = cfg["apply"]["user_agent"]
     ready_all = [r for r in roles]  # the queue is rebuilt from everything ready, not only today's batch
     by_slug = {pk["slug"]: pk for pk in packets}
+    # A form is attempted at most ONCE, ever (verifier #3): an attempt is ledgered before the POST, so a crash or a
+    # second run the same day can never post it again. Unconfirmed = Kenneth checks it by hand.
+    attempted = {x.get("role_slug") for x in ev_rows(led, ("APPLY_ATTEMPT", "APPLY_SUBMITTED", "APPLY_FAILED"))}
+    form_left = left("max_form_submits_per_day", "APPLY_ATTEMPT")
     for r in ready_all:
         pk = by_slug.get(r["_slug"]) or _light_packet(r)
         if pk["packet"] != "drafted":
@@ -1103,25 +1227,42 @@ def cmd_run(a) -> int:
         plat, route = platform(pk["apply_url"])
         item = {"pk": pk, "platform": plat, "route": route, "auto": None}
         blocking = [x for x in pk["problems"] if not x.startswith("no packet")]
+        src = record_src + NL + role_text_without_packet(r["_text"])
         if plat == "email":
             item["email"] = email_application(pk, r, eml_dir)
-            src = record_src + NL + role_text_without_packet(r["_text"])
             blocking += [f"email body: {x}" for x in honesty_problems(item["email"]["body"], src)]
-            if cfg["apply"]["email_transport"] and not blocking:
-                item["auto"] = "would send" if not live else "sent"
-            else:
-                item["why_manual"] = "email application ready as .eml; " + cfg["apply"]["email_transport_note"]
+            # No audited sender carries attachments, so nothing is ever marked sent here (verifier #11c).
+            item["why_manual"] = "email application ready as .eml; " + cfg["apply"]["email_transport_note"]
+        elif plat == "google-form" and r["_slug"] in attempted:
+            item["why_manual"] = "Google Form already attempted once (ledger): check its confirmation by hand; never re-posted"
         elif plat == "google-form":
             plan = plan_form(pk, probe_google_form(pk["apply_url"], ua))
             item["form"] = plan
-            if plan.get("submittable") and not blocking and cfg["apply"]["google_forms_live"]:
+            ans_probs = [f"form answer: {x}" for v in (plan.get("payload") or {}).values()
+                         for x in honesty_problems(str(v), src)]
+            if plan.get("submittable") and not blocking and not ans_probs and cfg["apply"]["google_forms_live"] \
+                    and form_left > 0:
                 if live:
-                    item["auto"] = submit_form(plan, ua)
-                    submitted.append(item)
+                    log([{"ts": now_iso(), "day": today.isoformat(), "ev": "APPLY_ATTEMPT", "role_slug": pk["slug"]}])
+                    form_left -= 1
+                    try:
+                        res = submit_form(plan, ua)
+                    except Exception as exc:  # noqa: BLE001  an HTTP error must not crash the run mid-batch
+                        res = f"error {type(exc).__name__}: {str(exc)[:120]}"
+                    ok = res == "submitted"
+                    log([{"ts": now_iso(), "day": today.isoformat(), "ev": "APPLY_SUBMITTED" if ok else "APPLY_FAILED",
+                          "role_slug": pk["slug"], "result": res}])
+                    if ok:
+                        item["auto"] = "submitted"
+                        submitted.append(item)
+                    else:
+                        item["why_manual"] = f"Google Form POST did not confirm ({res}): check by hand, not retried"
                 else:
                     item["auto"] = "would submit"
+                    form_left -= 1
             else:
-                item["why_manual"] = f"Google Form: {plan.get('why')}"
+                why = plan.get("why") or ("daily form cap reached" if form_left <= 0 else "")
+                item["why_manual"] = f"Google Form: {why}" + (f" ({'; '.join(ans_probs[:3])})" if ans_probs else "")
                 if plan.get("unmapped"):
                     item["why_manual"] += f" ({'; '.join(plan['unmapped'][:6])})"
         else:
@@ -1168,20 +1309,36 @@ def cmd_run(a) -> int:
     # dispatch briefs (hunter packets, extro doors)
     hb = outdir / "hunter-packet-request.md"
     eb = outdir / "extro-door-request.md"
-    hreq = hunter_req[: cfg["caps"]["max_hunter_packets_per_day"]]
-    ereq = extro_req[: cfg["caps"]["max_extro_doors_per_day"]]
+    # Per-DAY caps and a re-ask cooldown, both from the ledger (verifier #5 and #8): a firm not asked for today
+    # stays pending and is asked on a later day, never dropped.
+    asked_recent = {(x.get("kind"), x.get("key")) for x in ev_rows(led, "EXTRO_REQUESTED")
+                    if (_date(x.get("day")) or today) >= today - dt.timedelta(days=ocfg["rerequest_days"])}
+    hunter_asked = {x.get("role_slug") for x in ev_rows(led, "HUNTER_REQUESTED")
+                    if (_date(x.get("day")) or today) >= today - dt.timedelta(days=ocfg["rerequest_days"])}
+    hreq = [pk for pk in hunter_req if pk["slug"] not in hunter_asked][: left("max_hunter_packets_per_day", "HUNTER_REQUESTED")]
+    ereq = [(pk, s) for pk, s in extro_req if ("door", " ".join(firm_tokens(pk["employer"]))) not in asked_recent]
+    ereq = ereq[: max(0, caps["max_extro_doors_per_day"] - len([x for x in ev_rows(led, "EXTRO_REQUESTED", today)
+                                                                 if x.get("kind") == "door"]))]
+    dreq = [(pk, c) for pk, c in draft_req if ("draft", c["_slug"]) not in asked_recent]
+    dreq = dreq[: max(0, caps["max_extro_drafts_per_day"] - len([x for x in ev_rows(led, "EXTRO_REQUESTED", today)
+                                                                  if x.get("kind") == "draft"]))]
     if hreq:
         hb.write_text(hunter_brief(hreq, today), encoding="utf-8")
-    if ereq:
-        eb.write_text(extro_brief(ereq, today), encoding="utf-8")
+    if ereq or dreq:
+        eb.write_text(extro_brief(ereq, today, dreq, REPO / ocfg["extro_drafts"]), encoding="utf-8")
     disp = []
     if live:
         if hreq:
+            log([{"ts": now_iso(), "day": today.isoformat(), "ev": "HUNTER_REQUESTED", "role_slug": pk["slug"]} for pk in hreq])
             disp.append(dispatch("hunter", hb, cfg))
-        if ereq:
+        if ereq or dreq:
+            log([{"ts": now_iso(), "day": today.isoformat(), "ev": "EXTRO_REQUESTED", "kind": "door",
+                  "key": " ".join(firm_tokens(pk["employer"])), "role_slug": pk["slug"]} for pk, _ in ereq]
+                + [{"ts": now_iso(), "day": today.isoformat(), "ev": "EXTRO_REQUESTED", "kind": "draft",
+                    "key": c["_slug"], "role_slug": pk["slug"]} for pk, c in dreq])
             disp.append(dispatch("extro", eb, cfg))
-    p(f"\n[dispatch] hunter packet mode: {len(hreq)} role(s); extro doors: {len(ereq)} firm(s)"
-      f"{'' if live else ' (dry run: briefs written, nothing spawned)'}")
+    p(f"\n[dispatch] hunter packet mode: {len(hreq)} role(s); extro: {len(ereq)} door(s) to find, {len(dreq)} first "
+      f"touch(es) to write{'' if live else ' (dry run: briefs written, nothing spawned)'}")
     for d in disp:
         p("  " + d)
 
@@ -1190,7 +1347,7 @@ def cmd_run(a) -> int:
     start = dt.date.fromisoformat(st.get("plan_start", today.isoformat()))
     log_line = (f"- {today}: {len(fresh)} postings processed, {len(auto)} outreach to the transport, "
                 f"{len(manual)} manual, {len(autos)} applications auto, {len(queue_rows) - len(autos)} queued for "
-                f"Kenneth, {len(new_cards)} STAR cards, {len(hreq)} hunter + {len(ereq)} extro requests"
+                f"Kenneth, {len(new_cards)} STAR cards, {len(hreq)} hunter + {len(ereq) + len(dreq)} extro requests"
                 f"{'' if live else ' (dry run)'}")
     plan_path = HERE / "PLAN-30.md"
     old_log = [ln for ln in read(plan_path).split("## Log", 1)[-1].splitlines() if ln.startswith("- ")] \
@@ -1221,17 +1378,12 @@ def cmd_run(a) -> int:
         if x.get("form"):
             p(f"POST {x['form']['action']}  fields: {sorted(x['form']['payload'])}")
     if live:
-        rows = [{"ts": dt.datetime.now().isoformat(timespec="seconds"), "day": today.isoformat(),
-                 "ev": "PACKET_PROCESSED", "role_slug": pk["slug"]} for pk in packets if pk["packet"] == "drafted"]
-        rows += [{"ts": dt.datetime.now().isoformat(timespec="seconds"), "day": today.isoformat(),
-                  "ev": "OUTREACH_QUEUED", "contact": m["id"], "to": m["to"].lower(), "role_slug": m["role_slug"]}
-                 for m in auto]
-        rows += [{"ts": dt.datetime.now().isoformat(timespec="seconds"), "day": today.isoformat(),
-                  "ev": "APPLY_SUBMITTED", "role_slug": x["pk"]["slug"], "result": x["auto"]} for x in submitted]
-        rows += [{"ts": dt.datetime.now().isoformat(timespec="seconds"), "day": today.isoformat(),
-                  "ev": "STAR_ADDED", "id": c["id"], "role_slug": c["role"]} for c in new_cards[:added]]
+        # PACKET_PROCESSED, OUTREACH_QUEUED, APPLY_* and *_REQUESTED rows were written as they happened.
+        rows = [{"ts": now_iso(), "day": today.isoformat(), "ev": "STAR_ADDED", "id": c["id"], "role_slug": c["role"]}
+                for c in new_cards[:added]]
         rows += reconcile_sends(led, today)
-        ledger_append(rows)
+        rows.append({"ts": now_iso(), "day": today.isoformat(), "ev": "RUN_DONE"})
+        log(rows)
         if "plan_start" not in st:
             STATE_DIR.mkdir(parents=True, exist_ok=True)
             STATE.write_text(json.dumps({"plan_start": today.isoformat()}), encoding="utf-8")
@@ -1332,17 +1484,47 @@ def hunter_brief(reqs: list[dict], today: dt.date) -> str:
     return NL.join(L) + NL
 
 
-def extro_brief(reqs: list, today: dt.date) -> str:
-    L = [f"# career-autopilot -> extro, {today}: [CRM mode] one verified door per firm", "",
-         "For each firm below, find the campus/early-careers recruiter or the hiring manager for the named posting "
-         "(analyst-to-VP on the desk if no recruiter is printed). Five-field sourced gate (name, firm, seat verbatim, "
-         "why-them, retrieved first-party URL), email only if printed first-party (email_status: verified, never a "
-         "pattern guess), network s-and-t only for markets roles, crm: st, status cold, one door per firm (blocked_by "
-         "for any second name). Write the contact file only; do not draft or send: the autopilot drafts the Oct-20 "
-         "shape on its next run and the transport sends it. Public pages only, never logged-in LinkedIn.", ""]
-    for pk, seen in reqs:
-        L.append(f"- {pk['employer']}: {pk['role']} (areas/career/roles/{pk['slug']}.md, apply {pk['apply_url']})"
-                 + (f". CRM already has: {'; '.join(seen[:5])}" if seen else ". CRM has nobody at this firm."))
+def extro_brief(reqs: list, today: dt.date, drafts: list | None = None, drafts_path: Path | None = None) -> str:
+    L = [f"# career-autopilot -> extro, {today}", ""]
+    if reqs:
+        L += ["## A. [CRM mode] one verified door per firm", "",
+              "For each firm below, find the campus/early-careers recruiter or the hiring manager for the named posting "
+              "(analyst-to-VP on the desk if no recruiter is printed). Five-field sourced gate (name, firm, seat verbatim, "
+              "why-them, retrieved first-party URL), email only if printed first-party (email_status: verified AND "
+              "email_verified: <YYYY-MM-DD>, never a pattern guess), network s-and-t only for markets roles, crm: st, "
+              "status cold, one door per firm (blocked_by for any second name). Write the contact file with real fact "
+              "sections (## Gate, ## Why them, ## Career): the first touch is written from them. Public pages only, never "
+              "logged-in LinkedIn.", ""]
+        for pk, seen in reqs:
+            L.append(f"- {pk['employer']}: {pk['role']} (areas/career/roles/{pk['slug']}.md, apply {pk['apply_url']})"
+                     + (f". CRM already has: {'; '.join(seen[:5])}" if seen else ". CRM has nobody at this firm."))
+        L.append("")
+    if drafts:
+        L += ["## B. Write the first touch for each verified door below", "",
+              f"Append one item per person to `{rel(drafts_path) if drafts_path else 'extro-drafts.json'}` (a JSON list; "
+              "create it if missing, never rewrite other items): "
+              '{"id": "<contact slug>", "role_slug": "<role slug>", "subject": "...", "body": "...", "written": "'
+              f'{today}"}}. The autopilot gates it on its next run and the st-autosend transport sends it, so it must '
+              "pass the transport's rules as written:",
+              "",
+              f"- Body, in this order, blank line between: `Hi <first name>,` / `{identity_line(today)}` (exactly; no "
+              "other claim about Kenneth anywhere) / ONE paragraph about this person / the ask / `Best,`. No signature, "
+              "no link, no 'Kenneth', 100 words max.",
+              "- The personal paragraph comes ONLY from that person's contact file fact sections (Gate, Why them, Talking "
+              "point, Career, Bio, Background). Quote a 5+ word fact from them verbatim or name two facts specific to "
+              "this person (their desk, a past firm, a school, a move). Nothing that is a note, a guess or a CRM "
+              "comment; never their title copied from a `role:` field that carries notes; never 'your site lists you' "
+              "unless the source URL is the firm's own domain. Each paragraph must differ from every other draft: no "
+              "shared opening words, no template sentence.",
+              "- The posting may be named in one short clause if it reads naturally; it is context, not the hook.",
+              "- The ask: a short call on a Monday, Wednesday or Friday, plus 'I can work around your schedule.'",
+              "- Subject: 7 words max, no colon, about them (not 'Opportunity', not 'Quick question').",
+              "- No referral, no 'we met', no relationship the file doesn't record. Class of 2029 only. Never send.",
+              ""]
+        for pk, c in drafts:
+            L.append(f"- {c['_slug']} (areas/network/contacts/{c['_slug']}.md) at {short_employer(pk['employer'])}, "
+                     f"role_slug {pk['slug']} ({pk['role']})")
+        L.append("")
     return NL.join(L) + NL
 
 
@@ -1355,6 +1537,7 @@ def main(argv: list[str]) -> int:
     r.add_argument("--only", help="one role slug")
     r.add_argument("--max-postings", type=int, help="override caps.max_postings_per_day for this run")
     r.add_argument("--label", help="suffix for the run folder (dry runs side by side)")
+    r.add_argument("--force", action="store_true", help="run live again after today's run finished (per-day caps still hold)")
     a = ap.parse_args(argv)
     return cmd_run(a)
 

@@ -47,6 +47,19 @@ class Honesty(unittest.TestCase):
         self.assertFalse(A.honesty_problems("I screened 300+ targets.", "Screened 300+ lower middle-market targets"))
         self.assertFalse(A.honesty_problems("growing it from 61 to 1,100+.", "from 61 to 1,100+ owners"))
 
+    def test_superseded_numbers_fail(self):
+        """verifier #4: the trace source is content.py's DATA, never its comments (which hold rejected values)."""
+        src = A.record_source(A.load_content())
+        self.assertTrue(A.honesty_problems("My GPA is 3.8 (expected).", src))
+        self.assertTrue(A.honesty_problems("My GPA is 3.7.", src))
+        self.assertFalse(A.honesty_problems("My GPA is 3.9.", src))
+
+    def test_class_standing(self):
+        import datetime as dt
+        self.assertEqual(A.class_standing(dt.date(2026, 11, 18)), "sophomore")
+        self.assertEqual(A.class_standing(dt.date(2027, 9, 1)), "junior")
+        self.assertEqual(A.class_standing(dt.date(2027, 4, 1)), "sophomore")
+
 
 class Routing(unittest.TestCase):
     def test_platforms(self):
@@ -64,6 +77,25 @@ class Routing(unittest.TestCase):
         self.assertTrue(A.same_firm("PGIM Fixed Income", "Prudential Financial", al))
         self.assertFalse(A.same_firm("New York Life Insurance Company", "Life Note (mylifenote.ai)", al))
         self.assertFalse(A.same_firm("Fox Corporation", "Foxhall Capital", al))
+        self.assertTrue(A.same_firm("Fox Corporation", "FOX", al))
+
+    def test_same_firm_wrong_doors(self):
+        """verifier #2: a shared first word is not the same firm."""
+        al = A.load_cfg()["firm_aliases"]
+        self.assertFalse(A.same_firm("Hudson River Trading", "Hudson Bay Capital", al))
+        self.assertFalse(A.same_firm("Hudson River Trading", "Hudson Edge", al))
+        self.assertFalse(A.same_firm("Bessemer Venture Partners", "Bessemer Trust", al))
+        self.assertFalse(A.same_firm("State Street", "State of New Jersey Treasury", al))
+        self.assertFalse(A.same_firm("University of Chicago", "University of Miami", al))
+        self.assertTrue(A.same_firm("Citadel Securities", "Citadel", al))
+
+    def test_door_needs_dated_verification(self):
+        """verifier #11a: the transport requires a verification date."""
+        c = {"_slug": "x", "email": "a@b.com", "email_status": "verified", "email_verified": "true", "status": "cold"}
+        self.assertIn("not a date", A.door_problem(c, set(), set(), set()))
+        c["email_verified"] = "2026-11-01"
+        self.assertIsNone(A.door_problem(c, set(), set(), set()))
+        self.assertIsNotNone(A.door_problem(c, set(), set(), {"a@b.com"}))  # an SHU-sent address counts as touched
 
     def test_letter_only(self):
         t = "Dear team,\n\nPara one.\n\nBest,\nKenneth\n\n**PLAYBOOK §8 checklist:** 1. PASS. 2. PASS."
@@ -75,44 +107,52 @@ class Routing(unittest.TestCase):
         self.assertEqual(A.qid("Tell  me about"), A.qid("tell me ABOUT"))
 
 
-class TransportRules(unittest.TestCase):
-    """The composed email against st-autosend's own content rules."""
+class Outreach(unittest.TestCase):
+    """No template composer exists any more (verifier #1/#7); extro writes, the autopilot gates."""
 
     @classmethod
     def setUpClass(cls):
         sys.path.insert(0, str(REPO / "os" / "forge" / "st-autosend"))
-        sys.path.insert(0, str(REPO / "bin" / "outbound"))
         import policy  # noqa: E402  read-only import; nothing here sends
-        import human_voice  # noqa: E402
-        cls.P, cls.HV = policy, human_voice
+        cls.P = policy
 
-    def bodies(self):
-        out = []
-        for i in range(12):  # every template slot gets exercised through the stable hash
-            c = dict(FAKE_CONTACT, _slug=f"test-person-{i}")
-            out.append(A.compose_outreach(FAKE_PK, c))
-        return out
+    def test_no_template_composer(self):
+        self.assertFalse(hasattr(A, "compose_outreach"))
 
-    def test_claims_allowlist(self):
-        for m in self.bodies():
-            self.assertEqual(self.P.first_person_problems(m["body"], []), [], m["body"])
+    def test_identity_line_passes_claims_allowlist(self):
+        import datetime as dt
+        body = "Hi Jordan,\n\n" + A.identity_line(dt.date(2026, 11, 18)) + "\n\nBest,"
+        self.assertEqual(self.P.first_person_problems(body, []), [], body)
 
-    def test_ask_lint(self):
-        for m in self.bodies():
-            self.assertIsNone(self.P.ask_problem(m["body"]), m["body"])
+    def test_gate_holds_bad_drafts(self):
+        d = {"id": "test-person", "subject": "Your move to munis", "body": "Hi Jordan,\n\nSee https://x.com\n\nBest,"}
+        m = A.outreach_from_draft(d, FAKE_CONTACT, FAKE_PK)
+        self.assertTrue(any("link" in x for x in A.local_outreach_checks(m, FAKE_CONTACT)))
+        d["body"] = "Hi Jordan,\n\nI'm class of 2028 and Sarah referred me.\n\nBest,"
+        probs = A.local_outreach_checks(A.outreach_from_draft(d, FAKE_CONTACT, FAKE_PK), FAKE_CONTACT)
+        self.assertTrue(any("grad year" in x for x in probs) and any("relationship" in x for x in probs))
 
-    def test_human_voice(self):
-        for m in self.bodies():
-            self.assertEqual(self.HV.check_voice(m["subject"], m["body"]), [], (m["subject"], m["body"]))
 
-    def test_shape(self):
-        for m in self.bodies():
-            self.assertTrue(m["body"].startswith("Hi Jordan,"))
-            self.assertIn(A.IDENTITY, m["body"])
-            self.assertTrue(m["body"].rstrip().endswith("Best,"))
-            self.assertNotIn("kenneth", m["body"].lower())
-            self.assertEqual(A.local_outreach_checks(m, FAKE_CONTACT), [])
-            self.assertLessEqual(len(self.P.content_paragraphs(m["body"])), 3)
+class Ledger(unittest.TestCase):
+    """Per-day caps and one-door-per-firm across runs (verifier #8/#9)."""
+
+    def test_ev_rows_by_day(self):
+        import datetime as dt
+        led = [{"ev": "OUTREACH_QUEUED", "day": "2026-11-18"}, {"ev": "OUTREACH_QUEUED", "day": "2026-11-17"},
+               {"ev": "APPLY_ATTEMPT", "day": "2026-11-18"}]
+        self.assertEqual(len(A.ev_rows(led, "OUTREACH_QUEUED", dt.date(2026, 11, 18))), 1)
+        self.assertEqual(len(A.ev_rows(led, ("OUTREACH_QUEUED", "APPLY_ATTEMPT"))), 3)
+
+    def test_firm_cooldown(self):
+        import datetime as dt
+        today = dt.date(2026, 11, 18)
+        led = [{"ev": "OUTREACH_QUEUED", "day": "2026-11-01", "employer": "RBC Capital Markets", "contact": "a"}]
+        contacts = [{"_slug": "b", "firm": "Jefferies", "first_touch": "2026-11-10"},
+                    {"_slug": "c", "firm": "Nomura", "first_touch": "2026-08-01"}]
+        firms = [f for f, _ in A.firms_touched(led, contacts, today, 30)]
+        self.assertIn("RBC Capital Markets", firms)
+        self.assertIn("Jefferies", firms)
+        self.assertNotIn("Nomura", firms)
 
 
 if __name__ == "__main__":

@@ -17,7 +17,10 @@
     "max_star_per_role": 3,
     "max_hunter_packets_per_day": 2,
     "max_extro_doors_per_day": 4,
-    "full_packet_inline_days": 21
+    "max_extro_drafts_per_day": 10,
+    "max_form_submits_per_day": 3,
+    "full_packet_inline_days": 21,
+    "_note": "Every cap is per ET DAY, counted from the ledger, so a second run or a restart the same day never adds to it."
   },
   "pull": {
     "min_score": 70,
@@ -29,7 +32,12 @@
     "auto_lanes": ["s-and-t"],
     "transport": "os/forge/st-autosend (Gmail kenneth.lionel73@, 10/day, weekdays 09:00-16:00 ET, >=20 min apart, verified addresses only, Ultron pin required)",
     "transport_python": "C:\\Users\\lionelke\\browser-use-agent\\.venv\\Scripts\\python.exe",
-    "pack_ttl_days": 10
+    "pack_ttl_days": 10,
+    "extro_drafts": "areas/network/outbox/career-autopilot/extro-drafts.json",
+    "firm_cooldown_days": 30,
+    "door_retry_days": 21,
+    "rerequest_days": 5,
+    "shu_sent_max_age_days": 2
   },
   "apply": {
     "queue": "os/career/autopilot/queue/APPLY-QUEUE.md",

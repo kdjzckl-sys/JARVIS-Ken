@@ -15,6 +15,15 @@ if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir | Out
 $Log = Join-Path $LogDir "career-autopilot.log"
 
 Set-Location $RepoRoot
+# 1. SHU Sent Items -> touched list (read-only). If it fails the autopilot holds all outreach (fails closed).
+$dump = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "shu_sent_dump.ps1") 2>&1 | Out-String
+Add-Content -Path $Log -Value ("[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $dump.Trim())
+# 2. Live only: refresh the S&T supply file for today. The transport denies every item when supply.json is
+#    dated another day (verifier #6). send_day.py is offline and sends nothing.
+if (-not $DryRun) {
+    $sd = & $Py @PyArgs (Join-Path $RepoRoot "bin\career\send_day.py") 2>&1 | Out-String
+    Add-Content -Path $Log -Value ("[{0}] send_day rc={1} {2}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $LASTEXITCODE, ($sd.Trim() -split "`n" | Select-Object -Last 2) -join " | ")
+}
 $PyArgs += @("-I", $Script, "run")
 if ($DryRun) { $PyArgs += "--dry-run" }
 $stamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
