@@ -1,41 +1,41 @@
-# Markets read — 2026-11-18 pre-market
+# Markets read — 2026-11-19 pre-close
 
-_As of 08:49 ET._
+_As of 15:32 ET._
 
 ---
 
-**Fed-meeting odds** (ZQ strip via FOMC engine, quote_date 2026-11-17; SOFR options = Atlanta Fed tracker):
-- **Dec 9, 2026:** hike 100.0% (25bp 98.5% / 50bp 1.5%) / hold 0% / cut 0% this meeting; cumulative vs 375-400: higher 100.0% (SOFR options 97.9% — gap 2.1pp, within threshold)
-- **Jan 27, 2027:** hike 70.5% / hold 29.5% / cut 0% this meeting; cumulative vs 375-400: higher 100.0% (SOFR options 92.3% — gap 7.7pp, within threshold)
-- **Mar 17, 2027:** hike 66.4% / hold 33.6% / cut 0% this meeting; cumulative vs 375-400: higher 100.0% (no SOFR options row)
-- **Apr 28, 2027:** hike 23.6% / hold 76.4% / cut 0% this meeting; cumulative vs 375-400: higher 100.0% (no SOFR options row)
-
-No cross-instrument disagreements above 10pp threshold. Modal path: 25bp hike at Dec 9 locking 400-425, with the market pricing roughly two more 25bp hikes by Mar 17, 2027 (450-475 most-likely by then), then a pause by Apr 28.
+**Fed-meeting odds** (fallback: fomc-dashboard-sigma.vercel.app/fed, snapshot generated_at 11/19/2026 8:37:06 PM; engine DOWN — ModuleNotFoundError: No module named 'watch'):
+- **Dec 9 FOMC**: hike 100% / hold 0% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 100% (SOFR options by Dec 16: 97.6% — gap 2.4pp, within 10pp threshold)
+- **Jan 27, 2027 FOMC**: hike 68.1% / hold 31.9% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 100% (SOFR options by Mar 17: 90.4% — gap 9.6pp, within 10pp)
+- **Mar 17, 2027 FOMC**: hike 66.4% / hold 33.6% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 100% (SOFR options by Jun 16: 85.3%)
+- **Apr 28, 2027 FOMC**: hike 25.6% / hold 74.4% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 100% (SOFR options by Sep 15: 81.5%)
 
 ---
 
 ## Tape
-Recovery bid underway after Monday's broad S&P selloff (-1.03%, per Nov 17 close), driven by a single catalyst: NVDA Q3 beat under interim CEO Kress — the market's first post-Jensen-Huang earnings call. NQ futs lead at +0.87% (27,311) while ES is +0.40% (7,388) and YM near-flat; RTY is the exception at -0.25%, consistent with rates staying sticky at the ceiling (10Y 5.11%, +1bp). Housing Starts beat hard at 08:30 ET (1.309M vs 1.25M est., +9.9% MoM), adding a constructive macro data point, but the bond market is not responding — DXY firms +0.27% to 103.77, and the 2s10s sits at +28bp (5.11 − 4.826; arithmetic: 5.110 − 4.826 = +28.4bp). VIX drops 4.52% to 24.31, coming off yesterday's event-vol spike of 26-27. The day's single variable: copper -4.71% is running the wrong direction for a true risk-on session — if that's a China demand signal and not a fund unwind, the NVDA-led bounce will fade at the open.
+
+Pure risk-off into the power hour, the Anthropic IPO (ANT +14.5% at $95.04, ~$1.244T market cap per Yahoo) is the proximate catalyst: a valuation that rivals or exceeds NVDA's current $1.2T-range is forcing capital out of existing AI holdings into the new issue. S&P -1.92%, Nasdaq -2.16%, Dow -2.06%, VIX +14% to 28.00 — broad-based, not sector-specific. The Dec 9 FOMC hike is 100% priced in futures (10Y pinned near/at 5%), which amplifies the multiple compression on high-multiple AI names. AMD -9.1% is the session's loudest tell: either platform risk on the Anthropic efficiency narrative (better models → less silicon) or position liquidation. No single catalyst confirmed for AMD's magnitude of decline.
 
 ## Moves that matter
-- **NVDA** $160.05 (+2.95% PM, Yahoo Finance 08:51 ET): Q3 beat under interim CEO Kress, first post-Huang call. Demand narrative intact. Export restrictions (MU -8% yesterday on chip rules) and succession vacuum are structural overhangs — not resolved by one quarter.
-- **10Y UST** 5.11% (+1bp, Yahoo Finance 08:35 ET): Unchanged from the ceiling level that has held since Nov 12. Dec 9 hike locked at 100% by ZQ strip. Bond market not celebrating Housing Starts.
-- **Gold** $3,778.90 (-2.21%, Yahoo Finance 08:38 ET): Cleanest risk-on tell — selling the fear premium built in Monday's selloff. Coming off Monday's safe-haven bid.
-- **Copper** $5.70/lb (-4.71%, Yahoo Finance 08:38 ET): The read's counter-signal. A 5% single-session copper move is macro-sized and inconsistent with a pure risk-on day. If this is China demand decel, not a position unwind, the setup is borrowed.
-- **Housing Starts (Oct 2026)** 1.309M vs 1.25M est. (+9.9% MoM beat, TradingEconomics, Nov 18 release): Three consecutive weak months reversed. Durability question mark given mortgage rates embedded at 10Y 5.11%.
-- **VIX** 24.31 (-4.52%, Yahoo Finance 08:36 ET): From 26-27 event-vol yesterday. Still above 20 — market is not fully risk-on.
+
+- **S&P 500** 7,183.10 (-1.92%): broad selloff; MOC likely net sell given magnitude and breadth; (Yahoo Finance, 15:35 ET)
+- **Nasdaq** 23,901.44 (-2.16%): tech leads decline — AMD/META/NVDA confirm the AI basket is the pressure point (Yahoo Finance, 15:35 ET)
+- **VIX** 28.00 (+14.07%): elevated fear, repricing not dislocation; prior cycle crisis prints were 35–40+ (Yahoo Finance, 15:35 ET)
+- **10Y UST** ~4.96–5.05% intraday (11/18 close: 4.96% per treasurydirect.gov; Yahoo intraday ~5.05% with -1bp change — sources inconsistent, both near the 5% psychological threshold); 2s10s = 11/18 close: 4.96 − 4.80 = **+16bps** (arithmetic from treasurydirect.gov 11/18 close data: 10Y 4.96%, 2Y 4.80%); CNBC reports "Treasury yields tick lower" today, consistent with mild haven bid
+- **AMD** 481.82 (-9.12%): standout underperformer across the entire basket; no catalyst confirmed; Anthropic efficiency narrative (better models = less silicon demand) is the market's read-through (Yahoo Finance, 15:36 ET)
+- **ANT (Anthropic)** 95.04 (+14.51%): Nasdaq IPO debut; $81B raise per Yahoo, ~$1.244T market cap at current price; CNBC headline "$2T+ market cap" appears to overstate — treat $1.244T–$1.5T as the working range; largest AI-native US IPO (Yahoo Finance, 15:36 ET)
+- **Gold futures** 3,669.40 (-1.94%): gold selling off on a risk-off equity day — real yield compression at 10Y near 5% (Dec 9 hike fully priced) is the coherent read; not a safe-haven bid session (Yahoo Finance, 15:35 ET)
 
 ## AI-infra basket
-Physical layer leading pre-open: NVDA +2.95%, AVGO +2.35%, VRT +2.39%, ANET +1.95%, PWR +1.75% all bid. Power/grid names more muted (VST +1.01%, CEG +0.22%, ETN +0.71%) — the Sanders/AOC Data Center Moratorium Act continues to cap energy upside at every bounce. Data-center REITs still under pressure (DLR -1.25%, EQIX -0.79% prior Nov 17 closes, no pre-market recovery). Hyperscalers mixed: GOOGL +1.10%, AMZN flat (+0.05%), MSFT -0.20%, META -0.22%. GEV prior close ~$780 (no pre-market data); watch for the open — the Moratorium Act has been a ceiling on every bounce. Overnight context: KOSPI +1.99% (Samsung/SK Hynix HBM read-through) and TAIEX +0.26% (TSMC-driven) are supportive for silicon; Hang Seng -0.91% is the concern.
+
+All red. NVDA 147.00 (-2.62%), AVGO 347.23 (-1.93%), ANET 190.48 (-1.78%), VRT 185.40 (-4.67%), CEG 252.96 (-3.72%), VST 124.14 (-1.15%), MSFT 500.00 (-1.44%), GEV 759.45 (-1.65%) (all Yahoo Finance, 15:35–36 ET). No name decoupled. VRT -4.67% is the worst physical-layer print — the data-center build thesis is being tested against the Dec 9 hike backdrop. CEG -3.72% is notable; it had been a relative holdout on AI-power demand. The Palo Alto Networks $4.5B AI deal (CNBC, Nov 18) and Commerce Department approval of 879K+ AI chip exports to Chinese companies are cross-currents providing no support today. AMD's -9.1% magnitude suggests real selling, not just repricing: if the market is pricing in that Anthropic's model efficiency makes the hardware build cheaper, that thesis hits AMD harder than NVDA (which has the broader moat).
 
 ## Deals & IPOs
-No confirmed Nov 18 morning press releases surfaced. WDAY Silver Lake LBO ($43B) remains unresolved. FTC vs Covetrus ($3.5B MWI block) is the live regulatory deal risk. Alfa Laval/NAVTOR $700M (Nov 9) and Xylem/$1.46B pump acquisition are the recent deal signposts — nothing material crossing pre-open today.
+
+- **ANT (Anthropic)**: Nasdaq IPO debut, +14.51% at $95.04; Yahoo shows ~$1.244T market cap; CNBC "$2T+ market cap" headline conflicts with Yahoo's figure — use $1.244T–$1.5T range; described as "record $81B raise." Largest AI-native US listing.
+- **Palo Alto Networks**: CNBC reported a "$4.5B AI deal" on Nov 18; deal type (acquisition vs. partnership) unconfirmed.
+- Nothing else material confirmed on 11/19.
 
 ## The sensitivity
-**Copper -4.71% is the flip variable.** A sustained close below $5.50/lb would signal China demand decel — the commodity market calling the bluff on the AI capex narrative. That scenario drives: NVDA recovery cap at or just above the open, Brent holds near $90 (reloading Nov CPI, which follows Oct's +0.4% hot print), 10Y tests 5.20%+ → AI-infra basket -5-8%. Conversely, if copper is a large fund unwind (not demand-driven), NQ's +0.87% PM setup confirms at the open and the Dec 9 hike risk is already priced.
 
-APEC geopolitics (Xi-Trump-Putin) is the secondary wildcard — any Iran escalation or fresh export-restriction announcement rewrites the tape.
-
----
-
-_Sources: Yahoo Finance (futures, yields, FX, commodities, equities — 08:32–08:52 ET); TradingEconomics (Housing Starts, Nov 18 release); FOMC engine ZQ strip (quote_date 2026-11-17); Atlanta Fed SOFR-options tracker (quote_date 2026-11-17)._
+Dec 9 FOMC hike is 100% priced in fed funds futures (fallback dashboard, 11/19/2026 8:37 PM snapshot). The active debate per Citi (11/19 CNBC): "no need for a 50bp hike in December" — the market conversation is 25bp vs 50bp, not hold vs hike. Jan 27 hike at 68.1% and Mar 17 at 66.4% imply a sustained hiking path through early 2027. **The flip: if 10Y closes above 5.10% (a +14bp move from the 11/18 close of 4.96%), AMD/NVDA leg down another -3–5% and VRT/CEG break week-to-date support — the Anthropic repricing becomes a macro de-risk, not an IPO-day event. If 10Y holds at or below 4.96–5.00%, today's selloff is an isolated capital reallocation into ANT and the basket finds a bid into the close.**

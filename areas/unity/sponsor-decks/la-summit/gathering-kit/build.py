@@ -25,6 +25,10 @@ S = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(S)
 
 STEM = "Unity-LA-Gathering"
+# The fund site's Bentonville video (2:35). Gitignored there, so a repo restore loses it: re-download from the
+# Frame.io share (Download > Proxy > 1920x1080), per donate/README.md.
+FILM = os.path.join(SUMMIT, "donate", "assets", "unity-summit-bentonville-1080.mp4")
+FILM_URI = "https://unity-leadership-fund.vercel.app/#film"
 FOOD = re.compile(r"\b(dinner|food|meal|reception|cocktails?|drinks|catered|refreshments|appetizers|hors)\b", re.I)
 
 
@@ -47,6 +51,10 @@ def fill(tpl):
         # Kenneth 11-15: the Soho House West Hollywood logo, built by logos/make_soho_lockup.py
         "{{SOHO_INK}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "soho-house-west-hollywood-ink.svg")),
         "{{SOHO_REV}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "soho-house-west-hollywood-reversed.svg")),
+        # Kenneth 11-19: Wade Davis leads the Lab; Netflix wordmark (Wikimedia Commons, logos/SOURCES.md), no plate
+        "{{NETFLIX}}": "data:image/svg+xml;base64," + S.b64(os.path.join(HERE, "logos", "netflix-wordmark.svg")),
+        # Kenneth 11-19: film slide after the welcome; the fund site's #film cover (CC0, EXIF stripped)
+        "{{BENTONVILLE}}": "data:image/jpeg;base64," + S.b64(os.path.join(SUMMIT, "donate", "assets", "bentonville-blue-hour-1920.jpg")),
     }
     for k, v in subs.items():
         html = html.replace(k, v)
@@ -127,6 +135,8 @@ def build_slides():
     pdf = os.path.join(HERE, f"{STEM}-Run-of-Show.pdf")
     pptx = os.path.join(HERE, f"{STEM}-Run-of-Show.pptx")
     n = html.count('<section class="page')
+    # slides whose <section> carries data-video get the real MP4 laid over their .reel box (Kenneth 11-19)
+    video_pages = {i for i, attrs in enumerate(re.findall(r'<section class="page[^"]*"([^>]*)>', html), 1) if "data-video" in attrs}
     tmp = tempfile.mkdtemp()
     try:
         problems = check(html, "1920,1080", tmp)
@@ -141,6 +151,23 @@ def build_slides():
             pg.get_pixmap(dpi=120).save(png)  # 2400 x 1350
             s = prs.slides.add_slide(blank)
             s.shapes.add_picture(png, 0, 0, prs.slide_width, prs.slide_height)
+            if i in video_pages:
+                # The .reel box is a link to the fund page's #film; Chrome keeps it as a PDF link, so its rect is the
+                # box's exact position. The movie goes there, with that rendered box (cover + play button) as its
+                # poster frame. python-pptx adds the timing node that makes PowerPoint play it on click.
+                hits = [l["from"] for l in pg.get_links() if l.get("uri", "") == FILM_URI]
+                if not hits:
+                    problems.append(f"slide {i}: no video box link found in the PDF")
+                elif not os.path.exists(FILM):
+                    problems.append(f"slide {i}: video file missing: {FILM}")
+                else:
+                    r = hits[0]
+                    sx, sy = prs.slide_width / pg.rect.width, prs.slide_height / pg.rect.height
+                    poster = os.path.join(shots, f"slide-{i:02d}-poster.png")
+                    pg.get_pixmap(dpi=120, clip=r).save(poster)
+                    s.shapes.add_movie(FILM, Emu(int(r.x0 * sx)), Emu(int(r.y0 * sy)), Emu(int(r.width * sx)),
+                                       Emu(int(r.height * sy)), poster_frame_image=poster, mime_type="video/mp4")
+                    print(f"  video on slide {i}: {r.width:.0f}x{r.height:.0f}pt box, {os.path.getsize(FILM) / 1e6:.1f} MB embedded")
             s.notes_slide.notes_text_frame.text = re.sub(r"[ \t]*\n[ \t]*", "\n", pg.get_text()).strip()
         doc.close()
         prs.save(pptx)

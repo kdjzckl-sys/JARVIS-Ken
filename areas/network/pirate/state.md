@@ -212,3 +212,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-11-17 18:36 | sourced 0 / drafted 2 (DW Daly LinkedIn 260/300 Wed 12-16, warm signal, non-alum; DX McCarthy email Thu 12-17; both Advisor Zoom 3 Tue 2027-02-09, Kenneth-hosted, gated on 2 analysts by Mon 12-14); door = Janney sitemap 1,395 pages / 2 err / 5 SHU hits / 0 class years + Ameriprise (403) + NW Mutual + Edward Jones, 7 to unverified; UNDER-DELIVERED on sourcing: advisor doors print no class years | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-11-19 15:40 | sourced 0 / drafted 3 (DY Cullen LinkedIn 268/300 Fri 12-18, new Desk-to-wealth Zoom Tue 2027-03-02, gated on 2 analysts by Thu 12-17; DW2 Daly nudge Wed 12-30; DX2 McCarthy follow-up Mon 2027-01-04; both follow-ups void if parent unsent); door = Merrill c_education out of region (PA/FL/MA/DC/MD), 49 seeds / 2,119 pages / 8 err / 2 SHU hits / 0 class years, 2 to unverified; Merrill door CLOSED; UNDER-DELIVERED on sourcing, not padded | slug: pirate-alumni
+<!-- draft-count: 3 -->

@@ -36,6 +36,30 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:96px
    horizontal wordmark on a transparent ground; it reads on the ink without a plate. Wordmark is ~7.8:1, so it runs wider. */
 .partner{margin-top:30px}
 .partner img{display:block;width:400px;height:auto}
+/* Kenneth 11-19: Netflix wordmark on the Lab slide (~3.7:1, so narrower than Lionsgate's ~7.8:1); his title in bold */
+.partner img.nf{width:250px}
+.who .role b{font-weight:600;color:var(--cream)}
+
+/* film slide (Kenneth 11-19: after John's welcome, the fundraising page's Bentonville video, plays on click).
+   Same cover as the fund site's #film section. In the .pptx, build.py lays the real MP4 over the .reel box (located
+   from this link's rect in the PDF) with the rendered box as its poster frame; PowerPoint plays it on click. In the
+   PDF the box is a link to the fund page's #film, where the same video plays. */
+.film .kicker{font-family:'Poppins',sans-serif;font-weight:600;font-size:30px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.reel{position:relative;display:block;width:1040px;height:585px;margin-top:30px;overflow:hidden;border-radius:3px;
+  border:1px solid var(--rule);background:#0B0A09;text-decoration:none;color:var(--cream);text-align:left;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;filter:saturate(.92)}
+.reel .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,0) 38%,rgba(11,10,9,.55) 68%,rgba(11,10,9,.92) 100%),
+  linear-gradient(90deg,rgba(11,10,9,.45) 0%,rgba(11,10,9,0) 55%)}
+.reel::after{content:"";position:absolute;inset:16px;border:1px solid rgba(255,198,41,.32);border-radius:2px}
+.reel .cap{position:absolute;left:48px;right:48px;bottom:44px;display:flex;align-items:center;gap:28px}
+.reel .play{flex:none;width:100px;height:100px;border-radius:50%;background:var(--gold);display:grid;place-items:center;
+  box-shadow:0 0 0 10px rgba(255,198,41,.16),0 14px 34px rgba(0,0,0,.5)}
+.reel .play svg{width:34px;height:auto;margin-left:7px;display:block}
+.reel .place{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:60px;line-height:1;color:#fff;
+  text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.reel .place em{font-style:italic;font-weight:500;color:var(--gold)}
+.reel .dur{margin-left:auto;align-self:flex-end;font-family:'Poppins',sans-serif;font-weight:600;font-size:20px;letter-spacing:.2em;color:var(--cream)}
 
 /* title slide */
 .cover .lockup{width:420px}
@@ -103,11 +127,30 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:96px
   <div class="block"><img class="venue" src="{{SOHO_REV}}" alt="Soho House West Hollywood"></div>
 </section>
 
+<section class="page film" data-video>
+  <div class="block"><img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters"></div>
+  <div class="block">
+    <div class="kicker">A Look Inside</div>
+    <a class="reel" href="https://unity-leadership-fund.vercel.app/#film">
+      <img class="ph" src="{{BENTONVILLE}}" alt="">
+      <span class="shade"></span>
+      <span class="cap">
+        <span class="play"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0 L24 14 L0 28 Z" fill="#0F0E0D"/></svg></span>
+        <span class="place">The Unity Summit in <em>Bentonville.</em></span>
+        <span class="dur">2:35</span>
+      </span>
+    </a>
+  </div>
+  <div class="block"><img class="venue" src="{{SOHO_REV}}" alt="Soho House West Hollywood"></div>
+</section>
+
 <section class="page">
   <div class="block"><img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters"></div>
   <div class="block">
     <div class="time">7:10 PM</div>
     <h1>Your Next Move: A Live<br>Unity in Action Lab</h1>
+    <div class="who block"><p class="name">Led by Wade Davis</p><p class="role"><b>Global Vice President, Inclusion Strategy, Netflix</b></p></div>
+    <div class="partner"><img class="nf" src="{{NETFLIX}}" alt="Netflix"></div>
     <p class="desc">Students learn directly from executives, practice presenting themselves, and get feedback they can use.</p>
     <div class="rule"></div>
   </div>

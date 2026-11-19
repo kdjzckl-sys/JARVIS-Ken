@@ -445,3 +445,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - 2026-11-19 auctus-call-prep: 8 callback(s) due, 1 Lost lead(s) at their revisit date. DM-first sheet: os/auctus/dial/sheets/2026-11-19.md. Live: /dial -> DM-first.
 
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-19)

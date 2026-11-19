@@ -31,3 +31,5 @@
   Lionsgate's current stacked mark (July 2025). Was on the program until Kenneth chose the 3D mark on 11-15; the
   source of the reversed deck mark since 11-16.
 - `lionsgate-wordmark.svg`: Wikimedia Commons, File:Lionsgate_Logo.svg (2,130 B), the pre-2025 single-line wordmark.
+
+- `netflix-wordmark.svg`: Netflix 2015 wordmark, Wikimedia Commons `File:Netflix_2015_logo.svg` (upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg), fetched 2026-11-19, unmodified (red #D81F26 on transparent). Used on the Lab slide and the program's Lab row (Kenneth 11-19: Wade Davis, Netflix).

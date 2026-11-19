@@ -3175,3 +3175,28 @@ at risk: (1) the send verb; (2) three Kenneth-hosted Tuesdays in a row (1-26, 2-
 ```
 
 Weekdays checked with Python datetime: Mon 2026-12-14, Wed 2026-12-16, Thu 2026-12-17, Wed 2026-12-30, Thu 2026-12-31, Fri 2027-01-29, Tue 2027-02-09.
+
+
+## 2026-11-19: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb (0 `sent` statuses).** No dated event is short on asks. This pass opens one evening for the only trading-desk story in the file. It sits three weeks after Feb 9 so the Kenneth-hosted Tuesdays don't run four in a row. It isn't a fund evening, so the Thursday hold rule doesn't apply.
+
+```
+### Desk-to-wealth Zoom (Kenneth-hosted, 2 analysts) — 2027-03-02 (Tue), 6pm ET   [NEW 2026-11-19]
+format: speaker, 30-min Zoom · not a fund-calendar evening, no room, no fund sign-off
+duration: 30 min
+audience: two Hall Street Fund analysts
+need: 1 guest (a 6:45 seat opens only after Cullen says yes)
+confirmed: none
+gate: Kenneth confirms two analysts for Mar 2 by Thu 12-17; unconfirmed → hold DY, re-date once
+6:00pm ET: Cullen, Merrill WMA (Red Bank NJ), started as an assistant trader on a special situations desk, Seton Hall bachelor's (year unprinted)    DY, LinkedIn 268/300, send Fri 12-18
+at risk: (1) the send verb; (2) Cullen is an unverified row, so Kenneth confirms the LinkedIn match before sending
+
+### Advisor Zoom 3 (2-09)   [UPDATED 2026-11-19: both follow-ups written]
+DW2 Daly nudge, LinkedIn message 274 chars, send Wed 12-30 only if DW went out + she accepted + no reply
+DX2 McCarthy in-thread follow-up, send Mon 2027-01-04 (moved off New Year's Eve) only if DX went out + no reply
+
+### Every other evening   [UNCHANGED]
+```
+
+Weekdays checked with Python datetime: Thu 12-17, Fri 12-18, Wed 12-30, Mon 2027-01-04, Fri 2027-01-08, Fri 2027-01-29, Tue 2027-02-09, Fri 2027-02-12, Tue 2027-03-02.
