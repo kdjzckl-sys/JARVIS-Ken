@@ -437,3 +437,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-19 15:40] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-19-markets-preclose.md (turns=17, cost=$1.4099)
 [2026-11-19 15:41] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-19-pirate-alumni.md (turns=32, cost=$3.4413)
 [2026-11-19 15:42] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-19T15-29-31.log) (turns=6, cost=$0.7902)
+- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-19): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-19.md — overnight fleet rollup
+[2026-11-19 15:43] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-19.md (turns=13, cost=$0.5877)
