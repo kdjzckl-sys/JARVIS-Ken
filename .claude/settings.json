@@ -78,7 +78,17 @@
       "PowerShell(*send_cdp*)",
       "PowerShell(*send_gmail*)",
       "PowerShell(*auctus_autosend*--live*)",
-      "PowerShell(*AUCTUS_ALLOW_SEND*)"
+      "PowerShell(*AUCTUS_ALLOW_SEND*)",
+      "Bash(*ST_AUTO*)",
+      "PowerShell(*ST_AUTO*)",
+      "Bash(*st-autosend*send-next*)",
+      "PowerShell(*st-autosend*send-next*)",
+      "Bash(*confirmed-claims*)",
+      "PowerShell(*confirmed-claims*)",
+      "Bash(*jarvis*st-autosend*)",
+      "PowerShell(*jarvis*st-autosend*)",
+      "Write(//c/Users/lionelke/Downloads/JARVIS/os/career/outreach/confirmed-claims.json)",
+      "Edit(//c/Users/lionelke/Downloads/JARVIS/os/career/outreach/confirmed-claims.json)"
     ]
   },
   "hooks": {

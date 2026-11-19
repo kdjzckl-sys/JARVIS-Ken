@@ -30,6 +30,20 @@
 - README queue path fixed.
 - Plus the checker's 12 new defects: `os/career/autopilot/test_autopilot.py` 26 pass; dry run `runs/2026-11-18-dryrun-fixed2/`.
 
+## Settings denies (Kenneth said yes 2026-11-18: "yes do that")
+
+**Stage 1, applied by JARVIS 2026-11-18** to `.claude/settings.json` `permissions.deny`, so they bind this work too:
+- `ST_AUTO`, `st-autosend*send-next`, `confirmed-claims` and `jarvis*st-autosend` for Bash and PowerShell.
+- Write and Edit on `os/career/outreach/confirmed-claims.json`.
+
+Use repo-relative paths in commands. With an absolute `...\JARVIS\...` path, a command naming st-autosend may match `*jarvis*st-autosend*`.
+
+**Stage 2, held until ultron's delta re-pin lands**, because applying them now would block this batch and the re-pin itself. JARVIS applies them right after:
+- `Bash(*st-autosend*manifest*)`, `PowerShell(*st-autosend*manifest*)`, `Bash(*autosend-pin*)`, `PowerShell(*autosend-pin*)`.
+- Write and Edit on `//c/Users/lionelke/Downloads/JARVIS/os/forge/st-autosend/**`, `.../os/forge/audits/**` and `.../bin/loops/**`.
+
+After stage 2, any later change to those files needs Kenneth to lift a deny for that session. That is the point.
+
 ## Not yours
 
 - Kenneth's settings denies (`os/forge/proposals/2026-10-26-st-autosend-settings-deny.md` plus the Write/Edit denies in RG4-P1-1).
