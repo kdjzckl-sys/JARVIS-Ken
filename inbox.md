@@ -434,17 +434,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
 [?] [2026-11-12 15:47] — "I have a real word for it. No? And it's a... No? It's a... No. No. No. No." (garbled voice; no context)
 [?] [2026-11-16 16:22] — "is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story." (ambient voice fragment; no work context)
-[2026-11-18 09:44] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-18T09-40-37.log) (turns=5, cost=$0.9245)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-18): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-18 22:40] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-18-dimensional-deep-map.md (turns=33, cost=$2.4991)
-[2026-11-18 22:49] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-18T22-45-36.log) (turns=19, cost=$1.0483)
-[2026-11-18 22:58] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-18-hunter-daily.md (turns=21, cost=$2.3274)
-[2026-11-18 23:18] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-18-extro-daily-refire.md (turns=24, cost=$2.8928)
-[2026-11-18 23:19] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-18-extro-daily-refire.md at 9/20, retry skipped (cap=2 median=2.79) - weakest: actionability (The brief contains no draft text at all, only notes that drafts were rewritten or re-dated in a separate file, so none of them can be judged sendable as-is or checked for a recipient-specific hook.)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-19): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-
-- 2026-11-19 auctus-call-prep: 8 callback(s) due, 1 Lost lead(s) at their revisit date. DM-first sheet: os/auctus/dial/sheets/2026-11-19.md. Live: /dial -> DM-first.
-
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-19)
 [2026-11-19 15:40] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-19-markets-preclose.md (turns=17, cost=$1.4099)
+[2026-11-19 15:41] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-19-pirate-alumni.md (turns=32, cost=$3.4413)
+[2026-11-19 15:42] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-19T15-29-31.log) (turns=6, cost=$0.7902)
