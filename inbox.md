@@ -440,3 +440,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-18 22:49] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-18T22-45-36.log) (turns=19, cost=$1.0483)
 [2026-11-18 22:58] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-18-hunter-daily.md (turns=21, cost=$2.3274)
 [2026-11-18 23:18] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-18-extro-daily-refire.md (turns=24, cost=$2.8928)
+[2026-11-18 23:19] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-18-extro-daily-refire.md at 9/20, retry skipped (cap=2 median=2.79) - weakest: actionability (The brief contains no draft text at all, only notes that drafts were rewritten or re-dated in a separate file, so none of them can be judged sendable as-is or checked for a recipient-specific hook.)
