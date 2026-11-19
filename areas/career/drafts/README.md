@@ -7,6 +7,8 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-27 | 9 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
+| 2026-12-04 | 16 | The Depository Trust & Clearing Corporation (DTCC) - Model Risk Management Intern [2027 Internship Program] | no | 46 | FINANCE | pending | no | [dtcc-model-risk-management-intern-2027](dtcc-model-risk-management-intern-2027.md) |
+| 2026-12-04 | 16 | DTCC (The Depository Trust & Clearing Corporation) - Financial Risk & Governance Intern [2027 Internship Program] | no | 44 | FINANCE | pending | no | [dtcc-financial-risk-governance-intern-2027](dtcc-financial-risk-governance-intern-2027.md) |
 | 2026-12-06 | 18 | Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027) | yes | 76 | S&T | pending | no | [traders-at-berkeley-berkeley-trading-competition-2027](traders-at-berkeley-berkeley-trading-competition-2027.md) |
 | 2026-12-11 | 23 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
 | 2026-12-31 | 43 | RBC Capital Markets - 2028 Capital Markets, Global Markets Sales & Trading Summer  | yes | 88 | S&T | pending | no | [rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst](rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md) |
@@ -48,9 +50,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - PIMCO - 2027 Summer Intern - Global Wealth Management, Growth Market (score 50, eligible no, closes none) - `areas/career/roles/pimco-gwm-growth-markets-analyst-summer-2027.md`
 - Schonfeld - 2027 Systematic COO Intern (score 48, eligible no, closes none) - `areas/career/roles/schonfeld-systematic-coo-intern-2027.md`
 - Akuna Capital - Expression of Interest: 2027 Trading Sneak Peek Weeks (score 47, eligible no, closes none) - `areas/career/roles/akuna-capital-trading-sneak-peek-weeks-2027.md`
-- The Depository Trust & Clearing Corporation (DTCC) - Model Risk Management Intern [2027 Internship Program] (score 46, eligible no, closes 2026-12-04) - `areas/career/roles/dtcc-model-risk-management-intern-2027.md`
 - Virtu Financial - 2027 Internship - Quantitative Trading (score 45, eligible no, closes none) - `areas/career/roles/virtu-quantitative-trading-intern-2027.md`
-- DTCC (The Depository Trust & Clearing Corporation) - Financial Risk & Governance Intern [2027 Internship Program] (score 44, eligible no, closes 2026-12-04) - `areas/career/roles/dtcc-financial-risk-governance-intern-2027.md`
 - PIMCO - 2027 Summer Intern - Private Strategies Analyst, US (Special (score 44, eligible no, closes none) - `areas/career/roles/pimco-private-strategies-analyst-special-situations-summer-2027.md`
 - Coinbase - Sales Intern (score 43, eligible no, closes none) - `areas/career/roles/coinbase-sales-intern-summer-2027.md`
 - Citadel Securities - Discover Citadel Securities - US [title from first-party sea (score 0, eligible yes, closes 2027-03-05) - `areas/career/roles/citadel-securities-discover-us-2027.md`

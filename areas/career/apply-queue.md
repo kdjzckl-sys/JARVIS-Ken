@@ -1,13 +1,13 @@
 ---
 area: career
 owner: hunter
-generated: "2026-11-17 ~17:00 ET (hunter daily). Evercore ISI 3260 + 3262 CLOSED unsubmitted (Oleeo re-read 11-17: 'closed to applications'). SIG 11259 CLOSED unsubmitted (close ESTIMATED 11-16; the req is gone from the live SIG jobs API). Queue refilled by close date: Berkeley, Thrive, RBC 2028, New York Life, Fox. All five re-read first-party today."
+generated: "2026-11-18 22:57 ET (hunter daily). Same five items as 11-17, all five re-read first-party today, every close unchanged. Days recomputed from Wed 11-18. No queue role packet was edited this pass, so the packet bodies below are the 11-17 verbatim extractions, unchanged. DTCC FRG + MRM packeted today (class-year rule, scores 44/46): drafts only, behind the cap."
 method: every packet extracted VERBATIM from its role file's ## Packet by script, in close-date order (bin/career/queue_query.py). New York Life got its first fresh-context reviewer pass today and was revised once before extraction.
 cap: 5
 ---
 # Apply queue
 
-**Five live items, none closing inside 14 days. Nearest is Berkeley, 19 days out. Ordered by close date.**
+**Five live items, none closing inside 14 days. Nearest is Berkeley, 18 days out. Ordered by close date.**
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
@@ -19,32 +19,35 @@ fox-ad-sales-intern-s2027
 ```
 
 ---
-# THE COUNTDOWN - 2026-11-17 (Tuesday, ~17:00 ET)
+# THE COUNTDOWN - 2026-11-18 (Wednesday)
 
-Days are counted from **Tuesday 11-17**. Where a packet's own wording gives a different day-count, this table wins. First-party re-reads today:
-- **Berkeley** (traders.studentorg.berkeley.edu/competition, HTTP 200): *"Apply by December 6, 2026 at 11:59 PM PST"*.
-- **Thrive** (fellows.thrivecap.com, HTTP 200): *"December 11, 2026"* deadline.
-- **RBC 2028** (Workday CXS R-0000191757-1, HTTP 200): `canApply: true`. Close unchanged.
-- **New York Life** (careers.newyorklife.com 44683320, HTTP 200): *"December 31st, 2026"*.
-- **Fox** (foxcareers.com R50034000, HTTP 200): *"Deadline: January 10, 2027"*.
+Days are counted from **Wednesday 11-18**. Where a packet's own wording gives a different day-count, this table wins. First-party re-reads today, all HTTP 200:
+- **Berkeley** (traders.studentorg.berkeley.edu/competition): *"Apply by December 6, 2026 at 11:59 PM PST"*.
+- **Thrive** (fellows.thrivecap.com): *"Application Deadline December 11, 2026"*.
+- **RBC 2028** (Workday CXS R-0000191757-1): `canApply: true`, endDate 2027-01-01, *"accepted until 11:59 PM on the day prior to the application deadline date"*.
+- **New York Life** (careers.newyorklife.com 44683320): *"Internship applications will only be accepted through December 31st, 2026."*
+- **Fox** (foxcareers.com R50034000): *"General Application Deadline: Sunday, January 10, 2027"*.
 
 | # | Role | Close | Last safe evening | Days | Mode | Attach | Time |
 |---|---|---|---|---|---|---|---|
-| 1 | Traders at Berkeley - Berkeley Trading Competition (BTC 2027) | 2026-12-06 11:59 PM PST (stated) | Sat 12-05 | **19** | in person at Berkeley, Feb 27-28, 2027 | S&T | ~15-20 min (Google Form not readable without sign-in; see packet) |
-| 2 | Thrive Capital - Thrive Capital Summer Fellowship | 2026-12-11 (stated) | Thu 12-10 | **24** | in person, New York or San Francisco | AI FOUNDER | ~35 min (A3 is your own investment view; read it and own it) |
-| 3 | RBC Capital Markets - 2028 Global Markets Sales & Trading Summer Analyst, New York | 2026-12-31 11:59 PM (stated: accepted until 11:59 PM the day before 2027-01-01) | Wed 12-30 | **44** | on-site, New York | S&T | ~25 min (RBCEARLYTALENT1 account should exist from the 11-02 Delaware application) |
-| 4 | New York Life - 2027 Business Strategy & Operations Summer Internship | 2026-12-31 (stated, rolling review) | Wed 12-30 | **44** | hybrid, 3 days in office | MASTER | ~25 min (new applicant account likely) |
-| 5 | Fox Corporation - Summer 2027 Ad Sales internship | 2027-01-10 (stated) | Sat 01-09 | **54** | on-site, New York | SALES | ~15 min plus a foxcareers account |
+| 1 | Traders at Berkeley - Berkeley Trading Competition (BTC 2027) | 2026-12-06 11:59 PM PST (stated) | Sat 12-05 | **18** | in person at Berkeley, Feb 27-28, 2027 | S&T | ~15-20 min (Google Form not readable without sign-in; see packet) |
+| 2 | Thrive Capital - Thrive Capital Summer Fellowship | 2026-12-11 (stated) | Thu 12-10 | **23** | in person, New York or San Francisco | AI FOUNDER | ~35 min (A3 is your own investment view; read it and own it) |
+| 3 | RBC Capital Markets - 2028 Global Markets Sales & Trading Summer Analyst, New York | 2026-12-31 11:59 PM (stated) | Wed 12-30 | **43** | on-site, New York | S&T | ~25 min (RBCEARLYTALENT1 account should exist from the 11-02 Delaware application) |
+| 4 | New York Life - 2027 Business Strategy & Operations Summer Internship | 2026-12-31 (stated, rolling review) | Wed 12-30 | **43** | hybrid, 3 days in office | MASTER | ~25 min (new applicant account likely) |
+| 5 | Fox Corporation - Summer 2027 Ad Sales internship | 2027-01-10 (stated) | Sat 01-09 | **53** | on-site, New York | SALES | ~15 min plus a foxcareers account |
 
-**If one thing gets done this week, make it #3, RBC 2028 (score 88).** It is the only item here on his real flagship cycle: class of 2029, Summer 2028 SA, eligible as stated. Its own packet says banks review SA pools on a rolling basis, so 12-31 is a hard stop, not a target. Berkeley sits first by date only.
+**If one thing gets done this week, make it #3, RBC 2028 (score 88).** It is the only item here on his real flagship cycle: class of 2029, Summer 2028 SA, eligible as stated. Banks review SA pools on a rolling basis, so 12-31 is a hard stop, not a target. Berkeley sits first by date only.
 
-**Why the last queue drained, said plainly.** Five queue items closed in five days, all unsubmitted: Dow Jones (11-13), Standard Chartered (11-15), Evercore ISI S&T (11-15, score 90), Evercore ISI Equity Research (11-15, 85) and SIG Capital Markets (est. 11-16, 83). Over the same stretch, all four drafts you marked `approved` on 11-11 were submitted that same day: Graham, Gemini x2 and Kalshi. **Approval is the step that turns a packet into a submission.** All five items above still read `review: pending` in `areas/career/drafts/`.
+**Approval is still the conversion step.** All four drafts marked `approved` on 11-11 were submitted the same day. Five dated queue items closed unsubmitted between 11-13 and 11-16, each still `review: pending`. All five items above read `review: pending` today, and the review folder holds 33 drafts with 0 approved.
 
-**Outside the cap, inside 14 days: Broadridge Summer 2027 Business Internship** (score 52, packet drafted). Workday re-read 11-17: `canApply: true`, *"Application Deadline: November 27th."* **10 days.** Role file: `areas/career/roles/broadridge-business-internship-summer-2027.md`.
+**Outside the cap, inside 14 days: Broadridge Summer 2027 Business Internship** (score 52, packet drafted). Workday CXS re-read 11-18: `canApply: true`, endDate 2026-11-27, *"Deadline: November 27th."* **9 days.** Role file: `areas/career/roles/broadridge-business-internship-summer-2027.md`.
 
-**Also closed since the last queue:** Citi Markets S&T SA 2027 (*"no longer open"*, 11-17) and HOF Capital VC Investment Intern (HTTP 410, *"no longer available"*). Neither was submitted.
+**Outside the cap, 16 days: DTCC x2, packeted today** under the class-year rule (both ask *"Expected graduation date: Spring2028"*; he is May 2029). Oracle REST re-read 11-18: ExternalPostedEndDate **2026-12-04 ~4:07 PM ET** on both.
+- Model Risk Management Intern, req 214401 (46): `areas/career/roles/dtcc-model-risk-management-intern-2027.md`. Attach FINANCE. Pick this one if you only do one.
+- Financial Risk & Governance Intern, req 214400 (44): `areas/career/roles/dtcc-financial-risk-governance-intern-2027.md`. Attach FINANCE.
+- Both are ~25 min for the first and ~10 min for the second. They sort behind the five above on score.
 
-**Behind the cap.** 21 undated open qualifiers, all `packet: drafted` (BNP Open Sophomore Summit, Tudor, Quadrillion, Loop Capital and others). They aren't queued because there's no close date to sort them by. `python bin/career/queue_query.py` lists them.
+**Behind the cap.** 21 undated open qualifiers, all `packet: drafted` (Quadrillion 91, Loop Capital Taxable 87, BNP Open Sophomore Summit 83 and others). They aren't queued because there's no close date to sort them by. `python bin/career/queue_query.py` lists them.
 
 ---
 ## 1. Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027)

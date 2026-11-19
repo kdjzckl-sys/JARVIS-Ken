@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-17"
+revisit: "2026-11-25"
 program: "not-insight"
 pay: "$120,000-$140,000 annual base, prorated (stated)"
 work_mode: "in-person"
@@ -51,3 +51,4 @@ None, deliberately. The posting prohibits GenAI on the application, so the essay
 - 2026-10-27 — hunter daily (late re-fire): Re-read first-party (Greenhouse 8876354002, updated 10-22): location still 'United States' with no city, 'no set application deadline ... until the program is at capacity', GenAI ban on the application stands. Stays watch 80, no hunter-drafted packet (the posting forbids it). Revisit shortened to 11-03 because capacity, not a date, closes it.
 - 2026-11-04 hunter-daily: Overdue revisit: Greenhouse 8876354002 live (updated 10-30). 'There is no set application deadline' and the Dec 2028-Jul 2029 graduation window are unchanged; $120k-140k prorated. GenAI ban on the application unchanged, so still no hunter-drafted packet. This is the only exact-class-year 2028 buy-side seat on the board and it fills by capacity, not date: every week it waits costs position. Re-dated 11-10.
 - 2026-11-12 — KEEP watch 80, revisit 11-10 -> 11-17. Overdue revisit actioned: Greenhouse API 200, updated 2026-11-09, location still 'United States' (no city, seat stays unverified). Verbatim: 'There is no set application deadline for this position. Candidates are considered as they apply, until the program is at capacity.' and 'any use of GenAI is strictly prohibited when completing this application.' Still Kenneth-written (no hunter packet), still capacity-filled: re-dated one week because position, not a date, is what it costs. https://boards-api.greenhouse.io/v1/boards/point72/jobs/8876354002
+- 2026-11-18 hunter daily: overdue revisit actioned. Greenhouse API 200, updated 2026-11-09T22:51:55-05:00, location 'United States'. 'no set application deadline' still present: True; GenAI ban still present: True. KEEP watch 80, no hunter-drafted packet (posting forbids GenAI). Revisit 11-17 -> 11-25.

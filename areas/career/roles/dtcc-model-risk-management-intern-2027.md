@@ -22,15 +22,17 @@ source_urls:
   - https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214401
   - https://ebxr.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%22214401%22,siteNumber=CX_1
 lead_urls: []
-crm_link: ""
-packet: none
-cv_variant: "MASTER"
+crm_link: "none (2 cold CRM files mention DTCC in a bio line; not a path)"
+packet: drafted
+cv_variant: "FINANCE"
 ats: ""
 reviewed: ""
 sourced: 2026-11-08
 applied: ""
 revisit: ""
-last_verified: 2026-11-08
+last_verified: 2026-11-18
+resume_as_of: 2026-11-12
+cv_note: "Diverges from the fit-other MASTER default: the FOMC model-validation project, the only direct evidence for this seat, is printed on FINANCE, not MASTER (MASTER text layer re-read 2026-11-18)."
 ---
 
 # DTCC: Model Risk Management Intern [2027 Internship Program] (req 214401)
@@ -42,10 +44,66 @@ The best of the three DTCC seats for him. Model validation means writing Python/
 Posting, verbatim: *"Expected graduation date: Spring2028"*, *"Minimum GPA: 3.2"*, *"Authorization to work permanently in the United States without current or future sponsorship."* Kenneth graduates May 2029, so this is a class-year miss: `eligible: no`. Per the 2026-09-03 class-year rule that alone does not route it to watch or killed, and Kenneth's standing instruction is to apply regardless of class year. The resume says Expected May 2029 and stays that way; nothing in a packet may alter it. GPA: resume prints Expected 3.8, above the 3.2 floor. Work authorization: `profile.yml` records authorized without sponsorship, which matches the posting's wording.
 
 ## Referral path
-None checked in this pass (verification-only pass). Hand to extro if a DTCC contact surfaces in areas/network/contacts/.
+
+None warm. A 2026-11-18 grep of `areas/network/contacts/` for DTCC returns two files, `elisabeth-kirby.md` (Tradeweb) and `shelly-brown.md` (MIAX). Both are `status: cold` and mention DTCC only in a bio line. Neither is a path in. Extro is 20+ drafts deep unsent, so no referral ask is generated. Apply direct.
 
 ## Packet
-None yet. Packet mode builds it when promoted into the apply queue (5-item cap). Close 2026-12-04 (26 days) leaves time. The posting does not say whether review is rolling, so do not assume there is no first-mover edge.
+
+### Header
+**DTCC · Model Risk Management Intern [2027 Internship Program], req 214401 · closes 2026-12-04 4:08 PM ET (ExternalPostedEndDate 2026-12-04T21:08Z, re-read 2026-11-18) · $27-$40/hour · Jersey City, hybrid 3 days in office.**
+**Time to submit: ~25 min** first DTCC application (Oracle candidate account, upload, letter, screening questions); ~10 min if FRG is already in.
+resume_as_of: 2026-11-12 (FINANCE PDF). Class-year miss (Spring 2028 asked, May 2029 actual): packeted under the class-year rule, score 46.
+
+### Where to apply
+https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214401
+
+### CV variant + ATS result
+**FINANCE, a deliberate divergence from the table's MASTER default for fit-other.** The MASTER PDF no longer prints the FOMC engine, and that model-validation project is the only direct evidence for this seat. A packet built on it has to attach the resume that shows it.
+
+### Tailored resume bullets
+- Built an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, scored walk-forward on 233 meetings on point-in-time ALFRED vintages: 84.6% directional accuracy against a 68.7% always-hold baseline.
+- Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
+- Built a three-statement model, DCF and comparable company analysis on Li Auto Inc. in a four-person Point72 equity research case team; delivered a Buy-rated pitch with sensitivity and an explicit risk/reward case.
+- Investment Banking Intern (Deal Sourcing), Acquisition Network: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements; advanced 100+ to the pre-LOI stage.
+
+### Cover letter (about 260 words; built to `os/career/cover-letters/PLAYBOOK.md`)
+
+Dear DTCC Early Talent Recruiting Team,
+
+I'm a Mathematical Finance sophomore at Seton Hall (GPA 3.9, expected May 2029), and I built a Python model of Federal Reserve decisions, then tested it against the hardest benchmark I could find, which beat it. I'm applying for the Model Risk Management Intern role in the 2027 Summer Internship Program.
+
+The model is an ordered logit, written in dependency-free Python and scored walk-forward on 233 FOMC meetings using point-in-time ALFRED vintages, so each forecast only used data that was public at the time. It reached 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip instead of a baseline it could beat, and published the result: the market prices moves 18.5 points better at equal false-alarm cost. Checking assumptions, testing out of sample and writing down what failed is the part of that project I learned the most from.
+
+On the finance side, I worked on the three-statement model, DCF and comps for a four-person Point72 equity research case on Li Auto. At Acquisition Network I screened 300+ lower middle-market companies from their CIMs and financial statements.
+
+Model Risk Management interests me because DTCC's models feed the margin and liquidity that clearing members meet every day, so a weak assumption shows up in what the market posts. I would like to learn validation from a team where that is the stake.
+
+I live in Hoboken, so three days a week in Jersey City works. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+
+Kenneth Lionel
+
+### Short-answer bank
+**Why Model Risk Management? (if asked, ~100 words)** I learned the most from my Fed model on the day it lost. I benchmarked it against fed funds futures instead of an always-hold baseline, and the market came out 18.5 points better. Model validation is that step done as a job: independent testing of assumptions, performance and behavior, written up so governance can act on it. Doing it at DTCC means the models in question set real margin and liquidity.
+
+**Programming / technical tools?** Python (the Fed model is dependency-free Python), Excel for financial statements and valuation. I have not used R or Power BI. Say so, and say you would learn whichever one the team uses.
+
+**Expected graduation date:** May 2029. Enter it as it is. The posting asks for Spring 2028; that is the one hard miss, and it is recorded `eligible: no`.
+
+**GPA:** 3.9 / 4.0 (as printed on the FINANCE resume). The posting minimum is 3.2.
+
+**Authorized to work permanently in the US without sponsorship now or in the future?** Yes / no sponsorship needed, per profile. Confirm before you click.
+
+**How did you hear about this role?** DTCC careers site.
+
+**Preferred location:** Jersey City, NJ (570 Washington Blvd). Do not pick Dallas.
+
+**Have you applied for another DTCC internship?** If you also submit Financial Risk & Governance (req 214400), say yes and name it.
+
+### What's missing: Kenneth must supply
+- Oracle candidate account on DTCC's CX_1 site, EEO answers, the work-authorization click, submit.
+- Attach **FINANCE**, not MASTER (see CV variant above).
+- If DTCC only lets you choose one, choose this one.
 
 ## Log
 - 2026-11-08 - Sourced from a batch of 5 candidates. Verified first-party via DTCC's Oracle HCM candidate-experience page (HTTP 200, SPA) and its requisition REST endpoint (HTTP 200): ExternalPostedStartDate 2026-08-25, ExternalPostedEndDate 2026-12-04, primary location Jersey City NJ, hybrid '3 days in office and 2 days remote', salary-range field 'Intern-$27-$40/hour'. Posting is open now. Gate: pass. Filed open, packet none, score 46. The rendered SPA page was not read in a browser; the data came from the same backend the page loads, so Kenneth should confirm on the page before submitting.
+- 2026-11-18 - hunter daily: re-read Oracle REST first-party (HTTP 200): ExternalPostedEndDate unchanged, 2026-12-04 ~4:07 PM ET, 16 days. Packet built under the class-year rule (owed since 11-17). Referral: none. cv_variant FINANCE. resume_as_of 2026-11-12. Not in the queue (score <70); the draft lands in drafts/ for review.

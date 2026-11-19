@@ -1,17 +1,56 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-17
-last_verified: 2026-11-17
-next_pass: 2026-11-18
+last_pass: 2026-11-18
+last_verified: 2026-11-18
+next_pass: 2026-11-19
 board_status: live
 roles_total: 320
 queue_live: 5
-queue_method: "2026-11-17 daily: Evercore ISI S&T + ER (11-15) and SIG 11259 (est 11-16) CLOSED unsubmitted; Citi Markets S&T SA and HOF Capital closed. Queue refilled by close date: Berkeley 12-06 (19d), Thrive 12-11 (24d), RBC 2028 12-31 (44d), NYL 12-31 (44d), Fox 01-10 (54d). Outside the cap inside 14d: Broadridge 11-27 (10d, 52)."
-sweep_status: "2026-11-17: 55 boards, 6302 postings, 1 net-new (Brex SWE intern, KILLED: seat gate, SF). Drift 12: HOF 410 = closed; 5 Workday 429 rate limits; Citadel 403 bot wall; Future Founders transient; Robinhood host redirect; Berkeley/MIT/Valiant login walls. Old Mission unreachable."
+queue_method: "2026-11-18 daily: same five, all re-read first-party, closes unchanged: Berkeley 12-06 (18d), Thrive 12-11 (23d), RBC 2028 12-31 (43d), NYL 12-31 (43d), Fox 01-10 (53d). Outside the cap: Broadridge 11-27 (9d, 52); DTCC MRM 46 + FRG 44 12-04 (16d), packeted today under the class-year rule."
+sweep_status: "2026-11-18: 55 boards, 6258 postings, 0 net-new. Drift 11, all known patterns: RBC 2028 + Broadridge 429 resolved by single CXS GET (canApply true); Blackstone/HL/RBC 2027/State Street 429 rate limits; Citadel 403 bot wall; Future Founders transient (HTTP 000 on retry); Robinhood host redirect (API 200, live); Berkeley/MIT/Valiant 401 login walls (Berkeley + MIT pages 200). Old Mission unreachable."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-18 (hunter daily)
+
+**(0) Sweep.** 55 boards, 6,258 postings, **0 net-new**. Drift 11, read line by line, nothing new:
+- Workday 429s are rate limits. Single CXS GETs went through for RBC 2028 and Broadridge, both `canApply: true`. Blackstone BXPE, Houlihan Lokey corp-dev, RBC 2027 Delaware and State Street were not re-read.
+- Citadel Securities 403 is the bot wall.
+- Future Founders failed again on retry (HTTP 000, transient). It stays watch, and the 12-06 ED date is not re-read.
+- Robinhood MOVED is the host redirect. The Greenhouse API returns 200 for 8357464, updated 2026-11-13, so the role is live.
+- Berkeley, MIT and Valiant 401 are login walls on the forms. The Berkeley and MIT pages themselves read 200.
+
+The Old Mission board was unreachable again. CV routing: 0 MISSING.
+
+**(A) Deadlines, re-read first-party. Nothing moved, nothing closed.**
+- Queue: Berkeley 12-06 (18d), Thrive 12-11 (23d), RBC 2028 12-31 (43d), NYL 12-31 (43d), Fox 01-10 (53d).
+- Broadridge 11-27: **9 days**, `canApply: true`.
+- DTCC x4 (FRG, MRM, App Dev, CCR): Oracle REST ExternalPostedEndDate 2026-12-04 ~4:00-4:08 PM ET, **16 days**. Each one asks for a Spring 2028 or May 2028 graduation date.
+- Rotman RITC 12-04 (16d): *"Registration deadline: December 4, 2026, 11:59PM EST"*. It stays watch (55).
+- MIT 12-06 (18d): *"Application deadline: Sunday, December 6, 2026 at 11:59 PM ET"*. It stays watch (65).
+
+No promotions, no demotions.
+
+**(B) Sourced: 0. No web pass, on purpose.** The sweep found 0 net-new. The review folder holds 31 drafts pending and 0 approved, and the last five dated queue items closed unsubmitted. More inventory moves nothing. Kills: 0.
+
+**(C) Packets: 2 new, closing the 11-17 under-delivery.**
+- **DTCC Model Risk Management (46)**, cv_variant FINANCE. This deliberately diverges from the fit-other MASTER default: the MASTER PDF no longer prints the FOMC engine, which is the only model-validation evidence for the seat. The reason is recorded as `cv_note`.
+- **DTCC Financial Risk & Governance (44)**, FINANCE.
+
+Both packets were built from the FINANCE text layer, `resume_as_of: 2026-11-12`. Referral search: two cold CRM files mention DTCC in a bio line (elisabeth-kirby, shelly-brown). Neither is a path in. FRG's stale eligibility line "Expected 3.8" now reads the resume's 3.9 / 4.0.
+
+Gates:
+- `cv_route check`: 0 MISSING (review 9; MRM is the new deliberate one).
+- `claims`: 0.
+- `prose`: 2 (the same BBVA pair, left for a human).
+
+**Queue.** Unchanged membership. Both DTCC packets sort behind the five on score and land in `drafts/` only. Nothing in the queue closes inside 14 days.
+
+**Overdue revisits (queue_query --check).** Point72 Academy IA Summer 2028 (watch 80, GenAI-banned application, so no hunter packet) was re-read and logged in its role file. Owner AE (46), Sardine BDR (44) and Stifel Sophomore Explorers (52) are 1 day overdue and were NOT re-read this pass. The next pass owes them.
+
+**Open >=70 with no packet: none.** queue_query lists 5 dated plus 21 undated qualifiers, all `packet: drafted`.
 
 ## Pass 2026-11-17 (hunter daily, ~17:00 ET)
 

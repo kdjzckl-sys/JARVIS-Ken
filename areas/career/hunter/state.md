@@ -319,3 +319,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-17 17:05 | sourced 1 / packets 0 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 0 -->
   [daily] Queue drained, refilled: Evercore ISI S&T (90) + ER (85) CLOSED 11-15 and SIG 11259 (83) CLOSED est 11-16, all unsubmitted; Citi Markets + HOF (410) closed. New queue Berkeley 19d / Thrive 24d / RBC 2028 44d / NYL 44d / Fox 54d, all re-read first-party. Broadridge 10d outside cap. 4 roles synced open->applied (Kenneth submitted 11-11: Graham, Gemini x2, Kalshi). Sourced Brex SWE intern, KILLED (seat gate, SF). NYL reviewer run (first), revised once. 0 new packets. Owed: DTCC FRG/MRM class-year packets. 11-15 rebuild left no marker. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-17-hunter-daily.md
+
+- 2026-11-18 22:57 | sourced 0 / packets 2 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 2 -->
+  [daily] Nothing moved: queue Berkeley 18d / Thrive 23d / RBC 2028 43d / NYL 43d / Fox 53d, all re-read first-party, unchanged. Broadridge 9d (52, outside cap). DTCC MRM (46) + FRG (44) packeted, closing the 11-17 under-delivery; close 12-04 ~4 PM ET (16d), FINANCE attach (MRM diverges from MASTER, cv_note). Sweep 0 net-new, drift 11 all known. No web sourcing (31 drafts pending / 0 approved). Gates 0/0/2. No open >=70 role without a packet. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-18-hunter-daily.md
