@@ -123,6 +123,73 @@ def other_live() -> list[dict]:
     return out
 
 
+OWNER_SKIP_NAMES = ("supply.json", "rewrite-queue.json")
+
+
+def other_owner_index(qpath: Path, now_ts: float | None = None) -> list[tuple[str, str]]:
+    """ultron RG4-P2-2: one owner per person, checked at send time from the transport's OWN
+    enumeration of the outbox, not other_live()'s */drafts.json glob (that glob never saw
+    */*.md, and the renamed autopilot queue dropped out of it). Returns (source, lowercased
+    text) for every **/*.json and */*.md under the outbox touched in the last 21 days, minus
+    held/, supply.json, rewrite-queue.json and the queue's own folder (or only the queue file
+    itself when it sits at the outbox root). A source that exists but cannot be read raises
+    GateUnavailable: deny all."""
+    root = P.OUTBOX.resolve()
+    q = qpath.resolve()
+    own = None if q.parent == root else q.parent
+    cutoff = (dt.datetime.now().timestamp() if now_ts is None else now_ts) - LIVE_DAYS * 86400
+    out: list[tuple[str, str]] = []
+    for f in sorted({*root.glob("**/*.json"), *root.glob("*/*.md")}):
+        rel = f.relative_to(root)
+        if rel.parts[0].lower() == "held" or f.name.lower() in OWNER_SKIP_NAMES:
+            continue
+        if f == q or (own is not None and own in f.parents):
+            continue
+        try:
+            if f.stat().st_mtime < cutoff:
+                continue
+            text = f.read_text(encoding="utf-8-sig", errors="replace").lower()
+        except FileNotFoundError:
+            continue                    # deleted between the glob and the read: not a live draft
+        except OSError as exc:
+            raise P.GateUnavailable(f"cannot read outbox source {rel.as_posix()}: {exc!r}") from exc
+        out.append((rel.as_posix(), text))
+    return out
+
+
+def owner_conflicts(m: dict, index: list[tuple[str, str]]) -> list[str]:
+    """Hold an item whose contact id or address appears in any other pack (RG4-P2-2):
+    SHU cards, LinkedIn notes, another Gmail pack. Two owners = a possible double first touch."""
+    sid = str(m.get("id") or "").strip().lower()
+    to = str(m.get("to") or "").strip().lower()
+    pats = []
+    if P.SLUG.fullmatch(sid):
+        pats.append(re.compile(r"(?<![a-z0-9-])" + re.escape(sid) + r"(?![a-z0-9-])"))
+    if to:
+        pats.append(re.compile(r"(?<![a-z0-9._%+'-])" + re.escape(to) + r"(?![a-z0-9-]|\.[a-z0-9])"))
+    srcs = [src for src, text in index if any(p.search(text) for p in pats)]
+    if not srcs:
+        return []
+    more = f" (+{len(srcs) - 2} more)" if len(srcs) > 2 else ""
+    return [f"contact also drafted in {', '.join(srcs[:2])}{more}: one owner per person"]
+
+
+def live_queue_refusal(a, now: dt.datetime) -> str | None:
+    """ultron RG4-P2-2(e): a live run names its queue. The default send-day/<ET date>.json is
+    the queue SEND.html cards for SHU (run-autopilot.ps1 regenerates it daily), so it is never
+    a live Gmail queue, named or not."""
+    if not getattr(a, "live", False):
+        return None
+    if not a.queue:
+        return ("send-next --live needs an explicit --queue; the default send-day/<date>.json is "
+                "the SHU card queue")
+    q = str(queue_path(a.queue, now)).replace("\\", "/").lower()
+    sd = str((P.OUTBOX / "send-day").resolve()).replace("\\", "/").lower().rstrip("/") + "/"
+    if q.startswith(sd):
+        return "send-day/*.json is carded on SEND.html for SHU; it is never a live Gmail queue"
+    return None
+
+
 PERMANENT_HOLD = "this address has written to Kenneth"
 SENT_HOLD = "Kenneth's Gmail already sent to this address"
 
@@ -144,8 +211,8 @@ def ledger_holds(L: Ledger, day: str) -> dict[str, str]:
     return out
 
 
-def evaluate(queue: list[dict], L: Ledger, today: dt.date) -> list[tuple[dict, list[str]]]:
-    """Run the full policy over the queue. Gate-load failures deny everything."""
+def evaluate(queue: list[dict], L: Ledger, today: dt.date, qpath: Path) -> list[tuple[dict, list[str]]]:
+    """Run the full policy over the queue (read from `qpath`). Gate-load failures deny everything."""
     live = queue + [x for x in other_live() if x.get("id") not in {q.get("id") for q in queue}]
     tx = L.tx_rows()
     sent_hooks = {f"auto-sent {r.get('contact')} {r.get('day')} para {i + 1}": h
@@ -154,15 +221,22 @@ def evaluate(queue: list[dict], L: Ledger, today: dt.date) -> list[tuple[dict, l
     try:
         held = P.held_claim_ids(today.isoformat())
         rows = P.gate_scores(queue)
+        owners = other_owner_index(qpath)
     except P.GateUnavailable as exc:
         return [(m, [f"DENY ALL: {exc}"]) for m in queue]
     outcomes = P.outcome_rows()
     touched = L.touched()
     holds = ledger_holds(L, today.isoformat())
+    # RG4-P2-1: gate_scores is keyed by id, so two items under one id share ONE verdict (the
+    # last one scored) while eligible[0] sends the first body. Every copy of a duplicated id denies.
+    ids = [str(q.get("id") or "") for q in queue]
     out = []
     for m in queue:
         r = P.check_message(m, live, held=held, sent_hooks=sent_hooks, sent_bodies=sent_bodies,
                             ledger_touched=touched, outcomes=outcomes, gate_rows=rows, today=today)
+        if ids.count(str(m.get("id") or "")) > 1:
+            r.append("duplicate id in the queue: one item per contact")
+        r.extend(owner_conflicts(m, owners))
         if m.get("id") in holds:
             r.append(holds[m["id"]])
         out.append((m, r))
@@ -304,7 +378,7 @@ def cmd_check(a) -> int:
         print(f"no queue at {q}")
         return 0
     L = Ledger()
-    res = evaluate(load_queue(q), L, P.to_eastern(now).date())
+    res = evaluate(load_queue(q), L, P.to_eastern(now).date(), q)
     ok = [m for m, r in res if not r]
     print(f"queue {q.relative_to(P.REPO)}: {len(ok)}/{len(res)} eligible to auto-send")
     if a.summary:
@@ -323,8 +397,8 @@ def cmd_check(a) -> int:
 def cmd_hooks(a) -> int:
     now = now_utc()
     q = queue_path(a.queue, now)
-    res = evaluate(load_queue(q), Ledger(), P.to_eastern(now).date())
-    keys = ("hook", "shared with", "names nothing specific", "recipient-specific anchor", "personal paragraph")
+    res = evaluate(load_queue(q), Ledger(), P.to_eastern(now).date(), q)
+    keys =("hook", "shared with", "names nothing specific", "recipient-specific anchor", "personal paragraph")
     bad = 0
     for m, r in res:
         r = [x for x in r if any(k in x for k in keys)]
@@ -389,6 +463,10 @@ def cmd_manifest(a) -> int:
 
 def cmd_send_next(a) -> int:
     now = now_utc()
+    why = live_queue_refusal(a, now)     # RG4-P2-2(e): before the ledger, before anything else
+    if why:
+        print(f"refused: {why}")
+        return 3
     try:
         L = Ledger()
         L.lock()
@@ -430,7 +508,7 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
     if not q.exists():
         print(f"no queue at {q}; nothing to send")
         return 0
-    res = evaluate(load_queue(q), L, today)
+    res = evaluate(load_queue(q), L, today, q)
     eligible = [m for m, r in res if not r]
     print(f"queue {q.name}: {len(eligible)}/{len(res)} eligible")
     if not eligible:

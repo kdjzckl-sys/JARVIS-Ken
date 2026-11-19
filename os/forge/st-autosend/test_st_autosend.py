@@ -698,6 +698,128 @@ class WriteThrough(Base):
         self.assertEqual(seen["input"], BODY)
 
 
+class Regate4Evaluate(Base):
+    """ultron regate4 (2026-11-18): evaluate() over a whole queue, real policy, no real CRM/ledger."""
+
+    def setUp(self):
+        super().setUp()
+        self.ltmp = Path(tempfile.mkdtemp())
+        self.L = Ledger(self.ltmp)
+        self.outbox = self.tmp / "outbox"
+        (self.outbox / "mypack").mkdir(parents=True)
+        self.qpath = self.outbox / "mypack" / "queue.json"
+        self.qpath.write_text("[]", encoding="utf-8")
+        self.patches = [mock.patch.object(R.P, "held_claim_ids", return_value=set()),
+                        mock.patch.object(R, "other_live", return_value=[]),
+                        mock.patch.object(R.P, "outcome_rows", return_value=[]),
+                        mock.patch.object(R.P, "OUTBOX", self.outbox)]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        shutil.rmtree(self.ltmp, ignore_errors=True)
+        super().tearDown()
+
+    def ev(self, queue):
+        return R.evaluate(queue, self.L, dt.date(2026, 10, 27), self.qpath)
+
+    # ---- RG4-P2-1: one item per contact; a duplicate id cannot borrow another copy's gate verdict
+    def test_single_item_control_is_eligible(self):
+        self.assertEqual(self.ev([msg()])[0][1], [])
+
+    def test_duplicate_ids_deny_every_copy(self):
+        other = msg(body=BODY.replace("I am curious what changed", "I would like to hear what changed"))
+        for order in ([msg(), other], [other, msg()]):
+            res = self.ev(order)
+            self.assertEqual(len(res), 2)
+            for _, r in res:
+                self.assertIn("duplicate id in the queue: one item per contact", r)
+
+    # ---- RG4-P2-2 (transport half): one owner per person, from the transport's own outbox scan
+    def put(self, rel, text, age_days=0):
+        f = self.outbox / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text, encoding="utf-8")
+        if age_days:
+            import os
+            t = dt.datetime.now().timestamp() - age_days * 86400
+            os.utime(f, (t, t))
+        return f
+
+    def owners(self, m=None):
+        return [x for x in self.ev([m or msg()])[0][1] if "one owner per person" in x]
+
+    def test_id_in_another_pack_holds(self):
+        self.put("2026-11-09-shu-redraft/drafts/pat-test.json", '{"id": "pat-test", "body": "x"}')
+        self.assertTrue(self.owners())
+        self.assertIn("2026-11-09-shu-redraft/drafts/pat-test.json", self.owners()[0])
+
+    def test_address_in_another_pack_holds(self):
+        self.put("other/drafts.json", '[{"id": "someone-else", "to": "TP@example.com", "body": "x"}]')
+        self.assertTrue(self.owners())
+
+    def test_md_card_one_level_down_holds(self):
+        self.put("2026-10-22-shu-fi/pat-test.md", "# Pat Test\n\nTo: tp@example.com\n")
+        self.assertTrue(self.owners())
+
+    def test_send_day_queue_holds(self):
+        self.put("send-day/2026-10-27.json", '[{"id": "pat-test", "to": "tp@example.com"}]')
+        self.assertTrue(self.owners())
+
+    def test_excluded_sources_do_not_hold(self):
+        txt = '[{"id": "pat-test", "to": "tp@example.com"}]'
+        self.put("held/career-autopilot-dryrun/drafts.json", txt)
+        self.put("send-day/supply.json", txt)
+        self.put("send-day/rewrite-queue.json", txt)
+        self.put("mypack/extro-drafts.json", txt)          # the queue's own folder
+        self.put("old-pack/drafts.json", txt, age_days=30)  # untouched for 30 days
+        self.put("root-note.md", txt)                      # */*.md only, per the audit
+        self.put("other/drafts.json", '[{"id": "pat-test-2", "to": "tp@example.community"}]')  # boundaries
+        self.assertEqual(self.owners(), [])
+
+    def test_queue_at_outbox_root_excludes_only_itself(self):
+        self.qpath = self.outbox / "st-emails.json"
+        self.qpath.write_text('[{"id": "pat-test", "to": "tp@example.com"}]', encoding="utf-8")
+        self.assertEqual(self.owners(), [])
+        self.put("emails.json", '{"emails": [{"id": "pat-test"}]}')
+        self.assertTrue(self.owners())
+
+    def test_unreadable_source_denies_all(self):
+        (self.outbox / "other" / "unreadable.json").mkdir(parents=True)   # a .json that cannot be read
+        r = R.evaluate([msg()], self.L, dt.date(2026, 10, 27), self.qpath)[0][1]
+        self.assertTrue(any(x.startswith("DENY ALL") and "unreadable.json" in x for x in r), r)
+
+
+class LiveQueue(unittest.TestCase):
+    """RG4-P2-2(e): send-next --live names its queue and never sends a send-day/ queue."""
+    NOW = dt.datetime(2026, 11, 19, 15, 0, tzinfo=UTC)
+
+    def a(self, live=True, queue=None):
+        import argparse
+        return argparse.Namespace(live=live, queue=queue, headed=False)
+
+    def test_live_without_queue_refuses(self):
+        self.assertIn("explicit --queue", R.live_queue_refusal(self.a(), self.NOW))
+
+    def test_live_send_day_queue_refuses(self):
+        for qq in ("areas/network/outbox/send-day/2026-11-19.json", "areas/network/outbox/SEND-DAY/x.json",
+                   "areas/network/outbox/career-autopilot/../send-day/2026-11-19.json"):
+            self.assertIn("never a live Gmail queue", R.live_queue_refusal(self.a(queue=qq), self.NOW), qq)
+
+    def test_named_autopilot_queue_and_dry_runs_pass(self):
+        q = "areas/network/outbox/career-autopilot/autopilot-queue.json"
+        self.assertIsNone(R.live_queue_refusal(self.a(queue=q), self.NOW))
+        self.assertIsNone(R.live_queue_refusal(self.a(live=False), self.NOW))
+
+    def test_main_refuses_before_the_ledger(self):
+        with mock.patch.object(R, "Ledger", side_effect=AssertionError("ledger touched")):
+            self.assertEqual(R.main(["send-next", "--live"]), 3)
+            self.assertEqual(R.main(["send-next", "--live", "--queue",
+                                     "areas/network/outbox/send-day/2026-11-19.json"]), 3)
+
+
 class FakeSession:
     """Stands in for transport.Session: Gmail answers come from a dict, no Chrome."""
     instances: list = []
@@ -766,7 +888,7 @@ class SendNextFlow(unittest.TestCase):
         self.saved = (R.preflight, R.evaluate, R.queue_path, R.record_send, transport.Session, R.pacing_blockers)
         R.preflight = lambda L, live, now: []
         R.pacing_blockers = lambda L, now: []
-        R.evaluate = lambda queue, L, today: [(self.m, [])]
+        R.evaluate = lambda queue, L, today, qpath: [(self.m, [])]
         R.queue_path = lambda arg, now: self.q
         def fake_record(slug, day, body):
             # ultron RG2-P2-2: no write-through while a signed-in session is alive

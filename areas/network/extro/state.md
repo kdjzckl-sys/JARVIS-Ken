@@ -1751,3 +1751,6 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 
 - 2026-11-18 23:12 | sourced 3 / drafted 6 | slug: extro-daily -- re-fire vs the 23:00 queue. New: jacqueline-desautels (associate, QB), hannah-akdemir (vp, BlackRock), caroline-rose (vp, Barclays), all Markets Media WIF winners 11-16. Drafts: andrew-youngberg + albert-savastano report-backs, denzel-boateng rewrite, 3 Part B notes; alison-kruse + anthony-gonzalez re-dated in place. Held: tessa-benson-greenwald (no published hours), christine-milano (booking, not an intro). Nothing sent.
 <!-- draft-count: 6 -->
+
+- 2026-11-19 15:40 | sourced 3 / drafted 2 | slug: extro-daily -- new: jing-ma (vp, WorldQuant), louise-cohn (vp, Marex), amanda-mcadams (vp, Roth, blocked_by matthew-casamassima). Drafts in connect/drafts/2026-11-19.md. Queue unchanged since the 11-18 23:00 build (09:30 refresh missing). Pointers only, no date stale. Nothing sent.
+<!-- draft-count: 2 -->
