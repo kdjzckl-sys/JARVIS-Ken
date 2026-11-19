@@ -434,32 +434,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
 [?] [2026-11-12 15:47] — "I have a real word for it. No? And it's a... No? It's a... No. No. No. No." (garbled voice; no context)
 [?] [2026-11-16 16:22] — "is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story." (ambient voice fragment; no work context)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-17): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-17 17:39] kenny ran — areas\personal\kenny\podcast-brief.md (turns=8, cost=$0.7708)
-[2026-11-17 17:54] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-17-1755.md (turns=20, cost=$2.1957)
-- [2026-11-17 17:55] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-11-17 18:15] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-17-hunter-daily.md (turns=37, cost=$4.1161)
-[2026-11-17 18:21] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-17-extro-daily-refire.md (turns=29, cost=$2.5497)
-[2026-11-17 18:21] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-17-extro-daily-refire.md at 7/20, retry skipped (cap=2 median=2.79) - weakest: actionability (The brief has no new drafts and shows no draft text, and the one draft fixed in place (henry-steck) still got a REWRITE from the gate (SIGNAL 59 against a floor of 60), so there is nothing to send as-is.)
-[2026-11-17 18:36] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-17-pirate-alumni-refire.md (turns=32, cost=$2.3052)
-[2026-11-17 18:53] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.7693)
-- [2026-11-17 20:25] feed-puller dropped 2 new clipping(s) into the triage queue
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-17)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-17)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-18): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-
-- 2026-11-18 auctus-call-prep: 8 callback(s) due, 1 Lost lead(s) at their revisit date. DM-first sheet: os/auctus/dial/sheets/2026-11-18.md. Live: /dial -> DM-first.
-
-[2026-11-18 08:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-18-markets-premarket.md (turns=13, cost=$0.9156)
-[2026-11-18 09:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-18-markets-premarket.md (turns=16, cost=$2.1757)
-[2026-11-18 09:10] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-11-18-njny-accounting.md (turns=37, cost=$3.4655)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-18)
-[2026-11-18 09:17] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-18-extro-daily.md (turns=27, cost=$2.5955)
-[2026-11-18 09:19] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-11-18-re-appraisal-firms.md (turns=48, cost=$3.0232)
-[2026-11-18 09:23] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-18-executive-brief.md (turns=21, cost=$1.9452)
-[2026-11-18 09:26] vision queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in vision-daily.md.
-[2026-11-18 09:27] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $0.87, turns=7, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-11-18T09-25-38.log)
-[2026-11-18 09:35] chairman FAILED — API budget_exhausted: budget_exhausted
+[2026-11-18 09:44] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-18T09-40-37.log) (turns=5, cost=$0.9245)

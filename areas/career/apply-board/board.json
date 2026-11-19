@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-17",
+ "generated": "2026-11-18",
  "dated": [
   {
    "slug": "traders-at-berkeley-berkeley-trading-competition-2027",
@@ -7,7 +7,7 @@
    "role": "Berkeley Trading Competition 2027 (BTC 2027)",
    "closes": "2026-12-06",
    "safe": "2026-12-05",
-   "days": 19,
+   "days": 18,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -117,7 +117,7 @@
    "role": "Thrive Capital Summer Fellowship",
    "closes": "2026-12-11",
    "safe": "2026-12-10",
-   "days": 24,
+   "days": 23,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -220,26 +220,6 @@
       {
        "label": "",
        "text": "\"Summer in New York\" in A4 assumes you're available June–August 2027. Confirm that before you submit."
-      },
-      {
-       "label": "",
-       "text": "2026-11-01 20:55 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. 40 days. Its packet was missing from apply-queue.md (manifest #5 had no inline section since 10-30); the 11-01 rebuild restores it verbatim."
-      },
-      {
-       "label": "",
-       "text": "2026-11-04 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', interviews begin January 2027. 37 days."
-      },
-      {
-       "label": "",
-       "text": "2026-11-05 08:30 hunter daily: Re-verified first-party: fellows.thrivecap.com \"Deadline ... December 11, 2026\". 36 days remaining."
-      },
-      {
-       "label": "",
-       "text": "2026-11-06 - Re-verified first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027'. 35 days. Deferred above the cap behind five closes inside 10 days."
-      },
-      {
-       "label": "",
-       "text": "2026-11-12 — overdue revisit (due 11-10) done (https://fellows.thrivecap.com/): HTTP 200, title 'Thrive Capital Summer Fellowship 2027', Apply button live, verbatim 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. Unchanged, 29 days. revisit 2026-11-10 -> 2026-11-19 (weekly re-verify until inside 14 days, then daily passes carry it)."
       }
      ]
     }
@@ -251,7 +231,7 @@
    "role": "2028 Capital Markets, Global Markets Sales & Trading Summer Analyst",
    "closes": "2026-12-31",
    "safe": "2026-12-30",
-   "days": 44,
+   "days": 43,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -387,7 +367,7 @@
    "role": "2027 Business Strategy & Operations Summer Internship",
    "closes": "2026-12-31",
    "safe": "2026-12-30",
-   "days": 44,
+   "days": 43,
    "work_mode": "hybrid",
    "pay": "paid",
    "insight": false,
@@ -403,7 +383,7 @@
      "items": [
       {
        "label": "",
-       "text": "New York Life — 2027 Business Strategy & Operations Summer Internship · Req 95079 · applications accepted through\n2026-12-31 (stated), reviewed on a rolling basis, interview invites by end of January · ~25 minutes: a new account on New\nYork Life's applicant site is likely (your click), then a standard form. No resume edit needed: the MASTER PDF already prints\nGPA 3.9.\n\nApply at: https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states\n(the job's own page; its Apply button opens the application).\n\nCV to attach: `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - MASTER.pdf` (cv_variant set by\n`cv_route.py`, check ok). ATS: PASS 2026-11-12, exit 0: text layer 4,565 chars, name, email, phone and LinkedIn all parse,\nsections in order, prints \"GPA: 3.9 / 4.0\". Keyword coverage is low at 16.7% of the top 30 terms: the misses are \"operations\",\n\"business processes\", \"data\", \"collaboration\", \"problem-solving\" and NYL boilerplate. Nothing was added. The page shows the work\nbut not the posting's nouns, and a person reading it will see the process work; the parser won't. A STRATEGY variant exists\n(11-04 build), but cv_route did not set it. Switching is Kenneth's call, not hunter's."
+       "text": "New York Life — 2027 Business Strategy & Operations Summer Internship · Req 95079 · applications accepted through\n2026-12-31 (stated), reviewed on a rolling basis, interview invites by end of January · ~25 minutes: a new account on New\nYork Life's applicant site is likely (your click), then a standard form. No resume edit needed: the MASTER PDF already prints\nGPA 3.9.\n\nApply at: https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states\n(the job's own page; its Apply button opens the application).\n\nCV to attach: `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - MASTER.pdf` (cv_variant set by\n`cv_route.py`, check ok). ATS: PASS 2026-11-12, re-run 2026-11-17 against the live posting text (exit 0), exit 0: text layer 4,565 chars, name, email, phone and LinkedIn all parse,\nsections in order, prints \"GPA: 3.9 / 4.0\". Keyword coverage is low at 16.7% of the top 30 terms: the misses are \"operations\",\n\"business processes\", \"data\", \"collaboration\", \"problem-solving\" and NYL boilerplate. Nothing was added. The page shows the work\nbut not the posting's nouns, and a person reading it will see the process work; the parser won't. A STRATEGY variant exists\n(11-04 build), but cv_route did not set it. Switching is Kenneth's call, not hunter's."
       }
      ]
     },
@@ -423,7 +403,7 @@
      "items": [
       {
        "label": "",
-       "text": "Dear New York Life Recruiting Team,\n\nAs a freshman I processed 70 to 100 vendor invoices a day through Unimarket and Banner Finance in Seton Hall's accounts payable office, and ran document control for the paperwork behind each payment. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business with a 3.9 GPA, applying to the 2027 Business Strategy & Operations Summer Internship.\n\nThe rest of my experience points the same way. At WOW Brand I systematized guest sourcing and grew the verified pool of New York small-business owners from 61 to 1,100+. I also founded Auctus Systems & Ops, an AI consultancy, and have shipped 8 systems through it, among them a Stripe-billed portal. The closest I've come to a corporate stakeholder is as an executive assistant at Unity Brands Management, where I built two partnership decks for Fortune 100 and Fortune 500 companies. Both partnerships closed.\n\nYour pathway places interns on a team by business need, and its project list puts pilots next to process documentation. That is what I can't see from my own work: how a Fortune 100 company tests a change on one team before it spreads, and how the results get presented to the people who decide. I'd like to spend a summer inside that.\n\nI'm available for all ten weeks of the program, from June 1 to August 5, 2027. I'd welcome the chance to talk about the WOW Brand sourcing rebuild. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.\n\nKenneth Lionel\n\nBuild: `python os/career/cover-letters/build_pdf.py new-york-life-business-strategy-operations-2027`, then look at the preview.\n\nPLAYBOOK §8 checklist: 1. Firm name: \"New York Life\" only. PASS. 2. 240 words, under 320. PASS. 3. Hook in sentence 1 (70-100 invoices a day), identity in sentence 2. PASS. 4. Swap test: weak. P3 rests on the posting's own pathway description (team placement by business need, pilots next to process documentation). Another insurer's ops program could share it. No NYL-specific fact or contact is on file. 5. Numbers map to the MASTER page: 70-100, 61 to 1,100+, 8, 2 decks, Fortune 100/500, 3.9. Kenneth-stated, marked: \"sophomore\", \"as a freshman\" (AP ran Oct 2025 - Apr 2026, his freshman year as class of 2029), \"available for all ten weeks\". 6. Every other claim is on the MASTER page. PASS. 7. Slop: 0.0, clean, after cutting a date-comma tricolon. 8. Close: availability, thanks and contact. PASS. 9. PDF built 11-12 (`Lionel, Kenneth Cover Letter - New York Life.pdf`, 11.5pt, one page). Preview not eyeballed by hunter; look before attaching. 10. Nobody has read it outside hunter. The reviewer pass was NOT RUN."
+       "text": "Dear New York Life Recruiting Team,\n\nAs a freshman I processed 70 to 100 vendor invoices a day through Unimarket and Banner Finance in Seton Hall's accounts payable office, and ran document control for the paperwork behind each payment. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business with a 3.9 GPA, applying to the 2027 Business Strategy & Operations Summer Internship.\n\nThe rest of my experience points the same way. At WOW Brand I systematized guest sourcing and grew the verified pool of New York small-business owners from 61 to 1,100+. I also founded Auctus Systems & Ops, an AI consultancy, and have shipped 8 systems through it, among them a Stripe-billed portal. The closest I've come to a corporate stakeholder is as an executive assistant at Unity Brands Management, where I built two partnership decks for Fortune 100 and Fortune 500 companies. Both partnerships closed.\n\nYour pathway places interns on a team by business need, and its project list puts pilots to improve operations and customer experience next to process documentation and data analysis. My own work stops before that point. I've never seen a Fortune 100 company test a change on one team, measure what it did for customers, and present the result to the people who decide whether it spreads. That is the summer I'm applying for.\n\nI'm available for all ten weeks of the program, from June 1 to August 5, 2027. I'd welcome the chance to walk through how the WOW Brand sourcing system worked. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.\n\nKenneth Lionel\n\nBuild: `python os/career/cover-letters/build_pdf.py new-york-life-business-strategy-operations-2027`, then look at the preview.\n\nPLAYBOOK §8 checklist: 1. Firm name: \"New York Life\" only. PASS. 2. 240 words, under 320. PASS. 3. Hook in sentence 1 (70-100 invoices a day), identity in sentence 2. PASS. 4. Swap test: weak. P3 rests on the posting's own pathway description (team placement by business need, pilots next to process documentation). Another insurer's ops program could share it. No NYL-specific fact or contact is on file. 5. Numbers map to the MASTER page: 70-100, 61 to 1,100+, 8, 2 decks, Fortune 100/500, 3.9. Kenneth-stated, marked: \"sophomore\", \"as a freshman\" (AP ran Oct 2025 - Apr 2026, his freshman year as class of 2029), \"available for all ten weeks\". 6. Every other claim is on the MASTER page. PASS. 7. Slop: 0.0, clean, after cutting a date-comma tricolon. 8. Close: availability, thanks and contact. PASS. 9. PDF built 11-12 (`Lionel, Kenneth Cover Letter - New York Life.pdf`, 11.5pt, one page). Preview not eyeballed by hunter; look before attaching. 10. Reviewer pass RUN 2026-11-17 (fresh-context general-purpose; posting + profile + packet + ATS only). Every number it questioned was re-checked against the MASTER PDF text layer and prints there (pre-LOI 100+, both partnerships closed, 61 to 1,100+, 70-100, Unity Brands, Co-Vice President, GPA 3.9 / 4.0). Revised once: 'rebuild/rebuilt' cut to 'systematized' (the page says systematized), the process-answer placeholder removed, P3 re-anchored on the posting's operations-and-customer-experience pilots, the data and teamwork answers tightened. Swap test still weak: no NYL-specific fact or contact is on file."
       }
      ]
     },
@@ -440,12 +420,12 @@
        "text": "I've worked on operations at a small scale: invoices in a university finance office, a sourcing process at WOW Brand, systems for my own consultancy. I haven't seen how a Fortune 100 company does it. This pathway puts interns on a team by business need and lists pilots, process documentation and data analysis together, which is the full loop from finding a problem to proving the fix. I want to learn how that loop runs when the change has to work across departments, not just for one operator."
       },
       {
-       "label": "",
-       "text": "Tell us about a time you improved a process. (~70 words)\nAt WOW Brand I rebuilt guest acquisition into a systematic sourcing process. The verified pool of New York small-business owners grew from 61 to 1,100+. (Kenneth adds one sentence: what the process was before. It isn't on file.)"
+       "label": "Tell us about a time you improved a process. (~70 words)",
+       "text": "At WOW Brand I systematized guest sourcing, turning it into a repeatable process for finding and verifying New York small-business owners. The verified pool grew from 61 to 1,100+."
       },
       {
        "label": "Tell us about a time you used data to find an opportunity. (~70 words)",
-       "text": "At Acquisition Network I screened 300+ lower middle-market companies across industrials, automotive and transportation, working from CIMs and financials, and advanced 100+ to the pre-LOI stage against the mandate's criteria. Most of the work was deciding which companies not to advance."
+       "text": "At Acquisition Network I screened 300+ lower middle-market companies across industrials, automotive and transportation, working from CIMs and financials, and advanced 100+ to the pre-LOI stage against the mandate's criteria. Each one was read against the mandate's criteria before it moved forward."
       },
       {
        "label": "Tell us about a presentation you built for stakeholders. (~50 words)",
@@ -453,7 +433,7 @@
       },
       {
        "label": "Teamwork. (~50 words)",
-       "text": "As Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I oversee pitches and general meetings and interview incoming analysts alongside the Presidents."
+       "text": "As Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I share the running of it with the Presidents. I oversee pitches and general meetings, and we interview incoming analysts together, so who joins the fund is a joint call rather than one officer's."
       }
      ]
     },
@@ -475,11 +455,11 @@
       },
       {
        "label": "",
-       "text": "The WOW Brand \"before\" sentence in the process answer."
+       "text": "Optional: one sentence in the process answer on how the WOW Brand sourcing actually worked, if you want it more concrete. The answer is complete without it."
       },
       {
        "label": "",
-       "text": "Reviewer pass not run. This packet is not queue-eligible until a fresh reviewer reads it."
+       "text": "Reviewer pass run 2026-11-17, one revision applied (checklist item 10)."
       }
      ]
     }
@@ -491,7 +471,7 @@
    "role": "Summer 2027 FOX Corporation Internship Program - Ad Sales",
    "closes": "2027-01-10",
    "safe": "2027-01-09",
-   "days": 54,
+   "days": 53,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -658,98 +638,6 @@
       {
        "label": "",
        "text": "The posting states no close date and never uses the word \"rolling\" — previous passes recorded\n\"rolling,\" which is a reassuring word the page never used. For a 12-person company filling\none Summer 2027 seat, no stated deadline means the posting comes down when it's filled and\nnobody tells you. Live since 2026-07-24 — 38 days."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "graham-capital-summer-internship-2027",
-   "employer": "Graham Capital Management, L.P.",
-   "role": "2027 Graham Capital Summer Internship – CT / NYC",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "",
-   "pay": "paid",
-   "insight": false,
-   "score": 89,
-   "apply_url": "https://job-boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005",
-   "time_to_submit": "",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
-   "file": "areas/career/roles/graham-capital-summer-internship-2027.md",
-   "blocks": [
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    },
-    {
-     "title": "Form answers (14 fields, read from the boards API)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "| Field | Answer |\n|---|---|\n| First / Last name | Kenneth / Lionel |\n| Email / Phone | lionelke@shu.edu / 917-703-1115 |\n| Resume/CV | S&T PDF above |\n| Cover Letter (optional) | Attach the letter below, saved as a PDF |\n| Expected graduation date | Spring 2029 |\n| Degree | Bachelors |\n| Able to commute to Rowayton CT and/or New York NY? | Yes, and state New York as the preferred office wherever the location questions ask. ⚠ Rowayton is roughly 1.5 hours each way from Hoboken, five days a week. Decide whether you'd accept it before you say either office works. |\n| Authorized to work in the US? | Yes (`areas/career/profile.yml`, confirmed 2026-08-28) |\n| Sponsorship now or in future? | No (profile.yml) |\n| Referred by a Graham employee? | N/A |\n| Privacy notice | Acknowledge/Confirm |\n| Departments (select all that apply) | Economic Research · Discretionary Portfolio Management · Quantitative Strategies - Quant Trading & Operations |\n| Applied to Graham before? | No ⚠ confirm |\n| Related to a current/former Graham employee? | No ⚠ confirm |\n| Immediate family at Ernst & Young doing business with Graham? | No ⚠ confirm |\n\nWhy those three departments: the FOMC engine is Fed-policy research, which is what an economics team or a discretionary\nmacro book uses. The order-book simulator is execution and market-making work, which is what Quant Trading & Operations\ncovers. Leave out Systematic Alpha Generation (signal research is where the master's and PhD applicants concentrate)\nand the non-investment departments."
-      }
-     ]
-    },
-    {
-     "title": "Cover letter — paste into a doc, save as PDF, attach (240 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "SUBMITTED 2026-11-11 (drafts frontmatter). If you attached the PDF built late on 11-11, this is the text the reader saw. If you attached the earlier 20:11 PDF, the sent version is `resume-2026-08/archive/Lionel, Kenneth Cover Letter - Graham Capital (2026-11-11 2011).pdf`. That one has no greeting or close, and your school and year only appear at the end. Don't edit this section further.\n\nDear Graham Capital Recruiting Team,\n\nIn September I built a model of the Federal Reserve's reaction function, then published the test it failed. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and by June I'll have completed the two years your program requires.\n\nThe model is an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 scheduled meetings on point-in-time ALFRED data: 84.6% directional accuracy against a 68.7% always-hold baseline. The number I care about is the other one. On the meetings where the Fed actually moved, the fed funds futures strip caught 18.5 points more of them than my model did, at the same false-alarm rate. I put that loss on the front page of the project.\n\nThat result is why I'm applying to Graham. Your trend-following programs start from price. My model starts from the Fed's inputs, and it lost to price. I want to spend a summer where both approaches run under one roof and learn when each one earns its edge, whether in Economic Research, Discretionary Portfolio Management, or Quant Trading & Operations. For the quant seat, the closer piece of my work is a limit order book simulator I calibrated against 1.2 million NASDAQ messages.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.\n\nKenneth Lionel\n\n(Changes per the playbook audit: identity moved from the last paragraph to sentence two, greeting and close added, availability line added. Same facts as before. The PDF in `Downloads/resume-2026-08/` is the OLD text until it's rebuilt.)"
-      }
-     ]
-    },
-    {
-     "title": "Short-answer bank (phone screen / first round)",
-     "kind": "answers",
-     "items": [
-      {
-       "label": "Why Graham?",
-       "text": "Because you run trend-following and discretionary macro side by side, and my own work sits on the line between them. I built a model of the Fed's reaction function from macro data, and the futures market beat it on the meetings that mattered. A trend program would say that's the point: price already knew. A discretionary PM would ask what the model missed. I'd like to learn from people who argue both sides with real capital."
-      },
-      {
-       "label": "",
-       "text": "Walk me through the FOMC model.\nIt's an ordered logit on the direction of each FOMC decision, fitted on 36 years of decisions. The inputs are policy, inflation, labour, housing and market columns: core PCE and CPI, unemployment and payrolls, Treasury spreads, the Baa spread, the VIX and the Chicago Fed's financial-conditions index. I scored it walk-forward: to predict meeting i it sees only meetings before i, refit every step. It uses ALFRED vintages filtered on publication date, so it only sees data as it was actually published at the time. Result: 84.6% directional accuracy on 233 meetings against a 68.7% always-hold baseline, with 0.494 log loss. Then the honest part. On the 196 meetings the futures strip covers, the strip catches 83.1% of the Fed's moves and my model catches 64.6%, both at a 5.3% false-alarm rate. That's the 18.5 points, and I published it.\n\n⚠ Check before the call: whether the scored model includes the futures columns as inputs (`engine/futures.py`, `cli.py --no-futures`). An interviewer will ask \"you gave it the strip and it still lost?\" Answer from the repo, not from memory."
-      },
-      {
-       "label": "",
-       "text": "Why macro, when your fund work is single stocks? ⚠ Confirm this is your real reason before you use it.\nThe Merck thesis taught me how to build a view and defend it to a committee. It didn't teach me how rates move everything underneath that view. The FOMC model was me going to the source, and it gave me a scoreboard that updates every meeting, not every few years."
-      },
-      {
-       "label": "",
-       "text": "What's your view on the next FOMC meeting? ⚠ YOURS.\nPull the current read from your own engine (`/fed`) the day before the interview, and state the futures-implied probability next to it. Never give a view you haven't checked that week."
-      }
-     ]
-    },
-    {
-     "title": "What's missing — you must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "Three \"No\" answers to confirm: applied before, related to a Graham employee, Ernst & Young family."
-      },
-      {
-       "label": "",
-       "text": "The Rowayton decision. NYC is the stated preference; know whether you'd take Rowayton before the form asks."
-      },
-      {
-       "label": "",
-       "text": "The cover letter as a PDF. Greenhouse takes a file here, not pasted text."
-      },
-      {
-       "label": "",
-       "text": "The futures-as-input fact from the repo, before any phone screen."
       }
      ]
     }
@@ -1564,126 +1452,6 @@
    ]
   },
   {
-   "slug": "gemini-prediction-markets-operations-intern-winter-2027",
-   "employer": "Gemini",
-   "role": "Prediction Markets Operations Intern (Winter 2027)",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "hybrid",
-   "pay": "paid",
-   "insight": false,
-   "score": 81,
-   "apply_url": "https://job-boards.greenhouse.io/embed/job_app?for=gemini&token=8240204",
-   "time_to_submit": "~10 min",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
-   "file": "areas/career/roles/gemini-prediction-markets-operations-intern-winter-2027.md",
-   "blocks": [
-    {
-     "title": "Header",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "Gemini · Prediction Markets Operations Intern (Winter 2027), NYC hybrid, Jan-Apr 2027 · $40/hr · no close stated (posted 10-02).\nTime to submit: ~10 min. Greenhouse form: upload the CV, paste the letter, answer the screening questions.\nCheck your Spring 2027 timetable first: the role is three office days a week."
-      }
-     ]
-    },
-    {
-     "title": "Where to apply",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "https://boards.greenhouse.io/embed/job_app?for=gemini&token=8240204"
-      }
-     ]
-    },
-    {
-     "title": "CV variant + ATS result",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf`. ATS 2026-10-20: hard checks pass on\nthe S&T and AI FOUNDER pages (same contact block). Keyword misses (\"prediction markets\", \"resolution\", \"contract\") are\nthe posting's own nouns, not claims to add."
-      }
-     ]
-    },
-    {
-     "title": "Tailored resume bullets",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- Built an ordered-logit model of Federal Reserve policy decisions on point-in-time ALFRED data vintages filtered by publication date, scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline.\n- Benchmarked the model against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market priced moves 18.5 points better at equal false-alarm cost.\n- Founder, Auctus Systems & Ops: built a deterministic evidence gate that scores and filters every lead before it can be contacted.\n- Business Development Intern, WOW Brand: grew the verified pool of NY small-business owners from 61 to 1,100+, every record carrying a named owner, a direct phone line and a sourced hook."
-      }
-     ]
-    },
-    {
-     "title": "Cover letter (~200 words)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "SUBMITTED with this text (the version before the 2026-11-11 playbook rebuild). It stays as sent so interview prep matches what the reader saw. Don't paste it anywhere else; new letters follow `os/career/cover-letters/PLAYBOOK.md`.\nI'm applying for the Prediction Markets Operations internship because the part of a market I care most about is the\nquestion it settles on.\n\nThis fall I built a model of Federal Reserve decisions as independent research. Most of the work was not the math. It\nwas making sure every input was what the market could have known on that date: point-in-time data vintages, filtered by\npublication date, with the baselines fixed before I saw a result. Then I benchmarked it against the fed funds futures\nstrip, which beat it, and I published that.\n\nTwo other things I've done are closer to this job's daily work. At Seton Hall's Accounts Payable office I processed 70 to\n100 vendor invoices a day and ran document control behind each payment, where one wrong field is a wrong payment. At\nWOW Brand I rebuilt our sourcing process and grew a verified pool of small-business owners from 61 to 1,100+, each record carrying a named owner, a direct line\nand a sourced detail, and I founded Auctus, an AI consultancy where I built a gate that checks every lead before it can\nbe contacted.\n\nI'm a Mathematical Finance sophomore at Seton Hall. During the semester I can only work hybrid or remote.\n\nKenneth Lionel"
-      }
-     ]
-    },
-    {
-     "title": "Short-answer bank",
-     "kind": "answers",
-     "items": [
-      {
-       "label": "Why Gemini / why prediction markets?",
-       "text": "A prediction market is only as good as its contract. A vague question or a weak\nresolution source turns a forecast into an argument. I want to learn how a regulated venue writes, QAs and settles those\ncontracts, and the Fed is the question I know best."
-      },
-      {
-       "label": "Write an example binary contract (if asked).",
-       "text": "Question: Will the FOMC announce an increase in the target range for the federal funds rate at its March 16-17, 2027\nmeeting?\nResolves Yes if the upper bound of the target range stated in the FOMC statement released at the conclusion of that\nmeeting is higher than the upper bound in effect immediately before the meeting. Resolves No otherwise, including a\ncut or no change.\nSource: the FOMC statement on federalreserve.gov. Excluded: any intermeeting move announced before March 16, 2027,\nwhich does not count toward this contract.\nExpiration: 11:59 PM ET on March 17, 2027 (03:59 UTC, March 18). If the meeting is rescheduled: the contract\nfollows the rescheduled meeting if it concludes by March 31, 2027; otherwise it resolves No. *(The Fed lists the 2027\ndates as tentative until confirmed at the preceding meeting: check before using this.)*"
-      },
-      {
-       "label": "Tell us about detailed, repeatable process work.",
-       "text": "Seton Hall Accounts Payable, October 2025 to April 2026: 70 to 100\nvendor invoices a day through Unimarket and Banner Finance, plus document control for every payment."
-      },
-      {
-       "label": "Describe a time you escalated uncertainty instead of guessing.",
-       "text": "Yours to answer with a real instance. Hunter has no\nverified escalation example on file. Do not use the Fed-model loss here: publishing a result is not escalating."
-      },
-      {
-       "label": "Are you available 3 days a week in person, January to April 2027?",
-       "text": "Answer from your actual spring timetable."
-      },
-      {
-       "label": "Available for the scheduled evening/weekend monitoring rotation?",
-       "text": "Yours to answer honestly."
-      }
-     ]
-    },
-    {
-     "title": "What's missing: Kenneth must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "Spring 2027 class schedule: confirm three weekdays can be in the NYC office before submitting."
-      },
-      {
-       "label": "",
-       "text": "A real escalation example, if the form asks."
-      },
-      {
-       "label": "",
-       "text": "EEO / work authorization fields, the submit click."
-      },
-      {
-       "label": "",
-       "text": "Note: the Accounts Payable job is on the FINANCE page, not the attached AI FOUNDER page. Naming it in the letter is fine."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "xai-business-operations-intern-s2027",
    "employer": "SpaceXAI (xAI)",
    "role": "Summer 2027 Business Operations Internship/Co-op",
@@ -1706,96 +1474,6 @@
       {
        "label": "",
        "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "hof-capital-vc-investment-intern",
-   "employer": "HOF Capital",
-   "role": "Venture Capital Investment Intern Fall 2026",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "",
-   "pay": "unverified",
-   "insight": false,
-   "score": 80,
-   "apply_url": "https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b/apply?locale=en",
-   "time_to_submit": "~25 minutes",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
-   "file": "areas/career/roles/hof-capital-vc-investment-intern.md",
-   "blocks": [
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    },
-    {
-     "title": "The strategy, in one line",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Do not compete on school. The requirement almost nobody else in this pile clears is\n\"Experience building software applications/infrastructure and/or AI/ML models\" — in a venture\ninvestment role. Most applicants here are finance students who have never shipped anything.\nLead with the systems."
-      }
-     ]
-    },
-    {
-     "title": "Resume bullets — use as-is",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- Founder, Auctus Systems & Ops — AI implementation consultancy for NJ/NY small and\n  mid-market businesses. Architected and shipped the outbound system on Next.js, Node and\n  Postgres — a multi-agent sourcing, verification and routing pipeline that has produced\n  970+ verified targets and moved 210+ into active outreach; shipped eight working systems on Node and Postgres behind a pipeline built entirely\n  in-house.\n- Built a deterministic evidence gate that scores and filters every lead before contact,\n  plus an intent layer ranking the pipeline on observed buying signals rather than static\n  firmographics.\n- Founder, Alt. Ego — consumer identity-intelligence platform; lead the technical\n  architecture on a Next.js and Postgres stack with an LLM-driven personalization layer,\n  targeting a 2026 beta.\n- Investment Banking Intern — Deal Sourcing, Acquisition Network — screened 300+ lower\n  middle-market targets via CIMs, P&Ls and full financial statements; advanced 100+ to\n  pre-LOI.\n- Co-Vice President, Hall Street Fund — healthcare equity research\n  pitched to the investment committee; authored the thesis behind a 200-share allocation to\n  Merck & Co.\n- BS Mathematical Finance, Seton Hall University, GPA 3.9 / 4.0, expected May 2029."
-      }
-     ]
-    },
-    {
-     "title": "Cover note — paste",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Your minimum qualifications ask for someone who has built software or AI/ML systems and wants\nto evaluate startups. That combination is unusual, and it's the reason I'm writing.\n\nOn building: I architected and shipped the outbound system behind Auctus, my AI consulting\npractice — a multi-agent sourcing, verification and routing pipeline on Next.js, Node and\nPostgres. It's produced 970+ verified targets and moved 210+ into active outreach. The part worth mentioning in a diligence context is what I had to\nbuild in front of it: a deterministic evidence gate, because the agents produced plausible\noutput that was wrong at a rate I couldn't catch by reading it. That experience is most of\nwhat I'd bring to a technical diligence conversation — I know which demos are load-bearing.\n\nOn investing: at Acquisition Network I screened over 300 lower middle-market targets through\nCIMs, P&Ls and full financials and moved 100-plus to pre-LOI. At the Hall Street Fund I cover\nhealthcare and pitch to the investment committee; I wrote the thesis behind our Merck\nposition. Different asset class, same muscle.\n\nI'm entering my sophomore year at Seton Hall. I know that isn't the school on most of the\nresumes in front of you. What I'd put against it is two companies I run, a production\nsystem I architected and shipped end to end, and eight months of selling AI infrastructure\nto operators who had to decide whether it was worth paying for. That is a seat almost none\nare — which is a seat almost none of your other applicants have sat in."
-      }
-     ]
-    },
-    {
-     "title": "Short answers — paste",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "\"What nascent market opportunity are you most excited about?\" (their actual field)\nThe services layer under enterprise AI, and specifically the fact that it isn't going away.\nEvery implementation I've scoped for an operator took weeks of work that will never be\nproductized, because the mess lives in the customer's data and process rather than in the\nmodel. The market is currently underwriting that as an early-stage artifact that disappears\nat scale. I don't think it does for the operations layer — which means there's a real\ncategory in tooling that makes the implementation itself cheaper: data cleanup, evaluation\ninfrastructure, the connective tissue between a model that works and a business that uses it.\nThat's a picks-and-shovels position on the part of AI adoption everyone finds boring, and\nboring is where the durable margin usually is. I'd underwrite it by looking for companies\nwhose gross margin is improving as they add customers rather than degrading, because that's\nthe tell for whether the tooling is actually generalizing.\n\n\"Tell us about an accomplishment you're proud of.\" (their actual field)\nGetting Auctus from an idea to eight shipped systems and a live pipeline without outside help\nor a co-founder. The part I'd point at is what it took to get a list worth calling. I had to\nstop trying to prompt my\nway out of a problem. The agents in my sourcing pipeline were producing output that read\nperfectly and was wrong often enough to be dangerous, and I spent too long trying to fix it\nwith better instructions. What worked was structural: a deterministic gate where nothing gets\ncontacted unless a specific, checkable piece of evidence exists for it. The pipeline went from\nunusable to 970-plus verified targets. I count that as an accomplishment because the lesson\ngeneralizes — when a probabilistic system is confidently wrong, the fix is usually a\nconstraint, not a better model.\n\nWhy HOF Capital?\nBecause your minimum qualifications tell me something specific about how you work: you want\nan investment intern who can build. Most funds treat technical diligence as something you\noutsource to an advisor after you've already decided you like the founder. Requiring it of a\nfirst-year intern says it happens in-house and it happens early. That's the apprenticeship I\nwant, because it's the one thing I can't get from running my own company — I can evaluate\nwhether a system works, but I've never watched anyone decide whether it's worth funding.\n\nHours per week / location ⚠ YOURS — answer honestly.\nThe posting is New York / Remote and the term is \"3 to 12 months.\" Pick a number you can\nactually hold against a full sophomore courseload, Auctus build work, Alt. Ego's beta and the\nHall Street Fund, then subtract. Overcommitting here is the failure mode — a 3-to-12-month\ninternship you drop out of in October is worse than one you never started."
-      }
-     ]
-    },
-    {
-     "title": "What's missing — you must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "Your SAT/ACT score. A required field. Not something hunter has."
-      },
-      {
-       "label": "",
-       "text": "Your hours-and-days-per-week number. See above. This is a real decision."
-      },
-      {
-       "label": "",
-       "text": "GitHub / personal site. The form asks for all four links and the GitHub field is the one that matters for a posting gated on \"experience building software.\" If you have nothing public, that is now the third role file recording the same gap — it is costing you in the `ai` lane specifically."
-      },
-      {
-       "label": "",
-       "text": "Expected graduation and current enrollment — trivial, but pre-fill it: May 2029, Seton Hall University, GPA 3.9."
       }
      ]
     }
@@ -2034,110 +1712,6 @@
       {
        "label": "",
        "text": "Not addressed, because nothing on file supports it: a stated macro view of your own (the posting wants views \"from the first week\"), and the posting's named research priorities (modern mercantilism, the macro effects of AI). Expect both in a first round. Bring a view you actually hold. Hunter won't write one for you."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "kalshi-gtm-ai",
-   "employer": "Kalshi",
-   "role": "GTM - AI",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "remote",
-   "pay": "paid",
-   "insight": false,
-   "score": 78,
-   "apply_url": "https://jobs.ashbyhq.com/kalshi/d1c3d4eb-dfa2-4973-a975-2b91430576f9/application",
-   "time_to_submit": "~10 min",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
-   "file": "areas/career/roles/kalshi-gtm-ai.md",
-   "blocks": [
-    {
-     "title": "Header",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "Kalshi · GTM - AI · remote, full-time · no close stated (posted 2026-07-21) · comp unstated.\nTime to submit: ~10 min. Ashby form: CV, the note below, any links."
-      }
-     ]
-    },
-    {
-     "title": "Where to apply",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "https://jobs.ashbyhq.com/kalshi/d1c3d4eb-dfa2-4973-a975-2b91430576f9/application"
-      }
-     ]
-    },
-    {
-     "title": "CV variant + ATS result",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`\n\nSee frontmatter `cv_variant` / `ats`."
-      }
-     ]
-    },
-    {
-     "title": "Tailored resume bullets",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- Founder, Auctus Systems & Ops: AI implementation consultancy; architected a multi-agent sourcing, verification and routing pipeline on Next.js, Node and Postgres that has produced 970+ verified targets and moved 210+ into active outreach.\n- Business Development Intern, WOW Brand: grew the verified pool of NY small-business owners from 61 to 1,100+ and built the packaging process behind 1,100+ individually researched outreach packets.\n- Built a two-sided limit order book simulator in TypeScript with market-making and execution seats, calibrated against 1.2 million messages of real NASDAQ data.\n- Built an ordered-logit model of Fed decisions and benchmarked it against the fed funds futures strip; the market priced moves 18.5 points better at equal false-alarm cost, and I published that."
-      }
-     ]
-    },
-    {
-     "title": "Note / cover letter (~190 words)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "SUBMITTED with this text (the version before the 2026-11-11 playbook rebuild). It stays as sent so interview prep matches what the reader saw. Don't paste it anywhere else; new letters follow `os/career/cover-letters/PLAYBOOK.md`.\n\"Founder energy, whatever it takes\" is the line that made me apply. I founded Auctus, an AI implementation consultancy,\nthis year, and I've had to find every prospect it has myself.\n\nFour pieces of evidence. I built Auctus's outbound engine myself, a multi-agent pipeline on Next.js, Node and Postgres\nthat has produced 970+ verified targets and moved 210+ into active outreach. At WOW Brand I grew a verified prospect\npool from 61 to 1,100+, each with a researched first touch, which is the affiliate-recruiting motion at a smaller scale.\nOn liquidity, I built a limit order book simulator with a market-making seat, calibrated to 1.2 million NASDAQ\norder-book messages. And I built a model of Fed decisions and benchmarked it against fed funds futures: the market\npriced moves 18.5 points better at equal false-alarm cost, which is the best argument for prediction markets I've\npersonally run.\n\nThe AI markets I'd list first: who ships the next frontier model and when, leaderboard positions on a named\nbenchmark by a set date, and whether a named lab announces a new flagship model by quarter-end.\n\nI'm a Mathematical Finance sophomore at Seton Hall and a full-time student, and I'm upfront about that.\n\nKenneth Lionel"
-      }
-     ]
-    },
-    {
-     "title": "Short-answer bank",
-     "kind": "answers",
-     "items": [
-      {
-       "label": "Why Kalshi?",
-       "text": "Because the model I built lost to a market. Markets aggregate what no single model sees, and Kalshi is\nthe place that lets people trade on the questions the AI world argues about every day."
-      },
-      {
-       "label": "What AI market would you launch first and how would you grow it?",
-       "text": "\"Which lab releases the top-ranked model on a named\npublic leaderboard by [date]?\" It resolves on a public source, it re-prices on every release day, and the people who\nargue about it already gather on X, r/LocalLLaMA and a few newsletters. Growth plan: get the market in front of those\nthreads on release day, then recruit the newsletter writers and YouTubers who already make these calls in public."
-      },
-      {
-       "label": "Link to something you've built.",
-       "text": "Pick one live link you are comfortable sharing (the Auctus site or a demo). Hunter\ndoes not choose this for you."
-      }
-     ]
-    },
-    {
-     "title": "What's missing: Kenneth must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "Decide the hours question before you submit. This is a full-time seat. The note says you're a full-time student and nothing more; if you'd only take it part-time, say so in the form, because they will ask on the first call."
-      },
-      {
-       "label": "",
-       "text": "One live link (site, demo or repo) you are willing to send."
-      },
-      {
-       "label": "",
-       "text": "Comp expectation if the form asks: none is stated; pick a number you'd accept."
       }
      ]
     }
@@ -2522,114 +2096,6 @@
       {
        "label": "",
        "text": "The essay prompt. The API lists the field as \"Essay (required, 100-250 words)\" but not its question. Read the prompt at the keyboard and confirm the essay answers it."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "gemini-product-management-intern-winter-2027",
-   "employer": "Gemini",
-   "role": "Product Management Intern (Winter 2027)",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "hybrid",
-   "pay": "paid",
-   "insight": false,
-   "score": 75,
-   "apply_url": "https://job-boards.greenhouse.io/embed/job_app?for=gemini&token=8214332",
-   "time_to_submit": "~10 min",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
-   "file": "areas/career/roles/gemini-product-management-intern-winter-2027.md",
-   "blocks": [
-    {
-     "title": "Header",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "Gemini · Product Management Intern (Winter 2027), NYC hybrid, Jan-Apr 2027 · $45/hr · no close stated (posted 09-18).\nTime to submit: ~10 min."
-      }
-     ]
-    },
-    {
-     "title": "Where to apply",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "https://boards.greenhouse.io/embed/job_app?for=gemini&token=8214332"
-      }
-     ]
-    },
-    {
-     "title": "CV variant + ATS result",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`\n\nSee frontmatter `cv_variant` / `ats`."
-      }
-     ]
-    },
-    {
-     "title": "Tailored resume bullets",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- Founder, Alt. Ego: own product strategy, AI workflow design and go-to-market; architected the Node and Postgres stack and shipped a V1 web app whose LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a user's weekly plan.\n- Founder, Auctus Systems & Ops: shipped 8 working systems, including an M&A deal-origination platform, a real-estate distress-scoring engine and a client portal with Stripe billing.\n- Co-Vice President, Hall Street Fund (student-managed investment fund): set the agenda for general meetings, oversee the pitch process and interview incoming analysts alongside the Presidents.\n- Built an ordered-logit model of Federal Reserve decisions and benchmarked it against the fed funds futures strip, publishing the result where the market won."
-      }
-     ]
-    },
-    {
-     "title": "Cover letter (~180 words)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "SUBMITTED with this text (the version before the 2026-11-11 playbook rebuild). It stays as sent so interview prep matches what the reader saw. Don't paste it anywhere else; new letters follow `os/career/cover-letters/PLAYBOOK.md`.\nYour posting asks for someone who will \"drive the group toward a shared goal without needing the title.\" I've spent\nthis year deciding what to build and then shipping it, as a founder rather than as a PM.\n\nI founded Alt. Ego, a consumer identity-intelligence platform, and own its product strategy and AI workflow design. I\narchitected the stack and shipped a V1 web app whose AI mentor uses tool calls to schedule a user's focus blocks and\nregenerate their weekly plan. I also founded Auctus, an AI implementation consultancy, and have shipped eight working\nsystems for it, from an M&A deal-origination platform to a client portal with Stripe billing.\n\nThe meeting-running half I do at the Hall Street Fund, Seton Hall's student-managed investment fund, where as\nCo-Vice President I set the agenda for general meetings and run the pitch process.\n\nI'm a Mathematical Finance sophomore at Seton Hall. During the semester I can only work hybrid or remote.\n\nKenneth Lionel"
-      }
-     ]
-    },
-    {
-     "title": "Short-answer bank",
-     "kind": "answers",
-     "items": [
-      {
-       "label": "Why Gemini?",
-       "text": "You're building products where a mistake moves real money, and your posting puts AI and compliance in\nthe same sentence: a bot that keeps change-management evidence auditable. That is the kind of product problem I find\nmost interesting: making a fast team provably careful."
-      },
-      {
-       "label": "Tell us about something you built.",
-       "text": "Alt. Ego's V1: an AI mentor that doesn't just answer, it acts. It runs a\ntool-calling layer that schedules focus blocks and regenerates the user's weekly plan. I owned the product decisions and\nthe architecture (Node and Postgres)."
-      },
-      {
-       "label": "How do you use AI in your work?",
-       "text": "Inside the products, not just beside them. Alt. Ego's mentor is an LLM with a\ntool-calling layer that changes the user's schedule; Auctus's outbound system is a multi-agent pipeline with a\ndeterministic evidence gate that filters every lead before it can be contacted."
-      },
-      {
-       "label": "Are you available 3 days a week in person, January to April 2027?",
-       "text": "Answer from your actual spring timetable."
-      }
-     ]
-    },
-    {
-     "title": "What's missing: Kenneth must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "Spring 2027 timetable check (three office days a week)."
-      },
-      {
-       "label": "",
-       "text": "Crypto interest is a preferred qualification and nothing on file shows it. Add a line only if it is true."
-      },
-      {
-       "label": "",
-       "text": "EEO / work authorization, the submit click."
       }
      ]
     }
@@ -3551,9 +3017,9 @@
   }
  ],
  "split": {
-  "remote": 3,
-  "hybrid": 3,
-  "in-person": 10,
-  "unverified-pay": 16
+  "remote": 2,
+  "hybrid": 1,
+  "in-person": 9,
+  "unverified-pay": 15
  }
 }
