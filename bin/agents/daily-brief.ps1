@@ -143,6 +143,27 @@ try {
     }
 } catch { }
 
+# --- 1d. Outbound: what went out AS Kenneth (ultron regate-4 P1-5) -----------
+# The S&T auto-send transport's own read-only digest (run.py digest is one of the four verbs the
+# guard allows) plus the career autopilot's last log line. Nothing else read these, so a send or a
+# kill-switch trip could go unseen. Best-effort: if either fails, the brief still ships.
+$sendMd = $null
+try {
+    $stRun = Join-Path $RepoRoot "os\forge\st-autosend\run.py"
+    if (Test-Path $stRun) {
+        Push-Location $RepoRoot
+        $d = (& py -3 -I "os/forge/st-autosend/run.py" digest 2>$null) -join "`n"
+        Pop-Location
+        $d = ($d -split "`n" | Where-Object { $_ -notmatch '^#\s' -and $_.Trim() }) -join "`n"
+        if ($d) { $sendMd = "- S&T auto-send: " + ($d -replace "`n", "`n  ") }
+    }
+    $apLog = Join-Path $RepoRoot "runtime\career-autopilot.log"
+    if (Test-Path $apLog) {
+        $last = Get-Content $apLog -Tail 60 | Where-Object { $_ -match '^- \d{4}-\d\d-\d\d: \d+ postings' -or $_ -match 'career-autopilot (START|LIVE)' } | Select-Object -Last 1
+        if ($last) { $sendMd = (@($sendMd, ("- Career autopilot: " + $last.Trim().TrimStart('-').Trim())) | Where-Object { $_ }) -join "`n" }
+    }
+} catch { }
+
 # --- 2. Load the morning digest (markets/personal lines) ---------------------
 $digestText = $null
 $digestRel  = $null
@@ -300,6 +321,12 @@ if (-not $briefText) {
 if ($healthMd) {
     [void]$sb.AppendLine("## Loop health")
     [void]$sb.AppendLine($healthMd)
+    [void]$sb.AppendLine("")
+}
+
+if ($sendMd) {
+    [void]$sb.AppendLine("## Sent as you")
+    [void]$sb.AppendLine($sendMd)
     [void]$sb.AppendLine("")
 }
 
