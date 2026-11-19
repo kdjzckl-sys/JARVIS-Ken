@@ -439,3 +439,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-18 22:40] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-18-dimensional-deep-map.md (turns=33, cost=$2.4991)
 [2026-11-18 22:49] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-18T22-45-36.log) (turns=19, cost=$1.0483)
 [2026-11-18 22:58] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-18-hunter-daily.md (turns=21, cost=$2.3274)
+[2026-11-18 23:18] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-18-extro-daily-refire.md (turns=24, cost=$2.8928)

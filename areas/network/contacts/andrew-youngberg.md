@@ -145,3 +145,6 @@ After sending: `py -3 bin/network/mark_sent.py andrew-youngberg` (if the file al
 
 ## 2026-11-04 (extro daily)
 - New text written in `connect/drafts/2026-11-04.md` (section `andrew-youngberg`); it supersedes any earlier unsent text in this file. Nothing sent.
+
+## 2026-11-18 (extro daily re-fire)
+- New text in `connect/drafts/2026-11-18.md` (section `andrew-youngberg`), supersedes the 11-04 text (its Fridays 11/13 and 11/20 passed or were too close). Thread re-read 11-18: still 5 messages, last 04-13. **Send Fri 11-20 after 3pm.** Nothing sent.

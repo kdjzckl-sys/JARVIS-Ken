@@ -109,3 +109,11 @@ After sending: `py -3 bin/network/mark_sent.py denzel-boateng` (if the file alre
 > Hey Denzel, your profile has you as a Global Markets Summer Analyst at BBVA, the seat I'm chasing for summer 2028, and BBVA CIB posted a record first half. I'm a Math Finance sophomore at Seton Hall. Would a call Thu 11/12 or Tue 11/17 work, to hear how you landed it?
 
 - Gate `--level analyst`: MASS 5 / SIGNAL 59, **REWRITE**. 52 words incl. greeting and sign-off, 268 characters (len()). Only flag is ANCHOR (cannot judge): stdin mode carries no recipient facts; the hook is the fact named in the Channel line.
+
+## 2026-11-18 (extro daily re-fire)
+- Superseded in place by the text below: 11/12 and 11/17 passed unsent, and the record-first-half line is cut (a June fact in late November). **Send Tue 11-24.** Nothing sent.
+
+> Hey Denzel, your profile has you as a Global Markets Summer Analyst at BBVA, which is the seat I'm chasing for summer 2028. I'm in my sophomore year at Seton Hall, majoring in Math Finance. Would a call Tue 12/1 or Wed 12/2 work, to hear how you landed it?
+> Kenneth
+
+- 264 characters (len()). Gate `--level analyst`: only flag ANCHOR (stdin artifact). Pre-send: if his headline is no longer the summer seat, fix the seat line.

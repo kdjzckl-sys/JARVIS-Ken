@@ -110,7 +110,7 @@ Hey Anthony,
 
 We've been connected since February and never actually talked. Your profile has you as an Associate at JPMorgan Chase after your MBA.
 
-I'm a Seton Hall sophomore in Math Finance aiming at markets. Could I call you for 10 minutes Tue 11/17 or Wed 11/18 on what the MBA prepared you for, versus what you had to learn on the job?
+I'm a Seton Hall sophomore in Math Finance aiming at markets. Could I call you for 10 minutes Thu 12/3 or Tue 12/8 on what the MBA prepared you for, versus what you had to learn on the job?
 
 Kenneth
 ```
@@ -124,3 +124,6 @@ After sending: `py -3 bin/network/mark_sent.py anthony-gonzalez` (if the file al
 
 ## 2026-11-04 (extro daily)
 - Re-dated in place: call days were Wed 11/4 / Thu 11/5 (today and tomorrow); now Tue 11/17 or Wed 11/18. **Send Thu 11-12.** Nothing sent.
+
+## 2026-11-18 (extro daily re-fire)
+- Re-dated in place: Tue 11/17 / Wed 11/18 passed unsent; now Thu 12/3 or Tue 12/8. **Send Mon 11-30** (JPM spacing: grayson-stier 11-19/20, imane-seghrouchni 11-23). Nothing sent.

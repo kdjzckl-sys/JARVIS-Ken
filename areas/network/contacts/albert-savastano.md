@@ -371,3 +371,6 @@ After sending: `py -3 bin/network/mark_sent.py albert-savastano` (if the file al
 
 ## 2026-11-04 (extro daily)
 - New text written in `connect/drafts/2026-11-04.md` (section `albert-savastano`); it supersedes any earlier unsent text in this file. Nothing sent.
+
+## 2026-11-18 (extro daily re-fire)
+- New text in `connect/drafts/2026-11-18.md` (section `albert-savastano`), supersedes the 11-04 text. The 11-04 line '90% on a 25bp hike on December 9' is DROPPED: the December number moves daily and no fresh read is on file. Replaced with a fact that only changes at a meeting: the model lost Sept 16 and Oct 28 to futures (`os/career/posts/2026-11-13-fomc-december.md`, OUTCRY-checked 11-14). Thread re-read 11-18: still 9 messages, last 03-19. **Send Thu 11-19.** That send unblocks scott-posner's intro ask and nelson-pena's held call ask. Nothing sent.

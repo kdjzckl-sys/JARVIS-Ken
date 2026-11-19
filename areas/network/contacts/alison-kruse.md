@@ -139,7 +139,7 @@ is claimed in the message; the ask is about her path, not her current seat.
 **Channel:** LinkedIn connection note to linkedin.com/in/alisonkruse. Kenneth sends it by hand.
 
 ```
-Hey Alison, you went from HSBC capital markets to Sustainable Banking Solutions at BofA, the NJ-school-to-markets path I'm trying to walk, and you sit on the SHU Alumni Board. Stillman sophomore, Math Finance. Could I call for 10 minutes Thu 11/19 or Tue 11/24 on how the HSBC years set that up?
+Hey Alison, you went from HSBC capital markets to Sustainable Banking Solutions at BofA, the NJ-school-to-markets path I'm trying to walk, and you sit on the SHU Alumni Board. Stillman sophomore, Math Finance. Could I call for 10 minutes Thu 12/3 or Tue 12/8 on how the HSBC years set that up?
 ```
 
 *Length (len(), 2026-10-15):* 295 characters, 50 words (body, greeting and sign-off excluded).
@@ -234,3 +234,6 @@ Kenneth
 
 ## 2026-11-04 (extro daily)
 - Re-dated in place: call days Tue 10/27 / Thu 10/29 had passed; now Thu 11/19 or Tue 11/24 (same 22 characters, note stays at 295). **Send Tue 11-17.** Nothing sent.
+
+## 2026-11-18 (extro daily re-fire)
+- Re-dated in place: Thu 11/19 is tomorrow and the 11-17 send never went; now Thu 12/3 or Tue 12/8 (note drops to 293 characters). **Send Tue 11-24** (BofA spacing: amanda-brogan 12-01). Queue move `exchange_feature` still held as the second touch: no Stillman Exchange editor has confirmed a slot. Nothing sent.
