@@ -2709,3 +2709,38 @@ Carried forward (open ambiguities — 9th-10th sweep):
 - **Brown Harris Stevens NJ-Hoboken**: deprioritized per Kenneth; no action.
 - **TLC Loans**: explicit rejection 11-12 not yet logged as close-lost in deals.json.
 - **One Rock, CB Title Group, Soundcore**: explicit rejections/removals logged 11-16; deals.json updates pending.
+
+---
+## 2026-11-18 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 31 total; top 10 ranked by stage x days overdue (proposals weighted highest):
+
+1. **Sawyer Smith (Corcoran)** — *proposal*, 11d overdue (nt 2026-11-07). BLOCKED: no company name or contact on file. No scope goes out without a named entity. Kenneth holds the info.
+2. **Stanton Company REALTORS** — *proposal*, 5d overdue (nt 2026-11-13). HOT (fit 44 / intent 50). Phone (917) 536-8257. Action: run the 10-lead trial + set written fee and lead definition in writing.
+3. **Conroy (Commercial Lending)** — *proposal*, 1d overdue (nt 2026-11-17). HOT (fit 40 / intent 45). BLOCKED: no company name + contact; no delivery spec; no deposit. Kenneth holds the client identity.
+4. **TruArc Partners** — *contacted*, 1d overdue (nt 2026-11-17). 11/16 auto-reply: "not in the office today, call Tuesday." Phone 212-508-3300. Today is Tuesday.
+5. **Candlelight Curated Inc.** — *contacted*, 1d overdue (nt 2026-11-17). 11/16 call: "John: would be better call tomorrow morning." Phone (716) 415-4382. Morning priority.
+6. **KeyVest LLC** — *contacted*, 6d overdue (nt 2026-11-12). Keel Phase-0 angle; CO ordinance decay already past. Phone 732-597-1840. Thomas Santoro.
+7. **Ed Ryan Real Estate Group** — *contacted*, 57d overdue (nt 2026-09-22). Score 89 hot (fit 44 / intent 45). Phone 631-647-4100 — navigate to DM past Paige Ryan.
+8. **Carollo Management** — *contacted*, 33d overdue (nt 2026-10-16). HPD lapse opener. Phone 718-366-6636. Anthony Carollo.
+9. **TKR Property Services, Inc.** — *contacted*, 26d overdue (nt 2026-10-23). MDL s.325 angle permanent. Phone (718) 788-7900. Email howard@tkrmgmt.com already sent 10/19.
+10. **Fortune Title Agency** — *contacted*, 2d overdue (nt 2026-11-16). Voicemail 11/12. No phone confirmed; email nicole@fortunetitle.com.
+
+**Stale callbacks (decide tier)** — 15 deals, 70-82 days overdue, all with generic "Work / contact" action and no deal-specific notes. Appeared in 10+ consecutive sweeps with zero activity. Names: Blue Wolf Capital Partners LLC (82d), Stone-Goff Partners (82d), Atlantic Westchester Inc. (82d), The Agency Rutherford (80d), O'Neill Logistics (79d), MidCap Advisors LLC (79d), CSG Partners LLC (78d), Levitt-Fuirst Associates Ltd. (78d), Thalle Industries Inc. (78d), Clarion Capital Partners LLC (77d), Tompkins Excavating Corp. (77d), Murphy Brothers Contracting Inc. (77d), Thompson & Bender (76d), Garnett Station Partners (76d), A Neumann & Associates LLC (76d). **Recommendation: log a terminal outcome (re-contact wave or close-lost) for each. Repeating them without action is dead sweep weight.**
+
+**Stale deals** — Thresholds applied: Proposal >3d = stale; Contacted >7d = stale; Meeting >3d = stale.
+- Proposal (3 of 4 stale): Sawyer Smith 12d, Stanton 5d, Conroy 5d. Brown Harris Stevens NJ-Hoboken 12d (deprioritized per Kenneth — no action).
+- Contacted: 220+ stale per board (no next_touch set on majority of Contacted deals; structural gap unchanged).
+- Meeting: EFK Group — stage=meeting in deals.json; close-lost/restored ambiguity unresolved. 11th-sweep carry.
+
+**Signal changes** — deals whose notes since 2026-11-17 indicate a real state change:
+
+1. **Team Francesco / Christie's IRE Group Hoboken (Robert)** — fragment: "11/16: Not interested, was in a conference call. try again." Soft no with explicit retry request — not a close. Worth one more attempt.
+2. **Lone Eagle Management** — fragment: "11/16: he doesn't own his own buildings, in a meeting / has other things going on, I'll call back at 2pm." Fit issue surfaced (doesn't own buildings = may not be operator). 2pm 11/16 callback not logged as completed.
+3. **The Chen Agency / Port Imperial Real Estate Studio** — fragment: "11/16: draft an email to him, but remind me to call back tmr." Email to nelson@chenagency.com + callback scheduled.
+4. **Candlelight Curated Inc.** — fragment: "John: would be better call tomorrow morning." Explicit morning preference stated 11/16; callback due today.
+
+Carried forward (open ambiguities):
+- **EFK Group**: stage=meeting vs close-lost-then-restored — deals.json fix still pending (11th sweep).
+- **CB Title Group, Soundcore Capital Partners, One Rock**: explicit rejections/removal requests logged 11/16; close-lost not yet written to deals.json.
+- **TLC Loans**: explicit rejection logged 11/12; still not closed in deals.json.
