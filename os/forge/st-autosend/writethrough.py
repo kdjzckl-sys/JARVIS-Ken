@@ -68,7 +68,10 @@ def main(argv: list[str]) -> int:
         print(__doc__.split("\n")[2].strip())
         return 2
     try:
-        rc, msg = apply(argv[0], argv[1], sys.stdin.read(), REPO / "areas" / "network" / "contacts")
+        # ultron RG4-P3-2: under -I, sys.stdin decodes as cp1252 (utf8_mode 0, PYTHONIOENCODING
+        # ignored) while the parent writes UTF-8, so curly quotes and dashes arrived as mojibake.
+        body = sys.stdin.buffer.read().decode("utf-8")
+        rc, msg = apply(argv[0], argv[1], body, REPO / "areas" / "network" / "contacts")
     except Exception as exc:  # noqa: BLE001
         rc, msg = 2, f"write-through error: {exc!r}"
     print(msg)

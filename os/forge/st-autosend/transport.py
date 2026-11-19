@@ -61,6 +61,24 @@ class Refused(Exception):
     pass
 
 
+def pid_alive(pid: int) -> bool:
+    """True if `pid` may still be running. Windows: OpenProcess + STILL_ACTIVE (never
+    os.kill(pid, 0), which terminates there). Anything unreadable answers True (fail closed:
+    a deferred write-through waits rather than run beside a signed-in Chrome)."""
+    try:
+        import ctypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        h = k32.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return ctypes.get_last_error() != 87      # ERROR_INVALID_PARAMETER = no such process
+        code = ctypes.c_ulong()
+        ok = k32.GetExitCodeProcess(h, ctypes.byref(code))
+        k32.CloseHandle(h)
+        return not ok or code.value == 259            # STILL_ACTIVE
+    except Exception:  # noqa: BLE001
+        return True
+
+
 class Session:
     """One headless Chrome on the S&T profile, for one run."""
 
@@ -105,9 +123,11 @@ class Session:
             self.stop()
             raise
 
-    def stop(self) -> None:
+    def stop(self) -> bool:
+        """True once Chrome has exited (or never started). False = it may still be alive.
+        RG4-P3-3: the caller must then NOT run the deferred write-throughs (RG2-P2-2's window)."""
         if self.proc is None:
-            return
+            return True
         # RG3-P3-2: verify Chrome is actually gone before the deferred write-throughs run
         # (RG2-P2-2's window). A nonzero taskkill or a proc still alive after 10 s gets kill() + wait.
         try:
@@ -120,8 +140,9 @@ class Session:
                 self.proc.kill()
                 self.proc.wait(timeout=10)
             except Exception:  # noqa: BLE001
-                pass
+                return False            # kept: self.proc still names the process that would not die
         self.proc = None
+        return True
 
     async def open_tab(self, url: str):
         r = json.loads(self.http("PUT", "/json/new?" + urllib.parse.quote(url, safe="")))

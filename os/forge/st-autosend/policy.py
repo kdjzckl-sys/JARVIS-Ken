@@ -855,15 +855,17 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
 
 def gate_scores(live: list[dict]) -> dict[str, dict]:
     """os/career/outreach/gate.score_queue, one message at a time, tier taken from
-    the CONTACT FILE (a pack with no tier field scored as 'unknown' and blinded
-    the MD rule). Raises GateUnavailable."""
+    the CONTACT FILE ONLY (a pack with no tier field scored as 'unknown' and blinded
+    the MD rule). ultron RG4-P3-1: the queue item never sets the tier, or a pack could
+    pick its own level and with it the MD hold; a contact file with no tier scores as
+    'unknown' (a contact-file fix for OUTCRY). Raises GateUnavailable."""
     g = outreach_gate()
     out: dict[str, dict] = {}
     for x in live:
         sid = str(x.get("id") or "")
         if not SLUG.fullmatch(sid):
             continue
-        tier = (contact(sid).get("tier") or x.get("level") or x.get("tier") or "unknown")
+        tier = (contact(sid).get("tier") or "").strip() or "unknown"
         try:
             out.update(g.score_queue([{"id": sid, "subject": x.get("subject", ""),
                                        "body": x.get("body", ""), "tier": tier}]))

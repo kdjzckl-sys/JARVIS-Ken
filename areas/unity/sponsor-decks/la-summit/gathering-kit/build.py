@@ -29,6 +29,50 @@ STEM = "Unity-LA-Gathering"
 # Frame.io share (Download > Proxy > 1920x1080), per donate/README.md.
 FILM = os.path.join(SUMMIT, "donate", "assets", "unity-summit-bentonville-1080.mp4")
 FILM_URI = "https://unity-leadership-fund.vercel.app/#film"
+# Kenneth 11-19: "when I actually click it I want the video to play on the PowerPoint". python-pptx's add_movie only
+# writes the bare media node, so the video plays from its control bar alone. This is the timing PowerPoint writes for
+# Playback > Start: When Clicked On: an interactive sequence triggered by a click ON the video shape that toggles
+# play/pause (cancelBubble, so the click doesn't also advance the slide), plus the media node.
+CLICK_TO_PLAY = (
+    '<p:timing xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:tnLst><p:par>'
+    '<p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
+    '<p:seq concurrent="1" nextAc="seek">'
+    '<p:cTn id="2" restart="whenNotActive" fill="hold" evtFilter="cancelBubble" nodeType="interactiveSeq">'
+    '<p:stCondLst><p:cond evt="onClick" delay="0"><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cond></p:stCondLst>'
+    '<p:endSync evt="end" delay="0"><p:rtn val="all"/></p:endSync>'
+    '<p:childTnLst><p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+    '<p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+    '<p:par><p:cTn id="5" presetID="2" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="clickEffect">'
+    '<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+    '<p:cmd type="call" cmd="togglePause"><p:cBhvr><p:cTn id="6" dur="1" fill="hold"/>'
+    '<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:cmd>'
+    '</p:childTnLst></p:cTn></p:par>'
+    '</p:childTnLst></p:cTn></p:par>'
+    '</p:childTnLst></p:cTn></p:par></p:childTnLst>'
+    '</p:cTn>'
+    '<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cond></p:nextCondLst>'
+    '</p:seq>'
+    '<p:video><p:cMediaNode vol="80000"><p:cTn id="7" fill="hold" display="0">'
+    '<p:stCondLst><p:cond delay="indefinite"/></p:stCondLst></p:cTn>'
+    '<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cMediaNode></p:video>'
+    '</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>'
+)
+
+
+def click_to_play(slide, movie):
+    """Swap python-pptx's bare media timing for PowerPoint's 'When Clicked On' trigger on this movie."""
+    from lxml import etree
+    from pptx.oxml.ns import qn
+    sld = slide._element
+    new = etree.fromstring(CLICK_TO_PLAY.format(spid=movie.shape_id))
+    old = sld.find(qn("p:timing"))
+    if old is not None:
+        i = list(sld).index(old)
+        sld.remove(old)
+        sld.insert(i, new)
+    else:  # schema order: cSld, clrMapOvr, transition, timing, extLst
+        ext = sld.find(qn("p:extLst"))
+        (ext.addprevious(new) if ext is not None else sld.append(new))
 FOOD = re.compile(r"\b(dinner|food|meal|reception|cocktails?|drinks|catered|refreshments|appetizers|hors)\b", re.I)
 
 
@@ -165,8 +209,10 @@ def build_slides():
                     sx, sy = prs.slide_width / pg.rect.width, prs.slide_height / pg.rect.height
                     poster = os.path.join(shots, f"slide-{i:02d}-poster.png")
                     pg.get_pixmap(dpi=120, clip=r).save(poster)
-                    s.shapes.add_movie(FILM, Emu(int(r.x0 * sx)), Emu(int(r.y0 * sy)), Emu(int(r.width * sx)),
-                                       Emu(int(r.height * sy)), poster_frame_image=poster, mime_type="video/mp4")
+                    mv = s.shapes.add_movie(FILM, Emu(int(r.x0 * sx)), Emu(int(r.y0 * sy)), Emu(int(r.width * sx)),
+                                            Emu(int(r.height * sy)), poster_frame_image=poster, mime_type="video/mp4")
+                    mv.name = "Unity Summit Bentonville video"
+                    click_to_play(s, mv)
                     print(f"  video on slide {i}: {r.width:.0f}x{r.height:.0f}pt box, {os.path.getsize(FILM) / 1e6:.1f} MB embedded")
             s.notes_slide.notes_text_frame.text = re.sub(r"[ \t]*\n[ \t]*", "\n", pg.get_text()).strip()
         doc.close()

@@ -419,7 +419,8 @@ def cmd_status(a) -> int:
     broken = L.verify()
     print(f"ledger    : {len(L.rows())} rows, chain {'BROKEN: ' + '; '.join(broken[:2]) if broken else 'intact'}")
     print(f"today ET  : {day}, {L.sends_on(day)}/{P.DAILY_CAP} sent")
-    print(f"unresolved: {len(L.unresolved_clicking())} CLICKING")
+    print(f"unresolved: {len(L.unresolved_clicking())} CLICKING, "
+          f"{len(deferred_writethroughs(L))} deferred write-through(s)")
     ok, why = pin_state()
     print(f"audit pin : {'OK, ' if ok else 'NOT LIVE, '}{why}")
     print(f"disk C:   : {disk_free_gb():.2f} GB free (Chrome needs >= {MIN_FREE_GB} GB)")
@@ -496,9 +497,40 @@ def sent_control_addresses(L: Ledger) -> list[str]:
     return uniq[:5]
 
 
+def deferred_writethroughs(L: Ledger) -> list[dict]:
+    """WRITETHROUGH_DEFERRED rows no WRITETHROUGH_DRAINED / _FAILED row has closed (by wt_id)."""
+    rows = L.rows()
+    done = {r.get("wt_id") for r in rows
+            if r.get("ev") in ("WRITETHROUGH_DRAINED", "WRITETHROUGH_FAILED") and r.get("wt_id")}
+    return [r for r in rows if r.get("ev") == "WRITETHROUGH_DEFERRED" and r.get("wt_id") and r["wt_id"] not in done]
+
+
+def drain_deferred(L: Ledger) -> list[str]:
+    """RG4-P3-3: run the write-throughs an earlier run deferred because its Chrome would not
+    die. Called FIRST on every send-next, before this run starts any Chrome, and only for a
+    deferral whose Chrome pid is gone (an unreadable pid counts as alive and keeps waiting).
+    Each deferral is closed exactly once, as DRAINED or as a loud FAILED."""
+    notes = []
+    for r in deferred_writethroughs(L):
+        pid = r.get("pid")
+        if pid is None or T.pid_alive(int(pid)):
+            notes.append(f"{r.get('contact')}: write-through still deferred (Chrome pid {pid} may be alive)")
+            continue
+        err = record_send(str(r.get("contact") or ""), str(r.get("day") or ""), str(r.get("body") or ""))
+        if err:
+            L.append("WRITETHROUGH_FAILED", wt_id=r["wt_id"], contact=r.get("contact"), why=err)
+            notes.append(f"WARNING: deferred {err}")
+        else:
+            L.append("WRITETHROUGH_DRAINED", wt_id=r["wt_id"], contact=r.get("contact"))
+            notes.append(f"{r.get('contact')}: deferred write-through done")
+    return notes
+
+
 async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
     today = P.to_eastern(now).date()
     day = today.isoformat()
+    for note in drain_deferred(L):
+        print(note, file=sys.stderr)
     killed = kill_now(L)
     if killed:
         print("KILLED by the decision's kill condition: " + "; ".join(killed))
@@ -631,8 +663,17 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
         print(f"refused: {exc}")
         return 3
     finally:
-        s.stop()
+        # RG4-P3-3: a write-through never runs beside a Chrome that would not die. Defer it to
+        # the next run, which drains it first (drain_deferred), once that process is gone.
+        gone = s.stop() is True
+        pid = getattr(getattr(s, "proc", None), "pid", None)
         for contact, d, body in pending:
+            if not gone:
+                L.append("WRITETHROUGH_DEFERRED", wt_id=uuid.uuid4().hex, contact=contact, day=d, body=body,
+                         pid=pid, why="Chrome did not exit after taskkill + kill; write-through deferred")
+                print(f"WARNING: {contact}: Chrome did not exit; write-through deferred to the next run",
+                      file=sys.stderr)
+                continue
             err = record_send(contact, d, body)
             if err:
                 L.append("WRITETHROUGH_FAILED", contact=contact, why=err)

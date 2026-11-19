@@ -13,6 +13,8 @@ door, with the guards route.py already uses:
   - depth cap     JARVIS_SPAWN_DEPTH > 2 refuses (exit 6): no recursive spawn storms
   - model         the agent's tier from bin/agents/tiers.json (--model + --effort)
   - tools         the same allowlist + fleet deny the bus claude engine uses; dontAsk
+  - guard         bin/loops/guard.ps1 as a PreToolUse hook via --settings, as agent-loop.ps1
+                  wires it for loops (ultron RG4-P1-1); no guard.ps1 = no spawn (exit 2)
   - prompt        piped via STDIN (an argv prompt is truncated at 8191 chars on Windows)
   - ledger        one line per run in runtime/spawn/spawn.log.jsonl (agent, parent, model,
                   seconds, cost, result)
@@ -88,6 +90,31 @@ def tools_for(agent: str) -> tuple[str, list[str]]:
         return "Read Grep Glob Bash", floor
 
 
+GUARD = REPO / "bin" / "loops" / "guard.ps1"
+GUARD_MATCHER = "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell"
+
+
+def guard_settings_json(denied: list[str]) -> str:
+    """ultron RG4-P1-1 (2026-11-18): the PreToolUse guard agent-loop.ps1 wires into every loop
+    run, for this seat too (same matcher, same bin/loops/guard.ps1, plus the fleet deny list).
+    Passed INLINE to `claude --settings`, so no settings file sits on disk between building it
+    and the child reading it. Built here, not imported, so a broken jarvis_voice import still
+    gets the guard; jarvis_voice.subagent_client.guard_settings_json builds the identical string
+    for the bus claude engine (a test checks they match). Raises if guard.ps1 is missing."""
+    if not GUARD.is_file():
+        raise FileNotFoundError(f"guard.ps1 not found at {GUARD}")
+    gp = GUARD.resolve().as_posix()
+    gp = f'"{gp}"' if " " in gp else gp
+    return json.dumps({
+        "permissions": {"deny": list(denied)},
+        "hooks": {"PreToolUse": [{
+            "matcher": GUARD_MATCHER,
+            "hooks": [{"type": "command",
+                       "command": f"powershell -NoProfile -ExecutionPolicy Bypass -File {gp}"}],
+        }]},
+    }, separators=(",", ":"))
+
+
 def log(entry: dict) -> None:
     SPAWN_DIR.mkdir(parents=True, exist_ok=True)
     with LEDGER.open("a", encoding="utf-8") as fh:
@@ -144,9 +171,15 @@ def main() -> int:
     prompt = (f"Spawned by {a.parent} (depth {depth}) via bin/agents/spawn.py. Your task is in {rel}. "
               "Read it and do it. When done, answer with what you produced and where it is.\n\n"
               + task.read_text(encoding="utf-8-sig"))
+    try:
+        guard = guard_settings_json(denied)
+    except FileNotFoundError as exc:
+        print(f"refusing an unguarded spawn: {exc}")
+        return 2
     cmd = ["claude", "-p", "--agent", a.agent, "--model", tier["model"], "--effort", tier["effort"],
            "--allowedTools", allowed, "--disallowedTools", ",".join(denied),
-           "--permission-mode", "dontAsk", "--output-format", "json"]
+           "--permission-mode", "dontAsk", "--output-format", "json",
+           "--settings", guard]
     if any("dangerously" in c.lower() or "skip-permission" in c.lower() for c in cmd):
         print("refusing to build a permission-skipping command")
         return 2

@@ -330,6 +330,31 @@ def fleet_denied_tools(repo_root: Path) -> list:
     return out
 
 
+GUARD_MATCHER = "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell"
+
+
+def guard_settings_json(repo_root: Path) -> str:
+    """`claude --settings` JSON carrying the PreToolUse guard agent-loop.ps1 builds for every
+    loop run (ultron RG4-P1-1, 2026-11-18): same matcher, same bin/loops/guard.ps1, plus the
+    fleet deny list. Passed INLINE, so no settings file sits on disk between this process
+    writing it and the child reading it. bin/agents/spawn.py builds the identical string
+    (guard_settings_json there; a test checks they match). Raises if guard.ps1 is missing:
+    a seat that cannot be guarded is not launched."""
+    guard = (Path(repo_root) / "bin" / "loops" / "guard.ps1").resolve()
+    if not guard.is_file():
+        raise RuntimeError(f"guard.ps1 not found at {guard}: refusing an unguarded claude dispatch")
+    gp = guard.as_posix()
+    gp = f'"{gp}"' if " " in gp else gp
+    return json.dumps({
+        "permissions": {"deny": list(fleet_denied_tools(repo_root))},
+        "hooks": {"PreToolUse": [{
+            "matcher": GUARD_MATCHER,
+            "hooks": [{"type": "command",
+                       "command": f"powershell -NoProfile -ExecutionPolicy Bypass -File {gp}"}],
+        }]},
+    }, separators=(",", ":"))
+
+
 def claude_timeout_for(codename: str) -> int:
     """Claude-engine subprocess timeout (s). ultron/vision builds get 30 min."""
     return _CLAUDE_TIMEOUT_FOR.get(codename, _CLAUDE_DISPATCH_TIMEOUT_S)
@@ -827,6 +852,9 @@ class SubagentClient:
             # Availability allowlist: the session holds exactly these built-ins and
             # no MCP servers at all (verified live, ultron probe D, 2026-10-21).
             cmd += ["--tools", builtin_tools, "--strict-mcp-config"]
+        # ultron RG4-P1-1: the loop guard (bin/loops/guard.ps1) runs on every tool call of
+        # this seat, exactly as agent-loop.ps1 wires it for loops. No guard, no dispatch.
+        cmd += ["--settings", guard_settings_json(self.repo_root)]
         # Defense in depth: never let a permission-skipping flag into the argv.
         if any("dangerously" in a.lower() or "skip-permission" in a.lower() for a in cmd):
             raise RuntimeError("refusing to build a permission-skipping claude command")

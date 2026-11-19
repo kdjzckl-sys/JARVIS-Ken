@@ -388,6 +388,94 @@ class ClaimAllowlist(unittest.TestCase):
             "Your bio says you work with the high yield desks, after starting in public finance at Tucker Anthony.", []), [])
 
 
+class Regate4Claims(unittest.TestCase):
+    """ultron regate4: RG4-P2-3 (class standing is computed) and RG4-P2-4 (pronoun-free relationship)."""
+
+    def test_class_standing_table(self):
+        cs = P.class_standing
+        self.assertEqual(cs(dt.date(2026, 11, 19)), ("sophomore", "second-year"))
+        self.assertEqual(cs(dt.date(2027, 7, 31)), ("sophomore", "second-year"))
+        self.assertEqual(cs(dt.date(2027, 8, 1)), ("junior", "third-year"))
+        self.assertEqual(cs(dt.date(2025, 8, 1)), ("freshman", "first-year"))
+        self.assertEqual(cs(dt.date(2028, 9, 1)), ("senior", "fourth-year"))
+        self.assertIsNone(cs(dt.date(2025, 7, 31)))
+        self.assertIsNone(cs(dt.date(2029, 8, 1)))
+
+    def test_wrong_standing_denies(self):
+        for s in ("I'm a freshman at Seton Hall studying Mathematical Finance.",
+                  "I'm a first-year at Seton Hall studying math.",
+                  "I’m a first year at Seton Hall.",
+                  "I'm a junior at Seton Hall studying math finance.",
+                  "I'm a rising junior at Seton Hall.",
+                  "As a freshman, I'd like to hear how you got started.",
+                  "As a Seton Hall freshman, I'd like to hear how you got started.",
+                  "I'd like to hear how you got started, as a freshman myself.",
+                  "Kenneth here, a freshman at Seton Hall."):
+            r = fpp(s, [])
+            self.assertTrue(r, s)
+            self.assertTrue(any("academic year" in x for x in r), (s, r))
+
+    def test_true_standing_passes_and_moves_with_the_year(self):
+        soph = "I'm a sophomore at Seton Hall studying Mathematical Finance."
+        jun = "I'm a junior at Seton Hall studying Mathematical Finance."
+        self.assertEqual(fpp(soph, []), [])
+        self.assertEqual(fpp("I'm a second-year at Seton Hall.", []), [])
+        self.assertEqual(fpp(soph, [], dt.date(2027, 7, 31)), [])
+        self.assertTrue(fpp(soph, [], dt.date(2027, 8, 1)))
+        self.assertEqual(fpp(jun, [], dt.date(2027, 8, 1)), [])     # the checker's silent-outage case
+        self.assertTrue(fpp("I'm a senior at Seton Hall.", [], dt.date(2029, 9, 1)))   # graduated: fail closed
+
+    def test_standing_beats_a_confirmed_sentence(self):
+        s = "I'm a freshman at Seton Hall studying Mathematical Finance."
+        self.assertTrue(fpp(s, [s]))
+
+    def test_recipient_year_words_stay_clear(self):
+        for s in ("Palisade's bio has you starting as a junior trader in the convertible arbitrage group.",
+                  "You went straight onto the trading desk this year as a junior trader.",
+                  "Your junior traders must see a lot of flow.",
+                  "That's a fast call to make as a first-year, and you made it early."):
+            self.assertIsNone(P.standing_problem(P._norm_sentence(s), AY_2026), s)
+            self.assertEqual(fpp(s, []), [], s)
+
+    DENY_REL = (
+        "Your colleague Dana Reyes recommended reaching out about the desk.",
+        "Dana Reyes mentioned you might be open to a short call.",
+        "Great seeing you at the Stillman panel last week.",
+        "Dana Reyes passed along your name.",
+        "Dana Reyes suggested I reach out.",
+        "Dana suggested reaching out about the desk.",
+        "Nice meeting you at the Stillman event.",
+        "Following up on our conversation at the panel.",
+        "As discussed, the desk question is below.",
+        "Per our chat last week, here is the question.",
+        "Dana gave me your email.",
+        "Your name came up as a referral from the fund.",
+        "An introduction from Dana brought me here.",
+    )
+
+    def test_relationship_shapes_deny(self):
+        for s in self.DENY_REL:
+            self.assertTrue(fpp(s, []), s)
+        for s in self.DENY_REL[:4]:
+            self.assertTrue(any("relationship/referral" in x for x in fpp(s, [])), s)
+
+    def test_public_anchor_stays_clear(self):
+        for s in ("You mentioned on the podcast that the desk rebuilt its book after 2022.",
+                  "Your note on muni curve steepening in September made the case plainly.",
+                  "You mentioned you mentor students in a recent interview."):
+            self.assertEqual(fpp(s, []), [], s)
+
+    def test_ultron_claims_probe_end_to_end(self):
+        """claims_probe.py's set through BOTH claim layers (send_day + allowlist): 7 deny, 1 control."""
+        deny = ("I'm a freshman at Seton Hall studying Mathematical Finance.",
+                "I'm a first-year at Seton Hall studying math.",
+                *self.DENY_REL[:5])
+        for s in deny:
+            self.assertTrue(P.claim_problems("Hi Sam,\n\n" + s + "\n\nBest,", AY_2026), s)
+        self.assertEqual(P.claim_problems("Hi Sam,\n\nI'm a sophomore at Seton Hall studying Mathematical Finance."
+                                          "\n\nBest,", AY_2026), [])
+
+
 class Signature(unittest.TestCase):
     def test_exactly_one_name(self):
         import transport
@@ -586,6 +674,36 @@ class Preflight(unittest.TestCase):
             s.stop()
         p.kill.assert_called_once()
 
+    # ---- RG4-P3-3: stop() reports whether Chrome actually exited
+    def test_stop_reports_false_when_chrome_survives(self):
+        import transport as T
+        s = T.Session.__new__(T.Session)
+        p = mock.Mock(pid=4242)
+        p.wait.side_effect = T.subprocess.TimeoutExpired("chrome", 10)
+        p.kill.side_effect = OSError("access denied")
+        s.proc = p
+        with mock.patch.object(T.subprocess, "run", return_value=mock.Mock(returncode=128)):
+            self.assertFalse(s.stop())
+        self.assertIs(s.proc, p)                        # still names the process that would not die
+
+    def test_stop_reports_true_when_reaped(self):
+        import transport as T
+        s = T.Session.__new__(T.Session)
+        s.proc = mock.Mock(pid=4242)
+        with mock.patch.object(T.subprocess, "run", return_value=mock.Mock(returncode=0)):
+            self.assertTrue(s.stop())
+        self.assertIsNone(s.proc)
+        self.assertTrue(s.stop())                       # nothing running: True
+
+    def test_pid_alive_on_this_process_and_a_dead_pid(self):
+        import os
+        import subprocess
+        import transport as T
+        self.assertTrue(T.pid_alive(os.getpid()))
+        p = subprocess.Popen([sys.executable, "-I", "-c", "pass"])
+        p.wait()
+        self.assertFalse(T.pid_alive(p.pid))
+
     def test_killswitch_blocks(self):
         self.L.kill(["x"])
         b = R.preflight(self.L, True, dt.datetime(2026, 10, 27, 15, 0, tzinfo=UTC))
@@ -681,6 +799,33 @@ class WriteThrough(Base):
             self.assertEqual(W.apply("pat-test", "2026-10-27", BODY, self.contacts, mk)[0], 2)
         finally:
             del os.environ["ST_AUTOSEND_ALLOW"]
+
+    # ---- RG4-P3-2: the child decodes its stdin as UTF-8 even when -I leaves it on cp1252
+    def test_writethrough_stdin_is_utf8_under_isolated_mode(self):
+        import io
+        import writethrough as W
+        body = "Hi Pat,\n\nYou’re on the desk — “agency CMBS”.\n\nBest,"
+        seen = {}
+        fake_stdin = io.TextIOWrapper(io.BytesIO(body.encode("utf-8")), encoding="cp1252")
+        with mock.patch.object(W.sys, "stdin", fake_stdin), \
+                mock.patch.object(W, "apply", side_effect=lambda s, d, b, c: (seen.setdefault("b", b), (0, "ok"))[1]):
+            self.assertEqual(W.main(["pat-test", "2026-10-27"]), 0)
+        self.assertEqual(seen["b"], body)
+
+    # ---- RG4-P3-1: only the contact file sets the tier the outreach gate scores
+    def test_gate_tier_comes_from_contact_file_only(self):
+        seen = []
+        g = P.outreach_gate()
+
+        def fake(items):
+            seen.append(items[0]["tier"])
+            return {items[0]["id"]: {"verdict": "SEND"}}
+        with mock.patch.object(g, "score_queue", side_effect=fake):
+            self.write("pat-test", tier="")
+            P.gate_scores([msg(tier="analyst", level="analyst")])
+            self.write("pat-test", tier="md")
+            P.gate_scores([msg(tier="analyst", level="analyst")])
+        self.assertEqual(seen, ["unknown", "md"])
 
     def test_record_send_is_a_subprocess_without_the_arm_var(self):
         import os
@@ -838,10 +983,14 @@ class FakeSession:
         FakeSession.instances.append(self)
 
     def start(self):
-        self.proc = object()          # stands in for the live Chrome process
+        import types
+        self.proc = types.SimpleNamespace(pid=4242)   # stands in for the live Chrome process
 
     def stop(self):
+        if self.cfg.get("stop_fails"):                # RG4-P3-3: Chrome would not die
+            return False
         self.proc = None
+        return True
 
     async def signed_in_as(self):
         return self.cfg.get("who", "kenneth.lionel73@gmail.com")
@@ -984,6 +1133,34 @@ class SendNextFlow(unittest.TestCase):
         self.assertEqual(rc, 2)
         self.assertEqual(self.L.bounced(), {"c0", "c1", "c2"})
         self.assertTrue(self.L.killswitch.exists())
+
+    # ---- RG4-P3-3: a Chrome that will not die defers the write-through; the next run drains it
+    def test_failed_stop_defers_writethrough(self):
+        self.assertEqual(self.run_once(stop_fails=True), 0)
+        self.assertEqual(self.recorded, [])
+        d = [r for r in self.L.rows() if r["ev"] == "WRITETHROUGH_DEFERRED"]
+        self.assertEqual(len(d), 1)
+        self.assertEqual((d[0]["contact"], d[0]["pid"]), ("pat-test", 4242))
+        self.assertEqual(len(R.deferred_writethroughs(self.L)), 1)
+
+    def test_next_run_drains_once_chrome_is_gone(self):
+        self.run_once(stop_fails=True)
+        FakeSession.instances[-1].proc = None           # the stuck Chrome finally exited
+        with mock.patch.object(self.T, "pid_alive", return_value=False):
+            self.run_once(heard=True)                   # next tick: its own item is held
+        self.assertEqual(self.recorded, ["pat-test"])
+        self.assertIn("WRITETHROUGH_DRAINED", self.evs())
+        self.assertEqual(R.deferred_writethroughs(self.L), [])
+        with mock.patch.object(self.T, "pid_alive", return_value=False):
+            self.run_once(heard=True)
+        self.assertEqual(self.recorded, ["pat-test"])   # drained exactly once
+
+    def test_drain_waits_while_old_chrome_lives(self):
+        self.run_once(stop_fails=True)
+        with mock.patch.object(self.T, "pid_alive", return_value=True):
+            self.assertEqual(R.drain_deferred(self.L)[0].split(":")[0], "pat-test")
+        self.assertEqual(self.recorded, [])
+        self.assertEqual(len(R.deferred_writethroughs(self.L)), 1)
 
     def test_existing_killswitch_short_circuits_before_chrome(self):
         for i in range(3):
