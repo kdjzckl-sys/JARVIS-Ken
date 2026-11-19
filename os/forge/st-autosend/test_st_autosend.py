@@ -296,6 +296,14 @@ class PolicyGates(Base):
         self.assertTrue(self.check(msg(id="nobody-here")))
 
 
+AY_2026 = dt.date(2026, 11, 19)     # sophomore year for the class of 2029
+
+
+def fpp(s, ok, today=AY_2026):
+    """first_person_problems on a fixed date, so the suite does not change meaning next August."""
+    return P.first_person_problems(s, ok, today)
+
+
 class ClaimAllowlist(unittest.TestCase):
     """ultron re-gate R-P1-2: 7 real queue claims + 9 synthetic forms must all go manual."""
     DENY = [
@@ -352,31 +360,31 @@ class ClaimAllowlist(unittest.TestCase):
 
     def test_claims_go_manual(self):
         for s in self.DENY:
-            self.assertTrue(P.first_person_problems(s, []), s)
+            self.assertTrue(fpp(s, []), s)
 
     def test_safe_lines_pass(self):
         for s in self.PASS:
-            self.assertEqual(P.first_person_problems(s, []), [], s)
+            self.assertEqual(fpp(s, []), [], s)
 
     def test_confirmed_sentence_unlocks_only_whole(self):
         ok = ["I'm Kenneth Lionel, a sophomore at Seton Hall and co-VP of the Hall Street Fund."]
-        self.assertEqual(P.first_person_problems("I’m Kenneth Lionel, a sophomore at Seton Hall and co-VP of the Hall Street Fund.", ok), [])
+        self.assertEqual(fpp("I’m Kenneth Lionel, a sophomore at Seton Hall and co-VP of the Hall Street Fund.", ok), [])
         # a confirmed sentence cannot carry an appended claim
-        self.assertTrue(P.first_person_problems(
+        self.assertTrue(fpp(
             "I'm Kenneth Lionel, a sophomore at Seton Hall and co-VP of the Hall Street Fund, and I traded at Citadel.", ok))
         # nor does a confirmed PHRASE unlock a sentence for auto-send
-        self.assertTrue(P.first_person_problems("I help run the Hall Street Fund.", ["help run the hall street fund"]))
+        self.assertTrue(fpp("I help run the Hall Street Fund.", ["help run the hall street fund"]))
 
     def test_frames_pass_and_residue_fails(self):
-        self.assertEqual(P.first_person_problems(
+        self.assertEqual(fpp(
             "Execution is the part of trading I most want to learn, so I'd like to hear what has stayed constant.", []), [])
-        self.assertEqual(P.first_person_problems("Monday, Wednesday or Friday works for me, around whatever suits you.", []), [])
-        self.assertTrue(P.first_person_problems("I've started two companies of my own, so I'm curious what pulled you.", []))
-        self.assertTrue(P.first_person_problems("I'd like to hear how you trade, since I traded munis last summer.", []))
-        self.assertTrue(P.first_person_problems("As a former intern at a fund, I'd like to hear how you started.", []))
-        self.assertTrue(P.first_person_problems("Having traded rates, I'd like to hear your view.", []))
+        self.assertEqual(fpp("Monday, Wednesday or Friday works for me, around whatever suits you.", []), [])
+        self.assertTrue(fpp("I've started two companies of my own, so I'm curious what pulled you.", []))
+        self.assertTrue(fpp("I'd like to hear how you trade, since I traded munis last summer.", []))
+        self.assertTrue(fpp("As a former intern at a fund, I'd like to hear how you started.", []))
+        self.assertTrue(fpp("Having traded rates, I'd like to hear your view.", []))
         # about the recipient, mid-sentence: not a claim about Kenneth
-        self.assertEqual(P.first_person_problems(
+        self.assertEqual(fpp(
             "Your bio says you work with the high yield desks, after starting in public finance at Tucker Anthony.", []), [])
 
 

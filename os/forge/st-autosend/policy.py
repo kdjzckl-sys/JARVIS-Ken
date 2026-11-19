@@ -421,7 +421,29 @@ SEND_DAY = REPO / "bin" / "career"
 FIRST_PERSON = re.compile(r"\b(?:I|I'(?:m|ve|d|ll)|me|my|mine|we|our|ours|us)\b", re.I)
 _SCHOOL = r"(?:at |from )?(?:seton hall(?: university)?|stillman)"
 _MAJOR = r"(?:math(?:ematical)? finance|finance|mathematics|math)"
-SAFE = [re.compile(p, re.I) for p in (
+
+# ultron RG4-P2-3: year in school is COMPUTED, never listed. Class of 2029 (Seton Hall, BS
+# Mathematical Finance). The academic year runs Aug-Jul, so 2026-27 = sophomore and from
+# 2027-08-01 junior. Same rule as os/career/autopilot class_standing. A hard-coded word list
+# let "I'm a freshman" pass in AY 2026-27, and would have denied the true junior line every
+# day from 2027-08-01 (a silent outage).
+GRAD_YEAR = 2029
+STANDINGS = {1: ("freshman", "first-year"), 2: ("sophomore", "second-year"),
+             3: ("junior", "third-year"), 4: ("senior", "fourth-year")}
+_YEAR_WORD = r"(?:freshman|sophomore|junior|senior|first[- ]year|second[- ]year|third[- ]year|fourth[- ]year)"
+
+
+def class_standing(today: dt.date) -> tuple[str, str] | None:
+    """(word, ordinal) for `today`'s academic year, or None outside the four years."""
+    ay_end = today.year + (1 if today.month >= 8 else 0)
+    return STANDINGS.get(4 - (GRAD_YEAR - ay_end))
+
+
+def _today_et() -> dt.date:
+    return to_eastern(dt.datetime.now(dt.timezone.utc)).date()
+
+
+_SAFE_FIXED = (
     r"(?:hi|hello|hey|dear) [a-z][a-z .'-]{0,40}[,.!]?",                                        # greeting
     r"(?:thanks|thank you)(?: so much| again| for (?:reading|your time|considering it))?[,.!]?",  # thanks
     r"(?:best|thanks|regards|best regards|all the best),?(?: kenneth(?: lionel)?)?",              # sign-off
@@ -430,10 +452,65 @@ SAFE = [re.compile(p, re.I) for p in (
     r"i(?:'d| would) (?:like|love|value|be glad|be grateful|appreciate (?:the chance|it)) (?:to )?(?:hear|learn|ask|understand|talk|chat)\b[^.?!]{0,140}[.?!]",
     r"i(?:'m| am) (?:curious|trying to (?:learn|understand)|hoping to (?:learn|understand)) (?:about |what |how |why |whether )[^.?!]{1,140}[.?!]",
     r"i(?:'ll| will| can| am|'m) (?:happy |glad )?(?:to )?(?:work|fit) around (?:your|whatever)\b[^.?!]{0,80}[.!]",
-    r"i(?:'m| am) an? (?:freshman|sophomore|first-year|second-year)(?: student)? " + _SCHOOL + r"(?:,? (?:studying|majoring in) " + _MAJOR + r")?[.!]",
-    r"i(?:'m| am) an? (?:freshman|sophomore|first-year|second-year)(?: student)? (?:studying|majoring in) " + _MAJOR + r",? " + _SCHOOL + r"[.!]",
     r"i (?:study|major in) " + _MAJOR + r",? " + _SCHOOL + r"[.!]",
-)]
+)
+_SAFE_CACHE: dict[tuple | None, list] = {}
+
+
+def safe_templates(today: dt.date) -> list:
+    """The whole-sentence allowlist, with the identity line built from THIS year's standing
+    only (outside the four years no identity template exists: fail closed)."""
+    st = class_standing(today)
+    if st not in _SAFE_CACHE:
+        yr = "(?:" + "|".join(w.replace("-", "[- ]") for w in st) + ")" if st else r"(?!)"
+        ident = (r"i(?:'m| am) an? " + yr + r"(?: student)? " + _SCHOOL + r"(?:,? (?:studying|majoring in) " + _MAJOR + r")?[.!]",
+                 r"i(?:'m| am) an? " + yr + r"(?: student)? (?:studying|majoring in) " + _MAJOR + r",? " + _SCHOOL + r"[.!]")
+        _SAFE_CACHE[st] = [re.compile(p, re.I) for p in _SAFE_FIXED + ident]
+    return _SAFE_CACHE[st]
+
+
+# A year-in-school claim about the WRITER that is not this year's standing denies outright, even
+# inside a confirmed sentence: a standing that was true last year is false now. Anchored on the
+# writer: "I'm a ...", a sentence-opening or comma-led "as a ..." (the dangling modifier whose
+# subject is the writer), or the school name. A bare mid-sentence "as a" is NOT an anchor: the
+# 11-19 corpus run found 7 recipient bios of that shape ("you started as a junior trader") and
+# no writer claim, so "your junior traders" and "joined as a senior analyst" stay clear.
+STANDING_CLAIM = re.compile(
+    r"\b(?:I'?m|I am)\s+(?:now\s+|currently\s+|just\s+)?an?\s+(?:[\w.&'-]+\s+){0,3}?(?P<a>" + _YEAR_WORD + r")\b"
+    r"|(?:^|,\s*)as\s+an?\s+(?:[\w.&'-]+\s+){0,3}?(?P<d>" + _YEAR_WORD + r")\b"
+    r"|\b(?P<b>" + _YEAR_WORD + r")(?:\s+student)?\s+(?:at|from)\s+(?:seton hall|stillman)\b"
+    r"|\b(?:seton hall|stillman)(?:\s+university)?(?:\s+math(?:ematical)?\s+finance)?\s+(?P<c>" + _YEAR_WORD + r")\b",
+    re.I)
+
+
+def standing_problem(sentence: str, today: dt.date) -> str | None:
+    st = class_standing(today)
+    for m in STANDING_CLAIM.finditer(sentence):
+        w = (m.group("a") or m.group("d") or m.group("b") or m.group("c")).lower().replace(" ", "-")
+        if st is None or w not in st:
+            now = f"a {st[0]}" if st else "not enrolled"
+            return (f"says {w!r} but Kenneth is {now} this academic year (class of {GRAD_YEAR}); "
+                    f"goes manual: {sentence[:90]!r}")
+    return None
+
+
+# ultron RG4-P2-4: a relationship or referral asserted with no I/me ("Dana Reyes recommended
+# reaching out", "Great seeing you at the panel"). "No referral or relationship the CRM doesn't
+# record" is a truth rule; the transport cannot read the CRM's relationship history, so every
+# such shape goes manual (fail closed). "You mentioned on the podcast..." is a public anchor and
+# stays clear (the lookbehind). Measured on the real outbox corpus before landing.
+RELATIONSHIP_CLAIM = re.compile(
+    r"\brecommend(?:ed|s)? (?:reaching out|getting in touch|contacting|connecting|speaking|talking|you)\b"
+    r"|\bsuggest(?:ed|s)? (?:reaching out|getting in touch|contacting|connecting|speaking|talking|you)\b"
+    r"|(?<!you )\bmentioned (?:that )?you\b"
+    r"|\b(?:passed along|passed on|gave|shared|forwarded)(?: me)? your (?:name|email|contact|details|info)\b"
+    r"|\b(?:great|good|nice|lovely|a pleasure) (?:to )?(?:see|seeing|meet|meeting|chat|chatting|talk|talking|catch(?:ing)? up|connect(?:ing)?)\b"
+    r"|\bfollowing up (?:on|from|after)\b"
+    r"|\bas (?:discussed|promised)\b"
+    r"|\bper our\b"
+    r"|\breferr(?:ed|al)\b"
+    r"|\bintro(?:duction)? from\b",
+    re.I)
 
 
 def _norm_sentence(s: str) -> str:
@@ -493,27 +570,36 @@ PRONOUNLESS_CLAIM_ANY = re.compile(
     re.I)
 
 
-def first_person_problems(body: str, ok: list[str]) -> list[str]:
+def first_person_problems(body: str, ok: list[str], today: dt.date | None = None) -> list[str]:
     """ok = confirmed claims. For AUTO-send a confirmed claim unlocks a sentence
     only by WHOLE-sentence equality (case/space/end-punctuation-insensitive), so
-    "co-VP of the fund and I traded at Citadel" can't ride a confirmed phrase."""
+    "co-VP of the fund and I traded at Citadel" can't ride a confirmed phrase.
+    `today` (ET date) decides the true class standing; the send path passes it. Left out
+    (a probe, a script), it is read from the clock."""
+    today = today or _today_et()
+    safe = safe_templates(today)
     okset = {_norm_sentence(o).lower().rstrip(".!?") for o in ok}
     for para in re.split(r"\n\s*\n", body.strip()):
         for s in re.split(r"(?<=[.?!])\s+|\n", para):
             s1 = _norm_sentence(s)
             if not s1:
                 continue
+            bad_year = standing_problem(s1, today)     # RG4-P2-3: before the confirmed unlock
+            if bad_year:
+                return [bad_year]
             if s1.lower().rstrip(".!?") in okset:
                 continue
             if PRONOUNLESS_CLAIM.search(s1) or PRONOUNLESS_CLAIM_ANY.search(s1):
                 return [f"claim about Kenneth without a pronoun (goes manual): {s1[:90]!r}"]
+            if RELATIONSHIP_CLAIM.search(s1):          # RG4-P2-4
+                return [f"relationship/referral claim the transport cannot check against the CRM (goes manual): {s1[:90]!r}"]
             n_fp = len(FIRST_PERSON.findall(s1))
             if n_fp == 0:
                 continue
             # A template's open tail must not smuggle a second first-person clause
             # ("I'd like to hear how you trade, since I traded munis"): templates
             # count only for a sentence with exactly one first-person token.
-            if n_fp == 1 and any(p.fullmatch(s1) for p in SAFE):
+            if n_fp == 1 and any(p.fullmatch(s1) for p in safe):
                 continue
             rest = s1
             for f in FRAMES:
@@ -569,7 +655,7 @@ def confirmed_claims() -> list[str]:
     return [str(s).lower() for s in v if str(s).strip()]
 
 
-def claim_problems(body: str) -> list[str]:
+def claim_problems(body: str, today: dt.date | None = None) -> list[str]:
     out = []
     try:
         sd = _get("send_day", SEND_DAY, "send_day")
@@ -581,7 +667,7 @@ def claim_problems(body: str) -> list[str]:
         return [f"claim gate unavailable: {exc}"]
     except Exception as exc:  # noqa: BLE001
         return [f"claim gate failed: {exc!r}"]
-    out.extend(first_person_problems(body, ok))
+    out.extend(first_person_problems(body, ok, today))
     return out
 
 
@@ -660,7 +746,7 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
     # --- claims Kenneth has not confirmed (ultron P1-4: re-derived from the body, not trusted)
     if slug in held or m.get("hold_claim") or fm.get("hold_claim"):
         r.append("holds an unconfirmed claim (supply.json held_claims / contact hold_claim); Kenneth confirms first")
-    r.extend(claim_problems(body))
+    r.extend(claim_problems(body, today))
     # --- OUTCRY spec: the ask, the length, and "don't contact us about positions"
     lint = ask_problem(body)
     if lint:
