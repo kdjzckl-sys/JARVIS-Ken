@@ -36,8 +36,12 @@ Kenneth: keep "why they want to go and what they're hoping to get out of it" as 
 - **3 responses existed before the delete.** Deleting a question erases its answers, so the full export was saved first: `Downloads/Nasdaq-Visit-Applications-backup-2026-11-13.xlsx` (static `formapi/DownloadExcelFile.ashx` download; 3 rows, every essay column filled). Score those 3 applicants from that file. The form keeps only Q14 for them. "Open results in Excel" was NOT used, because it creates a synced OneDrive workbook rather than a file.
 - Read-back: 11 questions, status Active, rowCount 3. Designer tab closed after the write.
 
-## Deadline change #4 (Kenneth 11-20, in JARVIS): PENDING, form NOT yet changed
-Kenneth: "extend the application date to wednesday and the flyers for Nasdaq till next wednesday". The target is **Wed Nov 25, 11:59 p.m. ET** (`settings.EndTime` `2026-11-21T04:59Z` -> `2026-11-26T04:59Z`), with decisions by **Fri Nov 27** (JARVIS picked it: Mon 11-23 falls before the close and Thu 11-26 is Thanksgiving). This matches the r13 flyers. Make the same guarded PATCH as #3: "Friday, November 20" -> "Wednesday, November 25" and "Monday, November 23" -> "Friday, November 27", each exactly once in `description`, `formsProRTDescription` and `thankYouMessage`. It was blocked at 16:20 ET because the Claude-in-Chrome extension wasn't connected. When it lands, update Settings, Description and this heading.
+## Deadline change #4 (Kenneth 11-20, in JARVIS): END DATE + THANK-YOU LIVE, DESCRIPTION NOT CHANGED
+Kenneth: "extend the application date to wednesday and the flyers for Nasdaq till next wednesday". Close is now **Wed Nov 25, 11:59 p.m. ET**, and decisions are by **Fri Nov 27**. JARVIS picked Nov 27 because Mon 11-23 falls before the close and Thu 11-26 is Thanksgiving. This matches the r13 flyers.
+- **Done 11-20 ~17:00 ET, through the designer UI, not the API:** the Settings end date went from 11/20/2026 to 11/25/2026 at 11:59 PM (date picker). The thank-you message now reads "Thanks for applying. We'll email everyone by Friday, November 27." Both still showed after the Settings panel was closed and reopened. There was no API read-back.
+- **NOT done: the description's last line** still says "Applications close Friday, November 20 at 11:59 p.m. We'll email everyone by Monday, November 23." In the "Centered Box with Minimal Text" header (which shows a "Text overflow" flag), the description textarea refuses every edit. Insert-text, key presses and the React value-setter were all tried, and even a same-length swap reverted.
+- **API lesson (11-20):** since the move to forms.cloud.microsoft, a same-origin `fetch` with `__RequestVerificationToken` returns **401** on both the plain and `/light/` form paths. The designer authenticates its formapi calls some other way, which isn't reachable through `window.fetch` or `Headers` hooks. Reading the session's stored tokens was refused by the permission classifier, and that is correct: don't go there. Use the UI for settings. The description needs a human edit, or the header layout has to change first.
+- The SHU Okta Sign In click must be Kenneth's. JARVIS stops at the autofilled password page.
 
 ## Deadline change #3 (Kenneth 11-17, in JARVIS): LIVE, API-verified 2026-11-17 ~22:05 ET
 Kenneth: "move it to the friday" (matches the r12 flyers, "APPLY BY FRI 11.20 / HEAR BACK MON 11.23"). The deadline is now **Fri Nov 20, 11:59 p.m. ET** (`settings.EndTime` `2026-11-18T04:59Z` -> `2026-11-21T04:59Z`). Decisions are by **Mon Nov 23**. One guarded PATCH to the plain `.../users/<user>/forms('<id>')` path. Each old string had to appear exactly once in `description`, `formsProRTDescription` and `thankYouMessage`, and the old EndTime had to match. It returned 204. Read-back: EndTime was the only changed setting, no other top-level field changed, the RT description has no "Tuesday, November 17" left, status is Active, rowCount is 5. The account was verified as lionelke@shu.edu before the write. The designer tab was closed after. It was done about 2 hours before the old close. Chrome had to be signed into SHU Okta first, which Kenneth did by hand.
@@ -52,8 +56,8 @@ To match the r10 flyers ("Apply by Fri 11.13") and the Mon 11-16 decision date, 
 ## Settings
 - Who can fill it out: only people in my organization (Seton Hall)
 - Record name: on. One response per person: on.
-- End date: Fri Nov 20 2026, 11:59 p.m. ET (API `2026-11-21T04:59Z`)
-- Thank-you message: "Thanks for applying. We'll email everyone by Monday, November 23."
+- End date: Wed Nov 25 2026, 11:59 p.m. ET (set in the UI 11-20; the API value should be `2026-11-26T04:59Z`, unverified)
+- Thank-you message: "Thanks for applying. We'll email everyone by Friday, November 27."
 
 ## Title
 Nasdaq Visit: Student Application

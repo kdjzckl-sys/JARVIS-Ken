@@ -2,7 +2,11 @@
 
 Kenneth pasted his recent connections list (10-28 to 11-19) and asked for a message to everyone who is employed, typed into LinkedIn for his approval. Every profile below was read live in his logged-in Chrome on 11-20 (signed in as Kenneth Lionel). None of these people were in the CRM, and none had an earlier thread with Kenneth except Gideao Nonato.
 
-**SEND LOG (Kenneth sent each himself from the LinkedIn compose page; JARVIS confirmed it in the thread):** #1 Jalen 5:08 PM, #2 Kyra 5:10, #3 Dylan 5:14, #4 Prisha 5:17, #5 Kapil 5:59, #6 Kevin (rewritten in Kenneth's "Hey X, I'll keep it short" template), #7 Benjamin (rewritten: "would love to learn more about Equity Derivatives from your perspective. Would you be open to a quick 15-minute call?"), #8 Keelin. From #7 on, the as-sent copy carries Kenneth's hand edits: Title-Case desks, "&", the "We can touch base after Thanksgiving; Enjoy the Holiday." line, and a "Would you be open to a quick 15-minute call?" ask. The texts below are the ORIGINAL drafts, so read the LinkedIn thread for the exact words sent.
+**FINAL 11-20: 16 SENT, 2 ON REMINDER, 3 NOT SENDING.**
+- **Sent** (Kenneth sent each himself; JARVIS confirmed it in the thread): #1 Jalen 5:08 PM, #2 Kyra 5:10, #3 Dylan 5:14, #4 Prisha 5:17, #5 Kapil 5:59, #6 Kevin (in Kenneth's "Hey X, I'll keep it short" template), #7 Benjamin (rewritten around "learn more about Equity Derivatives from your perspective"), #8 Keelin, #11 Colten, #12 Sameer (**went out WITH the Auctus line**, before the never-mention-Auctus rule), #13 Michael (micro1 focus, no Auctus), #14 Dr. Farrell 6:30 PM, #16 Melanie (rewritten: she interviewed Kenneth at Peec AI and he didn't advance; relationship-only, coffee ask, "hear your story"), #17 Aaron (relationship-only; mentions the Peec interview; coffee next time he's in NY), #19 Mathew, #20 Mack.
+- **On reminder (inbox.md):** #9 Clay Mason and #10 Elliot Horowitz. Drafts below were rewritten with no Auctus.
+- **Not sending:** #15 Jeeyan (skipped), #18 Yash (removed), #21 Anastasha (removed).
+- Gideao Nonato: no message. From #7 on, the as-sent copy carries Kenneth's hand edits: Title-Case desks, "&", the "We can touch base after Thanksgiving; Enjoy the Holiday." line, and a "Would you be open to a quick 15-minute call?" ask. The texts below are the ORIGINAL drafts, so read the LinkedIn thread for the exact words sent.
 
 Shape: the Oct 20 plain copy (feedback_cold_outreach_plain_copy): who he is in one line, one plain fact about them, a phone ask, then "Best, / Kenneth". **NOT SENT. Kenneth sends every one himself.**
 
@@ -222,11 +226,4 @@ Best,
 Kenneth
 
 ### 21. Anastasha Yee (linkedin.com/in/anastasha-yee-458ba7243)
-Fact: Paralegal at Gottlieb and Greenspan, full-time since Jun 2026; manages 100+ healthcare litigation and insurance defense matters. Headline also says open to legal and compliance roles. **Seton Hall alum**: BA Criminal Justice, May 2026.
-
-Hi Anastasha,
-
-Kenneth Lionel here, a sophomore studying Mathematical Finance at Seton Hall. I saw you graduated from Seton Hall in May and you're already managing over 100 healthcare litigation matters at Gottlieb and Greenspan. I'd love to get on the phone to hear how you landed it and what you'd tell an underclassman about the job search.
-
-Best,
-Kenneth
+**REMOVED 11-20 (Kenneth: "remove her from the list").** Not sending, and not on reminder. Don't redraft her.
