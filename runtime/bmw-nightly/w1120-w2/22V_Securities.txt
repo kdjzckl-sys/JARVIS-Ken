@@ -1,0 +1,203 @@
+                                           22V SECURITIES LLC
+
+                                                                                                     Financial Statement
+                                                                                                                         With
+
+                                                   Report of Independent Registered Public Accounting Firm
+                                                                                               As of December 31, 2024
+
+This report is deemed PUBLIC in accordance with Rule 17a-5(e)(3) under the Securities Exchange Act of 1934.
+                                                                 22V SECURITIES LLC     Page
+                                                              AS OF DECEMBER 31, 2024     1
+
+                                                                     Table of Contents    2
+                                                                                        3-5
+Report of Independent Registered Public Accounting Firm
+Financial Statement:
+Statement of Financial Condition
+Notes to Financial Statement
+                                                                 22V SECURITIES LLC    $ 699,747
+                                                  STATEMENT OF FINANCIAL CONDITION           2,476,446
+                                                                                                  3,076
+                                                              AS OF DECEMBER 31, 2024        3,179,269
+
+ASSETS                                                                                           26,986
+     Cash                                                                                    2,815,554
+     Accounts receivable                                                                     2,842,540
+     Prepaid expenses
+        TOTAL ASSETS                                                                           336,729
+                                                                                       $ 3,179,269
+LIABILITIES AND MEMBERS' EQUITY
+
+LIABILITIES:
+     Accounts payable
+     Due to affiliate
+        TOTAL LIABILITIES
+
+MEMBERS' EQUITY
+        TOTAL LIABILITIES AND MEMBERS' EQUITY
+
+See accompanying notes to financial statement
+                           2
+                                                                 22V SECURITIES LLC
+                                                      NOTES TO FINANCIAL STATEMENT
+
+                                                              AS OF DECEMBER 31, 2024
+
+NOTE 1 ­ ORGANIZATION AND NATURE OF BUSINESS:
+
+22V Securities LLC (the "Company" or "22V Securities") was formed as a limited liability company in Delaware on August 4, 2022.
+The Company is a registered broker-dealer under the Securities Exchange Act of 1934 and is a member of the Financial Industry
+Regulatory Authority, Inc. ("FINRA"). The Company commenced operations on August 13, 2024.
+
+The Company's operations consist of three lines of business: commission sharing, private placements of securities, and research
+production and distribution.
+
+NOTE 2 ­ SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES:
+
+Basis of Presentation
+The accompanying financial statement has been prepared on the accrual basis of accounting in accordance with accounting
+principles generally accepted in the United States of America ("GAAP") as detailed in the Financial Accounting Standards Board's
+Accounting Standards Codification.
+
+Cash and Cash Equivalents
+The Company considers all highly liquid investments with an original maturity of three months or less to be cash equivalents. Cash
+receipts and disbursements are recorded when received or paid, but related revenues and expenses are recognized in the period to
+which they relate under the accrual basis of accounting.
+
+Revenue and Expense Recognition
+
+Significant Judgements
+Revenue from contracts with customers includes commission sharing arrangements. The recognition and measurement of revenue is
+based on the assessment of individual contract terms. Significant judgement is required to determine whether performance
+obligations are satisfied at a point in time or over time; how to allocate transaction prices where multiple performance obligations are
+identified; when to recognize revenue based on the appropriate measure of the Company's progress under the contract; and whether
+constraints on variable consideration should be applied due to uncertain future events.
+
+Commission Sharing Revenue
+22V Securities LLC is a non-carrying broker dealer that receives commission income generated from introducing customers to LPS
+Capital LLC ("LPS Capital"). The Company maintains a commission sharing agreement with LPS Capital in which the Company's
+clients purchase and sell equity securities and derivative contracts through LPS Capital. An agency commission is added to the trade
+on a per share/contract basis, and commission revenue is shared between the Company and LPS Capital. The Company earns
+commissions on client transactions in equity securities, debt securities, and other exchange traded products. Commissions revenue
+and related clearing expenses are recorded on a trade-date basis. It is important to highlight that the Company does not have any soft
+dollar arrangements other than allowable commission sharing arrangements pursuant to 28(e) of the Securities Act and the Company
+does not hold customer funds. Pursuant to ASC 606, the Company records rebates and commission sharing revenue on a net basis.
+
+Receivables and Contract Balances
+Receivables arise when the Company has an unconditional right to receive payment under a contract with a customer and are
+derecognized when the cash is received. The receivable balance as of the period ended December 31, 2024 was $2,476,446. As of
+December 31, 2024, the Company evaluated the credit quality of these assets and has determined that the risk of credit loss is
+minimal. As such, no allowance for credit loses was recorded as of December 31, 2024.
+
+                                                                                3
+                                                                 22V SECURITIES LLC
+                                                      NOTES TO FINANCIAL STATEMENT
+
+                                                              AS OF DECEMBER 31, 2024
+
+NOTE 2 ­ SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (CONTINUED):
+
+Contract assets arise when the revenue associated with the contract is recognized prior to the Company's unconditional right to
+receive payment under a contract with a customer (i.e., unbilled receivable) and are derecognized when either it becomes a
+receivable or the cash is received. Contract assets are reported in the statement of financial condition. As of December 31, 2024 and
+August 13, 2024, the contract asset balances were $0.
+
+Contract liabilities arise when customers remit contractual cash payments in advance of the Company satisfying its performance
+obligations under the contract and are derecognized when the revenue associated with the contract is recognized when the
+performance obligation is satisfied. As of December 31, 2024 and August 13, 2024, the contract liabilities balances were $0.
+
+Income Taxes
+The Company is organized as a limited liability company that is treated as a partnership for tax purposes. The taxable income or loss
+of the Company is allocated to the members. Accordingly, no provision for federal taxes has been reflected in the accompanying
+financial statement.
+
+Use of Estimates
+The preparation of financial statement and related disclosures in conformity with GAAP requires management to make estimates and
+assumptions that affect the reported amounts of assets and liabilities, and the disclosure of contingent assets and liabilities at the date
+of the financial statement, and the reported amounts of income and expenses during the reporting period. Accordingly, actual results
+could differ from those estimates and such differences could be material.
+
+NOTE 3 ­ NET CAPITAL REQUIREMENTS:
+
+The Company is subject to the Securities Exchange Act of 1934 ("SEA") Uniform Net Capital Rule (Rule 15c3-1), which requires
+the maintenance of minimum net capital, and requires that the ratio of aggregate indebtedness to net capital, both as defined, shall
+not exceed 8 to 1. Rule 15c3-1 also provides that equity capital may not be withdrawn or cash dividends paid if the resulting net
+capital ratio would exceed 10 to 1. At December 31, 2024, the Company had net capital of $1,446,700 which was $1,091,382 in
+excess of its required net capital of $355,318. The Company's percentage of aggregate indebtedness to net capital was 196.48%.
+
+NOTE 4 ­ CONCENTRATIONS OF CREDIT RISK:
+
+The Company maintains principally all cash balances in two financial institutions which, at times, may exceed the amount insured by
+the Federal Deposit Insurance Corporation. The Company has significant cash balances at financial institutions which throughout the
+year regularly exceed the federally insured limit of $250,000. Any loss incurred or lack of access to such funds could have a
+significant adverse impact on the Company's financial condition, result of operations, and cash flows.
+
+NOTE 5 ­ RELATED PARTY TRANSACTIONS:
+
+During the period from August 13, 2024 (commencement of operations) to December 31, 2024, the Company had an expense sharing
+agreement in place with its affiliate, 22V Research LLC ("22V Research"). The agreement permits the use of a portion of 22V
+Research's office space in exchange for reimbursement by the Company for a portion of the rent, as well as reimbursement for
+salaries and resources used by 22V Securities.
+
+During the period from August 13, 2024 (commencement of operations) to December 31, 2024, the Company had a research services
+agreement in place with its affiliate, 22V Research. Per the terms of the agreement, 22V Research can provide securities research
+services consisting of analysis, insights, and views on general market trends and economic conditions in exchange for a fee.
+
+                                                                                4
+                                                                 22V SECURITIES LLC
+                                                      NOTES TO FINANCIAL STATEMENT
+
+                                                              AS OF DECEMBER 31, 2024
+
+NOTE 5 ­ RELATED PARTY TRANSACTIONS (CONTINUED):
+The activities of the Company include significant transactions with related parties and may not necessarily be indicative of the
+conditions that would have existed if the Company had operated as an unaffiliated business.
+
+NOTE 6 ­ RECENTLY ISSUED ACCOUNTING PRONOUNCEMENTS:
+
+Accounting Standards Updated 2023-07 - In November 2023, the Financial Accounting Standards Board ("FASB") issued
+Accounting Standards Update ("ASU") 2023-07 - Segment Reporting (Topic 280): Improvement to Reportable Segment Disclosures,
+which improves reportable segment disclosure requirement, primarily through enhanced disclosure about significant segment
+expenses. The guidance is effective for fiscal years beginning after December 15, 2023, and for interim periods within fiscal years
+beginning after December 15, 2024. See Note 9 - Segment Reporting. The Company adopted this as of December 31, 2024, resulting
+in a dedicated segment reporting footnote with the requisite disclosures (see Note 9 - Segment Reporting ).
+
+NOTE 7 ­ GUARANTEES:
+
+FASB ASC 460, Guarantees , requires the Company to disclose information about its obligations under certain guarantee
+arrangements. FASB ASC 460 defines guarantees as contracts and indemnification agreements that contingently require a guarantor
+to make payments to the guaranteed party based on changes in an underlying factor (such as an interest or foreign exchange rate,
+security or commodity price, an index or the occurrence or nonoccurrence of a specified event) related to an asset, liability or equity
+security of a guaranteed party. This guidance also defines guarantees as contracts that contingently require the guarantor to make
+payments to the guaranteed party based on another entity's failure to perform under an agreement as well as indirect guarantees of
+indebtedness of others. The Company has issued no guarantees at December 31, 2024, or during the period then ended.
+
+NOTE 8 ­ COMMITMENTS AND CONTINGENCIES:
+
+The Company had no commitments or contingent liabilities and had not been named as a defendant in any lawsuit at December 31,
+2024, or during the period then ended.
+
+NOTE 9 - SEGMENT REPORTING:
+
+The Company follows ASC 280, Segment Reporting (including adoption of ASU 2023-07), which requires companies to disclose
+segment data based on how management makes decisions about allocating resources to segments and evaluating performance.
+
+The Company is engaged in a single line of business as a securities broker-dealer, which is comprised of several classes of services,
+including principal transactions, investment banking, investment advisory, and venture capital businesses. The Company has
+identified its Chief Executive Officer as the chief operating decision maker ("CODM"), who uses net income to evaluate the results
+of the business, predominantly in the forecasting process, to manage the Company. Additionally, the CODM uses excess net capital
+(see Note 19), which is not a measure of profit and loss, to make operational decisions while maintaining capital adequacy, such as
+whether to reinvest profits or pay dividends. The Company's operations constitute a single operating segment and therefore, a single
+reportable segment, because the CODM manages the business activities using information of the Company as a whole. The
+accounting policies used to measure the profit and loss of the segment are the same as those described in the summary of significant
+accounting policies. The Company derived 100 percent of its total revenues from a single external customer in 2024.
+
+NOTE 10 ­ SUBSEQUENT EVENTS:
+
+The Company has evaluated events subsequent to the statement of financial condition date for items requiring recording or disclosure
+in the financial statement. An equity distribution of $212,500 was made on March 31, 2025. The evaluation was performed through
+the date the financial statement was available to be issued.
+
+                                                                                5
+

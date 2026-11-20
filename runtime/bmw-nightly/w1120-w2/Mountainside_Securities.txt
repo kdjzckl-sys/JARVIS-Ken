@@ -1,0 +1,522 @@
+                                            UNITED STATES                                             0MB APPROVAL
+                         SECURITIESAND EXCHANGECOMMISSION                                    0MB Number:3235-0123
+                                                                                             Expires:Nov.30, 2026
+                                       Washington, D.C. 20549                                Estimatedaverageburden
+                                                                                             hours per response: 12
+                                 ANNUAL REPORTS
+                                   FORM X-17A-5                                                     SECFILENUMBER
+                                        PARTIll
+                                                                                                    8-70157
+
+                                                          FACINGPAGE
+
+Information Required Pursuant to Rules 17a-5, 17a-12, and 18a-7 under the Securities ExchangeAct of 1934
+
+FILINGFORTHE PERIODBEGINNING-0--1--1-0--1--125                                           AND ENDING-1--2--1-3--1--1-25
+
+                                                                               MM/DD/YY                                          MM/DD/YY
+
+                         A. REGISTRANTIDENTIFICATION
+
+NAME OF FIRM: Mountainside Securities, LLC
+
+TYPEOF REGISTRANT(check all applicable boxes):
+
+~ Broker-dealer  D Security-based swap dealer                                            D Major security-based swap participant
+
+0 Check here if respondent is also an OTC derivatives dealer
+
+ADDRESSOF PRINCIPALPLACEOF BUSINESS(:Do not use a P.O. box no.)
+
+450 Springfield Avenue, Suite 201
+
+                                   {No. and Street)
+
+Summit                                                        NJ                                            07901
+
+                 (City)                                       (State)                                       (Zip Code)
+
+PERSONTO CONTACTWITH REGARDTO THISFILING
+
+Ryan Posner              908-277-2500                                                     rkposner@mtnsecurities.com
+                                                                                         (Email Address)
+(Name)                   (Area Code-Telephone Number)
+
+                         B. ACCOUNTANTIDENTIFICATION
+
+INDEPENDENTPUBLICACCOUNTANTwhose reports are contained in this filing*
+
+Sanville & Company, LLC
+
+                         (Name - if individual, state last, first, and middle name)
+
+325 North Saint Paul St, Ste 3100 Dallas                                                 TX                 75201
+
+(Address)                          (City)                                                          (State)  (Zip Code)
+
+9/18/2003                                                                                169
+
+                                   FOROFFICIALUSEONLY
+
+· Claims for exemption from the requirement that the annual reports be covered by the reports of an independent public
+   accountant must be supported by a statement of facts and circumstances relied on as the basis of the exemption. See 17
+   CFR240.17a-S(e)(l)(ii), if applicable.
+
+Persons who are to respond to the collection of information contained in this form are not required to respond unless the form
+displays a currently valid 0MB control number.
+                                                   OATH OR AFFIRMATION
+
+I, Ryan Posner                                        swear (or affirm) that, to the best of my knowledge and belief, the
+
+financial report pertaining to the firm of Mountainside Securities, LLC                                                 as of
+
+12/31                                    ~ is true and correct. I further swear (or affirm) that neither the company nor any
+
+partner, officer, director, or equivalent person, as the case may be, has any proprietary interest in any account classified solely
+
+as that of a customer.          ...
+
+-- - Notary ut91ic. 3tate of New Jersey                            Signature:
+        My Ca·mmi sion Expires
+           Decemb r 29. 2028                                       Title:
+
+                                                                     Member
+
+This filing** conta1'ns(check all applicable boxes):
+
+B (a) Statement of financial condition.
+
+B (b) Notes to consolidated statement of financial condition.
+
+D (c) Statement of income (loss) or, if there is other comprehensive income in the period(s) presented, a statement of
+
+comprehensive income (as defined in§ 210.1-02 of Regulation S-X).
+
+D (d) Statement of cash flows.
+
+ (e) Statement of changes in stockholders' or partners' or sole proprietor's equity.
+
+D (f) Statement of changes in liabilities subordinated to claims of creditors.
+
+D (g) Notes to consolidated financial statements.
+
+D (h) Computation of net capital under 17 CFR240.15c3-1 or 17 CFR 240.18a-1, as applicable.
+
+D (i) Computation of tangible net worth under 17 CFR240.18a-2.
+
+D {j) Computation for determination of customer reserve requirements pursuant to Exhibit A to 17 CFR240.15c3-3.
+
+D (k) Computation for determination of security-based swap reserve requirements pursuant to Exhibit B to 17 CFR240.15c3-3 or
+
+     Exhibit A to 17 CFR 240.18a-4, as applicable.
+
+D (I) Computation for Determination of PAB Requirements under Exhibit A to § 240.15c3-3.
+
+D (m) Information relating to possession or control requirements for customers under 17 CFR240.15c3-3.
+
+D (n) Information relating to possession or control requirements for security-based swap customers under 17 CFR
+
+240.15c3-3(p)(2) or 17 CFR240.18a-4, as applicable.
+
+D (o) Reconciliations, including appropriate explanations, of the FOCUSReport with computation of net capital or tangible net
+
+worth under 17 CFR 240.15c3-l, 17 CFR 240.18a-1, or 17 CFR240.18a-2, as applicable, and the reserve requirements under 17
+
+CFR240.1Sc3-3 or 17 CFR 240.18a-4, as applicable, if material differences exist, or a statement that no material differences
+
+exist.
+
+D (p) Summary of financial data for subsidiaries not consolidated in the statement of financial condition.
+
+B (q) Oath or affirmation in accordance with 17 CFR240.17a-5, 17 CFR240.17a-12, or 17 CFR240.18a-7, as applicable.
+
+ (r) Compliance report in accordance with 17 CFR240.17a-5 or 17 CFR240.18a-7, as applicable.
+
+D (s) Exemption report in accordance with 17 CFR240.17a-5 or 17 CFR240.18a-7, as applicable.
+
+B (t) Independent public accountant's report based on an examination of the statement of financial condition.
+
+D (u) Independent public accountant's report based on an examination of the financial report or financial statements under 17
+
+     CFR240.17a-S, 17 CFR240.18a-7, or 17 CFR240.17a-12, as applicable.
+
+D (v) Independent public accountant's report based on an examination of certain statements in the compliance report under 17
+
+     CFR240.17a-5 or 17 CFR240.18a-7, as applicable.
+ (w) Independent public accountant's report based on a review of the exemption report under 17 CFR240.17a-5 or 17
+
+CFR240.18a-7, as applicable.
+
+D (x) Supplemental reports on applying agreed-upon procedures, in accordance with 17 CFR240.15c3-1e or 17 CFR240.17a-12,
+
+as applicable.
+
+D (y) Report describing any material inadequacies found to exist or found to have existed since the date of the previous audit, or
+
+a statement that no material inadequacies exist, under 17 CFR240.17a-12(k).
+
+ (z) other: __________________________________                                                                          _
+
+**To request confidential treatment of certain portions of this fifing, see 17 CFR240.17a-5(e)(3} or 17 CFR240.18a-7{d){2), as
+  applicable.
+                MOUNTAINSIDE SECURITIES LLC
+            STATEMENT OF FINANCIAL CONDITION
+
+                           DECEMBER 31, 2025
+
+FILED PURSUANT TO RULE 17a-5(e)(3) OF THE SECURITIES
+     EXCHANGE ACT OF 1934 AS A PUBLIC DOCUMENT
+MOUNTAINSIDE SECURITIES LLC
+DECEMBER 31, 2025
+
+CONTENTS
+
+                                                                                      Page
+Report of Independent Registered Public Accounting Firm........................ 1
+Statement of Financial Condition ................................................................ 2
+Notes to Financial Statements...................................................................... 3-9
+           Sanville&CompanLyLC
+
+                Philadelphia I New York I Dallas
+
+                             5HSRUWRI,QGHSHQGHQW5HJLVWHUHG3XEOLF$FFRXQWLQJ)LUP
+
+7RWKH0HPEHUVDQG7KRVH&KDUJHG:LWK*RYHUQDQFH
+0RXQWDLQVLGH6HFXULWLHV//&
+
+2SLQLRQRQWKH6WDWHPHQWRI)LQDQFLDO&RQGLWLRQ
+:HKDYHDXGLWHGWKHDFFRPSDQ\LQJVWDWHPHQWRIILQDQFLDOFRQGLWLRQRI0RXQWDLQVLGH6HFXULWLHV//&WKH
+&RPSDQ\ DV RI 'HFHPEHU   DQG WKH UHODWHG QRWHV FROOHFWLYHO\ WKH VWDWHPHQW RI ILQDQFLDO
+FRQGLWLRQ,QRXURSLQLRQWKHVWDWHPHQWRIILQDQFLDOFRQGLWLRQSUHVHQWVIDLUO\LQDOOPDWHULDOUHVSHFWVWKH
+ILQDQFLDO SRVLWLRQ RI WKH &RPSDQ\ DV RI 'HFHPEHU   LQ FRQIRUPLW\ ZLWK DFFRXQWLQJ SULQFLSOHV
+JHQHUDOO\DFFHSWHGLQWKH8QLWHG6WDWHVRI$PHULFD
+
+%DVLVIRU2SLQLRQ
+7KLVVWDWHPHQWRIILQDQFLDOFRQGLWLRQLVWKHUHVSRQVLELOLW\RIWKH&RPSDQ\µVPDQDJHPHQW2XUUHVSRQVLELOLW\
+LVWRH[SUHVVDQRSLQLRQRQWKH&RPSDQ\µVVWDWHPHQWRIILQDQFLDOFRQGLWLRQEDVHGRQRXUDXGLW:HDUHD
+SXEOLF DFFRXQWLQJ ILUP UHJLVWHUHG ZLWK WKH 3XEOLF &RPSDQ\ $FFRXQWLQJ 2YHUVLJKW %RDUG 8QLWHG 6WDWHV
+3&$2%DQGDUHUHTXLUHGWREHLQGHSHQGHQWZLWKUHVSHFWWRWKH&RPSDQ\LQDFFRUGDQFHZLWK86IHGHUDO
+VHFXULWLHVODZVDQGWKHDSSOLFDEOHUXOHVDQGUHJXODWLRQVRIWKH6HFXULWLHVDQG([FKDQJH&RPPLVVLRQDQG
+WKH3&$2%
+
+:HFRQGXFWHGRXUDXGLWLQDFFRUGDQFHZLWKWKHVWDQGDUGVRIWKH3&$2%7KRVHVWDQGDUGVUHTXLUHWKDWZH
+SODQ DQG SHUIRUP WKH DXGLW WR REWDLQ UHDVRQDEOH DVVXUDQFH DERXW ZKHWKHU WKH VWDWHPHQW RI ILQDQFLDO
+FRQGLWLRQLVIUHHRIPDWHULDOPLVVWDWHPHQWZKHWKHUGXHWRHUURURUIUDXG7KH&RPSDQ\LVQRWUHTXLUHGWR
+KDYHQRUZHUHZHHQJDJHGWRSHUIRUPDQDXGLWRILWVLQWHUQDOFRQWURORYHUILQDQFLDOUHSRUWLQJ$VSDUWRIRXU
+DXGLWZHDUHUHTXLUHGWRREWDLQDQXQGHUVWDQGLQJRILQWHUQDOFRQWURORYHUILQDQFLDOUHSRUWLQJEXWQRWIRUWKH
+SXUSRVH RI H[SUHVVLQJ DQ RSLQLRQ RQ WKH HIIHFWLYHQHVV RI WKH &RPSDQ\µV LQWHUQDO FRQWURO RYHU ILQDQFLDO
+UHSRUWLQJ$FFRUGLQJO\ZHH[SUHVVQRVXFKRSLQLRQ
+
+2XUDXGLWLQFOXGHGSHUIRUPLQJSURFHGXUHVWRDVVHVVWKHULVNVRIPDWHULDOPLVVWDWHPHQWRIWKHVWDWHPHQWRI
+ILQDQFLDOFRQGLWLRQZKHWKHUGXHWRHUURURUIUDXGDQGSHUIRUPLQJSURFHGXUHVWKDWUHVSRQGWRWKRVHULVNV
+6XFKSURFHGXUHVLQFOXGHGH[DPLQLQJRQDWHVWEDVLVHYLGHQFHUHJDUGLQJWKHDPRXQWVDQGGLVFORVXUHVLQ
+WKHVWDWHPHQWRIILQDQFLDOFRQGLWLRQ2XUDXGLWDOVRLQFOXGHGHYDOXDWLQJWKHDFFRXQWLQJSULQFLSOHVXVHGDQG
+VLJQLILFDQWHVWLPDWHVPDGHE\PDQDJHPHQWDVZHOODVHYDOXDWLQJWKHRYHUDOOSUHVHQWDWLRQRIWKHVWDWHPHQW
+RIILQDQFLDOFRQGLWLRQ:HEHOLHYHWKDWRXUDXGLWSURYLGHVDUHDVRQDEOHEDVLVIRURXURSLQLRQ
+
+:HKDYHVHUYHGDVWKH&RPSDQ\µVDXGLWRUVLQFH
+
+6DQYLOOH &RPSDQ\//&
+'DOODV7H[DV
+)HEUXDU\
+
+                                                     1RUWK6DLQW3DXO6WUHHW
+                                                                6XLWH
+
+                                                          'DOODV7H[DV
+                                                              
+MOUNTAINSIDE SECURITIES LLC
+STATEMENT OF FINANCIAL CONDITION
+December 31, 2025
+
+ASSETS
+
+Cash                                         $                                 119,869
+                                                                                  4,236
+Miscellaneous Receivable
+                                                                            7,721,912
+Securities Owned                                                               116,719
+                                                                                  1,938
+Interest Receivable                                                            250,000
+                                                                                23,307
+Agency Commission Receivable
+                                                                            8,237,981
+Deposit with Clearing Broker
+                                                                               362,680
+Prepaid Expenses                                                            1,753,643
+                                                                            2,116,323
+                                             $
+                                                                            6,121,658
+LIABILITIES AND MEMBERS' EQUITY                                             8,237,981
+
+LIABILITIES:
+
+Accounts Payable and Other Accrued Expenses  $
+
+Due to Clearing Broker
+
+Total Liabilities
+
+COMMITMENTS AND CONTINGENCIES
+
+MEMBERS' EQUITY:
+     Total Members' Equity
+
+                                             $
+
+The accompanying notes are an integral part of these financial statements.               2
+MOUNTAINSIDE SECURITIES LLC
+NOTES TO FINANCIAL STATEMENTS
+DECEMBER 31, 2025
+
+NOTE 1 - ORGANIZATION AND SUMMARY OF
+            SIGNIFICANT ACCOUNTING POLICIES:
+
+Organization:
+Mountainside Securities LLC ("Company" or "Mountainside") was formed in June 2018, in the
+state of Delaware for the purpose of registering as a FINRA broker-dealer. The Company is
+headquartered in Summit, New Jersey. The Company is registered with the Securities and
+Exchange Commission ("SEC") and is also a member of the Financial Industry Regulatory
+Authority, Inc. ("FINRA"), the Securities Investor Protection Corporation ("SIPC") and the
+Municipal Securities Rulemaking Board ("MSRB"). The Company trades with other broker-
+dealers and predominantly buys from or sells to institutional and high net worth retail investors.
+
+Basis of Accounting:
+The accompanying financial statements have been prepared on the accrual basis of accounting
+in accordance with accounting principles generally accepted in the United States of America.
+
+Use of Estimates:
+The preparation of financial statements in conformity with accounting principles generally
+accepted in the United States of America requires management to make estimates and
+assumptions that affect the reported amount of assets and liabilities and disclosures of
+contingent assets and liabilities at the date of the financial statements and the reported
+amounts of revenues and expenses during the reporting period. Actual results could differ from
+those estimates.
+
+Recently Adopted Accounting Pronouncement:
+In November 2023, the FASB issued ASU No. 2023-07, Segment Reporting (Topic 280):
+Improvements to Reportable Segment Disclosures ("ASC 280"), which requires companies that
+file financial statements with the SEC to disclose specific financial information for reportable
+segments. The Company adopted ASC 280 on January 1, 2024, using the modified retrospective
+transition method, and the adoption did not have a significant impact on the Company's financial
+statements.
+
+The Company operates as a single reportable segment, trading with other broker-dealers in
+municipal securities. The chief operating decision maker includes the managing member, who
+assesses performance for the segment and decides how to allocate resources based on net income
+that is also reported on the statement of operations as net income. The chief operating decision
+
+                                                                                                                    3
+MOUNTAINSIDE SECURITIES LLC
+NOTES TO FINANCIAL STATEMENTS
+DECEMBER 31, 2025
+
+NOTE 1 - ORGANIZATION AND SUMMARY OF
+            SIGNIFICANT ACCOUNTING POLICIES: (Continued)
+
+maker uses net income to evaluate income generated from segment assets. The measure of
+segment assets is reported on the statement of financial condition as total assets.
+
+Securities Valuation:
+Fair value measurements establish a framework for measuring fair value. That framework
+provides a fair value hierarchy that prioritizes the inputs to valuation techniques used to measure
+fair value. The hierarchy gives the highest priority to unadjusted quoted prices in active markets
+for identical assets or liabilities (level 1 measurements) and the lowest priority to unobservable
+inputs (level 3 measurements).
+
+The three levels of the fair value hierarchy are described below:
+
+Level 1:  Inputs to the valuation methodology are unadjusted quoted prices
+          for identical assets or liabilities in active markets that the company
+          has the ability to access.
+
+Level 2:  Inputs to the valuation methodology include:
+              · Quoted prices for similar assets or liabilities in active
+
+                   markets;
+              · Quoted prices for identical or similar assets or liabilities
+
+                   in inactive markets;
+              · Inputs other than quoted prices that are observable for
+
+                   the asset or liability; and
+              · Inputs that are derived principally from or corroborated
+
+                   by observable market data by correlation or other means.
+
+          If the asset or liability has a specified (contractual) term, the
+          Level 2 input must be observable for substantially the full term
+          of the asset or liability.
+
+Level 3:  Inputs to the valuation methodology are unobservable and
+          significant to the fair value measurement.
+
+                                                                   4
+MOUNTAINSIDE SECURITIES LLC
+NOTES TO FINANCIAL STATEMENTS
+DECEMBER 31, 2025
+
+NOTE 1 - ORGANIZATION AND SUMMARY OF
+            SIGNIFICANT ACCOUNTING POLICIES: (Continued)
+
+Following is a description of the valuation methodology used for assets measured at fair value.
+There have been no changes in the methodology used throughout the year ended December 31,
+2025.
+
+         Municipal bonds: Valued using recently executed transactions, market price quotations
+         and pricing models that factor in, where applicable, interest rates, bond or credit default
+         swap spreads and volatility (Level 2).
+
+         Cash: The Company maintains cash accounts with several financial institutions. At
+         times, the balances may exceed the Federal Deposit Insurance Corporation insurance
+         limits.
+
+Income Taxes:
+The Company is an LLC and as such, federal and state taxes are the responsibility of the
+members. In 2020, New Jersey enacted legislation that enabled the company to treat the New
+Jersey tax liability as an entity level tax. For the year ended December 31, 2025, the company
+elected to treat the New Jersey tax liability as an entity level tax. The financial statements for the
+year ended December 31, 2025, include a provision for the pass through of the entity level tax
+and does not reflect a provision for federal taxes.
+
+The Company follows accounting standards that provide clarification on accounting for
+uncertainty in income taxes recognized in the Company's financial statements. The guidance
+prescribes a recognition threshold and measurement attribute for the financial statement
+recognition and measurement of a tax position taken or expected to be taken in a tax return, and
+also provides guidance on derecognition, classification, interest and penalties, disclosure and
+transition. At December 31, 2025, there are no significant income tax uncertainties that are
+expected to have a material impact on the Company's financial statements. In addition, no
+interest or penalties were recorded in 2025.
+
+Subsequent Events:
+The Company has evaluated its subsequent events and transactions occurring after
+December 31, 2025 through February 25, 2026, the date that the financial statements were
+available to be issued.
+
+                                                                                                                    5
+MOUNTAINSIDE SECURITIES LLC
+NOTES TO FINANCIAL STATEMENTS
+DECEMBER 31, 2025
+
+NOTE 2 - CLEARING BROKER:
+
+The Company has entered into a Fully Disclosed Clearing Agreement with Pershing, LLC, a
+subsidiary of The Bank of New York Mellon Corporation, ("Clearing Broker"). The Clearing
+Broker carries cash and margin accounts of the customers introduced by the Company and clears
+transactions on a fully disclosed basis for such accounts. In addition, the Clearing Broker is
+responsible for carrying, maintaining and preserving such books and records pertaining to its
+function as a Clearing Broker pursuant to the requirements of Rules 17a-3 and 17a-4 of the
+Securities Exchange Act of 1934.
+
+The Agreement provides for its termination upon a 90 day notice from either party or default
+under its terms. Pursuant to the agreement, the Company has a $250,000 interest earning deposit
+on account with the Clearing Broker.
+
+At December 31, 2025 the amount due to the Clearing Broker was $1,753,643. Included in this
+amount are unsettled trades of $369,720. When applicable, all amounts due to the Clearing
+Broker are collateralized by the marketable securities held by the Company. The Clearing
+Broker charges interest monthly at varying rates. Interest expense amounted to $212,941 for the
+year ended December 31, 2025.
+
+NOTE 3 - SECURITIES OWNED:
+
+At December 31, 2025, marketable securities owned and held in the principal trading account of
+the Company consist of the following:
+
+                                                                           2025
+
+State and Municipal Obligations  $ 7,721,912
+
+At December 31, 2025, the Company's state and municipal securities owned consist of the
+following geographic concentrations:
+
+                                 2025
+
+California                       11.35%
+
+                                              6
+MOUNTAINSIDE SECURITIES LLC
+NOTES TO FINANCIAL STATEMENTS
+DECEMBER 31, 2025
+
+NOTE 3 - SECURITIES OWNED: (continued)
+
+At December 31, 2025, the aggregate fair value exceeded the cost of municipal bonds in
+inventory which resulted in an unrealized gain of $54,134.
+.
+
+NOTE 4 - FAIR VALUE OF SECURITIES:
+
+The Company has categorized its investments based on the priority of the inputs to the
+valuation technique, into a three-level, fair value hierarchy. If the inputs used to measure the
+investments fall within different levels of the hierarchy, the categorization is based on the
+lowest level input that is significant to the fair value measurement of the investment.
+
+                              FAIR VALUE MEASUREMENTS
+                                 AS OF DECEMBER 31, 2025
+
+                     LEVEL 1  LEVEL 2                   NETTING  TOTAL
+                                        LEVEL 3 ADJ.
+
+State and Municipal  $ - $ 7,721,912    $-  $ - $ 7,721,912
+   Obligations
+
+                                                                        7
+MOUNTAINSIDE SECURITIES LLC
+NOTES TO FINANCIAL STATEMENTS
+DECEMBER 31, 2025
+
+NOTE 5 - NET CAPITAL REQUIREMENTS:
+
+The Company is subject to the Securities and Exchange Commission Uniform Net Capital Rule
+(Rule 15c3-1), which requires the maintenance of minimum net capital and requires that the
+ratio of aggregate indebtedness to net capital, both as defined, shall not exceed 15 to 1 (and
+the rule of the "applicable" exchange also provides that equity capital may not be withdrawn
+or cash dividends paid if the resulting net capital ratio would exceed 10 to 1).
+
+At December 31, 2025, the Company's net capital is as follows:
+
+Net Capital                                 2025
+Net Capital Requirement                $ 5,739,653
+Excess Net Capital
+                                           100,000
+Aggregate Indebtedness to Net Capital  $ 5,639,653
+
+                                            6.32%
+
+The Company is not required to furnish the "computation of reserve requirements" under Rule
+15c3-3 of the Securities and Exchange Commission due to the fact that it qualifies for, and
+complies with, the exemptive provision k(2)(ii) of Rule 15c3-3. This provision exempts
+brokers or dealers who clear all transactions on behalf of customers with a Clearing Broker on
+a fully disclosed basis (Note 2) from having to furnish the "computation of reserve
+requirements."
+
+There were no differences between this calculation of net capital and the corresponding
+computation presented by the Company and included in the Company's unaudited Part IIA
+FOCUS Report filing as of December 31, 2025.
+
+                                                                8
+MOUNTAINSIDE SECURITIES LLC
+NOTES TO FINANCIAL STATEMENTS
+DECEMBER 31, 2025
+
+NOTE 6 - FINANCIAL INSTRUMENTS WITH OFF-BALANCE-SHEET RISK:
+As a securities broker and dealer, the Company is engaged in various securities trading and
+brokerage activities servicing a diverse group of institutional and high net worth retail investors.
+These activities may expose the Company to off-balance-sheet credit risk in the event a customer
+is unable to fulfill its contracted obligation.
+The Company trades almost exclusively in municipal bonds and is therefore exposed to risks
+associated with this market.
+NOTE 7 ­ RETIREMENT PLAN:
+The Company has a defined-contribution plan covering all employees at least age 21 and older.
+The Company can make discretionary matching contributions but elected not to make any for the
+year ended December 31, 2025.
+
+NOTE 8 ­ SUBSEQUENT EVENTS
+Subsequent to December 31, 2025, the Company entered into a confidential settlement
+agreement resolving a civil matter between two unrelated parties. The matter is unrelated to the
+Company's securities operations, does not involve any regulatory or customer claims, and will
+not materially impact the Company's net capital, liquidity, or ability to conduct business.
+
+                                                                                                                    9
+

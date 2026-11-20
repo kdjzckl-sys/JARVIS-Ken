@@ -1,0 +1,354 @@
+      BROAD STREET CAPITAL MARKETS, LLC
+
+                       Statement of Financial Condition
+                                     June 30, 2026
+                                           And
+
+                         Independent Auditors' Report
+
+This report is filed as a PUBLIC document in accordance with rule
+17a-5(e)(3) under the Securities Exchange Act of 1934.
+                                              UNITED STATES                                        0MB APPROVAL
+                         SECURITIES AND EXCHANGE COMMISSION                              0MB Number: 3235-0123
+                                                                                         Expires: Nov. 30, 2026
+                                       Washington, D.C. 20549                            Estimated average burden
+                                                                                         hours per response: 12
+                                ANNUAL REPORTS
+                                   FORM X-17A-5                                                  SEC FILE NUMBER
+                                        PART Ill
+                                                                                               8-52487
+
+                                                             FACING PAGE
+
+Information Required Pursuant to Rules 17a-5, 17a-12, and 18a-7 under the Securities Exchange Act of 1934
+
+FILING FOR THE PERIOD BEGINNING 07/01/2025                                         AND ENDING 06/30/2026
+
+                                                                         MM/DD/VY                                       MM/DD/VY
+
+                         A. REGISTRANT IDENTIFICATION
+
+NAME OF FIRM: Broad Street Capital Markets, LLC
+
+TYPE OF REGISTRANT (check all applicable boxes):                                   · Major security-based swap participant
+
+0 Broker-dealer  D Security-based swap dealer
+
+D Check here if respondent is also an OTC derivatives dealer
+
+ADDRESS OF PRINCIPAL PLACE OF BUSINESS: (Do not use a P.O. box no.)
+
+Bell Works Building - 101 Crawfords Corner Road-suite 4116
+
+Holmdel                  (No . and Street)                                                    07733
+
+                                 NJ
+
+                 (City)                                       (State)                         (Zip Code)
+
+PERSON TO CONTACT WITH REGARD TO THIS FILING
+
+William E Rankel         917 225 2478                                              bill@finopsvcs.com
+
+(Name)                   (Area Code -Telephone Number)                             (Email Address)
+
+                         B. ACCOUNTANT IDENTIFICATION
+
+INDEPENDENT PUBLIC ACCOUNTANT whose reports are contained in this filing*
+
+Jennifer Wray, CPA PLLC
+
+                         (Name - if individual, state last, first, and middle name)
+
+800 Bonaventure Way-ste 168 Sugar Land                                               TX       77479
+
+(Address)                       (City)                                               (State)  (Zip Code)
+
+11/30/2016               FOR OFFICIAL USE ONLY                                     6328
+
+                                                                                   I (PCAOB Reg,stcaUoo N,mbee, ;f appHcable)
+
+* Claims for exemption from the requirement that the annual reports be covered by t he reports of an inde pendent public
+   accountant must be supported by a statement of facts and circumstances rel ied on as the basis of the exemption. See 17
+   CFR 240.17a-S(e)(1)(ii), if applicable.
+
+Persons who are to respond to the collection of information contained in this form are not required to respond unless the form
+displays a currently valid 0MB control number.
+                        OATH OR AFFIRMATION
+
+I, Andrew Adderly       swear (or affirm) that, to the best of my knowledge and belief, the
+
+fi nancial report pertaining to the firm of Broad Street Capital Markets, LLC             as of
+
+6/30                    2 ~ is true and correct. I further swear (or affirm) that neither the company nor any
+
+partner, officer, director, or equivalent person, as the case may be, has any proprietary interest in any account classified solely
+
+as that of a customer.
+
+                                                                               Signature
+
+                                                                               Title:
+                                                                                CEO
+
+Notary Public
+
+This filing** contains {check all applicable boxes):
+ii (a) Statement of financial condition.
+ii (b) Notes to consolidated statement of financial condition.
+D (c) Statement of income (loss) or, if there is other comprehensive income in the period(s) presented, a statement of
+
+      comprehensive income (as defined in § 210.1-02 of Regulat ion S-X).
+
+D (d) Statement of cash flows.
+D (e) Statement of changes in stockholders' or partners' or sole proprietor's equity .
+D (f) Statement of changes in liabilities subordinat ed to claims of creditors.
+D (g) Notes to consolidated financial statements.
+D (h) Computation of net capital under 17 CFR 240.1Sc3-1 or 17 CFR 240.18a-l, as applicable.
+D (i) Computation of tangible net worth under 17 CFR 240.18a-2.
+D (j) Computation for determination of customer reserve requirements pursuant to Exhibit A to 17 CFR 240.1Sc3-3.
+D (k) Computation for determination of security-based swap reserve requirements pursuant to Exhibit B to 17 CFR 240.15c3-3 or
+
+      Exhibit A to 17 CFR 240.18a-4, as applicable.
+
+D (I) Computation for Determination of PAB Requirements under Exhibit A to§ 240.15c3-3.
+D (m) Information relating to possession or control requirements for customers under 17 CFR 240.15c3-3.
+D (n) Information relating to possession or control requirements for security-based swap customers under 17 CFR
+
+      240.1Sc3-3(p)(2) or 17 CFR 240.18a-4, as applicable.
+
+D (o) Reconciliations, including appropriate explanations, of the FOCUS Report with computation of net capital or tangible net
+
+      worth under 17 CFR 240.15c3-l, 17 CFR 240.18a-1, or 17 CFR 240.18a-2, as applicable, and the reserve requirements under 17
+      CFR 240.15c3-3 or 17 CFR 240.18a-4, as applicable, if material differences exist, or a statement that no material differences
+      exist.
+
+D (p) Summary of financial data for subsidiaries not consolidated in the statement of financial condition.
+ii (q) Oath or affirmation in accordance with 17 CFR 240.17a-5, 17 CFR 240.17a-12, or 17 CFR 240.18a-7, as applicable.
+D (r) Compliance report in accordance with 17 CFR 240.17a-5 or 17 CFR 240.18a-7, as applicable.
+D (s) Exemption report in accordance with 17 CFR 240.17a-5 or 17 CFR 240.18a-7, as applicable.
+ii (t) Independent public accountant's report based on an examination of the statement of financia l condition.
+D (u) Independent pub lic accountant's report based on an examination of the financial report or financial statements under 17
+
+      CFR 240.17a-S, 17 CFR 240.18a-7, or 17 CFR 240.17a-12, as applicable .
+
+D (v) Independent public accountant's report based on an examination of certain statements in the compl iance repo rt under 17
+
+      CFR 240.17a-5 or 17 CFR 240.18a-7, as applicable.
+
+D (w) Independent public accountant's report based on a review of the exemption report under 17 CFR 240.17a-5 or 17
+
+      CFR 240.18a-7, as applicable .
+
+D (x) Supplemental reports on app lying agreed-upon procedures, in accordance with 17 CFR 240.15c3-le or 17 CFR 240.17a-12,
+
+      as applicable.
+
+D (y) Report describing any material inadequacies found to exist or found to have existed since the date of th e previou s aud it, or
+
+      a statement that no material inadequacies exist, under 17 CFR 240.l7a-12(k).
+
+D (z) Other: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ __ _ _ _ _ __ _ _ _ _ _ _ _ _ _ _ __
+
+**To request confidential treatment of certain portions of this filing, see 17 CFR 240.17a-5(e)(3} or 17 CFR 240.18a-7{d){2}, as
+   applicable.
+                    Jennifer Wray CPA PLLC
+
+                                                800 Bonaventure Way. Suite 168. Sugar Land, TX 77479
+                                     Tel: 281 -923-7665 Email: ienniferwraycpa@yahoo.com PCAOB#6328
+
+                          REPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM
+
+To Member of Broad Street Markets LLC ,
+Opinion on the Financial Statements
+We have audited the accompanying statement of the financial condition of Broad Street Capital Markets, LLC as of
+June 30 , 2026, and the related notes (collectively referred to as the "financial statement"). In our opinion , th e
+financial statement presents fairly , in all material respects , the financial position of Broad Street Capital Markets,
+LLC as of June 30, 2026, in conformity with accounting principles generally accepted in the United States of America .
+Basis for Opinion
+This financial statement is the responsibility of Broad Street Capital Markets, LLC's management. Our responsibility
+is to express an opinion on Broad Street Capital Markets, LLC 's financial statement based on our audit. We are a
+public accounting firm registered with the Public Company Accounting Oversight Board (United States) (PCAOB)
+and are required to be independent with respect to Broad Street Capital Markets, LLC in accordance with the U.S.
+federal securities laws and the applicable rules and regulations of the Securities and Exchange Commission and
+the PCAOB.
+We conducted our audit in accordance with the standards of the PCAOB. Those standards require that we plan and
+perform the audit to obtain reasonable assurance about whether the finan cial statement is free of material
+misstatement, whether due to error or fraud . Our audit included performing procedures to assess the risks of
+material misstatement of the financial statement, whether due to error or fraud, and performing procedures that
+respond to those risks . Such procedures included examining , on a test basis, evidence regarding the amounts and
+disclosures in the financial statements. Our audit also included evaluating the accounting principles used and
+significant estimates made by management, as well as evaluating the overall presentation of the financial
+statements. We believe that our audit provides a reasonable basis for our opinion .
+
+Jennifer Wray CPA PLLC
+
+We have served as Broad Street Capital Markets, LLC 's auditor since 2024.
+Sugar Land , Texas
+September 28, 2026
+Broad Street Capital Markets, LLC                                              $ 182,437
+                                                                                   1,142,141
+Statement of Financial Condition                                                      100,000
+June 30 2026                                                                           29,588
+                                                                                         3,131
+Assets                                                                                   1,798
+    Cash
+    Commissions and other receivables from clearing broker                     $ 1,459,095
+    Deposit with clearing brokers
+    Prepaid Expenses                                                           $ 373,921
+    Fixed assets, net of accumulated depreciation of $1 ,044                          125,409
+    Other assets                                                                       17,004
+           Total assets                                                                26,750
+                                                                                         5,409
+Liabilities and Member's Equity                                                        28,334
+ Current Liabilities                                                                  576,827
+
+    Commissions payable to independent contractors                                    882,268
+    Compensation payable to officer
+    Loan principal and interest payable to U.S. Small Business Administration  $ 1,459,095
+    Accrued professional fees
+     Accrued regulatory fees
+     Other accrued liabilities
+
+ Commitments and contingencies
+
+     Member's equity
+
+           Total liabilities and member's equity
+
+See notes to statement of financial condition.
+Broad Street Capital Markets, LLC
+Notes to Statement of Financial Condition
+June 30, 2026
+
+1. Organization
+
+       Broad Street Capital Markets, LLC (the "Company") is an Indiana limited liability
+       company registered as a broker-dealer with the Securities and Exchange Commission
+       ("SEC") and the Financial Industry Regulatory Authority, Inc. ("FINRA'). The Company
+       is wholly owned by Bergen Capital Advisors LLC, ("Bergen") a New Jersey limited
+       liability company.
+
+2. Summary of Significant Accounting Policies
+
+       Basis of Presentation
+       The accounting and reporting policies and accompanying financial statements of the
+       Company conform to accounting principles generally accepted in the United States of
+       America ("GAAP") as followed by the securities broker-dealer industry.
+
+       Use of Estimates
+       The preparation of financial statements in conformity with GAAP requires management to
+       make estimates and assumptions that affect the reported amounts of assets and liabilities
+       and disclosure of contingent assets and liabilities at the date of the financial statements.
+       Actual results could differ from those estimates.
+
+       Cash Equivalents
+       The Company maintains deposits in financial institutions that at times exceeded the insured
+       amount of $250,000 provided by the Federal Deposit Insurance Corporation (FDIC).
+
+       Income Taxes
+       The Company is a disregarded entity for federal and state income tax purposes as its results
+       of operations are included in Bergen's income tax filings and, accordingly, it does not
+       record an income tax provision.
+
+       Recent Accounting Pronouncements
+       The Company has reviewed recently issued accounting pronouncements and determined
+       that they will not have a material impact on the Company's financial statements.
+
+       Going Concern
+       On June 29, 2026, the Company received notice that the staff of the SEC had made
+       preliminary determination to recommend that the SEC file an enforcement action against
+       the Company, related registered individuals, and other parties. The recommendation may
+       involve a civil injunctive action or other action allowed by law, and may seek remedies that
+       include an injunction, disgorgement, pre-judgment interest, civil money penalties,
+       limitations on activities or bars from association, and such other relief as may be available.
+       The extent of these potential action(s) cannot be quantified at this time. Accordingly, no
+       provision has been made in the accompanying financial statements for any monetary or
+       non-monetary penalties which may be imposed. However, if certain actions are taken by
+       the SEC, they may create extreme monetary hardship as well as impact the ability of the
+Broad Street Capital Markets, LLC
+Notes to Statement of Financial Condition
+June 30, 2026
+
+       CEO and registered individuals from being able to continue to perform their duties.
+       Accordingly, the Company' s ability to continue as a going-concern may be in question.
+
+3. Clearing Broker
+
+       The Company introduces its customers on a fully disclosed basis to Axos Clearing LLC
+       ("AXOS") who it also uses to clear its proprietary securities transactions. In accordance
+       with its clearing agreement with AXOS, the Company maintains a clearing deposit of
+       $100,000.
+
+4. U.S. Small Business Administration ("SBA") Loans
+
+       On July 1, 2020, the Company borrowed $150,000 for 30 years from the SBA to provide
+       working capital and offset economic injury caused by the COVID-19 pandemic. Interest is
+       provided at 3.75%/annum with the initial payment due July 1, 2021 and the loan's principal
+       is payable at the end of the term. $133 ,008 of the original principal of the loan has been
+       paid down through June 30, 2026.
+
+5. Net Capital Requirements
+
+       The Company is subject to the SEC Uniform Net Capital Rule (SEC Rule 15c3-1 , the
+       "Rule"), which requires the maintenance of minimum net capital and requires that the ratio
+       of aggregate indebtedness to net capital, as both defined, shall not exceed 15 to 1. In
+       accordance with the Rule, the Company is required to maintain defined minimum net
+       capital equal to the greater of $5 ,000 or 1/15 of aggregate indebtedness. Beginning with the
+       February 2024 FOCUS Part IIA filing, FINRA requested that the Company file with
+       minimum net capital equal to the greater of $100,000 or 1/15 of aggregate indebtedness.
+
+       At June 30, 2026, the Company had net capital, as defined, of $847,751 which exceeded
+       the required minimum net capital of $100,000 by $747,751. Aggregate indebtedness at
+       June 30, 2026 totaled $576,827. The percentage of aggregate indebtedness to net capital
+       was 68%.
+
+6. Regulatory Matters
+
+      During the year ended June 30, 2026, the Company received subpoenas for documents,
+      issued pursuant to a Formal Order of Investigation entered by the United States Securities
+      and Exchange Commission (the "SEC"). The Company has responded and has provided the
+      SEC with all requested documents and information to date. This matter is still ongoing at the
+     time that the Company' s financial statements are available to be issued.
+
+      During the year ended June 30, 2026, the Company received inquiries and information
+      requests, pursuant to FINRA Rule 8210, from FINRA. The Company has responded and has
+      provided FINRA with all requested documents and information.
+
+      In addition, During the year ended June 30, 2026, FINRA provided correspondence with
+      their findings of the Examination, of the Company which was initiated during the year
+Broad Street Capital Markets, LLC
+Notes to Statement of Financial Condition
+June 30, 2026
+
+      ended June 30, 2025. On January 12, 2026 the Company responded and provided FINRA
+      with responses/corrective action measures to be taken to resolve FINRA's findings.
+
+       On June 29, 2026, the Company received a Wells Notice where the Company was advised
+      that the staff of the Securities and Exchange Commission has made a preliminary
+      determination to recommend that the Commission file an enforcement action against the
+      Company, related registered individuals, and other parties. This proposed action would
+      allege violations of Securities Act Section 17(a), Exchange Act Section 10(b) and Rule lOb-
+      5 thereunder, Investment Advisers Act Section 206 and Rule 206(4)-8 thereunder, and
+      Investment Company Act Section 34(b). The recommendation may involve a civil
+      injunctive action or other action allowed by law, and may seek remedies that include an
+      injunction, disgorgement, pre-judgment interest, civil money penalties, limitations on
+      activities or bars from association, and such other relief as may be available.
+
+7. Commitments and Contingencies
+
+       In July 2026, the Company renewed a lease which expired June 30, 2026 with a new 1-year
+       lease. Monthly payments on the renewed lease are $1,525. The existing security deposit
+       remained the same.
+
+8. Related Party Transactions
+
+       The accompanying statement of financial condition reflects a payable to the Company's
+       Chief Executive Officer ("CEO") of $125,409.
+
+ 9. Evaluation of Subsequent Events
+
+       The Company has evaluated subsequent events through September 28, 2026, the date the
+       financial statements were available for issuance. Between June 30, 2026 and September 28,
+       2026, the Company made no capital distributions to its Parent.
+
