@@ -48,6 +48,7 @@ first_touch_mailbox: outlook
 - 2026-11-12: Thank-you + resume (S&T variant) + intro ask drafted for Kenneth's empty SHU draft to Jordan (opened 10:50 ET). Slop 0.0. NOT SENT.
 - 2026-11-12 11:18 ET: **Thank-you SENT** from SHU ("Kenneth from Seton Hall - Thank you", resume "Lionel, Kenneth Resume - MASTER.pdf" attached, asks for the two colleague intros). Confirmed in SHU Sent Items 11-17. No reply as of 11-17 evening.
 - 2026-11-17: Follow-up drafted at Kenneth's request, threaded reply to the 11-12 thank-you, To Jordan only: nudges the two-colleague intros, offers Maggie to set times. In SHU Drafts, NOT SENT. The Jenny Xia intro ask (connect/drafts/2026-11-14.md) still waits for Jordan's reply.
+- 2026-11-20 13:14 ET: **Intro #1 delivered.** Bryce Dolan (FICC Sales, reports to Jordan) emailed Kenneth ("My manager Jordan Cila mentioned you reached out"), cc Maggie Ajello, Dylan Ankersen and Isabella McClary, asking for a call the week of 11-30. See bryce-dolan.md. Intro #2 is not yet identified. Whether the 11-17 follow-up was ever sent is not on file.
 
 ## Next
 
