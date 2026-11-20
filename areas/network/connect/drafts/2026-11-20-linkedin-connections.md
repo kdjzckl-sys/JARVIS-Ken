@@ -199,14 +199,7 @@ Kenneth
 ## Other
 
 ### 18. Yash Garg (linkedin.com/in/yash-garg-31358b16a)
-Fact: Head of Founder Success at Founders Genie (Gurugram) since Oct 2026. **His advisory is PAID**, so a call may turn into a pitch for it. ISB, Chitkara MBA.
-
-Hi Yash,
-
-Kenneth Lionel here, a sophomore at Seton Hall building Alt. Ego and Auctus Systems & Ops. I saw you've worked with 80+ founders on validation, GTM and fundraising at Founders Genie. I'd love to set up a quick call to hear what separates the founders who raise from the ones who don't.
-
-Best,
-Kenneth
+**REMOVED 11-20 (Kenneth: "remove yash from the list of messages that need to be sent").** Not sending, and not on reminder. Don't redraft him. (Head of Founder Success at Founders Genie, a paid-advisory seller.)
 
 ### 19. Mathew Brodman (linkedin.com/in/mathew-brodman)
 Fact: Account Executive at BigBear.ai (McLean) since Oct 2026; Senior Executive Service (retired), with a background in global investigations and border security. **Seton Hall alum**: MA Human Resources, Training and Development.
