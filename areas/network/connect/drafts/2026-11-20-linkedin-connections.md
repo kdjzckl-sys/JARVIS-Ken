@@ -99,7 +99,11 @@ Fact: Co-founder of LivX (CRE brokerage and investment, NJ) since Jan 2021; Prin
 
 Hi Clay,
 
-Kenneth Lionel here, a sophomore at Seton Hall. I saw you did your master's in international business and diplomacy at Seton Hall and went on to co-found LivX. I run Auctus Systems & Ops, where we help firms build AI into their day-to-day operations, and I'd love to get on the phone with you to hear how you built LivX.
+**SKIPPED 11-20, on reminder in inbox.md. Rewritten with no Auctus (Kenneth: "never mention auctus"):**
+
+Kenneth Lionel here, a sophomore studying Mathematical Finance at Seton Hall. I saw you did your Master's in International Business & Diplomacy at Seton Hall and went on to co-found LivX, and I'd love to hear how you built it. Would you be open to a quick 15-minute call?
+
+We can touch base after Thanksgiving; Enjoy the Holiday.
 
 Best,
 Kenneth
@@ -109,7 +113,11 @@ Fact: Founder and CEO of H Equities (Brooklyn) since Oct 2011. A CRE private len
 
 Hi Elliot,
 
-Kenneth Lionel here. I'm a sophomore at Seton Hall and I run Auctus Systems & Ops, where we help firms build AI into their day-to-day operations. I saw you've run H Equities since 2011, lending across multifamily, mixed-use and medical office deals. I'd love to get on the phone with you to hear how you run your deal flow.
+**SKIPPED 11-20, on reminder in inbox.md. Rewritten with no Auctus:**
+
+Kenneth Lionel here, a sophomore studying Mathematical Finance at Seton Hall. I saw you've run H Equities since 2011, lending across Multifamily, Mixed-Use and Medical Office deals, and I'd love to hear how you built the platform. Would you be open to a quick 15-minute call?
+
+We can touch base after Thanksgiving; Enjoy the Holiday.
 
 Best,
 Kenneth
