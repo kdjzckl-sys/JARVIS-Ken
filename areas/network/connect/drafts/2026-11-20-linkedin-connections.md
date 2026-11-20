@@ -2,6 +2,8 @@
 
 Kenneth pasted his recent connections list (10-28 to 11-19) and asked for a message to everyone who is employed, typed into LinkedIn for his approval. Every profile below was read live in his logged-in Chrome on 11-20 (signed in as Kenneth Lionel). None of these people were in the CRM, and none had an earlier thread with Kenneth except Gideao Nonato.
 
+**SEND LOG (Kenneth sent each himself from the LinkedIn compose page; JARVIS confirmed it in the thread):** #1 Jalen 5:08 PM, #2 Kyra 5:10, #3 Dylan 5:14, #4 Prisha 5:17, #5 Kapil 5:59, #6 Kevin (rewritten in Kenneth's "Hey X, I'll keep it short" template), #7 Benjamin (rewritten: "would love to learn more about Equity Derivatives from your perspective. Would you be open to a quick 15-minute call?"), #8 Keelin. From #7 on, the as-sent copy carries Kenneth's hand edits: Title-Case desks, "&", the "We can touch base after Thanksgiving; Enjoy the Holiday." line, and a "Would you be open to a quick 15-minute call?" ask. The texts below are the ORIGINAL drafts, so read the LinkedIn thread for the exact words sent.
+
 Shape: the Oct 20 plain copy (feedback_cold_outreach_plain_copy): who he is in one line, one plain fact about them, a phone ask, then "Best, / Kenneth". **NOT SENT. Kenneth sends every one himself.**
 
 Skipped as students (not employed): Jacob Kritz, Delilah Esteves, Mark Fagan, Yash Pandya, Jade Fehringer, Ryan Wallace, Diego Martinez, Ellis Rockson, Christine Hernandez, Jason Misertino, Caeley Smith, Peyton Samuel.
