@@ -2744,3 +2744,4 @@ Carried forward (open ambiguities):
 - **EFK Group**: stage=meeting vs close-lost-then-restored — deals.json fix still pending (11th sweep).
 - **CB Title Group, Soundcore Capital Partners, One Rock**: explicit rejections/removal requests logged 11/16; close-lost not yet written to deals.json.
 - **TLC Loans**: explicit rejection logged 11/12; still not closed in deals.json.
+- 2026-11-20 17:49 | Conroy kill-check audit + pipeline state: (1) Did Kenneth provide entity name, g | slug: conroy-kill-check-audit-pipeline-state-1-did-ken
