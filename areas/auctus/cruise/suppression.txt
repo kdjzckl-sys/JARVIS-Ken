@@ -14,3 +14,4 @@ info@costanzarealtors.com  # bounced 2026-10-20 (mail-triage th=1a15aad31cf58260
 hiring@hudsondigsrealty.com  # bounced 2026-10-20 (mail-triage th=1a15aa96d6aa515e)
 info@haussdwell.com  # bounced 2026-10-20 (mail-triage th=1a15aa21507aa9f9)
 lisa.troyano@evrealestate.com  # bounced 2026-10-20 (mail-triage th=1a15a9f605c254c2)
+justinassociates@theagencyre.com  # 2026-11-20 auto-reply 2026-11-13: mailbox not monitored / not a valid address (SHU Inbox, checked 2026-11-20)
