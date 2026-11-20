@@ -38,6 +38,7 @@ referred_by: jordan-cila
 
 - 2026-11-20 13:14 ET: **Bryce emailed Kenneth** (subject "CitSec Chat", to Kenneth's SHU address, cc Dylan Ankersen, Maggie Ajello, Isabella McClary): "My manager Jordan Cila mentioned you reached out, looking to connect. Would love to hop on a phone call or zoom sometime soon. Perhaps we aim for the week after Thanksgiving? Let me know your availability the week of Nov 30th."
 - 2026-11-20: Reply drafted in chat for Kenneth to paste (reply all). It offers Mon 11/30 after 3:30 PM, Tue 12/1 3:30 to 4:45 PM, Thu 12/3 after 3:30 PM and Fri 12/4 after 12:30 PM ET, by phone or Zoom. The times avoid his classes and the Wed 12/2 Nasdaq event but were NOT checked against his calendar. NOT SENT as of logging.
+- 2026-11-20 (goal-run): Tried to close the "NOT checked against his calendar" gap directly — queried `calendar_accounts`. All 7 configured accounts (google-personal, google-business, school-outlook, ics-school, ics-personal, ics-business, ics-calendly) show `never_authorized: true`; none has a token. No calendar check is possible from this seat today. The proposed Mon 11/30 / Tue 12/1 / Thu 12/3 / Fri 12/4 windows remain unverified against any real calendar — **Kenneth's own action**: either authorize one account (`node get-token.mjs ...` per `config/calendar-accounts.json`) or eyeball his own calendar before pasting the reply. Not a sourcing or drafting gap.
 
 ## Next
 

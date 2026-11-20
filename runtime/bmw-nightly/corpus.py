@@ -6,7 +6,7 @@ STOP = {"llc", "inc", "lp", "l", "p", "corp", "corporation", "co", "company", "t
 
 
 def stem(n):
-    n = re.sub(r"[^a-z0-9 ]", " ", n.lower())
+    n = re.sub(r"[^a-z0-9 ]", " ", n.lower().replace(".", "").replace("'", ""))  # 2026-11-20: "L.L.C." -> "llc", not "l l c"
     return " ".join(t for t in n.split() if t not in STOP)
 
 
@@ -38,7 +38,16 @@ if len(sys.argv) > 1:
     for q in sys.argv[1:]:
         s = stem(q)
         hits = [n for n in names if n.lower() == q.lower()] + stems.get(s, [])
-        print(f"{q!r} stem={s!r} -> " + ("DUP: " + "; ".join(sorted(set(hits))) if hits else "net-new"))
+        # token-subset near-match (advisory, whole tokens only - never substring)
+        qt = set(s.split())
+        near = sorted({n for st, ns in stems.items() for n in ns
+                       if qt and st and st != s and (qt <= set(st.split()) or set(st.split()) <= qt)
+                       and len((qt & set(st.split()))) >= 1 and min(len(qt), len(st.split())) >= 1
+                       and len(" ".join(qt & set(st.split()))) >= 5})
+        msg = ("DUP: " + "; ".join(sorted(set(hits)))) if hits else "net-new"
+        if not hits and near:
+            msg += " | NEAR (check by hand): " + "; ".join(near[:6])
+        print(f"{q!r} stem={s!r} -> " + msg)
 else:
     print(len(names), "names")
     with open("runtime/bmw-nightly/corpus-names.txt", "w", encoding="utf-8") as fh:

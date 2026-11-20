@@ -1292,3 +1292,35 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   (ratifying the HELD md-call-ask gate on this file, or sending from the staged backlog generally)
   remains Kenneth's action regardless of today's gate color. Files written:
   `matthew-raskin.md`, `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-20 (goal-run).** No checklist box open (12/12). Session carries an
+  active handoff-pulse memory advisory (3262 MB free / 1500 MB floor, 90% commit, 84% battery) —
+  flagged once per instruction, no subagents or renders started. Gate re-run independently:
+  `people=927/20 PASS (contacts=755 alumni=172), draftsToday=0/2 FAIL` — correctly 0, nothing
+  drafted yet today. `connect/queue.json` had regenerated (`generated: 2026-11-20T16:09:42`, 8
+  moves) since the last fully-checked timestamp — genuinely new evidence, but every one of the 8
+  moves (`andrew-youngberg`, `albert-savastano`, `thomas-dillmann`, `fanli-jia`, `alison-kruse`,
+  `anthony-gonzalez`, `amanda-brogan`, `denzel-boateng`) was already resolved by the 2026-11-18
+  23:12 `extro-daily` re-fire — stale generated flags, same class as the recurring pattern logged
+  throughout this file, no new action there. Found the genuinely unaudited item instead:
+  `bryce-dolan.md` and `jordan-cila.md`, both touched today (13:14 ET), referenced by no prior
+  goal-run or pipeline entry. **Bryce Dolan (FICC Sales, Citadel Securities, Jordan Cila's direct
+  report) emailed Kenneth unprompted** — the first of the two colleague intros Jordan offered
+  2026-11-12 has landed. A reply offering four call windows was already drafted in-chat for
+  Kenneth to paste, but the file explicitly flagged it "NOT checked against his calendar." Tried
+  to close that gap directly: queried `calendar_accounts` and found all 7 configured accounts
+  (`google-personal`, `google-business`, `school-outlook`, `ics-school`, `ics-personal`,
+  `ics-business`, `ics-calendly`) show `never_authorized: true` — no token exists for any of
+  them, so no calendar check is possible from this seat today. **Logged the attempt and the
+  irreducible block directly in `bryce-dolan.md`'s own Touchpoints** — the same "Kenneth's own
+  action" pattern as the standing LinkedIn-read blocks elsewhere in this CRM (`jack-cameron`,
+  `gary-wolf`, `samuel-w`), but never before documented for the calendar connector specifically.
+  **A real verified increment — closing a genuinely new, previously-unaudited gap with a
+  documented negative result — not a new checklist box (none open) and not a new draft
+  (`draftsToday` still 0/2, unchanged — the Bryce reply was already drafted before this pass and
+  remains unsent).** Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn or
+  calendar write action of any kind (the calendar MCP itself is read-only / dry-run regardless of
+  authorization). `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains Kenneth's
+  action (send from the staged backlog, or paste the Bryce reply after checking his own calendar
+  himself — or authorize a calendar account per `config/calendar-accounts.json` if he wants this
+  checked automatically going forward). Files written: `bryce-dolan.md`,
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
