@@ -1,10 +1,14 @@
-param([string]$File, [switch]$Create)
+param([string]$File, [switch]$Create, [switch]$Check)
 # Saves follow-up replies as DRAFTS inside the original SHU Outlook thread (Reply-All on the sent message,
 # found by EntryID, recipients reset to the one lead address, category 'Follow-up touch 2').
 # NEVER calls .Send(): Kenneth reads and sends each one by hand. Without -Create it only reports.
 # Idempotent: skips an address already in touch2-drafted.json, or whose thread already holds an unsent draft.
+# -Check is read-only on Outlook: for each 'drafted' ledger row it looks for the draft in Drafts, then for a
+# mail to that address in Sent Items since the draft was saved, and records drafted / sent / gone in the ledger
+# (followups.py reads it: sent = touch 2 on the board, gone = deleted unsent).
 #   powershell -NoProfile -File os\auctus\outbound\followups\touch2_drafts.ps1            # report
 #   powershell -NoProfile -File os\auctus\outbound\followups\touch2_drafts.ps1 -Create    # save drafts
+#   powershell -NoProfile -File os\auctus\outbound\followups\touch2_drafts.ps1 -Check     # find what was sent
 $ErrorActionPreference = 'Stop'
 $S = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not $File) { $File = Join-Path $S 'touch2-drafts.json' }
@@ -26,6 +30,42 @@ $ns = $ol.GetNamespace('MAPI')
 $store = $ns.Stores | Where-Object { $_.DisplayName -like '*student.shu.edu*' } | Select-Object -First 1
 if (-not $store) { Write-Output 'NO SHU STORE: nothing drafted'; exit 1 }
 $draftsFolder = $store.GetDefaultFolder(16)
+if ($Check) {
+  $sentFolder = $store.GetDefaultFolder(5)
+  $changed = 0
+  foreach ($k in @($ledger.Keys)) {
+    $e = $ledger[$k]
+    if ($e.status -notin 'drafted', 'gone') { Write-Output ("{0,-8} {1}" -f $e.status, $k); continue }   # gone is re-checked: Sent Items may lag
+    $still = $null
+    try { $still = $ns.GetItemFromID($e.entry_id, $store.StoreID) } catch {}
+    if ($still -and -not $still.Sent -and $still.Parent.EntryID -eq $draftsFolder.EntryID) {
+      Write-Output ("drafted  {0}  still in Drafts, not sent" -f $k); continue
+    }
+    $since = ([datetime]$e.at).ToString('MM/dd/yyyy hh:mm tt', [Globalization.CultureInfo]::InvariantCulture)
+    $hit = $null
+    foreach ($m in $sentFolder.Items.Restrict("[SentOn] >= '$since'")) {
+      foreach ($rc in $m.Recipients) {
+        $a = [string]$rc.Address
+        if ($a -notmatch '@') { try { $a = [string]$rc.PropertyAccessor.GetProperty('http://schemas.microsoft.com/mapi/proptag/0x39FE001E') } catch {} }
+        if ($a.ToLower() -eq $k) { $hit = $m; break }
+      }
+      if ($hit) { break }
+    }
+    if ($hit) {
+      $ledger[$k] = [ordered]@{ status = 'sent'; subject = $e.subject; entry_id = $e.entry_id; at = $e.at
+                                sent = $hit.SentOn.ToString('yyyy-MM-dd'); sent_subject = $hit.Subject }
+      Write-Output ("sent     {0}  {1}  {2}" -f $k, $hit.SentOn.ToString('yyyy-MM-dd HH:mm'), $hit.Subject)
+    } else {
+      Write-Output ("gone     {0}  not in Drafts and nothing to it in Sent Items since {1}" -f $k, $e.at)
+      if ($e.status -eq 'gone') { continue }
+      $ledger[$k] = [ordered]@{ status = 'gone'; subject = $e.subject; entry_id = $e.entry_id; at = $e.at }
+    }
+    $changed++
+  }
+  if ($changed) { ($ledger | ConvertTo-Json -Depth 4) | Out-File -Encoding utf8 $ledgerPath }
+  Write-Output "check: $changed ledger row(s) updated (Outlook read only)"
+  exit 0
+}
 $made = 0
 foreach ($d in @($data.drafts)) {
   $to = $d.to.ToLower()

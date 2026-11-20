@@ -22,6 +22,7 @@ Reads
   areas/auctus/lambo/deals.json                stage: only sourced/contacted may get an automated-era touch
   areas/auctus/lambo/inbox-triage/triage.jsonl when the Auctus inbox was last read, bounce/reply buckets
   bin/outbound/gate.config.json                followup_min_business_days (send_cdp's callback window)
+  touch2-drafted.json (here)                   touch2_drafts.ps1's ledger: a saved touch-2 draft (DRAFTED) or a found send
 
 Sequence: at most 3 emails. Touch 2 is due 3 business days after touch 1, touch 3 (a short close-out)
 5 business days after touch 2, and never sooner than the callback window after the last touch of any
@@ -51,6 +52,7 @@ DEALS = REPO / "areas" / "auctus" / "lambo" / "deals.json"
 SUPPRESSION = REPO / "areas" / "auctus" / "cruise" / "suppression.txt"
 TRIAGE = REPO / "areas" / "auctus" / "lambo" / "inbox-triage" / "triage.jsonl"
 SHU_CHECKS = HERE / "shu-inbox-checks.json"   # dated, per-domain SHU Inbox + Junk searches (no reader exists)
+TOUCH2 = HERE / "touch2-drafted.json"          # touch2_drafts.ps1: drafted (in SHU Drafts) / sent (found in Sent Items) / gone
 
 MAX_TOUCHES = 3
 GAPS = (3, 5)                 # business days: touch 1 -> 2, touch 2 -> 3
@@ -62,7 +64,7 @@ TOUCH_EVENTS = ("email-sent", "call", "note")
 STOP_BUCKETS = {"bounce": "bounced", "opt_out": "opted out", "lead_reply": "replied", "lead_meeting": "replied (meeting)",
                 "booking": "booked a call", "unknown_human": "a person wrote back"}
 BOUNCE_NOTE = re.compile(r"bounce|address not found|not delivered|undeliverable", re.I)
-ORDER = {"DUE": 0, "CHECK": 1, "WAITING": 2, "HOLD": 3, "DONE": 4, "STOPPED": 5}
+ORDER = {"DUE": 0, "DRAFTED": 1, "CHECK": 2, "WAITING": 3, "HOLD": 4, "DONE": 5, "STOPPED": 6}
 
 
 def _key(s: object) -> str:
@@ -188,6 +190,11 @@ def collect(today: str) -> dict:
             continue
         add(s, t)
 
+    drafts = touch2_ledger(TOUCH2)
+    for to, d in drafts.items():   # a touch 2 sent by hand from SHU Outlook, found in Sent Items by touch2_drafts.ps1 -Check
+        if d["status"] == "sent" and d["sent"] and to in seqs:
+            add(seqs[to], {"date": d["sent"], "subject": d["subject"], "batch": "touch2", "template": "", "via": "SHU Outlook"})
+
     suppressed: dict[str, str] = {}
     if SUPPRESSION.exists():
         for line in SUPPRESSION.read_text(encoding="utf-8-sig").splitlines():
@@ -248,7 +255,15 @@ def collect(today: str) -> dict:
             else:
                 fresh, how = reply_coverage(last["via"], last["date"], last_read, today,
                                             shu_clean.get(to.rpartition("@")[2], ""))
-                row.update(status="DUE" if fresh else "CHECK", why=how)
+                d2 = drafts.get(to) or {}
+                if d2.get("status") == "drafted" and row["next_touch"] == "2" and d2["at"] >= last["date"]:
+                    row.update(status="DRAFTED", why=f"touch 2 saved in SHU Outlook Drafts {d2['at']} (category "
+                               "'Follow-up touch 2'): read it and send by hand"
+                               + ("" if fresh else f"; reply state is not current, so check the inbox first ({how})"))
+                else:
+                    if d2.get("status") == "gone":
+                        how += f"; the touch-2 draft saved {d2['at']} was deleted unsent"
+                    row.update(status="DUE" if fresh else "CHECK", why=how)
             row["hint"] = hint(row)
         out.append(row)
     out.sort(key=lambda r: (ORDER[r["status"]], r["due"] or "9999", r["company"].lower()))
@@ -270,6 +285,22 @@ def shu_checks(path: Path = SHU_CHECKS) -> dict[str, str]:
             if d and str(res).strip().lower() == "no reply" and d > clean.get(dom.lower(), ""):
                 clean[dom.lower()] = d
     return clean
+
+
+def touch2_ledger(path: Path = TOUCH2) -> dict[str, dict]:
+    """address -> its touch-2 draft record (status drafted / sent / gone, dates as YYYY-MM-DD)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    out: dict[str, dict] = {}
+    for addr, e in data.items():
+        if isinstance(e, dict) and e.get("status"):
+            out[str(addr).strip().lower()] = {"status": str(e["status"]).strip().lower(), "at": str(e.get("at") or "")[:10],
+                                              "sent": str(e.get("sent") or "")[:10], "subject": str(e.get("subject") or "")}
+    return out
 
 
 def reply_coverage(via: str, last_sent: str, last_read: str, today: str, shu_seen: str = "") -> tuple[bool, str]:
@@ -303,7 +334,7 @@ def board(state: dict) -> str:
          f"Built {state['built']} by os/auctus/outbound/followups/followups.py. Class C, read-only on every source. "
          "Nothing here sends. Follow-ups go out by hand as a reply in the original thread "
          "(the auto-send runner refuses any address it ever emailed).", "",
-         f"**{len(rows)} address(es) emailed.** DUE {len(by['DUE'])} · CHECK {len(by['CHECK'])} · WAITING {len(by['WAITING'])} "
+         f"**{len(rows)} address(es) emailed.** DUE {len(by['DUE'])} · DRAFTED {len(by['DRAFTED'])} · CHECK {len(by['CHECK'])} · WAITING {len(by['WAITING'])} "
          f"· HOLD {len(by['HOLD'])} · DONE {len(by['DONE'])} · STOPPED {len(by['STOPPED'])}. "
          f"Cadence: touch 2 at +{GAPS[0]} business days, touch 3 at +{GAPS[1]}, max {MAX_TOUCHES}, never inside the "
          f"{state['window_business_days']}-business-day callback window. Auctus inbox last read: "
@@ -324,6 +355,7 @@ def board(state: dict) -> str:
     due_cols = [("Company", "company"), ("To", "to"), ("Sent", "sent"), ("Thread (last subject)", "last_subject"),
                 ("From", "via"), ("Touch", "next_touch"), ("Due", "due"), ("Before you send", "why"), ("Write", "hint")]
     table("DUE: reply state current, write the follow-up", by["DUE"], due_cols)
+    table("DRAFTED: the reply is in SHU Outlook Drafts, read it and send by hand", by["DRAFTED"], due_cols)
     table("CHECK: due, but no mailbox read proves there was no reply", by["CHECK"], due_cols)
     table("WAITING", by["WAITING"], [("Company", "company"), ("To", "to"), ("Sent", "sent"), ("Touch", "next_touch"),
                                      ("Due", "due"), ("From", "via")])
@@ -351,12 +383,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"REFUSED: {LOG} missing; nothing to track.", file=sys.stderr)
         return 1
     st = collect(a.today)
-    due = [r for r in st["rows"] if r["status"] in ("DUE", "CHECK")]
+    due = [r for r in st["rows"] if r["status"] in ("DUE", "DRAFTED", "CHECK")]
     print(f"{len(st['rows'])} emailed · {len(due)} due ({sum(r['status'] == 'DUE' for r in due)} clear, "
-          f"{sum(r['status'] == 'CHECK' for r in due)} need an inbox check) · "
+          f"{sum(r['status'] == 'DRAFTED' for r in due)} drafted, {sum(r['status'] == 'CHECK' for r in due)} need an inbox check) · "
           + " · ".join(f"{k} {sum(r['status'] == k for r in st['rows'])}" for k in ("WAITING", "HOLD", "DONE", "STOPPED")))
     for r in due:
-        print(f"  {r['status']:<6} {r['company'][:38]:38} {r['to']:38} touch {r['next_touch']} due {r['due']}  {r['why']}")
+        print(f"  {r['status']:<7} {r['company'][:38]:38} {r['to']:38} touch {r['next_touch']} due {r['due']}  {r['why']}")
     if a.due:
         return 0
     out = Path(a.out_dir)

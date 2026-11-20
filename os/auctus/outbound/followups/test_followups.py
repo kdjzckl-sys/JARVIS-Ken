@@ -59,7 +59,8 @@ def world(tmp_path, monkeypatch):
                                                        "address": "noreply@google.com"}) + "\n", encoding="utf-8")
     (tmp_path / "gate.config.json").write_text(json.dumps({"followup_min_business_days": 3}), encoding="utf-8")
     for name, f in [("DEALS", "deals.json"), ("AUDIT", "audit.jsonl"), ("LOG", "log.csv"), ("SUPPRESSION", "suppression.txt"),
-                    ("TRIAGE", "triage.jsonl"), ("CONFIG", "gate.config.json"), ("SHU_CHECKS", "shu-inbox-checks.json")]:
+                    ("TRIAGE", "triage.jsonl"), ("CONFIG", "gate.config.json"), ("SHU_CHECKS", "shu-inbox-checks.json"),
+                    ("TOUCH2", "touch2-drafted.json")]:
         monkeypatch.setattr(F, name, tmp_path / f)
     return tmp_path
 
@@ -112,6 +113,27 @@ def test_shu_checks(tmp_path):
     assert not F.reply_coverage("SHU Outlook", "2026-11-13", "", "2026-11-23", "2026-11-20")[0]   # stale check
     assert not F.reply_coverage("SHU Outlook", "2026-11-20", "", "2026-11-20", "2026-11-20")[0]   # not after the send
     assert not F.reply_coverage("SHU Outlook", "2026-11-13", "", "2026-11-20")[0]                 # never checked
+
+
+def test_touch2_drafted_then_sent(world):
+    p = world / "touch2-drafted.json"
+    p.write_text(json.dumps({"jo@cove.com": {"status": "drafted", "subject": "RE: After our call",
+                                             "at": "2026-11-18T16:00:00"}}), encoding="utf-8")
+    cove = rows("2026-11-18")["jo@cove.com"]
+    assert cove["status"] == "DRAFTED" and "Drafts 2026-11-18" in cove["why"]
+    assert "check the inbox first" in cove["why"]                      # no SHU check on file: say so, still DRAFTED
+    old = {"jo@cove.com": {"status": "drafted", "subject": "RE: x", "at": "2026-11-10T09:00:00"}}
+    p.write_text(json.dumps(old), encoding="utf-8")                    # a draft older than the last send is not this touch
+    assert rows("2026-11-18")["jo@cove.com"]["status"] == "CHECK"
+    p.write_text(json.dumps({"jo@cove.com": {"status": "gone", "subject": "RE: x", "at": "2026-11-18T16:00:00"}}),
+                 encoding="utf-8")
+    gone = rows("2026-11-18")["jo@cove.com"]
+    assert gone["status"] == "CHECK" and "deleted unsent" in gone["why"]
+    p.write_text(json.dumps({"jo@cove.com": {"status": "sent", "subject": "RE: After our call", "at": "2026-11-18T16:00:00",
+                                             "sent": "2026-11-19"}}), encoding="utf-8")
+    cove = rows("2026-11-19")["jo@cove.com"]
+    assert cove["n"] == 2 and cove["next_touch"] == "3" and cove["status"] == "WAITING" and cove["due"] == "2026-11-26"
+    assert F.touch2_ledger(world / "missing.json") == {}
 
 
 def test_helpers():
