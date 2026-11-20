@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/seventeenafiler" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>X-17A-5</submissionType>
+    <filerInfo>
+      <filer>
+        <filerCredentials>
+          <filerCik>0000058798</filerCik>
+          <filerCcc>XXXXXXXX</filerCcc>
+        </filerCredentials>
+      </filer>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <returnCopyFlag>false</returnCopyFlag>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <submissionInformation>
+      <periodBegin>01-01-2025</periodBegin>
+      <periodEnd>12-31-2025</periodEnd>
+      <typeOfRegistrant>
+        <typeOfBDRegistrant>Broker-dealer</typeOfBDRegistrant>
+      </typeOfRegistrant>
+      <materialWeakness>N</materialWeakness>
+    </submissionInformation>
+    <registrantIdentification>
+      <brokerDealerName>DAVID LERNER ASSOCIATES, INC.</brokerDealerName>
+      <businessAddress>
+        <com:street1>477 JERICHO TPKE</com:street1>
+        <com:city>SYOSSET</com:city>
+        <com:stateOrCountry>NY</com:stateOrCountry>
+        <com:zipCode>11791-9006</com:zipCode>
+      </businessAddress>
+      <contactPersonName>Erika Santos</contactPersonName>
+      <contactPersonPhoneNumber>5164655189</contactPersonPhoneNumber>
+    </registrantIdentification>
+    <accountantIdentification>
+      <accountantName>Citrin Cooperman &amp; Company, LLP</accountantName>
+      <accountantAddress>
+        <com:street1>50 Rockefeller Plaza</com:street1>
+        <com:city>New York</com:city>
+        <com:stateOrCountry>NY</com:stateOrCountry>
+        <com:zipCode>10020</com:zipCode>
+      </accountantAddress>
+      <accountantType>Certified Public Accountant</accountantType>
+    </accountantIdentification>
+    <oathSignature>
+      <signPersonName>Martin Walcoe</signPersonName>
+      <entityName>DAVID LERNER ASSOCIATES, INC.</entityName>
+      <signDate>12-31-2025</signDate>
+      <signature>Martin Walcoe</signature>
+      <oathTitle>President</oathTitle>
+      <confirmNotarizedFlag>Y</confirmNotarizedFlag>
+    </oathSignature>
+  </formData>
+</edgarSubmission>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/seventeenafiler" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>X-17A-5</submissionType>
+    <filerInfo>
+      <filer>
+        <filerCredentials>
+          <filerCik>0000852091</filerCik>
+          <filerCcc>XXXXXXXX</filerCcc>
+        </filerCredentials>
+      </filer>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <returnCopyFlag>false</returnCopyFlag>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <submissionInformation>
+      <periodBegin>01-01-2025</periodBegin>
+      <periodEnd>12-31-2025</periodEnd>
+      <typeOfRegistrant>
+        <typeOfBDRegistrant>Broker-dealer</typeOfBDRegistrant>
+      </typeOfRegistrant>
+      <materialWeakness>N</materialWeakness>
+    </submissionInformation>
+    <registrantIdentification>
+      <brokerDealerName>JOSEPH GUNNAR &amp; CO. LLC</brokerDealerName>
+      <businessAddress>
+        <com:street1>1000 RXR PLAZA</com:street1>
+        <com:city>UNIONDALE</com:city>
+        <com:stateOrCountry>NY</com:stateOrCountry>
+        <com:zipCode>11556</com:zipCode>
+      </businessAddress>
+      <contactPersonName>Steven Singer</contactPersonName>
+      <contactPersonPhoneNumber>561-784-8922</contactPersonPhoneNumber>
+    </registrantIdentification>
+    <accountantIdentification>
+      <accountantName>Alperin, Nebbia &amp; Associates, CPA, PA</accountantName>
+      <accountantAddress>
+        <com:street1>375 Passaic Avenue</com:street1>
+        <com:street2>Suite 200</com:street2>
+        <com:city>Fairfield</com:city>
+        <com:stateOrCountry>NJ</com:stateOrCountry>
+        <com:zipCode>07004</com:zipCode>
+      </accountantAddress>
+      <accountantType>Certified Public Accountant</accountantType>
+    </accountantIdentification>
+    <oathSignature>
+      <signPersonName>Stephan Stein</signPersonName>
+      <entityName>JOSEPH GUNNAR &amp; CO. LLC</entityName>
+      <signDate>12-31-2025</signDate>
+      <signature>Stephan Stein</signature>
+      <oathTitle>President</oathTitle>
+    </oathSignature>
+  </formData>
+</edgarSubmission>

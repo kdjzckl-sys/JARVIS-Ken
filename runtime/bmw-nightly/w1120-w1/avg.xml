@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/seventeenafiler" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>X-17A-5</submissionType>
+    <filerInfo>
+      <filer>
+        <filerCredentials>
+          <filerCik>0001726309</filerCik>
+          <filerCcc>XXXXXXXX</filerCcc>
+        </filerCredentials>
+      </filer>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <returnCopyFlag>true</returnCopyFlag>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <overrideInternetFlag>true</overrideInternetFlag>
+      </flags>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <submissionInformation>
+      <periodBegin>10-01-2024</periodBegin>
+      <periodEnd>09-30-2025</periodEnd>
+      <typeOfRegistrant>
+        <typeOfBDRegistrant>Broker-dealer</typeOfBDRegistrant>
+      </typeOfRegistrant>
+      <materialWeakness>N</materialWeakness>
+    </submissionInformation>
+    <registrantIdentification>
+      <brokerDealerName>AMERICAN VETERANS GROUP, PBC</brokerDealerName>
+      <businessAddress>
+        <com:street1>324 S. SERVICE ROAD</com:street1>
+        <com:street2>SUITE 107</com:street2>
+        <com:city>MELVILLE</com:city>
+        <com:stateOrCountry>NY</com:stateOrCountry>
+        <com:zipCode>11747</com:zipCode>
+      </businessAddress>
+      <contactPersonName>Jon Nixon</contactPersonName>
+      <contactPersonPhoneNumber>917-703-1704</contactPersonPhoneNumber>
+    </registrantIdentification>
+    <accountantIdentification>
+      <accountantName>Rubio CPA, PC</accountantName>
+      <accountantAddress>
+        <com:street1>3500 Lenox Rd NE </com:street1>
+        <com:street2>Suite 1500</com:street2>
+        <com:city>Atlanta</com:city>
+        <com:stateOrCountry>GA</com:stateOrCountry>
+        <com:zipCode>30326</com:zipCode>
+      </accountantAddress>
+      <accountantType>Certified Public Accountant</accountantType>
+    </accountantIdentification>
+    <oathSignature>
+      <signPersonName>Ben Bile</signPersonName>
+      <entityName>AMERICAN VETERANS GROUP, PBC</entityName>
+      <signDate>09-30-2025</signDate>
+      <signature>Ben Biles</signature>
+      <oathTitle>CEO</oathTitle>
+    </oathSignature>
+  </formData>
+</edgarSubmission>

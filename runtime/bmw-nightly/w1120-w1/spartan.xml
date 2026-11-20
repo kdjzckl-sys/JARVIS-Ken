@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/seventeenafiler" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>X-17A-5</submissionType>
+    <filerInfo>
+      <filer>
+        <filerCredentials>
+          <filerCik>0001423881</filerCik>
+          <filerCcc>XXXXXXXX</filerCcc>
+        </filerCredentials>
+      </filer>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <returnCopyFlag>true</returnCopyFlag>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <submissionInformation>
+      <periodBegin>01-01-2025</periodBegin>
+      <periodEnd>12-31-2025</periodEnd>
+      <typeOfRegistrant>
+        <typeOfBDRegistrant>Broker-dealer</typeOfBDRegistrant>
+      </typeOfRegistrant>
+      <materialWeakness>N</materialWeakness>
+    </submissionInformation>
+    <registrantIdentification>
+      <brokerDealerName>SPARTAN CAPITAL SECURITIES, LLC</brokerDealerName>
+      <businessAddress>
+        <com:street1>45 BROADWAY</com:street1>
+        <com:street2>19TH FLOOR</com:street2>
+        <com:city>NEW YORK</com:city>
+        <com:stateOrCountry>NY</com:stateOrCountry>
+        <com:zipCode>10006</com:zipCode>
+      </businessAddress>
+      <contactPersonName>Maurice Dacosta</contactPersonName>
+      <contactPersonPhoneNumber>9178603240</contactPersonPhoneNumber>
+    </registrantIdentification>
+    <accountantIdentification>
+      <accountantName>Rosenfield and Company PLLC</accountantName>
+      <accountantAddress>
+        <com:street1>One Penn Plaza, 250 W 34th Street</com:street1>
+        <com:street2>Suite 1705</com:street2>
+        <com:city>New York</com:city>
+        <com:stateOrCountry>NY</com:stateOrCountry>
+        <com:zipCode>10006</com:zipCode>
+      </accountantAddress>
+      <accountantType>Certified Public Accountant</accountantType>
+    </accountantIdentification>
+    <oathSignature>
+      <signPersonName>Maurice Dacosta</signPersonName>
+      <entityName>SPARTAN CAPITAL SECURITIES, LLC</entityName>
+      <signDate>12-31-2025</signDate>
+      <signature>Maurice Dacosta</signature>
+      <oathTitle>CFO/FINOP</oathTitle>
+    </oathSignature>
+  </formData>
+</edgarSubmission>

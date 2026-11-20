@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/seventeenafiler" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>X-17A-5</submissionType>
+    <filerInfo>
+      <filer>
+        <filerCredentials>
+          <filerCik>0000728509</filerCik>
+          <filerCcc>XXXXXXXX</filerCcc>
+        </filerCredentials>
+      </filer>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <returnCopyFlag>false</returnCopyFlag>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <submissionInformation>
+      <periodBegin>01-01-2025</periodBegin>
+      <periodEnd>12-31-2025</periodEnd>
+      <typeOfRegistrant>
+        <typeOfBDRegistrant>Broker-dealer</typeOfBDRegistrant>
+      </typeOfRegistrant>
+      <materialWeakness>N</materialWeakness>
+    </submissionInformation>
+    <registrantIdentification>
+      <brokerDealerName>REVERE SECURITIES LLC</brokerDealerName>
+      <businessAddress>
+        <com:street1>560 LEXINGTON AVENUE</com:street1>
+        <com:street2>16TH FLOOR</com:street2>
+        <com:city>NEW YORK</com:city>
+        <com:stateOrCountry>NY</com:stateOrCountry>
+        <com:zipCode>10022</com:zipCode>
+      </businessAddress>
+      <contactPersonName>Scott Fullman</contactPersonName>
+      <contactPersonPhoneNumber>212-688-2661</contactPersonPhoneNumber>
+    </registrantIdentification>
+    <accountantIdentification>
+      <accountantName>RDG Partners, PLLC</accountantName>
+      <accountantAddress>
+        <com:street1>10 Winthrop St</com:street1>
+        <com:city>Rochester</com:city>
+        <com:stateOrCountry>NY</com:stateOrCountry>
+        <com:zipCode>14607</com:zipCode>
+      </accountantAddress>
+      <accountantType>Certified Public Accountant</accountantType>
+    </accountantIdentification>
+    <oathSignature>
+      <signPersonName>Scott Fullman</signPersonName>
+      <entityName>REVERE SECURITIES LLC</entityName>
+      <signDate>03-30-2026</signDate>
+      <signature>Scott H. Fullman.</signature>
+      <oathTitle>President</oathTitle>
+    </oathSignature>
+  </formData>
+</edgarSubmission>
