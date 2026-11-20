@@ -1349,3 +1349,35 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   the staged backlog, or his own read of the Bryce/Jordan thread to say whether Dylan or Isabella
   is really intro #2). Files written: `bryce-dolan.md`, `jordan-cila.md`,
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-20 (goal-run, 3rd invocation today).** No checklist box open
+  (12/12). Gate re-run independently, not carried forward from the two invocations above:
+  `people=927/20 PASS (contacts=755 alumni=172), draftsToday=0/2 FAIL`, unchanged.
+  `connect/queue.json` unchanged (`generated: 2026-11-20T16:09:42`, same 8 moves, already fully
+  audited) — no re-sweep, per les-00071. `find areas/network/contacts -newermt "2026-11-20
+  16:40"` confirmed `bryce-dolan.md` and `jordan-cila.md` remain the only files touched today —
+  no new file-level event since the 2nd invocation, so this invocation did not re-walk that
+  ground. Applied **les-00102** instead (never before exercised anywhere in this file or
+  `state.md` — confirmed by grep, zero prior hits): a 7-day `next_touch:` lookahead sweep,
+  tabulated by date with the crowded day flagged. Swept 2026-11-20 through 2026-11-27 across
+  every `areas/network/contacts/*.md`: 11-20=11, 11-21=0, 11-22=0, **11-23=7 (crowded day)**,
+  11-24=6, 11-25=2, 11-26=0, 11-27=0. Read every firm/role/tier on the crowded day
+  (`imane-seghrouchni` J.P. Morgan analyst, `kaleb-knighten` Morgan Stanley analyst,
+  `lauren-steiner` HSBC vp, `lindsey-bertone` Barclays associate/college, `nelson-pena` Lazard
+  Asset Mgmt analyst, `pete-desantis` Bank of America analyst, `sandeep-sadineni` Lazard Asset
+  Mgmt vp) for a les-00076-class collision. One candidate found — `nelson-pena.md` and
+  `sandeep-sadineni.md` share the same firm on the same date — but opening both files shows it is
+  **not a defect**: `sandeep-sadineni.md`'s own text states its route is explicitly "the
+  **alternate** to the Nelson Peña intro ask already queued for Al..., never stacked on top of
+  it, and both wait for Al to reply," and its `next_touch: 2026-11-23` is marked `# placeholder,
+  gated on albert-savastano.md`. Both route through the same still-unresolved Savastano
+  report-back gate by design, not an independent same-day double-touch. Also checked the 6-contact
+  11-24 day for the same class: no firm/desk pair repeats (Seton Hall faculty, BNY, Quantitative
+  Brokers, JPMorgan Chase Public Finance, Silvercrest, Prudential — all distinct houses). **A
+  genuine verification pass applying a lesson that had never been exercised in this file before,
+  with a documented negative result on its one candidate hit** — not a new checklist box (none
+  open) and not a new draft (`draftsToday` still 0/2, unchanged — no contact sourced or drafted
+  this invocation). Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn
+  action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains
+  Kenneth's action (send from the staged backlog); the crowded 11-23 day is flagged for the next
+  pass that stages a new draft, so nothing new lands on top of it without checking first. Files
+  written: `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
