@@ -505,3 +505,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-18 08:49 | premarket read: NVDA Q3 beat drives NQ futs +0.87%, gold -2.07% risk-on unwind, 10Y 5.11% flat, RTY lagging — APEC Xi-Trump-Putin wildcard | slug: markets-premarket
 - 2026-11-19 15:32 | preclose read: Anthropic IPO (ANT +14.5%) triggers AI-stack liquidation — S&P -1.92%/Nasdaq -2.16%/VIX +14% to 28, AMD -9.1% standout, Dec 9 hike 100% priced, 10Y near 5% | fed-odds-correction | slug: markets-preclose
 - 2026-11-19 18:15 | podcast read: ANT IPO +14.5% triggers AI-stack liquidation — Venice/token-claim read inverted at scale; AMD -9.1% instrument-displacement tell; Dec9 hike 100%/10Y near 5% twin compression | slug: markets-podcast
+- 2026-11-20 15:32 | preclose read: Trump singles out Jensen on China chips — SOX -8.5%/-17.2%wk, ANT IPO fails to rescue, S&P -1.9% toward 10% correction, gold selling with equities, 10Y 4.948% at the 5% threshold | slug: markets-preclose
