@@ -452,3 +452,13 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - 2026-11-20 auctus-call-prep: 8 callback(s) due, 1 Lost lead(s) at their revisit date. DM-first sheet: os/auctus/dial/sheets/2026-11-20.md. Live: /dial -> DM-first.
 
 [2026-11-20 17:22] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.8344)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-20)
+[2026-11-20T17:46:28] [P1] chairman escalation — self: Gym 28d+ unconfirmed — compass burnout signal active, 3+ consecutive days missed  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
+[2026-11-20T17:46:28] [P1] chairman escalation — self: Reading 21d+ unconfirmed — second non-negotiable in extended breach  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
+[2026-11-20T17:46:28] [P1] chairman escalation — auctus: Conroy kill check fired 11-17 — outcome unknown; close as quoted-unspecified unless 4 facts delivered  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
+[2026-11-20T17:46:28] [P1] chairman escalation — jarvis: 4 OSes with simultaneous live errors (0x800710E0 pattern) — box at 92% commit, 3523 MB free  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
+[2026-11-20T17:46:28] [P1] chairman escalation — auctus: BMW kill check tripped — 5 api_max_turns errors since 10-28, run /decision-retro bmw-maxturns-30  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
+[2026-11-20T17:46:28] [P1] chairman escalation — auctus: 185+ cruise emails staged, DMARC PASS confirmed — run auctus_autosend.py to open pipeline  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
+[2026-11-20T17:46:28] [P1] chairman escalation — jarvis: Evercore ISI S&T SA closed 11-15 — confirm if submitted; hunter + extro to check re-open  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
+[2026-11-20 17:47] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md (turns=30, cost=$1.6047)
