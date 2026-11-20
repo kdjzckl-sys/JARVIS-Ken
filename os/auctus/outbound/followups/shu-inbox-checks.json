@@ -1,0 +1,23 @@
+{
+  "_about": "Dated reply checks of the SHU Outlook mailbox, which no script reads. followups.py treats a domain as clear only when its result is exactly 'no reply', the check is after the last send, and it is at most FRESH_DAYS old. Anything else stays CHECK. A reply from an address at another domain (a personal Gmail, say) is NOT covered by a domain search.",
+  "checks": [
+    {
+      "date": "2026-11-20",
+      "by": "JARVIS",
+      "method": "M365 connector, read-only. Sender-domain search of the SHU Inbox (order newest, after 2026-11-12) for each domain, plus one Junk Email folder sweep after 2026-11-12 (empty). Positive controls: a recipient search returned the 2026-11-13 send to steve@librett.com; a sender-domain search for instructure.com returned today's Canvas mail.",
+      "domains": {
+        "rentaloptionsmgmt.com": "no reply",
+        "atlpartners.com": "no reply",
+        "christinagibbonsgroup.com": "no reply",
+        "fortunetitle.com": "no reply",
+        "henryjaustin.org": "no reply",
+        "librett.com": "no reply",
+        "tarvinrealtors.com": "no reply",
+        "teamfrancesco.com": "no reply",
+        "yacapital.com": "no reply",
+        "zonaproperties.com": "no reply",
+        "theagencyre.com": "auto-reply 2026-11-13 from catch-all.general+noreply@: mailbox not monitored or not a valid address; justinassociates@theagencyre.com suppressed 2026-11-20"
+      }
+    }
+  ]
+}

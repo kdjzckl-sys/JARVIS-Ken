@@ -50,6 +50,7 @@ LOG = REPO / "areas" / "auctus" / "lambo" / "log.csv"
 DEALS = REPO / "areas" / "auctus" / "lambo" / "deals.json"
 SUPPRESSION = REPO / "areas" / "auctus" / "cruise" / "suppression.txt"
 TRIAGE = REPO / "areas" / "auctus" / "lambo" / "inbox-triage" / "triage.jsonl"
+SHU_CHECKS = HERE / "shu-inbox-checks.json"   # dated, per-domain SHU Inbox + Junk searches (no reader exists)
 
 MAX_TOUCHES = 3
 GAPS = (3, 5)                 # business days: touch 1 -> 2, touch 2 -> 3
@@ -205,6 +206,8 @@ def collect(today: str) -> dict:
                 if a:
                     buckets.setdefault(a, f"{STOP_BUCKETS[b]} ({r.get('date', '')}, inbox triage)")
 
+    shu_clean = shu_checks(SHU_CHECKS)
+
     out = []
     for to, s in seqs.items():
         s["touches"].sort(key=lambda t: t["date"])
@@ -243,7 +246,8 @@ def collect(today: str) -> dict:
             if due > today:
                 row.update(status="WAITING", why=f"touch {n + 1} due {due}")
             else:
-                fresh, how = reply_coverage(last["via"], last["date"], last_read, today)
+                fresh, how = reply_coverage(last["via"], last["date"], last_read, today,
+                                            shu_clean.get(to.rpartition("@")[2], ""))
                 row.update(status="DUE" if fresh else "CHECK", why=how)
             row["hint"] = hint(row)
         out.append(row)
@@ -253,7 +257,22 @@ def collect(today: str) -> dict:
             "workspace_inbox_last_read": last_read, "untracked_sends": untracked, "rows": out}
 
 
-def reply_coverage(via: str, last_sent: str, last_read: str, today: str) -> tuple[bool, str]:
+def shu_checks(path: Path = SHU_CHECKS) -> dict[str, str]:
+    """domain -> latest date its SHU Inbox + Junk search came back with no reply. Any other result is not clean."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return {}
+    clean: dict[str, str] = {}
+    for c in data.get("checks") or []:
+        d = str(c.get("date") or "")[:10]
+        for dom, res in (c.get("domains") or {}).items():
+            if d and str(res).strip().lower() == "no reply" and d > clean.get(dom.lower(), ""):
+                clean[dom.lower()] = d
+    return clean
+
+
+def reply_coverage(via: str, last_sent: str, last_read: str, today: str, shu_seen: str = "") -> tuple[bool, str]:
     if via.startswith("Workspace"):
         if not last_read:
             return False, "the Auctus inbox has never been read: run auctus_mail_triage.py, then send"
@@ -262,6 +281,8 @@ def reply_coverage(via: str, last_sent: str, last_read: str, today: str) -> tupl
             return True, f"no reply on record (Auctus inbox read {last_read})"
         return False, f"Auctus inbox last read {last_read}: run auctus_mail_triage.py (or search Gmail) before sending"
     if via == "SHU Outlook":
+        if shu_seen and shu_seen > last_sent and (dt.date.fromisoformat(today) - dt.date.fromisoformat(shu_seen)).days <= FRESH_DAYS:
+            return True, f"no reply on record (SHU Inbox + Junk searched {shu_seen}, shu-inbox-checks.json)"
         return False, "sent from SHU Outlook, which nothing reads: search that inbox for their domain before sending"
     return False, f"sent from {via}: check that mailbox for a reply before sending"
 

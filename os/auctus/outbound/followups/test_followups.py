@@ -59,7 +59,7 @@ def world(tmp_path, monkeypatch):
                                                        "address": "noreply@google.com"}) + "\n", encoding="utf-8")
     (tmp_path / "gate.config.json").write_text(json.dumps({"followup_min_business_days": 3}), encoding="utf-8")
     for name, f in [("DEALS", "deals.json"), ("AUDIT", "audit.jsonl"), ("LOG", "log.csv"), ("SUPPRESSION", "suppression.txt"),
-                    ("TRIAGE", "triage.jsonl"), ("CONFIG", "gate.config.json")]:
+                    ("TRIAGE", "triage.jsonl"), ("CONFIG", "gate.config.json"), ("SHU_CHECKS", "shu-inbox-checks.json")]:
         monkeypatch.setattr(F, name, tmp_path / f)
     return tmp_path
 
@@ -97,6 +97,21 @@ def test_board_and_untracked(world, tmp_path):
     assert st["untracked_sends"] == 1
     md = (out / "board.md").read_text(encoding="utf-8")
     assert "## CHECK" in md and "## STOPPED" in md and "jo@cove.com" in md
+
+
+def test_shu_checks(tmp_path):
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps({"checks": [
+        {"date": "2026-11-19", "domains": {"a.com": "no reply", "b.com": "auto-reply: not monitored"}},
+        {"date": "2026-11-20", "domains": {"A.com": "no reply"}}]}), encoding="utf-8")
+    clean = F.shu_checks(p)
+    assert clean == {"a.com": "2026-11-20"}                          # latest clean date; anything else is not clean
+    assert F.shu_checks(tmp_path / "missing.json") == {}
+    ok, _ = F.reply_coverage("SHU Outlook", "2026-11-13", "", "2026-11-20", "2026-11-20")
+    assert ok
+    assert not F.reply_coverage("SHU Outlook", "2026-11-13", "", "2026-11-23", "2026-11-20")[0]   # stale check
+    assert not F.reply_coverage("SHU Outlook", "2026-11-20", "", "2026-11-20", "2026-11-20")[0]   # not after the send
+    assert not F.reply_coverage("SHU Outlook", "2026-11-13", "", "2026-11-20")[0]                 # never checked
 
 
 def test_helpers():
