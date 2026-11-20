@@ -446,3 +446,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-20 12:50] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-20-1248.md (turns=30, cost=$2.1616)
 [2026-11-20 15:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-20-markets-preclose.md (turns=16, cost=$1.4126)
 [2026-11-20 16:05] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-20-esai-social-identity-intelligence.md (turns=29, cost=$2.1191)
+[2026-11-20 16:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-20-markets-close.md (turns=13, cost=$0.9897)
