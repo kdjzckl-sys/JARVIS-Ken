@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-11-14-esai-identity-intelligence.md|27158|20261114180703 -->
+<!-- reflect-artifact: 2026-11-18-dimensional-deep-map.md|18896|20261119033750 -->
 ## Lessons (newest first)
 - [les-00025] helpful=0 harmful=0 seen=2026-11-15 [2026-11-15] When a negative result rests on a search that was blocked or guessed (an API returning 405, three guessed owner slugs), put the block in the claim line itself, mark it "unverified", and name the manual check to run. In this artifact, "No ESAI trademark filing" is framed as a negative result and is not asserted as fact. VERIFY (2) says the USPTO search API returned 405, the check rests on web search plus three guessed owner pages (404), and a hand check on tsdr.uspto.gov is needed. Without this, a failed search reads as "no filing exists" in the brief.
 - [les-00024] helpful=0 harmful=0 seen=2026-11-12 [2026-11-12] Where a company's identity is split between a live site and a store listing or release, name which surface is the current positioning and flag the earlier one as superseded, instead of merging them. In this artifact Pelgo's Feb 2026 release says "job seekers" while its live site sells enterprise outplacement. The brief ranks the site as current, scores Pelgo out of the consumer lane, and puts "buyer changed" in the VERIFY line as unverified. Likewise, Purpose's web checkout still shows $19.99/mo while the App Store shows $39.99/mo. The brief reports the two prices separately and marks the tier-to-price mapping as inferred.
