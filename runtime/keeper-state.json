@@ -10,7 +10,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-63",
    "state": "alive",
-   "lastSeen": "2026-11-20T12:39:37"
+   "lastSeen": "2026-11-20T12:49:36"
   },
   "a3c17450-e8a0-4bf0-8d5d-a99379dab1fa": {
    "pid": 35216,
@@ -26,7 +26,7 @@
    "diedAround": "2026-11-19T16:09:53",
    "cause": "reboot",
    "revivedAt": "2026-11-20T12:17:37",
-   "ramWait": 7
+   "ramWait": 3
   },
   "9b756c7e-b32d-4ecb-98c3-2cb4624ad15d": {
    "pid": 18272,
@@ -38,7 +38,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-39",
    "state": "alive",
-   "lastSeen": "2026-11-20T12:39:37"
+   "lastSeen": "2026-11-20T12:49:36"
   }
  },
  "history": {
@@ -100,5 +100,5 @@
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7",
   "ANVIL-NEW"
  ],
- "lastTick": "2026-11-20T12:39:37"
+ "lastTick": "2026-11-20T12:49:36"
 }
