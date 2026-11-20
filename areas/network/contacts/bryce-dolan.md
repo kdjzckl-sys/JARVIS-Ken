@@ -32,7 +32,7 @@ referred_by: jordan-cila
 
 - FICC Sales at Citadel Securities, 425 Park Ave, NY. Title and seniority are not stated.
 - Jordan Cila is his manager. Bryce is the first of the two colleague intros Jordan offered on the 11-12 call (see jordan-cila.md).
-- The 11-20 email cc'd Maggie Ajello (Jordan's scheduler, see jordan-cila.md), Dylan Ankersen and Isabella McClary, all at Citadel Securities. Dylan's and Isabella's roles are unknown. Dylan may be the second intro, but that is unconfirmed.
+- The 11-20 email cc'd Maggie Ajello (Jordan's scheduler, see jordan-cila.md), Dylan Ankersen and Isabella McClary, all at Citadel Securities. Dylan's and Isabella's roles are unknown. Dylan may be the second intro, but that is unconfirmed — WebSearched both names (plain + "Citadel Securities" + `site:linkedin.com`) on 2026-11-20 and found zero public hits for either; a cc on an internal email confirms they work there but not their seat, so neither clears the five-field gate and neither enters `contacts/`. Resolving which of the two (if either) is "intro #2" needs Kenneth's own read of the thread or the call itself, not more public search.
 
 ## Touchpoints
 

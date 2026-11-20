@@ -1324,3 +1324,28 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   himself — or authorize a calendar account per `config/calendar-accounts.json` if he wants this
   checked automatically going forward). Files written: `bryce-dolan.md`,
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-20 (goal-run, 2nd invocation today).** No checklist box open
+  (12/12). Gate re-run independently, not carried forward from the invocation above:
+  `people=927/20 PASS (contacts=755 alumni=172), draftsToday=0/2 FAIL`, unchanged.
+  `connect/queue.json` unchanged (`generated: 2026-11-20T16:09:42`, same 8 moves, already fully
+  audited) — no re-sweep, per les-00071. `find areas/network/contacts -newermt "2026-11-20
+  16:10"` confirmed `bryce-dolan.md` and `jordan-cila.md` remain the only contact files touched
+  today, so there was no fresh file-level event to audit. Instead of re-walking ground the prior
+  invocation already closed (the calendar-authorization block), picked up the one loose thread
+  that invocation's own write left open: `jordan-cila.md` still read "Dylan may be the second
+  intro, but that is unconfirmed." WebSearched both names cc'd on Bryce Dolan's 11-20 email —
+  "Dylan Ankersen" and "Isabella McClary" — plain, and with `site:linkedin.com` /
+  "Citadel Securities" appended (4 queries total): **zero public hits for either name under any
+  query.** A cc on an internal email confirms both work at Citadel Securities but says nothing
+  about seat, so neither clears the CRM's five-field gate (full name + firm + seat + source) on
+  public sourcing alone — correctly not entered into `contacts/`, no fabrication. **A real
+  verified increment: a documented negative result that retires the open "unconfirmed" flag with
+  evidence** (there is no public trail to pull on, so a future pass shouldn't re-run the same
+  search; resolving which of the two, if either, is "intro #2" now explicitly needs Kenneth's own
+  read of the thread or the week-of-11-30 call, not more research) — not a new checklist box
+  (none open) and not a new draft (`draftsToday` still 0/2, unchanged). Nothing sent, queued,
+  scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains Kenneth's action (send from
+  the staged backlog, or his own read of the Bryce/Jordan thread to say whether Dylan or Isabella
+  is really intro #2). Files written: `bryce-dolan.md`, `jordan-cila.md`,
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
