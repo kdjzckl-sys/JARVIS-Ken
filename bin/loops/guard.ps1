@@ -9,6 +9,10 @@
   guards the loop's claude runs — not your interactive Claude Code session, and not the target
   repo's own config.
 
+  Since 2026-11-19 (ultron RG4-P1-1) bin/agents/spawn.py and the bus claude engine
+  (jarvis-voice/jarvis_voice/subagent_client.py dispatch_claude) pass the same hook inline via
+  `--settings`, so every headless seat they launch runs under this guard too.
+
   Protected paths default to the loop-unsafe set; override with the JARVIS_GUARD_PROTECTED env var
   (semicolon-separated) if a given target needs a different list.
 #>
@@ -85,6 +89,20 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   if ($cmd -match 'st[-_ ]?auto[-_ ]?send' -and -not $roOk) { Deny "loops may only run read-only st-autosend subcommands (check/hooks/status/digest) of the lane's own run.py." }
   if ($cmd -match 'ST_AUTO|autosend-pin')                                 { Deny "loops may not arm ST_AUTOSEND_ALLOW or write an audit pin." }
   if ($cmd -match 'confirmed-claims|guard\.ps1')                          { Deny "loops may not touch the claim allowlist or the loop guard from the shell." }
+  # Regate 4 RG4-P1-1 (ultron 2026-11-18): bin/agents/spawn.py and the bus claude engine
+  # (jarvis_voice/subagent_client.py) now wire THIS guard into every seat they launch. A guarded
+  # seat must not unwire the next one. The engine is never named from a seat's shell; spawn.py
+  # only as a plain run (`python bin/agents/spawn.py <agent> <task> [--from X] [--timeout N]
+  # [--dry-run]`, the documented fan-out), never with a redirect, chain, or any other verb.
+  $spawnRun = '^\s*(py|python3?)(\s+-[\w]+)*\s+(?<p>\S+)(\s+[\w:./\\-]+)*\s*$'
+  $spawnOk = $false
+  if ($cmd -match $spawnRun) {
+    $spp = ($Matches['p'].Trim('"', "'") -replace '\\', '/').ToLowerInvariant()
+    $spawnOk = ($spp -eq ($repoRoot + '/bin/agents/spawn.py').ToLowerInvariant()) -or
+               ($atRoot -and $spp -match '^(\./)?bin/agents/spawn\.py$')
+  }
+  if ($cmd -match '(?i)subagent_client')                                  { Deny "loops may not touch the bus claude engine (subagent_client) from the shell." }
+  if ($cmd -match '(?i)spawn\.py' -and -not $spawnOk)                     { Deny "loops may only RUN bin/agents/spawn.py (python bin/agents/spawn.py <agent> <task> [flags]) from the shell." }
   # Re-gate 3 RG3-P1-1 (stopgap; the real fix is a separate low-privilege Windows user for loops).
   # The shell removes quote splits and concatenation before running: `env S""T_AUTOSEND_ALLOW=1`,
   # `export S''T_...`, `$env:('S'+'T_...')`, `st-auto""send/run.py`. Match the fenced names again
@@ -93,6 +111,8 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   if ($sq -match '(?i)st-?_?auto-?_?send' -and -not $roOk) { Deny "loops may only run read-only st-autosend subcommands (a split/concatenated lane name was found)." }
   if ($sq -match '(?i)ST_AUTO|autosend-pin')                { Deny "loops may not arm ST_AUTOSEND_ALLOW or write an audit pin (split/concatenated)." }
   if ($sq -match '(?i)confirmed-claims|guard\.ps1')         { Deny "loops may not touch the claim allowlist or the loop guard (split/concatenated)." }
+  if ($sq -match '(?i)subagent_?client')                    { Deny "loops may not touch the bus claude engine (split/concatenated)." }
+  if ($sq -match '(?i)spawn\.py' -and -not $spawnOk)        { Deny "loops may only run bin/agents/spawn.py plainly (split/concatenated)." }
   if ($sq -match '(?i)send_cdp|send_gmail')                 { Deny "loops may not run or import an email transport (split/concatenated)." }
   if ($sq -match '(?i)AUCTUS_ALLOW_SEND')                   { Deny "loops may not arm AUCTUS_ALLOW_SEND (split/concatenated)." }
   if ($sq -match '(?i)autosend_?daily|auctus_?mail_?triage|install-?autosend|autosend-?queue') { Deny "loops may not run or touch the Auctus scheduled-send lane (split/concatenated)." }
@@ -113,7 +133,7 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   #     `>> .../2026-10-26-st-auto*.md`). Loops read files with the Read tool, not shell globs.
   foreach ($tok in ($cmd -split '[\s"''=<>|;&()]+')) {
     $t = ($tok -replace '\\', '/').ToLowerInvariant()
-    if ($t -match '(^|/)(bin/loops|os/forge|os/career/outreach)(/|$)' -and $t -match '[*?\[]') {
+    if ($t -match '(^|/)(bin/loops|bin/agents|os/forge|os/career/outreach|jarvis-voice/jarvis_voice)(/|$)' -and $t -match '[*?\[]') {
       Deny "loops may not use a glob on a fenced directory ('$tok')."
     }
   }
@@ -137,7 +157,8 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
         $s2 = ($s.Trim('"', "'") -replace '\\', '/').ToLowerInvariant()
         if ($s2 -match '^(\./)?\.?/?$|^:' -or $s2 -match '[*?\[]' -or
             $s2 -match '^(\./)?(bin(/loops)?|os(/forge|/career(/outreach)?)?)(/|$)' -or
-            $s2 -match '(^|/)(bin/loops|os/forge|os/career/outreach)(/|$)') {
+            $s2 -match '(^|/)(bin/loops|os/forge|os/career/outreach)(/|$)' -or
+            $s2 -match '^(\./)?jarvis-voice(/jarvis_voice(/subagent_client\.py)?)?/?$') {
           Deny "loops may not restore or rewrite fenced paths with git ('$s')."
         }
       }
@@ -170,6 +191,11 @@ if ($tool -in @('Write', 'Edit', 'MultiEdit', 'NotebookEdit')) {
     }
     if ($f -match 'bin/loops/guard\.ps1$|bin/loops/agent-loop\.ps1$|os/career/outreach/confirmed-claims\.json$') {
       Deny "write to '$p2' is not permitted in the loop."
+    }
+    # RG4-P1-1: the two launchers that wire this guard into spawned seats, and spawn.py's
+    # in-process import (fleet.py runs inside spawn before the command is built).
+    if ($f -match 'bin/agents/spawn\.py$|bin/agents/fleet\.py$|jarvis-voice/jarvis_voice/subagent_client\.py$') {
+      Deny "write to the seat launcher '$p2' is not permitted in the loop (it wires guard.ps1 into spawned seats)."
     }
   }
   $blob = (@($in.tool_input.content, $in.tool_input.new_string, $in.tool_input.new_source) +

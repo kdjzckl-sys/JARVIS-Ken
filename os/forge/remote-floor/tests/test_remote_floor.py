@@ -11,6 +11,7 @@ Run with the jarvis-voice venv, from a subshell (never a persistent cd):
 from __future__ import annotations
 
 import importlib
+import json
 import os
 import shutil
 import subprocess
@@ -397,6 +398,44 @@ class SubagentFloor(unittest.TestCase):
         self.assertNotIn("--tools", cmd)
         self.assertNotIn("--strict-mcp-config", cmd)
 
+    # ---- ultron RG4-P1-1 (2026-11-18): every claude-engine seat runs under bin/loops/guard.ps1
+    def _settings(self, cmd):
+        self.assertIn("--settings", cmd)
+        return json.loads(cmd[cmd.index("--settings") + 1])
+
+    def test_local_and_floored_argv_carry_the_loop_guard(self):
+        for kw in ({}, {"allowed_tools": "Read Grep Glob WebSearch", "extra_disallowed": orch_mod._REMOTE_DENY,
+                        "builtin_tools": orch_mod._REMOTE_BUILTIN_TOOLS}):
+            self.captured.clear()
+            with self.assertRaises(self.Stop):
+                self._client().dispatch_claude("mercedes", "t", **kw)
+            s = self._settings(self.captured["cmd"])
+            (pre,) = s["hooks"]["PreToolUse"]
+            self.assertEqual(pre["matcher"], "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell")
+            self.assertTrue(pre["hooks"][0]["command"].endswith("/bin/loops/guard.ps1"), pre)
+            self.assertTrue(pre["hooks"][0]["command"].startswith("powershell -NoProfile -ExecutionPolicy Bypass -File "))
+            self.assertIn("mcp__claude_ai_Higgsfield", s["permissions"]["deny"])
+
+    def test_engine_and_spawn_build_the_same_guard(self):
+        sys.path.insert(0, str(REPO / "bin" / "agents"))
+        try:
+            import spawn  # noqa: PLC0415
+        finally:
+            sys.path.remove(str(REPO / "bin" / "agents"))
+        self.assertEqual(sac_mod.guard_settings_json(REPO),
+                         spawn.guard_settings_json(sac_mod.fleet_denied_tools(REPO)))
+
+    def test_missing_guard_refuses_before_any_process(self):
+        tmp = Path(tempfile.mkdtemp(prefix="rf-noguard-"))
+        try:
+            c = self._client()
+            c.repo_root = tmp
+            with self.assertRaises(RuntimeError):
+                c.dispatch_claude("mercedes", "t")
+            self.assertNotIn("cmd", self.captured)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_deny_without_builtins_refused(self):
         with self.assertRaises(RuntimeError):
             self._client().dispatch_claude("mercedes", "t", extra_disallowed=["Bash"])
@@ -431,6 +470,8 @@ class SubagentFloor(unittest.TestCase):
 
     def test_floored_dispatch_end_to_end_marks_brief_untrusted(self):
         tmp = Path(tempfile.mkdtemp(prefix="rf-e2e-"))
+        (tmp / "bin" / "loops").mkdir(parents=True)          # RG4-P1-1: no guard, no dispatch
+        (tmp / "bin" / "loops" / "guard.ps1").write_text("exit 0\n", encoding="utf-8")
 
         class FakeProc:
             pid = 0
