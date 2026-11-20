@@ -1,6 +1,6 @@
-# Auctus email follow-ups (2026-11-18)
+# Auctus email follow-ups (2026-11-20)
 
-Built 2026-11-18T08:53:19 by os/auctus/outbound/followups/followups.py. Class C, read-only on every source. Nothing here sends. Follow-ups go out by hand as a reply in the original thread (the auto-send runner refuses any address it ever emailed).
+Built 2026-11-20T16:16:16 by os/auctus/outbound/followups/followups.py. Class C, read-only on every source. Nothing here sends. Follow-ups go out by hand as a reply in the original thread (the auto-send runner refuses any address it ever emailed).
 
 **18 address(es) emailed.** DUE 0 · CHECK 13 · WAITING 0 · HOLD 0 · DONE 0 · STOPPED 5. Cadence: touch 2 at +3 business days, touch 3 at +5, max 3, never inside the 3-business-day callback window. Auctus inbox last read: 2026-10-27.
 
