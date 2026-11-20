@@ -1,6 +1,6 @@
 {
- "date": "2026-11-18",
- "generated": "2026-11-18T23:00:34",
+ "date": "2026-11-20",
+ "generated": "2026-11-20T16:09:42",
  "moves": [
   {
    "id": "andrew-youngberg",
@@ -42,37 +42,40 @@
    "open_draft": false
   },
   {
-   "id": "christine-milano",
-   "name": "Christine Milano",
-   "firm": "Seton Hall University — The Career Center",
-   "role": "Assistant Director, The Career Center, Seton Hall University — assigned cohorts include Mathematical Finance",
-   "tier": "career_services",
-   "lane": "faculty",
+   "id": "thomas-dillmann",
+   "name": "Thomas Dillmann",
+   "firm": "Lazard Asset Management",
+   "role": "Portfolio Analyst - Investment Solutions, Lazard Asset Management",
+   "tier": "analyst",
+   "lane": "s-and-t",
    "rung": "intro",
    "move": "ask_for_intro",
    "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
    "owner": "extro",
-   "evidence": "knows: david-rosenthal, mark-couch, mark-schild",
+   "evidence": "knows: albert-savastano",
    "hooks": [],
    "gives": [
+    "hsf_pitch",
     "tempo"
    ],
    "in_crm": true,
-   "open_draft": true
+   "open_draft": false
   },
   {
-   "id": "tessa-benson-greenwald",
-   "name": "Tessa Benson-Greenwald",
+   "id": "fanli-jia",
+   "name": "Fanli Jia",
    "firm": "Seton Hall University, Department of Psychology",
-   "role": "Visiting Assistant Professor, Psychology, Seton Hall University",
+   "role": "Associate Professor; Director of Undergraduate Programs in Psychology, Seton Hall University",
    "tier": "",
    "lane": "faculty",
    "rung": "institution",
    "move": "office_hours",
    "do": "Walk in. Office hours or after class, one question about their path. No cold email.",
    "owner": "extro",
-   "evidence": "Visiting Assistant Professor, Psychology, Seton Hall University Seton Hall University, Department of P",
-   "hooks": [],
+   "evidence": "Director of Undergraduate Programs in Psychology, Seton Hall University Seton Hall University, Department of P",
+   "hooks": [
+    "Professor; Director of Undergraduate Programs in Psychology (verbatim, shu.edu/psychology/faculty.html and his profi"
+   ],
    "gives": [],
    "in_crm": true,
    "open_draft": true
@@ -161,7 +164,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-09-28",
-   "days_overdue": 37
+   "days_overdue": 39
   },
   {
    "id": "clara-may-bradbury",
@@ -173,7 +176,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 20
+   "days_overdue": 22
   },
   {
    "id": "brandon-vazquez",
@@ -185,7 +188,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 20
+   "days_overdue": 22
   },
   {
    "id": "ashley-teti",
@@ -197,7 +200,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 20
+   "days_overdue": 22
   },
   {
    "id": "david-fritz",
@@ -209,7 +212,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 20
+   "days_overdue": 22
   },
   {
    "id": "volodymyr-kmetyk",
@@ -221,7 +224,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 20
+   "days_overdue": 22
   },
   {
    "id": "lila-barker",
@@ -233,7 +236,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 20
+   "days_overdue": 22
   },
   {
    "id": "phil-mackintosh",
@@ -245,7 +248,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 20
+   "days_overdue": 22
   },
   {
    "id": "toby-shea",
@@ -257,7 +260,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 20
+   "days_overdue": 22
   },
   {
    "id": "alejandro-cuadrado",
@@ -269,7 +272,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-19",
-   "days_overdue": 22
+   "days_overdue": 24
   },
   {
    "id": "matthew-raskin",
@@ -281,7 +284,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 14
+   "days_overdue": 16
   },
   {
    "id": "michael-gormally",
@@ -293,7 +296,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 14
+   "days_overdue": 16
   },
   {
    "id": "michael-perilli",
@@ -305,7 +308,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 14
+   "days_overdue": 16
   },
   {
    "id": "mitchell-barnes",
@@ -317,7 +320,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 14
+   "days_overdue": 16
   },
   {
    "id": "laurie-mcmullen",
@@ -329,7 +332,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 14
+   "days_overdue": 16
   },
   {
    "id": "deen-hussain",
@@ -341,7 +344,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-04",
-   "days_overdue": 10
+   "days_overdue": 12
   },
   {
    "id": "jenny-xia",
@@ -353,7 +356,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-04",
-   "days_overdue": 10
+   "days_overdue": 12
   },
   {
    "id": "ken-freeman",
@@ -365,7 +368,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 11
+   "days_overdue": 13
   },
   {
    "id": "petter-kolm",
@@ -377,7 +380,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 11
+   "days_overdue": 13
   },
   {
    "id": "yelena-shulyatyeva",
@@ -389,7 +392,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 11
+   "days_overdue": 13
   },
   {
    "id": "loop-capital-recruiting",
@@ -401,7 +404,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 11
+   "days_overdue": 13
   },
   {
    "id": "siebert-williams-shank-recruiting",
@@ -413,7 +416,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 11
+   "days_overdue": 13
   },
   {
    "id": "stifel-institutional-recruiting",
@@ -425,8 +428,8 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 11
+   "days_overdue": 13
   }
  ],
- "note": "extro drafts every `owner: extro` move into drafts/2026-11-18.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
+ "note": "extro drafts every `owner: extro` move into drafts/2026-11-20.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
 }

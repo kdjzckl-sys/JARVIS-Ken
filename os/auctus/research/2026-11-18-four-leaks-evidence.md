@@ -145,3 +145,7 @@ FRAMING RULES FOR ASTON. Say 'qualify', never 'convert', for the 21x. Cochrane's
 ## stats
 
 - {"angles": 5, "sourcesFetched": 23, "claimsExtracted": 108, "claimsVerified": 25, "confirmed": 21, "killed": 4, "unverified": 0, "afterSynthesis": 10, "urlDupes": 0, "budgetDropped": 7, "agentCalls": 105}
+
+## Resolved 2026-11-20 (JARVIS, at the source PDF)
+
+The BBB "two Property Management rows" inconsistency was a text-extraction artifact. Parsed by word position, the file has one Property Management row: 60732-000, 16,565 complaints, rank 11, 80.05% settled (13,286 + 3,190 + 89 = 16,565). 50040-000 is Used Car Dealers; 19,498 at rank 7 is Mobile Phone Service. Sub-categories 60732-100 Industrial (107) and 60732-110 Commercial (77) Property Management are separate rows.
