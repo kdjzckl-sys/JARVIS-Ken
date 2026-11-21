@@ -1,0 +1,39 @@
+{
+ "slug": "construction",
+ "seat": "B",
+ "persona": "GM over the call center, dispatch and the install schedule at a 4-branch NJ HVAC/plumbing/electrical contractor running ServiceTitan.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Arrival windows, the 'were they told before it happened' count and the cooling-off note on kitchen-table replacement sales are exactly my world, and nothing in here is hype. But it reads like it was written for a remodeler or a roofer, not a ServiceTitan call center, it skips booking rate, abandoned calls and unsold estimates, and the author says they have not done this for contractors, so I would take the scorecard and run it myself before I give anyone 20 minutes.",
+ "wrong_for_my_industry": [
+  "Leak 1: 'Often it pings one estimator who is in an attic or on another site' -> In an HVAC/plumbing/electrical shop the call hits a CSR first. The leak is abandoned calls, hold time, the after-hours answering service handoff and CSR booking rate on bookable calls, not an estimator's cell. Replacement leads go to a comfort advisor after a tech flags the system.",
+  "How to use this: 'Your change order log (Buildertrend or Procore on larger jobs)' and 'JobNimbus' -> Those are GC, remodeler and roofer tools. We run service and installs in ServiceTitan; a change on an install is an added estimate on the job or project there, so tell me which ServiceTitan report to pull.",
+  "Leak 3: 'the crew opens a wall and finds rot, or the homeowner asks for one more outlet' -> Remodeler example. Our mid-job price change is the install crew finding the flue needs a liner, the gas line needs upsizing or the panel cannot carry the heat pump. On service, the tech already presents a flat-rate estimate signed on the tablet before work, so the 'handshake Tuesday, invoice Friday' story mostly applies to installs and T&M commercial work.",
+  "Worksheet: 'Average job value or gross margin per job (J)' -> Revenue and margin are not interchangeable, and one average blends a $400 service call with a $14,000 changeout. Split by service, maintenance and replacement/install or the Leak 1 number is meaningless for a shop like mine.",
+  "Invented example: 'Leak 3: 60 jobs a year per branch' -> The Leak 1 inputs in the same box imply 100 x 0.50 x 0.40 = 20 signed jobs a month, or 240 a year per branch. And $4,000 written off on a $9,000 average job is 44%; nobody running a branch would believe that, even as an illustration.",
+  "Leak 2: 'A two-tap running late message the tech can send from the truck' -> NJ is hands-free; a tech thumbing a phone while driving is a fleet liability. Dispatch should send it off the board, or the tech sends it parked. Also ServiceTitan already sends reminders and technician-on-the-way texts natively, so for me this is a settings check, not a build."
+ ],
+ "missing": [
+  "Call center metrics: abandoned call rate, average hold time, CSR booking rate on bookable calls, and the after-hours answering service handoff to the on-call tech.",
+  "Unsold estimate follow-up: open replacement proposals by comfort advisor, aged in days, with a follow-up cadence. That is the biggest dollar leak in an HVAC replacement business and it is not here.",
+  "Maintenance agreements and memberships: tune-up scheduling and renewal rate as a leak.",
+  "Permits and inspections: town permit lead time and inspection scheduling as a cause of install slips and of final payment sitting open.",
+  "Dispatch capacity: overbooking during a cold snap or heat wave, no-heat emergencies jumping scheduled windows, and techs not updating dispatched/working/done in real time.",
+  "Seasonality: when to run the 30-day plan. Not in the middle of January heating season.",
+  "Recalls and first-time fix rate as a leak between the visit and the invoice.",
+  "Whether the NJ $500 written-contract rule hits licensed master plumbers, electrical contractors and HVACR contractors the same way, since we are exempt from HIC registration.",
+  "One real example from an HVAC, plumbing or electrical shop, and a fee range for the diagnostic.",
+  "What the diagnostic finds that my own ServiceTitan reports, my ops lead or my trade group coaching do not."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 1: Most quote requests are lost before an estimator ever calls", "fix": "Add a service-shop version built around the call center: abandoned call rate, hold time, CSR booking rate on bookable calls and the after-hours answering service handoff. Put those in 'The number to pull' and add two scorecard questions for them.", "why": "In my shop the leak lives with the CSRs and the answering service. As written I would assume this was meant for a roofer and skim it."},
+  {"rank": 2, "where": "Leak 3: The price that changes mid-job is where the money and the legal exposure sit", "fix": "Swap the rot-behind-the-wall example for install-side ones (flue liner, gas line upsize, panel upgrade for a heat pump) and add an unsold-estimate follow-up step: open replacement proposals by comfort advisor, aged, with a follow-up owner.", "why": "Unsold replacement estimates are where the real money sits for an HVAC shop, and the remodel example tells me the author does not know my trades."},
+  {"rank": 3, "where": "What the leaks cost you: fill this in with your own numbers", "fix": "Split J by job type (service, maintenance, replacement/install), pick revenue or margin instead of 'or', and make the invented example's job counts agree (240 signed jobs a year from the Leak 1 inputs vs 60 in Leak 3) with a believable write-off.", "why": "I check the math first. One inconsistency in the worked example and I stop trusting the rest of the worksheet."},
+  {"rank": 4, "where": "Leak 2: The crew that misses the window costs you the review and the repeat job", "fix": "Name the ServiceTitan pieces that already do this (appointment reminders, technician-on-the-way notifications, the arrival-window report) and frame the fix as 'check they are on and actually used'. Add permits, inspections and weather-surge overbooking as slip causes, and have dispatch send the running-late text, not the tech while driving.", "why": "I already pay for half of this. Telling me to build it, or that AI should send reminders, reads like the author has not seen my dispatch board."},
+  {"rank": 5, "where": "What a diagnostic looks like for a contractor", "fix": "Give a fee range by number of branches, say plainly what the diagnostic finds that my ServiceTitan reports and my ops lead cannot, and replace 'I have not run this for enough contractors' with what has been done so far, however small.", "why": "The free call costs me 20 minutes in the middle of heating season. With no range and no trade example I assume it is a sales call and do not book it."}
+ ],
+ "best_part": "Leak 2's number to pull: count the late starts, then count how many of those customers were told before it happened, 'That second count is the leak.' That is the exact metric I should be holding my dispatchers to, and I can pull it this week.",
+ "cut": "The Consumer Federation of America '#3' callout and its paragraph in Leak 3. An ordinal rank from 23 to 25 agencies that lumps contractors into 'Professional Services' adds nothing I can use; shrink the BMJ clinic no-show paragraph to one line while you are at it.",
+ "stopped_reading_at": "Before you automate anything"
+}

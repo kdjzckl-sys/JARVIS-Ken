@@ -1,0 +1,40 @@
+{
+ "slug": "construction",
+ "seat": "C",
+ "persona": "Controller of a $70M commercial and residential contractor who judges everything by margin and cash.",
+ "scores": {"relevance": 5, "accuracy": 5, "usefulness": 6, "credibility": 6, "clarity": 7, "length": 6, "design_structure": 7, "pull_to_call": 3},
+ "overall": 5,
+ "book_call": "no",
+ "why": "Leak 3 is the only section that touches my P&L, and even that one is written around a homeowner arguing over a final bill, not the unapproved change orders sitting as underbillings on my WIP. The rest is speed-to-lead and Google reviews for a residential service shop. There is no price, and the author says he has not done this for enough contractors to know what improves, so I would hand the change-order page to my PMs and skip the call.",
+ "wrong_for_my_industry": [
+  "Leak 3, fix 1: 'No change order, no changed work. The crew does not start extra work until the approval is on file.' -> On commercial work under AIA A201-style prime contracts and most subcontracts, the owner or GC can issue a construction change directive and we are obligated to proceed while price is settled. Refusing can put us in default. The rule that works is no work without a signed written directive (CO, CCD or signed daily T&M ticket), costed to its own cost code from day one.",
+  "Leak 3, number to pull: 'Count the jobs where the final invoice is higher than the last approved change order' -> Wrong comparison. It should be original contract plus all approved change orders. On commercial jobs the leak runs the other way: a pay app cannot exceed the schedule of values, so unapproved work does not show up as a surprise invoice, it shows up as cost we eat and fade on the WIP.",
+  "Cost worksheet: 'Average job value or gross margin per job (J)' -> Those are not interchangeable. Using job value makes the $864,000 example a revenue figure, not a loss. At 20 to 25% gross margin that is roughly $175k to $215k of contribution, and I would never put the revenue number in front of the owner as money lost.",
+  "Leak 2 cost: 'N x (the share of those customers who cancel or do not rebook) x J' -> On project work a late start rarely costs a cancellation. It costs idle crew hours, remobilization, extended general conditions and, on commercial, possible liquidated damages.",
+  "How to use this: 'ServiceTitan, Housecall Pro or JobNimbus' -> Those are residential service and roofing tools. A $70M shop with commercial work runs Procore or BuildingConnected for bids and Sage 300 CRE, Viewpoint Vista or Spectrum, or Foundation for job cost. 'Your accounting system' is the only nod to where my numbers actually live.",
+  "Leak 1: 'An RFI answer arrives after the answer was needed' -> RFIs are a project-delivery and schedule problem during construction, not a lead-response problem. Filing them under quote requests nobody called back mixes two different leaks.",
+  "Branch framing throughout ('by branch', 'best branch vs worst') -> A $70M general contractor is organized by division, PM and project type, not branches. The best-vs-worst prize should compare PMs or job types."
+ ],
+ "missing": [
+  "The WIP schedule: over and under billings, and job fade from bid margin to current forecast to final margin.",
+  "Pending change order value by job and its age, and the days from field directive to approved CO to billed on a pay app. That gap is cash.",
+  "Commercial change order mechanics: CCDs, signed T&M tickets, sub change orders passed through with markup, and the squeeze when we approve a sub's CO before the owner approves ours.",
+  "Retainage, pay app cutoffs, AR aging and DSO, lien waivers, mechanic's lien notice deadlines and prompt payment rules.",
+  "A capacity check in the Leak 1 math. A missed lead only costs money if a crew had room to do the job.",
+  "Labor productivity and extended general conditions as the real cost of schedule slips.",
+  "Bid-hit ratio and bid/no-bid discipline for commercial work, which matters more than callback speed.",
+  "The controller or CFO in the diagnostic interview list, and the WIP and job-cost report in what you read.",
+  "A fee range for the diagnostic.",
+  "Any contractor result, named or anonymized, or a plain count of how many contractors you have done this for."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 3: The price that changes mid-job", "fix": "Rebuild it around margin and cash: pending CO value by job aged in days, days from field directive to approved CO to billed on the next pay app, CO cost captured on its own cost code, and the fade from bid margin to final margin across the 20 jobs.", "why": "That is where a contractor my size loses real money, and it is the one reason I kept reading. Written as a homeowner dispute, it misses the underbillings that my bank and surety ask me about."},
+  {"rank": 2, "where": "Leak 3: The fix, in order (step 1)", "fix": "Replace 'no change order, no changed work' with 'no work without a signed written directive (CO, CCD or signed daily T&M ticket)', and add a commercial note that most contracts oblige you to proceed under a directive.", "why": "As written it is advice that can put a commercial GC or sub in breach. One line like that tells me the author has not worked under an AIA contract."},
+  {"rank": 3, "where": "What the leaks cost you: fill this in with your own numbers", "fix": "Make J gross margin per job, not job value, and restate the invented example in margin. Add a capacity check to Leak 1, re-price Leak 2 as crew hours, remobilization and general conditions for project work, and add a cash line for Leak 3: days of billing delay x pending CO value x our line-of-credit rate.", "why": "I will not take a revenue number to the owner as a loss. Give me a margin and cash figure and I can put it on the next ops meeting agenda."},
+  {"rank": 4, "where": "How to use this", "fix": "Name the commercial and job-cost systems (Procore, BuildingConnected, Sage 300 CRE, Viewpoint Vista or Spectrum, Foundation) and ask for the WIP schedule, the pending CO report and job cost by cost code, alongside the residential CRMs.", "why": "Page 2 lists ServiceTitan and JobNimbus, so I decide this was written for a residential service shop and start skimming."},
+  {"rank": 5, "where": "What a diagnostic looks like for a contractor", "fix": "Add the controller or CFO to who you talk to and the WIP and job-cost reports to what you read. Give a fee range, and replace 'I have not run this for enough contractors' with one concrete result or a plain count of engagements.", "why": "I am the one who vets the fee and owns the CO log, and I am not on the list. 'Quoted on the call' plus no track record gives me no reason to spend 20 minutes."}
+ ],
+ "best_part": "Leak 3's number to pull and its quick win: 20 jobs with the first contract value, every approved change order, the final invoice and the write-offs, plus 'list every open job with extra work done and no approved change order.' I can run both from job cost tomorrow, and the refusal to invent a benchmark is the most credible thing in the document.",
+ "cut": "The BMJ clinic no-show study in Leak 2 and the Consumer Federation complaint-ranking paragraph and callout in Leak 3. The playbook itself says neither applies, so they take space and cost trust.",
+ "stopped_reading_at": "Leak 4: A homeowner who is not updated (I had already skimmed Leaks 1 and 2, read Leak 3 closely, then jumped to the cost worksheet)"
+}

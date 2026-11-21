@@ -1,0 +1,37 @@
+{
+ "slug": "professional-services-distribution",
+ "seat": "B",
+ "persona": "Owner and GM of a $35M industrial supply distributor in NJ, running Epicor.",
+ "scores": {"relevance": 4, "accuracy": 6, "usefulness": 6, "credibility": 6, "clarity": 6, "length": 6, "design_structure": 7, "pull_to_call": 3},
+ "overall": 5,
+ "book_call": "maybe",
+ "why": "The RFQ chapter and its quick win are real: my inside sales manager could pull the last 20 quotes Monday and we'd learn something. But half of every page is about lawyers and tax preparers, the distributor parts read like someone who has never opened Prophet 21, and there's no price, no proof and no way to book, so I'd only call if my own RFQ numbers came back ugly.",
+ "wrong_for_my_industry": [
+  "Leak 3, 'The order picks up current list price, not the quoted price' -> industrial distributors don't sell at list. Orders pull the customer's matrix or contract price, and in Epicor P21 a quote converted to an order keeps its price. The real leaks are quotes retyped instead of converted, expired quotes honored or not, and vendor cost increases (tariffs, mill increases) landing between quote and ship.",
+  "How to use this / Leak 1, 'NetSuite, Epicor, Sage' -> 'Epicor' covers four different products. A distributor on Epicor is on Prophet 21 or Eclipse, and the screens that matter are quote entry, the open quote report, quote-to-order conversion and lost-sales reason codes. Lumping three ERPs together reads like a search result.",
+  "Invented example, '$3,500 gross margin' per order -> too high for industrial supply. A typical MRO order carries a few hundred dollars of gross profit. $3,500 GP means a $12k-$15k project quote, which makes the $336,000 a year look inflated, and I discounted the worksheet because of it.",
+  "Leak 4, 'Calling is the first sign they are unhappy' -> overstated for distribution. A contractor calling about a delivery is usually planning a crew, not about to leave. The cost is rep time, not churn.",
+  "Leak 1 'Where it hides' distributor line, 'It waits on whoever owns pricing for that customer' -> half the time the RFQ is waiting on the manufacturer rep for cost or lead time on a non-stock item, not on my pricing person. The vendor side of the delay is missing."
+ ],
+ "missing": [
+  "Quote follow-up: quotes sent that nobody chased, quote hit rate by rep, quote expiry dates. In my shop the quote that went out and died costs more than the slow first reply.",
+  "Lost-sales tracking: the 'not in stock' and 'price too high' reasons P21 can capture and almost nobody reviews.",
+  "Vendor-side delays: supplier PO acknowledgments, lead times on special-order items, and vendor price increases or tariffs between quote and ship.",
+  "SPA and rebate claim leakage, a margin leak every industrial distributor has.",
+  "Customer portal, EDI or punchout for big accounts as the real fix for 'where is my order' calls.",
+  "A distributor-only scorecard and worksheet. The current ones mix in conflict checks and hours against estimate.",
+  "How to book the free call: no link, no phone number, no mention of a free 20 minutes anywhere in the document.",
+  "A price or price range for the diagnostic.",
+  "Proof: who Kenneth is (no last name, no background) and one distributor or one Epicor integration he has done."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Whole document (title through Templates)", "fix": "Ship a distributor-only edition. Remove Clio, PracticePanther, Karbon, conflict checks, filings and engagement letters, and the IRC 7216 and ABA Watch out boxes from the copy a distributor gets.", "why": "I had to translate 'matter, return or order' in every sentence. Three of the four Watch out boxes are for lawyers and CPAs, so it reads like a law-firm playbook with distribution bolted on."},
+  {"rank": 2, "where": "What a diagnostic looks like for a professional services or distribution firm", "fix": "End with a real call to action: the free 20-minute call, how to book it (link and phone), what we cover in those 20 minutes, a starting price or range for the diagnostic, and one sentence on who Kenneth is.", "why": "I don't book a call to find out a price, and right now there's nothing to book. 'Fee quoted on the call' from an author with no last name doesn't get 20 minutes of my week."},
+  {"rank": 3, "where": "Leak 1 and Leak 3, 'Where it hides in your workflow' (distributor paragraphs)", "fix": "Write it in Prophet 21 terms: quote entry, open quote report, quote-to-order conversion, customer price matrix and contract pricing, vendor cost updates, lost-sales codes. Fix the 'current list price' line.", "why": "Naming the screens my inside sales team actually uses is the only proof in the document that you've been inside an ERP like mine."},
+  {"rank": 4, "where": "Your best leads go cold in the shared inbox", "fix": "Add quote follow-up as part of the distributor leak: quotes sent and never chased, hit rate by rep, expiry dates. Add the RFQ stalled waiting on the manufacturer for non-stock cost or lead time. Add a quick win: pull last month's open quotes over $X and count how many got a second touch.", "why": "Reply time is half the story. The quotes that go out and die quietly are where I lose margin, and I could act on that this week."},
+  {"rank": 5, "where": "What the leaks cost you: invented example", "fix": "Use realistic industrial supply inputs: order GP in the hundreds, a quote hit rate of 20 to 35 percent, stock and special-order quotes split out. Add a Leak 3 distributor example on vendor price increases or tariffs between quote and ship.", "why": "$3,500 GP per order looked inflated, so I stopped trusting the math. Believable inputs make me fill in the blanks with my own."}
+ ],
+ "best_part": "The Leak 1 quick win plus 'the number to pull': take the last 20 RFQs, write down received time and first-reply time, look at the median and the slowest 10 percent, and treat that tail as the chase list. It's concrete, it takes an hour, and I'd hand it to my inside sales manager as-is.",
+ "cut": "The three firm-only Watch out boxes (IRC 7216, ABA fee rules, ABA Formal Opinion 512) and the healthcare no-show and CFPB mortgage stats. None of them speaks to a distributor, and 'I could not read it at the source' makes the author look thin.",
+ "stopped_reading_at": "The deadline that slipped is the one they remember: the IRC 7216 Watch out box. I skimmed from there and jumped to the cost worksheet."
+}

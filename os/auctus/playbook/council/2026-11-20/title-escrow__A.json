@@ -1,0 +1,41 @@
+{
+ "slug": "title-escrow",
+ "seat": "A",
+ "persona": "President and owner of a 25-person title agency with 3 offices in New Jersey, running SoftPro.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 8, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It's honest, it's organized, and the per-office scorecard is something I'd actually hand my three managers on Monday, but it reads like it was written for a California escrow shop: no attorneys, no CCOs, no municipal searches, and 'officer' everywhere when I run processors and closers. I'd take the 20 minutes only if they could show me what they build on top of SoftPro that my SoftPro rep and the wire-verification tool I already pay for don't, and I'm not bringing 20 closed files to a stranger to find out.",
+ "wrong_for_my_industry": [
+  "'Your customers are four different people: the agent, the lender, the buyer and the seller.' -> In North Jersey the buyer's attorney usually picks the title company and runs the closing. Attorneys are my biggest referral source and they're missing from the whole playbook.",
+  "'From that moment one officer owns the file and one phone number goes with it' (and 'officer' throughout) -> That's the West Coast escrow-officer model. A 25-person NJ shop splits order entry, examiners or outside searchers, processors, closers and post-closing. The closer at the table isn't the person who's supposed to answer the new-order email.",
+  "'The notary was forty minutes late' / reminders to 'the signer and the notary' -> NJ purchase closings mostly happen at the attorney's office or ours, with our closer or the attorney. Mobile notaries are a refi and remote-signing issue, not the main closing-day risk.",
+  "'Your escrow software holds original and current closing dates' -> SoftPro overwrites the closing date field. The original date only survives in the audit history or in a custom field I'd have to set up, so this isn't a clean report I can just run.",
+  "'Your phone log by call type' / 'Status calls per month' -> Nobody's phone system tags calls as status calls. That's a manual two-week tally, and the playbook should say so.",
+  "'M: new-order inquiries per month answered late or lost ... share ... that become an order' -> Title orders don't come in as leads that convert. The attorney or agent already chose us. What we actually lose is the next file quietly going somewhere else, and this math doesn't capture that. The $1,134,000 example reads like a sales funnel, not a title agency.",
+  "'A number that moves between estimate and statement' -> Doesn't mention Loan Estimate versus Closing Disclosure tolerances, which is where a moved title fee actually hurts us with the lender. In NJ the premium is a filed rate, so the premium itself doesn't drift. What moves is payoffs, endorsements, tax and municipal figures, and the transfer fee.",
+  "'ALTA's Best Practices ... the text sits behind a membership wall' -> As far as I know ALTA posts the Best Practices framework publicly. I have the PDF. And my underwriter's requirements are what I actually get audited on.",
+  "'Does the buyer hear when the deed is recorded?' -> In NJ the buyer's attorney usually passes that along, and county recording can lag for weeks. The post-closing leak that actually bites is tracking the seller's mortgage discharge after payoff and getting the final policy out."
+ ],
+ "missing": [
+  "Attorneys as customers and referral sources, and the attorney review period at the front of the file.",
+  "The NJ reasons files actually stall: CCO and smoke/CO/fire extinguisher certifications, municipal tax, water and sewer searches, open permits, judgment and name clearance, seller residency (GIT/REP) forms, Realty Transfer Fee, bulk sale notice on commercial deals.",
+  "Search and exam turnaround from outside search vendors as a quiet-file cause.",
+  "Post-closing: mortgage discharge tracking, recording rejections, final policy turnaround, underwriter remittance.",
+  "Actual SoftPro how-to: which report, which field, how to set up a milestone or task, what a custom field for 'original closing date' looks like.",
+  "What Auctus actually builds and how it plugs into SoftPro, compared with SoftPro's own automation, integrations and the portal and wire-verification tools I already pay for.",
+  "A price or at least a range, who the author is, and one real example, even a small one.",
+  "Workload per processor and closer (open files per head) as a cause of the callback leak.",
+  "Anything on commercial files."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Agents leave quietly when the phone goes to voicemail", "fix": "Add the attorney as a customer and referral source, and rewrite the roles for an NJ shop: order entry, processor, closer, post-closer, not one 'officer' who owns everything.", "why": "In North Jersey the attorney picks the title company. Leaving attorneys out tells me in the first chapter that the author has never sat in an NJ closing."},
+  {"rank": 2, "where": "The file that goes quiet makes the agent call you", "fix": "Name the real NJ stall points (CCO and certifications, municipal searches, payoff letters, judgments and name clearance, open permits, seller residency forms) and give a two-line plain-language update template for each.", "why": "That's where my files go quiet. 'Payoff, lien release or a seller' is national boilerplate I can't hand to a processor."},
+  {"rank": 3, "where": "What a diagnostic looks like for a title or escrow firm", "fix": "Say exactly what you'd build on top of SoftPro (milestone-triggered messages, custom fields, integrations), how it differs from SoftPro's own automation and the tools I already license, and give a fee range.", "why": "My first question on the call is 'why not just ask my SoftPro rep?' If there's no price, I assume it's expensive and don't book."},
+  {"rank": 4, "where": "CTA (Book the free 20-minute call) and What a diagnostic looks like", "fix": "Stop asking me to bring my last 20 closed files to a 20-minute call. Ask for my scorecard and worksheet totals, and say how you handle data and NDAs before you see any file.", "why": "Your own Watch-out box says no vendor sees customer NPI before a contract and an assessment. The CTA asks me to break that rule on the first call."},
+  {"rank": 5, "where": "What the leaks cost you, in your own numbers", "fix": "Replace the inquiry-conversion math with lost-referrer math: referral sources who sent fewer files this quarter than last, times their average files, times net fee. Tie the figures leak to LE/CD tolerances and lender cures. Mark which inputs need a manual two-week sample.", "why": "Title orders don't convert like leads. Referrers drift. Math I recognize gets pulled. Math that doesn't fit my business gets skipped."}
+ ],
+ "best_part": "The per-office scorecard, plus 'the prize is the gap': compare my best office with the other two on the same workload instead of using an industry benchmark. I have three offices and I already suspect one of them, and this gives me a way to prove it.",
+ "cut": "The 'What it sounds like' composite quotes in every chapter. The author admits they're made up, and I hear the real versions every day, so they're a page of filler.",
+ "stopped_reading_at": "What the leaks cost you, in your own numbers. The 10-variable worksheet and the made-up $1.13M example lost me, and I flipped ahead to the diagnostic page looking for a price."
+}

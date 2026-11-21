@@ -1,0 +1,38 @@
+{
+ "slug": "real-estate",
+ "seat": "A",
+ "persona": "Owner and broker of record of a 160-agent, 5-office residential brokerage in North Jersey.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote this has looked at a real brokerage: FUB and kvCORE, ShowingTime, round-robin, independent contractors, the post-settlement buyer agreement. The 20-weekend-leads exercise goes to my office managers Monday. But it reads national and buyer-only. There's no attorney review, no CIS and no seller side, and it admits it never checked NJ rules and hasn't run this for enough brokerages. So I'd take the call only to see whether they can actually wire FUB, ShowingTime and SkySlope together, not because I think they know my market.",
+ "wrong_for_my_industry": [
+  "After contract, silence reads as trouble: 'Contract signed. The file goes to a transaction coordinator' and the milestone list (inspection, appraisal, commitment, clear to close) -> North Jersey is an attorney state. The first and most fragile quiet stretch is the 3-business-day attorney review, and the attorneys, not my agents, carry much of the contract-to-close traffic. The list skips that step entirely.",
+  "The number a client remembers: 'A repair credit or fee gets agreed in conversation and never written down' -> in NJ residential, inspection credits are negotiated in writing by the attorneys during the inspection contingency. My real leak is different: the agent's verbal net sheet against the result the attorneys negotiated, which nobody explains to the client.",
+  "The number a client remembers: buyer closing costs -> what the buyer actually compares against is the lender's Loan Estimate and Closing Disclosure under TRID. Neither is mentioned. An agent's text estimate isn't the document of record, so 'first written estimate vs final' needs the LE as the anchor.",
+  "Most leads die between assigned and touched: 'A portal or web inquiry lands in the CRM, round-robins to an agent' -> Zillow inquiries on my own listings mostly go to Zillow's paying agents, not to my brokerage, and sign calls go to the listing agent. Round-robin only covers the leads the company generates or pays for. The chapter treats every lead as one I control.",
+  "RESPA watch-out: 'If your agents or your brokerage take anything for steering a client to a lender, title company or inspector, stop and call counsel' -> it leaves out the affiliated business arrangement exception. Plenty of brokerages my size run a disclosed title or mortgage JV legally, and this line reads like the author doesn't know that.",
+  "Where AI helps (Leak 1): an AI text that 'collects a budget and timeline' -> NJ Real Estate Commission rules require the Consumer Information Statement at first substantive contact. A bot qualifying a buyer may be that contact, and the CIS is never mentioned.",
+  "What the leaks cost you: C is 'leads that become a signed agreement' but J is the fee per closed deal -> a signed buyer agreement is not a closing. Without the agreement-to-close rate, Leak 1 is overstated before the upper-bound caveat even applies. The $6,000 example share is also high for North Jersey company dollar on 80/20 and capped agents."
+ ],
+ "missing": [
+  "The listing side: seller updates during the listing period, showing feedback reports to sellers, and price-reduction conversations. Seller complaints are what cost me listings and referrals, and all four leaks are buyer-side.",
+  "NJ-specific rules in a playbook that says NJ/NY/CA first: attorney review, the CIS, NJ written buyer agency, NJREC advertising and broker supervision rules, and the NJ do-not-call list. It openly says it didn't verify NJ rules.",
+  "The past-client and sphere database nobody touches, where most residential repeat and referral volume comes from.",
+  "Agent adoption: how to get 160 independent contractors to use the saved reply, the one system and the CRM, and what happens when my top producers refuse to let the brokerage text their clients.",
+  "Transaction tools and MLSs named the way the CRMs were: SkySlope, Dotloop, Brokermint, Lone Wolf, NJMLS and GSMLS.",
+  "Broker compliance file review: missing documents and signatures before close, which is the broker of record's actual exposure.",
+  "Whether the fix is a settings change or a project. FUB and kvCORE already have auto-text, claim timers and lead ponds, so tell me which.",
+  "Who the author is, what Auctus has built, any proof, and a price range for the diagnostic."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "After contract, silence reads as trouble", "fix": "Rebuild the milestone list for attorney-state closings: attorney review, inspection contingency, mortgage commitment, title, clear to close. Name who talks to the client at each step (agent, coordinator or attorney) and give a template for the end of attorney review.", "why": "In North Jersey the deal goes quiet first during attorney review, and a list without it tells me the author hasn't closed a deal here."},
+  {"rank": 2, "where": "A late showing is a promise broken in front of the client", "fix": "Add the seller side: a weekly showing-feedback and activity report to every listing client from one system, plus a 'number to pull' for listings with no seller update in 7 days.", "why": "A buyer-only playbook ignores half my business and the half that pays for the signs, the listings and most of the referrals."},
+  {"rank": 3, "where": "Most leads die between \"assigned\" and \"touched\"", "fix": "Split leads by who controls routing (company-generated, agent-owned, portal-paid). For FUB, kvCORE and Lofty, say which built-in setting does the instant text and the re-route (claim timers, ponds, smart campaigns).", "why": "If it's a setting I already pay for, I'll do it this week. If it isn't, I need to know that before I believe the rest."},
+  {"rank": 4, "where": "The number a client remembers is the one you said first", "fix": "Replace 'I read the questions, not the answers' and 'I did not verify the California, New Jersey or New York rules' with the actual rules for the launch states: the NJ CIS, written buyer agency and attorney review. Anchor buyer numbers on the Loan Estimate and Closing Disclosure, and add the affiliated-business exception to the RESPA note.", "why": "This is the chapter about my legal exposure, and a NJ-first playbook that admits it skipped NJ loses the broker of record right there."},
+  {"rank": 5, "where": "What a diagnostic looks like for a brokerage", "fix": "Add one line on who you are and what you've wired together before, a price range or a floor, what I walk out of the 20-minute call with, and how you get independent contractors to adopt the fix.", "why": "'I have not run this for enough brokerages to know' plus 'I quote it on the call' gives me no reason to pick this over my kvCORE rep, who will walk me through speed-to-lead for free."}
+ ],
+ "best_part": "The 'number to pull' and 'quick win this week' boxes on each leak, especially pulling the 20 most recent weekend portal leads and writing down the minutes to first human touch. Along with the per-office scorecard, that's something I can hand each office manager on Monday.",
+ "cut": "The healthcare reminder analogy (BMJ Open and Cochrane) and the CFPB mortgage-complaint stat. It's borrowed evidence from clinics and lenders that mostly shows there's no brokerage evidence. Cut it to one line or drop it.",
+ "stopped_reading_at": "Before you automate anything"
+}

@@ -1,0 +1,38 @@
+{
+ "slug": "title-escrow",
+ "seat": "B",
+ "persona": "Closing and escrow operations manager at a 25-person NJ title agency; I schedule closings and chase lender conditions.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It's the first vendor piece I've read that names SoftPro and Qualia, gets the three-business-day CD rule right and admits it has no benchmarks, and I'd hand the scorecard and the status-update template to my processors tomorrow. But it reads like it was written for a West Coast escrow shop where agents order title, not an NJ office where the attorney orders it and closings slip because the CTC and the lender's closing package land the morning of, so I'd forward it to the owner as a checklist before I'd ask for a call.",
+ "wrong_for_my_industry": [
+  "'Your customers are four different people: the agent, the lender, the buyer and the seller' -> in NJ the buyer's and seller's attorneys are customers too, and in North Jersey the buyer's attorney is usually the one who orders title and runs the closing. They aren't in the playbook at all.",
+  "'officer' / 'escrow officer' / 'escrow company' used throughout -> that's California language. In an NJ title shop the file belongs to a processor before closing and a closer or settlement agent at the table. The wording tells me the writer hasn't worked in an NJ office.",
+  "'An order opens from the contract' -> in NJ the order usually comes after the three-business-day attorney review ends, from the attorney's paralegal or the lender, not straight off the contract from the agent.",
+  "'An early fee estimate goes out with the order or the commitment... line up the first estimate against the final settlement statement' -> this mixes up our fee quote with the lender's Loan Estimate. On a financed deal the thing that matters is LE-to-CD tolerance (zero, 10%, unlimited) and what we quoted the lender. NJ title premiums are filed rates and rarely move. What actually moves is payoffs, tax adjustments, final water/sewer, municipal liens and searches, CO fees, the realty transfer fee and mansion tax, and lender charges.",
+  "'The closing that starts late' / 'Where it hides in your workflow' -> it treats late closings as a scheduling and notary-reminder problem. In my office closings slip because the clear to close came late, the lender package arrived the morning of, the CD wouldn't balance with the lender, or the payoff, municipal search or CO wasn't back. Reminders fix the smallest part of that.",
+  "Worksheet 'C: share of promptly answered inquiries that become an order' and the 8-office invented example -> most of what comes in is already an order, so a slow acknowledgement doesn't lose that order; it puts the next one at risk. The formula counts the wrong thing. And 50 lost inquiries a month per office, adding up to $1.1M a year, is far off the scale of a 25-person agency.",
+  "'Watch out' boxes leading with the FTC Safeguards Rule, 16 CFR 314 -> for a title insurance producer I'd expect the state insurance department (NJ DOBI), ALTA Best Practices and our underwriter's audits to be the frame. I'm not a lawyer, but at least say the FTC rule may not be the one that applies to an insurance agent."
+ ],
+ "missing": [
+  "Attorneys: attorney review, attorney-ordered title, attorney-run closings in North Jersey, and the paralegal who calls for status.",
+  "Clear to close and lender closing-package timing, the lender-side cause of most moved closings.",
+  "CD balancing with the lender and the TRID tolerance buckets.",
+  "NJ-specific figure movers: realty transfer fee, mansion tax, final water/sewer readings, municipal tax and lien searches, CO and smoke certificates, GIT/REP forms for nonresident sellers.",
+  "Funding: chasing the lender's wire and funding numbers before we can disburse.",
+  "Post-closing chase: mortgage discharge tracking, recording rejections, policy issuance.",
+  "What Qualia and SoftPro portals and milestone emails already do, and what this adds on top.",
+  "Who wrote this, what agencies they've worked with, which systems they've actually connected to, a rough price, and a line in the body telling me how to book and what the 20 minutes covers."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Agents leave quietly when the phone goes to voicemail (and The short version)", "fix": "Add the buyer's and seller's attorneys as customers and as the order source. Say plainly that in North Jersey the attorney orders title after attorney review and often runs the closing. Make one composite an attorney's paralegal asking for the commitment.", "why": "The first two pages are where I decide whether the writer knows NJ. Leaving out attorneys tells me they don't."},
+  {"rank": 2, "where": "The closing that starts late is the one agents remember", "fix": "Lead with the lender-side causes: late CTC, closing package arriving the day of, CD balancing back and forth, payoff, municipal search or CO not back. Add a number to pull (files where CTC arrived less than 48 hours before closing) and a daily board of files closing in three business days without CTC, docs or a balanced CD.", "why": "That's what I chase every day. Notary reminders are the smallest slice of why my closings move."},
+  {"rank": 3, "where": "A number that moves between estimate and statement costs you the next file", "fix": "Name what actually moves (payoffs, tax adjustments, final water/sewer, municipal liens, transfer fee and mansion tax, lender charges). Separate our fee quote to the lender from the Loan Estimate, explain the tolerance buckets, and note that filed title rates rarely change.", "why": "As written it sounds like our premiums move, and in NJ they don't. Get this right and the variance check is something I'd actually run."},
+  {"rank": 4, "where": "What a diagnostic looks like for a title or escrow firm", "fix": "Say who you are and which title systems you've actually connected to. Say what you'd build that Qualia's or SoftPro's own milestone emails don't already do. Give a price range, and end with a clear booking line that says what the 20 minutes covers.", "why": "Right now the section tells me I can do it all myself and gives me no proof, no price and no way to book from the page, so there's no reason to call."},
+  {"rank": 5, "where": "Vocabulary throughout, plus the Invented example", "fix": "For the NJ edition swap 'officer' and 'escrow company' for processor, closer, settlement agent and title agency, and use 'clear to close' and 'title commitment'. Rescale the invented example to a one- or two-office, 25-person agency.", "why": "The words and the scale are how I tell whether it's about my office. An eight-office, $1.1M example is somebody else's company."}
+ ],
+ "best_part": "The quiet-file section with the status-update template ('waiting on (item) from (party), expected by (date). Nothing is needed from you today.') and the five-files-today quick win. I'd use both tomorrow, and they'd cut 'where is my file' calls right away.",
+ "cut": "The wire-fraud stats detour in the callback chapter, meaning the IC3 category definitions and the ALTA survey caveats. I already know wire fraud is real, and three paragraphs of hedged statistics break up the most practical chapter. Cut the BMJ healthcare analogy too.",
+ "stopped_reading_at": "What the leaks cost you, in your own numbers (the M x C x J algebra goes to the owner; I picked up again at Templates you can use today)"
+}

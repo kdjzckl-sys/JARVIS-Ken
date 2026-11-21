@@ -1,0 +1,36 @@
+{
+ "slug": "at-scale",
+ "seat": "C",
+ "persona": "Operating partner at a middle-market PE firm, owns value creation across multi-site service roll-ups; gets three vendor PDFs a week and is looking for a reason to delete this one.",
+ "scores": {"relevance": 6, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 5, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "The best-versus-worst location gap is the right way to look at a roll-up, and I'd hand sections 3 through 7 to a portco COO tomorrow, but it reads like it was written for a CEO and not for me: everything is priced in revenue instead of EBITDA, and it never mentions acquired locations running on different systems, which is the whole problem on my platforms. I don't know who Kenneth is, he tells me he has no clients, and the ask at the end doesn't say whether the call is free or what I walk away with, so I'm keeping the scorecard and probably not the vendor.",
+ "wrong_for_my_industry": [
+  "Leak 3, 'the FTC's Cooling-Off Rule (16 CFR Part 429) covers sales of $25 or more agreed to at the customer's home ... There is a narrow exception when the customer called you for a genuine emergency' -> this overstates it for service businesses. The rule also excludes a visit the customer asked for to repair or maintain their property. Where it bites is the replacement or upsell sold at the kitchen table, not the repair call. Step 2's argument that quote approval 'can move up to step 1' leans on that overstatement, and my GC would catch it in one read.",
+  "Section 7 and the illustrative example, 'J = average revenue per completed job' and '$3,672,000 a year' -> in my world a leak is valued in EBITDA and then in exit value, not top-line revenue. A revenue upper bound on a 40-location platform reads inflated to anyone who has sat in an IC. The gross-margin option is mentioned once and then never used in the example.",
+  "Section 4 and section 6 vocabulary (tech leaving the last job, dispatch, crew, arrival window) stretched over 'clinic-type businesses' and 'the filling cracked' -> a dental or vet platform books at the front desk and has no tech en route, so half the Leak 2 fix and scorecard items 5 and 6 don't map. The generalist edition tries to serve HVAC and DSOs at once and fits HVAC better."
+ ],
+ "missing": [
+  "Who the author is: a full name, a background, and why this person can wire phone, CRM or field-service software, and billing together across 40 sites.",
+  "An EBITDA translation of the gap prize (assumed contribution margin, then an illustrative multiple), which is the only form I can take to IC or a portco board.",
+  "Acquisitions and add-ons: tuck-ins arriving on legacy phone systems, a different field-service platform and their own price book. That's where these leaks live on a roll-up, and it's the natural 100-day-plan hook.",
+  "A portfolio view: running the same sheet across several portcos and comparing them.",
+  "What the call actually is: free or paid, how long, what I leave with. Also a range for what the build costs after the diagnostic, since 'credited to the build' means nothing without one.",
+  "Data access and security: which systems the vendor needs into, call recordings and customer PII, NDA and data handling. Portco IT will ask this before anything else.",
+  "Review sources beyond Google (Yelp, Angi, Facebook, BBB, vertical sites), plus the fact that platforms this size already run a reputation-management tool and should pull from it rather than copy by hand.",
+  "Texting at scale in practice: carrier registration for business texting from many local numbers, not just the TCPA citation.",
+  "Named systems. It says 'phone system, CRM, field-service system' throughout. Naming the platforms my portcos actually run would prove fluency in one line.",
+  "A one-paragraph executive summary up front, and any proof at all, even one unpaid pilot with a before and after."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "10. What a good diagnostic looks like, and what ours covers", "fix": "Above the price table, put the author's full name and a three-line background. State the call plainly: free, 20 minutes, and what I leave with (which locations to pull first, which tier fits). Give a range for what a build typically costs after the diagnostic.", "why": "I don't book time with someone I can't look up, for an ask I can't define. Right now the section goes straight from 'that is where I come in' to prices."},
+  {"rank": 2, "where": "7. What each leak costs: your numbers, times your locations", "fix": "Carry the illustrative example through to EBITDA at a stated, invented contribution margin, then to enterprise value at a stated, invented multiple, labeled the same way the other assumptions are.", "why": "The $1.2M gap prize is the strongest thing in the document, and it's in the one unit I don't use."},
+  {"rank": 3, "where": "1. Read this first", "fix": "Cut the National Center for the Middle Market definition paragraph. Open with the four review quotes and 'the person who owns the P&L never reads the reviews', then a five-line summary: the method, the sheet, the gap prize, the fix order, the ask.", "why": "Defining the middle market to an operating partner in paragraph one marks the writer as an outsider before the good part starts."},
+  {"rank": 4, "where": "8. What has to be true before you automate anything", "fix": "Add an item, or a short callout, on acquired locations: tuck-ins on different phone, field-service and billing systems, and the per-location sheet as a post-close baseline for every add-on.", "why": "Integration of add-ons is my day job, and it's exactly where '40 versions of one process' comes from. Naming it makes this a PE document and not a CEO document."},
+  {"rank": 5, "where": "Leak 3: The quote changed", "fix": "Correct the Cooling-Off Rule summary to include the customer-requested repair and maintenance exclusion, and say the rule bites on the in-home replacement or upsell. Rewrite the step 2 'can move up to step 1' line to match.", "why": "One legal overstatement in a document that sells itself on honesty makes me doubt the rest, and my counsel will flag it first."}
+ ],
+ "best_part": "'The prize is the gap': using my own best location as the benchmark, normalized per 100 jobs, with the worst ten piloted against the best as a control. That's a real value-creation method and the one thing I'd steal outright.",
+ "cut": "The evidence-provenance paragraphs: 'Where the famous number comes from' in Leak 1 and 'An analogy from healthcare, labeled as one' in Leak 2. Cut each to one line and a footnote. The honesty is worth keeping, but confidence intervals and conference dates cost me two minutes I don't give a vendor PDF. Also cut the 'not a one size fits all' line, which three fixed-price tiers contradict two pages later.",
+ "stopped_reading_at": "Section 4, Leak 2's healthcare analogy paragraph. I skimmed ahead to the table in section 5, the worksheet and example in section 7, and the prices in section 10."
+}

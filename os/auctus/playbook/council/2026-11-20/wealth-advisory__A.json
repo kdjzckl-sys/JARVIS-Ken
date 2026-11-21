@@ -1,0 +1,38 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "A",
+ "persona": "Founder and CEO of a $1.4B AUM independent RIA, 9 advisers, 2 offices in NJ/NY, Redtail plus Schwab and Fidelity custody, pure RIA (not dually registered).",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It knows my CRM, my custodians and the ACATS wait, and the billing-run exercise is something my COO can do Friday, but it keeps leaning on FINRA rules and FINRA arbitration numbers that don't govern a pure RIA, and every leak has a boutique-bank aside that tells me it wasn't written for me alone. I'd hand it to my COO to score, but I'm not letting an unnamed firm that says it hasn't run this for enough firms near client records without a name, an RIA track record and a security posture my CCO can put through vendor due diligence.",
+ "wrong_for_my_industry": [
+  "Leak 3, '125 customer arbitrations in FINRA's Errors-charges category' -> FINRA arbitration is a broker-dealer customer forum. My clients don't go there. The fee risk for an RIA is SEC exam findings on fee billing errors and what Form ADV Part 2A and the advisory agreement say, and neither is mentioned.",
+  "Leak 3 Watch out and Templates appendix, FINRA Rule 2210 retail communication and principal approval -> doesn't apply to a pure RIA. It's presented as the main template gate when for me the questions are whether it's an advertisement under the Marketing Rule and my own supervisory policies. It should be labeled broker-dealer or dual-registrant only.",
+  "Leak 4 Watch out, 'Do not follow a good explanation with a request for a review' -> since the 2022 Marketing Rule compliance date, testimonials are permitted with disclosures and oversight. Treating them as nearly off-limits is overcautious, and an RIA founder knows that.",
+  "Leak 4 Watch out, 'The ask-for-a-review step in the generalist playbook' -> refers to a document I never received. It reads like a template leftover.",
+  "Leak 4 fix 3, 'Send a short note when a portfolio change is made' -> I can't do that for discretionary rebalancing across 1,300 households. Scope it to material allocation or strategy changes.",
+  "Invented example, 6% of households leaving a year citing service -> far above what an RIA my size sees in total attrition. Even labeled as invented, it makes the prize look inflated.",
+  "Leak 1, 'Answer prospects the same hour with a booking link' -> at my size new households come from CPA and attorney referrals, client referrals and custodian referral programs. Answering a CPA's personal intro with a booking link would damage the relationship."
+ ],
+ "missing": [
+  "Form ADV Part 2A as the place fees are disclosed, and SEC exam focus on fee calculation and billing errors as the real cost of Leak 3",
+  "Referral-source workflow: CPA/attorney centers of influence, client referrals and custodian referral programs, and how fast an intro gets a personal reply",
+  "Ops vocabulary my team uses: NIGO rates on account opening, ACATS rejection reasons, and the performance and billing system (Orion, Black Diamond, Addepar, Tamarac) as where report dates slip",
+  "Adviser and associate hours lost each week chasing custodian status, as a cost line in the worksheet. For me capacity is the bigger cost than attrition.",
+  "Named archiving vendors (Smarsh, Global Relay) or at least how an AI-drafted message reaches the archive",
+  "Who is behind Auctus, what RIA work they have done, and their data security posture (SOC 2 or equivalent, NDA, cyber insurance) for my Reg S-P vendor due diligence",
+  "A price range or engagement structure",
+  "Adviser departures and next-gen heirs as attrition drivers, so I can tell service leaks apart from the exits that actually hurt RIAs"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 3: The fee that surprises a client was explained once, out loud", "fix": "Replace the FINRA arbitration stat and the FINRA 2210 Watch out with RIA anchors: the fee description in Form ADV Part 2A and the advisory agreement, billing-period and proration rules, and SEC exam attention to fee billing errors. Move FINRA material into a box labeled 'broker-dealers and dual registrants only'.", "why": "FINRA citations on the fee leak tell an RIA founder the author doesn't know which regulator I answer to, and the fee leak is the one I care most about."},
+  {"rank": 2, "where": "Each leak's 'What it sounds like' and 'Where it hides' (boutique bank lines)", "fix": "Pull every sponsor, mandate and buyer-list line into one sidebar per leak, or into a separate boutique-bank edition, so the RIA path reads clean.", "why": "Hitting a banker-on-a-flight aside four times makes it feel generic and slows the read."},
+  {"rank": 3, "where": "What a diagnostic looks like for an advisory firm", "fix": "Name the person who does the work and their RIA or wealth-ops background. State the security posture up front (SOC 2 or equivalent, NDA, insurance, readiness for a vendor due diligence questionnaire). Give a price range. Replace 'I have not run this for enough firms' with what has been done and for whom.", "why": "Reg S-P means my CCO has to vet a vendor before I'd spend 20 minutes, and an honest admission of no track record without a name is what kills the call."},
+  {"rank": 4, "where": "Leak 1: The question nobody answered sits in a queue with no owner", "fix": "Center the prospect path on referrals: a CPA or client intro, a custodian referral-program lead, the time to a personal reply from the lead adviser. Drop the same-hour booking link for referred prospects and keep it for cold web inquiries.", "why": "That's where my new households come from. Website forms are a rounding error."},
+  {"rank": 5, "where": "Leak 2 and What the leaks cost you", "fix": "Cut the healthcare no-show stat. Add NIGO rate and ACATS rejection reasons to the number to pull, and add a capacity line to the worksheet: associate and adviser hours per week spent chasing custodian status x loaded hourly cost.", "why": "My business case for any fix is getting adviser capacity back, and a clinic reminder study doesn't make that case."}
+ ],
+ "best_part": "The cost section's 'prize': each team's loss rate minus my best team's rate, times its households, times revenue. It compares my firm to itself, not to a benchmark I'd argue with, and it's the page I'd forward to my COO.",
+ "cut": "The two borrowed stat callouts, the healthcare no-show relative risk and the FINRA 'Errors-charges' arbitration count. Neither is about an RIA and both make the playbook look like it was hunting for numbers.",
+ "stopped_reading_at": "Leak 3, at the FINRA arbitration stat. I skimmed Leak 4 and jumped to the scorecard and cost worksheet."
+}

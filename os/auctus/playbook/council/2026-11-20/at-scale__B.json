@@ -1,0 +1,38 @@
+{
+ "slug": "at-scale",
+ "seat": "B",
+ "persona": "COO of a 14-clinic outpatient physical therapy group, about $60M revenue, who owns the front desks and scheduling.",
+ "scores": {"relevance": 4, "accuracy": 4, "usefulness": 6, "credibility": 7, "clarity": 7, "length": 5, "design_structure": 7, "pull_to_call": 4},
+ "overall": 5,
+ "book_call": "maybe",
+ "why": "The best-versus-worst gap across my 14 clinics, normalized per 100 visits, is a frame I can use, and I could run the missed-call math off my phone reports this week. But the whole thing is written for trucks, techs and change orders, it never says HIPAA or BAA, and it puts no-shows, my biggest leak, third, so I would only take the call to find out whether he has ever worked inside a clinic.",
+ "wrong_for_my_industry": [
+  "Leak 3, 'This one has a legal edge': FTC Cooling-Off Rule, home improvement contracts, N.J.A.C. 13:45A-16.2 -> none of this applies to an outpatient visit. The price-disclosure rules that do touch me (No Surprises Act Good Faith Estimate for uninsured or self-pay patients, the Medicare ABN) are not named, so the one legal section points me at the wrong rulebook.",
+  "Leak 1 fix (missed-call text 'What do you need help with?') and Leak 4 fix (post-job summary 'what we found, what we did, what it cost' sent by text) -> in healthcare that is PHI over SMS. It needs a texting vendor that signs a BAA, patient communication consent and minimum-necessary content. HIPAA is not mentioned anywhere in the document.",
+  "Leak 2 fix: 'on my way' ETA text and the tech's two-tap 'running late' message -> my patients come to the clinic; nobody drives to them. My scheduling leak is late cancels, no-shows, patients dropping off their plan of care after visit 3, and empty slots nobody backfills.",
+  "Section 9, fix order: Scheduling (Leak 2) as step 3, behind quote approval -> backwards for an appointment-based clinic, where lost visits and dropped episodes are the biggest dollar leak. The '60 percent of reviews' exception will not catch it either, because patients who no-show rarely write reviews.",
+  "Section 6, questions 5 to 8 (ETA, running late, quote approved in writing, scope change approved in writing) -> four of the fourteen questions do not apply to PT. Visits are insurance-billed under a plan of care; there is no quote. Answering 'no' to questions that do not apply inflates my score into the wrong band.",
+  "Section 10, 'up to four internal data sources cross-checked' -> my internal data is EMR and practice-management data full of PHI. There is no word on a BAA or how patient data is handled during the diagnostic, which is the first thing my compliance officer will ask."
+ ],
+ "missing": [
+  "A healthcare or outpatient clinic edition. The document names clinics and dental practices as readers, then lists six sector editions and none of them is healthcare.",
+  "HIPAA and BAA, in the fixes and in the diagnostic scope.",
+  "Physician referral intake as a Leak 1 source: the fax and e-fax queue, referral-to-scheduled-eval days, referrals that never get a call. That is where most of my new patients come from, not web forms.",
+  "PT scheduling metrics: cancel and no-show rate by clinic, arrived visits versus visits on the plan of care, slot utilization, waitlist backfill.",
+  "What to do beyond reminders. My EMR already sends them; the cited evidence tells me something I bought three years ago.",
+  "Benefits verification and the patient-responsibility estimate as the clinic version of Leak 3 ('told me my copay was $30, then a $600 bill').",
+  "Centralized intake versus clinic front desks: the structural call I actually have to make, and the playbook only mentions a call center in passing.",
+  "Who Kenneth is: background, any healthcare work. Also that the call is free and how long it is; section 10 just says pick a time on the calendar.",
+  "Even one pilot result, anonymized."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "1. Read this first (Who this is written for)", "fix": "Add a healthcare and outpatient clinic edition, or at minimum a 'For clinics' box under each leak: Leak 1 = referral intake and new-patient calls; Leak 2 = cancels, no-shows and plan-of-care dropout; Leak 3 = benefits verification and patient-responsibility estimates; Leak 4 = explaining the plan of care and home program.", "why": "The playbook names clinics as readers and then writes every example for a field crew, so I spend the whole read translating."},
+  {"rank": 2, "where": "4. The four leaks (Leak 1 and Leak 4 fixes) and 10. What a good diagnostic looks like", "fix": "Add a HIPAA line: texts carrying PHI need a vendor that signs a BAA, consent and minimum-necessary content; and state that Auctus signs a BAA before any EMR or practice-management data is shared in the diagnostic.", "why": "No healthcare COO lets an outside firm near scheduling or billing data without a BAA, and its absence tells me you have not worked in my industry."},
+  {"rank": 3, "where": "Leak 3: The quote changed", "fix": "For clinics, replace change orders and the Cooling-Off Rule with estimate-versus-actual patient balance and benefits-verification error rate, name the No Surprises Act Good Faith Estimate and the Medicare ABN, and tell the reader to confirm with compliance.", "why": "The real billing complaint in PT is the surprise balance bill, and the current legal section cites rules that do not apply to me."},
+  {"rank": 4, "where": "9. The fix order, and why it changed", "fix": "For appointment-based businesses, move scheduling to step 1 or 2 and measure it from the schedule (cancel and no-show rate, arrived versus planned visits, unfilled slots), not from reviews; say plainly that no-shows do not write reviews.", "why": "My biggest dollar leak is empty treatment slots, and the current order would have me fix billing first and lose a quarter."},
+  {"rank": 5, "where": "6. Self-scoring sheet", "fix": "Mark questions 5 to 8 as field-service only, or give a clinic variant: referral called within one business day, appointment confirm rate, waitlist backfill on same-day cancels, patient-responsibility estimate given before the first visit.", "why": "Questions that do not apply inflate my score and push me into a band that does not describe my company."}
+ ],
+ "best_part": "'The prize is the gap': normalize each leak per 100 visits by location, then price what the worse clinics would recover at the best clinic's rate. That is my own business at its own best, and it is the number I would take to my CEO.",
+ "cut": "Leak 1, 'Where the famous number comes from': a full paragraph debunking a 2007 vendor stat I never quoted. One sentence is enough; the repeated 'what I could not find' blocks in sections 2 and 4 can shrink the same way.",
+ "stopped_reading_at": "Section 4, Leak 3 (The quote changed): skimmed from there, then jumped to section 7 for the worksheet and section 10 for the price."
+}

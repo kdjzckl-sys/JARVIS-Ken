@@ -1,0 +1,38 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "B",
+ "persona": "COO of a $1.4B AUM NJ/NY RIA; owns onboarding, transfers, the CRM and service requests.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 6, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Leaks 2 and 4 are my actual job, the transfer quick win and the 'custodian wait counted apart' split are things I would hand my ops lead Monday, and it is the rare vendor piece that gets books-and-records and off-channel archiving right. But it never says NIGO, leans on FINRA 2210 for a firm that is not a FINRA member, keeps drifting to boutique banks, and never shows how it would bridge Schwab status into my CRM, which is the only reason I would let an unproven outside firm near our client data.",
+ "wrong_for_my_industry": [
+  "Leak 3 Watch out and Templates appendix: 'a template that reaches more than 25 retail investors in 30 days may need principal approval' -> FINRA Rule 2210 binds broker-dealer members, not a standalone RIA; for us the frame is the marketing rule and 204-2. Even for a hybrid, my CCO reads 2210(b)(1)(D) as excepting informational notes that make no recommendation and promote nothing, which is what a fee-calculation or transfer-status note is. Leading with 2210 overstates the burden and will get templates stalled for the wrong reason.",
+  "Leak 2: 'An ACATS transfer waits on the other firm' and the quick win's single 10-day threshold -> an in-good-order ACATS clears in about a week. The long waits are ACATS rejects (title or SSN mismatch, missing statement, non-transferable proprietary funds) and non-ACATS moves (401(k) rollovers, annuities, held-away assets). One queue with one threshold hides where the delay actually is.",
+  "Leak 1, step 3: 'The task has no due time' -> Redtail and Wealthbox both ship workflow templates with due dates on every step. The leak is adoption and nobody watching overdue steps, not a missing feature. Saying otherwise tells my team the author has not used the tools.",
+  "Leak 3: 'the billing run' / 'billing system' -> at an RIA billing runs inside the portfolio accounting platform (Orion, Black Diamond, Tamarac, Addepar), and report delays usually trace to reconciliation there. Name it or my ops lead will not know where to pull.",
+  "Leak 3: FINRA 2025 'Errors-charges' 125 arbitrations -> most RIA advisory agreements send disputes to AAA or JAMS, not FINRA. The number says nothing about a firm like mine.",
+  "Leak 1 and the cost worksheet: speed-to-lead on website inquiries as a headline lever -> at a $1.4B RIA most new households come from client and CPA/attorney referrals, not web forms. Thirty website inquiries could be half a year of ours. The referral handoff is the leak worth measuring."
+ ],
+ "missing": [
+  "NIGO (not in good order) rate as the core onboarding and transfer metric, by form type and by custodian.",
+  "How custodian status (Schwab Advisor Center, Fidelity Wealthscape, Pershing NetX360) actually gets into Redtail, Wealthbox or Salesforce FSC: which feeds and integrations exist, what is still swivel-chair, what AI can realistically watch.",
+  "Portfolio accounting and reporting platforms (Orion, Black Diamond, Tamarac, Addepar) as the place where report delays and billing surprises start.",
+  "Capacity ratio: households per service associate and per ops FTE, which is how I staff and how I would size any fix.",
+  "Seasonal load: RMDs and Q4 distributions, tax-season cost-basis and 1099 questions, which is when every one of these leaks spikes.",
+  "Standing instructions (MoneyLink, SLOAs) and e-signature or digital account opening as the levers that remove steps, not just track them.",
+  "Archiving vendors (Smarsh, Global Relay or the CRM's own capture) and how an AI-drafted message lands in the archive.",
+  "Proof and diligence: the author's name and background, one anonymized result from a firm like mine, and the data-handling posture (SOC 2 or equivalent) my CCO will ask for under Reg S-P before a second meeting.",
+  "An explicit 'free 20-minute call' line; the close only says the fee is quoted on the call."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 2 and Leak 4: Where AI helps, where a person decides", "fix": "Show the custodian-to-CRM bridge concretely: which status feeds exist for Schwab, Fidelity and Pershing into Redtail, Wealthbox and Salesforce FSC, what can be automated versus re-keyed, and one worked example of an open transfer flowing from custodian status to an owner task to a client message.", "why": "That gap is the leak I own and the one thing I cannot fix with a spreadsheet this week; it is the only reason I would take the call."},
+  {"rank": 2, "where": "Leak 2: The number to pull", "fix": "Make NIGO rate the headline onboarding metric, and split transfers into ACATS in good order, ACATS rejects and non-ACATS, each with its own threshold in the quick win.", "why": "That is how my ops team already counts; without it the playbook reads like an outsider describing our queue."},
+  {"rank": 3, "where": "Leak 3 Watch out, Before you automate anything, Templates appendix", "fix": "Split the compliance notes by registration: RIA-only (marketing rule, 204-2, Reg S-P), broker-dealer or hybrid (2210, 17a-4). Note that informational status and fee notes may fall under 2210's own pre-approval exceptions and let the CCO confirm.", "why": "Most RIAs my size are not FINRA members; citing the wrong rule stalls every template in compliance review and makes the whole piece look less expert than it is."},
+  {"rank": 4, "where": "Leaks 1 to 4 boutique-bank lines, the diagnostic, and the Leak 4 Watch out", "fix": "Move every boutique bank, broker-dealer and mandate example into its own edition, and remove the reference to 'the generalist playbook', a document I never received.", "why": "Every 'at a boutique bank' line and the stray template reference tell me this was written for three industries at once, not for me."},
+  {"rank": 5, "where": "What a diagnostic looks like for an advisory firm", "fix": "Add the author's name and background, one paragraph on data handling (records stay on our systems, what you would sign, SOC 2 or equivalent), one anonymized pilot result, and say 'free 20-minute call' in plain words.", "why": "'I have not run this for enough firms' is honest, but on honesty alone I cannot clear an unknown vendor through Reg S-P service-provider diligence or justify the time to my managing partner."}
+ ],
+ "best_part": "Leak 2's quick win (pull every transfer open more than 10 days and send each client a one-sentence status today) together with the transfer-status template and the scorecard line on counting custodian wait apart from our own wait; that is a Monday-morning task for my ops lead.",
+ "cut": "The two borrowed stat boxes: the 0.75 healthcare no-show relative risk and the FINRA 'Errors-charges' 125 arbitrations, plus their caveat paragraphs. Both admit they do not apply to an advisory firm; dropping them makes the playbook shorter and more credible.",
+ "stopped_reading_at": "Leak 3, at the FINRA arbitration stat; skimmed the rest of Leak 3 and Leak 4, then came back for the scorecard, the 30-day plan and the transfer template."
+}

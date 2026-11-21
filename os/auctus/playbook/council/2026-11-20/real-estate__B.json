@@ -1,0 +1,37 @@
+{
+ "slug": "real-estate",
+ "seat": "B",
+ "persona": "Director of operations at a 160-agent, 5-office NJ residential brokerage; I run the CRM, lead routing and the transaction coordinators.",
+ "scores": {"relevance": 8, "accuracy": 6, "usefulness": 8, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "It talks like my world (round-robin, assigned vs touched, TCs, the post-settlement buyer agreement), and I could run the 20-weekend-leads pull and the 10-open-files check this week with nobody's help. But it skips NJ attorney review, inflates the lead math by treating a signed agreement as a closed deal, and the diagnostic page gives me no name, no proof and no reason to book instead of just doing it with my own team.",
+ "wrong_for_my_industry": [
+  "After contract, silence reads as trouble: 'inspection, appraisal, financing and title run on their own clocks' -> in NJ the first thing after signing is the three-business-day attorney review, where deals get renegotiated or die, and in NY the quiet gap is accepted offer to signed contract while the attorneys draft. A playbook that says NJ/NY first leaves out the most NJ/NY-specific milestone.",
+  "What the leaks cost you: 'Rate at which promptly answered leads become a signed agreement (C)' multiplied by 'Brokerage share of fee per closed deal (J)' -> a signed buyer agreement is not a closed deal. C has to be lead-to-close, or you need a signed-to-closed factor, or the number is inflated. The same mismatch runs through the invented example.",
+  "What the leaks cost you: J as a flat 'brokerage share of fee' -> on portal referral leads (Zillow Flex, Realtor.com and similar pay-at-close programs) a referral fee comes off the top before the split, so J for those sources is a lot lower than J for sign calls or our own site.",
+  "The number to pull (Leak 3): 'It lives in your transaction-management system and in the agents' texts' -> I have no access to 160 independent contractors' personal phones. Anything that depends on agent texts is not a report I can pull. Limit it to brokerage systems or tell me how to collect it.",
+  "A late showing is a promise broken: 'sent from one system, not from each agent's phone', an 'on my way' message with ETA, 'Open houses staffed by two' -> I can't mandate how ICs run their showings or staff their open houses. This reads like a W-2 field-service company. It needs to be offered as opt-in tooling, not presented as a rule."
+ ],
+ "missing": [
+  "A2P 10DLC brand and campaign registration before any business texting. That's the real blocker to 'turn on an instant text' this week, because unregistered texts get filtered by the carriers.",
+  "Where the re-route switch actually is: Follow Up Boss lead flow, ponds and auto-reassign, kvCORE routing rules, Lofty. Most of this is a setting I already pay for, not a build.",
+  "Routing models other than round-robin. At 160 agents a lot of shops run an ISA team, a pond or first-to-claim, and the playbook should say how the leak looks in each.",
+  "Company-generated leads vs agent-sourced leads. The brokerage only routes the first kind, and the math should say so.",
+  "Transaction-management tools named the way the CRMs are (dotloop, SkySlope, Lone Wolf / Brokermint), with the fields for milestone dates.",
+  "NJ specifics: attorney review, the Consumer Information Statement / brokerage relationship disclosure, and anything from the NJ Real Estate Commission. The playbook admits it did not verify NJ rules.",
+  "A straight answer on what the post-settlement buyer agreement has to contain. 'I read the questions, not the answers' reads like homework not done.",
+  "Agent adoption. How you get ICs to actually use saved replies and a brokerage-sent message is the hardest part of my job, and the playbook only touches it once in the checklist.",
+  "Who wrote this and any proof: a name, one anonymized brokerage result, what happens in the 20 minutes, and a booking link."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "After contract, silence reads as trouble", "fix": "Add NJ attorney review (three business days) and the NY accepted-offer-to-contract stretch as named milestones, with a Template D variant for each, plus the mortgage commitment contingency date.", "why": "That's where my TCs lose deals and get the 'where does it stand' calls, and the playbook claims NJ/NY first."},
+  {"rank": 2, "where": "What the leaks cost you", "fix": "Redefine C as lead-to-closed-deal rate (or add a signed-to-closed factor), split J by lead source net of portal referral fees, and redo the invented example on that basis.", "why": "If I put this number in front of my CEO and the CFO catches that a signed agreement got priced as a closing, I lose the room and the project."},
+  {"rank": 3, "where": "What a diagnostic looks like for a brokerage", "fix": "Add a name and one sentence of background, one anonymized before/after from any brokerage, an agenda for the 20 minutes, and a booking link. Cut 'I have not run this for enough brokerages to know' or turn it into a concrete offer (e.g. a pilot on one office).", "why": "As written it's honest but tells me I can do it myself, and gives me no reason to spend 20 minutes on a call instead."},
+  {"rank": 4, "where": "Most leads die between \"assigned\" and \"touched\"", "fix": "Name the native settings that do the re-route in Follow Up Boss, kvCORE and Lofty, add A2P 10DLC registration as step zero before the instant text, and cover ISA and pond routing as well as round-robin.", "why": "I could ship the re-route rule this week if you told me where the switch is, and the instant text won't deliver without 10DLC."},
+  {"rank": 5, "where": "A late showing is a promise broken in front of the client", "fix": "Cut the BMJ/Cochrane paragraph to one line and reframe the fixes as opt-in tools the brokerage offers ICs (a saved reply, ShowingTime calendar sync), not mandates like two-person open houses.", "why": "It's the weakest leak for a brokerage, the healthcare analogy is where I started skimming, and my managing brokers will laugh at mandating ETA texts to 160 contractors."}
+ ],
+ "best_part": "The 'Score yourself' scorecard. Sixteen yes/sometimes/no questions by leak, with 'a blank means nobody knows, which scores 0'. I'd hand it to all five managing brokers on Monday and have the baseline by Friday.",
+ "cut": "The healthcare reminder meta-analysis paragraph in the late-showing chapter. One line saying 'no showing-specific study exists' is enough.",
+ "stopped_reading_at": "A late showing is a promise broken in front of the client (skimmed from the healthcare analogy on, picked back up at Score yourself and finished)"
+}

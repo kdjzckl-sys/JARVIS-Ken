@@ -1,0 +1,78 @@
+{
+ "slug": "property-management",
+ "seat": "B",
+ "persona": "VP of Operations at a 2,400-door NJ property management firm; owns maintenance dispatch, the vendor bench and the after-hours line.",
+ "scores": {
+  "relevance": 7,
+  "accuracy": 6,
+  "usefulness": 8,
+  "credibility": 7,
+  "clarity": 8,
+  "length": 7,
+  "design_structure": 8,
+  "pull_to_call": 5
+ },
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows where my leaks are, and I'll have coordinators run the Friday 9 p.m. after-hours test call and the over-threshold approval audit on Monday. But it reads like it was researched from outside the dispatch room. There's no NTE, no emergency carve-out, no in-house techs and nothing about the maintenance tools I already pay for, and my CFO would take the leasing cost math apart. I'd take the call only to hear what it does that my current stack doesn't.",
+ "wrong_for_my_industry": [
+  "Leak 3 fix: 'hold the vendor until it comes back' -> No emergency carve-out, and every management agreement I've signed has one. You don't hold a plumber on a burst pipe that's leaking into the unit below. Standard practice is a not-to-exceed (NTE) on the dispatch, plus a change-order approval when the vendor opens the wall and finds more.",
+  "Leak 1 cost: 'M x C x J = fees lost per month' -> A slow reply to an inquiry doesn't lose the lease. The unit leases later to someone else. The real cost is extra vacancy days times daily rent (the owner's loss and my % management fee) plus a delayed leasing fee, not the whole fee. Calling it an 'upper bound' still overstates it badly.",
+  "Invented example: 'Assume 15% of promptly answered inquiries become a signed lease' -> That's high for listing-site inquiries. In my shop lead-to-lease is single digits. Labeled or not, it inflates the $144,000 headline, and that's the number people repeat.",
+  "How to use this: 'Plan on 90 minutes: 30 to read, 60 to pull your numbers' -> Pulling 90 days of work-order timestamps by office, the answering service's call log and 50 estimate/invoice pairs takes days of coordinator time, not an hour.",
+  "Leak 1 workflow: 'The after-hours answering service takes a message and emails it to a box' -> At my size the service pages the on-call tech for emergencies. The leak is in how the service sorts emergencies (no heat, no water, active leak) and in callbacks on the non-emergencies, not a voicemail box checked once a day.",
+  "Leak 2 worksheet: 'R = Work orders reopened or repeated for lack of an update' -> Most reopened work orders are failed first-time fixes (recalls), not missing updates. Lumping them together muddies the one metric my techs and vendors are actually judged on.",
+  "Throughout: assumes every visit goes to a third-party vendor -> At 2,400 doors, in-house maintenance techs take the first call on most work orders. The window-and-silence problem applies to my own staff too, and the fix is different.",
+  "System list: 'AppFolio, Buildium, Yardi or RentManager' -> The product is 'Rent Manager'. Buildium is rarely the system above 2,000 doors. Entrata, RealPage, MRI, ResMan and Propertyware are missing.",
+  "Throughout: 'branch' and 'region' framing -> A 2,400-door NJ firm is often one or two offices. 'Keep another branch as a comparison' doesn't work for me. Portfolios or property types would."
+ ],
+ "missing": [
+  "NTE (not-to-exceed) and change-order language: the actual mechanism for keeping a bill from changing.",
+  "Emergency definitions and the emergency-repair authority in the management agreement.",
+  "In-house techs vs vendors, first-time fix rate and recall rate as the core maintenance metrics.",
+  "Make-ready and unit-turn days, and how they drive vacancy cost.",
+  "A resident turnover cost line in the worksheet: non-renewals tied to maintenance, times turn cost plus vacancy days. That's where the real money in maintenance is.",
+  "Vendor management basics: COI and license tracking, vendor scorecards on window hit rate.",
+  "Any mention of the maintenance and after-hours tools firms my size already run (AppFolio's vendor portal and maintenance add-ons, Yardi Vendor Cafe, Property Meld, Latchel, Lula), and what this does differently.",
+  "NJ specifics, even just named: NJ LAD source-of-lawful-income (voucher) protection, which matters more than 3604(c) for a leasing auto-reply; the NJ Security Deposit Act itemization timeline; heat-season no-heat calls driving winter after-hours volume; municipal rent control and registration.",
+  "A2P 10DLC registration as a practical prerequisite for any business texting, not just TCPA consent.",
+  "Condo/HOA boards as the 'owner' for association portfolios. The approval and statement leaks work differently with a board.",
+  "Who 'I' is and one real before/after from a firm that ran this.",
+  "A fee range for the diagnostic, even a broad one."
+ ],
+ "top_fixes": [
+  {
+   "rank": 1,
+   "where": "An owner who finds a surprise on the invoice starts reading other firms' proposals",
+   "fix": "Replace 'hold the vendor until it comes back' with three things: an NTE on every dispatch, a change-order approval flow when the vendor goes over the NTE, and an explicit emergency carve-out tied to the management agreement's emergency-repair clause. Add NTE to the owner-approval template.",
+  "why": "Holding a vendor on an active leak is how you get a flooded unit below and a second trip charge. Any VP of ops who reads this line knows the writer hasn't run dispatch."
+  },
+  {
+   "rank": 2,
+   "where": "What the leaks cost you, on your own numbers",
+   "fix": "Rebuild Leak 1 as extra vacancy days x daily rent x management fee %, plus the delayed leasing fee, instead of the full fee lost. Drop the example conversion rate to a realistic single digit. Add a resident turnover line: maintenance-driven non-renewals x (turn cost + vacancy days x rent).",
+   "why": "My CFO would throw out the $144,000 in thirty seconds, and then the whole worksheet goes with it. Resident turnover is the biggest dollar figure in maintenance, and it isn't on the page."
+  },
+  {
+   "rank": 3,
+   "where": "The vendor who does not show up costs you the resident and the owner",
+   "fix": "Name the tools already in place: PMS vendor portals, Property Meld, Latchel, answering services that page on-call. Say the leak is that vendors and techs don't update them and the status never reaches the resident. Add in-house techs to the workflow, and add first-time fix rate and recall rate to the number to pull.",
+   "why": "My first thought on 'give the vendor a two-tap way to send on my way' is 'we already pay for that'. Saying what's different is what would get me on the call."
+  },
+  {
+   "rank": 4,
+   "where": "Watch out (Leaks 1 and 3)",
+   "fix": "Add one NJ line to each: NJ LAD source-of-lawful-income protection for leasing auto-replies and templates, the NJ Security Deposit Act timeline for deductions, and A2P 10DLC registration before any texting goes live. A firm-type note for NY works the same way.",
+   "why": "A 'no vouchers' slip in an AI auto-reply is my single biggest fair-housing exposure in NJ, and the federal citation alone doesn't cover it. 'I did not verify any New Jersey rule' is honest, but it tells me the author doesn't know my market."
+  },
+  {
+   "rank": 5,
+   "where": "Score yourself in ten minutes",
+   "fix": "Score each leak as a percent of its own maximum. Leak 1 has 5 questions (max 10) and the others have 3 (max 6), so 'start with the leak where you scored lowest' compares unequal scales. Add one question on NTE use and one on first-time fix rate.",
+   "why": "The 30-day plan hinges on picking the lowest leak. Raw points will pick the wrong one."
+  }
+ ],
+ "best_part": "The 'number to pull' boxes with the actual timestamp fields. The best line is 'Arrival time is usually missing. If it is, that missing field is your finding,' along with the Friday 9 p.m. call to my own after-hours line. Both are things I can do this week with no budget.",
+ "cut": "The long survey-caveat paragraph under the 81%/58% stats, the Buildium 84% aside and the BMJ clinic no-show analogy. One line of caveat each is enough. The hedging takes up more room than the facts.",
+ "stopped_reading_at": "What the leaks cost you, on your own numbers. I skimmed from there and jumped to Templates."
+}

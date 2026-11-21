@@ -26,7 +26,7 @@ row = {"id": "x-co", "company": "X Co", "dm": "Jo Smith", "state": "NJ",
        "thread": {"greeting": "Hi Jo,", "last_sent": "2026-11-17", "entry_id": "E"}}
 
 # every step x every sector renders, passes the voice check, never names a price, stays short
-for step in (2, 3, 4, 5):
+for step in range(2, 8):
     for sec in [k for k, v in SEQ["sectors"].items() if isinstance(v, dict)]:
         bodies = F.candidates(step, row, sec, SEQ, mon)
         check(f"fu{step} {sec} renders", bool(bodies), True)
@@ -54,9 +54,9 @@ check("ask days over Thanksgiving", F.ask_days(dt.date(2026, 11, 25), set(SEQ["a
 
 # Pacific leads get a Pacific time; step 4 carries the booking link
 ca = {**row, "state": "CA"}
-b4, _, _ = F.choose(F.candidates(4, ca, "title-escrow", SEQ, mon), [], [])
+b4, _, _ = F.choose(F.candidates(6, ca, "title-escrow", SEQ, mon), [], [])
 check("PT time", "Pacific" in b4, True)
-check("fu4 link", "utm_content=fu4" in b4, True)
+check("fu6 link", "utm_content=fu6" in b4, True)
 
 # two same-sector leads on the same day don't get the same email
 r2 = {**row, "id": "y-co", "thread": {**row["thread"], "greeting": "Hi Al,"}}

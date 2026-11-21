@@ -1,0 +1,40 @@
+{
+ "slug": "construction",
+ "seat": "A",
+ "persona": "Owner of a $45M residential HVAC, plumbing and electrical contractor, 4 branches in NJ, running on ServiceTitan.",
+ "scores": {"relevance": 5, "accuracy": 6, "usefulness": 6, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 3},
+ "overall": 5,
+ "book_call": "no",
+ "why": "It name-checks ServiceTitan and New Jersey, but it reads like it was written for a remodeler with foremen and multi-week jobs, and it skips the leaks I actually manage every Monday: CSR booking rate, unsold replacement estimates and memberships. The Saturday-night form test and the best-branch-versus-worst-branch math are worth my time, but nothing here shows they know ServiceTitan better than my own account rep, and the diagnostic page says outright they haven't done this for enough contractors, so I'm not giving them a call slot.",
+ "wrong_for_my_industry": [
+  "Leak 1, 'Often it pings one estimator who is in an attic or on another site' -> In residential HVAC, plumbing and electrical, calls and web bookings land with CSRs or a call center who book straight onto the ServiceTitan dispatch board. Nobody routes a no-heat call to an estimator. The leak is abandoned calls and CSR booking rate, not estimator routing.",
+  "Leak 1 heading, 'Most quote requests are lost before an estimator ever calls' -> My customers mostly don't 'request quotes'. They have no heat or a leak and want a tech today. Also, the word 'Most' has nothing behind it: the body admits there is no data.",
+  "Leak 2 fix steps 2 and 3 (day-before reminder, 'on my way' text with an ETA) -> ServiceTitan already sends appointment reminders and technician on-the-way texts with tracking. Telling me to build them makes me think the author has never used it. The real questions are whether they're turned on at every branch and whether dispatch moves the arrival window when a tech runs long.",
+  "Leak 3 'Watch out', FTC Cooling-Off -> Only the emergency waiver is mentioned. As I understand it, the rule also excludes repair and maintenance visits the customer asked for, and anything extra sold on that visit falls back under the rule. That carve-out covers most of my service work. My real exposure is the replacement system or membership a tech sells during a service call, and the playbook never says so.",
+  "Leak 3 and Leak 4 vocabulary ('foreman', 'crew opens a wall and finds rot', 'Buildertrend or Procore', 'superintendent', 'multi-week job') -> That's remodel and GC language. My installs are mostly one- or two-day changeouts. We say tech, install lead, comfort advisor, dispatcher, and the change order lives in ServiceTitan estimates and invoices, not Procore.",
+  "Leak 4, 'A short weekly update on every open job' -> Most of my jobs open and close the same day or within two days, so a weekly update cadence doesn't fit. For me, this leak is really follow-up on unsold estimates and after installs.",
+  "Scorecard, 'Do bid invitations and RFIs sit in a log with an owner and a due date?' -> Doesn't apply to residential service, and it eats 2 of my 32 points."
+ ],
+ "missing": [
+  "CSR booking rate and abandoned-call rate by CSR, branch and hour. ServiceTitan reports these, and they are the first numbers I'd expect in a Leak 1 for my trade.",
+  "Unsold estimate follow-up on replacement and install quotes, which is the biggest dollar leak in residential HVAC.",
+  "Memberships and maintenance agreements: renewals, visits owed, and the shoulder-season capacity they protect.",
+  "Recall and callback rate by tech, as a quality leak that costs both a truck roll and a review.",
+  "Seasonal surge: what happens to the queue on the first 95-degree day or the first cold snap, when call volume triples.",
+  "Tech-generated leads, meaning the handoff from a service call to a comfort advisor for a replacement.",
+  "The exact ServiceTitan report or field where each 'number to pull' lives. 'Your CRM timestamps' is too vague for my office manager to act on.",
+  "Whether NJ's home improvement contract rules apply to work done under a master plumber, electrical contractor or HVACR license, which have their own NJ boards.",
+  "A clear call to action: that the 20-minute call is free, what we'd cover in it, who's on it and how to book. The page only says the fee is 'quoted on the call'.",
+  "Any proof at all, even one anonymized multi-branch home-service shop, and confirmation that they can read ServiceTitan reports directly."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The short version (and the edition as a whole)", "fix": "Either add a home-services lane that rewrites Leaks 1, 2 and 4 in service vocabulary (CSR, booking rate, dispatch board, tech, comfort advisor, membership, unsold estimate, recall), or retitle this edition plainly for remodelers and GCs.", "why": "By page 3 I'm reading about foremen and rot behind walls, and I decide this isn't about my company."},
+  {"rank": 2, "where": "Leak 1: Most quote requests are lost before an estimator ever calls", "fix": "Swap estimator routing for the call-center reality: abandoned calls, booking rate by CSR and by hour, and online booking. Add unsold replacement-estimate follow-up as its own number to pull and its own fix. Drop 'Most' from the heading unless a source backs it.", "why": "Those are the numbers I review every week, and unsold estimates are where the real money is. An unsupported 'Most' in the first heading makes me doubt everything after it."},
+  {"rank": 3, "where": "Leak 2: The crew that misses the window", "fix": "Say up front that ServiceTitan already sends reminders and on-my-way texts. Change the fix to: confirm they're on at every branch, check that dispatch updates the arrival window when a tech runs over, and name the report that shows late arrivals by tech.", "why": "Being told to build what I already pay for kills credibility. Being told to check whether my branches actually use it is something I'd do this week."},
+  {"rank": 4, "where": "Leak 3 'Watch out' (FTC Cooling-Off and NJ rules)", "fix": "Add the customer-requested repair and maintenance exclusion and point at the real exposure: replacements and memberships sold during a service visit. Say whether the N.J.A.C. 13:45A-16 written-contract rules reach licensed plumbing, electrical and HVACR work.", "why": "My attorney would catch the gap in five minutes, and after that I'd stop trusting the rest of the book."},
+  {"rank": 5, "where": "What a diagnostic looks like for a contractor", "fix": "End with a clear CTA (free 20-minute call, what's covered, who's on it, how to book). Add one anonymized example from a multi-branch home-service shop, and say you can work from ServiceTitan reports directly. Replace 'I have not run this for enough contractors' with a plain statement of what you have done.", "why": "Right now there's neither a reason nor a way to book, and to a $45M owner the honesty reads as 'we're new, learn on your dime.'"}
+ ],
+ "best_part": "'The prize is the gap': take my best branch on each leak and price what the other three would recover at its rate, with the worked arithmetic. With 4 branches that's exactly how I already think, and it beats any industry benchmark.",
+ "cut": "The 'What it sounds like' composite quotes in every leak. They're admittedly made up, they repeat what the heading already says, and cutting all four saves most of a page.",
+ "stopped_reading_at": "Leak 3, 'Where it hides in your workflow' (the rot-in-the-wall and Procore paragraph). I skimmed Leak 4, came back for the scorecard and cost worksheet, and skimmed the rest."
+}

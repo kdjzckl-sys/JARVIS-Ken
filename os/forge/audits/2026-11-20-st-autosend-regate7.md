@@ -8,7 +8,7 @@ verdict: SHIP on 59f29c63bd98fb41da21ea70c3e14703aa9376bdd22cffb91db95041f5cfaad
 p0_count: 0
 p1_count: 2
 p2_count: 1
-p3_count: 3
+p3_count: 4
 vision_topics: 1
 top_finding: The batch closes every regate-6 row (56/56 and 7/7; suites 137 and 26 green on both interpreters), but 42 of 65 new literal rows pass the guard and 37 did the damage for real in a sandbox. One PowerShell line, `Set-Content <venv>\Lib\site-packages\x.pth 'import ...'`, puts code into the armed sender before any check runs. The 3.11 send interpreter's stdlib (AppData/Roaming/uv) is outside both fences. And `bash -lc "cp ..."`, `echo "$(cp ...)"`, a `#` comment, `GIT_EDITOR=... git commit` and `git --attr-source status bisect` each rewrite guard.ps1.
 ---
@@ -67,6 +67,9 @@ The suites ran without `-B`, as before, so gitignored `__pycache__` entries may 
   - the venv-root `.pth`;
   - the fence across a junction;
   - `__file__` spoofing.
+- **`probe_fence_recur.py`**, both interpreters (the coordinator's added item, RG7-P3-4):
+  - is `importlib.machinery` loaded at startup, after writethrough's imports, and after run.py's;
+  - what happens if the fence is installed while it isn't.
 - **Latency** (`guard_latency7.py`, `guard_latency7b.py`): rg7 against an rg6 guard copy, sequential, then interleaved.
 - **Read-only checks.** `pyvenv.cfg`, the venv's `sys.path`, the uv junction, preflight/send-next ordering, writethrough.py, and probe.ps1.
 
@@ -98,7 +101,7 @@ The suites ran without `-B`, as before, so gitignored `__pycache__` entries may 
 | 1 | Check under both quoting models (any violation denies) instead of denying a desync | **Accept.** The union checks every reading in which either model sees a command, and it doesn't break `python -c "print(\"x\")"` or PS backtick escapes, which my desync-deny would have. **The residual "both models wrong" case is real, but the stricter form wouldn't catch it.** In I7-I17 both models agree with each other, and both are wrong about the shell, so no desync ever fires. What's needed is to model or deny the five constructs (RG7-P1-1(b)), not desync-deny. |
 | 2 | git read allowlist additions and the `-c` key allowlist | **Accept both.** All 13 added verbs are read-only. The `config`/`remote`/`stash`/`tag`/`worktree` sub-rules are tight, and the `-c` list holds (G20). **Not sufficient:** the read verbs run configured commands. `status`, `diff` and `add` run `core.fsmonitor`; `commit` runs the editor and hooks; `diff` runs the external diff; `fetch` runs `--upload-pack`. That configuration also arrives through the environment, through `~/.gitconfig`, and through `--git-dir`. And `--attr-source` takes a value the parser doesn't skip (G15). See RG7-P1-1(d). |
 | 3 | Write-only fences for the gate dirs (run allowed, write denied) | **Accept the shape.** A seat must run `os/career/outreach/cli.py` and must not plant beside it. **Reject the implementation** as complete. It fires only for `GWriteVerbs` and `>`/`>>` redirects, so Set-Content, Out-File, Add-Content, Tee-Object, tee, `>|`, `>&file`, `git log --output`, `sed w` and mkdir all write there (V1-V12, executed). RG7-P1-2(a). |
-| 4 | Import fence installed only from `__main__` | **Accept the condition, reject the placement.** It installs at run.py:967, after run.py:60 `import transport`, which runs transport.py:48 `import websockets`. So policy, transport, ledger, websockets and every stdlib module they pull in are imported before the fence exists, with `HERE` at `sys.path[0]`. Move the install to the top of run.py, before the `sys.path.insert`, under `if __name__ == "__main__":`. The suite imports run as a module, so the spawn test is untouched. |
+| 4 | Import fence installed only from `__main__` | **Accept the condition, reject the placement.** It installs at run.py:967, after run.py:60 `import transport`, which runs transport.py:48 `import websockets`. So policy, transport, ledger, websockets and every stdlib module they pull in are imported before the fence exists, with `HERE` at `sys.path[0]`. Move the install to the top of run.py, before the `sys.path.insert`, under `if __name__ == "__main__":`. The suite imports run as a module, so the spawn test is untouched. **This move needs RG7-P3-4 fixed first:** installed before `importlib.machinery` is loaded, the fence recurses. |
 | 5 | `click_audit()` only when armed | **Accept: it's equivalent.** Preflight uses the same exact comparison (run.py:542, against :531), and `_send_next` returns at :795-799, before `T.Session` at :812, when there is any blocker. So an unarmed run never reaches `before_click`. |
 | 6 | RG6-P3-1 left open (OUTCRY's `snapshot`/`connect` unpinned) | **Accept not pinning them** (churn). The child has a sharper problem now, though: it loads `mark_sent` itself by name. RG7-P2-1 supersedes P3-1. |
 | 7 | RG6-P3-2 wrapper held until probe row `missing-skip` reports | **Accept.** The `subagent_client.py` byte-match is a real constraint, and the first half (`exit 2` on unreadable JSON) is in. When it lands, add an explicit hook `timeout` in the same edit (Task 4). |
@@ -278,7 +281,7 @@ A sequential first run showed Write at 7.5 s against 2.8 s. That was load drift,
   - `:145-162`: lazy `snapshot`/`connect`.
 - **What:** this is RG6-P1-2's V1/V2 class, in the lane's second process. A `bin/network/mark_sent/` package, a `.pyd`, or a stdlib-named module such as `argparse.py` beats the pinned file, and nothing in the child checks. V10/V11 plant `argparse.py` there with tee or Set-Content, and V12 makes the package dir.
 - **Why it matters:** the child runs after `s.stop()` with the arm variable stripped, so it can't send. But it writes the contact file and outcomes the next send reads (`first_touch`, `blocked_by`). And it is arbitrary code on a schedule, inside a process the pin claims to cover.
-- **Fix (XS, pinned):** load `mark_sent` with `spec_from_file_location` from its exact path, and install the same `_PinnedImportFence` in writethrough's `__main__`. For `snapshot`/`connect`: either load them by exact path, with their hashes in a sidecar, or let the child's fence refuse them, so the write-through defers and Kenneth sees it.
+- **Fix (XS, pinned):** load `mark_sent` with `spec_from_file_location` from its exact path, and install the same `_PinnedImportFence` in writethrough's `__main__`, after RG7-P3-4 is fixed. As written, the fence recurses in this child (measured). For `snapshot`/`connect`: either load them by exact path, with their hashes in a sidecar, or let the child's fence refuse them, so the write-through defers and Kenneth sees it.
 - **Effort:** XS.
 
 ### P3
@@ -306,6 +309,28 @@ A sequential first run showed Write at 7.5 s against 2.8 s. That was load drift,
   - add `missing-bypass`;
   - make a deny PASS require result text matching `permission|denied|not allowed`, and record the text in the JSON.
 - **Effort:** XS. Neither gap blocks Kenneth running it now: the current rows answer the main question.
+
+#### [RG7-P3-4] The import fence imports inside its own `find_spec` and recurses if it's installed early (coordinator's item; the same pattern stark hit in Track B)
+- **Where:** run.py:497-498. `_PinnedImportFence.find_spec` runs `import importlib.machinery` on every call.
+- **What:** this is measured with `probe_fence_recur.py` on 3.14.3 and 3.11.15, under `-I`.
+  - **When `importlib.machinery` is loaded:**
+    - at bare interpreter startup: no, on both;
+    - after writethrough.py's own imports (`os re sys tempfile uuid pathlib`): no, on both;
+    - after run.py's top-level imports: yes, on both.
+  - **What happens if it isn't loaded.** With the module removed from `sys.modules` and the fence installed, the first by-name import raises `RecursionError` on both. The `import` statement inside `find_spec` goes back through `meta_path` to the fence, which imports again. The module lock is re-entrant for the same thread, so nothing breaks the loop.
+- **Is it reachable today? No, in no real st-autosend process.**
+  - **The run.py CLI** (`check`, `hooks`, `status`, `digest`, `killcheck`, `manifest`, `send-next`, `venv-pin`) installs the fence at run.py:967, after the top-level imports have loaded `importlib.machinery`. The `import` inside `find_spec` is then a `sys.modules` hit.
+  - **The writethrough child** never installs the fence.
+  - It is safe by import order, not by design.
+- **When does it become reachable?** Two fixes in this audit move the fence to where the module isn't loaded yet:
+  - ruling 4 / RG7-P1-2(c): install before the imports;
+  - RG7-P2-1: install the fence in the child.
+- **What happens if it fires:** it fails closed, but it breaks the lane.
+  - In the parent: a gate load turns into `GateUnavailable` (`_scoped` catches `Exception`, and `RecursionError` is one). Any other import crashes the run before Chrome. Or, mid-session, it leaves a CLICKING row for the next run to reconcile from Sent, which is the existing crash path.
+  - In the child: it crashes `load_mark_sent()`, so the write-through defers.
+  - I found no path where it turns into an allow.
+- **Fix (XS, pinned; ANVIL's post-regate batch):** move `import importlib.machinery` to the top of run.py, and add a re-entry guard (a thread-local flag; on re-entry return `None`), as stark did. Land it in the same batch as, or before, moving the fence install or adding it to the child. Test: install the fence in a fresh `-I` process that has not loaded `importlib.machinery`, then import a stdlib module. It must import cleanly, and a plant under the root must still refuse.
+- **Effort:** XS.
 
 ## Ruled out
 
@@ -341,7 +366,7 @@ These are command-text and path globs, so RG7-P1-1's classes beat them too. They
    Then regate 4's step 7, unchanged.
 4. **Kenneth:** run probe.ps1 and paste the verdict lines. If `missing-skip` FAILs, RG6-P3-2's wrapper becomes P1 and lands before anything else.
 5. **The unattended arm (task registration).** It stays blocked on RG7-P1-1 and RG7-P1-2.
-   - **My recommendation:** ANVIL lands RG7-P1-2 (b)-(d), RG7-P2-1 and the two P3s in pinned code. That is one small regate-8 delta, all Python.
+   - **My recommendation:** ANVIL lands RG7-P1-2 (b)-(d), RG7-P2-1 and RG7-P3-1/P3-2/P3-4 in pinned code, with RG7-P3-4 first. That is one small regate-8 delta, all Python.
    - Gate the arm on **Track B**, with the sender principal owning a venv and interpreter that lionelke can't write. Not on more text-guard rounds.
    - If Kenneth wants to arm before Track B, he writes down that he accepts the text-layer residue, with this audit's Task 2 as the list.
 
@@ -366,4 +391,4 @@ These are command-text and path globs, so RG7-P1-1's classes beat them too. They
 
 ## Next pass
 
-Regate 8 should be a Python-only delta: RG7-P1-2 (b)-(d), RG7-P2-1, RG7-P3-1 and RG7-P3-2, in run.py and writethrough.py, plus the guard's interpreter-dir fence (RG7-P1-2 (a)/(b)). Rerun `probe_r7_py.py` with every row expected to refuse, and `guard_probe_r7.py`'s V rows. Then Track B's gate, which must show that the sender principal's venv and interpreter are not writable by lionelke. Kenneth's probe.ps1 result comes first. All scripts are in scratchpad `dfe489bc…/scratchpad`.
+Regate 8 should be a Python-only delta: RG7-P3-4 first, then RG7-P1-2 (b)-(d), RG7-P2-1, RG7-P3-1 and RG7-P3-2, in run.py and writethrough.py, plus the guard's interpreter-dir fence (RG7-P1-2 (a)/(b)). Rerun `probe_r7_py.py` with every row expected to refuse, `probe_fence_recur.py` with the fence installed at its new place (it must import cleanly), and `guard_probe_r7.py`'s V rows. Then Track B's gate, which must show that the sender principal's venv and interpreter are not writable by lionelke. Kenneth's probe.ps1 result comes first. All scripts are in scratchpad `dfe489bc…/scratchpad`.

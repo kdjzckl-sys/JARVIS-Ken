@@ -1,5 +1,5 @@
 {
-    "built":  "2026-11-20T22:29",
+    "built":  "2026-11-20T23:52",
     "account":  "SHU Outlook (read only)",
     "drafts":  [
                    {
@@ -1209,6 +1209,94 @@
                        "modified":  "2026-11-20",
                        "categories":  "Follow-up touch 2",
                        "conv":  "65A8C9D63A9143BAA1A1CF6A263A85BC"
+                   },
+                   {
+                       "to":  "dfriedman@chemedhealth.org",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Following up on my call",
+                       "modified":  "2026-11-20",
+                       "categories":  "Auctus follow-up 2",
+                       "conv":  "DC5AA89FC7B8460F9AFDBCF0E624A2BF"
+                   },
+                   {
+                       "to":  "service@goldcpm.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Following up on my voicemail",
+                       "modified":  "2026-11-20",
+                       "categories":  "Auctus follow-up 2",
+                       "conv":  "28DA2E967EA44812AB0A4DF0884B2837"
+                   },
+                   {
+                       "to":  "nelson@chenagency.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Following up on my call",
+                       "modified":  "2026-11-20",
+                       "categories":  "Auctus follow-up 2",
+                       "conv":  "600A2EB570AB478DBA200BF2734AD4C3"
+                   },
+                   {
+                       "to":  "ehernandez@petrabestrealty.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: AI In Petra Realty",
+                       "modified":  "2026-11-20",
+                       "categories":  "Auctus follow-up 2",
+                       "conv":  "7FA9A630833D453CAF5BD557B4E0BFE9"
+                   },
+                   {
+                       "to":  "info@newventureescrow.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Following up on my call",
+                       "modified":  "2026-11-20",
+                       "categories":  "Auctus follow-up 2",
+                       "conv":  "587EDAAE2450434E95725920A8A1E643"
+                   },
+                   {
+                       "to":  "jmitchell@berkshireglobal.com",
+                       "folder":  "Drafts",
+                       "subject":  "Six mandates since July",
+                       "modified":  "2026-11-20",
+                       "categories":  "Auctus first touch",
+                       "conv":  "F93CFD0BD4924E30AB2760190007917D"
+                   },
+                   {
+                       "to":  "eryan@edryanrealestategroup.com",
+                       "folder":  "Drafts",
+                       "subject":  "After Paige\u0027s LIBOR election",
+                       "modified":  "2026-11-20",
+                       "categories":  "Auctus first touch",
+                       "conv":  "4A54BEAEA8D14ABB971A796D07D80498"
+                   },
+                   {
+                       "to":  "pparker@patrickparkerrealty.com",
+                       "folder":  "Drafts",
+                       "subject":  "Two offices, one broker-owner",
+                       "modified":  "2026-11-20",
+                       "categories":  "Auctus first touch",
+                       "conv":  "D3FF45B25EAA40649C3D5AD6272F3414"
+                   },
+                   {
+                       "to":  "summer_fellows@thrivecap.com",
+                       "folder":  "Drafts",
+                       "subject":  "Thrive Summer Fellowship 2027 question",
+                       "modified":  "2026-11-20",
+                       "categories":  "",
+                       "conv":  "51C3753C38A245CC95619ECFCA7C9478"
+                   },
+                   {
+                       "to":  "talentacquisition@newyorklife.com",
+                       "folder":  "Drafts",
+                       "subject":  "Question on 2027 Strategy \u0026 Ops internship",
+                       "modified":  "2026-11-20",
+                       "categories":  "",
+                       "conv":  "0087F43A55394E1E9714A44A51776886"
+                   },
+                   {
+                       "to":  "lib@berkeley.edu",
+                       "folder":  "Drafts",
+                       "subject":  "Berkeley Trading Competition 2027 question",
+                       "modified":  "2026-11-20",
+                       "categories":  "",
+                       "conv":  "FCF111CE7F9B4C09BDE41DEED596C727"
                    },
                    {
                        "to":  "syoon@chelsealighting.com",

@@ -635,6 +635,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         "emails": emails[: caps["emails"]], "emails_over_cap": max(0, len(emails) - caps["emails"]),
         "linkedin": links[: caps["linkedin"]], "linkedin_over_cap": max(0, len(links) - caps["linkedin"]),
         "new": [r["id"] for r in new],
+        "totals": {c: len(v) for c, v in by_ch.items()},
         "replies": sorted(replies, key=lambda r: r.get("date", ""), reverse=True),
         "bounced_seen": sorted(bounced),
         "dead_drafts": dead_drafts,
@@ -695,7 +696,9 @@ def render(p: dict) -> str:
           "| # | Lead | Ask for | Phone | Their hours | Step | Why them | Last note |",
           "|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(p["calls"], 1):
-        step = r["step"] + (" (new)" if r.get("new") else "") + (f" +{r['overdue']}d late" if r.get("overdue") else "")
+        of = p.get("totals", {}).get("call")
+        step = (r["step"] + (f" of {of}" if of and r["step"].startswith("call-") else "") + (" (new)" if r.get("new") else "")
+                + (f" +{r['overdue']}d late" if r.get("overdue") else ""))
         L.append(f"| {i} | {cell(r['company'])} `{r['id']}` | {cell(r['dm'])} | {cell(r['phone'])} | {r['window_et']} | "
                  f"{step} | {cell(r['signal'])[:120]} | {cell(r['last_note'] or '(none yet)')[:100]} |")
     if p["calls_over_cap"]:
@@ -709,7 +712,7 @@ def render(p: dict) -> str:
     for i, r in enumerate(p["emails"], 1):
         status = r.get("followups") or r.get("draft") or ("NEEDS DRAFTING · " + cell(r["signal"])[:90])
         L.append(f"| {i} | {cell(r['company'])} `{r['id']}` | {cell(r['email'])} ({r['email_why']}) | "
-                 f"{r['step']}{' (new)' if r.get('new') else ''} | {cell(status)} |")
+                 f"{r['step']} of {p.get('totals', {}).get('email', '?')}{' (new)' if r.get('new') else ''} | {cell(status)} |")
     if p.get("dead_drafts"):
         L += ["", "**Don't send these.** The address bounced or is suppressed, but a draft to it is still in SHU Outlook "
               "Drafts. Delete each one by hand; the lead stays on calls and LinkedIn.", "",
