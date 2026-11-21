@@ -125,9 +125,9 @@
           "I'm trying to learn how firms like yours handle {leak5}, and you'd know better than most."
         ],
         "ask": [
-          "Any chance you are free for a call {d1} or {d2} afternoon?",
+          "Any chance you're free for a call {d1} or {d2} afternoon?",
           "Would {d1} or {d2} afternoon work for a call?",
-          "If you are open to a call, I am happy to work around your week."
+          "If you're open to a call, I'm happy to work around your week."
         ]
       }
     },
