@@ -32,7 +32,7 @@ Because public reviews are thin, the sheet from section 3 of the core edition is
 
 **Where it shows.** A service request that waits for one named adviser. A website inquiry that reaches a general inbox. An after-hours or trading-hours message that is not routed. For a boutique investment bank or broker-dealer, an inbound inquiry from an issuer or investor that waits for a senior banker.
 
-**The sector fix.** An acknowledgment sent within minutes with an owner and a time for the real reply. A service queue with a named owner and a backup. For prospect inquiries, an immediate reply and a booking link. Check with compliance on what an automatic message may say and how it must be retained, and confirm the texting and email rules that apply to you.
+**The sector fix.** An acknowledgment sent within minutes with an owner and a time for the real reply. A service queue with a named owner and a backup. For prospect inquiries, an immediate reply and a booking link. Check with compliance on what an automatic message may say and how it must be retained, confirm the texting and email rules that apply to you, and send client messages only through channels your firm archives.
 
 ### Leak 2: Nobody showed up on time
 
@@ -64,8 +64,11 @@ FINRA's 2025 arbitration statistics list customer controversy types as legal cau
 
 ### Rules I checked, so you can bring them to compliance
 
-- **SEC.** The Investment Advisers Act marketing rule is 17 CFR 275.206(4)-1, titled "Investment adviser marketing." It sets general prohibitions on what an advertisement may do, and it defines a testimonial as a statement by a current client or investor. Source: https://www.law.cornell.edu/cfr/text/17/275.206(4)-1
+- **SEC.** The Investment Advisers Act marketing rule is 17 CFR 275.206(4)-1, titled "Investment adviser marketing." It sets general prohibitions on what an advertisement may do, and paragraph (e)(17) defines a testimonial as a statement by a current client, or by an investor in a private fund the adviser advises, about their experience with the adviser or its people. Source: https://www.law.cornell.edu/cfr/text/17/275.206(4)-1
 - **FINRA.** Rule 2210, "Communications with the Public," requires that member communications be fair and balanced and bars false, exaggerated, unwarranted, promissory or misleading statements. Paragraph (d)(6) sets standards for testimonials. Source: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+- **FINRA, for templates.** Under Rule 2210(a)(5), a written or electronic communication sent or made available to more than 25 retail investors within any 30 calendar days is a "retail communication," and under (b)(1)(A) a qualified registered principal must approve each one before its first use. A reusable client-message template can cross that line. Ask compliance how yours is classified before it goes live. Same source.
+- **Records.** Every automated message is a firm record. An adviser must keep written communications sent and received that relate to advice, recommendations, the movement of funds or securities, and orders (17 CFR 275.204-2(a)(7)). A broker-dealer must keep all communications relating to its business as such (17 CFR 240.17a-4(b)(4)). A message sent from a channel your firm does not archive is a records problem before it is a service win. Sources: https://www.law.cornell.edu/cfr/text/17/275.204-2 and https://www.law.cornell.edu/cfr/text/17/240.17a-4
+- **Client data with outside parties.** Regulation S-P, as amended, requires written policies and procedures for overseeing service providers, including due diligence and monitoring (17 CFR 248.30(a)(5)). If any client record leaves your firm for this work, including to an outside reviewer like me, settle that with compliance first. Source: https://www.law.cornell.edu/cfr/text/17/248.30
 
 I am naming these so you know where to look, not telling you what they permit. Whether a given review, testimonial, message or template is allowed depends on your registration and facts. Ask your compliance team or counsel.
 
@@ -81,7 +84,7 @@ Cross-check the internal tags against the systems an advisory firm already runs.
 - **Meeting and deliverable calendars:** scheduled against held, rescheduled, and late.
 - **The complaint log your compliance team already keeps,** and client survey or NPS comments, coded to the four leaks.
 
-Compare teams per 100 households or per 100 mandates so a large team does not look worst by size alone.
+Compare teams per 100 households or per 100 mandates so a large team does not look worst by size alone. Run this inside the firm. Before any of these records go to anyone outside it, see the Regulation S-P line above.
 
 ## example
 
