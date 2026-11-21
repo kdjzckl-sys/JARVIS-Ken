@@ -10,8 +10,8 @@ how_kenneth_knows: "LinkedIn 1st-degree connection (headline 'Equity Trader at B
 status: replied
 sourced: 2026-10-28
 first_touch: 2026-10-28
-last_touch: 2026-10-29
-next_touch: 2026-10-29
+last_touch: 2026-11-17
+next_touch: 2026-11-21
 priority: high
 pirate_overlap: false
 email: ""
@@ -52,3 +52,4 @@ CANCELLED 10-29: he replied. Kenneth answers in LinkedIn and books the call (car
 - 2026-10-28 - **First touch SENT** by Kenneth (LinkedIn DM, Theo template, asks Wed or Fri next week). Logged by JARVIS.
 - 2026-10-29 - **Jack replied.** The LinkedIn digest reached the SHU inbox at 11:44 ET ("Jack just messaged you", 1 new message). The digest doesn't include the text, so it's unread here. Ledger: mark_reply jack-cameron --date 2026-10-29 (OUTCRY). Follow-up cancelled. Call card: os/career/calls/2026-10-29-jack-cameron-call-card.md.
 - 2026-11-01 - Connect queue served `report_back`. **Not drafted.** No call has happened yet, and his 10-29 reply text has never been read (only the digest reached the SHU inbox), so there is no advice to report back on and nothing safe to answer blind. Kenneth's move: read his reply in LinkedIn and answer per the call card. (extro-daily)
+- 2026-11-17 07:35 ET - **Jack messaged again on LinkedIn** (read live 11-20): "Hey sorry I'm not on here much, shoot me an email at Jack.cameron@barclays.com and we'll have something on the calendar for early next week". As of 11-20, the SHU mailbox shows NO email from Kenneth to jack.cameron@barclays.com (Gmail not checked). **Owed: Kenneth emails Jack.** An email draft was given in chat on 11-20. NOT SENT.
