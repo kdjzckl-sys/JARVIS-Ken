@@ -39,7 +39,7 @@ function Get-RegValue([string]$Path, [string]$Name) {
 }
 
 function Get-RegNames([string]$Path) {
-    try { return @((Get-Item -LiteralPath $Path -ErrorAction Stop).GetValueNames()) } catch { return @() }
+    try { return ,@((Get-Item -LiteralPath $Path -ErrorAction Stop).GetValueNames()) } catch { return ,@() }
 }
 
 Write-Host "sender-principal preflight, $(Get-Date -Format 'yyyy-MM-dd HH:mm') on $env:COMPUTERNAME as $env:USERDOMAIN\$env:USERNAME"
@@ -47,7 +47,7 @@ Write-Host ''
 
 # ---------------------------------------------------------------- 1. this token
 $elevated = Test-KitElevated
-$groups = @(& whoami.exe /groups /fo csv 2>$null | ConvertFrom-Csv)
+$groups = @((Invoke-KitNative 'whoami.exe' @('/groups', '/fo', 'csv')).Lines | ConvertFrom-Csv)
 $adminRow = @($groups | Where-Object { $_.SID -eq $script:KitSidAdmins })
 $label = @($groups | Where-Object { $_.'Group Name' -like 'Mandatory Label\*' } | ForEach-Object { $_.'Group Name' })
 $adminState = 'not a member'
@@ -60,7 +60,7 @@ if ($adminRow.Count -gt 0) {
 }
 
 # ---------------------------------------------------------------- 2. domain, Entra, Intune
-$ds = @(& dsregcmd.exe /status 2>$null)
+$ds = @((Invoke-KitNative 'dsregcmd.exe' @('/status')).Lines)
 function Get-DsValue([string]$Key) {
     $line = $ds | Where-Object { $_ -match ('^\s*' + [regex]::Escape($Key) + '\s*:\s*(.*)$') } | Select-Object -First 1
     if ($line -and $line -match ('^\s*' + [regex]::Escape($Key) + '\s*:\s*(.*)$')) { return $Matches[1].Trim() }
@@ -104,20 +104,20 @@ $existing = @($users | Where-Object { $_.Name -eq $SenderUser })
 if ($existing.Count -gt 0) {
     $sid = $existing[0].SID.Value
     $isAdmin = $false
-    $adm = @(& net.exe localgroup Administrators 2>$null)
+    $adm = @((Invoke-KitNative 'net.exe' @('localgroup', 'Administrators')).Lines)
     if ($adm -match ('^' + [regex]::Escape($SenderUser) + '$')) { $isAdmin = $true }
     if ($isAdmin) { Add-Result 'BLOCKED' "user $SenderUser" "exists ($sid) and is a local ADMINISTRATOR: the sender must be a standard user" }
     else { Add-Result 'GO' "user $SenderUser" "already exists ($sid), not in Administrators; setup-sender will reuse it" }
 } else {
     Add-Result 'GO' "user $SenderUser" 'does not exist yet; setup-sender -Step User creates it'
 }
-$admins = @(& net.exe localgroup Administrators 2>$null | Where-Object { $_ -and $_ -notmatch '^(Alias name|Comment|Members|-+|The command completed)' })
+$admins = @((Invoke-KitNative 'net.exe' @('localgroup', 'Administrators')).Lines | Where-Object { $_ -and $_ -notmatch '^(Alias name|Comment|Members|-+|The command completed)' })
 Add-Result 'GO' 'local Administrators' (($admins | ForEach-Object { $_.Trim() }) -join ', ')
-$usersGrp = @(& net.exe localgroup Users 2>$null | Where-Object { $_ -and $_ -notmatch '^(Alias name|Comment|Members|-+|The command completed)' })
+$usersGrp = @((Invoke-KitNative 'net.exe' @('localgroup', 'Users')).Lines | Where-Object { $_ -and $_ -notmatch '^(Alias name|Comment|Members|-+|The command completed)' })
 Add-Result 'GO' 'local Users group' (($usersGrp | ForEach-Object { $_.Trim() }) -join ', ')
 
 # ---------------------------------------------------------------- 4. password policy
-$na = @(& net.exe accounts 2>$null)
+$na = @((Invoke-KitNative 'net.exe' @('accounts')).Lines)
 $maxAge = ($na | Where-Object { $_ -match 'Maximum password age' }) -replace '.*:\s*', ''
 $minLen = ($na | Where-Object { $_ -match 'Minimum password length' }) -replace '.*:\s*', ''
 $lock = ($na | Where-Object { $_ -match 'Lockout threshold' }) -replace '.*:\s*', ''

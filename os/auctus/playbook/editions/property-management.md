@@ -63,7 +63,7 @@ That is what renters say they expect. It is not a measured response time, and th
 4. A leasing inquiry from a listing site goes to a shared inbox, or to whichever agent was assigned the property.
 5. Nobody has a clock on any of it.
 
-> **The number to pull.** Time from created to first human response, on work orders and leasing inquiries, by branch. In your system this is the gap between the created timestamp and the first assigned, commented or contacted timestamp. Add a second pull: missed calls on the after-hours line and how long until someone called back. A target I suggest, not an industry fact: Buildium's own lead guide recommends five minutes or less in business hours and an auto-reply within one minute after hours. Measure yourself against that for leasing. For maintenance, set your own target and write it down.
+> **The number to pull.** Time from created to first human response, on work orders and leasing inquiries, by branch. In your system this is the gap between the created timestamp and the first assigned, commented or contacted timestamp. Add missed after-hours calls and time to callback. A target I suggest, not an industry fact: Buildium's own lead guide recommends five minutes or less in business hours and an auto-reply within one minute after hours. Measure yourself against that for leasing. For maintenance, set your own target and write it down.
 
 **The fix, in order.**
 
@@ -257,9 +257,9 @@ I am not handing you an industry average. I could not find a sourced one, and a 
 
 ## Your first 30 days: measure first, fix the biggest leak second
 
-**Week 1: measure.** The VP of Operations assigns one coordinator per branch to pull the numbers in the leak chapters. The COO scores the firm with the scorecard. Pull 90 days of work-order timestamps, the after-hours log and leasing first-reply times. Change nothing yet. You need a baseline.
+**Week 1: measure.** The VP of Operations assigns one coordinator per branch to pull the numbers in the leak chapters. The COO scores the firm. Pull 90 days of work-order timestamps, the after-hours log and leasing first-reply times. Change nothing yet. You need a baseline.
 
-**Week 2: fix the biggest leak.** Pick the leak with the lowest score, or the one where your numbers diverge most between branches. The regional manager owns it. Start with one branch and keep another as a comparison. If Leak 1 is the biggest, start with the acknowledgment and the named owner for each request type. If Leak 3 is the biggest, start with the owner approval step.
+**Week 2: fix the biggest leak.** Pick the leak with the lowest score. The regional manager owns it. Start with one branch and keep another as a comparison.
 
 **Week 3: fix the second leak.** A regional manager takes the next lowest leak. Keep the first fix running.
 
@@ -271,7 +271,7 @@ If 60% or more of the complaints at one branch fall into one leak, start there. 
 
 ## Before you automate anything
 
-Automation speeds up a process. It does not create one, and it multiplies one that exists in several versions. Check these before you turn on any text, auto-reply or routing rule.
+Automation speeds up a process. It does not create one, and it multiplies one that exists in several versions. Check these first.
 
 1. **One source of truth.** Residents, units, owners, work orders and vendors live in one system, or in systems that sync. If AppFolio, Buildium, Yardi or RentManager differs by branch, reminders will go out wrong.
 2. **A named owner per leak.** One person, not a committee. If the owner is "the branches," nobody owns it.
@@ -290,11 +290,11 @@ If three or more of these are false, fix them first. That is the actual work.
 
 You can do everything in this playbook yourself, or hand it to an analyst. The harder part is connecting the systems so the fixes run without anyone copying data between screens: the property management system, the after-hours line, the leasing CRM, the vendor scheduling and the owner portal. That is where I come in.
 
-**What we read.** Your work-order timestamps, after-hours phone log, leasing inquiry data, owner approval records, estimate and invoice pairs, resident tickets and complaint tags, owner attrition notes, and the Google reviews for each branch.
+**What we read.** Your work-order timestamps, after-hours phone log, leasing inquiry data, owner approval records, estimate and invoice pairs, resident tickets and complaint tags, owner attrition notes, and Google reviews by branch.
 
-**Who we talk to.** The owner or COO, the VP of Operations, two or three branch or regional managers, a maintenance coordinator, a leasing lead and, where you allow it, one owner who stayed and one who left.
+**Who we talk to.** The owner or COO, the VP of Operations, two or three branch or regional managers, a maintenance coordinator and a leasing lead.
 
-**What you get.** A branch-by-branch leak comparison. A cost for each leak on your numbers. A ranked fix list, an owner for each leak, and a written plan for the first fix, including what has to be true in your systems before it runs.
+**What you get.** A branch-by-branch leak comparison. A cost for each leak on your numbers. A ranked fix list, an owner for each leak, and a written plan for the first fix.
 
 **How long it takes.** About one week for up to ten branches or one region, two weeks for several regions, three to four for many regions or business lines.
 

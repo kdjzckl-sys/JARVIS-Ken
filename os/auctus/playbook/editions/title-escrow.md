@@ -62,9 +62,9 @@ The title industry's own survey is closer to home but weaker. ALTA's cybercrime 
 
 Why it belongs in a chapter about callbacks: when an agent or buyer can reach a named officer fast and confirm wiring instructions by phone, you shut off the easiest part of the fraud. That link is my reasoning, not either source's.
 
-> **Where AI helps, where a person decides.** Software can send the instant acknowledgement, route the message to the right officer, flag a file with no reply after your set time and hand it to the backup. A person answers the question, and a person confirms any change to wiring instructions. Nothing automated should ever answer a wire question or change an instruction.
+> **Where AI helps, where a person decides.** Software can send the instant acknowledgement, route the message and hand an unanswered file to the backup. A person answers the question. Nothing automated answers a wire question or changes an instruction.
 
-> **Quick win this week.** Look at your shared order inbox for last Tuesday and last Friday. Count the new orders and write down the minutes until each got a human reply. Do it before changing anything. That list is your baseline.
+> **Quick win this week.** Take your shared order inbox for last Tuesday and last Friday. Write down the minutes until each new order got a human reply. That is your baseline.
 
 > **Watch out.** Any text or email system that touches customer names, addresses or loan details touches nonpublic personal information. The FTC Safeguards Rule, 16 CFR Part 314, requires a covered institution to take reasonable steps to select and retain service providers that can keep customer information safe, to require those safeguards by contract, and to periodically assess them (16 CFR 314.4(f)). That includes an automation vendor. It includes Auctus. Whether the rule covers your agency is a question for your counsel. If it does, the vendor gets a contract and an assessment before it sees a single file. ALTA's Best Practices also cover vendors, but the text sits behind a membership wall, so I do not quote it. Ask your assessor.
 
@@ -95,11 +95,11 @@ One of those dates has a rule on it. Under Regulation Z, the lender must make su
 
 **An analogy from healthcare, labeled as one.** The best evidence on reminders comes from clinics. A BMJ Open meta-analysis of randomized trials (Robotham and colleagues, 2016) found electronic reminders cut no-shows by about a quarter in relative terms (relative risk 0.75, 95% CI 0.68 to 0.82; pooled 15% against 21%). I found no verified study of reminders for closings. Treat it as direction from another setting.
 
-> **Where AI helps, where a person decides.** Software can watch the dates in your system, send reminders, warn the officer that a file with a closing in three days has no CD out, and draft the message to the agent when a date moves. A person decides whether to move the closing, what to tell the lender, and what to promise the client.
+> **Where AI helps, where a person decides.** Software can watch the dates, send reminders, warn the officer that a file closing in three days has no CD out, and draft the message when a date moves. A person decides whether to move the closing and what to promise.
 
-> **Quick win this week.** Pull next week's closings. For each, check that the signer, the notary and the agent have all been told the time in writing. Fix every gap.
+> **Quick win this week.** For next week's closings, check that the signer, notary and agent have each been told the time in writing.
 
-> **Watch out.** Do not promise a closing date that depends on lender conditions you do not control. The three-business-day rule belongs to the lender. If you deliver a CD for them, confirm in writing who does what. Ask your counsel and your lenders how they want it handled.
+> **Watch out.** The three-business-day rule belongs to the lender. If you deliver a CD for them, confirm in writing who does what.
 
 <!-- pagebreak -->
 
@@ -126,9 +126,9 @@ I found no verified published figure on how often estimates differ from final st
 3. For every moved line, attach a one-line reason.
 4. Tell the agent and the client in writing when a number changes. Do it the day you know.
 
-> **Where AI helps, where a person decides.** Software can compare the estimate to the statement line by line, flag lines that moved, and draft the one-line reason from the file notes. A person approves every figure on the statement and decides what is disclosed. Software never posts a number.
+> **Where AI helps, where a person decides.** Software can compare estimate to statement line by line, flag moved lines and draft the reason from the file notes. A person approves every figure. Software never posts a number.
 
-> **Quick win this week.** Take the next three settlement statements. Before each goes out, write one sentence per moved line. If you cannot explain a line, find out why before the statement leaves.
+> **Quick win this week.** Before the next three settlement statements go out, write one sentence per moved line. If you cannot explain a line, find out why first.
 
 > **Watch out.** RESPA Section 8, 12 U.S.C. 2607, bars giving or accepting "any fee, kickback, or thing of value" under an agreement that settlement-service business on a federally related mortgage loan will be referred. It also bars splitting a charge, "other than for services actually performed." Violators face fines and prison, and liability for three times the charge paid. So every line on a statement should match a service actually done, and nothing you send agents may tie a gift or favor to sending you business. Your counsel sets the lines.
 
@@ -159,9 +159,9 @@ The Consumer Financial Protection Bureau's report on 2024 complaints says consum
 3. Set a quiet-file alert. A file with no movement in a set number of days goes to a manager.
 4. Send a recorded-and-policy-issued message to the agent and the buyer after closing.
 
-> **Where AI helps, where a person decides.** Software can turn an officer's file note into a plain-language update, send it at each milestone and raise the quiet-file alert. A person writes the title opinion and decides how a curative item is described to the customer. Nothing automated explains a legal exception on its own.
+> **Where AI helps, where a person decides.** Software can turn a file note into a plain update, send it at each milestone and raise the quiet-file alert. A person decides how a title exception is described. Nothing automated explains one on its own.
 
-> **Quick win this week.** Pick five open files that have waited on something for more than a week. Send each agent two lines today: what you are waiting on and when you expect it.
+> **Quick win this week.** Pick five files waiting more than a week. Send each agent two lines today: what you are waiting on and when you expect it.
 
 > **Watch out.** A status update can carry a name, address, loan number or balance. That is nonpublic personal information. Keep it inside systems you control or a provider you have assessed (16 CFR 314.4(f)).
 
@@ -176,25 +176,21 @@ Score each question 0, 1 or 2. Zero means never, one means sometimes, two means 
 | Does every new order get a named reply the same business day? | Callback | |
 | Does every missed call get a reply within an hour? | Callback | |
 | Does every file have a backup officer? | Callback | |
-| Do you know your missed calls by officer last month? | Callback | |
 | Is every wire change confirmed by phone to a number you already hold? | Callback | |
 | Does every signer and notary get a reminder before the appointment? | Timing | |
 | Does the agent hear about a moved date the same day, with the reason? | Timing | |
-| Is every milestone date in your system, not a side sheet? | Timing | |
 | Is a CD check run on every file inside three business days of closing? | Timing | |
-| Does your estimate list what could move it? | Figures | |
 | Is a variance check run before every settlement statement goes out? | Figures | |
 | Does every moved line carry a written reason? | Figures | |
 | Does the agent get an update at every milestone? | Quiet file | |
 | Is every title exception explained in plain words to the agent? | Quiet file | |
-| Does a quiet-file alert go to a manager? | Quiet file | |
 | Does the buyer hear when the deed is recorded? | Quiet file | |
 
-**Reading your score.** There are 32 points.
+**Reading your score.** There are 24 points.
 
-- **26 to 32:** your gaps are small. Fix them one at a time and do not buy anything yet.
-- **14 to 25:** you have a pattern. Start with the leak that scored lowest and use the order in your first 30 days.
-- **0 to 13:** do not start with all four. Start with measurement. Two weeks of baseline before any change.
+- **19 to 24:** your gaps are small. Fix them one at a time and do not buy anything yet.
+- **10 to 18:** you have a pattern. Start with the leak that scored lowest and use the order in your first 30 days.
+- **0 to 9:** do not start with all four. Start with measurement. Two weeks of baseline before any change.
 
 If one office scores far below the others on the same workload, you do not have a market problem. You have a process one office has and the other does not.
 
@@ -233,15 +229,15 @@ I will not hand you an industry average. I found no source I trust, and an inven
 
 ## Your first 30 days: measure, fix the biggest leak, fix the second, review
 
-**Week 1, measure.** The owner names one person per leak. The office managers pull the baseline numbers from the boxes above. Pull the phone report, the order log, the date-move list and your last 20 estimate and statement pairs. Change nothing yet. Fill in the scorecard and the worksheet.
+**Week 1, measure.** The owner names one person per leak. Office managers pull the phone report, the order log, the date-move list and 20 estimate and statement pairs. Change nothing yet. Fill in the scorecard and worksheet.
 
-**Week 2, fix the biggest leak.** Pick the leak with the largest dollar figure on your worksheet. If one office accounts for most of it, start there and keep another as a comparison. The owner reads the numbers on Friday.
+**Week 2, fix the biggest leak.** Take the leak with the largest dollar figure. If one office carries most of it, start there and keep another as a comparison. The owner reads the numbers on Friday.
 
-**Week 3, the second leak.** Same shape. The escrow or title manager in each office owns it. If your biggest leak was callback, the second is usually the variance check, because it also protects you on figures.
+**Week 3, the second leak.** Same shape, owned by the escrow or title manager in each office. After callback, the variance check is usually next.
 
-**Week 4, review.** Remeasure the numbers you took in week 1, in the same way, from the same systems. Compare the offices you changed to the one you left alone. Decide whether the third and fourth leaks need outside help.
+**Week 4, review.** Remeasure the week 1 numbers the same way from the same systems. Compare changed offices with the one you left alone.
 
-If 60 percent or more of your complaints in an office are one leak, start there regardless of this order. Your customers have voted.
+If 60 percent or more of an office's complaints are one leak, start there regardless. Your customers have voted.
 
 <!-- pagebreak -->
 
@@ -266,19 +262,17 @@ If three or more of these are false, fix them first. That is the real work.
 
 You can do all of this yourself. A diagnostic is the same work, faster, with a second pair of eyes and the system connections handled.
 
-**What we read.** Your new-order log and phone report. Your escrow software's milestone dates. Your signing appointment log. Your estimates against final settlement statements. Your complaint and escalation emails, coded to the four leaks. If you run an escrow company in California, the same leaks apply.
+**What we read.** Your new-order log, phone report, escrow software milestone dates, signing log, estimates against settlement statements, and escalation emails coded to the four leaks. For a California escrow company the same leaks apply.
 
-**Who we talk to.** You, the escrow or title manager in each office, one or two officers, and, if you allow it, two agents who send you business.
+**Who we talk to.** You, the manager in each office, one or two officers and, if you allow it, two agents.
 
-**What you get.** Each leak scored by office. The dollar figure for each on your own numbers. The best-versus-worst gap. A ranked fix list with an owner by role. A written plan for the first fix.
+**What you get.** Each leak scored by office, priced on your numbers, with the best-versus-worst gap, a ranked fix list with owners by role, and a written plan for the first fix.
 
-**How long it takes.** A single office or a small agency, about a week. A group of several offices, two weeks. A larger group across regions or business lines, three to four weeks.
+**How long.** About a week for a small agency, two weeks for several offices, three to four for a larger group.
 
-**What it costs.** We quote the fee on the call, and the full fee is credited to the build if you go ahead.
+**What it costs.** We quote the fee on the call, and the full fee is credited to the build.
 
-**What I will not tell you.** What percent your complaints will fall. I have not run this for enough agencies to know. If the right answer is "do it in-house," I will say so.
-
-Anything that touches your files comes with a vendor agreement and a security assessment first. That includes me.
+**What I will not tell you.** What percent your complaints will fall. I have not run this for enough agencies to know. If the right answer is "do it in-house," I will say so. Anything that touches your files gets a vendor agreement and a security assessment first. That includes me.
 
 <!-- pagebreak -->
 
@@ -286,33 +280,29 @@ Anything that touches your files comes with a vendor agreement and a security as
 
 Fill in the parentheses. Do not promise a date you do not control.
 
-**1. New order or missed call, text.**
-"Hi, this is (Name) at (Agency). We got your order for (address). (Officer) has the file and will call you by (time). If it is urgent, call (office number). Reply STOP to opt out."
+**1. New order or missed call, text.** "Hi, this is (Name) at (Agency). We got your order for (address). (Officer) has the file and will call you by (time). If it is urgent, call (office number). Reply STOP to opt out."
 
-**2. Running late, text to signer.**
-"This is (Name) from (Agency). Our notary is running about (minutes) late for your (time) signing at (place). New arrival time: (time). We are sorry. Call (office number) with any question. Reply STOP to opt out."
+**2. Running late, text to signer.** "This is (Name) from (Agency). Our notary is running about (minutes) late for your (time) signing. New arrival time: (time). We are sorry. Call (office number) with any question. Reply STOP to opt out."
 
-**3. Number change, email to agent and client.**
-"The final settlement figure for (address) has changed on (line). The estimate showed (amount) and the statement shows (amount). The reason is (plain reason). Please call (officer) at (office number) if you want to go over it before closing."
+**3. Number change, email to agent and client.** "The final figure for (address) changed on (line). The estimate showed (amount) and the statement shows (amount). The reason is (plain reason). Call (officer) at (office number) if you want to go over it before closing."
 
-**4. Status update to agent.**
-"Update on (address). Commitment is out. We are waiting on (item) from (party), expected by (date). Nothing is needed from you today. Next update on (date)."
+**4. Status update to agent.** "Update on (address). Commitment is out. We are waiting on (item) from (party), expected by (date). Nothing is needed from you today. Next update on (date)."
 
-A wire reminder belongs in every template that mentions closing day: "We will never change wiring instructions by email. If you get a message that says we did, call us at (office number) before you send anything."
+Add to any closing-day message: "We never change wiring instructions by email. If you get a message that says we did, call us at (office number) before you send anything."
 
 <!-- pagebreak -->
 
 ## Sources
 
-All accessed 2026-11-20 unless noted.
+All accessed 2026-11-20.
 
-1. FBI Internet Crime Complaint Center, *2025 Internet Crime Report*. https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf . Business email compromise 24,768 complaints and $3,046,598,558; Real Estate category 12,368 complaints and $275,110,419.
-2. American Land Title Association, *Title Companies Help Mitigate Risk of Wire Fraud, ALTA Cybercrime Study Shows*, Feb 27, 2025. https://alta.org/news-and-publications/news/20250227-Title-Companies-Help-Mitigate-Risk-of-Wire-Fraud-ALTA-Cybercrime-Study-Shows .
-3. Consumer Financial Protection Bureau, Consumer Response Annual Report on 2024 complaints. https://files.consumerfinance.gov/f/documents/cfpb_cr-annual-report_2025-05.pdf , and the 2025 edition (March 2026). https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf .
-4. 12 CFR 1026.19(f)(1)(ii) and (f)(2)(ii), Closing Disclosure timing and redisclosure (Cornell LII). https://www.law.cornell.edu/cfr/text/12/1026.19 . 12 CFR 1026.2(a)(6), business day. https://www.law.cornell.edu/cfr/text/12/1026.2
-5. 12 U.S.C. 2607, RESPA Section 8 (Cornell LII). https://www.law.cornell.edu/uscode/text/12/2607
-6. 16 CFR 314.4, FTC Safeguards Rule, paragraph (f), service provider oversight (Cornell LII). https://www.law.cornell.edu/cfr/text/16/314.4
-7. Telephone Consumer Protection Act, 47 U.S.C. 227 (Cornell LII). https://www.law.cornell.edu/uscode/text/47/227
-8. Robotham, D. et al., electronic reminders and no-shows, BMJ Open 2016;6:e012116. https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/ . Analogy only.
+1. FBI IC3, *2025 Internet Crime Report*. https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf . BEC 24,768 complaints and $3,046,598,558; Real Estate 12,368 and $275,110,419.
+2. ALTA, wire-fraud cybercrime study, Feb 27, 2025. https://alta.org/news-and-publications/news/20250227-Title-Companies-Help-Mitigate-Risk-of-Wire-Fraud-ALTA-Cybercrime-Study-Shows
+3. CFPB Consumer Response annual reports, 2024 complaints and 2025 complaints. https://files.consumerfinance.gov/f/documents/cfpb_cr-annual-report_2025-05.pdf and https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf
+4. 12 CFR 1026.19(f), Closing Disclosure timing. https://www.law.cornell.edu/cfr/text/12/1026.19 . 12 CFR 1026.2(a)(6), business day. https://www.law.cornell.edu/cfr/text/12/1026.2
+5. 12 U.S.C. 2607, RESPA Section 8. https://www.law.cornell.edu/uscode/text/12/2607
+6. 16 CFR 314.4(f), FTC Safeguards Rule, service providers. https://www.law.cornell.edu/cfr/text/16/314.4
+7. 47 U.S.C. 227, Telephone Consumer Protection Act. https://www.law.cornell.edu/uscode/text/47/227
+8. Robotham, D. et al., BMJ Open 2016;6:e012116. https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/ . Healthcare analogy only.
 
-**Legal note.** This playbook is general information for title and escrow firms in the United States. It is not legal advice. Rules on settlement disclosures, referral fees, customer information safeguards and wire handling differ by state and by lender. Ask your counsel and your underwriter before you change a process.
+**Legal note.** General information for US title and escrow firms, not legal advice. Rules on settlement disclosures, referral fees, customer information and wire handling differ by state and lender. Ask your counsel and underwriter before you change a process.

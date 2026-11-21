@@ -361,7 +361,7 @@ blockquote { margin: 6px 0 8px; padding: 6px 10px; border-left: 3px solid var(--
 .coverpage .prep { margin-top: 18px; font-size: 12pt; font-weight: 600; color: var(--ink); }
 .coverpage .mark { font-size: 9.5pt; color: var(--muted); }
 .coverpage .mark b { color: var(--accent); font-size: 11pt; }
-.coverpage .conf { align-self: flex-start; font-size: 8pt; color: #8a1c1c; border: 1px solid #8a1c1c; padding: 2px 7px; border-radius: 3px; letter-spacing: .08em; text-transform: uppercase; }
+.coverpage .conf { display: inline-block; margin-bottom: 8px; font-size: 8pt; color: #8a1c1c; border: 1px solid #8a1c1c; padding: 2px 7px; border-radius: 3px; letter-spacing: .08em; text-transform: uppercase; }
 .toc { break-after: page; }
 .toc h2 { border: 0; font-size: 16pt; }
 .toc ol { list-style: none; padding: 0; counter-reset: c; }
@@ -407,7 +407,7 @@ def cover_html(meta: dict, title: str, final: bool, company: str = "") -> str:
 
 
 def toc_html(body_html: str) -> str:
-    items = [re.sub(r"<[^>]+>", "", h) for h in re.findall(r"<h2>(.*?)</h2>", body_html)]
+    items = [re.sub(r"^\s*\d+\.\s*", "", re.sub(r"<[^>]+>", "", h)) for h in re.findall(r"<h2>(.*?)</h2>", body_html)]
     items = [i for i in items if i.strip().lower() not in ("sources", "contents")]
     if len(items) < 4:
         return ""

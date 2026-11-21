@@ -20,15 +20,15 @@ The four leaks, in contractor words:
 - **The price that changed mid-job.** It hides in the change order that was a handshake on Tuesday and an invoice line on Friday.
 - **The homeowner nobody updated.** It hides in the week the crew was pulled to another job and no one said so.
 
-After 90 minutes with this playbook you will have scored all four leaks, put a dollar figure on each from your own numbers, and picked the one to fix first.
+After 90 minutes you will have scored all four leaks, put a dollar figure on each from your own numbers, and picked the one to fix first.
 
 <!-- pagebreak -->
 
 ## How to use this
 
-Read it if you are the owner, president or GM, or the operations lead who reports to one. Set aside 90 minutes. Do the scorecard first, then the worksheet.
+For the owner, president or GM, or the operations lead who reports to one. Set aside 90 minutes. Do the scorecard first, then the worksheet.
 
-Before you start, pull these from the systems you already run:
+Pull these from your systems first:
 
 - Your call log and lead inbox (ServiceTitan, Housecall Pro or JobNimbus)
 - Last quarter's estimates, with the date each request came in and the date the quote went out
@@ -96,7 +96,7 @@ Composites I wrote, not real quotes.
 
 The contract says one start date. The schedule in Buildertrend, Procore or your field-service board says another. The foreman's phone says a third. Weather, a late delivery or a crew pulled to a bigger job moves the real date. The homeowner hears when they call to ask. On service work it happens by the hour: the tech runs long at the 9:00 and nobody tells the 11:00.
 
-> **The number to pull.** Scheduled start (or arrival window) against actual start, by crew lead, for the last 60 days. Count every job or visit that started more than 30 minutes late, or more than one working day late for project work. Then count how many of those customers were told before it happened. The second count is the leak. Where it lives: your scheduling board and dispatch log. A target I suggest: every slip told to the customer the same day you know about it.
+> **The number to pull.** Scheduled start (or arrival window) against actual start, by crew lead, for the last 60 days. Count every job or visit that started more than 30 minutes late, or more than one working day late for project work. Then count how many of those customers were told before it happened. That second count is the leak. It lives in your scheduling board and dispatch log. A target I suggest: every slip told to the customer the same day you know about it.
 
 ### The fix, in order
 
@@ -133,7 +133,7 @@ Composites I wrote, not real quotes.
 
 The estimate becomes a quote, the quote a contract, the contract a job in the system. Then the crew opens a wall and finds rot, or the homeowner asks for one more outlet. The foreman says "we'll take care of it." The work is done Tuesday. The change order is priced Friday, or at final invoice, when memories differ. On commercial work it is extra work on a verbal go-ahead from a superintendent, submitted weeks later.
 
-I found no verified figure on how often change orders are disputed or what they cost. This leak runs on your own records. The only outside signal is thin. The Consumer Federation of America's 2025 survey of consumer agencies (23 to 25 agencies, depending on the page) ranked Professional Services, which includes home improvement contractors, third among complaint categories, behind Automotive. The ranks are ordinal points, not counts. Read it as "contractors are near the top of what agencies hear about." Source: https://consumerfed.org/news/reports/consumer-agency-survey-report-2025/
+I found no verified figure on how often change orders are disputed or what they cost. This leak runs on your own records. The one outside signal is thin. The Consumer Federation of America's 2025 survey of consumer agencies (23 to 25 agencies, depending on the page) ranked Professional Services, which includes home improvement contractors, third among complaint categories, behind Automotive. The ranks are ordinal points, not counts. Read it as "contractors are near the top of what agencies hear about." Source: https://consumerfed.org/news/reports/consumer-agency-survey-report-2025/
 
 !! #3 | Professional Services, which includes home improvement contractors, ranked third among consumer-agency complaint categories (ordinal ranking from a 23 to 25 agency sample, not a count) | Consumer Federation of America, 2025
 
@@ -153,7 +153,7 @@ I found no verified figure on how often change orders are disputed or what they 
 
 > **Watch out.** Two layers of rules apply to home work. Federal, in every state: the FTC's Cooling-Off Rule (16 CFR Part 429) covers a sale of $25 or more made at the buyer's home. The buyer can cancel until midnight of the third business day, and you have to tell them so in writing. There is a narrow exception where the buyer called you for a true emergency and waives the right in a signed, handwritten statement. Source: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429
 >
-> State: many states require home improvement contracts, and changes to them, to be in writing. New Jersey requires it for contracts above $500 (N.J.A.C. 13:45A-16.2). Source: https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf . For California and every other state, your contractor licensing board publishes the rules; I have not cited a California section here. I am not an attorney. Check with one before you change your contracts.
+> State: many states require home improvement contracts, and changes to them, to be in writing. New Jersey requires it for contracts above $500 (N.J.A.C. 13:45A-16.2). Source: https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf . For California and every other state, your contractor licensing board publishes the rules; I have not cited a California section here. I am not an attorney. Ask one before you change contracts.
 
 <!-- pagebreak -->
 
@@ -171,9 +171,9 @@ Composites I wrote, not real quotes.
 
 ### Where it hides in your workflow
 
-The project manager knows the status. The foreman knows it. The customer has a phone number and a feeling. Between contract and final invoice, nobody is assigned to tell the customer what is going on. Then the job ends with no closeout summary of what was built, what changed and what is covered. When a callback comes six months later, nobody on the phone knows the history. On commercial work the owner's representative hears about a delay from the next trade.
+The project manager knows the status. The foreman knows it. The customer has a phone number and a feeling. Between contract and final invoice, nobody is assigned to tell the customer what is going on. Then the job ends with no closeout summary of what was built, what changed and what is covered. When a callback comes six months later, nobody on the phone knows the history. On commercial work the owner's rep hears about a delay from the next trade.
 
-> **The number to pull.** The share of open jobs where the customer received a written status update in the last 7 days. If you do not track it, count by hand for ten open jobs. Also count warranty callbacks and complaints coded to "no update" or "did not know." Where it lives: your project software, your CRM notes and your warranty log. A target I suggest: every open residential job gets an update every week, even if it says nothing changed.
+> **The number to pull.** The share of open jobs where the customer received a written status update in the last 7 days. If you do not track it, count by hand for ten open jobs. Also count warranty callbacks and complaints coded to "no update" or "did not know." It lives in your project software, CRM notes and warranty log. A target I suggest: every open residential job gets an update every week, even if it says nothing changed.
 
 ### The fix, in order
 
@@ -185,9 +185,9 @@ The project manager knows the status. The foreman knows it. The customer has a p
 
 > **Where AI helps, where a person decides.** AI can turn the foreman's notes and photos into the weekly update and draft the closeout package from the change order log. A person reads it first and makes the call when a customer is upset.
 
-> **Quick win this week.** Pick five open jobs. Send each customer three lines today: what happened, what is next, anything that changed.
+> **Quick win this week.** Send five open-job customers three lines today: what happened, what is next, what changed.
 
-> **Watch out.** Texted updates need the same consent and opt-out care as any text (47 U.S.C. 227). Do not state a completion date the crew has not confirmed. A date in writing is a date you will be held to.
+> **Watch out.** Texted updates need the same consent and opt-out care as any text (47 U.S.C. 227). Do not state a completion date the crew has not confirmed.
 
 <!-- pagebreak -->
 
@@ -218,7 +218,7 @@ Score each question 0 (no), 1 (sometimes) or 2 (yes, every time, at every branch
 
 - **24 to 32:** Your gaps are small. Fix them one at a time. You may not need outside help.
 - **12 to 23:** You have a pattern. Find the leak with the lowest subtotal and start there.
-- **0 to 11:** The leaks are structural. Do not try to fix all four. Spend the first month measuring, then fix Leak 1 or Leak 3.
+- **0 to 11:** The leaks are structural. Do not fix all four at once. Measure for a month, then fix Leak 1 or Leak 3.
 
 If most poor reviews are about the work itself, a failed repair or a bad finish, software will not fix that.
 
@@ -247,7 +247,7 @@ I will not give you an industry average. I found no source I trust, and an inven
 
 **Leak 4, no updates.** Hardest to price. Count the reviews and callbacks that cite it. Its cost shows up in lost referrals and repeat work. I would not put a dollar figure on it until you have a baseline.
 
-**The prize is the gap.** Take your best branch on a leak. Ask what the others would recover if they ran at its rate. That is more honest than any benchmark, because it is your own business at its own best.
+**The prize is the gap.** Take your best branch on a leak. Ask what the others would recover at its rate. That is your own business at its own best, which beats any benchmark.
 
 > **Invented example.** Every input below is made up to show the arithmetic. It is not a client, an average or a benchmark.
 >
@@ -263,13 +263,13 @@ I will not give you an industry average. I found no source I trust, and an inven
 
 ## Your first 30 days
 
-**Week 1: measure.** Owner: GM or operations lead. Pull the six numbers from the "number to pull" boxes. Score the 16 questions. Name one owner for each leak. Do not change anything yet. You need a baseline.
+**Week 1: measure.** Owner: GM or operations lead. Pull the four "number to pull" figures. Score the 16 questions. Name one owner for each leak. Change nothing yet. You need a baseline.
 
 **Week 2: fix the biggest leak.** Owner: the leak's owner. If you cannot decide, start with Leak 1 if callbacks take over a day, or Leak 3 if you sell at the customer's home or any job has extra work with no approval on file. Start at your worst two branches and keep the best two as a comparison.
 
-**Week 3: fix the second leak.** Owner: that leak's owner. Same method. Hold the third until the first two have run a full week.
+**Week 3: fix the second leak.** Owner: that leak's owner. Same method. Hold the third until the first two run a week.
 
-**Week 4: review.** Owner: GM. Pull the same numbers again, by branch. Compare against week 1. Keep what moved, drop what did not and decide what to roll out to the other branches.
+**Week 4: review.** Owner: GM. Pull the same numbers again, by branch. Compare against week 1. Keep what moved, drop what did not, then roll out.
 
 Put one leak number on each branch manager's scorecard. What they are not reviewed on gets switched off the first busy week.
 
@@ -277,18 +277,18 @@ Put one leak number on each branch manager's scorecard. What they are not review
 
 ## Before you automate anything
 
-Automation makes a process faster. It does not fix a process that does not exist. Check these first.
+Automation speeds up a process. It does not create one. Check these first.
 
 1. **One source of truth.** Leads, estimates, jobs and change orders live in one system, or in systems that sync. A person copying between screens is where the leak returns.
 2. **A named owner for each leak.** One person, not "the branches."
 3. **Someone answers the replies.** A fast text sets up the expectation of a fast answer. You need a queue with coverage and an after-hours rule.
 4. **Consent.** You have permission to text the people you plan to text, and every text has opt-out language. See the TCPA note above.
 5. **A price book.** Change order approval needs one standard price to approve.
-6. **Your contracts say what you do.** If the contract does not require a written change order, the process will be ignored. Have your attorney read it, along with the FTC Cooling-Off notice where it applies.
+6. **Your contracts say what you do.** If the contract does not require a written change order, the process will be ignored. Have your attorney read it, including the FTC Cooling-Off notice where it applies.
 7. **Foremen are on board.** If the tool takes five minutes on a phone, it will not get used.
 8. **A 30-day baseline.** Without it you will never know what worked.
 
-If four or more of these are false, fix them first. It is cheaper and it is the real work.
+If four or more of these are false, fix them first. It is cheaper, and it is the real work.
 
 <!-- pagebreak -->
 
@@ -296,7 +296,7 @@ If four or more of these are false, fix them first. It is cheaper and it is the 
 
 A diagnostic finds your leaks with your own data, before anyone proposes a build.
 
-**What we read.** Your lead and call logs, estimate and bid records, change order log, schedule against actual start dates, a sample of final invoices against signed contracts, warranty callbacks and Google reviews by branch. We work from the systems you already run.
+**What we read.** Lead and call logs, estimate and bid records, the change order log, schedule against actual start dates, final invoices against signed contracts, warranty callbacks and Google reviews by branch. We work from the systems you already run.
 
 **Who we talk to.** The owner or GM, the operations lead, a project manager or estimator, a dispatcher or CSR and a foreman. We want to hear how the work moves, not how the org chart says it does.
 
@@ -304,9 +304,9 @@ A diagnostic finds your leaks with your own data, before anyone proposes a build
 
 **How long it takes.** About a week for a single region or up to ten branches. Two to three weeks for several regions or a larger group. Scope sets the length.
 
-**What it costs.** The fee is quoted on the call, based on size and scope. The full fee is credited to the build if you go ahead with one.
+**What it costs.** The fee is quoted on the call, by size and scope, and credited to the build if you go ahead with one.
 
-I am not promising a result. I have not run this for enough contractors to tell you what will improve, and I will not guess in writing.
+I am not promising a result. I have not run this for enough contractors to say what will improve, and I will not guess in writing.
 
 <!-- pagebreak -->
 

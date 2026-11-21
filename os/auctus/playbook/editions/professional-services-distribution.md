@@ -26,7 +26,7 @@ The same four leaks show up in a firm and in a distributor. Same leak, different
 3. **The bill or price that changed.** Hours past the estimate, a scope change made by phone, an invoice price that does not match the quote.
 4. **The client left in the dark.** They cannot tell where their matter, return or order stands, so they call. Calling is the first sign they are unhappy.
 
-None of this is a skills problem. Your lawyers, CPAs, engineers and warehouse leads do the work well. The leaks live in the handoffs between people, and the handoffs run on email and memory.
+None of this is a skills problem. The leaks live in the handoffs between people, and the handoffs run on email and memory.
 
 After 90 minutes with this playbook you will have a scorecard, a dollar figure for your biggest leak and a one-week fix you can start Monday.
 
@@ -35,8 +35,6 @@ After 90 minutes with this playbook you will have a scorecard, a dollar figure f
 ## How to use this: 90 minutes, one person, your own records
 
 **Who reads it.** The managing partner, COO or firm administrator at a 20 to 200 person firm. The owner or GM at a $10M to $100M distributor. Hand the data pulls to your operations lead or controller.
-
-**Time.** Ninety minutes to score and size the leaks. Thirty days to fix the first two.
 
 **Pull before you start.**
 - Firms: your practice or billing system (Clio, PracticePanther, Karbon, Canopy, CCH Axcess, Deltek) and the intake mailbox.
@@ -61,8 +59,7 @@ Composites I wrote to show the pattern, not quotes from real clients.
 
 ### Where it hides in your workflow
 
-At a law firm: web form or call, then the intake inbox or front desk, then the intake form in Clio or PracticePanther, a conflict check, a consult, an engagement letter. The gaps are the handoffs. The form lands in an inbox nobody owns. The conflict check waits on someone in court. The engagement letter goes out three days after the consult. An accounting firm runs the same path through Karbon or Canopy, and the proposal waits on a partner.
-
+At a law firm: web form or call, then the intake inbox or front desk, then the intake form in Clio or PracticePanther, a conflict check, a consult, an engagement letter. The gaps are the handoffs. The form lands in an inbox nobody owns. The conflict check waits on someone in court. The engagement letter goes out three days after the consult.
 At a distributor: an emailed or phoned request, the sales inbox, an inside rep who looks up price and stock in NetSuite, Epicor or Sage, then a PDF quote. It waits on whoever owns pricing for that customer.
 
 !! 21x | Higher odds of qualifying a web lead called within 5 minutes instead of 30, in a 2007 study of six unnamed companies (qualify, not close; vendor research, not peer reviewed) | InsideSales/MIT 2007
@@ -102,7 +99,7 @@ Composites, not real quotes.
 
 ### Where it hides in your workflow
 
-Firm deadlines live in three places: the practice system, a partner's own calendar and an assistant's spreadsheet. They drift apart. A date in Clio is visible to the team. A date in one calendar is visible to one person. At a CPA firm, due dates sit in Karbon or Canopy work items while the client documents that block them sit in an email thread. At an engineering or architecture firm, milestones sit in Deltek and the client-facing date sits in someone's last email.
+Firm deadlines live in three places: the practice system, a partner's own calendar and an assistant's spreadsheet. They drift apart. A date in Clio is visible to the team. A date in one calendar is visible to one person. At a CPA firm, due dates sit in Karbon or Canopy while the client documents that block them sit in an email thread. At an engineering firm, milestones sit in Deltek and the client-facing date sits in someone's last email.
 
 At a distributor the promise is made at order entry. The rep gives a date before the warehouse confirms stock. A backorder or vendor delay changes the date in the ERP and nothing tells the customer.
 
@@ -143,8 +140,7 @@ Composites, not real quotes.
 
 ### Where it hides in your workflow
 
-Time is entered daily in Clio, PracticePanther, Karbon, Canopy or Deltek. Billing runs monthly. In between, nobody compares hours to estimate unless a person goes looking. A partner agrees to extra work on a call, and the engagement letter still says the old scope. The WIP report shows the overrun a month later. Now the choice is to bill it and anger the client or write it off and lose the money. At an engineering firm, a client change order approved by email never reaches the project budget in Deltek.
-
+Time is entered daily in Clio, PracticePanther, Karbon, Canopy or Deltek. Billing runs monthly. In between, nobody compares hours to estimate unless a person goes looking. A partner agrees to extra work on a call, and the engagement letter still says the old scope. The WIP report shows the overrun a month later. Now the choice is to bill it and anger the client or write it off and lose the money.
 At a distributor the quote is a PDF and the order is typed into NetSuite, Epicor or Sage by someone else. The order picks up current list price, not the quoted price. Freight appears at invoice. A vendor price change lands between quote and ship.
 
 I found no published figure for how often hours pass estimates or invoices differ from quotes in law, accounting, engineering or distribution. So this chapter runs on your records.
@@ -182,13 +178,13 @@ Composites, not real quotes.
 
 ### Where it hides in your workflow
 
-At a law firm the matter is in Clio or PracticePanther and the status lives in an associate's head. The client hears when something big happens, then nothing for weeks. A CPA firm has the same silence: documents go in during February and nothing comes back until the return arrives for signature. Karbon and Canopy track the work state, and the client never sees it. At an engineering or architecture firm the submittal went out and the client cannot tell whether it is with the reviewer or on someone's desk.
+At a law firm the matter is in Clio or PracticePanther and the status lives in an associate's head. The client hears when something big happens, then nothing for weeks. A CPA firm has the same silence: documents go in during February and nothing comes back until the return arrives. Karbon and Canopy track the work state, and the client never sees it.
 
 At a distributor, order status sits in the ERP and a service rep reads it back by phone. "Where is my order" is the most common call, and each one is a status the customer could have seen.
 
 !! 30,400 | Mortgage complaints in the CFPB's 2025 report, which says consumers reported unresponsive representatives and that lack of communication led to closing delays (a theme, not a count) | CFPB 2025
 
-That is a regulator's report on lenders and servicers, not your industry. I show it because a federal source says the same thing: silence during a process makes people angry and slows the process down.
+That is a regulator's report on lenders, not your industry. I show it because a federal source says the same thing: silence during a process frustrates people and slows it down.
 
 > **The number to pull.** "Where is my matter, return or order" contacts, by matter or by customer, from your phone log, inbox or service log. Count per 100 matters or per 100 orders. A target I suggest, not an industry fact: every client or buyer gets a status at a set rhythm, so they never have to ask.
 
@@ -282,7 +278,7 @@ Leak 2 is a count first: dates missed per month, and which clients they touched.
 
 **Week 3: fix the second leak.** Same owner rule. Do not start a third. A firm that tries to fix four at once fixes none.
 
-**Week 4: review.** Rerun week 1. Keep what worked, drop what did not, and decide whether the rest can be done inside your team with the tools you own. Often it can.
+**Week 4: review.** Rerun week 1. Keep what worked, drop what did not, and decide whether your team can do the rest with the tools you own.
 
 ## Before you automate anything: eight things that have to be true
 
@@ -299,7 +295,7 @@ Leak 2 is a count first: dates missed per month, and which clients they touched.
 
 ## What a diagnostic looks like for a professional services or distribution firm
 
-You can do everything above yourself, and many firms do. It gets hard when the practice system or ERP, the inbox and billing have to connect so the fixes run without anyone copying data between screens. That is the part I build.
+You can do everything above yourself, and many firms do. It gets hard when the practice system or ERP, the inbox and billing have to connect so the fixes run without anyone copying data between screens. I build that part.
 
 **What I read.** Six months of your records tagged to the four leaks: intake and RFQ logs, WIP or billing data, quote and order records, status calls and emails, credit memos and why clients or customers left.
 
@@ -309,7 +305,7 @@ You can do everything above yourself, and many firms do. It gets hard when the p
 
 **How long.** About a week for a firm under 50 people or one branch. Two to four weeks for a larger firm or several branches.
 
-**What it is not.** A promise of a result. I have not run this for enough firms to say what will improve, and I will not guess in writing.
+**What it is not.** A promise of a result. I will not guess in writing what will improve.
 
 **The fee** is quoted on the call, based on size and scope, and credited in full to the build if you go ahead with one.
 

@@ -50,8 +50,8 @@ eds = R.editions()
 for e in eds:
     md = R.assemble_edition(e)
     s = e["slug"]
-    if not re.search(r"(?m)^# \S", md):
-        fail(f"{s}: no title")
+    if not (e.get("title") or re.search(r"(?m)^# \S", md)):
+        fail(f"{s}: no title (frontmatter title: or a # heading)")
     if not e.get("match"):
         fail(f"{s}: no match line (--lead can't route to it)")
     if md.lstrip().startswith("---"):

@@ -441,4 +441,14 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - RG6-P1-2 (N1's class): a package dir `gate/__init__.py`, a stdlib-named module, a `.pyd`, or a site-packages `.pth` puts unpinned code into the send process while the pin reads OK.
   - Ultron: six text-guard rounds haven't converged, so do the M fix before arming. Fix by CLASS (git verb allowlist, a write verb anywhere among unquoted tokens, per-shell quoting, deny expansions and devices, C: only; load gates by exact file path plus an origin audit), not row by row.
   - RG6-P2-1 (the probe could PASS with no tool call) FIXED: probe.ps1 now reads stream-json and adds bypassPermissions and missing-guard rows.
+- 2026-11-20: Kenneth: "ok do both in parallel" means the RG6 fixes (track A) AND the M fix (track B), run at the same time. The manifest was held because track A moves pinned files.
+  - Track A, guard by class: quote-aware splitting per shell, with every command checked under BOTH bash and PowerShell rules; a write verb anywhere among unquoted words; a git read-verb allowlist, with every other verb needing `--` and all args read as pathspecs; write-only fences (gate dirs, os/career/connect, .git, the browser-use venv, AppData/Local/Python); denies for subst/net use/New-PSDrive, -EncodedCommand, CDPATH, device paths, and bash `$'` `~+` brace/class expansion; Write tool refuses any drive but C:.
+  - Track A, fork (pinned Python): gates load by exact file, plus an origin audit, an import fence, and venv-pin.json (54 files).
+  - Result: digest 59f29c63, suites 137 + 26 green on both interpreters, GUARD_ROWS 203, ultron's r6/r6b rows all as wanted. Regate 7 brief: os/forge/routed/2026-11-20-ultron-st-autosend-regate7.md.
+  - Track B: stark is staging os/forge/sender-principal/ (brief os/forge/routed/2026-11-20-stark-sender-principal-build.md). It gets its own ultron gate.
+- 2026-11-20: PS 5.1 hook speed facts, measured:
+  - `[regex]::Replace` with a scriptblock evaluator costs ~45 ms a call.
+  - A `-match` per character in a parsing loop is the other big cost. Use `[char]::IsWhiteSpace` and `String.IndexOf` instead.
+  - ConvertFrom-Json's first call costs ~0.4-1 s (assembly load, in the old guard too).
+  - The guard went from 2.4-4.0 s in-script to 0.75-1.5 s. Wall-clock timings while subagents share the box are noise: a noop powershell moved from 1.1 s to 1.5 s.
 - 2026-11-20: MEMORY.md is 440+ live lines. The archive pass to ~150 is still owed (first noted 11-15).
