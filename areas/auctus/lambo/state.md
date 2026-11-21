@@ -2783,3 +2783,35 @@ Carried forward (open ambiguities):
 - **EFK Group**: stage=meeting vs close-lost-then-restored — deals.json fix still pending (12th sweep).
 - **CB Title Group, Soundcore Capital Partners, One Rock**: explicit rejections/removal requests logged 11/16; close-lost not yet written to deals.json.
 - **TLC Loans**: explicit rejection logged 11/12; still not closed in deals.json.
+
+---
+## 2026-11-21 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 43 total; ranked by stage_val × days overdue (proposal=5, contacted=2). Top 10:
+
+1. **Stanton Company REALTORS** — *proposal*, 8d overdue (nt 2026-11-13). HOT (fit 44 / intent 50). Trial UNSIGNED. Run 10-lead pilot; quote monthly fee in writing. Phone 917-536-8257 / office 973-746-1313.
+2. **Conroy (Commercial Lending)** — *proposal*, 4d overdue (nt 2026-11-17). Kill check was 2026-11-17 — now 4d past. Authority still blank (no company name). Deal not advanceable without (1) entity name, (2) scope, (3) lead definition, (4) deposit. Decide: get written or close.
+3. **Sawyer Smith (Corcoran)** — *proposal*, 14d overdue (nt 2026-11-07). BLOCKED: Kenneth holds company name + contact. No scope goes out without it.
+4. **Ed Ryan Real Estate Group** — *contacted*, 60d overdue (nt 2026-09-22). Score 89 hot (fit 44 / intent 45). Navigate past Paige Ryan to DM. Phone 631-647-4100.
+5. **Carollo Management** — *contacted*, 36d overdue (nt 2026-10-16). HPD lapse opener. Anthony Carollo 718-366-6636.
+6. **TKR Property Services, Inc.** — *contacted*, 29d overdue (nt 2026-10-23). Email sent 10/19; MDL angle permanent. Phone (718) 788-7900.
+7. **TruArc Partners** — *contacted*, 4d overdue (nt 2026-11-17). Note: "Call back today (Tue): not in the office Mon 11/16." Phone 212-508-3300.
+8. **Candlelight Curated Inc.** — *contacted*, 4d overdue (nt 2026-11-17). Note: "John: would be better call tomorrow morning" (11/16 call). Phone (716) 415-4382.
+9. **The Chen Agency / Port Imperial Real Estate Studio** — *contacted*, 4d overdue (nt 2026-11-17). Note: "draft an email to him, but remind me to call back tmr." Email nelson@chenagency.com + callback.
+10. **Team Car Wash Holdings LLC** — *contacted*, 7d overdue (nt 2026-11-14). No deal-specific action note.
+
+**Stale callbacks (decide tier)** — 15 deals, now 79–85d overdue (+1d from 11/20). Appeared in 13+ consecutive sweeps; zero new activity, all carry generic "Work / contact" action. Full list unchanged: Blue Wolf Capital Partners LLC (85d), Stone-Goff Partners (85d), Atlantic Westchester Inc. (85d), The Agency Rutherford (83d), O'Neill Logistics (82d), MidCap Advisors LLC (82d), CSG Partners LLC (81d), Levitt-Fuirst Associates Ltd. (81d), Thalle Industries Inc. (81d), Clarion Capital Partners LLC (80d), Tompkins Excavating Corp. (80d), Murphy Brothers Contracting Inc. (80d), Thompson & Bender (79d), Garnett Station Partners (79d), A Neumann & Associates LLC (79d). **13th consecutive carry. Recommendation: batch terminal decision — log each as re-contact wave or close-lost. These 15 are now blocking visibility of real pipeline.**
+
+**Stale deals** — Thresholds applied: Proposal >3d = stale; Contacted >7d = stale; Meeting >3d = stale.
+- Proposal (3 of 4 stale): Stanton 8d, Conroy 4d (kill check expired 4d ago), Sawyer Smith 14d. All BLOCKED on info Kenneth holds. Brown Harris Stevens NJ-Hoboken 15d (deprioritized per Kenneth — no action).
+- Contacted: 239 stale (no next_touch set, threshold 7d). Top cohort: 2026-06-30 wave, 144d stale.
+- Meeting: EFK Group — 73d since Randy meeting; Kenneth restored to meeting 11-06. Stage question still unresolved (13th sweep carry).
+
+**Signal changes** — deals whose notes since the 2026-11-20 sweep indicate a real state change:
+
+No new signal changes since 2026-11-20. The 2026-11-17 CA batch (voicemails) and the 2026-11-20 Aaron Valuation Inc routing are the most recent log entries. The seven signals captured in the 11/20 sweep carry forward unchanged.
+
+Carried forward (open ambiguities):
+- **EFK Group**: stage=meeting vs close-lost-then-restored — deals.json fix still pending (13th sweep).
+- **CB Title Group, Soundcore Capital Partners, One Rock**: explicit rejections/removal requests logged 11/16; close-lost not yet written to deals.json.
+- **TLC Loans**: explicit rejection logged 11/12; still not closed in deals.json.
