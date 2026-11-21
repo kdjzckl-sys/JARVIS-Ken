@@ -616,3 +616,14 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-21: Kenneth: "remove the ai studio key find other open source models".
   - The lane is open-weight only: Gemma 4 31B (nvidia, unprobed), gpt-oss-120b (cerebras, live), Llama 3.3 Nemotron Super 49B (nvidia, live).
   - Still blocked on Kenneth's ratify + a staged rev-review route (brief os/auctus/routed/2026-11-21-gemma-gemini-lane.md, revised).
+- 2026-11-21: Kenneth: "the oureach system should not sound salesy but lik a person tryng to have a conversation". sequence.json emails 2-7 rewritten:
+  - 2 a real question, 3 who to talk to, 4 share notes, 5 an observation + "does that match?", 6 the ONE soft call invite, 7 a graceful close.
+  - No booking link, fee, "we fix", diagnostic or "reply leaks" keyword. test_followup enforces no link, no pitch words, and no meeting ask outside email 6.
+  - Still salesy and not yet changed: the 3 first-touch drafts already in SHU Drafts carry a Calendly link + "Do you have 20 minutes".
+- 2026-11-21: Deck council (30 seats, council/2026-11-21-decks/VERDICT.md):
+  - Medians 6-7 (distribution, real-estate, wealth at 7) vs round 1's 5-6. Book the call: 0 yes / 25 maybe / 4 no (round 1: 0 / 14 / 7). pull_to_call 4-5 everywhere.
+  - Top pattern (11 of 30 #1 fixes): the pre-call "we read your public Google reviews" doesn't fit B2B readers. They want their OWN export read before the call:
+    - CRM lead-response export (RE), Procore pending-CO log / WIP (GC), SoftPro order-by-source (title);
+    - ADV 2A / Form CRS (RIA), intake timestamps (law), realization / WIP (CPA).
+    - Google reviews fit only home-services and the multi-location generalist.
+  - The 11-21 overnight batch stalled because the box slept: 20 seats lost; relaunched in batches.

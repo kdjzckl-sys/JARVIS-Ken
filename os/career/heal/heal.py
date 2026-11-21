@@ -39,9 +39,10 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+REPO =Path(__file__).resolve().parents[3]
 HERE_REL = "os/career/heal"
 STATE = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "jarvis" / "career-heal"
 AUTOPILOT_STATE = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "jarvis" / "career-autopilot"
@@ -837,6 +838,12 @@ def _pre_ok(ctx, pre):
     if pre.get("ram_mb") and 0 <= ctx.ram() < pre["ram_mb"]:
         return "RAM %d MB free < %d floor" % (ctx.ram(), pre["ram_mb"])
     for im in pre.get("no_proc", []):
+        # Word takes a few seconds to exit after a build; on 11-21 five of eight back-to-back rebuilds deferred on
+        # the previous build's closing WINWORD. Wait for it to settle before giving up (not in tests: _procs set).
+        waited = 0
+        while ctx.running(im) and ctx._procs is None and waited < int(pre.get("settle_s", 90)):
+            time.sleep(5)
+            waited += 5
         if ctx.running(im):
             return "%s is running" % im
     for im in pre.get("need_proc", []):
