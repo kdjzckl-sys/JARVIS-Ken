@@ -629,4 +629,10 @@ def main(argv):
             g["approved_by_kenneth"] = True
             g["approved_at"] = stamp()
         save_json(GLOBAL, g)
-        print(f"approved: {', '.join(hit) or 'none'}; weekly budget ${g.get('
+        print(f"approved: {', '.join(hit) or 'none'}; weekly budget ${g.get('weekly_budget_usd')}; global {g.get('approved_by_kenneth')}")
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
