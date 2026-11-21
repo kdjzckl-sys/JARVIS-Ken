@@ -1,58 +1,19 @@
 {
- "date": "2026-11-20",
- "generated": "2026-11-20T16:09:42",
+ "date": "2026-11-21",
+ "generated": "2026-11-21T00:45:57",
  "moves": [
   {
-   "id": "andrew-youngberg",
-   "name": "Andrew Youngberg",
-   "firm": "Guggenheim Securities",
-   "role": "Investment Banking Associate, Guggenheim Securities",
+   "id": "marcelo-espana",
+   "name": "Marcelo España",
+   "firm": "GoldenTree Asset Management",
+   "role": "Senior Business Development Associate — GoldenTree Asset Management",
    "tier": "associate",
    "lane": "s-and-t",
    "rung": "known",
    "move": "report_back",
    "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 2026-04-07. Replied to Kenneth's cold note the same day ('always have time for a pirate'), offered his cell, and set a call for Friday 2026-04-17 at 3pm.",
-   "hooks": [],
-   "gives": [
-    "fomc",
-    "hsf_pitch"
-   ],
-   "in_crm": true,
-   "open_draft": false
-  },
-  {
-   "id": "albert-savastano",
-   "name": "Albert Savastano, CFA, CPA",
-   "firm": "Lazard Asset Management (LinkedIn-stated; NOT in FINRA BrokerCheck — normal for a buy-side research seat)",
-   "role": "Director — Financials Research, Lazard Asset Management",
-   "tier": "vp",
-   "lane": "s-and-t",
-   "rung": "known",
-   "move": "report_back",
-   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 2026-03-17. Replied in FOUR MINUTES, gave his direct cell, and HOSTED KENNETH AT HIS OFFICE at 30 Rockefeller Center on 2026-03-19.",
-   "hooks": [],
-   "gives": [
-    "hsf_pitch"
-   ],
-   "in_crm": true,
-   "open_draft": false
-  },
-  {
-   "id": "thomas-dillmann",
-   "name": "Thomas Dillmann",
-   "firm": "Lazard Asset Management",
-   "role": "Portfolio Analyst - Investment Solutions, Lazard Asset Management",
-   "tier": "analyst",
-   "lane": "s-and-t",
-   "rung": "intro",
-   "move": "ask_for_intro",
-   "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
-   "owner": "extro",
-   "evidence": "knows: albert-savastano",
+   "evidence": "LinkedIn 1st-degree since 2026-03-17. Answered Kenneth's cold note in 4h and OFFERED a coffee at his office (49th and Park). Kenneth said he would send availability the next Tuesday and never did.",
    "hooks": [],
    "gives": [
     "hsf_pitch",
@@ -62,68 +23,86 @@
    "open_draft": false
   },
   {
-   "id": "fanli-jia",
-   "name": "Fanli Jia",
+   "id": "anthony-rizzo",
+   "name": "Anthony Rizzo",
+   "firm": "J.P. Morgan (LinkedIn-stated; NOT found in FINRA BrokerCheck — see the verification note)",
+   "role": "Cross Asset Derivatives Trader — J.P. Morgan",
+   "tier": "vp",
+   "lane": "s-and-t",
+   "rung": "known",
+   "move": "report_back",
+   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 2025-11-24. Replied in ELEVEN MINUTES, offered a call, and a time was agreed. Kenneth cancelled it and never rescheduled.",
+   "hooks": [],
+   "gives": [],
+   "in_crm": true,
+   "open_draft": false
+  },
+  {
+   "id": "christine-milano",
+   "name": "Christine Milano",
+   "firm": "Seton Hall University — The Career Center",
+   "role": "Assistant Director, The Career Center, Seton Hall University — assigned cohorts include Mathematical Finance",
+   "tier": "career_services",
+   "lane": "faculty",
+   "rung": "intro",
+   "move": "ask_for_intro",
+   "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
+   "owner": "extro",
+   "evidence": "knows: david-rosenthal, mark-couch, mark-schild",
+   "hooks": [],
+   "gives": [
+    "tempo"
+   ],
+   "in_crm": true,
+   "open_draft": true
+  },
+  {
+   "id": "amy-hunter",
+   "name": "Amy Silvestri Hunter",
    "firm": "Seton Hall University, Department of Psychology",
-   "role": "Associate Professor; Director of Undergraduate Programs in Psychology, Seton Hall University",
+   "role": "Professor of Psychology; primary advisor, Psi Chi chapter (as of 2022), Seton Hall University",
    "tier": "",
    "lane": "faculty",
    "rung": "institution",
    "move": "office_hours",
    "do": "Walk in. Office hours or after class, one question about their path. No cold email.",
    "owner": "extro",
-   "evidence": "Director of Undergraduate Programs in Psychology, Seton Hall University Seton Hall University, Department of P",
-   "hooks": [
-    "Professor; Director of Undergraduate Programs in Psychology (verbatim, shu.edu/psychology/faculty.html and his profi"
+   "evidence": "Full name Amy Silvestri Hunter Current firm Seton Hall University, Department of Psychology Current se",
+   "hooks": [],
+   "gives": [
+    "auctus_build"
    ],
-   "gives": [],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "alison-kruse",
-   "name": "Alison Kruse",
-   "firm": "Bank of America",
-   "role": "Director, Sustainable Banking Solutions Group — Bank of America",
+   "id": "john-panin",
+   "name": "John Panin",
+   "firm": "Roberts & Ryan, Inc. (39 Broadway, Suite 610, New York, NY 10006) — service-disabled-veteran-owned broker-dealer",
+   "role": "Director, NYSE Sales & Trading — Roberts & Ryan, Inc.",
    "tier": "vp",
    "lane": "s-and-t",
    "rung": "institution",
    "move": "exchange_feature",
    "do": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation.",
    "owner": "extro",
-   "evidence": "nk of America Bank of America https://advancement.shu.edu/about/alumni-board.html Field Value --- -",
+   "evidence": "Merrill / Lehman), whose bio reads \"a graduate of Seton Hall University, where he received a BA in Finance.\" m",
    "hooks": [],
    "gives": [
+    "fomc",
     "hsf_pitch"
    ],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "anthony-gonzalez",
-   "name": "Anthony Gonzalez, MBA",
-   "firm": "JPMorgan Chase & Co.",
-   "role": "Associate, JPMorgan Chase & Co.",
+   "id": "ken-maruri",
+   "name": "Ken Maruri",
+   "firm": "RBC Capital Markets",
+   "role": "Associate - US Cash Management Sales, RBC Capital Markets",
    "tier": "associate",
-   "lane": "s-and-t",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "status: connected-never-messaged",
-   "hooks": [
-    "knows someone at JPMorgan Chase & Co. (anthony-rizzo, daniel-rossi, nicholas-nelson) - a question to them, not an intro"
-   ],
-   "gives": [],
-   "in_crm": true,
-   "open_draft": true
-  },
-  {
-   "id": "amanda-brogan",
-   "name": "Amanda Brogan",
-   "firm": "Bank of America",
-   "role": "Senior Campus Recruiter, Global Corporate & Investment Banking, Bank of America",
-   "tier": "recruiter",
    "lane": "s-and-t",
    "rung": "connected",
    "move": "linkedin_note",
@@ -136,21 +115,38 @@
    "open_draft": true
   },
   {
-   "id": "denzel-boateng",
-   "name": "Denzel Boateng",
-   "firm": "BBVA",
-   "role": "Global Markets Summer Analyst, BBVA",
-   "tier": "analyst",
+   "id": "natalie-chizmadia",
+   "name": "Natalie Chizmadia",
+   "firm": "Blackstone",
+   "role": "Associate, Blackstone",
+   "tier": "associate",
    "lane": "s-and-t",
    "rung": "connected",
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
-   "evidence": "status: connected-never-messaged",
+   "evidence": "status: connected",
    "hooks": [],
    "gives": [],
    "in_crm": true,
    "open_draft": true
+  },
+  {
+   "id": "ray-brugueras",
+   "name": "Ray Brugueras, MBA",
+   "firm": "Blackstone",
+   "role": "Associate, Blackstone",
+   "tier": "associate",
+   "lane": "s-and-t",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "status: connected-no-reply",
+   "hooks": [],
+   "gives": [],
+   "in_crm": true,
+   "open_draft": false
   }
  ],
  "followups": [
@@ -431,5 +427,5 @@
    "days_overdue": 13
   }
  ],
- "note": "extro drafts every `owner: extro` move into drafts/2026-11-20.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
+ "note": "extro drafts every `owner: extro` move into drafts/2026-11-21.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
 }
