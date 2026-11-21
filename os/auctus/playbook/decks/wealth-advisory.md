@@ -37,10 +37,10 @@ A person has to act on the overdue list. AI drafts the acknowledgment, a person 
 @steps
 # Fix the introduction first
 1. Name an owner for every request, and a backup.
-2. Send an acknowledgment within minutes that names the owner and a time.
+2. For a CPA or web inquiry, send an acknowledgment within minutes. For a client, a named person replies the same day.
 3. Put every request in one queue with a clock, and run a morning list of anything past target.
 4. Route a CPA introduction to the lead adviser with a same-day alert.
-5. A CPA's referral is an endorsement. If you pay the CPA or send referrals back, compliance sets up the paragraph (b) conditions once, before the first introduction.
+5. A CPA's referral is an endorsement. If you pay the CPA or send referrals back, compliance sets up the paragraph (b) conditions before the first introduction and keeps overseeing them. Your CPA may have their own referral-fee rules.
 
 ---
 @section
@@ -52,7 +52,7 @@ The custodian bounces the paperwork and nobody tells the client.
 @split
 # Three kinds of transfer, three different clocks
 left: ACATS in good order
-Validated in one business day, then done within three. FINRA Rule 11870 binds your custodian, not you.
+Validated in one business day, then done within three. FINRA Rule 11870 binds your custodian, and you too if you are a dual registrant.
 right: Rejects and non-ACATS
 Rejects need a fixed form. Annuities and 401(k) rollovers wait on another institution.
 
@@ -60,13 +60,14 @@ Rejects need a fixed form. Annuities and 401(k) rollovers wait on another instit
 @points
 # The queue is more than transfers
 - Distributions, wires and standing letters of authorization come back not in good order too.
-- RMDs and address changes sit in the same queue.
+- RMDs sit in the same queue. An address change followed by a money request is an identity-theft red flag, so it goes to your red-flag process, not the status queue.
 - A wire needs a callback, so an automatic note never repeats account details.
 - New-account paperwork gets returned too. Time to funded belongs on the list.
 
 ---
 @steps
 # Tell the client before they ask
+0. Before submitting, check the paperwork against the custodian's requirements and e-sign templates. Track first-pass NIGO weekly.
 1. Pull every transfer open more than 10 business days and sort it into the three kinds.
 2. Each morning, read the NIGO and pending-transfer report from Schwab, Fidelity or Pershing.
 3. Open a task for the operations owner with a due date.
@@ -86,11 +87,11 @@ source: SEC Division of Examinations, risk alert, Nov 10, 2021
 
 ---
 @split
-# Your billing platform checks the invoice against its own setup, not the signed agreement
+# Orion, Tamarac and Black Diamond bill from their own setup, not the signed agreement
 left: What your system does
-Runs the billing and produces the invoice.
-right: Where it stops
-It does not test the invoice against the fee schedule in the agreement. Item 5 only describes that schedule.
+Runs the billing and produces the invoice. Your annual 206(4)-7 review may already sample some.
+right: Where it may stop
+Ask whether the sample size and frequency are enough. Item 5 only describes the fee schedule.
 
 ---
 @steps
@@ -198,4 +199,4 @@ Lost clients: L x R. Late introductions: P x W x 12 x M x G x A. Chasing status:
 # Who is asking, and what the 20 minutes are
 Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
 We read your Form ADV Part 2A and Form CRS ourselves, then go through your numbers with you. You leave with your biggest leak, what it costs on your numbers, and a straight answer on fixing it yourself or with help.
-Strip the client names first, we only need the numbers. NDA if you want one. We delete it after the call.
+Strip the client names first, we only need the numbers. NDA if you wan

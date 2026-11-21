@@ -1,0 +1,19 @@
+{
+  "_what_this_is": "A STAGED routing proposal. Not live. Nothing changes until Kenneth ratifies; then JARVIS edits the finder calls in the five workflow scripts below and records the ratification here.",
+  "staged": "2026-11-21",
+  "staged_by": "JARVIS (kernel), from Kenneth's ask: \"figure out what models at our disposition are the best\"",
+  "evidence": "os/forge/wfloop/bakeoff/2026-11-21-results.md (run wf_8d8cc394-077). Finder task, prop-trading S&T lane: Haiku recall 5/5 and precision 6/6 sampled, 23 candidates; Fable 5/5 and 6/6, 34 candidates, about 1.5x Haiku's output tokens; Sonnet (current) 4/5 and 6/6; Opus 3/5 and 6/6.",
+  "change": "Finder / sweep / gap stages (agent labels sweep:*, gap:* and finder lanes) move from model 'sonnet' to 'haiku', effort unchanged.",
+  "scripts": [
+    "os/career/workflows/st-open-programs.js (sweep, gap)",
+    "os/career/workflows/jobs-open.js (sweep, gap)",
+    "os/career/workflows/startup-programs.js (sweep, gap)",
+    "os/career/workflows/events-sweep.js (sweep)",
+    "os/altego/workflows/funding-apply.js and os/auctus/workflows/funding-apply.js (sweep lanes, used only when the OUTCRY board is stale)"
+  ],
+  "unchanged": "Verify, critic, fit, claims review and packet build stay where they are: the verify and review tests were at ceiling and the build test was a harness failure, so they carry no evidence yet.",
+  "class": "A. Haiku is in the Anthropic lane; Class A never leaves Anthropic.",
+  "risk": "One lane and one week. The headless Haiku floor in docs/token-optimization.md (item 10) applies to a claude -p session whose own model is Haiku; here Haiku runs only as a workflow subagent under a Sonnet driver, and it completed every bake-off task without error. Kill condition: Haiku's finder score falls more than 5 points below the best model in a weekly bake-off, which reverts to sonnet.",
+  "kill_check": "2026-12-06 (two more weekly bake-offs)",
+  "ratified_by_kenneth": false
+}

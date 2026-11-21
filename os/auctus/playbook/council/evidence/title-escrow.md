@@ -19,21 +19,21 @@ Audience: title agency owners and closing managers (SoftPro, Qualia, RamQuest, R
 - **Judgment stays human.** ALTA's CEO: "We don't have AI making decisions in our (business)" *(excerpt)* (https://www.thetitlereport.com/articles/alta-ceo-discusses-fraud-ai-and-advocating-for-tit-98268.aspx).
 - **Security is the open wound.** Only 28% think enough is being done on fraud and data or escrow security, and 40% say it isn't *(excerpt)* (Voice of the Title Agent 2025, https://www.thetitlereport.com/articles/voice-of-the-title-agent-many-agents-say-more-need-94397.aspx). CertifID says 17% of title companies had client money sent to fraudulent accounts (vendor, *(excerpt)*, https://www.certifid.com/state-of-wire-fraud).
 - **What they ask a vendor first.** ALTA's TitleNews selection list: ease of use and training, workflow, integration, security and compliance, cost, reviews and references *(excerpt)* (https://www.alta.org/news-and-publications/titlenews-magazine/2023/may_2023.pdf). ALTA keeps "Vetting a Vendor" guidance, and Best Practices 5.0 was published 10-08-2026 (https://www.alta.org/business-tools/best-practices).
-- **What burned them.** Qualia add-ons are "very expensive, especially for a smaller firm" *(excerpt)* (https://www.capterra.com/p/159101/Qualia/reviews/). A vendor guide puts a title production system migration at 6 to 12 months (vendor, unverified).
+- **What burned them.** Qualia add-ons are "very expensive," especially for "a smaller firm" *(excerpt)* (https://www.capterra.com/p/159101/Qualia/reviews/). A vendor guide puts a title production system migration at 6 to 12 months (vendor, unverified).
 - **What gets an email deleted:** no source found. Thin.
 
 ## 3. What makes them take a call
 
 Thin. No source shows a referral, an audit or a trade-association tie booking a title owner. What the record does show:
 - **The fear is real and measured on the referrer side.** Agents would switch title companies for dedicated support (26.3%), speed (25.7%) or technology (17.8%). 18.6% say nothing would make them switch (Real, 550+ agents, Aug 2025, https://markets.financialcontent.com/clarkebroadcasting.mymotherlode/article/bizwire-2025-8-20-reals-july-agent-survey-agent-optimism-index-jumps-to-four-month-high-as-transaction-activity-shows-signs-of-improvement).
-- **The trade-association venue exists.** NJLTA runs Technology and Technology and Business Expo committees (https://njlta.org/page/Committees). There is no evidence that it books calls.
+- **The trade-association venue exists.** NJLTA has a Technology Committee and a Technology and Business Expo Committee (https://njlta.org/page/Committees). There is no evidence that it books calls.
 - **"Reviews and references"** is on ALTA's own selection list (above).
 
 ## 4. Their software, in their words
 
 - **SoftPro:** "steep learning curve," "not user friendly and outdated," and "too many programs" to open, process, settle and post-close *(excerpt)* (https://g2.com/products/softprocorp-softpro/reviews). Its versions "don't integrate with each other" *(excerpt, Capterra UK)*. Support is praised.
 - **Qualia:** "they provide a read-only API"; tasks "automatically set a date that may not be accurate" *(excerpt)* (https://www.g2.com/products/qualia/reviews?qs=pros-and-cons). Some report "issues sometimes with the accounting portion" *(excerpt, Capterra)*.
-- **RamQuest:** "Dated user interface; often unintuitive" *(excerpt, G2)*. On reports: "They are dismal," and the reporting add-on "is expensive" *(excerpt)* (https://www.g2.com/products/ramquest/reviews). Support is praised.
+- **RamQuest:** "Dated user interface; often unintuitive" *(excerpt, G2)*. On reports: "They are dismal," and of the reporting add-on, "it's expensive" *(excerpt)* (https://www.g2.com/products/ramquest/reviews). Support is praised.
 - **The pattern (inference):** reviewers don't complain about closing math. They complain about getting numbers out (reports, read-only API) and about status living outside the system.
 
 ## 5. Numbers
