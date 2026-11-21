@@ -468,6 +468,11 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - Regate 8, guard side (ANVIL): the venv and uv base are fenced against ANY mention; gate dirs may be named only by a run/read command; Write fence on the uv base, `~/.gitconfig`, `~/.config/git`, `.git/config|hooks`; GIT_CONFIG_*/GIT_EDITOR/etc. env and `--upload-pack` denied; `git config --global` writes denied; `--attr-source` parsed.
   - r7 result: 65 rows -> 20 open, all I/D text residue. 144/144, r6 and r6b unchanged. probe.ps1 gained missing-bypass and a denial-text check.
   - Regate 8, Python side: forked (run.py fence hoist, pre-import venv check, writethrough exact-path mark_sent, pin python dll/version).
+- 2026-11-21: Regate 8 batch landed and was verified by ANVIL. Digest 3efa8c02 (printed, not written); suites 137 + 26 + 23 OK on both interpreters; GUARD_ROWS 236.
+  - Fork, pinned Python: the fence hoist and re-entry guard; a `__main__` preamble (fence plus venv/customize checks) BEFORE any repo import, with `--live` exiting 2; lazy websockets; venv-root `.pth` and sitecustomize refused; writethrough exact-path mark_sent and `_ChildFence`; venv-pin version/base_real/dll hashes.
+  - Open for ultron: a spec-less ModuleType spoofing a pinned `__file__` still reads clean.
+  - Brief: os/forge/routed/2026-11-21-ultron-st-autosend-regate8.md.
+  - Next after SHIP: regenerate stark's patch (patch/make_patch.py), then the Track B gate.
 - 2026-11-21: Verifier audit (os/forge/audits/2026-11-20-auctus-verifier-chatwoot.md):
   - ZeroBounce = SHIP conditional (Verify+ off, it emails the prospect; DPA signed; dedicated key; caps). MillionVerifier/Hunter/NeverBounce = NO.
   - Chatwoot = per-client CE image only. NO on this box, NO multi-tenant.
