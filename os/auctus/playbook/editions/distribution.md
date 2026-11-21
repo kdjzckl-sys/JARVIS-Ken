@@ -1,0 +1,365 @@
+---
+name: distribution
+title: The Four Leaks for Distributors
+subtitle: Where gross margin quietly leaves a wholesale or industrial distributor: the quote nobody chased, the date nobody confirmed, the price that moved, the order nobody could see
+kicker: A free playbook for wholesale and industrial distributors
+audience: Owners, GMs and VPs of operations of wholesale and industrial distributors doing roughly $10M to $100M, NJ and NY first
+match: wholesale|distribution|distributor|supply|industrial|fabricat|manufactur
+title_suffix: for Distributors
+icp: Wholesale and industrial distributors, and light fabricators and manufacturers that sell through inside and outside sales, with roughly $10M to $100M revenue and 20 to 250 employees, near Hoboken first then the rest of NJ/NY. Usually on Epicor, Infor, NetSuite or Sage with no in-house developer. The buyer is the owner, GM or VP of operations. The inside sales manager and the customer service lead own the fix.
+cta: Book the free 20-minute call. Send your branch or warehouse list and we will bring your top leak, with a rough monthly cost.
+---
+
+# The Four Leaks for Distributors
+
+**A free playbook for wholesale and industrial distributors.** Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
+
+<!-- pagebreak -->
+
+## The short version: margin leaves on quotes nobody chased and prices nobody checked
+
+Your customers do not review you online. They move the next order to the distributor who quoted first, shipped on the date or got the price right. Your ERP already holds the answers. The leaks sit between the system and the person who acts on it.
+
+Gross margin dollars leak four ways.
+
+1. **The quote nobody answered or chased.** An RFQ waits on pricing, or on the manufacturer for cost and lead time. Then the quote goes out and dies with no second touch.
+2. **The date nobody confirmed.** A promise made at order entry. A backorder, a partial shipment or a missed delivery window the customer finds out about at the dock.
+3. **The price that moved.** A matrix or contract price not applied, an expired quote honored by accident, freight added late, a vendor cost increase between quote and ship.
+4. **The order nobody could see.** "Where is my order" calls that eat rep time every day.
+
+After 90 minutes you will have a scorecard, a gross margin figure for your biggest leak and a one-week fix. The free call at the end can turn that figure into a number on your own records.
+
+<!-- pagebreak -->
+
+## How to use this: 90 minutes, your own records
+
+**Who reads it.** The owner, GM or VP of operations. Hand the pulls to your inside sales manager, customer service lead and controller.
+
+**Pull before you start.**
+- From your ERP (Epicor Prophet 21 or Eclipse, Infor, NetSuite, Sage): the open quote report, quote-to-order history, promise date against ship date, and invoice lines with price overrides.
+- From email: the shared sales inbox and the last 20 RFQs.
+- Credit memos, price corrections and lost-sale notes from six months.
+
+I found no published figure for RFQ response time, quote hit rate or price-error rates in industrial distribution. So this runs on your records, and every target is one I suggest, not an industry fact.
+
+<!-- pagebreak -->
+
+## The quote that goes out and dies costs more than the slow first reply
+
+Leak 1. A quote can be answered late, or answered and never chased. The second is quieter and usually bigger.
+
+### What it sounds like
+
+Composites I wrote to show the pattern, not real quotes.
+
+- "I sent the RFQ Monday. Your competitor had a price Tuesday morning."
+- "We got a quote, then nobody called. We bought it somewhere else."
+
+### Where it hides in your workflow
+
+An RFQ arrives by email, phone, portal or an outside rep's text and lands in a shared inbox or one inside rep's queue. The rep checks stock and looks up the price, which comes from the customer's matrix or contract record, not list. If the item is non-stock, the rep waits on the manufacturer's rep for cost and lead time. That wait is often the real delay, and it hides because the RFQ looks "in progress."
+
+The quote is built in the ERP, or retyped from a spreadsheet, or emailed as a PDF. Epicor says Prophet 21 converts quotes to orders, so the price carries through (vendor claim). A quote that lived in a spreadsheet gets typed again at order entry, and errors enter there. Once it leaves, nobody owns it. The open quote report exists. Whether anyone works it by age and dollar value is the question.
+
+The other seam is outside to inside. The outside rep promises a price or date in the field. Inside builds the quote the next day. Neither records the promise.
+
+> **The number to pull.** Three, from the open quote report and RFQ log. One: median and slowest 10 percent of time from RFQ received to quote sent, by rep and by stock versus non-stock. Two: quotes that expired with no second touch, and their gross margin dollars. Three: hit rate by rep. A target I suggest: every stock quote gets a named reply the same business day, and every quote over your own dollar line gets a second touch before it expires.
+
+### The fix, in order
+
+1. One RFQ queue with an age on each, not one inbox per rep.
+2. An acknowledgment with a name and a time: "Dana will send your price by 3 p.m. tomorrow."
+3. A "waiting on manufacturer" status, so the vendor delay is chased and the customer is told.
+4. A second-touch rule for open quotes: a set day after sending, and again before expiry.
+5. A lost-sale reason on every quote that closes without an order: not in stock, price, lead time, went elsewhere. Review it monthly.
+6. An expiry date and what is included, written on every quote.
+
+> **Rule of thumb.** What your system already does, and where it stops. Epicor says Prophet 21 applies contract pricing in quote and order entry (vendor brochure), so the question is not whether the ERP can quote. It is whether anyone works the open quote report, whether the lost-sale reason is required or optional, and whether the manufacturer wait is a status or a sticky note. Eclipse, Infor, NetSuite and Sage each have their own quote screens. Ask your admin what is on and who reads it.
+
+> **Where AI helps, where a person decides.** Software can read the RFQ, find the item and customer, draft the quote from your price record, send the acknowledgment, flag quotes with no second touch and draft the follow-up. A person prices anything off-matrix, chases the manufacturer and speaks to a large account. Nothing that commits a price goes out unread.
+
+> **Quick win this week.** Pull last month's open quotes over your own dollar line. Count how many got a second touch. The ones with none are your chase list, and their gross margin is your first leak number.
+
+> **Watch out.** A quote is an offer. Under UCC 2-205, a merchant's signed written offer that by its terms gives assurance it will be held open cannot be revoked during the time stated, or a reasonable time if none is stated, and never longer than three months. "Valid 30 days" on a signed quote can read that way. How it applies to your quote terms and to the New Jersey or New York version is a question for counsel.
+
+<!-- pagebreak -->
+
+## A promise date nobody confirmed is a broken promise before it ships
+
+Leak 2. People forgive a slip they hear about early. They do not forgive finding out at the dock.
+
+### What it sounds like
+
+Composites, not real quotes.
+
+- "You told us Thursday. The crew stood around Thursday."
+- "Half the order showed up. Nobody said it was split."
+
+### Where it hides in your workflow
+
+The promise is made at order entry, before the warehouse or the vendor confirms. A special-order line carries a vendor lead time that was a guess. The vendor's PO acknowledgment arrives with a different date and sits in the buyer's inbox. A backorder updates the ERP and the customer is not told. A partial shipment goes out and the customer sees two invoices they did not expect.
+
+Delivery windows and will-call are their own seam. The route is built the night before. A customer who asked for a morning window learns at 2 p.m. that it is afternoon. A will-call order shows "ready" and the counter does not know the customer was told 10 a.m.
+
+> **The number to pull.** Promise date against ship date and delivery date, by customer and by line, plus on-time and in-full by customer. Add the count of backorders and partials where the customer was told before the date, and where they were not. A target I suggest: when a date moves, the account owner tells the customer the same day, with the reason and the new date.
+
+### The fix, in order
+
+1. No firm date on a special-order line until the vendor acknowledges it.
+2. When the vendor's acknowledged date is later than your promise, a person is alerted that day.
+3. A backorder and partial-shipment notice the day you learn of it: what shipped, what did not, the new date.
+4. Order confirmation with the date and delivery window, and a will-call ready notice with a pickup time.
+5. A named person who calls when a date moves on a job-critical line.
+
+> **Rule of thumb.** What your system already does, and where it stops. Most ERPs track promise date, backorders and PO receipts, and many send confirmations and ship notices through EDI or a portal. The system records the slip. It rarely tells a person that the vendor's date is later than yours, or tells the customer, without setup. Check whether PO acknowledgment dates are entered, whether a changed date triggers anything and who reads it.
+
+> **Where AI helps, where a person decides.** Software can compare vendor acknowledgments to promise dates, flag lines that will miss, draft the backorder notice and send routine confirmations. A person decides whether to expedite, split-ship or source elsewhere.
+
+> **Quick win this week.** List every open order due in the next 10 days with a backordered or special-order line. Name one person who owns each and one who tells the customer if it moves.
+
+<!-- pagebreak -->
+
+## The price that moved comes straight out of gross margin
+
+Leak 3. Industrial distributors sell on customer price matrices and contract pricing, not list. So the leak is not a list price picked up by mistake. It is a price that should have been the customer's price and was not, or one that was right on the quote and wrong by shipment.
+
+### What it sounds like
+
+Composites, not real quotes.
+
+- "The invoice does not match the quote."
+- "We have a contract price on that item. Why is this higher?"
+
+### Where it hides in your workflow
+
+**The matrix or contract was not applied.** Contracts have start and end dates. Epicor says Prophet 21 supports time-sensitive contract pricing (vendor claim). A renewed contract never loaded, a ship-to not linked to it or a manual override at order entry sends the order out at the wrong price. Overcharges go uncorrected until a buyer complains. Undercharges are quiet.
+
+**The quote was retyped.** A quote from a spreadsheet or PDF is typed again at order entry, and the price changes in the retype.
+
+**The quote expired.** An old quote is honored by accident, or refused after a rep said yes.
+
+**Cost moved.** A vendor cost increase, a mill increase or a tariff lands between quote and ship. The sell price stays and the margin shrinks, unseen until the month-end report. Freight works the same way: not on the quote, so it first shows on the invoice.
+
+Two related leaks sit nearby. A special pricing agreement (SPA) or vendor rebate you did not claim is margin you earned and did not collect. A late or wrongly costed claim may not pay back at all.
+
+> **The number to pull.** Invoice lines from the last 90 days where the price differs from matrix, contract or quote, from your override report or a quote-to-invoice comparison. Count them and add up the gross margin dollars given up. Add lines sold below a margin floor you set. A target I suggest: every override has a reason code and an approver, and the owner or GM sees the override report weekly.
+
+### The fix, in order
+
+1. A weekly override and below-floor report, read by a named person.
+2. A contract audit: every contract ending in the next 60 days, and every ended contract not renewed in the system.
+3. Convert quotes in the ERP instead of retyping them. If they must come from a spreadsheet, load them.
+4. An expiry date on every quote and a rule for day 31.
+5. Freight and surcharges on the quote.
+6. A cost-change alert: when a vendor cost goes up, list the open quotes and orders priced below it.
+7. A monthly SPA and rebate check against claims filed.
+
+> **Rule of thumb.** What your system already does, and where it stops. Epicor markets contract and matrix pricing for Prophet 21, with start and end dates (vendor brochure). Infor, NetSuite, Sage and Eclipse have price structures of their own. A matrix is only as good as its records. Check who maintains the contracts, whether an override needs a reason and whether a cost update flags the open quotes it touches.
+
+> **Where AI helps, where a person decides.** Software can compare invoice to matrix and quote line by line, flag overrides and below-floor lines, list contracts about to end and find open quotes hit by a cost change. A person decides whether to honor an old price, discount or push back.
+
+> **Quick win this week.** Run your override report for 30 days and sort by gross margin given up. Take the top 10 and ask: was there a reason code, and who approved it? The count with no answer is your number.
+
+<!-- pagebreak -->
+
+## An order the customer cannot see turns your inside team into a phone service
+
+Leak 4. "Where is my order" is the call a service rep takes most. It costs rep time that could go to selling. Most of these customers are not about to leave. A contractor calling about a delivery is usually planning a crew. The cost is time, and the doubt that the next order will need a call too.
+
+### What it sounds like
+
+Composites, not real quotes.
+
+- "Can you tell me if my order shipped?"
+- "Who is my rep now? Dan left."
+
+### Where it hides in your workflow
+
+Status lives in the ERP: entered, confirmed, picked, shipped, delivered. A rep reads it back on the phone. Larger accounts want it without calling, through EDI (acknowledgment, ship notice, invoice), a punchout or e-commerce portal, or a portal from your ERP vendor. Whether your customers have one, and whether its data is current, decides how many calls you take.
+
+The inside and outside split returns. A customer calls the outside rep, who is in a truck. He calls inside, who calls the warehouse. Nobody owns the answer. When a rep leaves, the account goes quiet.
+
+> **The number to pull.** Status contacts per month from the phone log, shared inbox and service log, per 100 orders, by customer and rep, with average handling minutes. A target I suggest: every customer can see status without calling, and your top 20 callers get a status at set points unasked.
+
+### The fix, in order
+
+1. Automatic order confirmation, shipping notice with tracking and delivery notice.
+2. A status link or portal for top accounts. For EDI accounts, check that the acknowledgment and ship notice are sent and read.
+3. A named inside and outside owner on every account, and a rule for when a rep leaves.
+4. A scripted answer for the five questions behind most status calls.
+
+> **Rule of thumb.** What your system already does, and where it stops. Most ERPs and e-commerce portals can show status and send notices, and EDI carries them for accounts that require it. The failure is rarely the feature. The notice is on for some accounts and not others, the portal shows stale data or nobody reads a failed EDI transmission. Audit what goes to whom this week.
+
+> **Where AI helps, where a person decides.** Software can answer routine status questions from the order record, send notices, draft an update when a date moves and route the odd question to a named person. A person handles disputes, credits and upset customers.
+
+> **Quick win this week.** Send your five biggest accounts a status on their open orders today, unasked. Count the calls you did not take.
+
+> **Watch out.** If you text customers from an automated system, the Telephone Consumer Protection Act applies. It bars calls to a cell phone using an automatic dialer or a prerecorded voice without prior express consent, with $500 per violation and up to three times that if willful (47 U.S.C. 227(b)). Whether your tool counts as an automatic dialer is a question for counsel. Get a clear yes first, and put opt-out language in every text.
+
+<!-- pagebreak -->
+
+## Score yourself: 14 questions, 10 minutes
+
+Score each 0, 1 or 2. 0 means no. 1 means sometimes, or one person does it. 2 means it is written down and happens every time.
+
+| Question | Leak | Score (0-2) |
+|---|---|---|
+| Every RFQ gets an acknowledgment with a named person and a time, the same business day. | Quote | |
+| RFQs sit in one queue with an age on each, and "waiting on manufacturer" is a status. | Quote | |
+| Every quote over your dollar line gets a second touch before it expires. | Quote | |
+| Quotes that close without an order carry a lost-sale reason that someone reviews. | Quote | |
+| Quotes are converted in the ERP, not retyped at order entry. | Quote | |
+| You give no firm date on a special-order line until the vendor acknowledges it. | Date | |
+| When a vendor's acknowledged date is later than your promise, a person is alerted that day. | Date | |
+| Backorders and partial shipments reach the customer the day you learn of them. | Date | |
+| A weekly report lists price overrides and below-floor lines, and a named person reads it. | Price | |
+| Contracts ending in the next 60 days are listed, and renewals are loaded on time. | Price | |
+| Freight and surcharges appear on the quote, and every quote shows an expiry date. | Price | |
+| When a vendor cost goes up, you can list the open quotes and orders priced below it. | Price | |
+| Top accounts can see order status without calling. | Visibility | |
+| Every account has a named inside and outside owner, and a rule for when a rep leaves. | Visibility | |
+
+**What the score says (28 is the top).**
+
+- **0 to 9.** The leaks are open. Start with your lowest leak and do its quick win first.
+- **10 to 19.** You have pieces. The gaps are who acts on the report. Fix the lowest leak and write the rule down.
+- **20 to 28.** Sound on paper. Check that it happens every time, by rep and branch.
+
+Want your lowest leak turned into a rough monthly figure? The free call at the end does that.
+
+<!-- pagebreak -->
+
+## What the leaks cost you: gross margin dollars, in your own numbers
+
+Money here means gross margin dollars, not revenue. A $3,000 order at 25 percent is $750. Every blank comes from your records.
+
+**Leak 1a: RFQs answered late.**
+
+| Input | Your number |
+|---|---|
+| RFQs per month (A) | ____ |
+| Share answered after a competitor, or after one business day (B) | ____ |
+| Hit rate on promptly answered RFQs (C) | ____ |
+| Gross margin dollars per won order (D) | ____ |
+| Monthly upper bound: A x B x C x D | ____ |
+
+**Leak 1b: quotes that died with no second touch.**
+
+| Input | Your number |
+|---|---|
+| Quotes sent per month (E) | ____ |
+| Share that expired with no second touch (F) | ____ |
+| Share you would win with a second touch, from a test on 20 (G) | ____ |
+| Gross margin dollars per won order (D) | ____ |
+| Monthly upper bound: E x F x G x D | ____ |
+
+**Leak 3: prices that moved.**
+
+| Input | Your number |
+|---|---|
+| Invoice lines per month (H) | ____ |
+| Share priced below matrix, contract or quote (I) | ____ |
+| Average gross margin dollars given up per line (J) | ____ |
+| Monthly cost: H x I x J | ____ |
+
+**Leaks 2 and 4: rep time.**
+
+| Input | Your number |
+|---|---|
+| Status and date-slip contacts per month (K) | ____ |
+| Average minutes per contact (L) | ____ |
+| Loaded hourly cost of the person who takes it (M) | ____ |
+| Monthly cost: K x L / 60 x M | ____ |
+
+Leak 2 also costs expedite freight and credits. Add them as a line if you track them.
+
+**From leak to profit.** Recovered gross margin is not profit. Take your yearly total and the share you think you can recover. Subtract the commission you pay on gross margin and any added freight or handling. What remains reaches the bottom line. If you value the business on EBITDA, multiply by your multiple. Your fixed costs are already paid, so recovered margin lands more cleanly than new sales.
+
+> **Invented example.** Not a client, an average or a benchmark. A distributor gets 600 RFQs a month. 140 are answered after a competitor or past a day. 25 percent of promptly answered RFQs become an order, at $400 gross margin. Upper bound: 140 x 0.25 x $400 = $14,000 a month, or $168,000 a year. Suppose it recovers one third: $56,000. At 8 percent commission on gross margin, $4,480 goes to commission and $51,520 reaches the bottom line. At an invented multiple of 5, that is $257,600 of value. A second invented line: 19,000 invoice lines a month, 0.5 percent priced below matrix at $30 of margin each. 95 x $30 = $2,850 a month, or $34,200 a year. Your records give the real inputs.
+
+<!-- pagebreak -->
+
+## Your first 30 days: measure, fix the biggest leak, fix the second, review
+
+**Week 1: measure.** Owner: the VP of operations or GM, with the controller. Pull the four "number to pull" figures. Score the 14 questions with the inside sales manager and the customer service lead. Tag six months of credit memos, price corrections and lost-sale notes to the four leaks.
+
+**Week 2: fix the biggest leak.** Owner: the inside sales manager for quotes and prices, the customer service lead for dates and status. Do the first two fix steps and nothing else.
+
+**Week 3: fix the second leak.** Same owner rule. Do not start a third.
+
+**Week 4: review.** Rerun week 1. Keep what worked, drop what did not. Decide whether your team can do the rest with the tools you own.
+
+## Before you automate anything: eight things that have to be true
+
+1. **Your data is in one place.** Quotes, price records and order status sit in the ERP, not in spreadsheets and sticky notes.
+2. **Someone can edit the records.** You know who can change the matrix, contract and quote records.
+3. **Price records are current.** Ended contracts are closed. Renewed ones are loaded.
+4. **Consent is settled.** For any text, prior express consent is on file.
+5. **Every message has an owner.** A named person for each type: acknowledgment, backorder notice, price change, status.
+6. **A person approves price.** Nothing that commits a price goes out unread.
+7. **EDI and portal accounts are mapped.** You know who gets which notices, by which route.
+8. **You know today's number.** The week 1 baseline shows whether the change worked.
+
+## How we handle your data
+
+> **Rule of thumb.** Before any access, an NDA. Read-only exports, never logins we keep. Your data is processed only with Anthropic's Claude under its commercial terms, which say Anthropic "may not train models on Customer Content from Services" (anthropic.com/legal/commercial-terms). At the end of the engagement, on request, we delete it. Customer price files and vendor cost are among the most sensitive things a distributor holds. We ask only for what the diagnostic needs, and we can mask customer names before we read a file.
+
+<!-- pagebreak -->
+
+## What a diagnostic looks like for a distributor
+
+You can do everything above yourself, and many distributors do. It gets hard when the ERP, the sales inbox and vendor acknowledgments have to connect so the fixes run without anyone copying data between screens. I build that part.
+
+**What I read.** Six months of open quotes, RFQ log, quote-to-order history, override and invoice-variance data, promise-versus-ship dates, status-call logs, credit memos and lost-sale notes.
+
+**Who I interview.** The owner or GM, the inside sales manager, the customer service lead and the purchasing lead. Three to eight people.
+
+**What you get.** Ranked leaks with your numbers, a comparison by team or branch, a written plan for the first fix and an honest note on whether you need me.
+
+**How long.** About a week for one location. Two to four weeks for several branches. I will not promise a result in writing.
+
+## Templates: four messages to copy
+
+Edit them and send from the person named. Texts go only to people who agreed to get them.
+
+**1. Acknowledgment (RFQ)**
+"Hi (name), this is (person) at (company). We got your request for quote on (item or project). I will send your price by (time) on (day). If it is urgent, call me at (number)."
+
+**2. Quote follow-up**
+"Hi (name), (person) at (company). Following up on quote (number) for (item). It is good through (date). Can I answer any questions or adjust the quantity? (Number)."
+
+**3. Backorder or partial shipment**
+"Hi (name), (person) at (company). On order (number), (items) shipped today and (items) are on backorder. The new date is (date). The reason: (one plain sentence). If you need it sooner, call me at (number)."
+
+**4. Price or freight change**
+"Hi (name), (person) at (company). On quote (number), the price on (item) changed from (old) to (new) because (reason, one plain sentence). Freight is (amount). Reply YES to go ahead or call me at (number)."
+
+<!-- pagebreak -->
+
+## The free 20-minute call: what you get
+
+**What to send before the call (optional).** Your branch or warehouse list. An open quote report, if you are willing to share one, as a read-only export. We sign an NDA first.
+
+**What we do before it.** We read your public Google reviews and sort them into the four leaks. A distributor often has only a handful. We read what exists, and where there is little we say so and work from what you tell us.
+
+**What you leave with.** Your top leak. A rough monthly cost on your numbers, in gross margin dollars. A straight answer on whether to fix it yourself or with help.
+
+There is no price in this playbook. The fee is set by size, quoted on the call and credited to the build if you go ahead with one.
+
+<!-- pagebreak -->
+
+## Sources
+
+Accessed 2026-11-21 unless noted.
+
+1. Uniform Commercial Code 2-205, Firm Offers (Cornell LII). https://www.law.cornell.edu/ucc/2/2-205 . Merchant's signed written offer that gives assurance it will be held open; irrevocable for the time stated or a reasonable time; never more than three months. Uniform text. States adopt their own versions.
+2. Telephone Consumer Protection Act, 47 U.S.C. 227(b) (Cornell LII). https://www.law.cornell.edu/uscode/text/47/227 . Autodialer and prerecorded-voice calls to cell phones need prior express consent; $500 per violation, up to three times if willful.
+3. Anthropic Commercial Terms of Service, effective June 17, 2025. https://www.anthropic.com/legal/commercial-terms . "Anthropic may not train models on Customer Content from Services." Confidential Information destroyed on request, with exceptions for law and automated backups.
+4. Epicor, Prophet 21 for Industrial Distributors brochure (vendor marketing, not independent). https://cdn.base.parameter1.com/mindful/im/workspaces/default/uploads/2026/03/dist-prophet-21-industrial-distributors-industry-br-ens.7NQWqDY3WJ.pdf . Vendor claims: time-sensitive contract pricing, contract pricing in quote and order entry, quote conversion. I read this through a search summary, not the PDF text. Verify with your Epicor partner.
+5. Epicor, Eclipse API announcement, ACHR News, October 30, 2018. https://www.achrnews.com/articles/139996-epicor-releases-upgrades-to-fit-for-purpose-software-solutions-for-digital-distributors . Epicor names electrical, plumbing, HVAC and pipe, valve and fitting distributors as Eclipse's industries.
+
+I did not verify how Prophet 21, Eclipse, Infor, NetSuite or Sage configure quote expiry or lost-sale reason codes. Ask your admin or partner.
+
+---
+
+**Disclaimer.** This playbook is general information for distributors anywhere in the United States. It is not legal advice. Rules on quotes, contract formation, texting and customer data differ by state. Talk to your counsel before you change quote terms, pricing practices or customer messaging. Every customer line here is a composite written to show a pattern, not a quote from a real person.

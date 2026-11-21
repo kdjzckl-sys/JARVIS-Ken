@@ -6,162 +6,167 @@ kicker: A free playbook for title and escrow
 audience: Owners and presidents of title agencies and escrow companies with roughly 5 to 60 staff
 match: title|escrow|settlement|closing services|abstract|title insurance|title agency|signing service|notary
 title_suffix: for Title and Escrow Companies
-icp: Independent title and escrow companies with several offices or a growing order count, roughly 5 to 60 staff, NJ first and California second. The buyer is the owner or president. The escrow or title manager in each office owns the fix.
-cta: Book the free 20-minute call. Bring your last 20 closed files and we will find your leak together.
+icp: Independent title agencies and escrow companies with one or several offices, roughly 5 to 60 staff, NJ first and California second. The buyer is the owner or president. The closing or title manager in each office owns the fix.
+cta: Book the free 20-minute call. Send nothing but your office list, and we will find your top leak together.
 ---
+
+Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
 
 ## The short version
 
-Agents send you the next file based on how the last one felt. They rarely tell you why they stopped.
+Your referral sources send you the next file based on how the last one felt. They rarely tell you why they stopped.
 
-Most of what goes wrong is not the search or the policy. It is information that did not move: a call nobody returned, a closing that started late, a number that changed, a file that went quiet. Each one is fixable once you can see it.
+In North Jersey that referral source is often the buyer's attorney. Most of what goes wrong is not the search or the policy. It is information that did not move: a call nobody returned, a closing that slipped, a number that changed, a file that went quiet. Each one is fixable once you can see it.
 
 Here are the four leaks in your words.
 
-- **The status call nobody returned.** It hides in a new-order email that sat in a shared inbox while your officer was at a signing.
-- **The closing that started late or got moved.** It hides between the commitment, the lender conditions and the signing table.
-- **The figure that changed.** It hides in the gap between the early fee estimate and the final settlement statement.
-- **The file that went quiet.** It hides in the days a file waits on a payoff, a lien release or a seller, with no word to the agent.
+- **The call nobody returned.** It hides in a new-order email that sat in a shared inbox while your processor was on another file and your closer was at a table.
+- **The closing that slipped.** It hides between clear to close, the lender's closing package and a Closing Disclosure that will not balance.
+- **The figure that moved.** It hides in a payoff, a tax adjustment or a municipal figure that changed after the numbers went out.
+- **The file that went quiet.** It hides in the days a file waits on a CCO, a municipal search, a payoff letter or a judgment, with no word to the attorney.
 
-After 90 minutes with this playbook you will have scored your agency, pulled one number for each leak from SoftPro, Qualia, RamQuest or ResWare, and priced the worst one in dollars.
+After 90 minutes with this playbook you will have scored your agency, pulled one number per leak from SoftPro, Qualia, RamQuest or ResWare, and priced the worst one in dollars. If you want a second pair of eyes, the free 20-minute call is at the end.
 
 ## How to use this
 
-Read it yourself. Then give the scorecard to each office's manager and the worksheet to whoever runs your numbers.
+Read it yourself. Then give the scorecard to each office's closing manager and the worksheet to whoever runs your numbers.
 
-Plan 90 minutes. Pull your new-order log for 60 days, the phone report by officer, and your last 20 closed files with estimate and final settlement statement side by side.
+Plan 90 minutes. Pull your new-order log for 60 days and your last 20 closed files with first numbers and final statements side by side. Status calls are a manual count: your phone system does not tag them, so keep a hash-mark sheet by the phone for ten business days.
 
 <!-- pagebreak -->
 
-## Agents leave quietly when the phone goes to voicemail
+## Your best referrers leave quietly when nobody answers
 
-Your customers are four different people: the agent, the lender, the buyer and the seller. Each calls the same officer. When that officer is at a signing, the call goes to voicemail.
+In North Jersey your customers are six people: the buyer's attorney, the seller's attorney, the agent, the lender, the buyer and the seller. The attorneys often decide who does the title work.
 
-**What it sounds like.** These are composites I wrote to show the pattern. They are not quotes of real reviews.
+The order usually does not start at the contract. A broker-prepared NJ residential contract carries a three-business-day attorney review period (N.J.A.C. 11:5-6.2). Title is often ordered when review ends, by the attorney's office or by the lender. So the person calling you for status is often a paralegal.
 
-- Agent: "I opened an order on Monday and heard nothing until Thursday."
-- Buyer: "I called three times and no one called back."
-- Lender: "I cannot reach anyone on that file."
+**What it sounds like.** Composites I wrote to show the pattern. They are not quotes of real reviews.
 
-**Where it hides in your workflow.** An order opens from the contract. Someone keys it into SoftPro, Qualia, RamQuest or ResWare. From that moment one officer owns the file and one phone number goes with it. The new-order email lands in a shared inbox with no alert. A status call goes to the officer's direct line. When the officer is at a signing, in a closing room or out sick, nothing catches it.
+- Attorney's paralegal: "I sent the order Monday. I have no commitment and no one has called me back."
 
-> **The number to pull.** Time from order received to first human reply, by office and by officer. It lives in your order record and email timestamps. A target I suggest, not an industry fact: every new order gets a named reply the same business day, and every missed call gets one within the hour.
+**Where it hides in your workflow.** Order entry keys the order into SoftPro, Qualia, RamQuest or ResWare. A processor owns searches, the commitment and lender conditions. A closer owns the table. A post-closer owns discharges, recording and the final policy. Four hands, one file. The new-order email lands in a shared inbox with no alert, and the paralegal calls a processor who is on another call.
+
+**What your system already does, and where it stops.** SoftPro, Qualia and the others can send milestone emails and open a portal. Check what is switched on and who gets it. The gap is usually that the attorney is not on the distribution and nobody watches the shared inbox. Audit what is configured and who acts on it, rather than turning on another text.
+
+> **The number to pull.** Minutes from order received to first named human reply, by office and by order-entry person. Your email timestamps and order log hold it. A target I suggest, not an industry fact: every new order gets a named reply the same business day, and every missed call gets one within the hour.
 
 **The fix, in order.**
 
-1. Send a text or email within minutes of every new order and every missed call. It names the officer and the next step.
-2. Give every file a backup officer. If the primary does not respond inside a set time, the call or message goes to the backup.
+1. Send a text or email within minutes of every new order. It names the processor and the next step. Copy the attorney's office.
+2. Give every file a backup processor. If the owner does not respond inside a set time, the message goes to the backup.
 3. Give the shared inbox an owner and a clock.
+4. Count open files per processor. Overload is why the phone goes unanswered, and no reminder fixes it.
 
-!! 24,768 | Business email compromise complaints to the FBI in 2025, with $3,046,598,558 reported lost. It is the one place where a slow reply costs real money. | FBI IC3 2025
+!! 40% | Share of title companies that got at least one email a month trying to change wiring or payoff instructions, in ALTA's 2025 survey of 360 participants, sponsored by CertifID. Self-selected sample. | ALTA 2025
 
-IC3's separate Real Estate category shows 12,368 complaints and $275,110,419. Two limits. IC3 defines that category narrowly, as real estate investment, rental or timeshare fraud, and it labels closing-wire spoofs as business email compromise. So neither figure isolates title and escrow losses. And these are self-reported complaints, not total incidence.
+If a wire does go to the wrong account, call the sending bank to start a recall right away, file at ic3.gov and tell your underwriter.
 
-The title industry's own survey is closer to home but weaker. ALTA's cybercrime survey (360 participants, sponsored by the vendor CertifID, published February 27, 2025, covering 2023) found that more than 40% of title companies got at least one email a month trying to change wiring or payoff instructions. Seven percent had wired funds to a fraudulent account themselves, and 13% of respondents said at least one customer had. That 13% counts respondents, not customers or transactions. The sample was self-selected.
-
-Why it belongs in a chapter about callbacks: when an agent or buyer can reach a named officer fast and confirm wiring instructions by phone, you shut off the easiest part of the fraud. That link is my reasoning, not either source's.
-
-> **Where AI helps, where a person decides.** Software can send the instant acknowledgement, route the message and hand an unanswered file to the backup. A person answers the question. Nothing automated answers a wire question or changes an instruction.
+> **Where AI helps, where a person decides.** Software can send the instant acknowledgement, copy the attorney, route the message and hand an unanswered file to the backup. A person answers the question. Nothing automated answers a wire question or changes an instruction.
 
 > **Quick win this week.** Take your shared order inbox for last Tuesday and last Friday. Write down the minutes until each new order got a human reply. That is your baseline.
 
-> **Watch out.** Any text or email system that touches customer names, addresses or loan details touches nonpublic personal information. The FTC Safeguards Rule, 16 CFR Part 314, requires a covered institution to take reasonable steps to select and retain service providers that can keep customer information safe, to require those safeguards by contract, and to periodically assess them (16 CFR 314.4(f)). That includes an automation vendor. It includes Auctus. Whether the rule covers your agency is a question for your counsel. If it does, the vendor gets a contract and an assessment before it sees a single file. ALTA's Best Practices also cover vendors, but the text sits behind a membership wall, so I do not quote it. Ask your assessor.
+> **Watch out.** Any tool that touches customer names, addresses or loan details touches nonpublic personal information. ALTA Best Practices Pillar 3 expects a written privacy and information security program and reasonable steps to select and retain service providers who can safeguard it. ALTA publishes the framework free (only the assessment reports are member-restricted). Your underwriter's agency agreement and audits sit on top. GLBA enforcement for insurance providers generally runs through the state insurance regulator, and ALTA's own summary says the FTC Safeguards Rule, 16 CFR Part 314, covers non-insurance services such as a closing-only business. Ask your counsel and underwriter which applies. Either way, a vendor gets a contract and an assessment before it sees a file, Auctus included.
 
 <!-- pagebreak -->
 
-## The closing that starts late is the one agents remember
+## The closing that slips is usually the lender's package, not the notary
 
-A closing is the one date nobody can move quietly. The seller has a truck booked and the buyer took a day off. When the table is not ready, everyone in the room remembers.
+A closing is the one date nobody can move quietly. When the table is not ready, everyone in the room remembers, and the attorney remembers longest.
+
+In NJ most purchase closings happen at the attorney's office or yours. A late notary is mostly a refinance problem. The usual cause is upstream.
 
 **What it sounds like.** Composites I wrote, not real quotes.
 
-- Agent: "We showed up and the documents were not ready."
-- Buyer: "We found out the closing was pushed after we had driven there."
-- Seller: "The notary was forty minutes late and nobody called."
+- Attorney: "We were set for ten and the lender's package came at nine."
 
-**Where it hides in your workflow.** Follow one file. The contract arrives and the order opens. Title is searched and the commitment goes out. The lender sends its conditions. Someone schedules the closing. The Closing Disclosure goes to the buyer. Wire instructions go out. After closing, the deed is recorded and the policy issues. Most slips happen at a handoff, where the date sits in a spreadsheet or somebody's head, not in the system.
+**Where it hides in your workflow.** Follow one file. Attorney review ends and the order opens. The commitment goes out. The lender sends conditions. The lender issues clear to close (CTC). The lender's closing package arrives. The Closing Disclosure is balanced between you and the lender, payoffs are updated, and the closer builds the settlement statement. Slips happen at four places: late CTC, a day-of package, a CD that will not balance, and an open payoff or municipal item.
 
-One of those dates has a rule on it. Under Regulation Z, the lender must make sure the consumer receives the Closing Disclosure no later than three business days before consummation, with a few listed exceptions. For this rule, business days count every calendar day except Sundays and federal holidays. If the APR becomes inaccurate, the loan product changes or a prepayment penalty is added, corrected disclosures are required and the three-day wait starts over (12 CFR 1026.19(f)(1)(ii) and (f)(2)(ii); business day, 12 CFR 1026.2(a)(6)). The duty sits on the creditor. But a title agency that prepares or delivers the CD, or agrees to deliver it, is working on the lender's clock. A late CD is a moved closing.
+Two dates here carry rules. Under Regulation Z the consumer must receive the Closing Disclosure no later than three business days before consummation. If it is mailed rather than handed over, it is treated as received three business days after it is placed in the mail (12 CFR 1026.19(f)(1)(ii) and (iii)). A mailed CD so has to go out about six business days before closing.
 
-> **The number to pull.** Closings that started more than 15 minutes late, and files whose scheduled date moved at least once, per 100 closings, by office. Your escrow software holds original and current closing dates. A target I suggest, not an industry fact: every date move reaches the agent and the client the same day, with the reason.
+The creditor stays responsible for the borrower's CD, even when a settlement agent prepares or delivers it (12 CFR 1026.19(f)(1)(v)). The seller's Closing Disclosure is different. Under 12 CFR 1026.19(f)(4) the settlement agent provides the seller with the 1026.38 disclosures no later than the day of consummation, with corrections due within 30 days if a post-closing event changes what the seller paid. That duty is yours.
+
+**What your system already does, and where it stops.** Your escrow software holds milestone dates and can raise tasks. Check whether your closing date field keeps its history. If it overwrites, add a custom "original closing date" field and a task for "CD issued." The software will not know the lender's package is late unless someone logs the receipt.
+
+> **The number to pull.** For the last 20 closings, the hours between CTC and closing, and whether the lender package arrived less than 48 hours before. Add the count of closings that moved at least once per 100. A target I suggest, not an industry fact: every date move reaches the attorney, the agent and the client the same day, with the reason.
 
 **The fix, in order.**
 
-1. Put every milestone date on the file in the system, not in a side sheet.
-2. Send a reminder to the signer and the notary before each appointment. Add an on-my-way message with an ETA when the notary leaves.
-3. When any date moves, message the agent and the client at once, with the reason and the new date.
-4. Check daily for files closing inside three business days with no CD delivered.
+1. Put every milestone date in the system, not in a side sheet. Add the original closing date as its own field.
+2. Run a daily board of files closing in the next seven business days. For each, show CTC, lender package, a balanced CD and open payoff or municipal items. A file with no CD issued at six to seven business days out gets a call that day. Checking at three days fires after the closing is already lost.
+3. On closing morning confirm the seller's CD is ready before anyone sits down.
+4. When any date moves, message the attorney, the agent and the client at once with the reason and the new date.
+5. Keep reminders for the signer and, on refinances, the notary. They fix the smallest slice.
 
-**An analogy from healthcare, labeled as one.** The best evidence on reminders comes from clinics. A BMJ Open meta-analysis of randomized trials (Robotham and colleagues, 2016) found electronic reminders cut no-shows by about a quarter in relative terms (relative risk 0.75, 95% CI 0.68 to 0.82; pooled 15% against 21%). I found no verified study of reminders for closings. Treat it as direction from another setting.
+> **Where AI helps, where a person decides.** Software can watch the dates, flag a file with no CTC at five days, send reminders and draft the message when a date moves. A person decides whether to move the closing and what to promise the lender.
 
-> **Where AI helps, where a person decides.** Software can watch the dates, send reminders, warn the officer that a file closing in three days has no CD out, and draft the message when a date moves. A person decides whether to move the closing and what to promise.
+> **Quick win this week.** For next week's closings, mark each one with CTC received, package received and CD balanced. Chase the empty boxes today.
 
-> **Quick win this week.** For next week's closings, check that the signer, notary and agent have each been told the time in writing.
-
-> **Watch out.** The three-business-day rule belongs to the lender. If you deliver a CD for them, confirm in writing who does what.
+> **Watch out.** The borrower's CD timing belongs to the lender. If you deliver it for them, confirm in writing who does what. The seller's CD is yours.
 
 <!-- pagebreak -->
 
-## A number that moves between estimate and statement costs you the next file
+## A number that moves after you quoted it costs you the next file
 
-Fees move for good reasons. A payoff changes, a proration is corrected, a lender adds a charge. Customers mind a number nobody explained.
+Lenders and customers mind a number nobody explained.
+
+In NJ, title premiums are filed rates. Under the Title Insurance Act, a title agent may not charge for a policy except under filed or approved rates (N.J.S.A. 17:46B), and the New Jersey Land Title Insurance Rating Bureau publishes the manual. So the premium should move only with price, loan amount or endorsements. What moves is everything else.
 
 **What it sounds like.** Composites I wrote, not real quotes.
 
-- Buyer: "The settlement statement was different from the estimate and no one told me why."
-- Agent: "My client found out about a charge at the table."
-- Seller: "The final number was a surprise."
+- Lender: "Your title fees are over the estimate and I have to cure it."
 
-**Where it hides in your workflow.** An early fee estimate goes out with the order or the commitment. It leaves off charges that show up later. The lender's conditions change a line. A payoff arrives different from the figure on file. The settlement statement is built days or hours before closing. Nobody compares it against the estimate before it goes out.
+**Where it hides in your workflow.** On a financed deal the lender's Loan Estimate is compared with the Closing Disclosure. Some charges must match what was disclosed, some may rise by no more than 10 percent in total, and some have no limit if estimated in good faith (12 CFR 1026.19(e)(3)). When a charge you quoted busts a bucket, the lender pays the cure and remembers who caused it. On a cash deal, compare your first figures with the final statement.
 
-I found no verified published figure on how often estimates differ from final statements. This leak runs on your own files.
+What moves in NJ files: payoffs, tax adjustments, final water and sewer, municipal liens and search charges, CO fees, endorsements, the realty transfer fee and lender charges.
 
-> **The number to pull.** For your last 20 closed files, line up the first estimate against the final settlement statement. Count the files where any line moved. Then count the ones where someone sent the customer a written reason. The estimate is in your order system and your email. The statement is in the file. A target I suggest, not an industry fact: no line moves without a written reason in the customer's hands before closing.
+**What your system already does, and where it stops.** SoftPro and Qualia hold your fee quote and the settlement statement, but neither compares them line by line without a report you build. The fix is a variance report and an owner, not a new tool.
+
+> **The number to pull.** For your last 20 closed files, line up what you quoted the lender or the client against the final statement. Count files where any line moved, and where the lender or customer got a written reason before closing. A target I suggest, not an industry fact: no line moves without a written reason in the customer's hands before closing.
 
 **The fix, in order.**
 
-1. Put a plain list of what could move the estimate on the estimate itself: payoff changes, tax proration, lender charges.
-2. Run a variance check before any settlement statement goes out. Attach a one-line reason to every moved line.
-3. Tell the agent and client in writing the day a number changes.
+1. Give lenders and attorneys a plain list of what can move: payoffs, tax proration, municipal figures, endorsements.
+2. Run a variance check before any settlement statement goes out, with a one-line reason for each moved line.
+3. Reverify payoff and proceeds instructions by phone before any wire when a figure changes late.
+4. Tell the lender and attorney the day a number changes.
 
-> **Where AI helps, where a person decides.** Software can compare estimate to statement line by line, flag moved lines and draft the reason from the file notes. A person approves every figure. Software never posts a number.
+> **Where AI helps, where a person decides.** Software can compare quoted figures to the statement line by line, flag moved lines and draft the reason from file notes. A person approves every figure. Software never posts a number.
 
 > **Quick win this week.** Before the next three settlement statements go out, write one sentence per moved line. If you cannot explain a line, find out why first.
 
-> **Watch out.** RESPA Section 8, 12 U.S.C. 2607, bars giving or accepting "any fee, kickback, or thing of value" under an agreement that settlement-service business on a federally related mortgage loan will be referred. It also bars splitting a charge, "other than for services actually performed." Violators face fines and prison, and liability for three times the charge paid. So every line on a statement should match a service actually done, and nothing you send agents may tie a gift or favor to sending you business. Your counsel sets the lines.
+> **Watch out.** RESPA Section 8, 12 U.S.C. 2607, bars giving or accepting "any fee, kickback, or thing of value" under an agreement to refer settlement-service business on a federally related mortgage loan, and bars splitting a charge "other than for services actually performed." Every line should match a service actually done, and nothing you send attorneys or agents may tie a gift to sending you business. Your counsel sets the lines.
 
 <!-- pagebreak -->
 
-## The file that goes quiet makes the agent call you
+## The file that goes quiet makes the attorney call you
 
-"Where is my file?" is the most common call a title company gets. Most of those calls exist because the answer was a status nobody sent.
+"Where is my file?" is a call I expect you hear all day. That is my observation, not a survey number. Your tally will give you yours.
 
 **What it sounds like.** Composites I wrote, not real quotes.
 
-- Agent: "I call every day to find out where we are."
-- Buyer: "I had no idea what the title issue meant."
-- Seller: "No one told us what we were waiting for."
+- Paralegal: "I call every day to find out where we are."
 
-**Where it hides in your workflow.** A commitment comes back with an exception. A lien needs a release. A payoff letter is late. A seller has not signed. These sit in SoftPro, Qualia, RamQuest or ResWare as a note only your officer understands. The agent sees silence.
+**Where it hides in your workflow.** The commitment returns with a problem. In NJ files these are the usual ones: a CCO or smoke, CO and fire extinguisher certification that is not in; a municipal tax, water or sewer search not back; a payoff letter late; a judgment or name that needs clearing; an open permit; a nonresident seller whose residency forms are not signed; a search vendor behind on turnaround. Each sits in your system as a note only the processor understands. The attorney sees silence.
 
-!! 30,400 | Mortgage complaints in the CFPB's 2025 report, which repeats a sentence about unresponsiveness and closing delays. | CFPB 2025
+After closing the file is still open: the seller's discharge, recording and the final policy. Underwriters audit this. Tell the attorney, who often tells the buyer.
 
-The Consumer Financial Protection Bureau's report on 2024 complaints says consumers "frequently reported that representatives were unresponsive during purchase, refinance, and assumption processing." Some said "lack of communication from companies increased frustration and led to closing delays." The 2025 edition (about 30,400 mortgage complaints, published March 2026) repeats nearly the same sentence. It is a theme, not a count, and it concerns mortgage lenders and servicers, not title companies. I use it as nearby evidence for the same pain.
+**What your system already does, and where it stops.** Your software shows a status per milestone and can send a note. It will not write a plain sentence for the attorney, and it will not tell a manager a file has sat for six days. That takes a quiet-file report that someone reads every morning.
 
-> **The number to pull.** Status calls per 100 open files, by office, plus the open files per officer. Your phone log by call type and your open-file count give both. A target I suggest, not an industry fact: every file gets a plain update to the agent at each milestone, so the call to ask is unnecessary.
+> **The number to pull.** Status calls per 100 open files, by office, from your two-week hash-mark tally, plus open files per processor. Add days from closing to recording and to policy delivery. A target I suggest, not an industry fact: every file gets a plain update to the attorney and the agent at each milestone, so the call to ask is not needed.
 
 **The fix, in order.**
 
-1. Write a short plain-language note for each title issue. Say what it is, what clears it, who does it and by when.
-2. Send the agent an update at each milestone: commitment out, conditions cleared, CD delivered, funded, recorded.
-3. Set a quiet-file alert: no movement in a set number of days goes to a manager.
-4. Tell the agent and buyer when the deed is recorded and the policy issues.
+1. Write a two-line note for each common stall: what it is, what clears it, who does it, by when. Make a short list for CCO and certifications, municipal searches, payoff letters, judgments and name clearance, open permits and seller residency.
+2. Send an update at each milestone: commitment out, conditions cleared, CTC, CD, funded, discharge tracked, recorded, policy issued.
+3. Set a quiet-file alert. No movement in a set number of days goes to the closing manager.
+4. Track discharge and recording as a number, not a hope.
 
 > **Where AI helps, where a person decides.** Software can turn a file note into a plain update, send it at each milestone and raise the quiet-file alert. A person decides how a title exception is described. Nothing automated explains one on its own.
 
-> **Quick win this week.** Pick five files waiting more than a week. Send each agent two lines today: what you are waiting on and when you expect it.
+> **Quick win this week.** Pick five files waiting more than a week. Send each attorney or agent two lines today: what you are waiting on and when you expect it.
 
-> **Watch out.** A status update can carry a name, address, loan number or balance. That is nonpublic personal information. Keep it inside systems you control or a provider you have assessed (16 CFR 314.4(f)).
+> **Watch out.** A status update can carry a name, address, loan number or balance. Keep it inside your portal, encrypted email or a provider you have assessed (ALTA Pillar 3). Put no dollar amounts or loan numbers in a plain email or text.
 
 <!-- pagebreak -->
 
@@ -171,69 +176,78 @@ Score each question 0, 1 or 2. Zero means never, one means sometimes, two means 
 
 | Question | Leak | Score (0-2) |
 |---|---|---|
-| Does every new order get a named reply the same business day? | Callback | |
+| Does every new order get a named reply the same business day, copying the attorney? | Callback | |
 | Does every missed call get a reply within an hour? | Callback | |
-| Does every file have a backup officer? | Callback | |
-| Is every wire change confirmed by phone to a number you already hold? | Callback | |
-| Does every signer and notary get a reminder before the appointment? | Timing | |
-| Does the agent hear about a moved date the same day, with the reason? | Timing | |
-| Is a CD check run on every file inside three business days of closing? | Timing | |
+| Does every file have a backup processor? | Callback | |
+| Is every wire or payoff change confirmed by phone to a number you already hold? | Callback | |
+| Do you know open files per processor and per closer? | Callback | |
+| Is CTC and lender package receipt logged on the file? | Timing | |
+| Is a daily board run on files closing inside seven business days? | Timing | |
+| Is the original closing date kept, and does a move reach the attorney the same day? | Timing | |
+| Is the seller's CD checked before the closing starts? | Timing | |
 | Is a variance check run before every settlement statement goes out? | Figures | |
 | Does every moved line carry a written reason? | Figures | |
-| Does the agent get an update at every milestone? | Quiet file | |
-| Is every title exception explained in plain words to the agent? | Quiet file | |
-| Does the buyer hear when the deed is recorded? | Quiet file | |
+| Does the agent or attorney get an update at every milestone? | Quiet file | |
+| Is every title issue explained in plain words, with who clears it and when? | Quiet file | |
+| Is a quiet-file alert read every morning? | Quiet file | |
+| Are discharge, recording and policy delivery tracked with dates? | Quiet file | |
 
-**Reading your score.** There are 24 points.
+**Reading your score.** Total the points for each leak, then divide by the number of questions in that leak. Callback has five, Timing four, Figures two, Quiet file four. Compare the averages, not the raw totals.
 
-- **19 to 24:** your gaps are small. Fix them one at a time and do not buy anything yet.
-- **10 to 18:** you have a pattern. Start with the leak that scored lowest and use the order in your first 30 days.
-- **0 to 9:** do not start with all four. Start with measurement. Two weeks of baseline before any change.
+- **1.5 to 2.0 average:** your gaps are small. Fix them one at a time and do not buy anything yet.
+- **0.8 to 1.4:** you have a pattern. Start with the leak that averaged lowest.
+- **Under 0.8:** do not start with all four. Start with measurement. Two weeks of baseline before any change.
 
 If one office scores far below the others on the same workload, you do not have a market problem. You have a process one office has and the other does not.
+
+The free 20-minute call at the end covers how we would read your files.
 
 <!-- pagebreak -->
 
 ## What the leaks cost you, in your own numbers
 
-I will not hand you an industry average. I found no source I trust, and an invented number is worse than none. Fill this in once per office, then add up.
+I will not hand you an industry average. I found no source I trust. Title orders do not convert like sales leads, because the attorney or agent already picked you. What you lose is the next file going somewhere else, so the math follows referrers. Fill this in once per office.
 
 | Input | Where it lives | Your number |
 |---|---|---|
-| M: new-order inquiries per month answered late or lost | Order log, phone report | ____ |
-| C: share of promptly answered inquiries that become an order | Order log | ____ |
-| J: average net fee per order | Your fee schedule, closed files | ____ |
+| A: referral sources that sent fewer files this quarter than last | Order log by source, last two quarters | ____ |
+| F: average files per quarter those sources used to send | Order log | ____ |
+| J: average net fee per order, meaning agent-retained premium after underwriter remittance plus settlement and escrow fees | Fee schedule, closed files | ____ |
+| K: contribution margin on a file, after processor and closer time and direct costs | Your books | ____ |
 | N: closings per month | Escrow software | ____ |
-| S: share that start late or get rescheduled | Closing dates, signing log | ____ |
-| R: revenue at risk per moved closing (your estimate) | Your judgment | ____ |
-| Q: files per month with a moved line and no written reason | Estimate vs statement check | ____ |
-| H: staff hours spent on each such file | Officer time | ____ |
-| P: status calls per month | Phone log | ____ |
-| T: minutes per status call | Officer time | ____ |
+| S: share that start late or get rescheduled | Closing dates, original date field | ____ |
+| R: cost per moved closing (rework hours, rush fees, a cure you absorbed) | Your estimate | ____ |
+| Q: files per month with a moved line and no written reason | Variance check | ____ |
+| H: staff hours per such file | Staff time | ____ |
+| P: status calls per month | Two-week tally, scaled | ____ |
+| T: minutes per status call | Staff time | ____ |
+| L: loaded cost per staff hour | Payroll | ____ |
 
-**Leak 1, the callback.** M x C x J = fees not captured per month, per office. This is an upper bound, because not every lost inquiry would have become an order.
+**Leak 1, the callback.** A x F x J = fees at risk per quarter, from drifting referrers. This is an upper bound. Count only sources you can tie to a missed call or a late commitment.
 
-**Leak 2, timing.** N x S x R = monthly cost per office. If you cannot put a number on R, use J times the share of moved closings where the agent stopped sending you files.
+**Leak 2, timing.** N x S x R = monthly cost per office. Add the fees from any referrer who stopped sending after a bad closing.
 
-**Leak 3, figures.** Q x H x your loaded hourly cost = monthly cost of the cleanup, per office. Add any fee you waived to settle it.
+**Leak 3, figures.** Q x H x L = monthly cost of the cleanup, plus any fee you waived or any cure you absorbed.
 
-**Leak 4, the quiet file.** P x T = officer minutes a month spent on status calls, per office. Multiply by your loaded hourly cost.
+**Leak 4, the quiet file.** P x T x L / 60 = monthly cost of status calls, per office.
 
-**The prize is the gap.** Take your best office on a leak. Ask what the others would recover if they ran at its rate. That is your own business at its own best, and it beats any benchmark.
+**From revenue to profit.** Recovered fees x K = recovered contribution margin. Subtract what the fix costs to run. What is left is profit. If you are thinking about the business's value, take annual recovered profit and multiply by the multiple you would apply to the agency.
 
-> **Invented example.** Made up to show the arithmetic. Not a client, an average or a benchmark. An agency has eight offices. In the worst three, 50 inquiries a month are answered late or lost (M). In the best five, 15. Half of promptly answered inquiries become an order (C). Net fee per order is $1,800 (J). A worst-three office: 50 x 0.5 x $1,800 = $45,000 a month. A best-five office: 15 x 0.5 x $1,800 = $13,500. At the best-five rate, each worst-three office recovers $31,500 a month. Three offices give $94,500 a month, or $1,134,000 a year. Every input is an assumption.
+**The prize is the gap.** Ask what your other offices would recover at your best office's rate.
+
+> **Invented example.** Made up to show the arithmetic. Not a client, an average or a benchmark. One agency, 25 staff, two offices. Last quarter four referral sources sent fewer files than the quarter before (A = 4). Each used to send 6 files a quarter (F = 6). Net fee per order is $1,900 (J). A x F x J = 4 x 6 x $1,900 = $45,600 a quarter at risk. Say a third of that is tied to slow replies, about $15,200. At a 35 percent contribution margin (K), that is about $5,300 of contribution a quarter. Run the figures yourself, because every input here is an assumption.
 
 <!-- pagebreak -->
 
 ## Your first 30 days: measure, fix the biggest leak, fix the second, review
 
-**Week 1, measure.** The owner names one person per leak. Office managers pull the phone report, the order log, the date-move list and 20 estimate and statement pairs. Change nothing yet. Fill in the scorecard and worksheet.
+**Weeks 1 and 2, measure.** One two-week baseline, used everywhere in this playbook. The owner names one person per leak. Managers run the status tally, pull the order log and date-move list, and line up 20 quote-and-statement pairs. Change nothing yet.
 
-**Week 2, fix the biggest leak.** Take the leak with the largest dollar figure. If one office carries most of it, start there and keep another as a comparison. The owner reads the numbers on Friday.
+**Week 3, fix the biggest leak.** Take the leak with the largest dollar figure. If one office carries most of it, start there and keep another as a comparison. The owner reads the numbers on Friday.
 
-**Week 3, the second leak.** Same shape, owned by the escrow or title manager in each office. After callback, the variance check is usually next.
+**Week 4, the second leak.** Same shape, owned by the closing manager in each office. After the callback, the variance check or the seven-day board is usually next.
 
-**Week 4, review.** Remeasure the week 1 numbers the same way from the same systems. Compare changed offices with the one you left alone.
+Then remeasure the same numbers from the same systems and compare changed offices with one you left alone.
 
 If 60 percent or more of an office's complaints are one leak, start there regardless. Your customers have voted.
 
@@ -241,16 +255,14 @@ If 60 percent or more of an office's complaints are one leak, start there regard
 
 ## Before you automate anything
 
-Software speeds up a process. It does not fix one that does not exist, and it multiplies one that exists in six versions. Check these first.
+Software speeds up a process. It multiplies one that exists in six versions. Check these first.
 
-1. **One source of truth.** Orders, dates and customer contacts live in SoftPro, Qualia, RamQuest or ResWare, or in systems that sync. If each office keeps its own side sheet, reminders go out at the wrong time.
+1. **One source of truth.** Orders, dates and contacts live in SoftPro, Qualia, RamQuest or ResWare, or in systems that sync. If each office keeps its own side sheet, reminders go out at the wrong time.
 2. **A named owner per leak.** One person, not a committee.
-3. **Least access.** Find out where the data goes.
-4. **A contract and an assessment for the vendor.** If the tool touches customer information, write down the safeguards you require in the contract and how often you will assess them, as 16 CFR 314.4(f) describes for a covered institution. Ask your counsel whether it covers you.
+4. **Vendor questions, in writing.** Where is customer information stored? Does the model provider keep it or train on it? Is it encrypted? Is there a SOC 2 report or equivalent? Who are the subprocessors? What cyber and errors-and-omissions coverage does the vendor carry? Your underwriter and ALTA Pillar 3 expect an assessment of service providers. Ask Auctus the same questions. Our answers are under "How we handle your data."
 5. **Consent and opt-out for texts.** Automated texts fall under the Telephone Consumer Protection Act, 47 U.S.C. 227. Confirm your setup before it goes live. Every text carries opt-out language.
-6. **Wire changes stay with a person.** No tool changes, confirms or answers a wire instruction. My rule of thumb, not a rule from a regulator: confirm every change by calling a number you already hold, never a number in the email.
-7. **Someone answers the replies.** A fast text promises a fast answer. Plan coverage and an after-hours rule.
-8. **A baseline.** Thirty days of the numbers in this playbook, before you change anything.
+6. **Wire changes stay with a person.** No tool changes, confirms or answers a wire instruction. Confirm every change by calling a number you already hold, never a number in the email.
+8. **A baseline.** Two weeks of the numbers in this playbook, before you change anything.
 
 If three or more of these are false, fix them first. That is the real work.
 
@@ -258,49 +270,66 @@ If three or more of these are false, fix them first. That is the real work.
 
 ## What a diagnostic looks like for a title or escrow firm
 
-You can do all of this yourself. A diagnostic is the same work, faster, with a second pair of eyes and the system connections handled.
+You can do all of this yourself. A diagnostic is the same work, faster, with the system connections handled.
 
-**What we read.** Your new-order log, phone report, escrow software milestone dates, signing log, estimates against settlement statements, and escalation emails coded to the four leaks. For a California escrow company the same leaks apply.
+**What we build on top of your system.** SoftPro, Qualia and the rest can already send milestone emails and run portals. What they do not do out of the box is copy the attorney, check the seven-day board, compare your quote to the statement and write a plain update from a file note. That is the kind of work we build, and we would tell you if your existing setup already covers it.
 
-**Who we talk to.** You, the manager in each office, one or two officers and, if you allow it, two agents.
+**What we read.** Your new-order log, escrow software milestone dates, the original closing date field if you have one, your estimates against settlement statements, and your status-call tally. For a California escrow company the same leaks apply, with different words. California title runs on the preliminary report. A licensed independent escrow company runs on escrow instructions and an estimated settlement statement, and in California the escrow officer is the person who sends status.
+
+**Who we talk to.** You, the manager in each office, one or two processors or closers and, if you allow it, two attorneys or agents.
 
 **What you get.** Each leak scored by office, priced on your numbers, with the best-versus-worst gap, a ranked fix list with owners by role, and a written plan for the first fix.
 
 **How long.** About a week for a small agency, two weeks for several offices, three to four for a larger group.
 
-**What it costs.** We quote the fee on the call, and the full fee is credited to the build.
+**What it costs.** The fee is fixed by size, quoted on the call, and credited to the build.
 
-**What I will not tell you.** What percent your complaints will fall. I have not run this for enough agencies to know. If the right answer is "do it in-house," I will say so. Anything that touches your files gets a vendor agreement and a security assessment first. That includes me.
+**What I will not tell you.** What percent your complaints will fall. If the right answer is "do it in-house," I will say so.
+
+### How we handle your data
+
+> **Rule of thumb.** An NDA before any access. Read-only exports, never logins we keep. Client data is processed only with Anthropic's Claude under its commercial terms, which by default do not use customer inputs or outputs to train models. Deleted at the end of the engagement on request. For title, we also sign your vendor terms: ALTA Pillar 3 service-provider requirements and your underwriter's. If you need a SOC 2 report from us, ask, and I will tell you straight whether we have one.
 
 <!-- pagebreak -->
 
 ## Templates you can use today
 
-Fill in the parentheses. Do not promise a date you do not control.
+Fill in the parentheses. Do not promise a date you do not control. Keep dollar figures, loan numbers and balances out of plain email and text.
 
-**1. New order or missed call, text.** "Hi, this is (Name) at (Agency). We got your order for (address). (Officer) has the file and will call you by (time). If it is urgent, call (office number). Reply STOP to opt out."
+**1. New order or missed call, text.** "Hi, this is (Name) at (Agency). We got your order for (address). (Processor) has the file and will call you by (time). If it is urgent, call (office number). Reply STOP to opt out."
 
-**2. Running late, text to signer.** "This is (Name) from (Agency). Our notary is running about (minutes) late for your (time) signing. New arrival time: (time). We are sorry. Call (office number) with any question. Reply STOP to opt out."
+**2. Running late, text to signer.** "This is (Name) from (Agency). We are running about (minutes) behind for your (time) closing. New start time: (time). We are sorry. Call (office number) with any question. Reply STOP to opt out."
 
-**3. Number change, email to agent and client.** "The final figure for (address) changed on (line). The estimate showed (amount) and the statement shows (amount). The reason is (plain reason). Call (officer) at (office number) if you want to go over it before closing."
+**3. Number change, to attorney, agent and lender.** "A figure on (address) changed. Details are in the secure portal, or we will send them by encrypted email. The reason is (plain reason). Call (processor) at (office number) if you want to go over it before closing."
 
-**4. Status update to agent.** "Update on (address). Commitment is out. We are waiting on (item) from (party), expected by (date). Nothing is needed from you today. Next update on (date)."
+**4. Status update to attorney or agent.** "Update on (address). Commitment is out. We are waiting on (item) from (party), expected by (date). Nothing is needed from you today. Next update on (date)."
 
 Add to any closing-day message: "We never change wiring instructions by email. If you get a message that says we did, call us at (office number) before you send anything."
 
 <!-- pagebreak -->
 
+## The free 20-minute call: what you get
+
+**What to send before the call.** Optional: your office list and the systems you run. Nothing else. No files, no logins.
+
+**What we do before it.** We read your public Google reviews and sort them into the four leaks.
+
+**What you leave with.** Your top leak, its rough monthly cost on your numbers, and a straight answer on whether to fix it yourself or with help. No price on the page: the fee is fixed by size, quoted on the call, and credited to the build.
+
+<!-- pagebreak -->
+
 ## Sources
 
-All accessed 2026-11-20.
+All accessed 2026-11-21.
 
-1. FBI IC3, *2025 Internet Crime Report*. https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf . BEC 24,768 complaints and $3,046,598,558; Real Estate 12,368 and $275,110,419.
-2. ALTA, wire-fraud cybercrime study, Feb 27, 2025. https://alta.org/news-and-publications/news/20250227-Title-Companies-Help-Mitigate-Risk-of-Wire-Fraud-ALTA-Cybercrime-Study-Shows
-3. CFPB Consumer Response annual reports, 2024 complaints and 2025 complaints. https://files.consumerfinance.gov/f/documents/cfpb_cr-annual-report_2025-05.pdf and https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf
-4. 12 CFR 1026.19(f), Closing Disclosure timing. https://www.law.cornell.edu/cfr/text/12/1026.19 . 12 CFR 1026.2(a)(6), business day. https://www.law.cornell.edu/cfr/text/12/1026.2
-5. 12 U.S.C. 2607, RESPA Section 8. https://www.law.cornell.edu/uscode/text/12/2607
-6. 16 CFR 314.4(f), FTC Safeguards Rule, service providers. https://www.law.cornell.edu/cfr/text/16/314.4
-7. 47 U.S.C. 227, Telephone Consumer Protection Act. https://www.law.cornell.edu/uscode/text/47/227
-8. Robotham, D. et al., BMJ Open 2016;6:e012116. https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/ . Healthcare analogy only.
+1. 12 CFR 1026.19(e)(3) tolerances, (f)(1) Closing Disclosure timing and receipt, (f)(1)(v) settlement agent, (f)(2) corrected disclosures, (f)(4) seller's Closing Disclosure. https://www.law.cornell.edu/cfr/text/12/1026.19
+2. 12 U.S.C. 2607, RESPA Section 8. https://www.law.cornell.edu/uscode/text/12/2607
+3. N.J.A.C. 11:5-6.2, contracts of sale and attorney review. https://law.cornell.edu/regulations/new-jersey/N-J-A-C-11-5-6-2 . Conley v. Guerrero, A-65-15 (N.J. 2017). https://www.njcourts.gov/system/files/court-opinions/2017/a_65_15.pdf
+4. N.J.S.A. 17:46B, Title Insurance Act, filed rates. https://law.justia.com/codes/new-jersey/2020/title-17/section-17-46b-42/
+5. ALTA, Best Practices framework and assessment procedures are public. https://alta.org/news-and-publications/news/20230124-ALTA-Publishes-Major-Revision-to-Best-Practices . Pillar 3, Privacy and Information Security Programs to protect NPI. https://www.alta.org/news-and-publications/news/20131003-ALTA-Releases-Workbook-for-Third-Pillar-of-Best-Practices-Protecting-NPI
+6. ALTA, FTC Safeguards Rule amendment and title agents. https://alta.org/news-and-publications/news/20231031-FTC-Amends-GLBAs-Safeguards-Rule . 15 U.S.C. 6805. https://uscode.house.gov/us/usc/119-121/t15/s6805/
+7. ALTA, wire-fraud cybercrime study, Feb 27, 2025. https://www.alta.org/news-and-publications/news/20250227-Title-Companies-Help-Mitigate-Risk-of-Wire-Fraud-ALTA-Cybercrime-Study-Shows
+8. 47 U.S.C. 227, Telephone Consumer Protection Act. https://www.law.cornell.edu/uscode/text/47/227
+9. Anthropic, data use for commercial products. https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
 
-**Legal note.** General information for US title and escrow firms, not legal advice. Rules on settlement disclosures, referral fees, customer information and wire handling differ by state and lender. Ask your counsel and underwriter before you change a process.
+**Legal note.** General information for US title and escrow firms, not legal advice. Rules on settlement disclosures, referral fees, customer information and wire handling differ by state, underwriter and lender. Ask your counsel and underwriter before you change a process.

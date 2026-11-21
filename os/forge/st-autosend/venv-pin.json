@@ -1,5 +1,14 @@
 {
- "_what": "st-autosend send-interpreter pin (ultron RG6-P1-2). In PINNED, so the MANIFEST digest covers it. Rebuild with `run.py venv-pin` on the send venv; any change needs ultron's re-pin.",
+ "_what": "st-autosend send-interpreter pin (ultron RG6-P1-2, RG7-P3-2). In PINNED, so the MANIFEST digest covers it. Rebuild with `run.py venv-pin --write` on the send venv; any change needs ultron's re-pin.",
+ "base_dlls": {
+  "python3.dll": "a88c70371e889f2e66716fd7253503bb91cf6654146a9a33d2f15e405a16347b",
+  "python311.dll": "8606fed4c934b3684333d4a5f7021aad429128d009c3afc02f2f37237bf03ef8"
+ },
+ "base_home": {
+  "pyvenv_cfg_home": "C:\\Users\\lionelke\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none",
+  "real": "c:\\users\\lionelke\\appdata\\roaming\\uv\\python\\cpython-3.11.15-windows-x86_64-none"
+ },
+ "base_real": "c:\\users\\lionelke\\appdata\\roaming\\uv\\python\\cpython-3.11.15-windows-x86_64-none",
  "files": {
   "Lib/site-packages/_virtualenv.py": "6cf30c56faf2a55228914dbbd17f8088ed371ebb08f5e7fa6fd931f913fcaf1d",
   "Lib/site-packages/websockets/__init__.py": "8276756bcaa1ad65550a569fee51aa91255000f3e6f9c499de4df9db97e8cda6",
@@ -64,5 +73,6 @@
   "_virtualenv.pth": "69ac3d8f27e679c81b94ab30b3b56e9cd138219b1ba94a1fa3606d5a76a1433d",
   "pywin32.pth": "e7cd73df98b91c407dfd96d1f4dd18b7f9a60f29902b92cf5ece79b6eb637b81"
  },
- "python": "3.11.15"
+ "python": "3.11.15",
+ "version": "3.11.15 (main, May 10 2026, 19:31:25) [MSC v.1944 64 bit (AMD64)]"
 }

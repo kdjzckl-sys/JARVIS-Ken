@@ -44,10 +44,26 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-try:
-    import websockets
-except ModuleNotFoundError:  # dry runs and tests do not need it
-    websockets = None
+import importlib.util
+
+# ultron RG7-P1-2 (c): websockets is imported LAZILY, by Session.start(), so none of its code runs
+# when run.py imports this module. run.py checks the send interpreter (venv_problems: every
+# websockets file against venv-pin.json) before that. A changed websockets file used to execute at
+# `import transport`, before the check that would catch it. Dry runs and tests never import it.
+websockets = None
+
+
+def websockets_available() -> bool:
+    """Is websockets installed? FINDS the package without executing it."""
+    return importlib.util.find_spec("websockets") is not None
+
+
+def _load_websockets():
+    global websockets
+    if websockets is None:
+        import websockets as _ws  # noqa: PLC0415  deliberately late: see above
+        websockets = _ws
+    return websockets
 
 SENDER = "kenneth.lionel73@gmail.com"
 PROFILE_SLUG = "kenneth-lionel73"
@@ -93,6 +109,10 @@ class Session:
         return OPENER.open(req, timeout=timeout).read().decode("utf-8", "replace")
 
     def start(self) -> None:
+        try:
+            _load_websockets()            # first and only import of websockets, after run.py's checks
+        except ModuleNotFoundError as exc:
+            raise Refused("websockets missing (run under browser-use-agent\\.venv python)") from exc
         prof = PROFILES / PROFILE_SLUG
         port_file = prof / "DevToolsActivePort"
         try:

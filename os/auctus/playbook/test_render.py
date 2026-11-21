@@ -12,7 +12,10 @@ CASES = [
     ({"primary": "Capital Realty Group bmw:master", "secondary": "Sam Lee · Principal Broker"}, "real-estate"),
     ({"primary": "Acme Builders Inc bmw:2026-11-17-contractors-ca Contractor: General Building (B)", "secondary": ""}, "construction"),
     ({"primary": "Harbor Wealth Partners bmw:2026-11-16-advisers-nj-ny Investment adviser", "secondary": ""}, "wealth-advisory"),
-    ({"primary": "Material Supply Co bmw:2026-11-12-njny-10mm-hudson wholesale distribution", "secondary": "Owner"}, "professional-services-distribution"),
+    ({"primary": "Material Supply Co bmw:2026-11-12-njny-10mm-hudson wholesale distribution", "secondary": "Owner"}, "distribution"),
+    ({"primary": "Comfort Air HVAC bmw:2026-11-17-contractors heating and cooling", "secondary": "Owner"}, "home-services"),
+    ({"primary": "Smith & Jones LLP law firm", "secondary": "Managing Partner"}, "law-firms"),
+    ({"primary": "Garden State CPAs accounting", "secondary": "Managing Partner"}, "accounting-firms"),
     # a contact's job title must never make a company a title company
     ({"primary": "Some Co bmw:master", "secondary": "Chief Title Officer"}, None),
     # "Ariana" or "material" must not read as an RIA

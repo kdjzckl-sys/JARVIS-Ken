@@ -16,11 +16,14 @@ Exit 0 = written (or already written by this lane for this day), 1 = refused
 """
 from __future__ import annotations
 
+import importlib.util
 import os
 import re
 import sys
 import tempfile
+import threading
 import uuid
+from importlib.machinery import PathFinder as _PathFinder  # RG7-P3-4: bound before the fence exists
 from pathlib import Path
 
 # ANVIL 2026-11-20 (found in the RG5 batch, for ultron's regate 6): MANIFEST pins SOURCE hashes,
@@ -40,9 +43,71 @@ TOUCH_TO = "**First touch SENT** automatically as Kenneth (email, Gmail). Logged
 
 
 def load_mark_sent():
-    sys.path.insert(0, str(NETWORK))
-    import mark_sent  # noqa: PLC0415
-    return mark_sent
+    """ultron RG7-P2-1: mark_sent is loaded from its EXACT pinned file, not by name, and
+    bin/network never goes on sys.path. A bin/network/mark_sent/ package, a .pyd beside it, or a
+    stdlib-named module planted there (argparse.py) can no longer beat the pinned file or the
+    stdlib inside this process."""
+    if "mark_sent" in sys.modules:
+        return sys.modules["mark_sent"]
+    spec = importlib.util.spec_from_file_location("mark_sent", NETWORK / "mark_sent.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["mark_sent"] = mod
+    try:
+        spec.loader.exec_module(mod)
+    except BaseException:
+        sys.modules.pop("mark_sent", None)
+        raise
+    return mod
+
+
+class _ChildFence:
+    """meta_path finder for this child (RG7-P2-1), the twin of run._PinnedImportFence with an EMPTY
+    allowed set: mark_sent is loaded by exact path, so NO by-name import may land in the repo. Its
+    lazy `import snapshot` / `import connect` (OUTCRY's unpinned modules, after it inserts their
+    folders into sys.path) are refused before they execute. mark_sent catches both, prints a note
+    and goes on, so the contact file and outcomes are still written, without those two
+    enrichments (Track B's send root does the same). A literal path OR a realpath in the repo
+    counts (junctions, RG7-P3-1). find_spec imports nothing, and a thread-local guard stops
+    re-entry (RG7-P3-4)."""
+
+    _tls = threading.local()
+
+    def __init__(self, root):
+        self.root_real = os.path.normcase(os.path.realpath(str(root)))
+        self.root_lit = os.path.normcase(os.path.abspath(str(root)))
+
+    def find_spec(self, fullname, path=None, target=None):
+        tls = _ChildFence._tls
+        if getattr(tls, "busy", False):
+            return None
+        tls.busy = True
+        try:
+            spec = _PathFinder.find_spec(fullname, path)
+        finally:
+            tls.busy = False
+        if spec is None:
+            return None
+        locs = []
+        if spec.origin and spec.origin not in ("built-in", "frozen"):
+            locs.append(spec.origin)
+        locs += list(spec.submodule_search_locations or [])
+        for loc in locs:
+            r = os.path.normcase(os.path.realpath(loc))
+            li = os.path.normcase(os.path.abspath(loc))
+            for p, root in ((r, self.root_real), (li, self.root_lit)):
+                if p.startswith(root.rstrip("\\/") + os.sep):
+                    raise ImportError(f"st-autosend write-through: refused to import {fullname!r} from {loc} "
+                                      "(no by-name repo import in this child)")
+        return None
+
+
+def install_child_fence(root=None) -> _ChildFence:
+    for f in sys.meta_path:
+        if isinstance(f, _ChildFence):
+            return f
+    fence = _ChildFence(REPO if root is None else root)
+    sys.meta_path.insert(0, fence)
+    return fence
 
 
 def apply(slug: str, day: str, body: str, contacts: Path, mk=None) -> tuple[int, str]:
@@ -96,4 +161,5 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    install_child_fence()      # RG7-P2-1: before mark_sent loads; this file's own imports are stdlib
     raise SystemExit(main(sys.argv[1:]))

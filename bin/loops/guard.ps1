@@ -60,7 +60,7 @@ $script:GHome = (("$env:USERPROFILE") -replace '\\', '/').TrimEnd('/').ToLowerIn
 $script:GHomeRepl = $script:GHome.Replace('$', '$$')
 # guard.settings.json: agent-loop.ps1 writes the loop's --settings FILE into <project>/.loops/
 # <agent>/<run>/, where the loop's own seat could rewrite it mid-run.
-$script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|(^|/)guard\.settings\.json$|(^|/)browser-use-agent/\.venv(/|$)|(^|/)appdata/roaming/uv/python(/|$)'
+$script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|(^|/)guard\.settings\.json$|(^|/)browser-use-agent/\.venv(/|$)|(^|/)appdata/roaming/uv/python(/|$)|(^|/)\.gitconfig$|(^|/)\.config/git(/|$)'
 # Command words that put the NEXT word in command position (`xargs cp`, `bash -c "cp ..."`,
 # `find -exec cp`, `ForEach-Object { Copy-Item ... }`). Shell keywords count only at a segment start.
 $script:GPrefixWords = @('xargs', 'sudo', 'env', 'nohup', 'exec', 'builtin', 'command', '-exec', '-execdir', '-ok',
@@ -422,6 +422,7 @@ function Test-GuardGit($rest, $bases, [bool]$inRepoX) {
       }
       $i += 2; continue
     }
+    if ($t -match '^(?i)--attr-source$') { $i += 2; continue }      # takes a value (RG7 G15: `--attr-source status bisect`)
     if ($t -match '^(?i)--(git-dir|work-tree|namespace|config-env|exec-path|super-prefix)(=|$)') {
       if ($t -match '^(?i)--config-env') { Deny "loops may not pass git --config-env." }
       $moved = $true
@@ -433,6 +434,13 @@ function Test-GuardGit($rest, $bases, [bool]$inRepoX) {
   }
   if (-not $verb) { return }
   $after = @(); for ($m = $i; $m -lt $rest.Count; $m++) { $after += [string]$rest[$m] }
+  # Options that make git run a program, whatever the verb (RG7 G14), and config writes that
+  # outlive the call: a global/system fsmonitor or hooksPath runs on every later `git status`.
+  if (@($after | Where-Object { $_ -match '^(?i)--(upload-pack|receive-pack|exec)(=|$)' }).Count) { Deny "loops may not pass git a program to run (--upload-pack/--receive-pack/--exec)." }
+  if ($verb -eq 'config' -and @($after | Where-Object { $_ -match '^(?i)--(global|system|file)(=|$)|^-f$' }).Count -and
+      -not @($after | Where-Object { $_ -match '^(?i)--(get|get-all|get-regexp|list)$|^-l$' }).Count) {
+    Deny "loops may not write git's global, system or file config."
+  }
   $plain = @($after | Where-Object { $_ -notin @('(', ')', '{', '}', '<', '>') })
   $nonopt = @($plain | Where-Object { -not $_.StartsWith('-') })
   $isRead = $script:GGitRead -contains $verb
@@ -495,6 +503,11 @@ function Test-GuardSegments($items, $bases, [string]$baseJ, [bool]$inRepoX, [int
     if (($bare -contains 'find') -and ($bare -contains '-delete')) { $writeSeg = $true }
     # RG6-P1-1 #4, any repo: drive mapping, encoded commands, CDPATH, device paths.
     if ($seg -cmatch 'CDPATH') { Deny "loops may not set or use CDPATH (it moves every relative cd)." }
+    # RG7 G11/G12/G13/G18: git reads programs and config from the environment (GIT_CONFIG_COUNT +
+    # core.fsmonitor, GIT_EDITOR, GIT_EXTERNAL_DIFF, ...). Setting or naming any of them is refused.
+    if ($seg -match '(?i)\bGIT_(CONFIG\w*|EDITOR|SEQUENCE_EDITOR|EXTERNAL_DIFF|SSH\w*|PAGER|ASKPASS|EXEC_PATH|TEMPLATE_DIR|PROXY_COMMAND|ALTERNATE_OBJECT_DIRECTORIES|OBJECT_DIRECTORY)\b') {
+      Deny "loops may not set git's program or config variables (GIT_CONFIG_*, GIT_EDITOR, GIT_EXTERNAL_DIFF, ...)."
+    }
     for ($k = 0; $k -lt $bare.Count; $k++) {
       $b = $bare[$k]
       if (-not $b) { continue }
@@ -877,7 +890,8 @@ if ($tool -in @('Write', 'Edit', 'MultiEdit', 'NotebookEdit')) {
     if ($f -match ('^' + $rw + '/jarvis-voice/jarvis_voice/') -or
         ($f -match ('^' + $rw + '/bin/agents/') -and $f -notmatch ('^' + $rw + '/bin/agents/[^/]+\.(json|jsonl|md|txt|log|csv)$')) -or
         $f -match ('^' + $rw + '/\.git/') -or
-        $f -match ('^' + $hw + '/(browser-use-agent/\.venv|appdata/local/python|appdata/roaming/uv/python)/')) {
+        $f -match ('^' + $hw + '/(browser-use-agent/\.venv|appdata/local/python|appdata/roaming/uv/python)/') -or
+        $f -match ('^' + $hw + '/(\.gitconfig$|\.config/git/)') -or $f -match '/\.git/(config|hooks/)') {
       Deny "write to '$p2' is not permitted in the loop (code a launcher or the send lane runs)."
     }
     if ($f -match ('^' + $rw + '/(bin/outbound|bin/slop|bin/career|bin/network|os/career/outreach|os/career/connect|os/forge/st-autosend)/(.+/)?(?<leaf>[^/]+)$')) {

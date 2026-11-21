@@ -41,7 +41,9 @@ OUTDIR = Path.home() / "Downloads" / "Auctus Playbooks"
 MARKERS = ("intro", "leaks", "data", "example")
 BOOKING = "https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=playbook&utm_content={slug}"
 CALLOUTS = {"quick win this week": "win", "quick win": "win", "watch out": "warn", "the number to pull": "num",
-            "where ai helps, where a person decides": "ai", "invented example": "eg", "rule of thumb": "rule"}
+            "where ai helps, where a person decides": "ai", "invented example": "eg", "rule of thumb": "rule",
+            "what your system already does": "rule", "what your system already does, and where it stops": "rule",
+            "how we handle your data": "rule"}
 
 
 # ---------------------------------------------------------------- sources

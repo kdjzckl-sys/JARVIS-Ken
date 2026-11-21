@@ -11,294 +11,319 @@ icp: Property management firms running roughly 2,000 to 20,000 doors, or 50 to 5
 
 # The Four Leaks in Property Management
 
+Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
+
 ## The short version
 
-A property manager has two customers, and both of them leave. Residents leave over a work order nobody updated. Owners leave over a repair bill they never approved and a statement they could not read. Neither complaint is about the work itself. Both are about information that did not move.
+A property manager has two customers, and both of them leave. Residents leave over a work order nobody updated. Owners leave over a repair bill they never approved and a statement they could not read. Neither complaint is about the work. Both are about information that did not move.
 
 Four leaks do most of the damage:
 
-1. **The call or request nobody returned.** A maintenance ticket, an after-hours emergency, a leasing inquiry or an owner's voicemail. It hides in the portal queue, the after-hours line and the shared leasing inbox.
-2. **The vendor who did not show in the window.** The plumber said Tuesday. It hides between the dispatch call and the work order, where nobody confirms anything.
-3. **The bill or fee that changed.** The estimate said $400 and the invoice said $900. It hides in repairs approved on a phone call and charges added without notice.
-4. **The resident or owner left in the dark.** The work order is open and nobody says why. It hides in status fields the resident cannot see and owner statements with no explanation.
+1. **The request nobody returned.** A work order, an after-hours emergency, a leasing inquiry, an owner's voicemail. It hides in the portal queue, the answering service's callback list and the shared leasing inbox.
+2. **The visit that did not happen in the window.** A vendor or your own tech was told Tuesday and came Wednesday, or the resident was not home. It hides between dispatch and the work order.
+3. **The bill that changed.** The estimate said $400 and the invoice said $900. It hides in repairs approved on a call and charges that post without notice.
+4. **The person left in the dark.** The work order is open and nobody says why. It hides in status fields the resident cannot read and statements with no explanation.
 
-After 90 minutes with this playbook you will have a score for each leak, a dollar figure for each on your own numbers, and a first fix picked for the week.
+After this playbook you will have a score for each leak, a dollar figure on your own numbers, and a first fix picked for the week. If you want help with the numbers, the free 20-minute call at the end is built for that.
 
 <!-- pagebreak -->
 
 ## How to use this
 
-Read it if you are the owner, COO or VP of Operations of a firm that manages several hundred to several thousand doors. Your regional and branch managers should read the leak chapters for their own region.
+Read it if you run a firm at roughly 500 to 20,000 doors. At 2,000 to 3,000 doors you probably have one or two offices, so compare portfolio managers and property types, not branches. Larger firms can compare regions.
 
-Plan on 90 minutes: 30 to read, 60 to pull your numbers. Before you start, get access to these:
+Pulling the numbers takes days of coordinator time, not an hour. Plan on 30 minutes to read and a week to pull. Gather these first:
 
-- Your property management system: AppFolio, Buildium, Yardi or RentManager.
-- Work-order timestamps for the last 90 days.
-- The after-hours phone log.
+- Your property management system, which is one of these by size. Fee managers and mid-size firms mostly run AppFolio or Buildium. Multifamily operators at scale mostly run Yardi Voyager, RealPage OneSite, Entrata or ResMan. Rent Manager and Propertyware show up in between. RealPage's own guide says enterprise multifamily operators weigh OneSite, Entrata and Yardi, and smaller portfolios weigh Buildium and AppFolio. I found no neutral market-share data, so treat that as vendor positioning, not a ranking.
+- Work-order timestamps for the last 90 days, split in-house tech from outside vendor.
+- The answering service's call log and callback records.
 - Leasing inquiry data from your listing sites and CRM.
-- Your last three owner statements and the repair approval thresholds in your management agreements.
+- Your management agreements, with the approval limits and emergency clauses highlighted.
 
 <!-- pagebreak -->
 
 ## Most requests are not ignored. They sit where nobody is watching
 
-A maintenance request enters the resident portal at 9:40 on a Saturday night. Nobody is alerted. The after-hours line rolls to a voicemail box that gets checked once a day. A leasing inquiry from a listing site sits in a shared inbox that nobody owns.
+A request enters the portal at 9:40 on a Saturday night. Your answering service sorts it as routine, because "water stain on ceiling" is not "active leak." It goes on a list for Monday. Meanwhile a leasing inquiry from a listing site sits in an inbox that three people can see and nobody owns.
 
 !! 61% | of 1,500 US renters said they expect a reply from their property manager the same day or faster | Buildium 2026
 
-That is what renters say they expect. It is not a measured response time, and the survey comes from a software vendor with a one-sentence methodology. Use it as a target to measure against, not as proof of anything. Buildium also publishes 84% for "within 24 hours," but that includes people who said "next business day," so I do not use it.
+That is a software vendor's survey of what renters say they expect. It is not a measured response time. Use it as a target, not proof.
 
-**What it sounds like.** These are composites I wrote to show the pattern. They are not quotes of real reviews.
+**What it sounds like.** Composites I wrote to show the pattern, not real reviews.
 
-- Resident: "I submitted a maintenance request and heard nothing for a week."
-- Resident: "Called the emergency line at night and no one picked up."
+- Resident: "I submitted a request and heard nothing for a week."
 - Owner: "I could never reach my property manager."
-- Prospect: "Asked about a unit and nobody got back to me."
 
 **Where it hides in your workflow.**
 
 1. The request arrives by portal, phone, email or text, often to different people.
-2. Your system (AppFolio, Buildium, Yardi or RentManager) creates a record, but only some request types alert a dispatcher.
-3. The after-hours answering service takes a message and emails it to a box.
-4. A leasing inquiry from a listing site goes to a shared inbox, or to whichever agent was assigned the property.
-5. Nobody has a clock on any of it.
+2. Your system creates a record. Only some request types alert a dispatcher.
+3. The answering service takes the call and pages the on-call tech for what it classifies as an emergency. The leak is the classification, and the callback on everything it classifies as routine.
+4. A leasing inquiry goes to a shared inbox. Nobody has a clock on any of it.
 
-> **The number to pull.** Time from created to first human response, on work orders and leasing inquiries, by branch. In your system this is the gap between the created timestamp and the first assigned, commented or contacted timestamp. Add missed after-hours calls and time to callback. A target I suggest, not an industry fact: Buildium's own lead guide recommends five minutes or less in business hours and an auto-reply within one minute after hours. Measure yourself against that for leasing. For maintenance, set your own target and write it down.
+> **The number to pull.** Time from created to first human response, on work orders and on leasing inquiries, by portfolio manager. That is the gap between the created timestamp and the first assigned, commented or contacted timestamp. Add after-hours calls the service classed as routine, and how long each waited for a callback. A target I suggest, not an industry fact: Buildium's own lead guide recommends five minutes or less in business hours and an auto-reply within one minute after hours. For maintenance, set your own target and write it down.
+
+**What your system already does, and where it stops.** AppFolio says its Realm-X Leasing Performer answers inquiries and schedules showings, and its Maintenance Performer works around the clock. Those are AppFolio's claims. It also lists Property Meld as an integration that syncs work orders and bills. Yardi, RealPage, Entrata and ResMan sell portals and messaging too. I have not verified their module lists, so ask your rep. The tool answers fast. It does not decide who owns the queue or who calls back when the service got the category wrong. The audit is what is configured, what is off, and who acts on the output.
 
 **The fix, in order.**
 
-1. Send an acknowledgment the minute a request or inquiry arrives, with a time you will actually meet.
-2. Give every request type one owner and a backup. A queue with a name on it beats a shared inbox.
-3. Route emergencies to a named on-call person, with an escalation to a second person if nobody answers in a set number of minutes.
-4. Put a reply clock on leasing inquiries and a link to book a showing in the first message.
+1. Acknowledge every request the minute it arrives, with a time you will actually meet.
+2. Name one owner and one backup per request type. A queue with a name beats a shared inbox.
+3. Write the emergency list down: no heat, no water, active leak, no power, no working lock. It comes from the lease and habitability law. The management agreement decides who may spend and how much. Give the answering service the list and a second number to try.
+4. Put a reply clock on leasing inquiries and a booking link in the first message.
 
-> **Where AI helps, where a person decides.** AI helps with sorting. It can tell an emergency from a routine request, send the acknowledgment, draft the first leasing reply and nudge the owner of a queue when a clock runs out. A person decides what counts as an emergency under your management agreements, who goes on call, and what gets said to an upset owner.
+> **Where AI helps, where a person decides.** AI sorts. It reads the request, flags the words that mean "water" or "no heat," sends the acknowledgment, drafts the first leasing reply and nudges a queue owner when a clock runs out. A person writes the emergency list, picks the on-call, and talks to an upset owner.
 
-> **Quick win this week.** Pull last week's leasing inquiries from your busiest listing source and mark the time of the first reply on 25 of them. Then call your own after-hours line at 9 p.m. on a Friday and write down what happens.
+> **Quick win this week.** Pull 25 recent leasing inquiries from your busiest listing site and mark the time of the first reply. Then call your own after-hours line at 9 p.m. on a Friday. Report a slow drip: "ceiling stain, getting bigger." Write down how it was classified.
 
-> **Watch out.** Automated texts fall under the federal Telephone Consumer Protection Act (47 U.S.C. 227), and some states add their own texting laws. Confirm your consent capture and your opt-out handling with counsel before any automated text goes live. In leasing messages, the Fair Housing Act (42 U.S.C. 3604(c)) bars any notice, statement or advertisement about renting a dwelling that shows a preference or limitation based on race, color, religion, sex, handicap, familial status or national origin. That covers what your auto-replies and templates say, and who they say it to.
+> **Watch out.** Automated texts fall under the Telephone Consumer Protection Act (47 U.S.C. 227). Confirm your consent capture and opt-out handling with counsel. Business texts from a local number also need carrier registration (A2P 10DLC) through your messaging provider, and approval can take days or weeks by vendor accounts. In leasing messages, the Fair Housing Act (42 U.S.C. 3604(c)) bars statements showing a preference or limitation based on race, color, religion, sex, handicap, familial status or national origin. In New Jersey, the Law Against Discrimination also protects source of lawful income. The state's Attorney General says advertisements such as "No Section 8" violate it. An auto-reply that says "no vouchers" is an exposure. Check every template for it.
 
 <!-- pagebreak -->
 
-## The vendor who does not show up costs you the resident and the owner
+## A visit that misses its window costs you a trip charge and a resident
 
-The plumber said Tuesday between 9 and noon. At 1 p.m. the resident calls. The dispatcher calls the vendor. The vendor says he got pulled onto an emergency. Nobody told the resident, because nobody knew.
+The tech said Tuesday between 9 and noon. At 1 p.m. the resident calls. The dispatcher calls the tech. He got pulled onto an emergency. Nobody told the resident, because nobody knew.
 
 The lateness is a problem. The silence is what gets written in the review.
 
-**What it sounds like.** Composites, not real quotes.
+**What it sounds like.** Composites, not real reviews.
 
-- "The plumber said he would come Tuesday and never showed."
-- "Waited all day for the technician."
-- "Showed up for the tour and the leasing agent was not there."
+- "The plumber said Tuesday and never showed."
+- "They came, I was at work, and then they closed the ticket."
 
 **Where it hides in your workflow.**
 
-1. A coordinator schedules the vendor by phone or text.
-2. The work order shows a request date and a completion date. Nothing sits between them.
-3. The resident was told a window. Nobody tells them when it changes.
-4. Showings and move-in inspections have the same gap.
+1. At 2,400 doors, your in-house techs take the first call on most work orders. Vendors take licensed trades and overflow. The gap exists in both.
+2. The work order shows a request date and a completion date. Arrival time is usually missing.
+3. The resident was told a window. Nobody tells them when it moves.
+4. If the resident is not home or has not given permission to enter, the visit fails and nobody records why.
 
-> **The number to pull.** Work orders scheduled in a window, and the share where the vendor arrived outside it or the resident was not told of a change. Your system holds created, scheduled and completed dates. Arrival time is usually missing. If it is, that missing field is your finding. Also count work orders reopened within 14 days, a number I suggest you track and not an industry benchmark.
+> **The number to pull.** For scheduled visits, the share that happened inside the window, the share rescheduled with notice, the share that failed with no access, and the recall rate: work orders reopened within 14 days because the first fix did not hold. Keep recalls separate from "no update" complaints, which belong to Leak 4. If arrival time is not in your system, that missing field is your finding.
+
+**What your system already does, and where it stops.** Work-order tools such as Property Meld and your PMS vendor portals schedule, send reminders and let a tech or vendor update status. The leak is adoption. Your best plumber will not tap an app. Techs close tickets late, and the resident sees nothing in between. Fix that with a fallback, not another app: a dispatcher check-in call at the start of the window, logged on the work order, and a one-word reply from the tech or vendor ("on my way" by text) that the system reads.
 
 **The fix, in order.**
 
-1. Confirm every scheduled visit to both the resident and the vendor, in writing, the same day it is booked.
-2. Send a reminder the morning of the visit.
-3. Give the vendor a two-tap way to send "on my way" with an ETA, or "running late."
-4. Update the work-order status when the visit happens, not at the end of the week.
-5. Do the same for tours and move-in inspections.
+1. Confirm every scheduled visit to the resident and the tech in writing the day it is booked.
+2. Send a reminder the morning of the visit, with a line about entry permission and pets.
+3. Give techs and vendors one way to say "on my way" or "running late," including plain text.
+4. Update the status when the visit happens, not at the end of the week.
+5. Record arrival time and the reason for any failed visit.
 
-**An analogy, labeled as one.** The best evidence on reminders comes from clinics, not from housing. A BMJ Open meta-analysis of randomized trials (Robotham and colleagues, 2016) found electronic reminders cut no-shows by about a quarter in relative terms, with a pooled no-show rate of 15% for notified patients against 21% for those not notified. I found no verified study of reminders for showings, vendor windows or maintenance visits. Treat it as direction from another setting.
+> **Where AI helps, where a person decides.** AI sends the confirmations and reminders, reads a text reply, and flags a work order where nobody confirmed. A person picks the vendor, decides when an emergency jumps the line, and handles the tech or vendor who keeps missing windows.
 
-> **Where AI helps, where a person decides.** AI helps send the confirmations and reminders, read the vendor's reply and flag a work order where no confirmation came back. A person picks the vendor, decides when to reschedule an emergency ahead of a routine job, and deals with the vendor who keeps missing windows.
+> **Quick win this week.** Ask what the resident hears between "scheduled" and "completed." If the answer is nothing, add one morning-of reminder for one portfolio.
 
-> **Quick win this week.** Pick your five most-used vendors. For each, ask whether the resident gets any message between "scheduled" and "completed." If the answer is no, add one reminder text this week for one branch.
-
-> **Watch out.** A reminder is still an automated text, so the TCPA caution applies and every text needs opt-out language. Never promise a time the vendor has not confirmed.
+> **Watch out.** A reminder is still an automated text, so the TCPA and 10DLC points from Leak 1 apply. Every text needs opt-out language. Never promise a time the tech or vendor has not confirmed.
 
 <!-- pagebreak -->
 
 ## An owner who finds a surprise on the invoice starts reading other firms' proposals
 
-A repair came in at $900. The estimate said $400. The vendor found more behind the wall. The coordinator said yes on a phone call, and the work got done. Three weeks later the owner opens a statement and sees a number they never saw.
+A repair came in at $900. The estimate said $400. The vendor opened the wall and found more. The coordinator said yes on a call, and the work got done. Three weeks later the owner sees a number they never saw.
 
-**What it sounds like.** Composites, not real quotes.
+**What it sounds like.** Composites, not real reviews.
 
 - Owner: "I was billed for work I never approved."
 - Owner: "The repair cost was much higher than the estimate."
-- Resident: "I was charged for a repair I was never told about."
 - Resident: "The deposit deductions were not what we discussed."
 
 **Where it hides in your workflow.**
 
-1. A repair crosses the approval threshold in the management agreement, and the coordinator proceeds on a call.
-2. The estimate sits in one place and the invoice in another. Nobody reconciles them.
-3. A charge to a resident is added to their ledger without written notice.
-4. A fee on the owner statement appears with no explanation.
+1. A repair crosses the approval limit in the management agreement, and the coordinator proceeds on a call.
+2. The estimate and the invoice sit in different places. Nobody reconciles them.
+3. A charge to a resident posts with no written notice.
 
-> **The number to pull.** For a sample of 50 completed work orders above your approval threshold: the share where the owner approved before dispatch, approved after, or never. Then the estimate against the final invoice, and who approved the difference. This lives in the work-order notes, the owner approval records and the invoice. If you cannot pull it, the leak is open.
+> **The number to pull.** For 50 completed work orders above your approval limit: the share where the owner approved before dispatch, after, or never. Then the estimate against the final invoice, and who approved the difference. If you cannot pull it, the leak is open. I found no verified published figure on how often estimates change after approval, so I am not quoting one.
 
-I found no verified published figure on how often estimates change after approval, or how often tenant charges are disputed. So I am not quoting one. The number to trust is the one from your own data.
+**What your system already does, and where it stops.** Most systems can send an owner an approval request and store the estimate. They do not enforce a limit at the moment a coordinator dispatches, and they do not flag an invoice that lands over its estimate. The audit is whether owner approvals are turned on and used.
 
-**The fix, in order.**
+**The fix, in order.** Do not hold every vendor until the owner replies. That fails on an active leak, and every management agreement I would expect has an emergency clause for that. Build three pieces instead.
 
-1. Set the owner approval step for any repair above the agreed threshold. Send it as a text or portal link, timestamped, and hold the vendor until it comes back.
-2. Put the approved estimate beside the final invoice on every work order, so a variance is visible to the owner and the manager at once.
-3. Send written notice for any charge to a resident before it posts.
+1. **A not-to-exceed on every dispatch.** The work order carries a dollar ceiling the coordinator set from the estimate or the owner's standing limit.
+2. **An over-NTE approval flow.** When the vendor finds more, the vendor stops and reports, the coordinator sends the owner a timestamped request with the new figure and photos, and work continues on the owner's reply. For an open wall with a running trip charge, set a short window and say in the agreement what happens when the owner does not answer.
+3. **An emergency carve-out per the management agreement.** For an active leak, no heat, no power, the coordinator acts first and notifies the owner right away. The agreement should say what the coordinator may spend without a reply.
 
-> **Where AI helps, where a person decides.** AI helps build the approval request, attach the estimate and photos, flag every invoice that exceeds its approved estimate, and draft the explanation of the difference. A person decides whether to approve a variance, whether to absorb a cost the firm caused, and how to handle an owner who is angry.
+Then put the approved estimate beside the final invoice on every work order, and send written notice before any charge to a resident posts.
 
-> **Quick win this week.** Pick the last ten repairs that went over an owner's threshold. Check whether a timestamped approval exists for each. For any that lack one, write down who approved and how.
+**Two other owner types.** An association's approver is the board, working inside the spending limit in the management contract, and the "resident" is a unit owner paying assessments. Send the board the same NTE and variance note. Institutional multifamily owners approve against an annual budget and a capex plan. They do not reply YES to a text. For them, the fix is a variance flag in the monthly package, with a line of commentary.
 
-> **Watch out.** Rules on deposits, notices and charges differ by state, and in some places by city. I did not verify any New Jersey or New York notice or deposit rule for this playbook, so I am not stating one. Confirm the requirements for each jurisdiction you operate in with counsel before you change your lease notices, deposit handling or management agreements.
+> **Where AI helps, where a person decides.** AI builds the approval request, attaches the estimate and photos, flags every invoice over its NTE and drafts the explanation of the difference. A person decides whether to approve a variance, whether the firm absorbs a cost it caused, and how to handle an angry owner or board.
+
+> **Quick win this week.** Take the last ten repairs that went over an owner's limit. Check whether a timestamped approval exists for each. For any that lack one, write down who approved and how.
+
+> **Watch out.** New Jersey's security deposit rules bite on the deposit-deduction complaint. The Department of Community Affairs says the landlord must return the deposit plus interest, or send an itemized list of deductions, within 30 days of the end of the tenancy, by personal delivery or registered or certified mail. A tenant who disputes the withholding may sue for double the amount wrongly withheld, plus costs and fees (N.J.S.A. 46:8-21.1). The DCA bulletin is older, so confirm current text with counsel. I did not verify other states, municipal rent rules or New York, so I am not stating them.
 
 <!-- pagebreak -->
 
 ## What nobody explains, people assume the worst about
 
-A resident submits a request. The status reads "In Progress" for ten days. They do not know a part is on backorder. An owner opens a monthly statement and sees a line item, with no note on why. Another owner learns a unit went vacant when a showing request shows up in their email.
+A resident's request reads "In Progress" for ten days. They do not know a part is on backorder. An owner opens a statement and sees a line item with no note. Another owner learns a unit went vacant when a showing request shows up in their email.
 
-**What it sounds like.** Composites, not real quotes.
+**What it sounds like.** Composites, not real reviews.
 
 - Resident: "I never knew what was happening with my request."
-- Resident: "No one told me why the rent changed."
 - Owner: "I could not understand my monthly statement."
-- Owner: "No one told me my unit was vacant."
 
 **Where it hides in your workflow.**
 
-1. The work-order status field says one word and the resident cannot see the notes.
+1. The status field holds one word and the resident cannot see the notes.
 2. The owner statement lists charges and gives no reasons.
-3. Vacancy, turnover and re-lease events reach the owner late, if at all.
+3. Vacancy and turnover reach the owner late, if at all.
 
 !! 81% | more likely to plan to renew among renters satisfied with maintenance (56% against 31%) | AppFolio 2026
 
-!! 58% | more likely to plan to renew among renters satisfied with communication, and 77% more likely to recommend their property manager | Buildium 2026
+!! 58% | more likely to plan to renew among renters satisfied with communication, and 77% more likely to recommend their manager | Buildium 2026
 
-Both numbers come from software vendors. Both measure what renters say they plan to do, not what they did, and both are correlations. AppFolio's survey covered 3,002 renters, fielded January 26 to February 4, 2026. Buildium's covered 1,500. In Buildium's survey, among the 24% of renters who were undecided about moving, 35% said they would stay if responsiveness improved. That 35% is of the undecided group, not of all renters. Use these numbers as direction. They are not a retention lift, and I am not treating them as one.
+Both numbers come from software vendors. They measure stated intent, not what renters did, and they are correlations. AppFolio surveyed 3,002 renters in early 2026, and Buildium 1,500. Use them as direction. They are not a retention lift.
 
-> **The number to pull.** Resident tickets and complaint tags coded as "no update" or "did not understand," by branch, and owner calls that escalated to a principal. Add owner notices of termination with the reason your manager recorded.
+> **The number to pull.** Resident tickets and complaint tags coded "no update" or "did not understand," by portfolio manager. Add owner calls that escalated to a principal, and every owner notice of termination with the reason your manager recorded.
+
+**What your system already does, and where it stops.** Portals show status and owner statements carry the ledger. They show what happened and not why. The note that says "part on backorder, new date Thursday" is written by a person, or drafted from a tech's note and checked by one.
 
 **The fix, in order.**
 
-1. When a work order is completed, send a short plain note: what was done, by whom, what it cost and why.
-2. Put one paragraph on each owner statement: what changed this month, in two or three sentences.
+1. When a work order closes, send a short plain note: what was done, by whom, what it cost and why.
+2. Put two or three sentences at the top of every owner statement: what changed this month and what happens next.
 3. Tell the owner at move-out and at re-lease milestones, in a message that is not the statement.
+4. Tell the board in the same plain way.
 
-> **Where AI helps, where a person decides.** AI helps draft the completion note from the vendor's notes and photos, summarize the month on a statement, and spot a work order that has sat in one status past your limit. A person reads the note before it goes, decides what to say when the news is bad, and calls the owner who is upset.
+> **Where AI helps, where a person decides.** AI drafts the completion note from the tech's notes and photos, summarizes the month for the statement, and spots a work order stuck in one status past your limit. A person reads the note before it goes, decides what to say when the news is bad, and calls the upset owner.
 
-> **Quick win this week.** Take one owner statement you sent last month and add three plain sentences at the top: what changed, why, and what happens next. Send it to one owner and ask if it was clearer.
+> **Quick win this week.** Add three plain sentences to the top of one owner statement: what changed, why, what happens next. Ask the owner if it was clearer.
 
-> **Watch out.** Do not promise a result, a date or a refund you have not approved. If the note goes by text, the TCPA caution from Leak 1 applies.
+> **Watch out.** Do not promise a result, a date or a refund you have not approved. If the note goes by text, the TCPA and 10DLC points from Leak 1 apply.
 
 <!-- pagebreak -->
 
 ## Score yourself in ten minutes
 
-Score each question 0, 1 or 2. Zero means no. One means sometimes, or in some branches. Two means yes, everywhere, and you could show me the report.
+Score each question 0, 1 or 2. Zero means no. One means sometimes, or in some portfolios. Two means yes, everywhere, and you could show me the report. Each leak has four questions, so each tops out at 8.
 
 | Question | Leak | Score (0-2) |
 |---|---|---|
-| Does every maintenance request and leasing inquiry get an acknowledgment within minutes, day and night? | 1 | |
+| Does every request and leasing inquiry get an acknowledgment within minutes, day and night? | 1 | |
 | Does every request type have a named owner and a backup? | 1 | |
-| Do after-hours emergencies go to a named on-call with an escalation? | 1 | |
-| Do you know, by branch, how long the first human response takes? | 1 | |
-| Does a missed call on the main or after-hours line get a text or callback you can prove? | 1 | |
-| Is every vendor visit confirmed to the resident in writing before the day? | 2 | |
-| Does the resident get a reminder and an ETA or late notice? | 2 | |
-| Do you record vendor arrival time, not just the completion date? | 2 | |
-| Does every repair above the owner's threshold have a timestamped approval before dispatch? | 3 | |
+| Is the emergency list written, and does your answering service work from it? | 1 | |
+| Do you know, by portfolio manager, how long the first human response takes? | 1 | |
+| Is every visit confirmed to the resident in writing before the day? | 2 | |
+| Do you record arrival time, no-access visits and recalls? | 2 | |
+| Does the resident get a reminder and a late notice from your techs and vendors? | 2 | |
+| When a tech or vendor will not use the app, is there a logged fallback? | 2 | |
+| Does every dispatch carry a not-to-exceed amount? | 3 | |
+| Does every repair over the owner's limit have a timestamped approval, or a documented emergency exception? | 3 | |
 | Does every invoice carry the approved estimate beside the final amount? | 3 | |
 | Does every charge to a resident come with written notice first? | 3 | |
 | Does a resident see a status they understand, with a reason when it changes? | 4 | |
 | Does each owner statement carry a plain note on what changed? | 4 | |
-| Does the owner hear about vacancy and turnover from you, before they find out? | 4 | |
+| Does the owner hear about vacancy and turnover from you first? | 4 | |
+| Does a board or institutional owner get a variance note with commentary? | 4 | |
 
-Add up your score. The maximum is 28.
+Total each leak, then divide by 8. The leak with the lowest percentage is your first fix. Adding raw points across leaks hides that.
 
-- **0 to 10.** Your leaks are wide open. Do not start with software. Take the measurements in the leak chapters and name an owner for each leak.
-- **11 to 19.** You have a pattern. Some branches already run the fix. Find them, copy them, and start with the leak where you scored lowest.
-- **20 to 28.** Your process is sound. The work now is consistency across branches, and proof in reports.
+- **Under 40% overall.** Your leaks are wide open. Do not start with software. Take the measurements and name an owner for each leak.
+- **40% to 70%.** You have a pattern. Some portfolios already run the fix. Find them and copy them.
+- **Over 70%.** Your process is sound. The work now is consistency across portfolio managers, and proof in reports.
+
+If you would like a second read on your score, the free call below covers it.
 
 <!-- pagebreak -->
 
 ## What the leaks cost you, on your own numbers
 
-I am not handing you an industry average. I could not find a sourced one, and a made-up number is worse than none. Fill in the blanks from your system, one branch at a time, then add the branches up.
+I could not find a sourced industry average, so fill in your own numbers, one portfolio at a time.
+
+**Fee manager (single-family, small multifamily, associations).** You earn a leasing fee and a percentage of collected rent. A slow reply does not lose the lease. It delays it. You lose vacancy days, and so does the owner.
+
+**Owner-operator or third-party multifamily.** You earn a percentage of collections. A slow reply costs vacant days times daily rent for the owner, and your fee on that rent. Add turn cost.
 
 | Input | What it is | Where to find it | Your number |
 |---|---|---|---|
-| L | Leasing inquiries per month | Listing sites and leasing CRM | ____ |
-| M | Of those, answered late or never | First-reply timestamps | ____ |
-| C | Share of promptly answered inquiries that become a signed lease | Leasing CRM | ____ |
-| J | Fee value of one signed lease to the firm | Management agreement or leasing fee schedule | ____ |
-| W | Work orders per month | Property management system | ____ |
-| R | Work orders reopened or repeated for lack of an update | Reopen counts and ticket tags | ____ |
-| H | Hours of staff time spent per reopened work order | Ask the coordinators | ____ |
-| V | Repairs per month that went over the approved estimate with no prior approval | Approval records vs invoices | ____ |
-| D | Average dollars absorbed or credited on those | Credits and write-offs | ____ |
-| O | Owners who gave notice in the last 12 months | Owner attrition log | ____ |
-| F | Annual fee revenue per owner | Billing records | ____ |
+| E | Extra vacancy days per lease from slow replies | Inquiry-to-lease timestamps | ____ |
+| L | Leases per month | Leasing CRM | ____ |
+| P | Average monthly rent per door | Rent roll | ____ |
+| G | Your management fee, as a percent | Management agreements | ____ |
+| T | Turn cost per unit | Make-ready records | ____ |
+| N | Non-renewals tied to maintenance complaints | Exit reasons | ____ |
+| W | Visits that missed their window or failed | Scheduling records | ____ |
+| X | Second trip charge, concession and staff hours per missed visit | Invoices and coordinators | ____ |
+| V | Repairs over estimate with no prior approval, per month | Approval records and invoices | ____ |
+| D | Average dollars absorbed or credited on each | Credits and write-offs | ____ |
+| O | Owner doors lost in the last 12 months | Termination log | ____ |
+| F | Management fee per door per month | Billing records | ____ |
 
 **The arithmetic.**
 
-- Leak 1, leasing side: M x C x J = fees lost per month, per branch. This is an upper bound. Not everyone who inquired would have signed.
-- Leak 2, schedule failures: R x H x your loaded hourly cost = staff time lost per month.
-- Leak 3, bills that changed: V x D = dollars absorbed per month, plus manager hours spent on disputes.
-- Leak 4, left in the dark: owners (O) who left and named communication or surprises as the reason, times F. Put no figure on this until you have 12 months of coded exit reasons.
-- The prize is the gap. For each leak, take your best branch's rate. Ask what every other branch would recover at that rate. That is your own business at its own best.
+- Leak 1, vacancy: E x L x (P / 30) is the daily rent the owner loses each month. Your share is that times G. Add any delayed leasing fee. Use your best portfolio's E as the benchmark, not zero.
+- Leak 1, turnover: N x (T + vacancy days x P / 30) is what maintenance-driven non-renewals cost the owner. Your fee share is vacancy rent x G. Include the leasing fee to replace the resident.
+- Leak 2: W x X per month. Add water-damage claims you have actually paid, if any.
+- Leak 3: V x D per month, plus coordinator hours spent on disputes.
+- Leak 4, owner churn: O x F x 12 is the management fee you lose each year, every year the owner would have stayed. You can price it this week. Call the last ten owners who left and ask why. Code what they say.
+- The prize is the gap. For each leak, take your best portfolio's rate and ask what every other portfolio would recover at that rate.
 
-> **Invented example.** This is illustrative. The inputs are invented. It is not a client, an average or a benchmark. Take a firm with five branches. Each branch gets 400 leasing inquiries a month. In the two worst branches, 60 a month are answered late or never (M). In the other three, 20 are. Assume 15% of promptly answered inquiries become a signed lease (C), and each signed lease is worth $1,000 in leasing fee to the firm (J).
+**To the bottom line.** Multiply recovered revenue by your contribution margin (revenue less the coordinator and tech time to deliver it). Subtract the cost of the fix. What is left is profit. If you value the firm on a multiple, add one line: recovered contribution x your EBITDA multiple is the change in enterprise value.
+
+> **Invented example.** Illustrative only. The inputs are invented. It is not a client, an average or a benchmark. A firm has 2,400 doors, two offices and eight portfolio managers. An average door rents for $2,000 and the firm earns an 8% fee, so $160 a door a month. In 12 months the firm loses three owners with 55 doors total. That is 55 x $160 x 12 = $105,600 in management fee a year.
 >
-> A worst-two branch: 60 x 0.15 x $1,000 = $9,000 a month. A best-three branch: 20 x 0.15 x $1,000 = $3,000 a month. If each worst-two branch ran at the best-three rate, each would recover $6,000 a month. Two branches, so $12,000 a month, or $144,000 a year. That counts leasing fees only. Every number above is an assumption.
+> Vacancy: 120 leases a month, and the two slowest portfolios add 4 vacancy days per lease against the best portfolio. Say that affects 40 of the 120 leases. 40 x 4 x ($2,000 / 30) is $10,667 of rent the owners lose a month. The firm's 8% share is $853 a month, about $10,200 a year. Small, which is the point. Vacancy hurts the owner far more than the firm, and that is what the owner remembers at renewal.
+>
+> If 35% of recovered fees reach contribution margin, the churn fix recovers about $18,500 a year of contribution if the firm keeps half of those owners ($52,800 x 35%), and the vacancy fix about $3,600. Every number is an assumption. Run yours.
 
 <!-- pagebreak -->
 
 ## Your first 30 days: measure first, fix the biggest leak second
 
-**Week 1: measure.** The VP of Operations assigns one coordinator per branch to pull the numbers in the leak chapters. The COO scores the firm. Pull 90 days of work-order timestamps, the after-hours log and leasing first-reply times. Change nothing yet. You need a baseline.
+**Week 1: measure.** The VP of Operations has a coordinator pull the numbers. The owner or COO scores the firm. Change nothing yet.
 
-**Week 2: fix the biggest leak.** Pick the leak with the lowest score. The regional manager owns it. Start with one branch and keep another as a comparison.
+**Week 2: fix the biggest leak.** Pick the leak with the lowest percentage. A portfolio manager or office manager owns it. Start with one portfolio and keep another as a comparison.
 
-**Week 3: fix the second leak.** A regional manager takes the next lowest leak. Keep the first fix running.
+**Week 3: fix the second leak.** Another owner takes the next lowest. Keep the first fix running.
 
-**Week 4: review.** The COO and the regional managers sit down for one hour with the baseline and the new numbers. For each fix, ask three things. Did the number move? Did the comparison branch move less? Is a person answering the replies? Then decide what rolls out next.
+**Week 4: review.** Sit down for an hour with the baseline and the new numbers. Did the number move? Did the comparison portfolio move less? Is a person answering the replies?
 
-If 60% or more of the complaints at one branch fall into one leak, start there. Residents and owners have voted.
+If 60% or more of the complaints in one portfolio fall into one leak, start there. Residents and owners have voted.
 
 <!-- pagebreak -->
 
 ## Before you automate anything
 
-Automation speeds up a process. It does not create one, and it multiplies one that exists in several versions. Check these first.
+Automation speeds up a process. It does not create one. Check these first.
 
-1. **One source of truth.** Residents, units, owners, work orders and vendors live in one system, or in systems that sync. If AppFolio, Buildium, Yardi or RentManager differs by branch, reminders will go out wrong.
-2. **A named owner per leak.** One person, not a committee. If the owner is "the branches," nobody owns it.
-3. **Branch managers measured on it.** If no leak metric sits on their scorecard, the first busy week will switch it off.
-4. **Consent on file.** For every resident, owner and prospect who will get a text, you can show how they agreed to receive it, and how they opt out. Confirm your setup with counsel.
-5. **Limited access.** Whoever builds the routing can read work orders, ledgers and the leasing CRM, and nothing more.
-6. **Someone answers the replies.** A fast text sets the expectation of a fast answer. You need coverage, an escalation path and an after-hours rule.
-7. **An approval threshold in writing.** Owner approval needs a number to approve against, written into the management agreement and entered in the system.
-8. **A baseline.** Thirty days of the leak numbers, by branch, before you change anything.
+1. **One source of truth.** Residents, owners, work orders and vendors live in one system, or in systems that sync.
+2. **A named owner per leak.** One person, not a committee. Coordinators and leasing agents turn over, so write the process down so it survives them.
+3. **Portfolio managers measured on it.** If no leak metric sits on their scorecard, the first busy week will switch it off.
+4. **Consent on file.** For every resident, owner and prospect who will get a text, you can show how they agreed and how they opt out, and your sending number is registered with carriers.
+5. **Someone answers the replies.** A fast text sets the expectation of a fast answer. You need coverage, an escalation path and an after-hours rule.
+6. **An approval limit and an emergency clause in writing.** Owner approval needs a number to approve against, entered in the system, and the emergency exception needs defined limits.
+7. **A baseline.** Thirty days of the leak numbers before you change anything.
 
-If three or more of these are false, fix them first. That is the actual work.
+If three or more are false, fix them first. That is the actual work.
+
+> **Rule of thumb.** How we handle your data. We sign an NDA before any access. We work from read-only exports, never logins we keep. Your data is processed only with Anthropic's Claude under its commercial terms, which say Anthropic "may not train models on Customer Content from Services." Check that wording at anthropic.com. We delete your data at the end of the engagement on request. Where a build touches resident or owner personal data, we agree its handling in writing first.
 
 <!-- pagebreak -->
 
-## What a diagnostic looks like for a property management firm
+## What a diagnostic looks like, and what the build is
 
-You can do everything in this playbook yourself, or hand it to an analyst. The harder part is connecting the systems so the fixes run without anyone copying data between screens: the property management system, the after-hours line, the leasing CRM, the vendor scheduling and the owner portal. That is where I come in.
+You can do all of this yourself. The harder part is making the pieces you already pay for work together. I do not replace your PMS, Property Meld or your answering service. I connect what they leave open and add the clock.
 
-**What we read.** Your work-order timestamps, after-hours phone log, leasing inquiry data, owner approval records, estimate and invoice pairs, resident tickets and complaint tags, owner attrition notes, and Google reviews by branch.
+**What the build looks like.** Here is what a resident and an owner receive, and who writes each message.
 
-**Who we talk to.** The owner or COO, the VP of Operations, two or three branch or regional managers, a maintenance coordinator and a leasing lead.
+- Resident, minute 0, system: "Got your request about [issue] at [unit]. A person will confirm a time by [time]. Reply HUMAN to reach someone now. Reply STOP to opt out." A human wrote the template once. No bot replies after it.
+- Resident, day before the visit, system: "[Tech or vendor] is booked [window] tomorrow. Reply NO ACCESS if no one will be home."
+- Resident, morning of, from the tech: "On my way, ETA [time]." The tech types two words, and the system sends the rest.
+- Resident, close, drafted by the system from the tech's notes and read by the coordinator: what was done and what is outstanding.
+- Owner, over the NTE, system with a human approving the figure: the approval request in the template below.
+- Owner, monthly, drafted by the system, edited by the portfolio manager: three sentences at the top of the statement.
 
-**What you get.** A branch-by-branch leak comparison. A cost for each leak on your numbers. A ranked fix list, an owner for each leak, and a written plan for the first fix.
+A frustrated resident reaches a person in one reply. Messages are capped at one a day unless there is a visit. A person writes every message that delivers bad news.
 
-**How long it takes.** About one week for up to ten branches or one region, two weeks for several regions, three to four for many regions or business lines.
+**What we read.** Work-order timestamps, the answering service log, leasing inquiry data, owner approval records, estimate and invoice pairs, resident tickets and complaint tags, owner termination notes, and your public Google reviews by office.
 
-The fee is quoted on the call, and the full fee is credited to the build if you go ahead with one. If the right answer is "do this inside your own team with your existing tools," I will say so. I am not promising a result, and I will not guess at one in writing.
+**What you get.** A portfolio-by-portfolio leak comparison, a cost for each leak on your numbers, a ranked fix list with an owner for each, and a written plan for the first fix.
+
+**How long it takes.** About a week for a firm with one or two offices, two weeks for several regions, three to four for many regions or business lines. If the right answer is to do it inside your own team, I will say so.
 
 <!-- pagebreak -->
 
@@ -306,17 +331,29 @@ The fee is quoted on the call, and the full fee is credited to the build if you 
 
 Edit each to your voice and have counsel check any before it goes out as an automated text.
 
-**1. Missed-call text-back (maintenance or leasing line).**
+**1. Missed-call text-back.**
 "Sorry we missed your call. This is [Name] at [Firm]. Reply with what you need and the unit address, and we will get back to you by [time]. If this is an emergency, call [on-call number]. Reply STOP to opt out."
 
-**2. Vendor running-late text to the resident.**
-"Hi [First name], [Vendor] is running about [X] minutes behind for your visit today. New ETA is [time]. Reply here if that does not work. Reply STOP to opt out."
+**2. Tech or vendor running late.**
+"Hi [First name], [Tech or vendor] is running about [X] minutes behind for your visit today. New ETA is [time]. Reply here if that does not work. Reply STOP to opt out."
 
-**3. Owner approval request for a repair above threshold.**
-"[Owner name], the work order at [property, unit] needs [short description]. Estimate: $[amount]. This is above your $[threshold] approval limit. Reply YES to approve or call me at [number]. We will not dispatch until you reply. Photos: [link]."
+**3. Owner approval for a repair over the limit or over the NTE.**
+"[Owner name], the work order at [property, unit] needs [short description]. Original estimate: $[amount]. New figure: $[amount]. Photos: [link]. Reply YES to approve or call me at [number]. We will pause non-emergency work until you reply. If this becomes an emergency, we will act under your agreement and tell you right away."
 
-**4. Work-order completion note to the resident.**
-"Hi [First name], your request for [issue] at [unit] was completed today by [vendor]. What was done: [one line]. Anything still outstanding: [line or 'nothing']. Reply here if it is not working. Reply STOP to opt out."
+**4. Work-order completion note.**
+"Hi [First name], your request for [issue] at [unit] was completed today by [tech or vendor]. What was done: [one line]. Anything outstanding: [line or 'nothing']. Reply here if it is not working. Reply STOP to opt out."
+
+<!-- pagebreak -->
+
+## The free 20-minute call: what you get
+
+**What to send before the call, optional.** Your office or location list, and your portfolio manager names if you want them in the comparison. If you send nothing, we start from your public reviews.
+
+**What we do before it.** We read your public Google reviews and sort them into the four leaks.
+
+**What you leave with.** Your top leak, its rough monthly cost on your numbers, and a straight answer on whether to fix it yourself or with help. If the answer is yourself, you keep the answer.
+
+There is no price in this playbook. The fee is fixed by size, quoted on the call, and credited to the build if you go ahead with one.
 
 <!-- pagebreak -->
 
@@ -324,15 +361,21 @@ Edit each to your voice and have counsel check any before it goes out as an auto
 
 Accessed 2026-11-20 unless noted.
 
-1. Buildium, *2026 Renters Report* (1,500 US renters, fielded spring 2026). https://www.buildium.com/resource/2026-renters-report/ . Reply expectations, and communication against renewal intent. Stated expectations from a software vendor.
-2. Buildium, *Multifamily Lead Management Guide*. https://www.buildium.com/blog/multifamily-lead-management-guide/ . Five minutes in business hours, one-minute auto-reply after hours: Buildium's recommendation.
-3. AppFolio, *2026 Renter Preferences Report* (3,002 renters, fielded January 26 to February 4, 2026). https://www.appfolio.com/blog/renter-preferences-report-2026 . Maintenance satisfaction and renewal intent. A vendor survey of stated intent.
-4. Telephone Consumer Protection Act, 47 U.S.C. 227 (Cornell LII). https://www.law.cornell.edu/uscode/text/47/227 .
-5. Fair Housing Act, 42 U.S.C. 3604(c) (Cornell LII). https://www.law.cornell.edu/uscode/text/42/3604 .
-6. Robotham, D. et al., BMJ Open 2016;6:e012116. https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/ . Healthcare reminder trials. Analogy only.
+1. Buildium, *2026 Renters Report* (1,500 US renters, spring 2026). https://www.buildium.com/resource/2026-renters-report/ . Reply expectations and communication against renewal intent. A vendor survey of stated expectations.
+2. Buildium, *Multifamily Lead Management Guide*. https://www.buildium.com/blog/multifamily-lead-management-guide/ . Five minutes in business hours, one minute after hours: Buildium's recommendation.
+3. AppFolio, *2026 Renter Preferences Report* (3,002 renters, January 26 to February 4, 2026). https://www.appfolio.com/blog/renter-preferences-report-2026 . A vendor survey of stated intent.
+4. AppFolio, Realm-X Performers. https://www.appfolio.com/product-demos/realm-x-performers . Vendor description of leasing and maintenance agents. Vendor claims.
+5. AppFolio, Property Meld partner page. https://www.appfolio.com/partners/propertymeld . Work-order and bill sync, as AppFolio describes it.
+6. RealPage, *Best Property Management Software*. https://www.realpage.com/blog/best-property-management-software/ . Vendor view of which systems suit enterprise versus smaller portfolios.
+7. New Jersey Office of the Attorney General, Division on Civil Rights, *Protections from Discrimination or Harassment in Housing Based on Your Source of Lawful Income* (07/23/20). https://www.nj.gov/lps/dcr/downloads/fact_SOI.pdf .
+8. New Jersey Department of Community Affairs, security deposit bulletin. https://www.nj.gov/dca/codes/publications/pdf_lti/secty_deposit_bulletin.pdf . Thirty-day return, itemization and double damages under N.J.S.A. 46:8-21.1. Older guidance; confirm current text.
+9. Twilio, A2P 10DLC business registration. https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/collect-business-info . Carrier registration for business texting over local numbers. Timing varies by provider.
+10. Anthropic, Commercial Terms. https://www.anthropic.com/legal/commercial-terms . Section B, training on Customer Content.
+11. Telephone Consumer Protection Act, 47 U.S.C. 227. https://www.law.cornell.edu/uscode/text/47/227 .
+12. Fair Housing Act, 42 U.S.C. 3604(c). https://www.law.cornell.edu/uscode/text/42/3604 .
 
 <!-- pagebreak -->
 
-**Book a free 20-minute call.** Bring your branch list and your score from this playbook. If you have not scored yourself yet, we will do it on the call.
+**Book a free 20-minute call.** Bring your office list, or nothing at all. We will have read your reviews.
 
-*This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits and charges differ by state and sometimes by city. Check the rules where you operate with a licensed attorney before you change your leases, notices, fees or resident messaging.*
+*This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits, rent and charges differ by state and sometimes by city. Check the rules where you operate with a licensed attorney before you change your leases, notices, fees or resident messaging.*
