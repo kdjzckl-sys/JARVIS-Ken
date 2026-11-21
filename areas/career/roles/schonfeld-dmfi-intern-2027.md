@@ -95,7 +95,7 @@ pypdf on 2026-11-21.
    Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings:
    84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked against the fed
    funds futures strip rather than a baseline it could beat, and published the loss: the market
-   prices those moves 18.5 points better. *(Maps to "quantitative and statistical techniques" and
+   prices those moves 18.5 points better at equal false-alarm cost. *(Maps to "quantitative and statistical techniques" and
    "genuine enthusiasm for financial markets, particularly fixed income and macro" — this project
    is a macro-rates model, not an equities one.)*
 2. Built a two-sided limit order book simulator in TypeScript (self-trade prevention,
@@ -116,8 +116,8 @@ pypdf on 2026-11-21.
 
 **Cover letter.** The application carries an optional cover-letter upload (confirmed first-party,
 2026-11-21 — no essay/short-answer questions exist on this posting, only the optional upload).
-Built to `os/career/cover-letters/PLAYBOOK.md`: four paragraphs, 318 words (under the 320 default
-cap), identity by sentence two, P3 passes the swap test (the small-DMFI-team-direct-PM structure is
+Built to `os/career/cover-letters/PLAYBOOK.md`: four paragraphs, ~310 words after the 2026-11-21
+claims-review trims (under the 320 default cap), identity by sentence two, P3 passes the swap test (the small-DMFI-team-direct-PM structure is
 this posting's own distinguishing language, not generic firm praise). `python bin/slop/score.py`:
 0.0, clean, no tells. Reviewer pass below changed the opening (see Log). PDF not yet built —
 run `python os/career/cover-letters/build_pdf.py schonfeld-dmfi-intern-2027` before attaching, then
@@ -125,19 +125,19 @@ look at the rendered preview per playbook §8.9.
 
 > Dear Schonfeld Recruiting Team,
 >
-> In September I built an ordered-logit model of the Federal Reserve's own macro rate-decision
-> reaction function, scored it walk-forward across 233 scheduled meetings for 84.6% directional
-> accuracy against a 68.7% always-hold baseline. I'm Kenneth Lionel, a Mathematical Finance
-> sophomore at Seton Hall, and the twist is the part that matters: I then benchmarked the model
-> against the fed funds futures strip instead of a baseline it could beat, and published the loss
-> — the market priced those moves 18.5 points better. That instinct, build the macro model and
+> In September I built an ordered-logit model of the Federal Reserve's reaction function and
+> scored it walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a
+> 68.7% always-hold baseline. I'm Kenneth Lionel, a Mathematical Finance student at Seton Hall's
+> Stillman School of Business, and the twist is the part that matters: I then benchmarked the
+> model against the fed funds futures strip instead of a baseline it could beat, and published
+> the loss — the market prices those moves 18.5 points better at equal false-alarm cost. That instinct, build the macro model and
 > then go find the data that can break it, is what I'd bring to DMFI's research pipeline.
 >
 > The same discipline runs through a two-sided limit-order-book simulator I built in TypeScript,
 > with Hawkes-process arrivals and a NASDAQ-style closing auction, then calibrated against 1.2
 > million real NASDAQ messages across three names instead of my own assumptions. The tape
-> falsified five parameters and one mechanism I'd left out entirely; only after fixing those did
-> the corrected model pass 59 of 60 stylized-fact checks across six names. Both projects taught me
+> falsified five parameters and one missing mechanism, and the corrected model passes 59 of 60
+> stylized-fact checks across six names. Both projects taught me
 > the same thing: a model only earns trust once you've gone looking for the data most likely to
 > break it.
 >
@@ -149,8 +149,7 @@ look at the rendered preview per playbook §8.9.
 > that time across desks I'd never sit next to.
 >
 > I'd welcome the chance to talk about how DMFI turns trading intuition into a model that
-> survives contact with new data. I'm available for the full 10-week program and reachable at
-> lionelke@shu.edu or 917-703-1115. Thank you for your time.
+> survives contact with new data. I'm reachable at lionelke@shu.edu or 917-703-1115. Thank you for your time.
 >
 > Sincerely,
 > Kenneth Lionel
@@ -198,3 +197,4 @@ dates the posting itself doesn't give.
 - 2026-11-21 — Sourced and verified first-party (hunter). Greenhouse API boards-api.../schonfeld/jobs/8324611 returned HTTP 200: title "2027 DMFI Intern", New York, first_published 2026-10-28, no deadline. Pay $50k-$60k annual prorated, stated. Eligibility "Currently pursuing a highly quantitative disciplined degree" (eligible yes). Scored 80. Gate pass. Packet owed same-run per les-00001 but not built here; flagged in the return.
 - 2026-11-21 — Re-verified first-party before packet build (hunter). Fetched the Greenhouse board API JSON directly: `application_deadline: null`, `updated_at`/`first_published` both 2026-10-28, no change since sourcing. Fetched the public application page: confirmed no essay/short-answer questions, only standard profile fields plus an optional cover-letter upload; active Apply/Submit buttons, no closed/no-longer-accepting language. Status stays `open`. `cv_variant` computed via `python bin/career/cv_route.py fix` -> `S&T`; `cv_route.py prose --check` shows no disagreement for this role. Built the packet: header, apply URL, 4 tailored bullets (claims verified against the S&T PDF's text layer via pypdf), a 318-word cover letter per `os/career/cover-letters/PLAYBOOK.md`, the short-answer bank from `profile.yml`, and the availability line (no calendar dates exist on the posting to commit to). `bin/resume/ats_check.py` against the full posting text: hard checks PASS; keyword coverage 20% reported, not stuffed. Corrected the Referral path section — Colin Lancaster was never a real connection (re-read `dean-curnutt.md`'s own Notes); no actionable referral exists.
 - 2026-11-21 — Reviewer pass (self-review in-agent; the task's "never spawn claude processes" instruction overrides the standing fresh-context-subagent step this run). Checked every claim in the letter and bullets against the profile table and the S&T PDF text layer: none unsupported. Opening line: the first sentence ran ~70 words and risked losing a skimmer reading in 10-30 seconds; rewritten into three shorter sentences with identity still landing by sentence two. Weakest evidence: bullet 4 (Acquisition Network) is credit/M&A diligence, not rates RV — flagged explicitly in the packet rather than oversold. Posting asks for "attention to detail, intellectual curiosity, strong communication" that the packet doesn't claim directly — left alone per playbook guidance against bare adjective claims. No generic swap-test failures found in P3. Re-ran `bin/slop/score.py` after the rewrite: 318 words, clean, no tells. `packet: drafted`, `ats: pass (2026-11-21)`, `reviewed: 2026-11-21` set above.
+- 2026-11-21 — Adversarial claims review against the S&T PDF text layer (pypdf). Fixed 5: (1) letter "Federal Reserve's own macro rate-decision reaction function" -> "the Federal Reserve's reaction function" (PDF wording); (2) "Mathematical Finance sophomore at Seton Hall" -> "Mathematical Finance student at Seton Hall's Stillman School of Business" (PDF states no class year); (3) "the market priced those moves 18.5 points better" -> "prices those moves 18.5 points better at equal false-alarm cost" in letter and bullet 1 (PDF qualifier restored); (4) "one mechanism I'd left out entirely; only after fixing those did the corrected model pass" -> "one missing mechanism, and the corrected model passes" (PDF wording, no implied sequence); (5) cut "I'm available for the full 10-week program" (availability is not on the resume; see Availability line, Kenneth confirms). Bullets 2-4 and the profile fields trace literally. ATS not pending (pass 2026-11-21). reviewed: 2026-11-21.
