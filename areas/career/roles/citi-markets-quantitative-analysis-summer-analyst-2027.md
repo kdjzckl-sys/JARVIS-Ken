@@ -26,7 +26,7 @@ packet: drafted
 resume_as_of: 2026-11-21
 cv_variant: "S&T"
 ats: "pass (2026-11-21) - hard checks pass (5,201 chars, pypdf); 63.3% keyword coverage vs the full posting text; the gaps are generic phrases plus machine learning / artificial intelligence, not added (not on the resume)"
-reviewed: 2026-11-21
+reviewed: "2026-11-21"
 sourced: 2026-11-21
 applied: ""
 revisit: ""
@@ -85,9 +85,9 @@ https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Markets
 - **Co-Vice President, Hall Street Fund** (student-managed investment fund): produces industrials equity research and pitches ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.
 - **Certifications:** Forage virtual programs in Citi Markets Quantitative Analysis and Bank of America Global Markets S&T; Markets & Securities Services (Citi).
 
-### Statement of interest (paste if a free-text field appears; 188 words, slop score 0.0 clean)
+### Statement of interest (paste if a free-text field appears; ~193 words before the signature, inside the 150-200 cap; slop score 0.0 clean as of the 11-21 draft)
 
-> In September I built a model of the Federal Reserve's reaction function in Python and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and reported the loss, because the market prices moves 18.5 points better at equal false-alarm cost. A Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, graduating May 2029, I know your posting asks for Fall 2027 or Spring 2028 graduates, and I am applying anyway.
+> In September I built a model of the Federal Reserve's reaction function in Python and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and reported the loss: the market prices moves 18.5 points better at equal false-alarm cost. A Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, graduating May 2029, I know your posting asks for Fall 2027 or Spring 2028 graduates, and I am applying anyway.
 >
 > Quantitative Analysis is the seat where my own projects read as the application. My two-sided limit order book simulator, with a market-making seat and an execution seat, was calibrated on 1.2 million messages of real NASDAQ order-book data. Real order flow falsified five parameters and showed me one mechanism was missing, which is what I wanted from it. What I can point to is statistical modeling, ordered logit and Hawkes-process arrivals, and I describe it as exactly that.
 >
@@ -107,13 +107,13 @@ Standalone, for an "anything else" or availability box: *The summer is full time
 > Three things in your posting I can point to. Analysts shadow quantitative trading and structuring desks as they make markets and hedge risk; my simulator trades one book from two seats, and I want to see the real version. The business-wide Data Science competition is the kind of problem I would pick on my own. And I have completed the Citi Markets Quantitative Analysis program on Forage and Citi's Markets & Securities Services program, so this team's description is not new to me.
 
 **Tell us about a model you built. / Describe your experience with AI and machine learning.**
-> My strongest piece is an ordered-logit model of Fed decisions in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings. I used point-in-time ALFRED vintages filtered by publication date, so no later revision leaks into an earlier meeting. It reached 84.6% directional accuracy against a 68.7% always-hold baseline; benchmarked against the fed funds futures strip, it lost by 18.5 points at equal false-alarm cost, and I reported that. It is a statistical model, not a neural network, and I would not call it more than that. Separately, I have built agent systems and LLM workflows in my consultancy, 8 working systems on Node and Postgres including deal origination and distress scoring, and I would not present those as machine-learning research either.
+> My strongest piece is an ordered-logit model of Fed decisions in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings. I used point-in-time ALFRED vintages filtered by publication date, so no later revision leaks into an earlier meeting. It reached 84.6% directional accuracy against a 68.7% always-hold baseline; benchmarked against the fed funds futures strip, it lost (the market prices moves 18.5 points better at equal false-alarm cost), and I reported that. It is a statistical model, not a neural network, and I would not call it more than that. Separately, my consultancy builds custom software, automations and agent systems, and has shipped 8 working systems on Node and Postgres backends, including deal origination and distress scoring. I would not present those as machine-learning research either.
 
 **What programming languages do you use?**
 > Python for my modeling (the FOMC engine), TypeScript for the order book simulator, and Node and Postgres for the production systems. C++ and Java are not on my resume. Python is the one I would use on day one.
 
 **Your graduation date is outside the posting's window. Why apply?**
-> The posting asks for Fall 2027 or Spring 2028. I am a sophomore graduating May 2029, and that is the date on my form. The work the posting describes, a quantitative project presented to senior leadership, is work I have already done on my own in the two models on my resume. If the window is firm, I understand.
+> The posting asks for Fall 2027 or Spring 2028. I am a sophomore graduating May 2029, and that is the date on my form. Building a quantitative model and testing it against real data is what I have already done on my own, in the two independent research projects on my resume. If the window is firm, I understand.
 
 ### Referral angle
 `areas/network/contacts/christopher-schuville.md` (Credit Trading, Citi; see Referral path above, note for extro). Hunter drafts no message.
@@ -126,6 +126,7 @@ Standalone, for an "anything else" or availability box: *The summer is full time
 5. Nothing else: the posting text asks for no transcript, portfolio link or test score.
 
 ## Log
+- 2026-11-21 - claims review (adversarial, S&T PDF text via pypdf): 31 Kenneth claims traced. Fixed 3: graduation answer implied he had done "a quantitative project presented to senior leadership" (not on the PDF; restated as building and testing models on his own in the two independent research projects); ML answer put "LLM workflows" inside the consultancy (PDF: consultancy builds "custom software, automations, and agent systems"; LLM workflow design is a Skills line), restated in PDF words; model answer and statement stated the futures-strip loss loosely ("lost by 18.5 points"; "reported the loss, because"), restated as the PDF's "the market prices moves 18.5 points better at equal false-alarm cost". Form-only facts (May 2029, sophomore, work auth) come from profile.yml / Kenneth, not the PDF, which carries no graduation date. ATS not pending (pass 2026-11-21), not re-run. reviewed set.
 - 2026-11-21 - hunter packet: drafted. Posting text re-read first-party (Workday CXS detail GET with Accept: application/json, HTTP 200; startDate 2026-11-20, endDate 2026-12-31, canApply true; eligibility lines unchanged). cv_variant S&T kept. ATS PASS (5,201 chars; 63.3% coverage). Statement 188 words, slop 0.0. Every number checked against the S&T PDF text layer (pypdf). Not submitted; no portal touched.
 - 2026-11-21 - reviewer: ran fresh-context (claude -p, claude-opus-5-5, no tools, bundle carried posting + profile + full resume text + packet + ATS, no score or rationale). Unsupported-claim findings: none on a Kenneth fact. Changed: opener now carries 84.6% vs 68.7% before the loss; "falsified 1 missing mechanism" rewritten; "why QA" answer now names the trading goal; graduation answer now gives Citi a reason; ML answer adds the agent-systems line with an honest scope; "Mathematics" fallback labeled a menu category; Merck bullet demoted; read-order heading corrected. Open: 84.6% vs 233 arithmetic and the S&T PDF's read order are Kenneth's calls (What's missing 3 and 4). One round only.
 - 2026-11-21 - hunter verify: NEW FILE. Workday CXS job detail read first-party via WebFetch (HTTP 200): req

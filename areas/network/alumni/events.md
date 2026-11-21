@@ -3200,3 +3200,27 @@ DX2 McCarthy in-thread follow-up, send Mon 2027-01-04 (moved off New Year's Eve)
 ```
 
 Weekdays checked with Python datetime: Thu 12-17, Fri 12-18, Wed 12-30, Mon 2027-01-04, Fri 2027-01-08, Fri 2027-01-29, Tue 2027-02-09, Fri 2027-02-12, Tue 2027-03-02.
+
+
+## 2026-11-21: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb (0 `sent` statuses).** No dated event is short on asks. This pass opens one evening for the one new name it found. It sits two weeks after Mar 2, so the Kenneth-hosted Tuesdays never run more than three in a row.
+
+```
+### Operator-to-investor Zoom (Kenneth-hosted, 2 analysts) — 2027-03-16 (Tue), 6pm ET   [NEW 2026-11-21]
+format: speaker, 30-min Zoom · not a fund-calendar evening, no room, no fund sign-off
+duration: 30 min
+audience: two Hall Street Fund analysts
+need: 1 guest
+confirmed: none
+gate: Kenneth confirms two analysts for Mar 16 by Fri 2027-01-08 and checks it against SHU spring break; unconfirmed → hold DZ, re-date once
+6:00pm ET: Stephen Ward, cyber venture investor (Brightmind / Insight conflict), Seton Hall B.A. '98 per Crunchbase snippet (UNVERIFIED)    DZ, email via Advancement, send Tue 2027-01-12
+at risk: (1) the send verb; (2) Ward is an unverified row, so Advancement or one page-read confirms identity before send; (3) spring-break overlap
+
+### Desk-to-wealth Zoom (3-02)   [UPDATED 2026-11-21: nudge written]
+DY2 Cullen nudge, LinkedIn message 233/300, send Fri 2027-01-08 only if DY went out 12-18 + he accepted + no reply
+
+### Every other evening   [UNCHANGED]
+```
+
+Weekdays checked with Python datetime: Fri 2027-01-08, Tue 2027-01-12, Tue 2027-01-26, Fri 2027-02-12, Fri 2027-02-19, Tue 2027-03-02, Tue 2027-03-16.

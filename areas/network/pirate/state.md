@@ -214,3 +214,6 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-11-19 15:40 | sourced 0 / drafted 3 (DY Cullen LinkedIn 268/300 Fri 12-18, new Desk-to-wealth Zoom Tue 2027-03-02, gated on 2 analysts by Thu 12-17; DW2 Daly nudge Wed 12-30; DX2 McCarthy follow-up Mon 2027-01-04; both follow-ups void if parent unsent); door = Merrill c_education out of region (PA/FL/MA/DC/MD), 49 seeds / 2,119 pages / 8 err / 2 SHU hits / 0 class years, 2 to unverified; Merrill door CLOSED; UNDER-DELIVERED on sourcing, not padded | slug: pirate-alumni
 <!-- draft-count: 3 -->
+
+- 2026-11-21 01:22 | sourced 0 / drafted 2 (DZ Ward email via Advancement Tue 2027-01-12, new Operator-to-investor Zoom Tue 2027-03-16, gated on 2 analysts by Fri 01-08; DY2 Cullen nudge LinkedIn 233/300 Fri 2027-01-08, void if DY unsent); door = year-phrased searches + RJ/Stifel site search + hire releases + award lists (NJBIZ 403 x4, InvestmentNews 0, ROI-NJ 0) + Many Are One, ~13 searches + 13 fetches, 2 to unverified (Ward, Puccia); UNDER-DELIVERED on sourcing, not padded | slug: pirate-alumni
+<!-- draft-count: 2 -->

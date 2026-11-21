@@ -445,6 +445,27 @@ table.score td.box span { border-color: var(--ink); font-family: var(--mono); co
 .backpage .btn { background: var(--signal); color: var(--ink); font-family: var(--mono); font-weight: 500; border-radius: 2px; }
 .backpage .small { color: #8a8778; font-family: var(--mono); }
 .backpage .logo { height: 44px; width: auto; display: block; margin-bottom: 40px; }
+/* ---- Quiet pass (2026-11-21, Kenneth: "formatting/branding looks too ai"). Off: the green square on every heading,
+   uppercase tracked mono labels, tinted boxes, dark table headers. On: hairline rules, italic serif labels, plain tables. */
+h2 { border-bottom: 1px solid var(--rule); font-size: 17pt; }
+h2::before { display: none; }
+th { background: transparent; color: var(--ink); font-family: var(--sans); font-weight: 600; font-size: 9pt;
+     text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--ink); }
+tbody tr:nth-child(even) td { background: transparent; }
+.callout, .c-win, .c-num, .c-ai, .c-eg, .c-rule { background: transparent; border: 0; border-left: 2px solid var(--rule);
+          border-radius: 0; padding: 2px 0 2px 14px; margin: 12px 0 14px; }
+.c-warn { background: transparent; border-left: 2px solid #a3361c; }
+.callout .lab, .c-win .lab, .c-num .lab, .c-ai .lab, .c-eg .lab, .c-rule .lab, .c-warn .lab {
+          font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0;
+          font-size: 10.5pt; color: var(--muted); margin-bottom: 2px; }
+.c-warn .lab { color: #a3361c; }
+.stat { background: transparent; color: var(--ink); border-top: 1px solid var(--ink); padding: 8px 0 0; }
+.stat .n { color: var(--ledger); } .stat .t { color: var(--ink); } .stat .s { color: var(--muted); font-family: var(--sans); }
+.toc li::before { font-family: var(--serif); color: var(--muted); font-weight: 400; }
+.coverpage .top, .coverpage .who, .coverpage .mark { font-family: var(--sans); text-transform: none; letter-spacing: 0; }
+.coverpage .big::after { width: 48px; height: 2px; }
+.coverpage .conf { border: 0; padding: 0; font-family: var(--sans); text-transform: none; letter-spacing: 0; }
+.backpage .btn { font-family: var(--sans); background: transparent; color: var(--paper); border: 1px solid var(--paper); }
 """
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400;500;600"

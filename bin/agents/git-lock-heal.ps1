@@ -31,6 +31,13 @@ param(
   [switch]$DryRun
 )
 $ErrorActionPreference = 'Continue'
+# RG8-P1-1 (ultron 2026-11-21): a planted core.fsmonitor or core.hooksPath (repo or global config)
+# runs on the next `git status`/`git commit` as Kenneth. Config passed by environment outranks
+# every config file, so pin both off for every git this script runs (measured: a planted
+# fsmonitor fired without this block and did not fire with it).
+$env:GIT_CONFIG_COUNT = '2'
+$env:GIT_CONFIG_KEY_0 = 'core.fsmonitor'; $env:GIT_CONFIG_VALUE_0 = 'false'
+$env:GIT_CONFIG_KEY_1 = 'core.hooksPath'; $env:GIT_CONFIG_VALUE_1 = 'NUL'
 try {
   if (-not $RepoRoot) {
     $sd = $PSScriptRoot; if (-not $sd) { $sd = Split-Path -Parent $MyInvocation.MyCommand.Path }

@@ -18,6 +18,9 @@ next_touch: 2026-12-02
 priority: medium
 pirate_overlap: false
 channel: linkedin
+channel_verified: none
+channel_source: "No profile URL retrieved (no scraping). Kenneth finds the profile by name + firm before sending."
+currency_check: "FINRA BrokerCheck, 'Louise Clare Cohn', CRD 7083970, Active, current employer MAREX CAPITAL MARKETS INC., Chicago (retrieved 2026-11-19)."
 source_urls:
   - https://www.marketsmedia.com/2026-u-s-women-in-finance-awards-the-finalists/
   - https://brokercheck.finra.org/individual/summary/7083970

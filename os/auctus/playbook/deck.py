@@ -1,0 +1,266 @@
+"""Render a playbook deck (decks/<slug>.md, DECK-SPEC.md) to a 16:9 PDF in Downloads/Auctus Playbooks/Decks/.
+
+  py -3 -I os/auctus/playbook/deck.py real-estate          one deck
+  py -3 -I os/auctus/playbook/deck.py --all                every deck in decks/
+  add --final to drop the draft mark (only after Kenneth approves that deck)
+
+Kenneth 2026-11-21: "formatting/branding looks too ai and you can put it into slides". So the look is editorial, not
+template: one idea per slide, left-aligned type on warm paper, ink-black cover and chapter openers, the site's own
+typefaces, green used once at most per slide, no boxes, labels, badges, icons or card rows.
+Class C: no model, nothing sent.
+"""
+from __future__ import annotations
+
+import argparse
+import html as H
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import render as R  # noqa: E402  (inline(), md_html(), logo_uri(), FONTS, edge(), read_edition())
+
+DECKS = HERE / "decks"
+OUTDIR = R.OUTDIR / "Decks"
+
+CSS = """
+@page { size: 13.333in 7.5in; margin: 0; }
+:root { --ink:#0d0d0b; --paper:#f3efe5; --line:#d9d2c1; --muted:#6b665a; --soft:#8a8778; --green:#16b36a; --ledger:#0d6f3f;
+        --serif:'Fraunces', Georgia, serif; --sans:'Instrument Sans', 'Segoe UI', sans-serif; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); }
+.s { width: 13.333in; height: 7.5in; box-sizing: border-box; padding: 0.95in 1.1in 0.9in; position: relative;
+     background: var(--paper); break-after: page; overflow: hidden; }
+.s.dark { background: var(--ink); color: #ece7da; }
+.foot { position: absolute; left: 1.1in; right: 1.1in; bottom: 0.42in; display: flex; justify-content: space-between;
+        font-size: 9pt; color: var(--soft); letter-spacing: .02em; }
+.dark .foot { color: #6f6c62; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 32pt; line-height: 1.12; margin: 0 0 0.45in; max-width: 10.4in;
+     letter-spacing: -.01em; }
+p, li, td, th { font-size: 17pt; line-height: 1.4; }
+a { color: inherit; }
+/* cover + back */
+.cover .logo { height: 52px; }
+.cover .t { font-family: var(--serif); font-weight: 400; font-size: 58pt; line-height: 1.02; letter-spacing: -.02em;
+            margin-top: 1.35in; max-width: 10.5in; }
+.cover .sub { font-size: 18pt; color: #b4b09f; margin-top: 0.3in; max-width: 9in; line-height: 1.35; }
+.cover .aud { font-size: 11pt; color: #8a8778; margin-top: 0.5in; }
+.cover .draft { position: absolute; top: 0.55in; right: 1.1in; font-size: 10pt; color: #c9a36a; }
+.back .t { font-family: var(--serif); font-weight: 400; font-size: 46pt; line-height: 1.08; max-width: 10in; margin-top: 0.9in; }
+.back p { color: #b4b09f; max-width: 9.2in; margin-top: 0.3in; }
+.back .link { margin-top: 0.45in; font-size: 15pt; color: var(--green); }
+.back .logo { height: 40px; }
+/* section */
+.section .k { font-size: 13pt; color: #8a8778; margin-top: 1.7in; }
+.section .t { font-family: var(--serif); font-weight: 400; font-size: 50pt; line-height: 1.05; margin-top: 0.18in; max-width: 10.6in; }
+.section .t::after { content: ""; display: block; width: 0.7in; height: 3px; background: var(--green); margin-top: 0.38in; }
+.section p { color: #b4b09f; max-width: 9in; margin-top: 0.3in; }
+/* statement */
+.statement .big { font-family: var(--serif); font-weight: 400; font-size: 42pt; line-height: 1.14; max-width: 10.6in;
+                  margin-top: 1.25in; letter-spacing: -.012em; }
+.statement p { color: var(--muted); max-width: 9.4in; margin-top: 0.4in; font-size: 18pt; }
+/* number */
+.number .n { font-family: var(--serif); font-weight: 400; font-size: 132pt; line-height: 1; color: var(--ledger); margin-top: 0.75in; letter-spacing: -.03em; }
+.number .m { font-size: 24pt; line-height: 1.3; max-width: 9.6in; margin-top: 0.35in; }
+.number .src { font-size: 10.5pt; color: var(--soft); margin-top: 0.35in; }
+/* quote */
+.quote .q { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30pt; line-height: 1.25; margin: 0 0 0.3in;
+            max-width: 10.4in; }
+.quote .qs { margin-top: 0.8in; }
+.quote .fn { font-size: 10.5pt; color: var(--soft); position: absolute; bottom: 0.9in; }
+/* points + steps */
+.points ul, .steps ol { list-style: none; padding: 0; margin: 0; max-width: 10.4in; }
+.points li, .steps li { padding: 0.17in 0; border-top: 1px solid var(--line); }
+.points li:last-child, .steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps ol { counter-reset: n; }
+.steps li { counter-increment: n; display: flex; gap: 0.35in; }
+.steps li::before { content: counter(n); font-family: var(--serif); color: var(--soft); min-width: 0.3in; }
+/* split */
+.split .cols { display: flex; gap: 0.7in; max-width: 11in; }
+.split .col { flex: 1; border-top: 1px solid var(--ink); padding-top: 0.2in; }
+.split .lab { font-size: 12pt; color: var(--muted); margin-bottom: 0.18in; }
+.split .col p { margin: 0 0 0.12in; }
+/* note */
+.note .body p { font-size: 20pt; line-height: 1.45; max-width: 10in; margin: 0 0 0.2in; }
+/* table */
+.table table { border-collapse: collapse; width: 100%; max-width: 11.2in; }
+.table th { text-align: left; font-weight: 500; font-size: 11.5pt; color: var(--muted); padding: 0 0.12in 0.1in 0; border-bottom: 1px solid var(--ink); }
+.table td { font-size: 14.5pt; padding: 0.12in 0.12in 0.12in 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.3; }
+.table td.box { white-space: nowrap; }
+.table td.box span { display: inline-block; width: 0.24in; height: 0.24in; border: 1px solid var(--muted); margin-right: 0.08in;
+                     font-size: 9pt; text-align: center; line-height: 0.24in; color: var(--soft); }
+.table .blank { display: inline-block; min-width: 1.4in; border-bottom: 1px solid var(--ink); height: 1em; }
+.table .after { font-size: 12pt; color: var(--muted); margin-top: 0.2in; }
+/* sources */
+.sources h2 { font-size: 24pt; margin-bottom: 0.25in; }
+.sources .list { columns: 2; column-gap: 0.6in; }
+.sources .list p { font-size: 9.5pt; line-height: 1.35; margin: 0 0 0.08in; break-inside: avoid; color: #3b3a35; word-break: break-word; }
+"""
+
+
+def parse(md: str) -> tuple[dict, list[tuple[str, list[str]]]]:
+    meta = {}
+    m = re.match(r"\A---\n(.*?)\n---\n", md, re.S)
+    if m:
+        for ln in m.group(1).splitlines():
+            if ":" in ln:
+                k, v = ln.split(":", 1)
+                meta[k.strip()] = v.strip().strip('"')
+        md = md[m.end():]
+    slides = []
+    for chunk in re.split(r"(?m)^---\s*$", md):
+        lines = [ln.rstrip() for ln in chunk.strip("\n").splitlines()]
+        while lines and not lines[0].strip():
+            lines.pop(0)
+        if not lines:
+            continue
+        lay = lines[0].strip()
+        if not lay.startswith("@"):
+            lay, body = "@points", lines
+        else:
+            body = lines[1:]
+        slides.append((lay[1:].lower(), body))
+    return meta, slides
+
+
+def title_of(body: list[str]) -> tuple[str, list[str]]:
+    for i, ln in enumerate(body):
+        if ln.startswith("# "):
+            return ln[2:].strip(), body[:i] + body[i + 1:]
+    return "", body
+
+
+def texts(body: list[str]) -> list[str]:
+    return [ln.strip() for ln in body if ln.strip()]
+
+
+def slide(kind: str, body: list[str]) -> tuple[str, bool]:
+    """(inner html, dark?)"""
+    I = R.inline
+    if kind == "section":
+        t = texts(body) + ["", "", ""]
+        return (f'<div class="k">{I(t[0])}</div><div class="t">{I(t[1])}</div>' + (f"<p>{I(t[2])}</p>" if t[2] else "")), True
+    if kind == "statement":
+        t = texts(body) + [""]
+        return f'<div class="big">{I(t[0])}</div>' + (f"<p>{I(t[1])}</p>" if t[1] else ""), False
+    if kind == "number":
+        t = texts(body) + ["", ""]
+        src = re.sub(r"(?i)^source:\s*", "", t[2])
+        return (f'<div class="n">{I(t[0])}</div><div class="m">{I(t[1])}</div>'
+                + (f'<div class="src">Source: {I(src)}</div>' if src else "")), False
+    if kind == "quote":
+        t = texts(body)
+        fn = t[-1] if t and not t[-1].startswith(('"', "“")) else ""
+        qs = [x for x in t if x != fn]
+        return ('<div class="qs">' + "".join(f'<div class="q">{I(q)}</div>' for q in qs) + "</div>"
+                + (f'<div class="fn">{I(fn)}</div>' if fn else "")), False
+    title, rest = title_of(body)
+    head = f"<h2>{I(title)}</h2>" if title else ""
+    if kind == "split":
+        cols, cur = [], None
+        for ln in texts(rest):
+            m = re.match(r"(?i)^(left|right):\s*(.*)$", ln)
+            if m:
+                cur = {"lab": m.group(2), "lines": []}
+                cols.append(cur)
+            elif cur is not None:
+                cur["lines"].append(re.sub(r"^[-*]\s+", "", ln))
+        inner = "".join(f'<div class="col"><div class="lab">{I(c["lab"])}</div>'
+                        + "".join(f"<p>{I(x)}</p>" for x in c["lines"]) + "</div>" for c in cols)
+        return head + f'<div class="cols">{inner}</div>', False
+    if kind == "note":
+        return head + '<div class="body">' + "".join(f"<p>{I(x)}</p>" for x in texts(rest)) + "</div>", False
+    if kind == "table":
+        tbl = [ln for ln in rest if ln.strip().startswith("|")]
+        after = [ln.strip() for ln in rest if ln.strip() and not ln.strip().startswith("|")]
+        return head + R.md_html("\n".join(tbl)) + "".join(f'<div class="after">{I(a)}</div>' for a in after), False
+    # points / steps: plain list lines, numbering stripped (CSS numbers steps)
+    items = [re.sub(r"^(?:[-*]|\d+[.)])\s+", "", ln) for ln in texts(rest)]
+    tag = "ol" if kind == "steps" else "ul"
+    return head + f"<{tag}>" + "".join(f"<li>{I(x)}</li>" for x in items) + f"</{tag}>", False
+
+
+def sources_slides(slug: str) -> list[str]:
+    try:
+        src = R.read_edition(slug)["body"] if (R.EDITIONS / f"{slug}.md").exists() else R.CORE.read_text(encoding="utf-8")
+    except Exception:
+        return []
+    m = re.search(r"(?mis)^##\s+[^\n]*sources[^\n]*\n(.*?)(?=^##\s|\Z)", src)
+    if not m:
+        return []
+    items = [re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", ln).strip() for ln in m.group(1).splitlines() if ln.strip()]
+    items = [i for i in items if len(i) > 8]
+    pages, per = [], 22
+    for k in range(0, len(items), per):
+        part = items[k:k + per]
+        pages.append('<h2>Sources</h2><div class="list">' + "".join(f"<p>{R.inline(i)}</p>" for i in part) + "</div>")
+    return pages
+
+
+def build(path: Path, final: bool) -> Path:
+    meta, slides = parse(path.read_text(encoding="utf-8"))
+    slug = meta.get("slug") or path.stem
+    logo = R.logo_uri()
+    total = len(slides) + 2 + len(sources_slides(slug))
+    out, n = [], 0
+
+    def wrap(inner: str, cls: str, dark: bool) -> str:
+        nonlocal n
+        n += 1
+        foot = f'<div class="foot"><span>Auctus Systems &amp; Ops</span><span>{n} / {total}</span></div>'
+        return f'<section class="s {cls}{" dark" if dark else ""}">{inner}{foot}</section>'
+
+    cover = ((f'<img class="logo" src="{logo}" alt="Auctus Systems &amp; Ops">' if logo else "")
+             + ("" if final else '<div class="draft">Draft</div>')
+             + f'<div class="t">{R.inline(meta.get("title", slug))}</div>'
+             + (f'<div class="sub">{R.inline(meta.get("subtitle", ""))}</div>' if meta.get("subtitle") else "")
+             + (f'<div class="aud">For {R.inline(meta.get("audience", ""))}</div>' if meta.get("audience") else ""))
+    out.append(wrap(cover, "cover", True))
+    for kind, body in slides:
+        inner, dark = slide(kind, body)
+        out.append(wrap(inner, kind, dark))
+    url = R.BOOKING.format(slug=slug + "-deck")
+    back = ((f'<img class="logo" src="{logo}" alt="Auctus Systems &amp; Ops">' if logo else "")
+            + '<div class="t">Bring the scorecard. We\'ll tell you which leak to fix first.</div>'
+            + "<p>Book the free 20-minute call. Before it, we read your public reviews and sort them into the four "
+              "leaks. You leave with your biggest leak, what it costs on your numbers, and a straight answer on whether "
+              "to fix it yourself.</p>"
+            + f'<div class="link"><a href="{url}">Book the free 20-minute call</a> &nbsp;·&nbsp; auctussystemsops.com</div>')
+    out.append(wrap(back, "back", True))
+    for pg in sources_slides(slug):
+        out.append(wrap(pg, "sources", False))
+    html = (f"<!doctype html><html><head><meta charset='utf-8'><title>{H.escape(meta.get('title', slug))}</title>"
+            f"<link rel='stylesheet' href='{R.FONTS}'><style>{CSS}</style></head><body>{''.join(out)}</body></html>")
+    OUTDIR.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix="deck-"))
+    page = tmp / "deck.html"
+    page.write_text(html, encoding="utf-8")
+    name = re.sub(r'[<>:"/\\|?*]+', "-", meta.get("title", slug)) + ("" if final else " (draft)")
+    pdf = OUTDIR / f"{name}.pdf"
+    subprocess.run([R.edge(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=10000",
+                    f"--user-data-dir={tmp / 'edge'}", f"--print-to-pdf={pdf}", page.as_uri()],
+                   capture_output=True, timeout=300)
+    if not pdf.exists() or pdf.stat().st_size < 5000:
+        raise SystemExit(f"deck PDF not written: {pdf}")
+    (tmp / "deck.html").replace(tmp / "deck.html")
+    return pdf
+
+
+def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("slug", nargs="?")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--final", action="store_true")
+    a = ap.parse_args()
+    paths = sorted(DECKS.glob("*.md")) if a.all else [DECKS / f"{a.slug}.md"]
+    for p in paths:
+        print("deck:", build(p, a.final))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

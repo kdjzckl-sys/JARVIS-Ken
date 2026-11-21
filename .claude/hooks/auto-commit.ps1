@@ -65,6 +65,17 @@ try {
             [System.IO.File]::AppendAllText($inbox, $lead + $line + "`r`n", (New-Object System.Text.UTF8Encoding($false)))
         } catch { }
     }
+    # RG8-P1-1 (f), os/forge/audits/2026-11-21-st-autosend-regate8.md: this hook is the one
+    # unguarded git consumer running as Kenneth, so a seat that plants `core.fsmonitor` or
+    # `core.hooksPath` in repo config would get code run here. GIT_CONFIG_COUNT entries act like
+    # `git -c` (command scope beats system/global/local) on every git call below and its children.
+    # Aliases are not pinned: git never lets an alias shadow a builtin (status/add/commit/diff).
+    $env:GIT_CONFIG_COUNT   = '2'
+    $env:GIT_CONFIG_KEY_0   = 'core.fsmonitor'
+    $env:GIT_CONFIG_VALUE_0 = 'false'
+    $env:GIT_CONFIG_KEY_1   = 'core.hooksPath'
+    $env:GIT_CONFIG_VALUE_1 = 'NUL'
+
     # Heal a provably stale .git/index.lock first (0 bytes, >10 min old, no git.exe running).
     # Four outages of 11h-4d came from a leftover lock (memory project_autocommit_stop_hook).
     $healer = Join-Path $repo 'bin\agents\git-lock-heal.ps1'

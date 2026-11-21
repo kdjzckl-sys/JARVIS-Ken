@@ -18,6 +18,9 @@ next_touch: 2026-12-04
 priority: medium
 pirate_overlap: false
 channel: linkedin
+channel_verified: none
+channel_source: "No profile URL retrieved (no scraping). 'Jing Ma' is a common name — Kenneth must confirm the profile is the WorldQuant Director in Quantitative Execution Services before sending."
+currency_check: "BrokerCheck: no usable record (WorldQuant is a hedge fund, not a broker-dealer; the one 'JING MA' hit, CRD 5805053, is inactive and unrelated). Firm currency rests on the Markets Media winners page (published 2026-11-16, retrieved 2026-11-19)."
 source_urls:
   - https://www.marketsmedia.com/2026-us-women-in-finance-awards-the-winners/
   - https://www.marketsmedia.com/2026-u-s-women-in-finance-awards-the-finalists/

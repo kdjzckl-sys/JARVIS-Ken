@@ -19,6 +19,9 @@ priority: low
 pirate_overlap: false
 blocked_by: matthew-casamassima.md
 channel: linkedin
+channel_verified: none
+channel_source: "No profile URL retrieved (no scraping). Currently blocked behind matthew-casamassima.md — if Kenneth swaps the door to her, he finds the profile by name + firm before sending."
+currency_check: "FINRA BrokerCheck, 'AMANDA MCADAMS', CRD 5818330, Active, ROTH CAPITAL PARTNERS, LLC (retrieved 2026-11-19)."
 source_urls:
   - https://www.marketsmedia.com/2026-u-s-women-in-finance-awards-the-finalists/
   - https://brokercheck.finra.org/individual/summary/5818330

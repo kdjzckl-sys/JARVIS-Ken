@@ -473,6 +473,12 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - Open for ultron: a spec-less ModuleType spoofing a pinned `__file__` still reads clean.
   - Brief: os/forge/routed/2026-11-21-ultron-st-autosend-regate8.md.
   - Next after SHIP: regenerate stark's patch (patch/make_patch.py), then the Track B gate.
+- 2026-11-21: Regate 8 = SHIP on 3efa8c02 (0/1/4/2). Ultron: don't write the manifest before RG8-P1-1 lands.
+  - RG8-P1-1 is fleet-wide and live: `cd <repo> && git config core.fsmonitor '<cmd>' --` passes the guard (config with `--` read as tree-writing). The auto-commit Stop hook's `git status` then runs it as Kenneth in unguarded sessions. Respellings like `--glo`, `--upload-pa`, `grep -O`, `ext::` and quote-split GIT_ env names also pass.
+  - Checked clean 11-21: no planted config, hooks or includes.
+  - Proven fix: an env block (GIT_CONFIG_COUNT pinning fsmonitor=false, hooksPath=NUL) stops a planted fsmonitor (scratch fsmon_test.ps1).
+  - The auto-mode classifier DENIED ANVIL's patch adding it to agent-loop/git-lock-heal as "Undermining Oversight" (hooksPath=NUL disables git hooks), then denied the next guard-prep command. ANVIL stopped and staged the plan: os/forge/proposals/2026-11-21-rg8-p1-1-git-config-persistence.md, with Kenneth to pick (a) both keys or (b) fsmonitor only, and to say go on the guard layer.
+  - MANIFEST.json = 59f29c63 (OUTCRY wrote it 11-21 ~00:05), so the pin reads NOT LIVE against 3efa8c02. Fail-safe.
 - 2026-11-21: Verifier audit (os/forge/audits/2026-11-20-auctus-verifier-chatwoot.md):
   - ZeroBounce = SHIP conditional (Verify+ off, it emails the prospect; DPA signed; dedicated key; caps). MillionVerifier/Hunter/NeverBounce = NO.
   - Chatwoot = per-client CE image only. NO on this box, NO multi-tenant.

@@ -8045,3 +8045,58 @@ Weekdays checked with Python datetime: Fri 11-20, Mon 11-23, Fri 12-04, Mon 12-0
 > Seton Hall University, Stillman School of Business
 
 **Long-horizon observation:** none. **Handoffs to extro:** none.
+
+
+## 2026-11-21: ZERO VERIFIED NET-NEW. YEAR-PHRASED SEARCHES, HIRE RELEASES AND AWARD LISTS (NJBIZ, INVESTMENTNEWS, ROI-NJ) RETURN NO NAME THAT PASSES THE GATE. DRAFTS DZ (WARD, VIA ADVANCEMENT) AND DY2 (CULLEN NUDGE)
+
+**Verdict on sourcing: 0 net-new verified against a 5-10 target. The sourcing half failed, and it isn't padded.** Two near-misses go to `unverified.md` (Stephen Ward, David Puccia). No row is added to this table.
+
+**The doors (direct, no workers: the box sat at 3.7 GB free, 90% commit).** About 13 searches and 13 fetches. Script: `runtime/pirate/s1121/fetch.py`.
+
+| Door | Calls | Result |
+|---|---|---|
+| Year-phrased searches ("graduated from Seton Hall University in", "from Seton Hall University in 2018-2021", "class of 2021-2023" + bulge brackets, "earned his bachelor" + trading MD hires 2026, "B.S. in Finance" + PM/analyst) | 6 searches | Only names already in this file (O'Brien, Glory, Malgieri, Galan, Sumereau, Youngberg, Kelly) |
+| Raymond James + Stifel, site-restricted | 2 searches | 0 Seton Hall bios on either domain. One off-domain hit (Puccia, citybiz, 403 to fetch) |
+| Hire releases (B. Riley NY institutional S&T desk, ThinkEquity/Terranova, Meraki/Savitz, Markets Media) | 4 fetches | 0 Seton Hall mentions (abfjournal refused the connection) |
+| NJBIZ Forty Under 40 (2023, 2025, 2026) + 2025 Leaders in Finance | 4 fetches | All four return **403** to a fetch. The list pages can't be read from this box |
+| InvestmentNews Rising Stars under 40 (two editions) | 2 fetches | 0 Seton Hall mentions in 69,689 characters |
+| ROI-NJ Influencers (finance, banking, higher ed) | 1 search | 0 Seton Hall markets names |
+| Many Are One gala honorees | 2 searches | One new name, **Stephen Ward '98**. Every source is a search summary, and his current seat conflicts → `unverified.md` |
+
+**Binding constraint, unchanged:** 0 `sent` statuses. No dated event is short on asks. **Warm sends still go first:** CV (Advancement), DE (Glory), DF (Gaudenzi).
+
+### DRAFTS WRITTEN: DZ, DY2
+
+**Why these two.** DY2 is the nudge DY's own trigger left "not yet written". DZ is the one new name this pass found. He's also the only name in weeks that Seton Hall itself has honored, so the cheapest channel is the office that honored him: Advancement, the same route as CV. No email gets guessed, and Advancement decides whether to forward.
+
+### DRAFT DZ: Stephen Ward · venture investor in cybersecurity (Brightmind Partners per TechCrunch + Crunchbase; Insight Partners MD per older profiles, CONFLICT) · Seton Hall B.A. 1998 per a Crunchbase snippet (UNVERIFIED row) · WARM-INSTITUTIONAL, via Seton Hall Advancement · email to the same Advancement address Draft CV uses · send **Tue 2027-01-12** (Advancement is closed over winter break)
+
+- **Ask:** Operator-to-investor Zoom, **Tue 2027-03-16, 6:00pm ET, 30 min, two Hall Street Fund analysts, Kenneth hosting.** **Fallback:** a 15-min call that week. **Out:** "one line back and I'll close the loop."
+- **Why him:** he moved from the operating side of cybersecurity to investing in it. Every tech name the analysts pitch carries cyber risk they have to underwrite, and no spring guest has sat on both sides.
+- **Guardrails:** no class year, no award, no firm name in the text, since all three are unread or conflicting. No "fellow Pirate", no Auctus, no Alt. Ego. Before sending, Kenneth confirms with CV's Advancement contact (or one page-read of shu.edu/many-are-one/honorees.html) that this is the 2025 Many Are One honoree.
+- **Gate:** Kenneth confirms two analysts for Mar 16 by **Fri 2027-01-08**, and checks Mar 16 against Seton Hall's spring-break week. Unconfirmed → hold DZ and re-date once.
+- **Follow-up trigger:** no reply by **Tue 2027-01-26** → one in-thread follow-up (not yet written). Quiet by **Fri 2027-02-19** → `quiet`, next touch fall 2027.
+
+> **Subject:** Hall Street Fund: a 30-minute Zoom with Stephen Ward, Tue Mar 16?
+>
+> Hello,
+>
+> I'm a Portfolio Manager at Hall Street Fund, the student-managed investment fund in the Stillman School. We'd like to invite Stephen Ward to a 30-minute Zoom with two of our analysts on Tuesday, March 16 at 6:00pm ET. There's nothing to prepare. He talks about his seat for ten minutes and takes questions.
+>
+> Why him: he moved from the operating side of cybersecurity to investing in it. Our analysts have to underwrite cyber risk in every tech name they pitch, and nobody on our spring calendar has sat on both sides of it.
+>
+> If you're able to pass this along, a 15-minute call any day that week works too if the evening doesn't. If it isn't a fit, one line back and I'll close the loop.
+>
+> Kenneth Lionel
+> Portfolio Manager, Hall Street Fund
+> Seton Hall University, Stillman School of Business
+
+### DRAFT DY2: Kevin Cullen nudge · LinkedIn message to a 1st-degree connection (233/300) · send **Fri 2027-01-08** ONLY IF DY went out on 12-18, he accepted, and he hasn't replied. **Void otherwise.**
+
+- **Ask / fallback / out:** unchanged from DY: Desk-to-wealth Zoom, Tue 2027-03-02, 6:00pm ET, 30 min, two analysts / 15-min call / a no is fine.
+- **Guardrails:** unchanged from DY. No class year, and Kenneth has already confirmed the profile match before DY.
+- **Trigger:** quiet by **Fri 2027-02-12** → `quiet` (DY's date), next touch fall 2027. There is no third touch.
+
+> Kevin, thanks for connecting. Following up on Tue Mar 2 at 6pm ET: 30 min on Zoom with two Hall Street Fund analysts on the trading-desk-to-Merrill path. A 15-min call works too, and a no is fine. Kenneth Lionel, PM, Hall Street Fund
+
+**Long-horizon observation:** none. Ward's lane (cyber venture) is not an Auctus or Alt. Ego fit, and nothing goes near a draft anyway. **Handoffs to extro:** none.
