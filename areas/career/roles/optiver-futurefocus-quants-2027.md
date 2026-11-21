@@ -30,7 +30,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-11-21)"
-reviewed: ""
+reviewed: "2026-11-21"
 sourced: 2026-11-05
 applied: ""
 revisit: ""
@@ -89,9 +89,9 @@ name. No keyword was added.
   price-time-priority book, with self-trade prevention, Hawkes-process arrivals, and a Nasdaq-style closing auction.
 - Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names. The tape falsified 5 parameters
   and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.
-- Built an ordered-logit model of the Fed's reaction function in dependency-free Python, scored walk-forward across 233 meetings:
-  84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip and
-  published the loss.
+- Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, scored walk-forward across
+  233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds
+  futures strip and published the loss.
 - 2x High School Chess Champion.
 
 **Cover letter:** not requested by the form. None written.
@@ -100,9 +100,9 @@ name. No keyword was added.
 
 > I'm recruiting now for a Summer 2027 trading internship, and a fast-tracked offer out of FutureFocus would be my first choice.
 > Whatever the seat, I'll keep building on the two projects I ran this fall. One is a limit order book simulator where a
-> market-making seat and an execution seat trade one book, calibrated to 1.2 million NASDAQ ITCH messages. The other is a Fed
-> reaction-function model that I scored against the fed funds futures strip, which beat it. I'm a sophomore in Mathematical
-> Finance at Seton Hall, and market making is where I want to end up.
+> market-making seat and an execution seat trade one book, calibrated against 1.2 million messages of real NASDAQ order-book
+> data. The other is a Fed reaction-function model that I benchmarked against the fed funds futures strip, and I published the
+> loss. I study Mathematical Finance at Seton Hall's Stillman School of Business, and market making is where I want to end up.
 
 **Dropdowns, from what the files support:**
 - University: Seton Hall University.
@@ -118,8 +118,8 @@ name. No keyword was added.
 - High-school graduation year, work authorization, sponsorship and pronouns. Hunter does not fill these in.
 - Which Chicago week(s) he can travel, checked against the Seton Hall spring 2027 calendar and any exam dates.
 - The 8-month Optiver-quants question, answered from memory.
-- A reviewer pass. No fresh-context reviewer ran this pass (no subagent tool in this run), so `reviewed:` is blank and the packet
-  is not queue-eligible until one runs.
+- The first two sentences of the short answer (recruiting for Summer 2027, FutureFocus as first choice) are plans, not resume
+  facts. Confirm they are true before pasting.
 
 ## Log
 - 2026-11-05 hunter re-fire: reported by the sourcing subagent (first-party pages read by the subagent; hunter did not re-read them). Amsterdam edition, for UK/Ireland/European universities only. The first-party page lists no US edition. Killed.
@@ -133,3 +133,8 @@ name. No keyword was added.
 - 2026-11-21 - CV S&T (prop/quant insight row in the CV table). ATS PASS, exit 0, against
   `areas/career/postings/optiver-futurefocus-quants-2027.txt` (posting body saved first-party). Packet drafted. Reviewer pass
   NOT run (no subagent tool this run), so not queue-eligible until it is.
+- 2026-11-21 - reviewer: claims audit against the S&T PDF text (pypdf), 16 claims checked. 4 restated in the PDF's words:
+  "1.2 million NASDAQ ITCH messages" -> "1.2 million messages of real NASDAQ order-book data"; "sophomore" cut (the S&T PDF
+  prints no class year; the form's graduation field carries May 2029); "scored against the strip, which beat it" ->
+  "benchmarked against the strip ... published the loss"; FOMC bullet restored to "Federal Reserve's" / "233 scheduled
+  meetings". ATS re-run: PASS exit 0, 5/5 hard, 5,201 chars, 26.7%, matching the packet. reviewed set.
