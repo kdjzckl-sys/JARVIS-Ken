@@ -82,7 +82,7 @@ Expect Paycor's standard fields:
 | Email / Phone | lionelke@shu.edu / 917-703-1115 |
 | LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
 | School / degree / major | Seton Hall University, Stillman School of Business · BS · Mathematical Finance |
-| GPA | 3.8 |
+| GPA | 3.9 |
 | Expected graduation | **May 2029** |
 | Authorized to work in the US? | **Yes** (`profile.yml`) |
 | Require sponsorship? | **No** (`profile.yml`) |

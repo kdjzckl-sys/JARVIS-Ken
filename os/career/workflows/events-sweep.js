@@ -124,8 +124,13 @@ Events: ${JSON.stringify(b.map(e => ({ i: e.i, title: e.title, url: e.url, date:
 Write nothing. Never register, RSVP or join a waitlist.`,
     { agentType: 'checker', model: 'opus', effort: 'high', label: `verify:${n + 1}/${batches.length}`, phase: 'Verify', schema: VER })))
 if (verified.some(v => !v)) log(`${verified.filter(v => !v).length} verify batch(es) failed; their events show as unverified`)
-const vrows = verified.filter(Boolean).flatMap(v => v.rows)
 const byI = new Map(short.map(e => [e.i, e]))
+// re-key each verified row to its shortlist entry: by index, else by URL, else by title (a verifier can renumber)
+const vrows = verified.filter(Boolean).flatMap(v => v.rows).map(r => {
+  if (byI.has(r.i)) return r
+  const e = short.find(s => s.url === r.url || norm(s.title) === norm(r.title))
+  return e ? { ...r, i: e.i } : r
+})
 const attendable = r => ['open', 'waitlist', 'approval_needed'].includes(r.status) && r.student_ok !== 'no' && /^(none|unknown)/i.test(String(r.conflict || 'none'))
 const go = vrows.filter(r => byI.has(r.i) && attendable(r)).sort((a, b) => byI.get(b.i).score - byI.get(a.i).score)
 const prepFor = go.slice(0, MAX_PREP)

@@ -93,7 +93,7 @@ name, the session dates and media vocabulary he doesn't have, so nothing gets ad
 
 > Dear FOX Internship Recruiting Team,
 >
-> I've spent this year on the part of selling that happens before the pitch: finding the right buyer and earning the meeting. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and I'm applying to the Summer 2027 Ad Sales program to learn the part I haven't done, which is pricing and selling inventory at the scale of FOX Sports, FOX News and Tubi.
+> I've spent this year on the part of selling that happens before the pitch: finding the right buyer and earning the meeting. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and I'm applying to the Summer 2027 Ad Sales program to learn the part I haven't done, which is pricing and selling inventory at the scale of FOX Sports, FOX News and Tubi.
 >
 > At Auctus Systems & Ops, the AI consultancy I founded, I own every stage of the sale, from positioning and pricing through discovery calls and proposals. As a business development intern at WOW Brand in New York, I rebuilt the team's prospecting into a systematic process and grew its verified pool of small-business owners from 61 to more than 1,100. As Co-Vice President of our student-managed fund, I organize its speaker events and office visits, so hosting senior professionals is already part of my week.
 >

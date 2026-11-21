@@ -70,7 +70,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 |---|---|
 | Name / email / phone | Kenneth Lionel · lionelke@shu.edu · 917-703-1115 |
 | High school and location | **You supply.** |
-| Cumulative GPA | 3.8 |
+| Cumulative GPA | 3.9 |
 | Authorized to work in US | Yes |
 | Sponsorship | No |
 | How did you hear about us | **You choose the true one** (Search Engine is likely) |
@@ -86,7 +86,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 
 > Dear Trillium Recruiting Team,
 >
-> Trillium builds its trading technology in-house and pairs every intern with a trader mentor for daily trade review. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8. I build my own tools too, and I want my decisions reviewed by someone who trades for a living.
+> Trillium builds its trading technology in-house and pairs every intern with a trader mentor for daily trade review. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. I build my own tools too, and I want my decisions reviewed by someone who trades for a living.
 >
 > My limit order book simulator taught me how little a model knows until real flow checks it. I calibrated it against 1.2 million NASDAQ messages, and the tape falsified five of my parameters. What I don't have yet is the other half: making the call quickly, then having someone with a P&L take it apart afterwards. That's what a keyboard platform and a mentor would give me, and it's why I'm applying to a prop desk rather than a research seat.
 >

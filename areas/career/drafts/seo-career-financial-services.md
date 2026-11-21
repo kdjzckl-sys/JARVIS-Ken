@@ -71,7 +71,7 @@ and a 20-30 minute welcome call later. The form's first page has no essay prompt
   SEO is a multi-year program.
 - Mobile: 917-703-1115
 - Current school: Seton Hall University (pick it from the dropdown; if it's missing, type it in "List your school")
-- If asked: class year Sophomore, expected graduation May 2029, major Mathematical Finance, GPA 3.8, work authorized in
+- If asked: class year Sophomore, expected graduation May 2029, major Mathematical Finance, GPA 3.9, work authorized in
   the U.S. (`profile.yml`: "US citizen or permanent resident - authorized without sponsorship". Confirm before you submit.)
 
 ### Welcome-call prep (two answers, ~45 seconds each)

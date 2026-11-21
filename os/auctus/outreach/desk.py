@@ -204,11 +204,46 @@ def lead_state(deal: dict) -> str:
 
 
 def dm_name(deal: dict) -> str:
-    return str(deal.get("subtitle") or "").split(" · ")[0].split(" � ")[0].strip()[:40]
+    """The person to ask for. Subtitles are "Name · Title"; some carry a double-encoded or broken middle dot."""
+    sub = str(deal.get("subtitle") or "")
+    return re.split(r"\s+(?:·|Â·|�)\s+", sub)[0].strip()[:40]
 
 
-def signal_of(deal: dict) -> tuple[str, str]:
-    """(tier, text). tier: strong | checked-no | dated | undated | none."""
+# Kenneth's strong-signal list (2026-11-12, os/auctus/2026-11-12-upmarket-10mm-segment.md): an ops/admin/
+# finance/CS/coordinator/estimator opening, an acquisition or merger, a new location or relocation, a C-suite
+# or managing-partner change, a new practice. A BMW signal that is dated, rated 4+, inside 18 months AND names
+# one of these is auto-checked strong; the desk prints the category so the call opens on the event.
+# "platform" is NOT an M&A word: "runs the Qualia Connect platform" is a tool, not a deal (seen 2026-11-20).
+STRONG_CATEGORIES = {
+    "m&a": r"\b(acquir|acquisition|merg|combined with|joined the firm|joins? forces|tuck-?in|add-?on)",
+    "leadership": r"\b(named|appoint|hired|promot|joins? as|new) .{0,40}\b(ceo|coo|cfo|cto|president|managing (partner|director)|chief|partner|principal|head of)",
+    "new-location": r"\b(open(ed|s|ing)? (a |its |their )?(new |second |\w+ )?(office|location|branch|studio|showroom|store)|new (office|location|branch|headquarters|hq)|relocat|expan(d|sion) (to|into))",
+    "ops-hiring": r"\b(hiring|job|open role|opening|careers?|posting|recruit).{0,60}\b(operations?|admin|office manager|coordinator|estimator|bookkeep|accounting|controller|customer service|closing|processor|dispatcher|scheduler)",
+    "new-practice": r"\b(launch(ed|es)?|new (practice|division|fund|service line|department)|closed .{0,20}fund)",
+}
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+SIG_DATE = re.compile(r"(20(?:25|26))-(\d\d)(?:-(\d\d))?|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (?:(\d{1,2}), )?(20(?:25|26))")
+STRONG_WINDOW_DAYS = 548       # ~18 months
+
+
+def latest_signal_date(text: str) -> dt.date | None:
+    best = None
+    for m in SIG_DATE.finditer(text):
+        try:
+            if m.group(1):
+                d = dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3) or 1))
+            else:
+                d = dt.date(int(m.group(6)), MONTHS[m.group(4)[:3].lower()], int(m.group(5) or 1))
+        except ValueError:
+            continue
+        best = d if not best or d > best else best
+    return best
+
+
+def signal_of(deal: dict, today: dt.date | None = None) -> tuple[str, str]:
+    """(tier, text). tier: strong | checked-no | dated | undated | none. An auto-checked signal's text starts
+    with its category, e.g. "[m&a] Acquired MAKRAF IME ..."."""
+    today = today or et_today()
     n = deal.get("notes") or ""
     m = re.search(r"SIGNAL CHECK[^:]{0,30}?\(?STRONG\)?:?\s*(.+?)(?=\s·\s|\s/\s|$)", n)
     if m:
@@ -220,8 +255,12 @@ def signal_of(deal: dict) -> tuple[str, str]:
     if "signal-first" in str(deal.get("source") or ""):
         return "strong", text
     score = re.search(r"\bsignal (\d)\b", n)
-    dated = bool(sig and re.search(r"20(25|26)-\d\d|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}, )?20(25|26)", sig.group(1)))
-    if dated and score and int(score.group(1)) >= 4:
+    when = latest_signal_date(sig.group(1)) if sig else None
+    if when and score and int(score.group(1)) >= 4:
+        if when <= today and (today - when).days <= STRONG_WINDOW_DAYS:
+            for cat, rx in STRONG_CATEGORIES.items():
+                if re.search(rx, sig.group(1), re.I):
+                    return "strong", f"[{cat}] {text}"
         return "dated", text
     return ("undated" if sig else "none"), text
 
@@ -358,7 +397,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
             continue
         spoken = any(src == "kenneth" and is_conversation(t) for _d, t, src in notes)
         stats["spoken"] += spoken
-        tier, sig_text = signal_of(dl)
+        tier, sig_text = signal_of(dl, today)
         if q.get("disqualified") and not spoken:
             continue
         state = lead_state(dl)
@@ -429,7 +468,8 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         elif tier == "checked-no":
             stats["checked_no"] += 1
 
-    enroll_pool.sort(key=lambda r: (0 if r["spoken"] else 1, OPEN_RANK.get(r["open"], 3),
+    enroll_pool.sort(key=lambda r: (0 if r["spoken"] else 1, 1 if r["signal"].startswith("[") else 0,
+                                    OPEN_RANK.get(r["open"], 3),
                                     0 if r["email"] else 1, -(r["qual"] or 0), r["company"]))
     new = enroll_pool[: caps["new_enrollments"]]
     first = {c: by_ch[c][0] for c in by_ch}
@@ -511,7 +551,7 @@ def render(p: dict) -> str:
     for i, r in enumerate(p["calls"], 1):
         step = r["step"] + (" (new)" if r.get("new") else "") + (f" +{r['overdue']}d late" if r.get("overdue") else "")
         L.append(f"| {i} | {cell(r['company'])} `{r['id']}` | {cell(r['dm'])} | {cell(r['phone'])} | {r['window_et']} | "
-                 f"{step} | {cell(r['signal'])[:120]} | {cell(r['last_note'] or r.get('what'))[:100]} |")
+                 f"{step} | {cell(r['signal'])[:120]} | {cell(r['last_note'] or '(none yet)')[:100]} |")
     if p["calls_over_cap"]:
         L.append(f"\n{p['calls_over_cap']} more calls are due but over today's cap of {caps['calls']}; they lead tomorrow.")
     L += ["", "## 3. Emails", "",
