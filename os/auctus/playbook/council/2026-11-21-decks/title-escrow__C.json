@@ -1,0 +1,39 @@
+{
+ "slug": "title-escrow",
+ "seat": "C",
+ "persona": "Agency-compliance rep at a title underwriter who audits issuing agents against ALTA Best Practices and has no patience for unsourced claims.",
+ "scores": {"relevance": 6, "accuracy": 5, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 6, "design_structure": 6, "pull_to_call": 3},
+ "overall": 5,
+ "book_call": "no",
+ "why": "The workflow detail is real (CCO, payoff letters, CTC, the original closing date as its own field, a variance check before the statement goes out), and the composites, the invented example and the self-selected sample are labeled honestly, which I respect. But it tells my agents to call back wire instructions only 'when a figure changes late', it says nothing about NPI or their information security program before automating inbox and file messaging, and it opens by claiming the search and the policy don't matter, so I would not send an agent to this call until I saw the vendor's security posture.",
+ "wrong_for_my_industry": [
+  "Leak 3 steps: 'Reverify payoff and proceeds instructions by phone before any wire when a figure changes late.' -> Callback verification belongs on every set of wire instructions received or changed, payoffs and seller proceeds alike, to a number sourced independently of the email, regardless of timing. A changed amount and changed account instructions are different events; this conflates them and narrows the control to a fraud hole.",
+  "Scorecard row 'Is every wire or payoff change confirmed by phone to a number you hold? | Callback' and the 40% slide placed after Leak 1 -> Wire-fraud control is an escrow and security control, not a referrer-callback leak. It is misfiled in the taxonomy.",
+  "Opening statement: 'not because of the search or the policy' -> Unsourced absolute. Curative misses, missed exceptions and late policies do cost referrers, and from the underwriter's side they cost claims. An agency that reads this as 'exam quality doesn't matter' is my problem.",
+  "'Your system sends milestones, but the attorney is not on the list' and 'attorney' throughout -> This is attorney-state framing (NJ/NY). The audience line includes escrow companies; in escrow states the referrer is the lender, the real estate agent or the escrow officer, and there is no attorney to copy.",
+  "Leak 3: 'Your title fees are over the estimate and I have to cure it' with 'holds your fee quote and the settlement statement' -> The tolerance test is LE to CD, it is the lender's, and whether title fees sit in the 10 percent bucket depends on whether the borrower shopped from the written list. Many 'over the estimate' title disputes come from the TRID owner's and lender's policy premium disclosure formula, not from a moved figure. The deck does not separate these.",
+  "Call slide: 'We read your public Google reviews and sort them into the four leaks.' -> A 5 to 60 person agency has thin Google reviews, written by consumers, not by the attorneys and lenders whose complaints the deck quotes. Wrong evidence source for a referrer leak.",
+  "First 30 days: 'fix the biggest leak, the one with the largest dollar figure' and 'If 60 percent of an office's complaints are one leak, start there.' -> Two conflicting selection rules on one slide, and the 60 percent threshold is unexplained."
+ ],
+ "missing": [
+  "Any mention of nonpublic personal information, a written information security program (ALTA Best Practices Pillar 3), the GLBA Safeguards Rule, or vendor due diligence before automating inbox triage and file updates sent to outside parties.",
+  "A statement on the call slide that no NPI or file data is requested or handled.",
+  "Use of the consumer complaint log agencies already keep under ALTA Pillar 7 as the measurement source for 'complaints'.",
+  "Post-closing targets: policy delivery timeliness and premium remittance to the underwriter (Pillar 5). Leak 4 stops at 'policy issued' with no target.",
+  "The TRID rule behind the six-to-seven-business-day trigger: CD receipt three business days before consummation, plus the mailbox presumption. It also only applies to TRID-covered loans, not cash or commercial files.",
+  "Who issues the CD on these files, the lender or the agent under delegation. The step assumes the agent can chase it.",
+  "Escrow account controls when a payoff figure changes: reconciliation and positive pay.",
+  "Definitions for the 0, 1 and 2 scores on the scorecard.",
+  "ResWare and RamQuest alongside SoftPro and Qualia."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Explain every moved line before the statement goes out (Leak 3 steps)", "fix": "Replace step 3 with: 'Call back every wire instruction you receive or that changes, payoffs and seller proceeds included, at a number you sourced yourself and not from the email, before any money moves, and log the callback on the file.' Delete 'when a figure changes late'. Move the 40% slide and the wire scorecard row out of Leak 1 and 'Callback' into a separate wire-control guardrail.", "why": "As written it teaches a conditional control, which is exactly how agents lose a seller's proceeds. I'd write it up in an audit."},
+  {"rank": 2, "where": "Check four things before you automate anything", "fix": "Add a fifth check: any automation that reads the order inbox or sends file updates sits inside your written information security program, with vendor due diligence on file and no NPI in plain email. On the call slide, add one line: 'We never ask for file data or NPI.'", "why": "This is the first question I ask any agent buying automation, and the deck never raises it."},
+  {"rank": 3, "where": "Opening statement", "fix": "Change it to 'When a referrer leaves for service reasons, it is usually because information did not move,' or cite the source. Drop 'not because of the search or the policy.'", "why": "An unsourced absolute on slide one makes me distrust everything after it, and it tells examiners that speed beats exam quality."},
+  {"rank": 4, "where": "What you get from the free 20-minute call", "fix": "Swap 'we read your public Google reviews' for referral volume by source from the order log plus the complaint log they already keep under ALTA Pillar 7. Use Google reviews only as a supplement.", "why": "Consumers don't see whether the attorney got a callback. The diagnostic should read the evidence that matches the leak."},
+  {"rank": 5, "where": "Leak 2 and Leak 3 splits and steps", "fix": "Name the rules. Leak 2: the six-to-seven-day trigger exists because the CD must be received three business days before consummation, and mailed CDs are presumed received three days later. Leak 3: separate a figure that moved (payoff, proration) from a disclosure mismatch (shopped versus unshopped tolerance bucket, TRID policy premium formula), and note that the lender cures.", "why": "Citing the rule is what separates someone who knows the business from someone who read about it."}
+ ],
+ "best_part": "The honest labeling: 'Composites written to show the pattern, not real reviews', 'Self-selected sample' on the ALTA/CertifID figure, and 'Invented example... not a real client'. That is the standard I hold agents to, and it is why I kept reading.",
+ "cut": "The four composite @quote slides. They are invented by the deck's own admission and add a slide per leak. Fold one line into each section slide instead.",
+ "stopped_reading_at": "finished"
+}

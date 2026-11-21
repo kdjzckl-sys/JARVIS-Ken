@@ -1,0 +1,37 @@
+{
+ "slug": "accounting-firms",
+ "seat": "B",
+ "persona": "COO and director of operations at a 55-person NJ CPA firm; runs the client portal, the tax-season workflow and billing.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 8, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that knows what an unsigned 8879 is. I could put the Leak 2 and Leak 3 steps into our practice system before the year-end write-off meeting. But the cost slide prices the smallest leak at $14k for a firm built like a ten-person shop, it says no realization benchmark exists when I quote Rosenberg every December, and it offers to read my Google reviews, which is not where my clients complain.",
+ "wrong_for_my_industry": [
+  "\"No published benchmark for realization\" (Leak 3) -> Wrong. The Rosenberg MAP Survey and the AICPA PCPS / TSCPA National MAP Survey publish realization every year, and partners quote them at the write-off meeting. The spread between partners is the more useful number, but saying no benchmark exists costs the deck its credibility in my own lane.",
+  "\"What Karbon, Canopy and TaxDome do\" -> Canopy and TaxDome are small-firm stacks. At 55 people we run CCH Axcess or UltraTax with Practice CS, SafeSend for 8879s and return delivery, Ignition or Anchor for proposals and engagement letters, and Suralink for audit PBC lists. Karbon fits; the other two tell me the deck was written for a smaller firm.",
+  "\"60 inquiries, 15 answered late, 30 percent convert at a $9,000 fee... $14,175\" -> This is sized for a sole practitioner or a ten-person shop. We get several hundred inquiries a year on roughly $8-10M of revenue, so $14k reads as a rounding error and tells me the leak isn't worth a meeting.",
+  "\"Before the call, we sort your public Google reviews into the four leaks\" -> CPA firms have thin review profiles, mostly five stars from friends of partners. Clients who leave over a silence don't post a review; they just don't return the organizer in January. Reviews are a weak signal for this industry.",
+  "\"Review unsigned 8879s weekly in season\" -> That's the January-March cadence. In the last two weeks before April 15 and October 15 it has to be daily, or the returns miss transmission.",
+  "\"An extension to file does not give you more time to pay\" -> This is the federal rule only. A New Jersey client also needs the NJ-630 point: the state extension is valid only if 80% of the liability is paid by the original due date. A NJ firm's extension note that leaves this out is incomplete."
+ ],
+ "missing": [
+  "Cost math for Leak 3. Realization is where the money is at my size: one point of realization on about $9M is about $90k a year, far more than an unanswered inquiry costs.",
+  "SQMS No. 1. The acceptance and continuance step in Leak 1 is a quality-management response, and our first annual QM evaluation is due by December 15. That's a hook sitting on my desk right now, and the deck never names it.",
+  "Collections. A fee that moved shows up as aged AR and slow pay, not only as a write-down. There's nothing on retainers, card on file, or holding the return until the invoice is paid.",
+  "The January price increase. The most common 'fee that moved without a call' is the annual increase letter, not scope creep on a rental property.",
+  "Busy-season capacity as the root cause. In March, who actually makes the 80-percent budget call and the third-reminder call when every manager is in review?",
+  "IRC 7216 named by name, and the IRS Pub 4557 / FTC Safeguards WISP requirement named on the 'Before you automate anything' slide. Those are the terms my IT provider and our risk partner use.",
+  "A source for the opening claim that clients leave over a silence rather than over the work, or any retention number at all.",
+  "Some idea of what the help actually looks like, since it comes from an AI firm. The deck stays so neutral that I can't tell what they would build for me."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What Leak 1 costs, on your numbers / Invented example", "fix": "Cost Leak 3 instead of Leak 1, or add it: annual fees x the realization gap between your best partner and your average. Run the example on a 50-person, $9M firm, where one point is about $90k.", "why": "A $14k upper bound tells a COO at my size to skip the call. A realization number in the high five figures gets the managing partner to put it on the agenda."},
+  {"rank": 2, "where": "A hallway yes never changes the engagement letter", "fix": "Replace 'No published benchmark for realization' with the Rosenberg or AICPA MAP realization figure and its source. Then say the partner-to-partner spread is the number to act on.", "why": "I know those surveys exist. One false line in my billing lane makes me doubt the IRS and 8879 slides that are actually right."},
+  {"rank": 3, "where": "The free 20-minute call", "fix": "Swap the Google-review sort for a read of data I already have: a SafeSend unsigned-8879 aging export, a write-down report by partner, or six months of the inquiry log. Also say what an 'office list' is.", "why": "I'd send a WIP or 8879 export for a straight answer. I won't book 20 minutes in late November so someone can read the 30 reviews we have."},
+  {"rank": 4, "where": "Your system sends the letter. It does not decide who you take.", "fix": "Name the mid-size stack next to Karbon: CCH Axcess or UltraTax/Practice CS, SafeSend, Ignition or Anchor, Suralink. Drop Canopy and TaxDome, or move them to a footnote.", "why": "The tool names are how I can tell in three seconds whether this was written for a firm my size."},
+  {"rank": 5, "where": "Fix Leak 2 in this order", "fix": "Make the 8879 review daily for the final two weeks before each deadline. Add one line to the extension note template on the NJ-630 80%-paid rule, or the client's state equivalent.", "why": "It turns a federal-generic slide into one my NJ preparers would print and pin up before February."}
+ ],
+ "best_part": "Fix Leak 2. The first reminder comes from software and the third from a person, and the unsigned 8879s get reviewed with a name against each one. That's exactly where our season breaks, and I could assign it Monday.",
+ "cut": "Two of the three composite quote slides. They're labelled as invented, so they prove nothing and add three slides. Keep one, or replace them with a single real number.",
+ "stopped_reading_at": "Finished, but attention dropped at the $14,175 invented example. The 30-day plan and the call slide after it got a skim."
+}

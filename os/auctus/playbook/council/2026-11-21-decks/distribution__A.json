@@ -1,0 +1,35 @@
+{
+ "slug": "distribution",
+ "seat": "A",
+ "persona": "Owner and GM of a $35M industrial supply distributor in NJ, running Epicor.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "It reads like someone who has stood at a distributor's order desk: special-order lines promised before the vendor acks, renewed contracts never loaded to the ship-to, quotes retyped from a spreadsheet, and I could hand that scorecard to my inside sales manager on Monday. But every number and every quote in it is invented, the biggest margin leak in my business (supplier rebates and SPAs nobody claims) isn't there, and nothing tells me who you are or what you would build on Epicor, so I'm a maybe on the call.",
+ "wrong_for_my_industry": [
+  "'Recover a third and pay 8 percent commission' -> my outside reps get paid on gross profit, and at a lot more than 8 percent, so the $51,520 looks better than it would be in my shop. If the 8 percent is your fee, say so. Right now I can't tell which it is.",
+  "Leak 2 'Most ERPs record the slip. They rarely tell a person or the customer.' vs Leak 4 'Most ERPs and portals show status and send notices.' -> the deck contradicts itself. My Epicor can email acks and backorder notices. The real problem is nobody turned them on for each account, or the contact on file is wrong.",
+  "'Epicor says Prophet 21 applies contract pricing in quote and order entry (vendor brochure)' -> I know what my own ERP does, and a brochure is the weakest proof in the deck. Name the actual report or screen (open quotes by age, lost sales codes, the pricing override report) and it would read like you've worked in one. Also, Epicor sells more than one distribution ERP, so an Eclipse shop gets nothing from this line.",
+  "Worksheet 'Share answered after a competitor, or after one business day' -> I never know when a competitor answered. The time an RFQ arrives sits in reps' inboxes and phones, not in the ERP. All Epicor has is the date the quote was entered. So Week 1's 'pull the four numbers' assumes a report that doesn't exist.",
+  "Closing slide promise to read my public reviews before the call -> slide 2 just told me my customers don't review me, and that's true. My Google page is a dozen will-call counter reviews. That isn't where my margin goes."
+ ],
+ "missing": [
+  "Supplier rebates, SPAs and ship-and-debit claims that never get filed. That's the margin leak every industrial distributor has, and it's not in Leak 3.",
+  "Orders stuck on credit hold that nobody tells the customer or the rep about. In my place that breaks more promised dates than vendors do.",
+  "Inventory accuracy: the ERP shows stock on hand, the bin is empty, and the date breaks at the pick.",
+  "One sourced benchmark from distribution, like quote response time against win rate, or override leakage in margin points, so I know how big each leak is.",
+  "Who you are, and one distributor (it can be unnamed) where you did this and what changed.",
+  "What you would actually build on top of Epicor, and whether it only reads my ERP or writes to it.",
+  "A worksheet for the price leak. That's where I'd expect the dollars to be."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Margin leaves a distributor on quotes nobody chased (opening statement) and each Leak section", "fix": "Give each leak one sourced number from distribution, or one anonymized result from a distributor you've worked with, e.g. 'quotes answered the same day convert at X versus Y'.", "why": "The quotes are composites and the worked example is invented. I believe the logic, but nothing tells me whether this is a $20k problem or a $400k problem in a shop my size."},
+  {"rank": 2, "where": "Four places the price slips", "fix": "Add supplier rebates and SPA or ship-and-debit claims nobody files, and cost-plus contracts that don't update when vendor cost changes. Add a step for them on the price fix slide.", "why": "This is the biggest margin leak in industrial supply. Leaving it out makes me think the author hasn't sat in a distributor's pricing meeting, and the rest of the slide is good enough that it deserves to be complete."},
+  {"rank": 3, "where": "What the quote leak costs you, in gross margin dollars / Invented example", "fix": "Say where each input lives: quote count and conversion in the Epicor quote reports, RFQ arrival time in the shared inbox. Replace 'answered after a competitor' with something I can measure. Explain where 'a third' comes from and what the 8 percent is. Better still, lead with the price-leak worksheet (override dollars, missed contract lines).", "why": "Week 1 tells me to pull four numbers, and I can't pull two of them from the ERP. A worksheet I can't fill in is a worksheet I throw away."},
+  {"rank": 4, "where": "The four @quote slides after each Leak section", "fix": "Cut them. They repeat slide 2 word for word and say 'composites' every time. Use one of the freed slides to show what the fix looks like running on Epicor: what it reads, who gets alerted, what a person still approves.", "why": "Four slides of made-up customer lines make the deck feel padded, and I get to the end without knowing what you actually sell beyond 'automate'."},
+  {"rank": 5, "where": "The free 20-minute call, what you get (and the closing slide)", "fix": "Promise something from my own system: 'Send us an export of your open quotes and last quarter's price overrides, and we'll come back with your top leak in dollars.' Drop the public-reviews line, since slide 2 says reviews aren't how B2B customers punish you.", "why": "A call built on my Epicor data is worth 20 minutes of my time. A call built on my Google reviews tells me you didn't read your own slide 2."}
+ ],
+ "best_part": "The fix steps, especially 'No firm date on a special-order line until the vendor acknowledges it' and 'When a vendor cost rises, list the open quotes and orders priced below it.' Those are specific, they're right, and I can assign them this week.",
+ "cut": "The four @quote slides and the 'Composites written to show the pattern' line repeated under each one. They duplicate slide 2 and add about four slides of nothing.",
+ "stopped_reading_at": "finished (skimmed 'Two rules to check with counsel before you change anything': my notices go out by email, so the texting rule is a side case)"
+}

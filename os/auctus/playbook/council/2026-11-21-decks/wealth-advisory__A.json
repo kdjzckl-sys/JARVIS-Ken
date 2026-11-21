@@ -1,0 +1,35 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "A",
+ "persona": "Founder and CEO of a $1.4B AUM independent RIA, 9 advisers, 2 offices in NJ/NY",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first AI-vendor deck I've seen that knows what NIGO, Form ADV Item 5, Reg S-P service-provider oversight and off-channel archiving mean, and my COO could run the open-transfer pull and the invoice-vs-agreement check next week without hiring anyone. But it never names a custodian, a CRM or a billing platform, it offers to read public reviews my firm doesn't have, and I still can't tell what the AI would actually do, so I'd forward it to my COO before I'd book the call myself.",
+ "wrong_for_my_industry": [
+  "\"We read your public reviews and your website as a prospect would\" (The free 20-minute call) -> RIAs mostly have no public reviews. The Marketing Rule turned testimonials into a compliance project and most of us don't ask for Google reviews. Read my ADV Part 2A, Form CRS and site instead.",
+  "\"The accounting platform runs the billing and produces the invoice\" -> in this industry it's portfolio accounting/billing (Orion, Black Diamond, Tamarac, Addepar). 'Accounting platform' sounds like QuickBooks.",
+  "\"It does not check the fee against what the client was told, the agreement or Form ADV Item 5\" -> Item 5 is a fee range disclosure. The billing errors that actually happen are missed breakpoints, missed household aggregation, wrong valuations and billing on excluded assets, and you catch those against the fee schedule in the agreement, not against ADV.",
+  "\"Should finish on the FINRA Rule 11870 clock. A much longer wait means trouble.\" -> no day count given. I'm not a FINRA member (the rule binds my custodian), and I want the number: roughly a week once validated, so past X business days someone calls."
+ ],
+ "missing": [
+  "Named systems: Schwab/Fidelity/Pershing, Redtail/Wealthbox/Salesforce FSC, Orion/Black Diamond/Addepar, DocuSign, and what plugs into what",
+  "Money movement and distribution requests (including RMDs). A late $50k wire bothers a client more than a late transfer.",
+  "New-account onboarding and paperwork, which is where most NIGO starts",
+  "What AI does in each leak and where a human approves. Only Leak 1 mentions AI.",
+  "Who the firm is: any RIA it has worked with, or anyone with an advisory ops background",
+  "Score bands for the 0-16 scorecard (what a 6 versus a 12 means)",
+  "Cost in AUM and enterprise value. $108k a year is about 1% of my revenue, but 12 households is $12M+ AUM, and at a multiple of revenue it moves my valuation.",
+  "Adviser capacity: hours per adviser per week lost to chasing status"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Replace 'we read your public reviews' with what an RIA actually has in public: 'we read your Form ADV Part 2A, Form CRS and website as a prospect would, and walk the path from CPA introduction to first meeting.' Also say what the 'office list' is.", "why": "The public-reviews promise reads as copied from another industry and is the moment I decide they don't know my world, right at the ask."},
+  {"rank": 2, "where": "Your CRM already makes tasks. Who watches the overdue list? / The platform calculates the fee. Nobody compares it.", "fix": "Name the stack in the split slides: Redtail/Wealthbox/Salesforce on the left, Schwab/Fidelity/Pershing alerts, Orion/Black Diamond billing, and the exact point where each one stops.", "why": "'Your CRM' and 'the custodian's daily file' are generic. Naming my systems is the cheapest proof they've sat in an RIA ops seat."},
+  {"rank": 3, "where": "Close the gap between what was told and what was billed", "fix": "Add the real error types (breakpoints, household aggregation, valuation, excluded assets, prorating for flows, advance vs arrears) and a step to reconcile billed AUM against the agreement's schedule per household each quarter.", "why": "That is where my billing exposure actually sits. Comparing against ADV Item 5 alone is too coarse to catch anything."},
+  {"rank": 4, "where": "Each leak's steps slide", "fix": "Add one line per leak on what the AI does and where a person signs off: drafts the acknowledgment; parses the custodian NIGO file and drafts the client status; flags invoice variance; drafts the report summary for the adviser to edit.", "why": "Right now it's good ops advice with no product in it. If I can't picture what they'd build, I have no reason to take the call."},
+  {"rank": 5, "where": "Leak quote slides", "fix": "Cut the three composite quote slides, which repeat slide 2 word for word, and replace them with one sourced stat on why households leave an advisory firm.", "why": "Invented quotes in a compliance-heavy deck read as filler, and cutting them shortens the deck by three slides."}
+ ],
+ "best_part": "Leak 3, 'Four documents say four things about one fee', backed by the SEC Advisory Fees Initiative stat, plus the compliance note slide. That is the part I'd hand my CCO.",
+ "cut": "The three composite quote slides. They repeat the opening 'what the leaks sound like' slide.",
+ "stopped_reading_at": "Leak 4: A client in the dark assumes the worst (by the fourth section-quote-split-steps cycle I skimmed ahead to the scorecard)"
+}

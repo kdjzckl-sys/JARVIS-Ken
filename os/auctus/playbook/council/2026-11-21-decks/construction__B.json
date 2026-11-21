@@ -1,0 +1,44 @@
+{
+ "slug": "construction",
+ "seat": "B",
+ "persona": "Director of operations and project executive at a $60M NJ general contractor; runs the PMs, RFIs and change orders.",
+ "scores": {"relevance": 5, "accuracy": 5, "usefulness": 6, "credibility": 6, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 4},
+ "overall": 5,
+ "book_call": "maybe",
+ "why": "The change order section is the first vendor material I've seen that gets the A201 21-day claim clock and the proceed-on-a-CCD-and-bill rule right, and I would forward those three slides to my controller. The rest reads like a roofer's deck with GC words swapped in (15-minute bid rerouting, Buildertrend, a California retention cap, a Google-review read), so I'd take the call only if it is about my PCO log, not my reviews.",
+ "wrong_for_my_industry": [
+  "\"Route requests to a queue, not a person. Untouched for 15 minutes, it moves on.\" -> A GC bid invitation is a go/no-go call made at a weekly bid review with a due date weeks out. Fifteen-minute rerouting is home-services speed-to-lead, and my chief estimator assigns bids, they don't float to whoever is free.",
+  "\"A request sits in an inbox while a crew with open weeks waits for work\" -> At $60M we sub out most of the work. My capacity limit is PMs, supers and bonding capacity, not crews with open weeks.",
+  "\"JobNimbus, Buildertrend and JobTread hold the lead\" and \"Buildertrend and JobTread have client portals\" -> Those are residential and roofing tools. A commercial GC runs Procore or Autodesk Build, P6 or MS Project for schedule, and Sage 300 CRE, Vista or Foundation for accounting.",
+  "\"5% California's cap on private-works retention\" -> I build in New Jersey. A California statute tells me this wasn't written for me; I expected the NJ Prompt Payment Act.",
+  "\"Remind the day before a start, and confirm that morning\" -> That is appointment logic for a homeowner. My owners get the schedule at the OAC meeting and in the monthly update, and the real risk on a slip is losing a time extension because we missed the contract's delay-notice window.",
+  "\"Keep one schedule that the office and the field both edit\" -> The CPM baseline is owned by the PM or scheduler; the field owns the three-week look-ahead. Letting everyone edit the baseline wrecks the record you need for a delay claim.",
+  "\"Give RFIs and submittals an owner, a due date and an age alert\" -> Procore already tracks ball-in-court, due dates and overdue RFIs out of the box. The money leak is an RFI answer that changes scope and never becomes a PCO.",
+  "\"Send a weekly update on every open job ... plus two photos\" -> Commercial owners get OAC meeting minutes and a monthly report, not a two-photo homeowner update.",
+  "\"We read your public Google reviews and sort them into the four leaks\" -> My clients are developers, institutions and school boards. Our Google reviews are a handful from subs and job applicants and say nothing about my leaks.",
+  "\"Get consent to text\" -> Text consent is a homeowner-marketing issue, not how a GC talks to an owner's rep.",
+  "\"Send your office or location list beforehand\" -> A GC has jobs, not locations. Ask for the open job list or the pending CO log."
+ ],
+ "missing": [
+  "Anything New Jersey: the Prompt Payment Act, public work under the Local Public Contracts Law and DPMC classification, prevailing wage certified payroll.",
+  "Delay notice as a claims issue: the notice clause for time extensions, and coding slips as excusable, compensable or ours.",
+  "The OAC meeting and its minutes as the owner-update vehicle.",
+  "WIP, cost-to-complete, profit fade and over/under billings, which is where unpriced changed work actually shows up month to month.",
+  "The RFI-to-PCO link: an RFI response that changes scope should open a pending change order the day it lands.",
+  "The closeout documents that hold retainage: lien waivers, consent of surety, as-builts, O&M manuals, warranties, punch sign-off.",
+  "Retainage cuts both ways: what we hold on subs, sub pay apps and sub lien waivers.",
+  "Bonding capacity and surety as the real capacity constraint on what we bid.",
+  "OH&P markup on sub change orders per the contract.",
+  "A Leak 4 row in the cost table (retainage outstanding and days past due), and a row for changed work written off, not just the carrying cost of pending COs."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Drop the Google-review read and the location list. Ask for the open job list and the pending CO log (or last month's WIP) beforehand, and promise the top leak priced in margin points on that log.", "why": "My reviews say nothing about my business; my PCO log says everything. That is the only version of the call I would put on my calendar."},
+  {"rank": 2, "where": "Leak 1: The bid nobody answered", "fix": "Rewrite for a GC: go/no-go discipline at the bid review, hit ratio and estimating hours per win, sub coverage on bid day, and capacity measured in PMs, supers and bonding, not crews. Kill the 15-minute rerouting and the residential tool names.", "why": "As written it is speed-to-lead for a roofer, and slide six is where I start skimming."},
+  {"rank": 3, "where": "Leak 4: Procore holds the tools. Someone has to use them.", "fix": "Name the commercial stack, admit Procore already does RFI ball-in-court, and point at the real seam: approved COs and RFI-driven changes not reaching the pay app and the WIP in Sage or Vista. Swap the California 5% slide for NJ Prompt Payment Act retainage and list the closeout docs that hold a release.", "why": "A New Jersey GC reads a California statute and a Buildertrend portal and decides the deck is a template."},
+  {"rank": 4, "where": "Leak 2: Tell the owner the day you know", "fix": "Reframe slip notice as protecting the time extension under the contract's notice clause, delivered through OAC minutes and the monthly schedule update. Keep the three-week look-ahead and delay coding; make the scheduler own the CPM baseline; drop the day-before reminder.", "why": "For me a slip notice is claims protection, not courtesy, and that framing would make the leak feel expensive."},
+  {"rank": 5, "where": "What the leaks cost you, in your numbers", "fix": "Add a Leak 4 row (retainage outstanding, days past due) and a Leak 3 row for changed work written off or never recovered. Split the doubled-up rows, and show the invented total as margin points on revenue, not $732,120.", "why": "Carrying cost on pending COs is the small number; the write-off is the big one, and I think in fee points, not to-the-dollar totals."}
+ ],
+ "best_part": "Leak 3: the A201 21-day claim clock, the note that refusing a construction change directive can put you in default while you proceed and bill pending final cost, the weekly aged pending-CO report the controller also reads, and tracking each sub's CO against our submittal to the owner. That is my job and it is right.",
+ "cut": "The 'Before you automate anything' slide: it cites eight prerequisites but shows four, and text consent does not apply to a GC. Move its one useful line (a rate sheet and cost code for change work) into the Leak 3 steps.",
+ "stopped_reading_at": "Answer fast, and make someone decide (Leak 1); skimmed to Leak 3, read that closely, then skimmed to the end."
+}

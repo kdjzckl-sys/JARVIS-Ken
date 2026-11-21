@@ -1,0 +1,40 @@
+{
+ "slug": "property-management",
+ "seat": "C",
+ "persona": "Seasoned regional property manager running several thousand doors across multiple offices, who thinks most 'AI for property management' is a chatbot that annoys residents.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 6, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first 'AI for property management' piece I've read that doesn't try to put a bot in front of my residents, the four leaks are the real ones, and 'In Progress for ten days' describes my Monday. But half the fixes already sit in my management agreement and my PMS on paper, the quotes and the dollar example are made up, and I still can't tell what you would actually do for me after the 20 minutes, so it's a maybe.",
+ "wrong_for_my_industry": [
+  "'Name one owner and one backup per request type' / 'one named owner per leak' / 'Week 3: a new owner takes the second leak' -> in this business 'owner' means the client who owns the property. Read cold, it sounds like you're handing the leak to the landlord. Call the internal person a lead or a point person.",
+  "'Owner doors lost in the last 12 months | Termination log' and the $105,600 example -> a big share of lost doors are owners who sold the property, not owners who fired us. If the input counts every termination, the leak cost is inflated and my COO will throw the sheet out.",
+  "'Do not hold every vendor for the owner, build three pieces' -> the slide lists four steps. Every management agreement I've signed already has a maintenance approval limit and an emergency carve-out, so 'build' overstates it. The gap is enforcement and paper trail.",
+  "'New Jersey deposit rules bite here' under Leak 3 -> Leak 3 is about owners approving vendor invoices, and deposit deductions are a resident move-out charge. Putting the note here mixes up whose bill it is.",
+  "'no vouchers' cited to [Fair Housing Act, 42 U.S.C. 3604(c)] -> federal law doesn't protect source of income. The exposure comes from NJ LAD (and NYS/NYC if you cover New York). Leaning on the federal cite overstates it.",
+  "'Few request types alert a dispatcher' -> a firm my size has no dispatcher on Saturday night. The answering service pages the on-call tech or the on-call maintenance supervisor.",
+  "'Acknowledge every request the minute it arrives, with a time you will meet' -> routine work orders run on tiered SLAs. Promising every request a time at intake, with no tiers, is how you break commitments.",
+  "'Tell the board the same plain way.' -> a board means association management, which is a different business from rental management. It shows up with no setup."
+ ],
+ "missing": [
+  "What the help actually is: what gets drafted by software, what a person always sends, and what is never automated (no bot answering residents on its own).",
+  "Priority tiers (emergency / urgent / routine), each with a response and a completion target, plus the after-hours on-call rotation.",
+  "The systems I actually run (AppFolio, Yardi, Buildium, Rent Manager, Entrata, or a maintenance layer like Property Meld) and where each fix lives in them.",
+  "The workload root cause: doors per property manager or coordinator. Slow replies usually mean someone is carrying 150+ doors.",
+  "Unit turns and make-ready time, which is the biggest vacancy leak I see and which the deck never mentions.",
+  "In-house maintenance techs versus third-party vendors. The Leak 2 and Leak 3 fixes assume vendors.",
+  "New York rules if this is meant for a Tri-State operator (the 14-day itemized deposit statement), and notice-of-entry rules for the Leak 2 visit.",
+  "Score bands for the 0-16 scorecard, so I know whether a 9 is bad.",
+  "One real example from a firm like mine, even anonymized."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Merge this slide into the renderer's closing call slide, which says the same thing, and use the freed slide to say plainly what the help is: what gets drafted, what a person checks and sends, and the line you never cross (no unsupervised bot talking to residents).", "why": "My whole objection is the resident chatbot. The deck earns trust by not pitching one, then leaves me guessing what I'd be buying, and that is the question that decides whether I give you 20 minutes."},
+  {"rank": 2, "where": "Fixing unreturned requests / Your first 30 days / Before you automate anything", "fix": "Replace 'owner' for internal staff with 'lead' or 'point person' everywhere, and keep 'owner' for the property owner only.", "why": "In my industry 'owner' is the client. 'A new owner takes the second leak' made me stop and reread, and a COO forwarding this will get the same confusion."},
+  {"rank": 3, "where": "What the leaks cost, on your own numbers", "fix": "Split 'Owner doors lost' by reason, count only terminations for service, and add a one-line formula under the table for each cost (fee lost, vacancy days x daily rent, failed visits x trip cost).", "why": "Owners who sold aren't a service leak. Without the split the number is inflated, and without a formula a table of blanks is homework I won't do from a deck."},
+  {"rank": 4, "where": "Fixing unreturned requests", "fix": "Add priority tiers (emergency, urgent, routine), each with an acknowledgment, response and completion target, and name the on-call rotation as the person the answering service pages.", "why": "Every ops person I know runs maintenance on tiers. A blanket 'a time you will meet' for every request reads like it was written by someone who hasn't worked a Saturday on-call."},
+  {"rank": 5, "where": "Do not hold every vendor for the owner, build three pieces", "fix": "Fix the title to match the four steps, reframe from 'build' to 'enforce and document' (the approval limit and carve-out already sit in most PMAs), and move the NJ deposit note to Leak 4 next to the move-out milestone.", "why": "A count error in a slide title is the kind of sloppiness that makes me doubt the legal citations too, and the deposit note confuses an owner bill with a resident charge."}
+ ],
+ "best_part": "Leak 4's split slide, 'Your system shows what happened, not why', with 'Part on backorder, new date Thursday' written by a person or drafted and checked by one. That is exactly where my portal fails residents, and it's the right place for software: drafting the note, not answering the resident.",
+ "cut": "The two composite quote slides in Leak 2 and Leak 3. Made-up quotes labeled as made up add nothing. Use real anonymized public review lines or drop the slides.",
+ "stopped_reading_at": "What the leaks cost, on your own numbers"
+}

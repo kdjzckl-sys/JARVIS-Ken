@@ -1,0 +1,38 @@
+{
+ "slug": "accounting-firms",
+ "seat": "C",
+ "persona": "Senior tax partner at a 40-person CPA firm who hates tech pitches, reading this in late November with busy season eight weeks out.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 6, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 3},
+ "overall": 6,
+ "book_call": "no",
+ "why": "Leak 3 is real money, and coding write-downs by reason is something I'd hand our firm administrator on Monday. But the deck only puts a number on the leak worth $14k, it tells me there is no realization benchmark when I read the MAP survey every year, and a call built on sorting my twenty Google reviews is a tech pitch I don't have time for before January.",
+ "wrong_for_my_industry": [
+  "'No published benchmark for realization' -> Wrong. The Rosenberg MAP Survey and the AICPA PCPS / state society MAP surveys publish realization every year, and every partner knows where they sit against them. One false line on the metric I know best and I stop trusting the rest.",
+  "'Nobody checks independence for an attest client first' / 'Write down the acceptance step' -> Any firm with an A&A practice already documents acceptance, continuance and independence under quality management (SQMS No. 1) and peer review. The software doesn't do it, the firm does. As written, it reads like you've never sat through a peer review.",
+  "'What Karbon, Canopy and TaxDome do' -> Those are small-firm tools. At 40 people we're more likely on CCH Axcess, UltraTax or Lacerte for prep, SafeSend for 8879s and delivery, SurePrep for intake, and Suralink for audit PBC lists. Chasing 8879s is SafeSend's whole job, and the deck never mentions it.",
+  "'the difference is written off at the year-end partner meeting' vs 'The write-down is decided at billing' -> These two slides contradict each other. Write-downs get decided at WIP and billing review, monthly or when the engagement closes, not only at year end.",
+  "'Counsel has read the return-information consent rules' / 'A written security plan exists' -> Call them what we call them: Section 7216 consent and the WISP (FTC Safeguards Rule, IRS Pub 4557 and 5708). Paraphrasing them sounds like an outsider.",
+  "'They extend, and the client is left guessing about the payment' -> Overstated. Most firms calculate the extension payment and send vouchers with the 4868 or 7004. The real gap is the client who never sent the numbers in time for us to calculate it, plus state estimates.",
+  "'Before the call, we sort your public Google reviews into the four leaks' -> A CPA firm has a handful of reviews, mostly from friendly clients. An unhappy business client doesn't post a review. They just don't sign the engagement letter in May. A review-based diagnostic fits a restaurant, not my firm.",
+  "Leak 1 treats every slow reply as a leak -> From February to April we turn away or defer new individual returns on purpose. A slow reply in season is often capacity triage, not a mistake."
+ ],
+ "missing": [
+  "Capacity and staffing, the biggest problem in the profession. In season, every one of these leaks is a capacity problem first.",
+  "A cost for Leak 3. Write-downs on fixed-fee work at a firm doing $6-8M are six figures, and that's the number that would make me read twice.",
+  "Retention numbers: what share of clients a firm like mine loses a year, and how you'd know which ones left over a silence and which over price.",
+  "Anything on tax-software status reports or SafeSend. That's where 8879 and e-file status already live.",
+  "Who is sending this and what they've done for a firm my size. No case, no proof, no name.",
+  "What 'send your office list' means. I have no idea what you want from me.",
+  "What 'with help' costs, roughly, so I know whether this is a $5k or a $50k conversation."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What Leak 1 costs, on your numbers", "fix": "Make the worked example Leak 3: fixed-fee overruns and write-downs as a share of revenue, from the firm's own WIP report. Keep Leak 1 as a one-line aside.", "why": "A $14,175 upper bound tells a partner the whole thing isn't worth an hour. I bill that in a week in March. The write-down number is the one that makes me pick up the phone."},
+  {"rank": 2, "where": "A hallway yes never changes the engagement letter", "fix": "Cut 'No published benchmark for realization.' Cite the realization ranges from the Rosenberg MAP or AICPA PCPS MAP survey, then say the spread between partners is where the leak shows.", "why": "It's a factual error on the one metric every partner tracks, and it undercuts the credibility the honest labeling earned."},
+  {"rank": 3, "where": "Your system sends the letter. It does not decide who you take.", "fix": "Say the firm already documents acceptance and independence for peer review, and make the leak the unanswered inquiry and the unsigned letter. Name the stack a mid-size firm runs: CCH Axcess / UltraTax / Lacerte, SafeSend, SurePrep, Suralink, alongside Karbon.", "why": "A partner who reads that 'nobody checks independence' decides the author doesn't know the profession and skims the rest."},
+  {"rank": 4, "where": "The free 20-minute call", "fix": "Replace the Google-review sort with something a CPA firm actually has: last year's list of clients who didn't re-engage, or the write-down report. Explain 'office list.' Offer a slot after April 15 and say plainly whether there's software to buy.", "why": "I have twenty reviews and no time until May. The current offer reads like a restaurant marketing pitch at the worst possible time of year."},
+  {"rank": 5, "where": "Fix Leak 1 in this order", "fix": "Add an in-season rule: during February to April, a fast, named 'not this season, here's who can help, call us in May' counts as a good reply. Separate capacity triage from leaks, and name Section 7216 and the WISP on 'Before you automate anything.'", "why": "It shows you understand the capacity squeeze and our compliance vocabulary, which is what would earn the right to pitch anything to a tax partner."}
+ ],
+ "best_part": "Fix Leak 3: a budget set the day the letter is signed, an alert at 80 percent with the partner calling the client within a week, scope approved by email reply before the work, and write-downs reviewed monthly with a reason code (scope, error, estimate, client delay). That's the slide I'd forward to our firm administrator.",
+ "cut": "The three composite 'quote' slides. Invented quotes labeled as invented are honest, but they add no evidence and cost three slides. Keep one at most, or replace them with a real retention or realization figure.",
+ "stopped_reading_at": "What Leak 1 costs, on your numbers"
+}

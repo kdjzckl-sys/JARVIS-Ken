@@ -1,0 +1,37 @@
+{
+ "slug": "accounting-firms",
+ "seat": "A",
+ "persona": "Managing partner of a 55-person NJ accounting firm (tax, audit, advisory), six weeks out from busy season.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "The Leak 2 slides are the first vendor material I've seen that knows what an unsigned 8879 and an unfunded extension do to a client relationship, and the honest labels on every vendor claim and composite earned some trust. But it reads like it was built for a small TaxDome shop, gets the realization benchmark wrong, and the call is a Google-review sort that cannot see my audit and advisory clients, so I would forward the scorecard to my COO and probably not book before busy season.",
+ "wrong_for_my_industry": [
+  "\"No published benchmark for realization\" -> wrong. The Rosenberg MAP Survey and the AICPA PCPS/TSCPA MAP survey publish realization every year, and every managing partner knows where he sits against it. This one line tells me the author has not sat in a partner meeting.",
+  "\"What Karbon, Canopy and TaxDome do\" -> a 55-person firm with an attest practice runs CCH Axcess or Thomson Reuters Practice CS/XCM for workflow, Caseware and Suralink on audit, and Ignition or Anchor for proposals and engagement letters. Canopy and TaxDome read as small-firm tools.",
+  "\"Write down the acceptance step, with partner sign-off and the independence check for attest clients\" -> this is already required acceptance and continuance under SQMS No. 1, which we just implemented. Presenting it as a new idea, without naming the standard, undercuts the author.",
+  "\"Counsel has read the return-information consent rules\" -> it is IRC 7216 and the Rev. Proc. 2013-14 consent format. We handle it with our own consent forms, not outside counsel. Name it the way we name it.",
+  "\"A written security plan exists\" -> it is the WISP, and it is mandatory (FTC Safeguards Rule, IRS Pub 5708, attested at PTIN renewal). \"Exists\" makes a legal requirement sound optional.",
+  "\"the difference is written off at the year-end partner meeting\" -> write-downs happen at monthly WIP and billing review. Your own next slide says \"decided at billing\", so the deck contradicts itself.",
+  "\"Before the call, we sort your public Google reviews into the four leaks\" -> audit and advisory clients do not post Google reviews. Our 20 to 30 reviews come from 1040 clients, so the diagnostic misses most of our fee base."
+ ],
+ "missing": [
+  "Staff capacity. My real constraint is people. Five status touches per return across a few thousand returns in March only works if the workflow stage change sends them automatically, and the deck never says which steps are automation and which are staff hours.",
+  "A cost slide for Leak 3. On roughly $9M of revenue, one point of realization is about $90k. That is the number that would make me pick up the phone, not $14,175 on inquiries.",
+  "NJ specifics: an NJ-630 extension only holds if 80 percent of the NJ tax is paid by the original due date. That is the exact payment trap Leak 2 describes, and it is missing.",
+  "Audit terminology: the PBC list, and tools like Suralink that already give clients a request list they can see.",
+  "Remote 8879 signatures and the KBA identity check under Pub 1345, which is where unsigned 8879s actually stall.",
+  "Client losses at partner retirement and after PE roll-up deals. That is where firms like mine are losing relationships right now.",
+  "Any source for the opening claim that clients leave over silence rather than the work, and any sign that the author has done this for a CPA firm before."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What Leak 1 costs, on your numbers (and the invented example slide)", "fix": "Move the cost math to Leak 3: firm revenue x the realization gap between your best and worst partner, plus write-downs coded as scope. Keep the honest 'invented example' label.", "why": "A $14,175 upper bound tells a $9M firm this is rounding error. Realization is where I would feel it, and it is the slide I would forward."},
+  {"rank": 2, "where": "The free 20-minute call", "fix": "For CPA firms, replace the Google-review sort with something that covers business clients, such as a one-page WIP and write-down export, or last season's extension and unsigned-8879 log. Make clear what 'send your office list' means.", "why": "My audit and advisory clients do not review us on Google, so the diagnostic would describe the smallest part of my firm."},
+  {"rank": 3, "where": "A hallway yes never changes the engagement letter", "fix": "Delete 'No published benchmark for realization'. Cite the Rosenberg or AICPA PCPS MAP survey range, then say the spread between partners tells you more.", "why": "It is factually wrong, and any managing partner will catch it and discount everything after it."},
+  {"rank": 4, "where": "Your system sends the letter. It does not decide who you take.", "fix": "Name the systems a 20 to 150 person firm actually runs (CCH Axcess, Practice CS/XCM, Ignition/Anchor, Caseware/Suralink) and tie the acceptance step to SQMS No. 1 acceptance and continuance.", "why": "Then it is about my firm and my new QM obligations, not a five-person TaxDome shop."},
+  {"rank": 5, "where": "Fix Leak 4 in this order", "fix": "Mark each step as either automated off a workflow stage change or a staff task, and give a minutes-per-return estimate for the staff ones. Add the NJ-630 80 percent rule to the Leak 2 extension note.", "why": "In March I will not add any step I cannot see the staff cost of, and the NJ detail would show me this was written for a NJ firm."}
+ ],
+ "best_part": "The Leak 2 fix: every extension goes out with a note on what is still owed and who to call, the third reminder comes from a person, and unsigned 8879s are reviewed weekly with a name against each one. I could hand that to my tax director on Monday.",
+ "cut": "The three composite-quote slides. Labeled as not real, they add nothing I do not already hear from clients. Cut them to one, or replace them with a single sourced line.",
+ "stopped_reading_at": "What Leak 1 costs, on your numbers. Attention drops at the $14,175 example and I skim to the call."
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "home-services",
+ "seat": "C",
+ "persona": "PE operating partner who has rolled up six residential HVAC and plumbing shops and has heard every software pitch.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It talks like someone who has sat in a call center on a January night (booking rate on bookable calls by CSR, the comfort-advisor follow-up, the flue liner on a changeout), and it is honest about which numbers are invented, which is rare in what lands on my desk. But every step here is something I put in place in the first month after an acquisition, and a sort of my Google reviews is weaker data than the call and estimate reports I already have, so I would hand this to a newly acquired GM before I took the call myself.",
+ "wrong_for_my_industry": [
+  "Frontmatter audience 'HVAC, plumbing, electrical and roofing' -> roofing runs on storm volume, insurance claims and canvassing, not no-heat calls, memberships or tune-ups. Nothing in the deck fits a roofer, and plumbing gets no example of its own (water heaters, drains, sewer).",
+  "Leak 2 step 'Give every install a permit and inspection date with an owner' -> permits are an install scheduling and closeout problem, not a missed arrival window. It sits under the wrong leak.",
+  "'$36,000 a month per branch: 800 bookable calls, a 10-point booking gap, a $450 ticket' -> counts every extra booked call as a completed $450 ticket. Booked calls cancel, and plenty end at a diagnostic fee, so the realized number is lower. 800 bookable calls a month is also a big branch, not a typical one.",
+  "'A replacement sold on a service call has a three-day cancel right' -> leaves out the emergency waiver (a buyer-initiated bona fide emergency with the buyer's own signed, handwritten statement), which is exactly the 9 pm no-heat changeout the deck opens with. It also cites only NJ, when NY and CT shops have their own home-solicitation rules.",
+  "'The leak is on installs, not service calls. Service calls usually hold.' -> in a flat-rate shop the service call leaks through techs discounting off the price book, options never presented, and tech-generated leads that never reach a comfort advisor. Saying service calls hold skips the biggest per-tech leak."
+ ],
+ "missing": [
+  "Tech-generated leads: the handoff from the service tech to the comfort advisor, and the turnover rate on it.",
+  "Memberships as the value driver: membership count, conversion on the service call, renewal rate. That is what a buyer pays the multiple for.",
+  "Job costing on installs: sold gross margin against job-costed gross margin by install lead, with labor overrun and unbilled material.",
+  "The roll-up reality: acquired shops on different field-service platforms and phone systems, so 'one source of truth' is the hard part, not a bullet.",
+  "Callbacks and recalls, and first-time fix rate.",
+  "Who 'we' are and one before-and-after result from a real shop.",
+  "Seasonality: shoulder-season capacity and staffing for the first heat wave or cold snap, beyond one overflow line."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Offer to pull booking rate by CSR and the unsold-estimate aging report from their platform export, or listen to 25 recorded unbooked calls, instead of only sorting Google reviews. Name who runs the call and give one past result.", "why": "I already have better data than reviews. A review sort tells me what my angriest 2% think, not where my booking gap is, so as written the call offers me less than my own dashboards."},
+  {"rank": 2, "where": "Leak 4: The proposal sits and the member lapses", "fix": "Tie memberships to value: membership count, conversion at the service call, renewal rate, and what each lapsed member costs in recurring revenue and in the multiple.", "why": "For any owner thinking about a sale or a recap, memberships are the multiple. That line is what would make me forward this to every GM in the portfolio."},
+  {"rank": 3, "where": "Leak 3: The leak is on installs, not service calls", "fix": "Add the margin view: sold gross margin against job-costed gross margin by install lead, plus tech discounting and unpresented options on service calls.", "why": "The add-on dispute is real exposure, but most of the money lost on installs is margin erosion that never turns into a customer complaint or a review."},
+  {"rank": 4, "where": "A replacement sold on a service call has a three-day cancel right", "fix": "Add the emergency waiver path (buyer-initiated emergency, handwritten signed statement) and a line that NY and CT have their own home-solicitation rules, not just NJ.", "why": "The deck opens on a 9 pm no-heat call. Tell a GM the three-day right applies with no emergency path and he will either stall a next-day install or ignore the slide."},
+  {"rank": 5, "where": "$36,000 number slide", "fix": "Discount for booked-call cancellations and diagnostic-only tickets, use a mid-size branch (around 400 to 500 bookable calls), and show a low-to-high range instead of one invented point.", "why": "An operator does this math in his head. An inflated invented headline makes me discount everything after it, even though the label is honest."}
+ ],
+ "best_part": "The Leak 4 estimate cadence: one owner per estimate, thank-you the same day, a call on day 2, a financing check on day 5, close-out on day 14, and a Monday list of estimates over 7 days old by advisor. I would hand that to a newly acquired shop's GM on day one.",
+ "cut": "The four composite-review quote slides. They are labeled as invented, so they carry no weight, and they repeat what the section slide before each one already says. Keep one at most, or replace them with counts from the prospect's real reviews.",
+ "stopped_reading_at": "finished, but skimmed every composite quote slide from Leak 2 on"
+}

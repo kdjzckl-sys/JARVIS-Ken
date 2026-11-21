@@ -1,0 +1,35 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "B",
+ "persona": "COO of a $1.4B AUM NJ/NY RIA who owns onboarding, transfers, the CRM and the service-request queue",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck in months that talks about NIGO, ACATS, CPA introductions and Item 5 like someone who has sat in an ops meeting, and the compliance slide is good enough that I would forward it to my CCO. But the call is built on reading our public reviews, and an RIA our size has maybe five of those, so I can't see what you'd learn about my leaks that my own scorecard wouldn't tell me first.",
+ "wrong_for_my_industry": [
+  "The free 20-minute call: 'We read your public reviews and your website as a prospect would' -> most RIAs have almost no public reviews (years of the testimonial ban, and many firms still don't ask for them), so this is a thin signal for my industry and it cannot see response times, NIGO or open transfers, which are where my leaks actually live.",
+  "Three kinds of transfer, three different clocks: 'Should finish on the FINRA Rule 11870 clock' -> not wrong, but too vague to use. Say the clock (validate within one business day, complete within three business days after that) and that it binds the carrying firms, not us. Otherwise my team can't set the 10-day pull threshold against anything.",
+  "Score yourself table, Leak 2 row: 'Is the client told before a review meeting or report date slips?' -> that is a communication question (Leak 4), not a not-in-good-order question. Leak 2 should score money movement and transfer rejects.",
+  "Every one of these messages is a firm record: the advertisement claim is cited to 206(4)-1(e)(17) -> that subsection defines testimonial. The advertisement definition is (e)(1). My CCO will catch this, and it costs you some of the credibility the slide earns.",
+  "Tell the client before they ask: 'Read the custodian's daily file for returns and near-misses' -> 'near-misses' isn't a custodian term. What we actually work from is the custodian's NIGO/reject report and pending-transfer status in the advisor portal or data feed."
+ ],
+ "missing": [
+  "Service requests beyond transfers, which are the bulk of my queue: distributions, wires, standing letters of authorization, RMDs, beneficiary and address changes, plus the wire-fraud callback step that limits what an automated acknowledgment can say.",
+  "Onboarding end to end: signed agreement to paperwork to e-sign to funded account, with time-to-funded as the metric.",
+  "Any sign the authors have seen a real RIA stack: Schwab, Fidelity or Pershing; Redtail, Wealthbox or Salesforce; Orion, Black Diamond or Tamarac.",
+  "The billing errors exams actually find: breakpoints not applied, householding wrong, billing on excluded or cash assets, wrong valuation date.",
+  "The arithmetic that turns the cost worksheet inputs into a dollar figure, and how the invented example gets to 12 households.",
+  "Score bands for the self-assessment (what a 6 of 16 means against a 12 of 16).",
+  "Who is on the other end of the call and whether they have worked inside an adviser's ops team."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Replace 'we read your public reviews' with inputs that fit an RIA: bring the 8-question score plus three numbers (median reply time to an introduction, first-pass NIGO rate, transfers open more than 10 days), and you read our Form ADV Part 2A, Form CRS and website before the call. Say who runs the call and what their adviser-ops background is.", "why": "The call is the ask, and right now its research step is the part that fits my industry least. I'll give 20 minutes to someone who will look at my numbers, not my Google listing."},
+  {"rank": 2, "where": "What the leaks cost you, from your own records", "fix": "Add the formula under the table (households lost citing service x revenue per household, plus hours chasing status x loaded cost x 52), then show the invented example running through that formula to 12 households and $108,000.", "why": "I can't take a number to my CEO without the chain behind it, and right now the 12 households comes from nowhere."},
+  {"rank": 3, "where": "Leak 2: Requests come back not in good order", "fix": "Widen it from transfers to money movement: distributions, wires, standing letters of authorization and RMDs, each with its own NIGO reason codes, and state the 11870 clock in days. Change the Leak 2 scorecard row to first-pass NIGO on money-movement requests.", "why": "I own service requests, and transfers are only half that queue. The other half is where clients call twice."},
+  {"rank": 4, "where": "Close the gap between what was told and what was billed", "fix": "Replace 'flag any invoice outside the client's expected range' with a quarterly sample test for the four errors exams find: breakpoints, householding, excluded or cash assets, valuation date.", "why": "'Expected range' is too soft for a billing review. A named test list is something my billing lead can run next quarter."},
+  {"rank": 5, "where": "What the four leaks sound like in a client's mouth (and the three quote slides)", "fix": "Keep the opening slide of quotes and cut the three composite-quote slides inside the leaks, which repeat the same lines under the same disclaimer three times. Use the slides you free up for the service-request and billing-error content above.", "why": "Composite quotes don't persuade an ops person, and seeing the same quote twice reads as filler at slide 10."}
+ ],
+ "best_part": "Leak 2's 'Three kinds of transfer, three different clocks' with 'Tell the client before they ask': pull every transfer open more than 10 days, sort it into ACATS in good order, rejects and non-ACATS, and message the client before they call. My team can do that Monday with no new tool.",
+ "cut": "The three composite-quote slides inside the leaks. They repeat lines from the opening slide, each under the same 'not real reviews' disclaimer.",
+ "stopped_reading_at": "Leak 4: A client in the dark assumes the worst (the third composite quote and a repeated pattern; I skimmed it and picked back up at the scorecard)"
+}

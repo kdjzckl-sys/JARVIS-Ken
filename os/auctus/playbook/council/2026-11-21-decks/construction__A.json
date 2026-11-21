@@ -1,0 +1,39 @@
+{
+ "slug": "construction",
+ "seat": "A",
+ "persona": "Owner of a $60M commercial and residential general contractor in NJ, running Procore, mostly subbed-out work with some self-perform, controller and two senior PMs reporting to me.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "no",
+ "why": "Leak 3 is real money for me and the CCD slide is the first time an outside pitch showed it actually read A201, so I'd forward those three slides to my controller. But the rest reads like a roofer's playbook with a California law and a Google-reviews call bolted on, and nothing about reading my public reviews tells me anything about my change-order log, my WIP or my retainage.",
+ "wrong_for_my_industry": [
+  "Leak 1, 'Route requests to a queue, not a person. Untouched for 15 minutes, it moves on.' -> A commercial ITB comes with a bid date two to four weeks out. My chief estimator makes the go/no-go on backlog, bonding capacity, PM availability and whether we know the owner. A 15-minute round-robin is a homeowner-lead rule, and the deck never says it only applies to the residential side.",
+  "Leak 1, 'An unanswered bid costs money only when a crew had room to build it' and 'lay invitations over your crew schedule' -> As a GC I sub out most trades. What limits what I can take on is PM and super bandwidth and bonding capacity, not crew weeks.",
+  "'JobNimbus, Buildertrend and JobTread hold the lead' -> JobNimbus is a roofing CRM, and Buildertrend and JobTread are remodeler tools. A $60M GC on Procore runs BuildingConnected plus Sage 300 CRE or Vista for the books. Naming them tells me the deck was written for someone smaller.",
+  "Leak 4, '5% California's cap on private-works retention' -> I build in New Jersey. A California statute on the one number slide in the leak that holds my cash reads like a template that didn't get swapped. Give me the NJ Prompt Payment Act or the NJ public-works retainage rule.",
+  "Leak 4, 'Give RFIs and submittals an owner, a due date and an age alert' -> Procore RFIs and submittals already have ball-in-court, due dates and overdue emails. The problem is PMs ignoring them, not a missing setting. Telling me to turn on something I already have hurts credibility.",
+  "Leak 2, 'Remind the day before a start, and confirm that morning' -> That's appointment-setting language. On commercial work, the notice that counts when a date moves is the written notice of delay and the claim for time under the contract. Miss it and I lose the time extension and eat liquidated damages. The deck never ties the slip to the same 21-day clock it cites in Leak 3.",
+  "'Get consent to text' -> Fine for homeowners. It's irrelevant to the owners, CMs and developers I work for on commercial jobs.",
+  "Closing slide, 'We read your public Google reviews and sort them into the four leaks' -> My commercial clients don't leave Google reviews. What's there is a few homeowners, job applicants and a disgruntled sub. It can't show a pending CO, an aged RFI or a retainage release."
+ ],
+ "missing": [
+  "The WIP schedule. Unpriced changed work shows up as fade and underbillings, and that's how my CFO, my surety and my bank actually see Leak 3.",
+  "Procore's own change-order chain: change events to PCOs to prime contract COs, tied to commitment COs. That's exactly where step 2 of Leak 3 lives, and it gets no Procore split slide even though Leaks 1 and 4 do.",
+  "A Leak 4 row in the 'What the leaks cost you' table, such as retainage outstanding times days past release times my LOC rate. Retainage is the biggest single cash number in my business, and it's the only leak with no input.",
+  "How the $732,120 is built. One line per leak would do. A total with no arithmetic behind it is just a big number.",
+  "The GC's two-sided position: lien waivers, sub pay apps and the retainage I'm holding on subs while the owner holds it on me.",
+  "Any sign this has been done at a contractor my size. Even one anonymized before-and-after on pending CO aging.",
+  "A clear split between which rules apply to commercial work and which to residential. I run both, and the deck mixes them without saying which is which.",
+  "The 'eight prerequisites' the slide refers to. Only five bullets are shown, so I can't do the 'four or more false' test."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Replace the Google-reviews diagnostic with something a commercial GC already has. For example: 'Send a Procore export of your change events or PCO log and your retainage by job. We age them on the call and price the top leak on your numbers.' Drop 'send your office or location list'.", "why": "The call is the ask, and right now it measures the one thing that has nothing to do with my margin. Give me a call about my CO log and I'd book it today."},
+  {"rank": 2, "where": "Leak 1: Answer fast, and make someone decide", "fix": "Split the steps. For commercial ITBs: a go/no-go within two working days by the chief estimator, against backlog, bonding capacity and PM availability, with the no-bid reason logged. Keep the instant reply and the 15-minute queue only for residential homeowner leads, and say so. Rewrite the capacity slide around PM and super bandwidth and bonding, not crew weeks.", "why": "Leak 1 is the first leak I read. As written it tells me the author thinks I'm a remodeler, and I almost stopped there."},
+  {"rank": 3, "where": "Leak 4: the 5% number slide", "fix": "Swap the California retention cap for the New Jersey rule, either the NJ Prompt Payment Act retainage terms or the NJ public-works retainage rule, or for a number about my retainage cash. Drop JobNimbus, Buildertrend and JobTread from the split slides on the commercial track.", "why": "A wrong-state statute on a cash slide tells me nobody tailored this for a Tri-State GC, and it makes me doubt the A201 work that's actually good."},
+  {"rank": 4, "where": "Leak 3: The changed work nobody priced", "fix": "Add the missing split slide. 'Procore tracks change events, PCOs and commitment COs. Nothing flags a change event with no PCO after seven days, or a sub CO approved with no matching prime CO.' Then add one line saying unpriced work shows up as fade and underbillings on the WIP.", "why": "This is the leak I'd pay to fix. Putting it in Procore and WIP terms is what gets my controller to read it, and gets me to forward it."},
+  {"rank": 5, "where": "Leak 2: Tell the owner the day you know", "fix": "Replace 'remind the day before a start' with 'send written notice of delay and reserve the claim for time within the contract window,' and point back to the 21-day clock and to liquidated damages exposure. Keep the Friday three-week look-ahead and the slip-reason coding.", "why": "On commercial work an unannounced slip doesn't cost me goodwill, it costs me the time extension and puts LDs on me. That's the version of Leak 2 that would scare an owner."}
+ ],
+ "best_part": "The Leak 3 note slide: \"On commercial work, 'no change order, no changed work' is the wrong rule.\" It cites the CCD duty to proceed and bill pending final cost under A201 7.3.6 and 7.3.9. Together with 'track each sub's change order against your own submittal to the owner', it's the only part that sounds like someone who has sat in an OAC meeting.",
+ "cut": "Leak 1's 'Untouched for 15 minutes, it moves on' step, along with the JobNimbus, Buildertrend and JobTread line. Both belong to a residential lead funnel, not a $60M GC's bid board.",
+ "stopped_reading_at": "Leak 4, at the California 5% retention slide. I skimmed the cost tables and the 30-day plan, and the Google-reviews call confirmed I wasn't the reader."
+}

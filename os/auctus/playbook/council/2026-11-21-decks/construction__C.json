@@ -1,0 +1,39 @@
+{
+ "slug": "construction",
+ "seat": "C",
+ "persona": "Controller of a $70M commercial and residential contractor who judges everything by margin and cash.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 6, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Leak 3 is the first consultant material I've read that gets the CCD rule right and ties unpriced field work to a job that looks like it's losing margin, and I can have a pending-CO aging report by job on my desk Monday. But it never says WIP, fade, over/under billings, pay-app cutoff or how much of my AR is sitting in retainage, and a call that starts by reading our Google reviews tells me nothing about a commercial job that bleeds in the CO log, so I'd only take it if they asked for my CO log and last WIP instead.",
+ "wrong_for_my_industry": [
+  "Leak 1, 'Untouched for 15 minutes, it moves on' -> a commercial bid invitation has a bid date weeks out. Fifteen minutes is residential speed-to-lead, and it contradicts your own scorecard line of 'a logged decision within two working days'.",
+  "Leak 1, 'Lay twelve months of invitations over your crew schedule' -> on the commercial side we sub most trades. Capacity there is PM and superintendent bandwidth and bonding capacity, not crew weeks.",
+  "The free 20-minute call, 'We read your public Google reviews and sort them into the four leaks' -> commercial owners, developers and GCs don't leave Google reviews. Change-order capture and retainage never show up there. At best this works for the residential side.",
+  "Leak 4, '5% California's cap on private-works retention' -> a statute from one state as the headline number for Leak 4. Unless I build in California it's trivia, and it isn't a cost. The number that matters is retainage receivable as a share of my AR and how long after substantial completion it actually comes in.",
+  "Cost table, 'Pending change order value, average outstanding' plus 'Your line-of-credit rate' -> this prices the CO leak as carrying cost only. The real loss is changed work that's never billed, or that settles at a discount at closeout, and that comes straight out of gross profit.",
+  "Leak 3, 'A directive is a change order, a construction change directive or a signed daily T&M ticket' -> a T&M ticket is backup, not a directive, unless the owner's authorized rep signs it and the contract treats it as one. Calling it a directive overstates what my PMs are holding.",
+  "Leak 2, 'Remind the day before a start, and confirm that morning' -> that's residential appointment logic. On commercial work, the slip notice matters because it preserves the time-extension and delay claim, and the deck never connects it to the 21-day clock it cites in Leak 3."
+ ],
+ "missing": [
+  "WIP schedule, job fade and over/under billings. That's how I see a leak every month, and the deck describes fade without ever naming it.",
+  "Pay-app cutoff: a pay app that misses the owner's or GC's cutoff pushes cash 30 days. So do missing lien waivers and sub COIs that hold up the pay app.",
+  "Retainage cash math: retainage receivable as a share of AR, and days from substantial completion to release.",
+  "My accounting side named: Sage 300 CRE, Viewpoint Vista or Spectrum, Foundation, QuickBooks, and Textura or GCPay for pay apps. 'Retainage sits in the books' doesn't say which books.",
+  "A Leak 4 row in the cost table. Retainage is the biggest cash item in the deck and it has no input line.",
+  "The arithmetic behind the $732,120, and what it is as a percent of revenue and of gross profit for a contractor my size.",
+  "Which steps are commercial and which are residential. The deck switches between Procore and A201 on one side and JobNimbus and Buildertrend on the other without saying so.",
+  "Surety and bonding impact. Fade and underbillings on the WIP are what my bonding agent reads.",
+  "What the call needs from me. A CO log and a WIP report would say they're serious. An 'office or location list' doesn't fit a contractor."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "For commercial work, replace 'we read your public Google reviews' with 'send your pending CO log and your last WIP; we show you the fade and the cash tied up in 20 minutes.' Keep reviews for residential only, and drop the location list.", "why": "Those are the inputs that would get a controller on the phone. Google reviews tell me they're looking at the wrong half of the business."},
+  {"rank": 2, "where": "What the leaks cost you, in your numbers", "fix": "Add a Leak 4 row (retainage receivable, average days past substantial completion, LOC rate). Add a Leak 3 row for the share of changed work never billed or written down at closeout, next to the carrying-cost row.", "why": "Right now the table puts no price on my biggest cash item and treats my biggest margin item as interest."},
+  {"rank": 3, "where": "No work without a signed written directive", "fix": "Add one line: unpriced changed work is cost with no revenue, and it shows up as fade and underbilling on the WIP. Add a step to hit every pay-app cutoff with lien waivers and sub COIs in hand.", "why": "That's the language of my month-end close. It turns a field-process slide into a margin-and-cash slide I'd hand to the president."},
+  {"rank": 4, "where": "Invented example. At made-up inputs, the four leaks add up to $732,120 a year", "fix": "Show the four lines of arithmetic that produce the total. Express it as a percent of revenue and a percent of gross profit on a $70M book.", "why": "A controller won't take a total to the dollar without the math behind it, and a share of gross profit is the figure I'd take upstairs."},
+  {"rank": 5, "where": "Answer fast, and make someone decide", "fix": "Split it. Commercial: bid or no-bid within two working days, checked against PM bandwidth and bonding capacity. Residential: the fast reply and the 15-minute queue.", "why": "The 15-minute rule reads as residential lead-gen to anyone on the commercial side. It also contradicts the scorecard and makes me doubt the rest of the deck."}
+ ],
+ "best_part": "Leak 3, especially the note that 'no change order, no changed work' is the wrong rule on commercial work. Under a CCD you proceed promptly and bill the undisputed amount pending final cost. Paired with 'the cost lands on the base cost code. The job looks like it is losing margin,' it's exactly right.",
+ "cut": "The California 5% retention-cap number slide. Replace it with retainage receivable as a share of AR and the days it takes to collect.",
+ "stopped_reading_at": "finished, though attention dropped at Leak 1 'Answer fast, and make someone decide' and only came back at Leak 3"
+}

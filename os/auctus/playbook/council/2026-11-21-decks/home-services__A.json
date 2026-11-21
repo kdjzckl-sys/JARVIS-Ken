@@ -1,0 +1,35 @@
+{
+ "slug": "home-services",
+ "seat": "A",
+ "persona": "Owner of a $45M residential HVAC, plumbing and electrical company with 4 NJ branches, running ServiceTitan, central call center, comfort advisors and install crews.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 6, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows my world: flue liners, the panel a heat pump can't live on, booking rate on bookable calls, the Saturday-night after-hours test. But most of it is what my coach already drilled into my CSRs and comfort advisors, it never says ServiceTitan or points me to a report, and I'm not giving 20 minutes to someone who'd sort my Google reviews when my booking and close rates are sitting right there by branch.",
+ "wrong_for_my_industry": [
+  "'A replacement sold on a service call has a three-day cancel right' -> it leaves out the buyer-initiated emergency waiver (a signed, dated statement in the buyer's own words giving up the three days). That is exactly the no-heat replacement Leak 1 opens on, and my sales manager trains on when it applies and when it doesn't. A legal slide that skips it makes me question the rest.",
+  "Leak 2 step 3, 'Give every install a permit and inspection date with an owner' -> permits and township inspections belong to my install coordinator's project schedule, not to the dispatch arrival window. It's real, but it's filed under the wrong leak.",
+  "'What the leaks cost' table, 'Where it lives: Call metrics / Invoices / Estimates / Add-on log' -> there's no 'add-on log' in my ServiceTitan. Changed install work sits as an estimate or change on the install job or project. Generic labels tell me you haven't sat in front of the screen.",
+  "'$36,000 ... a $450 ticket' -> it prices a booked call at the service ticket alone. A booked no-heat call is also a replacement lead and a membership sale, so the example understates the leak and doesn't use the number owners think in, which is the value of a booked call.",
+  "'Your trucks are not the problem' -> in a heat wave or a cold snap, tech capacity often is the problem, and some of the 'unbooked' calls are no-capacity calls rather than CSR misses. The surge rule helps, but the opening line overstates it."
+ ],
+ "missing": [
+  "ServiceTitan named, with each leak mapped to where it lives: calls and booking rate, Dispatch Board and on-the-way notifications, unsold estimate follow-up, membership recurring services.",
+  "Plumbing and electrical. I run three trades and this reads HVAC-only: no water heater swap, sewer or drain emergency, panel upgrade on an EV charger or generator.",
+  "The service-tech-to-comfort-advisor handoff (tech-generated leads), which is where most of my replacement revenue starts.",
+  "Callbacks and recalls (first-time fix), which is a known leak in every shop my size.",
+  "Who Auctus is and one real result, even anonymized. Right now there's no proof at all.",
+  "What 'with help' actually means: what you would automate or build once the basics are in place.",
+  "The cost per inbound call from marketing, which is the obvious way to make Leak 1 hurt."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What the leaks cost, on your own numbers (and every leak's steps slide)", "fix": "Name ServiceTitan (and the other major platform) and swap 'Call metrics / Invoices / Estimates / Add-on log' for the actual reports and screens: call booking rate and abandoned calls, Dispatch Board arrival windows, unsold estimates by advisor, membership recurring service events.", "why": "My office can pull every input in an hour if you tell them where it is, and naming the screen is what makes me believe you've used it."},
+  {"rank": 2, "where": "The free 20-minute call", "fix": "Offer to read my own numbers by branch (a booking-rate, unsold-estimate and membership export I send ahead) and use public reviews only as the cross-check. Add one line on who's on the call and what Auctus sells.", "why": "I already watch my reviews, and they lag and skew. My data across four branches is what would make the 20 minutes worth more than another vendor pitch."},
+  {"rank": 3, "where": "$36,000 number slide", "fix": "Rebuild it on the value of a booked call (service ticket plus the share that turns into a replacement and a membership) at the size of a $10M+ branch, or show a range from a named public benchmark instead of an invented one.", "why": "A $450-ticket-only figure understates what a lost no-heat call costs me, and ending the money section on an invented number gives me nothing to take to my COO."},
+  {"rank": 4, "where": "Leak 1-4 points slides", "fix": "Add a plumbing and an electrical example to each leak where it fits: emergency drain or sewer call rings out, water heater swap price changes on site, a panel upgrade found on an EV charger install, a generator estimate nobody follows up.", "why": "With three trades under one roof, an HVAC-only deck reads like it was written for a smaller single-trade shop."},
+  {"rank": 5, "where": "A replacement sold on a service call has a three-day cancel right", "fix": "Add the buyer-initiated emergency waiver and when it does and doesn't apply. Move the permit and inspection step from Leak 2 into Leak 3, where installs live.", "why": "My winter replacements sit right in that exception, and getting the legal slide fully right is what earns trust on everything else."}
+ ],
+ "best_part": "Leak 3: the price that moves on installs, not service calls (flue liner, gas line upsize, the panel a heat pump can't live on), with photo, approval link and signature before the crew starts, plus the honest line that no verified figure exists, so use your own records. I'd send that slide to my install manager today.",
+ "cut": "The four composite-review quote slides. Keep one at most: made-up quotes with a disclaimer are filler, and the call already promises to read my real reviews.",
+ "stopped_reading_at": "Leak 4. By then the section, fake quote, points, steps pattern is predictable and the follow-up cadence is what my coach already gave us, so I skimmed to the call slide."
+}

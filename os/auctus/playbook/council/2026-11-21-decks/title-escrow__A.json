@@ -1,0 +1,35 @@
+{
+ "slug": "title-escrow",
+ "seat": "A",
+ "persona": "President and owner of a 25-person NJ title agency, 3 offices (attorney-driven North Jersey plus escrow closings in the south office), on SoftPro Select.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 8, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is my world: CCOs, payoff letters, CTC to a balanced CD, attorneys who quietly stop sending orders, and the seven-business-day board is something my closing managers could start Monday in SoftPro. I'd take the call only if it runs on my order log by source, not my Google reviews, because the attorneys and lenders who feed me files don't write reviews, and two slides tell me SoftPro can't do things I know it can.",
+ "wrong_for_my_industry": [
+  "'SoftPro and Qualia can send milestone emails... The attorney is not on the distribution' (Leak 1 split) -> That's how we set it up, not where SoftPro stops. The buyer's and seller's attorneys sit on the contacts screen and can be added to any automated email. Calling it a system limit tells a SoftPro shop you haven't used it.",
+  "'It will not write a plain sentence for the attorney or flag a stale file' (Leak 4 split) -> SoftPro Process Automation and a custom report can flag a file with no activity in X days. The gap is that nobody wrote the rule, not that the software can't.",
+  "The 40% wire-change slide sits inside Leak 1, and the scorecard tags the wire-confirmation question 'Callback' -> Calling back to verify a wire is a fraud control. It has nothing to do with the return-the-attorney's-call problem. Putting them together muddles both, and wire fraud is the one my underwriter and my E&O carrier actually ask me about.",
+  "'Your title fees are over the estimate and I have to cure it' (Leak 3) -> In NJ the premium is a filed rate. What usually blows tolerance is a lender LE built on a stale or wrong quote, or endorsements and municipal search or CCO fees added late. The slide implies our number moved, when more often our quote was never used.",
+  "'Answer in minutes and copy the attorney' (Leak 1 steps) -> Mild. On a South Jersey escrow closing there's often no attorney on the file, so the realtor and the loan officer are the ones to copy."
+ ],
+ "missing": [
+  "Realtors as a referral source, and the North Jersey attorney-closing vs South Jersey escrow-closing split. My offices don't run the same way.",
+  "Post-closing: recording rejections, final policies sitting unissued, and unrecorded discharges. NJ has an affidavit-of-payment route for those, and the deck gives them one line.",
+  "The labor cost: processor hours spent answering 'where are we' calls. The deck only prices lost referrers.",
+  "The real NJ stall causes named in the quiet-file leak: municipal tax and utility searches, CCO and smoke or CO certificate inspections, open permits.",
+  "Score bands for the scorecard. I score myself a 9 out of 16 and don't know whether that's bad.",
+  "Any real evidence: one anonymized title agency's before and after, even a single number.",
+  "Purchase vs refi mix. My net fee per file is very different between the two, and the worksheet uses one average."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What you get from the free 20-minute call", "fix": "Drop public Google reviews as the input. Ask for a 90-day SoftPro order-by-source export and show me which attorneys, lenders and agents sent fewer files, priced at my net fee.", "why": "Title referrers don't write Google reviews, and 'your rough monthly cost on your numbers' doesn't follow from an office list plus reviews. Show me which of my attorneys went quiet and I book."},
+  {"rank": 2, "where": "Leak 1 (the 40% slide) and the scorecard", "fix": "Move the wire-change stat and the phone-confirmation question into Leak 3 next to 'reverify payoff by phone before any wire', and retag that scorecard row under Figures.", "why": "It confuses callback verification with returning calls, and it buries the one risk I lose sleep over inside a customer-service leak."},
+  {"rank": 3, "where": "The four 'What your system does / Where it stops' splits", "fix": "Reframe them as setup gaps, not software limits. Name the actual SoftPro lever: the attorney contact on milestone automation, a custom original-closing-date field, a no-activity Process Automation rule, a fee-quote vs settlement-statement variance report.", "why": "Anyone who runs SoftPro knows it can do most of this. Overstating the limits costs you trust in the first leak, and naming the exact setting makes the deck usable this week."},
+  {"rank": 4, "where": "Price your worst leak in your own numbers / invented example", "fix": "Show the formula that turns the six inputs into dollars, apply the contribution margin the worksheet asks for (the example uses the gross net fee), and add a second line for the slipped-closing leak: closings a month x late share x cost per reschedule.", "why": "Right now the worksheet asks for margin and closing data that the math never uses, and only one of the four leaks gets a dollar figure."},
+  {"rank": 5, "where": "Score your agency before you spend a dollar", "fix": "Add score bands (for example 0-5, 6-11, 12-16) with one line each on what they mean, match the leak tags to the leak names, and add one row for referrals from realtors and lenders.", "why": "A scorecard with no read-out is a dead end. I need to know whether my number is a problem before I pick up the phone."}
+ ],
+ "best_part": "'Watch the next seven business days every morning': keep the original closing date as its own field, run a daily board with package and CD status, and call the same day when no CD is out six to seven business days before closing. I'd hand that slide to my three closing managers Monday.",
+ "cut": "The four composite-quote slides. They're labeled as invented, so each one adds a slide and no information. Fold one line of each into its Leak section slide.",
+ "stopped_reading_at": "finished"
+}

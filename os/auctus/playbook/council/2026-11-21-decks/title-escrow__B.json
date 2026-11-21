@@ -1,0 +1,35 @@
+{
+ "slug": "title-escrow",
+ "seat": "B",
+ "persona": "Closing and escrow operations manager at a 25-person NJ title agency; schedules closings and chases lender conditions.",
+ "scores": {"relevance": 8, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 8, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It talks the way my office does: CTC, CD, CCO, payoff letters, SoftPro, discharge. The seven-business-day board and the original-closing-date field are things I can set up Monday without asking anyone. But it files wire verification under the wrong leak, never mentions lender conditions, and the call depends on Google reviews that my attorneys and loan officers never write, so I'd hand the scorecard to my owner and let him decide about the call.",
+ "wrong_for_my_industry": [
+  "'Reverify payoff and proceeds instructions by phone before any wire when a figure changes late' -> callback verification to a number we already hold happens on every payoff and every proceeds instruction, not only when something changes late. Our underwriter and E&O carrier expect that as the floor.",
+  "'On closing morning, confirm the seller's CD is ready before anyone sits down' -> closing morning is too late. Seller figures get balanced against the lender's CD and approved the day before, and plenty of NJ shops run the seller side on an ALTA settlement statement.",
+  "Scorecard: 'Is every wire or payoff change confirmed by phone to a number you hold?' filed under Callback -> that's a figures and wire-fraud control, not a callback problem. The 40% wire stat sitting inside Leak 1 has the same problem.",
+  "'Message within minutes of every order' vs the scorecard's 'named reply the same day' -> the two don't match, and minutes isn't realistic for an order that lands through a lender portal at 4:55.",
+  "'Compare against an office you left alone' -> a 25-person agency usually has one or two offices, so there's no control office to compare against.",
+  "'We read your public Google reviews and sort them into the four leaks' -> the people who send us files (attorneys, loan officers, realtors) don't leave Google reviews. We have a handful of consumer reviews, and the real complaints arrive by phone and email."
+ ],
+ "missing": [
+  "Lender conditions: the outstanding conditions list, who owes what (CPL, wire instructions, payoff, CCO, smoke/CO cert) and by when. That's what actually holds up clear to close, and it's half my day.",
+  "NJ-specific figures that move: added and omitted assessments, final water and sewer reads, the graduated mansion tax and realty transfer fee now falling on the seller, and the fact that TIRSA filed rates mean the premium rarely moves but endorsements and search fees do.",
+  "The staff-time cost of inbound status calls (calls per processor per day x minutes). That's how the quiet-file leak actually shows up for me.",
+  "Any real data behind the opening claim that referrers leave because information didn't move. Right now it's just asserted.",
+  "Post-closing as numbers: recording rejections, days to record, days to policy issued. It gets only one line.",
+  "Realtors as a referral source, especially in South Jersey, where an attorney often isn't at the table."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What you get from the free 20-minute call", "fix": "Replace or back up the Google-review read with something that reflects where title complaints actually live: an export of reschedules and moved closing dates from SoftPro or Qualia, a week of status-call counts, or a sample of attorney and LO emails.", "why": "A title agency has a dozen consumer reviews and zero from the attorneys who send files, so the hook reads like it was built for a different business and I'd doubt the call would find anything."},
+  {"rank": 2, "where": "Score your agency before you spend a dollar", "fix": "Move the wire/payoff phone-confirmation question from Callback to Figures, and move the 40% wire-instruction stat from Leak 1 into Leak 3 next to the reverify step.", "why": "Filing a wire-fraud control under 'call nobody returned' makes me wonder whether the author knows which desk owns what."},
+  {"rank": 3, "where": "Explain every moved line before the statement goes out", "fix": "Make step 3 a phone callback on every payoff and proceeds instruction on every file, not only on late changes. Add the NJ items that actually move: added/omitted assessments, final water/sewer reads, the seller-paid graduated mansion tax and RTF.", "why": "'Only when it changes late' is weaker than what my underwriter already requires, and naming NJ movers would show it was written for NJ."},
+  {"rank": 4, "where": "Watch the next seven business days every morning", "fix": "Add an outstanding-lender-conditions column to the daily board (condition, who owes it, due date), plus CCO and smoke/CO cert status. Move the seller figure check from closing morning to the day before, balanced and approved against the lender's CD.", "why": "Chasing conditions is what decides whether a closing holds, and closing morning is too late to find a seller figure that's off."},
+  {"rank": 5, "where": "Price your worst leak in your own numbers", "fix": "Give the timing and quiet-file leaks their own arithmetic (reschedules x staff hours x loaded cost; status calls per day x minutes) and actually use the contribution margin you list instead of the net fee.", "why": "The closings and reschedule inputs never become a dollar figure, and the cost I feel every day is staff hours, not just referral revenue."}
+ ],
+ "best_part": "The 'what your system does / where it stops' split slides that name SoftPro and Qualia, together with the daily seven-business-day board that keeps the original closing date as its own field. I can put that in place this week.",
+ "cut": "Fold the four composite quote slides into their section slides. Each one takes a full slide and admits it's made up, so it adds a click without adding evidence.",
+ "stopped_reading_at": "Price your worst leak in your own numbers"
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "law-firms",
+ "seat": "B",
+ "persona": "COO of a 110-lawyer NYC firm who doubts any consultant understands law-firm intake and conflicts.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 6, "credibility": 6, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Better than the usual consultant deck: whoever wrote it knows a conflicts hit sits in a partner's inbox for days and that a holding message can create a Rule 1.18 prospective-client duty. But the conflicts escalation path would not clear anything, the pre-open write-off number would not survive my CFO, the 'three handoffs' slide lists two, and the call is prepped on Google reviews my institutional clients never write, so I would only book if the call ran on my own intake timestamps.",
+ "wrong_for_my_industry": [
+  "'Associates often start work before the number exists. That time gets written off.' -> Most firms my size park pre-open time on a pending or holding number and transfer it once the matter opens; it is not written off by default. The real exposure is time that never gets entered, write-downs because the client never authorized pre-engagement work, and work done before conflicts clear, which is an ethics and disqualification problem, not only a revenue one.",
+  "'Monthly fees at risk: A x B x C x D' -> Treats 100 percent of pre-open hours as lost. Without an input for the share actually written off or never recorded, the number is inflated and my CFO discards it in one sentence.",
+  "'Move a hit to a second reviewing partner after a time you set.' -> A substantive hit is resolved by the relationship partner of the existing client together with conflicts counsel or the GC's office, often with a waiver or consent letter. Handing it to some other partner does not clear it; escalation goes to risk management or the new business intake committee.",
+  "'Conflicts search, then a partner clears each hit.' -> In a 110-lawyer firm a conflicts analyst runs and triages the search and partners only see the hits that matter. The chain also skips waivers, ethical screens and intake committee approval, which is where my real days go.",
+  "'We read your public Google reviews and sort them into the four leaks.' -> General counsel and institutional clients do not leave Google reviews. For a commercial firm this is close to empty data and reads as consumer-practice framing (PI, family, immigration).",
+  "'Intapp, Elite and Clio can route an intake form and flag a hit.' -> Clio is a small-firm tool. Firms my size run Intapp Open/Conflicts with Elite 3E or Aderant, and docketing on CompuLaw or Aderant calendaring, none of which is named on the dates leak.",
+  "'# Three handoffs where a date gets lost' -> Only two handoffs are listed.",
+  "'Pull the four numbers and score the 15 questions.' -> The scorecard has 8 questions, and 'rerun week 1' refers to a week the plan never defines."
+ ],
+ "missing": [
+  "New York's written engagement letter rule (22 NYCRR Part 1215) next to the Rule 1.18 note; that is the NY rule my intake team actually works to.",
+  "Lateral partner and lateral hire conflicts, the intake that hurts most in a NYC firm.",
+  "Conflict waivers and consent letters, and ethical screens in iManage or NetDocuments.",
+  "New business intake committee or risk approval, plus credit and KYC checks, as steps in the chain.",
+  "A turnaround benchmark for matter opening, e.g. median days from request to matter number and which stage holds the most days.",
+  "Billing in billing-partner terms: pre-bill (proforma) review, realization and write-downs as the metric, LEDES/UTBMS and the e-billing platforms clients push us onto.",
+  "Bands for the scorecard: what a 6 versus a 14 out of 16 means.",
+  "What happens to my numbers on the call, who sees them, and that no client names are needed."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Drop the Google-review read. Ask instead for a 90-day anonymized export of new-matter requests with four timestamps (request, conflicts cleared, letter signed, matter opened), no client names, and promise back the median days per stage and the stage that holds the most.", "why": "My clients do not write reviews; my leak shows in intake timestamps, and an anonymized timestamp file is something my GC would actually let out of the building."},
+  {"rank": 2, "where": "The chain from request to matter number / What the time worked before a matter opens costs you", "fix": "Replace 'That time gets written off' with the pending-matter reality, and add an input E for the share of pre-open time later written off or never entered, so the formula is A x B x C x D x E.", "why": "One overstated line gives my CFO the reason to throw out the whole cost slide, and that slide is the reason I would forward this deck."},
+  {"rank": 3, "where": "Speeding up the intake chain", "fix": "Make step 3 escalate an aged hit to conflicts counsel, the GC or the intake committee, not 'a second reviewing partner', and add a waiver/consent-letter and ethical-screen step.", "why": "This is the exact place I am testing whether you have sat in a conflicts meeting; get the owner wrong and I stop believing the rest."},
+  {"rank": 4, "where": "Three handoffs where a date gets lost / Your first 30 days", "fix": "Add the missing third handoff (court or opposing counsel to docketing is the obvious one), change '15 questions' to 8, define 'week 1', and add score bands under the scorecard.", "why": "A COO reads small errors as a preview of how you would handle my data and my partners."},
+  {"rank": 5, "where": "Where your system stops / A holding message can imply you took the matter", "fix": "Name the stack a 50 to 200 lawyer firm runs (Intapp Open/Conflicts, Elite 3E or Aderant, iManage or NetDocuments, CompuLaw) and add the NY Part 1215 engagement-letter rule beside Rule 1.18.", "why": "The right vocabulary is the fastest proof you understand law-firm intake rather than small-office practice management."}
+ ],
+ "best_part": "The 'Where your system stops' split: 'A partner sits on a hit for four days. Audit who acts on each alert. Do not buy a new alert.' That is the one line that sounds like someone who has watched a real intake queue, and the Rule 1.18 holding-message note right after it is a close second.",
+ "cut": "The '$8,748 a year for each of 20 equity partners' framing. At NYC profits per partner it reads as a rounding error and makes the problem look small; show the firm-level annual figure and the realization points instead.",
+ "stopped_reading_at": "Leak 4 (A client who has to ask for an update is already unhappy); generic client-service advice, so I skimmed it and picked back up at the cost table."
+}

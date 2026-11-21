@@ -1,0 +1,34 @@
+{
+ "slug": "home-services",
+ "seat": "B",
+ "persona": "GM running the call center, dispatch and install schedule at a 4-branch NJ HVAC/plumbing/electrical company",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 6},
+ "overall": 7,
+ "why": "This is my actual week: booking rate by CSR, an after-hours path nobody has tested since last winter, dispatch not owning the slip, and an install lead agreeing to a liner on site with nothing signed. I'd take the call if I knew who was on the other end and that it isn't an answering-service pitch, and the legal slide needs the emergency waiver before I'd hand it to my comfort advisors.",
+ "wrong_for_my_industry": [
+  "\"A replacement sold on a service call has a three-day cancel right\" -> true as far as it goes, but it leaves out the bona fide emergency waiver. A no-heat changeout in January does not sit three business days; the customer signs a handwritten waiver. Read as written, my install board stops every same-day replacement.",
+  "\"Give every install a permit and inspection date with an owner\" (Leak 2 steps) -> permits and inspections move install dates, not the 8-to-12 arrival window on a service call. It belongs with install scheduling, or Leak 2 should split service windows from install dates.",
+  "\"Service calls usually hold. The customer signs the flat-rate estimate on the tablet.\" -> that is an HVAC truth. On plumbing, a drain or sewer call changes price the moment the camera goes in, and that is a service call, not an install.",
+  "\"$36,000 a month per branch\" -> that is gross ticket revenue, and it assumes every extra booked call completes at the average ticket. My owner will ask what it is at margin after cancels and no-charge calls."
+ ],
+ "missing": [
+  "The emergency waiver under the cooling-off rule, and what the crew can and cannot start before day three on a covered sale.",
+  "Plumbing and electrical examples. The audience line names them (and roofing), but every example is HVAC: no-heat, flue liner, comfort advisor, tune-up. Water heater replacements, sewer lines found on camera, service upgrades waiting on the utility are where my other two trades leak.",
+  "Cost math for Leaks 2 to 4. Only Leak 1 gets a worked number; there is no formula for open estimates or lapsed members.",
+  "Membership inputs in the cost table: active members, renewal rate, tune-ups due versus booked. Leak 4 has no number at all.",
+  "A key for the scorecard (what 0, 1 and 2 mean, what a total out of 16 says) and a column per branch, since I'd score four branches separately.",
+  "Recalls: repeat visits within 30 days. For a dispatcher, that is a leak I watch every week, and it isn't here.",
+  "Tech-generated leads handed to the comfort advisor. That's where most of my replacement estimates start, and the follow-up leak begins there.",
+  "Who 'we' is on the call, and what happens if the answer is 'with help'."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "A replacement sold on a service call has a three-day cancel right", "fix": "Add one line on the bona fide emergency waiver (the customer's own signed, handwritten statement) and a rule: no crew starts on a covered sale before day three unless the waiver or the cancel notice is on file.", "why": "My winter install board runs on same-day no-heat changeouts. Without the waiver I either ignore this slide or think I can't install for three days, and either way I stop trusting the compliance part."},
+  {"rank": 2, "where": "What the leaks cost, on your own numbers / Your first 30 days", "fix": "Reconcile 'pull the four numbers' with the six inputs in the table, and add a one-line formula per leak: calls x booking gap x ticket; open estimates x close-rate gap x replacement ticket; lapsed members x tune-up plus replacement value.", "why": "This is the slide I'd actually fill in this week, and right now I don't know which four numbers you mean or how to turn Leaks 3 and 4 into dollars."},
+  {"rank": 3, "where": "The four @quote slides", "fix": "Cut to one composite slide for the whole deck, or replace them with a count of the pattern ('of the reviews we read, X mention a missed window').", "why": "Four slides of invented quotes from people who say they'll read my real reviews on the call undercuts the one thing that makes the call interesting. I skipped all four."},
+  {"rank": 4, "where": "The leak is on installs, not service calls / The proposal sits and the member lapses", "fix": "Add one plumbing and one electrical case to Leaks 3 and 4: a water heater replacement that turns into an expansion tank and a venting change, a sewer line found on camera, a panel upgrade waiting on the utility.", "why": "Half my calls are plumbing and electrical. As written it's an HVAC deck with the other trades named in the subtitle, and my plumbing manager won't read past slide 3."},
+  {"rank": 5, "where": "The free 20-minute call", "fix": "Name who runs the call, and say what it is not: not an answering service, not a software demo, no contract on the call. List the two or three numbers I should bring for 'rough monthly cost on your numbers'.", "why": "I get pitched by answering services and marketing agencies every week. The reviews sorted by branch is a real hook, but I won't book a stranger without knowing it isn't one more of them."}
+ ],
+ "best_part": "The split slide: 'Your platform sends the text. Someone has to own the slip.' and 'Dispatch, not the tech, moves the window.' It's the first thing anyone has sent me that doesn't tell me to buy another tool, and it names the dispatch rule I don't have written down.",
+ "cut": "The four composite quote slides, one per leak. Cut them to one or none.",
+ "stopped_reading_at": "finished"
+}

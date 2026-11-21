@@ -1,0 +1,38 @@
+{
+ "slug": "law-firms",
+ "seat": "C",
+ "persona": "General counsel and risk-management partner at a 75-lawyer NJ/NY firm; reads anything touching client confidentiality, engagement letters and AI use for ethics problems.",
+ "scores": {"relevance": 8, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 6, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It knows what intake, conflicts, docketing and outside-counsel-guideline billing actually look like, and the holding-message note and the 'before you automate' slide are the first vendor material I've seen that raises the confidentiality problem before I have to. But it never says who is asking or what they would do with our data, it cites one NY rule for an NJ/NY firm, and its fee-at-risk math would not survive our CFO, so I'd forward it to the COO with an 'NDA first, and I see the data terms' note rather than book the call myself.",
+ "wrong_for_my_industry": [
+  "'Associates often start work before the number exists. That time gets written off.' -> Most firms hold pre-open time on a pending or unopened-matter number and transfer it once the matter issues; only part of it is written off. The bigger problem is work done before the conflict clears, which is a disqualification and confidentiality exposure, not just a billing loss.",
+  "'Monthly fees at risk: A x B x C x D' -> Treats every hour worked before the open date as lost. The input should be pre-open hours actually written off, times realized rate. Our CFO would cut this number in thirty seconds and the deck would lose the room.",
+  "'[NY Rule 1.18]' -> We are an NJ/NY firm; NJ RPC 1.18 governs half our intake and is not cited. The engagement-letter step also skips the reasons the letter is mandatory: NY 22 NYCRR Part 1215 and NJ RPC 1.5(b).",
+  "'Three handoffs where a date gets lost' -> Only two handoffs are listed. In the leak where the stakes are malpractice, a missing bullet reads as careless.",
+  "'Pull the four numbers and score the 15 questions' -> The scorecard shows 8 questions, and 'rerun week 1' refers to a week the plan never defines.",
+  "'We read your public Google reviews and sort them into the four leaks' -> A 75-lawyer business firm has a handful of Google reviews, mostly from individual clients. The corporate GCs who hire us do not post about conflict clearance or e-billing rejections, so this is a consumer-firm method.",
+  "'Intapp, Elite and Clio' -> Aderant, common at our size, is missing, and Leak 2 names no docketing system at all (CompuLaw, LawToolBox), even though docketing is where the system-versus-person gap matters most."
+ ],
+ "missing": [
+  "Who 'we' are and what work they have done for law firms. No name, no credentials, no NJ/NY bar familiarity.",
+  "How the sender handles our data: an NDA, retention, subprocessors, and whether anything we share is put into an AI model or used to train one.",
+  "The actual AI-ethics authorities: ABA Formal Opinion 512 (2024), the NJ Supreme Court's preliminary guidelines on lawyers' use of AI (2024), and the NYSBA AI Task Force report (2024).",
+  "Vendor due diligence framed as Rule 1.6(c) and Rule 5.3, plus when informed client consent is needed before confidential information goes into a self-learning tool.",
+  "A non-engagement (declination) letter step for matters the firm turns down after a conflict hit. It is a core intake risk control and pairs with the holding message.",
+  "The malpractice angle on Leak 2: missed and miscalendared deadlines are a leading claim category, and our carrier asks about docket control and second-check procedures on the application.",
+  "How AI-assisted work gets billed, since outside-counsel guidelines and Opinion 512 both speak to it.",
+  "A 'where your system stops' slide for docketing in Leak 2, matching Leaks 1 and 3."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Before you automate anything", "fix": "Name the authorities (ABA Formal Op. 512, NJ Supreme Court AI guidelines, NYSBA AI Task Force) and tie the checklist to Rules 1.6(c) and 5.3. Then add one line on your own terms: NDA before any data, no client data needed, nothing we send goes into a model or is retained past the engagement.", "why": "This is the first slide a GC checks. Right now it hands me a vendor-diligence checklist and doesn't answer it for the vendor that wrote it."},
+  {"rank": 2, "where": "What the time worked before a matter opens costs you", "fix": "Change input C to 'average pre-open hours written off' (from write-off or transfer reports, not timekeeping), and say plainly that pre-open time is often transferred, not lost. Add one line that work before conflicts clear is a risk exposure on top of the fee loss.", "why": "An overstated number tells finance the author doesn't know how pending time works, and it loses the risk partner's support too."},
+  {"rank": 3, "where": "Three handoffs where a date gets lost", "fix": "Add the missing third handoff: e-filing notices (NYSCEF, NJ eCourts) landing in one attorney's inbox instead of docketing. Add a 'where your system stops' split naming CompuLaw or LawToolBox, and one line that docket control is what malpractice carriers price.", "why": "The title promises three and shows two, in the leak where a mistake becomes a claim. Fixing it turns a client-service point into a risk point I can take to the executive committee."},
+  {"rank": 4, "where": "A holding message can imply you took the matter", "fix": "Cite NJ RPC 1.18 alongside NY Rule 1.18. Add a sibling step for a non-engagement letter when the firm declines. In 'Speeding up the intake chain', note that the engagement letter is required under NY Part 1215 and NJ RPC 1.5(b), not just good practice.", "why": "This slide is the best thing in the deck. Making it bi-state makes it something I would hand to our intake team as-is."},
+  {"rank": 5, "where": "The free 20-minute call", "fix": "Say who you are in one line. Replace 'we read your public Google reviews' with something a business firm actually has, such as e-billing rejection reports or a client-feedback survey we share under NDA. Keep 'Nothing else', and say how 'your numbers' get to you without us sending financials cold.", "why": "Google reviews don't reflect how a 75-lawyer business firm loses clients, so the hook reads as built for a consumer practice. An anonymous sender asking for numbers is a call I would block, not book."}
+ ],
+ "best_part": "The note 'A holding message can imply you took the matter': no representation until the search clears and a letter is signed, and don't send confidential documents yet. It's correct, it's the risk partner's own instinct, and it is the reason I read the rest.",
+ "cut": "The four composite-quote slides. However honestly they are labeled, invented quotes are not evidence and they take four slides. Fold one line of each into its section slide.",
+ "stopped_reading_at": "finished, but skimmed from Leak 3 through Leak 4; 'Before you automate anything' pulled me back in"
+}
