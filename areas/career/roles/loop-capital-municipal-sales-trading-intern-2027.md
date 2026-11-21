@@ -84,7 +84,7 @@ Expect Paycor's standard fields:
 | Email / Phone | lionelke@shu.edu / 917-703-1115 |
 | LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
 | School / degree / major | Seton Hall University, Stillman School of Business · BS · Mathematical Finance |
-| GPA | 3.8 |
+| GPA | 3.9 |
 | Expected graduation | **May 2029** |
 | Authorized to work in the US? | **Yes** (`profile.yml`) |
 | Require sponsorship? | **No** (`profile.yml`) |
@@ -144,3 +144,4 @@ Expect Paycor's standard fields:
 - 2026-11-07 re-fire hunter: Paycor Job Id 417 re-read first-party (HTTP 200): 'Municipal Sales & Trading 2027 Summer Intern', 1 opening, $22.00 - $30.00 per hour, June 7 - August 13, 2027, 'rising college Junior or Senior in Summer of 2027', no close stated. REBUILT against the S&T PDF's own text (pdftotext). Two defects, not one: the 'Stillman Exchange staff writer' line AND the WOW Brand 1,100+ opener (WOW is not on the S&T PDF either). The letter now runs on rates (FOMC, wording matched to the PDF's '18.5 points better at equal false-alarm cost'), credit (Acquisition Network 300+, with 'never touched' kept honest), and the buyer (Hall Street Fund committee). The short answer is rebuilt the same way. The referral path is corrected: two CRM files exist. drafted-stale -> drafted, resume_as_of 2026-11-07. **The fresh-context reviewer was NOT run on this rebuild.** `reviewed: 2026-10-15` refers to the superseded text, so read the letter once before pasting. Taxable goes first, unchanged.
 - 2026-11-08 hunter: Paycor Job Id 417 re-read first-party. Page still shows 'Apply for this Position', no closing date, 'Chicago, IL and New York, NY' (select New York), pay '$22.00 - $30.00 per hour', eligibility verbatim 'Enrollment as a rising college Junior or Senior in Summer of 2027 with a record of high academic achievement'. The candidate note's 'eligible: no' is wrong (he is a rising junior in Summer 2027); eligible stays yes. Unchanged, open, packet drafted.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

@@ -50,7 +50,7 @@ the one retrievable description is an aggregator, and the role is not on Invesco
 ## Eligibility check
 
 Aggregator text (not a source) says bachelor's candidates graduating by summer 2028, GPA 3.2+. Kenneth is class of 2029, GPA
-"Expected 3.8" on the resume. Class-year miss: `eligible: no`, kept (not killed) under the standing class-year rule. Work
+3.9 on the resume. Class-year miss: `eligible: no`, kept (not killed) under the standing class-year rule. Work
 authorization wording ("permanent US work authorization, no sponsorship incl. OPT/CPT") is aggregator-reported; confirm first-party.
 
 ## Verification attempt (2026-11-08)
@@ -73,3 +73,4 @@ None. Unverified.
 
 ## Log
 - 2026-11-08 - Sourced from a Simplify lead. First-party check failed: not on Invesco's Workday (IVZ / IVZearlycareers). Filed `unverified`, revisit 2026-11-22. If a first-party Investments Intern posting appears, re-score; else kill at the revisit.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

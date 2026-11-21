@@ -348,12 +348,19 @@ def cover_letter_pdf(r: dict) -> str:
     return str(hits[0]) if len(hits) == 1 else ""
 
 
-def posting_txt(slug: str) -> Path | None:
-    p = POSTINGS / f"{slug}.txt"
+def posting_txt(slug: str, d: Path | None = None) -> Path | None:
+    """The posting text on disk for a role. Only a TRAILING term suffix (-2027, -s2027) is dropped for the fuzzy
+    match: the old `-20dd.*` cut "rbc-2028-capital-markets-..." down to "rbc" and scored the 2028 S&T page against
+    the 2027 Delaware origination posting (OUTCRY, 2026-11-20)."""
+    d = d or POSTINGS
+    p = d / f"{slug}.txt"
     if p.exists():
         return p
-    stem = re.sub(r"-(?:s20\d\d|20\d\d.*)$", "", slug)
-    hits = sorted(POSTINGS.glob(stem + "*.txt"))
+    stem = re.sub(r"-s?20\d\d$", "", slug)
+    hits = set(d.glob(slug + "-*.txt"))  # the same slug plus a suffix, e.g. a dated snapshot
+    if stem != slug:
+        hits |= set(d.glob(stem + "*.txt"))
+    hits = sorted(hits)
     return hits[0] if len(hits) == 1 else None
 
 

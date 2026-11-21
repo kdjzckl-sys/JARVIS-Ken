@@ -83,7 +83,7 @@ name, the session dates and media vocabulary he doesn't have, so nothing gets ad
 
 > Dear FOX Internship Recruiting Team,
 >
-> I've spent this year on the part of selling that happens before the pitch: finding the right buyer and earning the meeting. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and I'm applying to the Summer 2027 Ad Sales program to learn the part I haven't done, which is pricing and selling inventory at the scale of FOX Sports, FOX News and Tubi.
+> I've spent this year on the part of selling that happens before the pitch: finding the right buyer and earning the meeting. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and I'm applying to the Summer 2027 Ad Sales program to learn the part I haven't done, which is pricing and selling inventory at the scale of FOX Sports, FOX News and Tubi.
 >
 > At Auctus Systems & Ops, the AI consultancy I founded, I own every stage of the sale, from positioning and pricing through discovery calls and proposals. As a business development intern at WOW Brand in New York, I rebuilt the team's prospecting into a systematic process and grew its verified pool of small-business owners from 61 to more than 1,100. As Co-Vice President of our student-managed fund, I organize its speaker events and office visits, so hosting senior professionals is already part of my week.
 >
@@ -149,3 +149,4 @@ talent" as a top-candidate trait. Answer from what you actually watch.
 - 2026-11-12 — deadline re-verify (https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US): HTTP 200, 'Apply Now' live, 'Job Posting Date: September 28, 2026', verbatim 'General Application Deadline: Sunday, January 10, 2027'; 'Current class standing of sophomore, (second-year college student) or above'; '$20.00 per hour'. Unchanged, 59 days.
 - 2026-11-15 19:35 ET (hunter daily): foxcareers.com R50034000 HTTP 200, re-read verbatim: "General Application Deadline: Sunday, January 10, 2027". 56 days. Packeted, deferred above the cap by close date. Revisit 12-15.
 - 2026-11-17 hunter-daily: re-read foxcareers.com R50034000 (HTTP 200): 'Deadline: January 10, 2027'. 54 days. Queue slot 5.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

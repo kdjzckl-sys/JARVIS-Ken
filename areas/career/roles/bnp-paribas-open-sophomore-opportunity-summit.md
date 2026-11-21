@@ -51,7 +51,7 @@ is owed (score >= 70, open); nothing is built in this step.
 **This supersedes the 10-07 and 10-27 reads.** The earlier window (Winter 2027 - Spring 2028) came from the January
 2026 brochure and was last cycle's class of 2028. The current first-party job page, retrieved 2026-11-08, says
 "Winter 2028 – Spring 2029 graduation date." Expected May 2029 sits in Spring 2029, so `eligible: yes` on the
-page's own words. GPA 3.3+ is "preferred", not a floor; the resume shows Expected 3.8.
+page's own words. GPA 3.3+ is "preferred", not a floor; the resume shows 3.9.
 
 **Dates.** Posting date "September 15, 2026". Event "January 13th & January 14th" with no year printed. The
 candidate list said Jan 14-15, 2027; that was the 2026 brochure's dates for the January 2026 edition. **No
@@ -128,3 +128,4 @@ Two BNP contacts are in the CRM: `areas/network/contacts/alexa-brennan.md` (Anal
 - 2026-11-08 (hunter): VERIFIED first-party via usa.bnpparibas/en/jobs/open-sophomore-opportunity-summit/ (BNP's US site; group.bnpparibas still 403s). Window is now "Winter 2028 – Spring 2029", so eligible: yes (the earlier "no" came from last cycle's brochure). Global Markets named. Posted 2026-09-15, no deadline, Jan 13 & 14 (no year). Apply link is the bwelcome.hr.bnpparibas ATS (href only; not opened). unverified -> open, score 83. Gate: pass.
 - 2026-11-08 ~09:00 (hunter re-fire, packet mode): page re-read first-party (usa.bnpparibas, HTTP 200). Window, the Jan 13 & 14 dates, the 2028 SA interview line and the Global Markets description were all quoted from the live text. Still no deadline. Packet built on the S&T PDF, Global Markets only. ATS exit 0, hard checks PASS, 30.0%. reviewer: NOT RUN (box under its RAM floor, no subagents). packet: drafted, resume_as_of 2026-11-08. Nothing submitted.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

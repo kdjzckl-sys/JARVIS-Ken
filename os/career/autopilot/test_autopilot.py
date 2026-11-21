@@ -268,6 +268,18 @@ class PostPieces(unittest.TestCase):
         card, _ = A.negotiation_card(r, "", "", A.dt.date(2026, 11, 20), [r])
         self.assertIn("Don't mention another process", card)
 
+    def test_posting_txt_never_crosses_roles(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "rbc-2027-global-markets-summer-analyst-origination-delaware.txt").write_text("x", encoding="utf-8")
+            (d / "fox-ad-sales-intern.txt").write_text("x", encoding="utf-8")
+            self.assertIsNone(A.posting_txt("rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst", d))
+            self.assertEqual(A.posting_txt("fox-ad-sales-intern-s2027", d).name, "fox-ad-sales-intern.txt")
+            self.assertIsNone(A.posting_txt("rbc-capital", d))
+            (d / "ms-early-insights-2026-10-16.txt").write_text("x", encoding="utf-8")
+            self.assertEqual(A.posting_txt("ms-early-insights", d).name, "ms-early-insights-2026-10-16.txt")
+
     def test_ready_posts(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:

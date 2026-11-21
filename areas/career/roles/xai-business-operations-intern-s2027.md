@@ -62,7 +62,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 **Cover letter (optional field) — paste:**
 > My work outside class is business operations built in code. At WOW Brand, as a business development intern, I rebuilt guest acquisition from manual prospecting into a systematic sourcing process and took the verified pool of New York small-business owners from 61 to 1,100+. At Auctus Systems & Ops, my AI consultancy, I do the same for operators: find the step a team runs by hand and build the system that replaces it.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8. I've done the analytical side of business work at Acquisition Network, screening 300+ lower middle-market companies through CIMs, P&Ls and full financial statements, and the team side at the Hall Street Fund, where I oversee the pitch process and interview incoming analysts alongside the Presidents. I can work full time, on site in New York, for 12 consecutive weeks from May or June 2027.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. I've done the analytical side of business work at Acquisition Network, screening 300+ lower middle-market companies through CIMs, P&Ls and full financial statements, and the team side at the Hall Street Fund, where I oversee the pitch process and interview incoming analysts alongside the Presidents. I can work full time, on site in New York, for 12 consecutive weeks from May or June 2027.
 
 **Referral path:** none in CRM.
 
@@ -75,3 +75,4 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

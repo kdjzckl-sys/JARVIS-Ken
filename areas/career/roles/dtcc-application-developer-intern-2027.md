@@ -39,7 +39,7 @@ last_verified: 2026-11-08
 Strongest stack match of the three DTCC seats and the weakest career vector. He ships production software, and the posting's preferred list (Python, TypeScript, SQL, APIs, Git) reads like his repo. But it is a software seat at a clearing utility, with no markets desk exposure, aimed at Computer Science / IT / MIS majors. His stack earns more in the AI-startup lane, where class year is ignored and what he shipped is the qualification. It is a good paid backup, not a slot-worthy S&T move. Kenneth's call whether it earns one of the five queue slots.
 
 ## Eligibility check
-Verbatim: *"Expected graduation date: May 2028"*, *"Minimum GPA: 3.2"*, *"Authorization to work permanently in the United States without current or future sponsorship."* Class of 2029, so `eligible: no` on class year. Resume stays Expected May 2029; never altered. GPA Expected 3.8 clears 3.2. `profile.yml`: authorized without sponsorship.
+Verbatim: *"Expected graduation date: May 2028"*, *"Minimum GPA: 3.2"*, *"Authorization to work permanently in the United States without current or future sponsorship."* Class of 2029, so `eligible: no` on class year. Resume stays Expected May 2029; never altered. GPA 3.9 clears 3.2. `profile.yml`: authorized without sponsorship.
 
 ## Referral path
 None checked in this pass.
@@ -49,3 +49,4 @@ None. Not packet-eligible at score 42, and the gate is ask.
 
 ## Log
 - 2026-11-08 - Sourced from a batch of 5 candidates. Verified first-party via DTCC's Oracle HCM candidate-experience page (HTTP 200, SPA) and its requisition REST endpoint (HTTP 200): posted 2026-08-25, ends 2026-12-04, Jersey City primary plus Tampa and Dallas secondary, 'Hybrid work model: 3 days in office and 2 days remote', salary-range field 'Intern-$27-$40/hour'. Open now. Gate: ask (Kenneth's call: strong stack fit, no S&T vector). Filed watch, score 42. revisit 2026-11-20 as a decision nudge ahead of the 12-04 close; clear it if he rules.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

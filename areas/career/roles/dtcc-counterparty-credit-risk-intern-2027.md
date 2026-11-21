@@ -53,7 +53,7 @@ bucket. The sister Financial Risk & Governance seat (req 214400) is the stronger
 |---|---|---|---|
 | Class year | "Expected graduation date: Spring 2028" | May 2029 (sophomore) | **no** (class-year miss alone) |
 | Degree | "Currently pursuing a bachelor's or master's degree in Business, Economics, Finance, or Accounting or any other related field" | BS Mathematical Finance | yes |
-| GPA | "Minimum GPA: 3.2" | resume "Expected 3.8" | yes |
+| GPA | "Minimum GPA: 3.2" | resume "3.9" | yes |
 | Work auth | "Authorization to work permanently in the United States without current or future sponsorship" | Authorized yes, sponsorship no | yes |
 | Location | Jersey City, NJ; hybrid 3 days in office | Hoboken | yes |
 
@@ -73,3 +73,4 @@ automation). Unknown whether DTCC allows two applications per candidate.
 ## Log
 
 - 2026-11-08 - hunter verify (DTCC Oracle HCM requisition API, first-party backend): open, posted 2026-08-25, end 2026-12-04, Jersey City, hybrid, "Intern-$27-$40/hour". Eligibility quoted verbatim. Filed `watch` with gate `ask` (lane call for Kenneth), not killed for class year.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

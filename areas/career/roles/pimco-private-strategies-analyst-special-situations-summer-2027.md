@@ -38,7 +38,7 @@ program: "not-insight"
 An asset-manager investing seat in NYC at $52.88/hr: interns support associates and portfolio managers with financial modeling and qualitative analysis for direct lending and special situations / distressed debt, including sourcing, evaluating, underwriting and managing alternative credit and private strategy investments. It is investment-side work, not investment banking, and the posting describes no M&A advisory or deal coverage, so the no-IB/M&A-coverage rule does not hit it. It is not S&T though: it is credit underwriting, which makes it a stretch toward the asset-management half of his target. Whether he wants a private-credit door is his call; the gate passes it.
 
 ## Eligibility check
-Requires Fall 2027 enrollment and the ability to begin full-time employment at PIMCO between January and August 2028. He is class of 2029 (Expected May 2029), so this is the class of 2028's seat: eligible: no, kept at zero per the class-year rule, routed to open with a packet owed. GPA floor 3.2; the resume prints 'Expected GPA: 3.8 / 4.0', which clears it. 'Business proficient in English' met. Preferred, not required: an investment banking sophomore internship.
+Requires Fall 2027 enrollment and the ability to begin full-time employment at PIMCO between January and August 2028. He is class of 2029 (Expected May 2029), so this is the class of 2028's seat: eligible: no, kept at zero per the class-year rule, routed to open with a packet owed. GPA floor 3.2; the resume prints 'GPA: 3.9 / 4.0', which clears it. 'Business proficient in English' met. Preferred, not required: an investment banking sophomore internship.
 
 ## Referral path
 None in CRM (the sibling PIMCO file also shows none).
@@ -48,3 +48,4 @@ PACKET OWED (class-year rule 09-03). Not drafted this pass.
 
 ## Log
 - 2026-11-08 - Sourced and verified first-party by hunter (verify-and-file pass). PIMCO Workday CXS R106747: canApply true, 'Posted 30+ Days Ago' (the feed's startDate field reads 2026-08-18, which is not a posting date, so opens stays blank), no close date, 'reviewed in phases', later applications 'may still be considered'. Verbatim eligibility and $52.88/hr as above. Gate: pass. Open, packet owed, score 44.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

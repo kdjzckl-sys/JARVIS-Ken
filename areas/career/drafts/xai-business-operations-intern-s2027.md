@@ -72,7 +72,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 **Cover letter (optional field) — paste:**
 > My work outside class is business operations built in code. At WOW Brand, as a business development intern, I rebuilt guest acquisition from manual prospecting into a systematic sourcing process and took the verified pool of New York small-business owners from 61 to 1,100+. At Auctus Systems & Ops, my AI consultancy, I do the same for operators: find the step a team runs by hand and build the system that replaces it.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8. I've done the analytical side of business work at Acquisition Network, screening 300+ lower middle-market companies through CIMs, P&Ls and full financial statements, and the team side at the Hall Street Fund, where I oversee the pitch process and interview incoming analysts alongside the Presidents. I can work full time, on site in New York, for 12 consecutive weeks from May or June 2027.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. I've done the analytical side of business work at Acquisition Network, screening 300+ lower middle-market companies through CIMs, P&Ls and full financial statements, and the team side at the Hall Street Fund, where I oversee the pitch process and interview incoming analysts alongside the Presidents. I can work full time, on site in New York, for 12 consecutive weeks from May or June 2027.
 
 **Referral path:** none in CRM.
 

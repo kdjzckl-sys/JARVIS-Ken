@@ -41,7 +41,7 @@ is finance-adjacent, not markets. The class window (Fall 2027 to Spring 2028 gra
 09-03 rule he applies anyway, with May 2029 entered honestly. Expect the window to be the reason if it is a no.
 
 ## Eligibility check
-Stated: graduation Fall 2027 through Spring 2028, GPA 3.2+. He is May 2029 and 3.8. `eligible: no`. Never change the
+Stated: graduation Fall 2027 through Spring 2028, GPA 3.2+. He is May 2029 and 3.9. `eligible: no`. Never change the
 graduation date on the form.
 
 ## Referral path
@@ -112,3 +112,4 @@ systems. I have not used Power BI or Tableau; I'd learn whichever the team uses.
 - 2026-11-05 08:30 hunter daily: DEADLINE MOVED 11-13 -> 11-27. Workday CXS JSON for JR1085772 (first-party) reads "Deadline: November 27th." and endDate 2026-11-27, "Applications will be reviewed on a rolling basis", posted 8 days ago. 22 days remaining. Still eligible: no (grad Fall 2027-Spring 2028 stated); stays open 52 per class-year rule.
 - 2026-11-14 13:10 ET (hunter daily): re-read first-party (Workday CXS, HTTP 200): canApply True. Close text on the page: uture. Application Process: Application Deadline: November 27th. Applications will be reviewed on / as possible. Program applications will close once all positions have been filled . Candidates. Days to the board's 2026-11-27 close: 13. Score 52, outside the cap.
 - 2026-11-17 hunter-daily: re-read Workday CXS (HTTP 200): canApply true, 'Application Deadline: November 27th.', 'Posted 20 Days Ago'. 10 days. Score 52, outside the cap; packet drafted.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

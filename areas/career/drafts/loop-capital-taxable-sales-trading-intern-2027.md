@@ -82,7 +82,7 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 
 > Dear Loop Capital Recruiting Team,
 >
-> I've built a trading desk in miniature: a limit order book simulator where a market-making seat quotes inventory against an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, a rising junior next summer, and I'd like to spend it learning the real version on your Taxable Sales & Trading desk in New York.
+> I've built a trading desk in miniature: a limit order book simulator where a market-making seat quotes inventory against an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, a rising junior next summer, and I'd like to spend it learning the real version on your Taxable Sales & Trading desk in New York.
 >
 > My closest work to rates is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market was better on the meetings where the Fed moved, and I published that. A desk that prices bonds every day is where I'd learn why. At Acquisition Network I read CIMs, P&Ls and full financial statements for more than 300 lower middle-market companies, which is the same statement work a view on an issuer starts from.
 >

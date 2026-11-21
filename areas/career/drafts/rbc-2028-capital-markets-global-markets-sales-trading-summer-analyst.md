@@ -99,7 +99,7 @@ fabrication.
 
 **Build:** `python os/career/cover-letters/build_pdf.py rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst`, then look at the PNG preview. Re-angled from the letter Kenneth submitted 11-02 for the Delaware origination seat: same claims, with the conduit framing removed and the rotation and the tools line added.
 
-**PLAYBOOK §8 checklist:** 1. Firm name: "RBC" only, no other bank anywhere. PASS. 2. 305 words, no stated cap, under 320. PASS. 3. Hook in sentence 1 (the Fed model and its loss), identity in sentence 2. PASS. 4. Swap test: **FAIL on P3.** It rests on the posting's rotation and its "engineering tools" line, which other banks' programs share. No RBC-specific fact or conversation is on file, so none was invented (see What's missing). 5. Numbers all map to the S&T page: 233, 1.2 million, five and one, 59 of 60, 300+, 100+, 200-share, 8. Kenneth-stated, marked: "3.9" (content.py 11-12; the PDF prints 3.8 until regenerated) and "sophomore" (profile.yml, class of 2029). 6. Every other claim is on the S&T page. PASS once the PDF is regenerated. 7. Slop: 0.0, clean. 8. Close: availability, thanks and contact. PASS. 9. PDF built 11-12 (`Lionel, Kenneth Cover Letter - RBC.pdf`, Garamond 11.5pt, one page, white space visible; preview checked). PASS. 10. A fresh-context reviewer read it on 11-12. A person who knows Kenneth has not.
+**PLAYBOOK §8 checklist:** 1. Firm name: "RBC" only, no other bank anywhere. PASS. 2. 305 words, no stated cap, under 320. PASS. 3. Hook in sentence 1 (the Fed model and its loss), identity in sentence 2. PASS. 4. Swap test: **FAIL on P3.** It rests on the posting's rotation and its "engineering tools" line, which other banks' programs share. No RBC-specific fact or conversation is on file, so none was invented (see What's missing). 5. Numbers all map to the S&T page: 233, 1.2 million, five and one, 59 of 60, 300+, 100+, 200-share, 8. Kenneth-stated, marked: "3.9" (content.py 11-12; S&T.pdf prints 3.9 since the 11-12 14:23 rebuild) and "sophomore" (profile.yml, class of 2029). 6. Every other claim is on the S&T page. PASS once the PDF is regenerated. 7. Slop: 0.0, clean. 8. Close: availability, thanks and contact. PASS. 9. PDF built 11-12 (`Lionel, Kenneth Cover Letter - RBC.pdf`, Garamond 11.5pt, one page, white space visible; preview checked). PASS. 10. A fresh-context reviewer read it on 11-12. A person who knows Kenneth has not.
 
 ### Short-answer bank (standard RBC campus Workday set, plus the S&T questions the form may ask)
 | Question | Answer |
@@ -147,9 +147,8 @@ event). None is on file, so none was written.
 a markets form is worse than none. If the form asks, use the Merck thesis with today's price, or run it past belfort first.
 
 ### What's missing (you supply)
-- **Regenerate the S&T PDF.** The file prints "GPA: 3.9 / 4.0"; content.py reads "GPA: 3.9 / 4.0". The letter and form
-  say 3.9, and the attached page has to match.
-- **Re-run the ATS gate on the regenerated PDF** (same command; the 11-12 pass was on the 3.8 build).
+- ~~Regenerate the S&T PDF~~ DONE: S&T.pdf (11-12 14:23) prints "GPA: 3.9 / 4.0" (pypdf, 2026-11-20), matching the letter and form.
+- ~~Re-run the ATS gate on the regenerated PDF~~ DONE 2026-11-20: PASS, 5 of 5 hard checks, 46.7% coverage against the first-party posting text (areas/career/postings/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.txt).
 - **Cover-letter PDF built 11-12:** `Downloads
 esume-2026-08ionel, kenneth cover letter - rbc.pdf` (one page, preview checked). rebuild only if the letter changes.
 - **One RBC-specific line for the letter's P3 and Why RBC**, only if a real one exists. Both currently fail the swap test.

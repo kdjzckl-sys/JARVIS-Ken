@@ -78,7 +78,7 @@ None in CRM for Traders at Berkeley (grep of areas/network/contacts/ for "Berkel
 - Year: Sophomore *(from your profile; the PDF doesn't print a year)*
 - Major: B.S. Mathematical Finance
 - Expected graduation: May 2029 *(from your profile; the PDF doesn't print a date)*
-- GPA, if asked: the PDF prints *"GPA: 3.9 / 4.0"*. Enter exactly that. If the box only takes a number, decide first which figure is current: the form may want a cumulative GPA, and the PDF labels 3.8 as expected.
+- GPA, if asked: the PDF prints *"GPA: 3.9 / 4.0"*. Enter exactly that. If the box only takes a number, enter 3.9 (Kenneth 11-12: every variant reads 3.9, "expected" removed).
 - Resume upload: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - How did you hear about BTC: yours to answer. (Hunter found it on the Traders at Berkeley competition page on 2026-11-08.)
 - Travel needed / where from: only once you've decided you can go. If so: traveling from Hoboken, NJ (Newark/NYC airports).
@@ -117,3 +117,4 @@ Attach `Lionel, Kenneth Resume - S&T.pdf` (cv_route: expect=S&T, has=S&T, OK). *
 - 2026-11-12 open question for Kenneth, not a gate: ROLE-SPEC's paid rule (2026-10-13) says a competition is not an insight program, and SIG Predictions Cup was killed under it until his 10-26 revival. This file reads pay as n/a and seat_gate passes (0 violations). Whether competitions sit outside the paid rule is his call.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-17 hunter-daily: re-read https://traders.studentorg.berkeley.edu/competition/ (HTTP 200): 'Apply by December 6, 2026 at 11:59 PM PST'. 19 days. Queue slot 1.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

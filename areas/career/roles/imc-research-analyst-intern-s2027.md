@@ -99,7 +99,7 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 | Standardized test type | ⚠ **yours** (SAT / ACT / Other) |
 | Best SAT result / Best ACT result | ⚠ **yours**. Both are required fields; pick "I don't have ... score" for the one you didn't take |
 | Anticipated graduation date range | **January 2029 - July 2029**. Never pick a range that isn't true |
-| GPA | **3.71 - 3.8**, to match the resume, which now prints "GPA: 3.9 / 4.0" on every variant (Kenneth 11-04). ⚠ confirm |
+| GPA | **the band that holds 3.9**, to match the resume, which prints "GPA: 3.9 / 4.0" on every standing variant (Kenneth 11-12). ⚠ confirm the band label on the form |
 | Sponsorship to begin working? | **No** (`areas/career/profile.yml`) |
 | Sponsorship in the future? | **No** |
 | Other context on sponsorship (optional) | leave blank |
@@ -143,3 +143,4 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 - 2026-11-04 23:50 rebuilt: GPA line moved to the resume's 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04, bin/resume/content.py line 20). All packet numbers now present in the S&T PDF text -> drafted.
 - 2026-11-08 - Re-verified first-party (Greenhouse API job 4823946101, first_published 2026-11-04, updated_at 2026-11-05): live, application_deadline null. Class text verbatim: 'Current student at a university in the United States or Canada graduating between September 2027 and July 2028 that is pursuing an Economics, Business, Finance or related degree'; eligible: no, kept open under the class-year rule. Housing: 'accommodations included'. Pay: posting states 'Base Salary: $165,000' (annualized figure; a candidate note called pay 'not stated', which is wrong). Gate pass. Open item for the packet pass: ats and reviewed are still blank, so it is not queue-eligible until the ATS gate and reviewer pass run.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

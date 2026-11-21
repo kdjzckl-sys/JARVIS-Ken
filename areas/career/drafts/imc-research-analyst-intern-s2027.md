@@ -75,7 +75,7 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 | Standardized test type | ⚠ **yours** (SAT / ACT / Other) |
 | Best SAT result / Best ACT result | ⚠ **yours**. Both are required fields; pick "I don't have ... score" for the one you didn't take |
 | Anticipated graduation date range | **January 2029 - July 2029**. Never pick a range that isn't true |
-| GPA | **3.71 - 3.8**, to match the resume, which now prints "GPA: 3.9 / 4.0" on every variant (Kenneth 11-04). ⚠ confirm |
+| GPA | **the band that holds 3.9**, to match the resume, which prints "GPA: 3.9 / 4.0" on every standing variant (Kenneth 11-12). ⚠ confirm the band label on the form |
 | Sponsorship to begin working? | **No** (`areas/career/profile.yml`) |
 | Sponsorship in the future? | **No** |
 | Other context on sponsorship (optional) | leave blank |

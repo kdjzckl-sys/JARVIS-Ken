@@ -78,7 +78,7 @@ _(write here - this section is yours and survives every regeneration)_
 - Year: Sophomore *(from your profile; the PDF doesn't print a year)*
 - Major: B.S. Mathematical Finance
 - Expected graduation: May 2029 *(from your profile; the PDF doesn't print a date)*
-- GPA, if asked: the PDF prints *"GPA: 3.9 / 4.0"*. Enter exactly that. If the box only takes a number, decide first which figure is current: the form may want a cumulative GPA, and the PDF labels 3.8 as expected.
+- GPA, if asked: the PDF prints *"GPA: 3.9 / 4.0"*. Enter exactly that. If the box only takes a number, enter 3.9 (Kenneth 11-12: every variant reads 3.9, "expected" removed).
 - Resume upload: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - How did you hear about BTC: yours to answer. (Hunter found it on the Traders at Berkeley competition page on 2026-11-08.)
 - Travel needed / where from: only once you've decided you can go. If so: traveling from Hoboken, NJ (Newark/NYC airports).

@@ -117,7 +117,7 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
 >
 > The outbound engine behind my AI implementation consultancy is a multi-agent sourcing, verification and routing pipeline on Node, Python and Postgres. The piece I'd defend in an interview is a deterministic evidence gate: nothing downstream can act on a record unless a specific, checkable piece of evidence exists for it, because agent output is plausible whether or not it is correct. Behind it is an intent layer that re-ranks the pipeline on observed signals rather than static attributes, and a retrieval layer that fuses keyword and embedding search. Eight systems shipped in total, including an M&A deal-origination platform and a real-estate distress-scoring engine.
 >
-> On the domain you say you'll teach: I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, Co-Vice President of our student-managed fund, where I wrote the thesis behind our 200-share Merck position, and I screened 300+ lower middle-market companies through their financial statements at Acquisition Network.
+> On the domain you say you'll teach: I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, Co-Vice President of our student-managed fund, where I wrote the thesis behind our 200-share Merck position, and I screened 300+ lower middle-market companies through their financial statements at Acquisition Network.
 >
 > Your posting is open to graduates of December 2026 through Summer 2028. I graduate in May 2029. I'm applying for Summer 2027 anyway; if the window is firm, I'd like to be on file for the year it isn't. No C++ or Rust yet, no Dagster, Prefect or Azure, and no formal ML coursework — I'd rather say so than imply it.
 
@@ -160,3 +160,4 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.

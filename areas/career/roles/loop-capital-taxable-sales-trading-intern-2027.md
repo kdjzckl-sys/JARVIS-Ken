@@ -57,7 +57,7 @@ The honest limits:
 |---|---|---|---|
 | Year | "rising college Junior or Senior in Summer of 2027" | Finishes sophomore year spring 2027, so a rising junior in Summer 2027 | **yes** |
 | First apply screen | "Will you be a rising undergraduate junior or senior during summer 2027?" | | **Yes**, truthfully |
-| Academics | "record of high academic achievement" | GPA 3.8 | **yes** |
+| Academics | "record of high academic achievement" | GPA 3.9 | **yes** |
 | Skills | "Fundamental research, math, accounting and Bloomberg skills"; Microsoft Office | research, math, accounting (CIMs/P&Ls), Excel; **no Bloomberg** | partial |
 | Location | New York, NY | Hoboken | **yes** |
 
@@ -101,7 +101,7 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 
 > Dear Loop Capital Recruiting Team,
 >
-> I've built a trading desk in miniature: a limit order book simulator where a market-making seat quotes inventory against an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, a rising junior next summer, and I'd like to spend it learning the real version on your Taxable Sales & Trading desk in New York.
+> I've built a trading desk in miniature: a limit order book simulator where a market-making seat quotes inventory against an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, a rising junior next summer, and I'd like to spend it learning the real version on your Taxable Sales & Trading desk in New York.
 >
 > My closest work to rates is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market was better on the meetings where the Fed moved, and I published that. A desk that prices bonds every day is where I'd learn why. At Acquisition Network I read CIMs, P&Ls and full financial statements for more than 300 lower middle-market companies, which is the same statement work a view on an issuer starts from.
 >
@@ -158,3 +158,4 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-08 hunter: Paycor Job Id 415 re-read first-party. Page still shows 'Apply for this Position', no closing date, location 'New York, NY' (header Chicago, IL and New York, NY), pay '$22.00 - $30.00 per hour'. Eligibility verbatim: 'Enrollment as a rising college Junior or Senior in Summer of 2027 with a record of high academic achievement'. CORRECTION to the 11-08 candidate note ('rising junior is not him, eligible: no'): Kenneth finishes sophomore year in spring 2027, so he IS a rising junior in Summer 2027. eligible stays yes. Unchanged, open, packet drafted.
+- 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
