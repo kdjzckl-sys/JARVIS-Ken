@@ -103,13 +103,13 @@
   "key": "os/career/MEMORY.md",
   "kind": "report",
   "llm_ok": false,
-  "note": "",
+  "note": "gone on the 2026-11-21 13:13 scan",
   "opened": "2026-11-21 01:35",
   "owner": "OUTCRY session",
   "seen": "2026-11-21 12:25",
-  "status": "open",
+  "status": "resolved",
   "title": "os/career/MEMORY.md is 208 lines (cap ~150): archive pass due",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 13:13"
  },
  "pf-268465": {
   "auto_ok": true,
@@ -456,7 +456,7 @@
  },
  "sp-495586": {
   "auto_ok": true,
-  "detail": "Files: bin/loops/agent-loop.ps1, bin/loops/guard.ps1, os/forge/st-autosend/run.py, os/forge/st-autosend/transport.py, os/forge/st-autosend/venv-pin.json, os/forge/st-autosend/writethrough.py\nLatest audit: 2026-11-21-st-autosend-regate8.md: SHIP on 3efa8c02e507ef15ab23c236979cc9997c4a9587f014c9aae0d11903a38a60ae (pinned content). Do not write the manifest yet: land RG8-P1-1 first (it moves guard.ps1, so regate 9 is a guard-only delta). The unattended arm stays gated on Track B\nANVIL's delta, not OUTCRY's. The manifest write is Kenneth's keystroke, only at a digest an audit marks SHIP and says to write.",
+  "detail": "Files: bin/loops/agent-loop.ps1, bin/loops/guard.ps1, os/forge/st-autosend/run.py, os/forge/st-autosend/transport.py, os/forge/st-autosend/venv-pin.json, os/forge/st-autosend/writethrough.py\nLatest audit: 2026-11-21-st-autosend-regate9.md: PENDING\nANVIL's delta, not OUTCRY's. The manifest write is Kenneth's keystroke, only at a digest an audit marks SHIP and says to write.",
   "fix": null,
   "healer": "sender-pin",
   "id": "sp-495586",
@@ -466,7 +466,7 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "ANVIL / Kenneth",
-  "seen": "2026-11-21 12:25",
+  "seen": "2026-11-21 13:13",
   "status": "open",
   "title": "sender pin moved: 6 forge file(s) differ from MANIFEST.json",
   "updated": "2026-11-21 01:35"

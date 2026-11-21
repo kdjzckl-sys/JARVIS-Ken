@@ -1,0 +1,37 @@
+{
+ "slug": "property-management",
+ "seat": "A",
+ "persona": "Owner of a New Jersey property management firm running 2,400 residential doors plus 30 HOAs, on AppFolio.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 7, "length": 8, "design_structure": 8, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This reads like someone who has sat in a PM office: the Saturday 'water stain' logged routine, the $400 estimate that became a $900 invoice, the no-access visit closed as done. I could put the not-to-exceed and never-close-a-no-access rules in a memo Monday, but I'd only book if I can send a stripped export and find out who you are first, because 90 days of tenant work orders plus my owner terminations is a bigger ask than the deck admits.",
+ "wrong_for_my_industry": [
+  "'Failed visits x (trip charge + tech hour)' -> 'Yours' -> A vendor's trip charge on a no-access visit usually gets billed to the owner or charged back to the tenant under the lease. It's only my money if I run in-house techs or eat it to keep the owner happy. As written, the table gets wrong whose money it is.",
+  "'Water, gas, heat or power pages on-call.' -> The list is too short for NJ. It leaves out fire, smoke and CO alarms, sewage backups, lockouts and broken entry locks, and elevator entrapment in the mid-rises. A gas smell goes to the utility or 911 before my on-call. No heat between October 1 and May 1 is a code violation, not just an urgent ticket.",
+  "'Confirm each scheduled visit to the resident and the tech in writing the day it is booked.' -> It never mentions NJ's one-day notice before non-emergency entry in multiple dwellings. The confirmation should be framed as that notice.",
+  "'When a work order closes, send a plain note: what was done, by whom, what it cost, why.' -> It doesn't say who gets the note. The cost belongs in the owner's or board's note, not the resident's, unless it's a tenant chargeback.",
+  "'Repairs over estimate with no approval x dollars you absorbed' -> This multiplies a count by a dollar total. It should be the sum of overage dollars I absorbed.",
+  "Precall line: 'AppFolio's Work Order report ... with created, first-response and completed times' -> I'm not confident my AppFolio work order report has a first-response column. Name the report and field, or say you'll work it out from status history."
+ ],
+ "missing": [
+  "Who is asking. I see no slide on who you are or what you've done for PM firms, and the only example is labeled invented.",
+  "How my data is handled before the call. Which columns you actually need, that tenant names, phones and unit numbers can be stripped, NDA, and deletion.",
+  "HOA leaks beyond the board. I run 30 associations: unit-owner calls about common areas, how fast violation letters and architectural requests turn around, board approvals between meetings. They get one split slide and one step.",
+  "A benchmark for good first-response and completion times. The 61% is what renters expect, not an operating standard.",
+  "Recalls, meaning repeat work orders on the same issue. They show up in the scorecard but not on the Leak 2 slides.",
+  "Who writes the notes on several hundred owner statements a month at 2,400 doors without adding headcount. That labor math is the real question behind the Leak 4 fix.",
+  "A pass mark in points. The scorecard totals 16, so 'under 40%' means 6.4.",
+  "A cost line for residents who don't renew (turn cost plus vacancy). The 56% vs 31% stat is about renters, but the Leak 4 cost line only counts owners lost."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "List the exact columns you need: work order ID, property, category, vendor or tech, created, first-response and completed timestamps, status. Say tenant names, phones and unit numbers can be deleted before sending, and say how the file is stored and when it's deleted. For terminations, accept a simple list (door count, month, one-word reason) instead of owner names.", "why": "Sending tenant PII and my owner churn list to a firm I don't know is the one thing that stops me booking. Taking the PII out of the ask costs you nothing."},
+  {"rank": 2, "where": "The free 20-minute call (in-deck slide)", "fix": "This slide repeats the rendered closing slide almost word for word. Replace it with one slide on who you are: what you've done for property managers, or a plain statement that you're early and what you have done, plus one line on what 'with help' looks like.", "why": "There are two call slides back to back and none on who is asking for my data. That gap decides whether I forward this to my COO."},
+  {"rank": 3, "where": "Invented example, 2,400 doors", "fix": "Show the inputs behind the $850 a month (extra vacancy days, leases a month, rent), and state the takeaway in the headline: owner churn costs the firm about 7x what its share of vacancy rent does. Add one HOA line, such as losing a single 200-unit association contract at its per-door fee.", "why": "I can't check the $850, and the comparison is the real insight. HOA economics are different: low per-door fees, but you lose the whole contract at once."},
+  {"rank": 4, "where": "What the leaks cost, and whose money it is", "fix": "For Leak 2, mark the money as 'yours if in-house or absorbed, otherwise the owner's and a complaint'. For Leak 3, use the sum of overage dollars absorbed. Count make-ready vacancy days under Leak 2, not only under Leak 1.", "why": "My controller would spot the trip-charge and formula problems in ten seconds, and after that the whole table loses trust."},
+  {"rank": 5, "where": "Fixing unreturned requests / Fixing missed visits", "fix": "Widen the emergency list to fire, smoke and CO, sewage, lockouts and broken entry locks, and elevator entrapment, and add 'no heat Oct 1 to May 1 is a code issue'. Frame the written visit confirmation as NJ's one-day entry notice.", "why": "The deck already earns trust with the LAD voucher point and the deposit statute. The NJ points it missed are the ones my on-call staff and techs deal with every week."}
+ ],
+ "best_part": "The Leak 3 slides: '$400 estimate, $900 invoice, the coordinator said yes on a call', fixed with a not-to-exceed on every dispatch and a timestamped photo approval before any overage. That's the owner dispute I deal with most, and I can enforce the fix without buying anything.",
+ "cut": "The 'New Jersey deposit rules apply at move-out' note. Every NJ manager knows the 30-day, certified-mail, double-damages rule cold, and it pulls the deck off the four-leak thread right before the board slide.",
+ "stopped_reading_at": "finished"
+}

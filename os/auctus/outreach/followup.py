@@ -105,8 +105,9 @@ def ask_days(send_on: dt.date, skip: set[str]) -> tuple[str, str]:
 def sector_for(row: dict, seq: dict, deal: dict | None) -> str:
     text = " ".join(str(x or "") for x in (row.get("company"), (deal or {}).get("source"), (deal or {}).get("subtitle")))
     notes = str((deal or {}).get("notes") or "")[:400]      # the analyst's first line names the business type
-    for key, sec in seq["sectors"].items():
-        if isinstance(sec, dict) and sec.get("match") and re.search(sec["match"], text + " " + notes, re.I):
+    local = [(k, s) for k, s in seq["sectors"].items() if isinstance(s, dict) and s.get("match")]
+    for key, sec in local:                                    # 1) what the company IS: name, source, title line
+        if re.search(sec["match"], text, re.I):
             return key
     try:
         R = _load("render", REPO / "os" / "auctus" / "playbook" / "render.py")
@@ -121,6 +122,9 @@ def sector_for(row: dict, seq: dict, deal: dict | None) -> str:
             return slug
     except Exception:
         pass
+    for key, sec in local:                                    # 3) only then the analyst notes ("landlord", "HOA")
+        if re.search(sec["match"], notes, re.I):
+            return key
     return "default"
 
 

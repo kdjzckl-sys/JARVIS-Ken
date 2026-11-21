@@ -1,0 +1,34 @@
+{
+ "slug": "title-escrow",
+ "seat": "A",
+ "persona": "President and owner of a 25-person NJ title agency, 3 offices, on SoftPro; attorneys and lenders are most of my order flow.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that knows what a CCO and a balanced CD are, and my closing managers could start the seven-day closing board and the quiet-file alert Monday without hiring anyone. I'd only take the call if it shows me something my own SoftPro order report can't, and right now the pitch is that you'll read an export I'd have to build and run arithmetic I can already do from your worksheet.",
+ "wrong_for_my_industry": [
+  "Price your worst leak: 'Files per quarter they used to send' and the invented example '4 sources x 6 files' -> this counts a source's whole old volume as lost and ignores the market. If a North Jersey attorney went from 6 files to 4 in Q4, I lost 2 files, and part of that is rates and the season, not service.",
+  "Leak 2: 'It is usually the lender's package, not the notary.' -> In NJ the closing is run by the attorney or by our title closer, not a notary. The notary framing sounds like a signing-service deck written for some other state.",
+  "Leak 3: 'what can move: payoffs, proration, endorsements, search fees' -> NJ premiums and endorsements are filed rates, so they only move when the price, the loan amount or the coverage changes. What actually blindsides us is added or omitted assessments, municipal search pass-throughs and payoff per diem. Put those in or the slide reads generic.",
+  "Leak 1 split: 'SoftPro and Qualia can add the attorney to milestone emails and open a portal.' -> On a SoftPro shop that isn't a checkbox. It's notification rules plus a portal integration that someone has to configure, and maybe pay for. 'Nobody set the attorney as a recipient' undersells the setup and reads like blaming my staff."
+ ],
+ "missing": [
+  "A way to separate a source that left over service from a source that slowed with the market (same quarter last year, or that source's share of my total orders).",
+  "What a 0, a 1 and a 2 mean on the scorecard, and whether I score each of my three offices separately.",
+  "The NJ things that actually move a figure or stall a file: added/omitted assessments, municipal searches, a CCO that is the seller attorney's job but holds up my file.",
+  "Which SoftPro report or fields produce the export you're asking for, so my admin can pull it in ten minutes rather than a week.",
+  "Who you are and whether you've done this inside a title agency or on SoftPro before. There's no proof at all, not even a line.",
+  "What 'with help' means after the call: scope, rough cost, how long.",
+  "Post-closing as a measurable leak: final policy turn time and recording rejections. Discharge gets one line."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Price your worst leak in your own numbers / invented example", "fix": "Change 'Files per quarter they used to send' to 'files lost per quarter = same quarter last year minus this quarter', and add one row that adjusts for the market (that source's share of my total orders, or my total change). Then rerun the example on lost files, not total files.", "why": "My first objection to any 'you lost referrers' math is 'Q4 is slow and rates are up.' If the formula doesn't answer that, I throw out the dollar figure, and the dollar figure is what's supposed to get me on the call."},
+  {"rank": 2, "where": "What you get from the free 20-minute call", "fix": "Cut this slide, or merge it into the closing slide, because the renderer already adds the same ask. Make the export ask match what SoftPro holds by default: order opened date, closed date and business source are required, clear-to-close is optional. Then say in one line what the call gives me that my own report can't, for example how my source mix compares to other NJ agencies, or the quiet-file report built for my install.", "why": "Your own Leak 2 says nobody logs CTC or the lender package, so asking me for CTC dates asks for data you just told me I don't have. And 'we show which sources sent fewer files' is something I already know from the closing table."},
+  {"rank": 3, "where": "Score your agency before you spend a dollar", "fix": "Define the scale on the slide: 0 = no, 1 = sometimes or in one office, 2 = always in every office. Add a column per office. Change 'under 0.8 start with measurement' to say plainly that under 0.8 is the leak to fix first, once two weeks of baseline are in.", "why": "With three offices the honest answer to most of these questions is 'Freehold yes, the other two no.' Without anchors, my managers will all score themselves a 2."},
+  {"rank": 4, "where": "The split slides for Leaks 1, 2 and 4 ('What your system can do')", "fix": "Name what to configure in SoftPro on each one: the notification rule that copies the attorney, a custom field for the original closing date, a saved report of open files with no activity in X days. Keep it to one line each.", "why": "I'm on SoftPro and you named it on the cover. If my SoftPro admin can't act on these slides this week, they're observations, not fixes."},
+  {"rank": 5, "where": "Leak 3: The figure that moved", "fix": "Split wire and payoff fraud off fee variance. Keep variance about the estimate versus the settlement statement, with the NJ movers (assessments, searches, per diem). Give the wire callback rule its own slide alongside the 40% stat.", "why": "A fee cure annoys a lender. A diverted wire can end my agency and my underwriter relationship. Putting the two in one list of five steps makes the bigger risk look like a footnote."}
+ ],
+ "best_part": "Watch the next seven business days every morning: a daily board of package, CD and open lender conditions, plus a same-day call on any file with no CD six to seven business days out. That's the meeting my closing managers should already be running, and it costs nothing to start.",
+ "cut": "The four composite quote slides, each just one line with the same 'Composites written to show the pattern' label. Fold each line into its leak's section slide and label it once. That's four slides gone and the deck reads faster.",
+ "stopped_reading_at": "Leak 4 quote slide ('I call every day to find out where we are'). By the fourth section-quote-split-steps cycle I could predict the slides, so I skimmed to the scorecard."
+}

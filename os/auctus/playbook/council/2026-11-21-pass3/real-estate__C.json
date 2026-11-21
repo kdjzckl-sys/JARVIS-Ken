@@ -1,0 +1,35 @@
+{
+ "slug": "real-estate",
+ "seat": "C",
+ "persona": "Managing broker of a 40-agent office; has seen every proptech pitch since 2015 and trusts none of them.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 7, "length": 8, "design_structure": 8, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "First proptech deck in years that admits my CRM already alerts and the leak is a manager who never reads the report, and the attorney review, CIS and NAR citations are right, so it kept me to the end. But the only dollar figure says the leak is worth $8,500 of profit across 160 agents, and it wants my lead export before it tells me who it is or what it costs, so I'll run the Week 1 audit myself and only call if my number comes back ugly.",
+ "wrong_for_my_industry": [
+  "Leak 2, step 5: 'Put the office number on signs and open-house signage' -> NJ advertising rules (N.J.A.C. 11:5-6.1) already require the brokerage name and office phone on every sign, so every brokerage in the state already does this. The real point is the second half, who answers the office line Sunday at 1. Lead with that.",
+  "Leak 4 @number: 'a disapproval restarts the talk' -> A disapproval voids the contract. What restarts the talk is a disapproval letter that carries new terms, and in that window the seller is free to take a backup offer. Glossing over that understates the riskiest three days of a NJ deal.",
+  "Leak 3 steps, step 1: 'points to the lender's Loan Estimate' -> Only a buyer estimate has a Loan Estimate. A seller net sheet ties to the payoff letter and the attorney's settlement figures. Mixing the two reads like someone who has never sat at a NJ closing table.",
+  "Leak 3: 'On a North Jersey net sheet, the lines that move are not the price' -> It leaves out the mansion fee on $1M-plus sales, which sellers have paid on a graduated scale since mid-2025. In Bergen and Essex that is the line that blows up a seller's number, not the smoke and CO certificate.",
+  "Leak 1 @note: 'Texts to cell phones need prior express consent' -> A bot sending follow-up that reads as marketing needs prior express written consent, and that lives in the consent language on the inquiry form. Plain 'prior express consent' understates the bar.",
+  "The invented example: company dollar of $2,800 on an own-site lead and $1,900 on a portal lead -> At North Jersey prices, with a normal company-lead split, company dollar on a company-generated deal runs about double that, even after a portal referral fee. The invented inputs make the leak look smaller than mine probably is."
+ ],
+ "missing": [
+  "A dollar line for Leak 2 and Leak 4. One listing that relists with the next brokerage and one deal that dies after attorney review are the expensive leaks, and the deck leaves them as adjectives while it prices only the cheapest one.",
+  "Which report in Follow Up Boss, BoldTrail and Lofty gives first-contact time. A plain CRM export doesn't carry that column, so the pre-call ask is harder than it sounds.",
+  "What to strip from the export (consumer names, phones, emails), what happens to my data, and whether portal terms let me share portal lead data at all.",
+  "Who 'we' are: one line on who built this and what kind of brokerages it has been done for, even unnamed.",
+  "How to get independent-contractor agents to text from the CRM instead of their personal cell. The seller-visibility rule depends on it, and without it the seven-day dashboard shows every listing as silent.",
+  "Any source showing that faster response closes more company leads. 'My threshold: 5 minutes' is fine as a setting, but the thesis rests on the gap between prompt and late close rates, and nothing outside my own CRM backs it."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The invented example, one line per source / the $21,000 statement", "fix": "Run the same invented brokerage through Leak 2 (listings lost to another brokerage x company dollar per listing side) and Leak 4 (fallout after attorney review x company dollar). Use company-dollar inputs that match a North Jersey company-lead split. Either use the 'Variable cost per deal' line in the worksheet or drop it, since the example uses an assumed 40% margin instead.", "why": "The only number in the deck is $8,500 of profit across 160 agents, which is less than my CRM bill. It priced the smallest leak and left the expensive ones unpriced, so the math argues against the call."},
+  {"rank": 2, "where": "The free 20-minute call, step 1", "fix": "Say 'four columns only: created time, first-contact time, source, agent. No client names, phones or emails.' Then name the report that holds first-contact time in Follow Up Boss, BoldTrail and Lofty.", "why": "I am not sending my consumers' data to a vendor I've never heard of. And when I go to pull it, my plain export won't have a first-contact column, so I'll quit at that step."},
+  {"rank": 3, "where": "The free 20-minute call, step 4", "fix": "Replace 'No price in writing' with the size bands or a range. Add one line on who you are and what you've built for brokerages.", "why": "'No price in writing' is the line every proptech rep has used on me since 2015. It undoes the honesty of the previous 24 slides at the exact moment you ask me to act."},
+  {"rank": 4, "where": "On a North Jersey net sheet, the lines that move are not the price / Every number is a dated document, not a text", "fix": "Add the seller-paid mansion fee on $1M-plus sales and the payoff letter to the moving lines. Tie seller estimates to the payoff and attorney figures, and buyer estimates to the Loan Estimate.", "why": "Half my listings are near or over a million, and that fee is the line sellers scream about at closing. Getting the seller side right is how a North Jersey broker decides the author knows the deal."},
+  {"rank": 5, "where": "A seller who hears nothing for three weeks (step 5) / the 3-business-days @number", "fix": "Start step 5 with 'Say who picks up the office line on a Sunday at 1', since signs already carry the office number under NJ ad rules. On the @number slide, say a disapproval voids the deal unless the letter carries new terms, so the seller can take a backup offer.", "why": "Small regulatory slips are how I decide whether to trust the rest. These two are cheap to fix, and they sit on the most NJ-specific slides in the deck."}
+ ],
+ "best_part": "'Your CRM already alerts, and nobody checks that anyone acted', with the fix of one named queue owner per office reading the untouched-lead list on Monday. It's the first pitch that blames management instead of selling me another alert, and it's true.",
+ "cut": "The two composite-quote slides. Labeled-as-fake reviews tell a skeptic nothing, and I've read the real versions on Zillow and Google a hundred times. The section slides already set the stakes.",
+ "stopped_reading_at": "The invented example, one line per source (I finished, but skimmed from there to the close)"
+}

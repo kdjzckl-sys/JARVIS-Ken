@@ -1,0 +1,39 @@
+{
+ "slug": "at-scale",
+ "seat": "B",
+ "persona": "COO of a 14-clinic outpatient physical therapy group, about $60M revenue, who owns the front desks and scheduling.",
+ "scores": {"relevance": 5, "accuracy": 6, "usefulness": 6, "credibility": 5, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 5,
+ "book_call": "maybe",
+ "why": "The bones are right: 14 front desks each running their own version of the same process, missed calls by location and by hour, a waitlist that fills cancels, and precall data I could pull from our phone system in an afternoon. But it reads like an HVAC roll-up deck with a clinic line added to each slide, and it never touches the leaks that actually cost me money: referrals that never get scheduled, patients who drop off their plan of care, and benefits or authorizations that blow up mid-episode.",
+ "wrong_for_my_industry": [
+  "'Tools such as ServiceTitan, Housecall Pro, RingCentral or Podium' -> ServiceTitan and Housecall Pro are home-services software. A PT group runs WebPT, Raintree, Prompt or a similar EMR and scheduler plus a phone system. The clinic line ('A clinic's scheduler can remind and keep a waitlist') names nothing I actually use.",
+  "Leak 2 steps 2-3 ('on my way' text with an ETA, techs' two-tap 'running late') -> nobody travels to my patients. In a clinic the visit slips because the patient cancels late or no-shows, not because my staff run late.",
+  "Leak 3 steps 1-4 (approve a quote on a phone, hold the work, one price book, report invoices above quote) -> PT doesn't quote jobs and I can't pause treatment mid-session for a price approval. The surprise bill comes from deductibles, coinsurance, visit limits or an authorization that ran out.",
+  "'The FTC Cooling-Off Rule can apply' -> by its own text it doesn't apply to a clinic visit. The rule that does apply to me, the No Surprises Act good faith estimate for uninsured and self-pay patients, isn't mentioned.",
+  "Leak 4 step 2 'Draft it from the tech's notes and photos' and step 5 'memberships and service plans' -> the clinic version is the therapist's note, progress against the plan of care, and a statement the patient can read. My 'renewal' is the patient finishing the plan of care and rebooking, not a service plan.",
+  "Scorecard questions 5 and 6 (quote approved in writing; invoice beats approved quote) -> neither fits PT. The clinic version is: is the patient's share estimated and shared before visit one, and do you report balances that came in above the estimate.",
+  "30-day plan step 3 'Pilot missed calls at the ten worst locations, against ten similar ones that wait' -> I have 14 clinics. Ten plus ten doesn't exist for me; the plan only works for 20+ sites.",
+  "Leak 1 step 1 'Text the caller automatically... asking what they need' -> asking a patient to describe what they need by plain SMS invites health details into an unsecured channel. The deck does say 'Clinics add HIPAA', but the clinic version of the text should ask for a callback time or send a booking link, not ask for the reason."
+ ],
+ "missing": [
+  "Referral intake: physician referrals arriving by fax or e-fax, referrals received vs scheduled, and days from referral to first visit by location. That is the PT version of the missed call.",
+  "Plan-of-care drop-off: patients who stop after visit three or four, with arrival rate and visits per plan of care as the metrics. This is the biggest revenue leak in outpatient PT and it isn't named.",
+  "Insurance eligibility and benefits verification before visit one, and authorization tracking (visits authorized vs used, auths expiring mid-plan).",
+  "Any clinic or PT benchmark at all, such as a typical cancel and no-show rate or a typical front-desk missed-call rate.",
+  "The front-desk reality: the same person checks patients in, collects copays and answers the phone, so calls drop at open and close. Nothing on central call answering vs per-clinic answering.",
+  "Who Kenneth Lionel is and any proof: one client, one result, one before-and-after.",
+  "A line saying the precall data can be aggregate counts by location with no patient information, so I don't have to think about a BAA before a free call.",
+  "A clinic version of the worked example (14 sites, plan-of-care value instead of an $850 job), and any cost line for Leak 4."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 2: Nobody showed up on time", "fix": "Give clinics their own Leak 2: late cancels, no-shows and plan-of-care drop-off, measured as arrival rate and visits per plan of care by location. Move the 'on my way' and tech 'running late' steps into a one-line home-services note.", "why": "Drop-off is the largest revenue leak in my business and the deck gives it half a line, so I conclude the author doesn't know PT."},
+  {"rank": 2, "where": "Pull these numbers before you fix anything", "fix": "Add referral intake to Leak 1 for clinics: referrals received vs scheduled, and days from referral to first visit, by location. Put the same question on the scorecard.", "why": "A big share of my new patients come by fax from physicians; a referral sitting in a queue is my missed call, and it's the first thing I'd want measured."},
+  {"rank": 3, "where": "Hold the work until the new price is approved / The FTC Cooling-Off Rule can apply", "fix": "For clinics, replace quote-and-hold with: verify benefits before visit one, give a written estimate of the patient's share, track visits authorized vs used. Add a No Surprises Act good faith estimate note beside the FTC note, and swap scorecard questions 5 and 6 for the clinic versions.", "why": "My price surprise comes from deductibles and expired auths; right now Leak 3 tells me two slides of rules that don't apply to me and skips the one that does."},
+  {"rank": 4, "where": "Kenneth Lionel, who wrote this, runs the free 20-minute call", "fix": "Cut this slide, since the closing slide already makes the same ask. Replace it with one credibility slide: who you are, one real result or a 14-clinic worked example, and a line that the precall data is aggregate counts by location with no patient information.", "why": "I read the same ask twice in a row and still don't know who is asking or whether I'd be handing over PHI."},
+  {"rank": 5, "where": "Your tools already do part of this", "fix": "Name clinic systems (WebPT, Raintree, Prompt, the phone system) and the clinic gap: the front desk checks in, collects copays and answers phones at once, so calls go to voicemail at open and close. Add per-clinic vs central call answering as the at-scale routing choice.", "why": "Naming my systems and my front desk's actual bottleneck is the fastest way to prove this was written for me and not for a home-services roll-up."}
+ ],
+ "best_part": "'Pull these numbers before you fix anything': minutes from missed call to first human contact by location and by hour, plus the worst week instead of the monthly average. I can pull that from our phone system this week and it will show me which front desk is drowning at 8am.",
+ "cut": "The FTC Cooling-Off Rule note. By its own text it doesn't reach a clinic or office visit, so for me it is a full slide that says 'not you'.",
+ "stopped_reading_at": "Leak 3 ('Hold the work until the new price is approved' into the FTC note); skimmed Leak 4 and picked back up at the scorecard and worksheet."
+}

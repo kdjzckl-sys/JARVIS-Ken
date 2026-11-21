@@ -1,0 +1,37 @@
+{
+ "slug": "construction",
+ "seat": "B",
+ "persona": "Director of operations and project executive at a $60M NJ general contractor; runs the PMs, RFIs and change orders.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've seen that knows a PCO from a commitment CO and knows unpriced change work shows up as fade and underbilling on the WIP, and the RFI-to-change-event check is something I'll run at Monday's PM meeting. I'd book only if I can send the pending CO log under an NDA and keep the WIP out of it, because that report goes to my surety and my bank, not to a firm the deck never names.",
+ "wrong_for_my_industry": [
+  "Leak 1, 'Procore and BuildingConnected log invitations and responses' / 'An invitation sits in an inbox' -> at a $60M GC, owner invitations don't sit unanswered; the chief estimator triages them the day they land. BuildingConnected is where WE send ITBs to subs. Our bid leak is sub coverage: subs who never answer our ITB, so the estimator plugs a number and the plug turns into a buyout bust.",
+  "Leak 2 step 2, 'reserve your claim for time' -> you reserve time AND money. Extended general conditions are the cost you named on the slide before, and a time-only notice leaves them on the table.",
+  "Leak 2 step 4, 'Run a Friday three-week look-ahead on permits and deliveries' -> a look-ahead covers activities, manpower, inspections, submittal status and long-lead items, with the sub foremen in the room. Permits and deliveries alone is too narrow.",
+  "Leak 3 quote, 'Composites written to show the pattern, not real reviews.' -> nobody reviews a GC. That line reads like it came from another industry's deck.",
+  "'[A201-2017 sections 7.3.6 and 7.3.9, a modified copy]' and 'Univ. of Wisconsin copy' -> quoting a modified university copy of a sample instead of the AIA document itself makes me wonder what else got modified. And most of our private NJ work is on owner paper or ConsensusDocs, where the notice window is often shorter than 21 days.",
+  "Leak 4, 'The owner nobody updated' -> overlaps Leak 2 ('The owner hears when they ask'). The money in Leak 4 is retainage, closeout and pay app cash, and the title hides that.",
+  "'If four or more of the eight prerequisites are false' -> the slide shows four prerequisites, not eight."
+ ],
+ "missing": [
+  "The sub side of the money: back-charges nobody documented, sub retainage paid out before the owner releases ours, and sub pay apps against unapproved sub COs.",
+  "What to DO with the NJ 20-day rule: date-stamp every pay app when the owner receives it, put day 20 and the 30-day payment date on a calendar, and know when interest starts.",
+  "Owner-side CO aging: PCOs the owner or architect sits on for 60 to 90 days, and who escalates at what age.",
+  "ASIs and architect field orders marked 'no cost' that add scope. That's where half my unpriced work starts.",
+  "Delay notice with a fragnet or time impact analysis inside the notice window, not just a letter.",
+  "One line on who 'we' are and any GC you've done this for.",
+  "A confidentiality or NDA line next to the request for my WIP."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call (and the precall line)", "fix": "Ask for the pending change order log alone, job names optional, and make the WIP and retainage-by-job optional under an NDA. Add one line on who reads it. Cut this steps slide, because the closing slide already makes the same ask.", "why": "The WIP is the most sensitive report we have; it goes to the surety and the bank. Asking for it up front is the main reason I'd hesitate to book."},
+  {"rank": 2, "where": "Leak 1: The bid nobody answered", "fix": "Reframe for a GC: sub coverage on our ITBs (subs who never respond, plugged numbers, buyout busts) plus bid/no-bid against PM, super and bonding capacity. Keep the capacity statement; drop the owner-invitation-in-an-inbox picture.", "why": "Unanswered owner invitations aren't my problem. Thin sub coverage on bid day is, and it costs real margin at buyout."},
+  {"rank": 3, "where": "Leak 4: The owner nobody updated", "fix": "Retitle it as the cash leak, something like 'The retainage nobody chased', and give the NJ 20-day slide an action: date-stamp receipt of every pay app, calendar day 20 and day 30, and send a written follow-up the day the owner's window closes.", "why": "As written, Leak 4 repeats Leak 2's owner-update message, and the best fact in the deck (the 20-day deemed-approved rule) has no 'so what' attached."},
+  {"rank": 4, "where": "Leak 2: Tell the owner the day you know", "fix": "Change 'reserve your claim for time' to 'time and money', add 'send a fragnet or time impact analysis inside the notice window', and widen the look-ahead to activities, manpower, inspections and long-lead submittals.", "why": "Extended general conditions is the money in a delay, and a time-only reservation gives it away. A PM who follows this slide literally leaves the cost claim behind."},
+  {"rank": 5, "where": "Invented example, a $70M firm", "fix": "Show the inputs behind at least the Leak 3 figure in one line (number of changes x average value x share never recovered = $427,200) so I can swap in my own numbers.", "why": "A total with hidden inputs is just a number I'm asked to trust. With the math shown, I'd run it on my own jobs before the call."}
+ ],
+ "best_part": "The Leak 3 Procore split: 'Nothing flags a change event with no PCO after seven days, or a sub CO with no matching prime CO. Unpriced work shows up on the WIP as fade and underbilling.' It's exactly right, it's in our system's terms, and I'd forward that slide to the controller as is.",
+ "cut": "The closing 'The free 20-minute call' steps slide. The renderer adds the same call slide right after it, so the ask appears twice.",
+ "stopped_reading_at": "finished (skimmed Leak 1 and the cost worksheet)"
+}

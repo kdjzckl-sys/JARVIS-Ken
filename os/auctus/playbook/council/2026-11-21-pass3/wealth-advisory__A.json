@@ -1,0 +1,33 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "A",
+ "persona": "Founder and CEO of a $1.4B AUM independent RIA, 9 advisers, 2 offices in NJ/NY.",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 8, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows what an ACATS reject, an Item 5 mismatch, the custody-rule legend and an off-channel text fine are, and I would hand the transfer and billing slides to my COO and CCO on Monday. I would only book if I knew who 'us' is and had seen one RIA where this moved a number, because a $108,000 example on a firm my size does not earn 20 minutes when Schwab and Fidelity already give me practice-management consulting for free.",
+ "wrong_for_my_industry": [
+  "Opening @statement: 'Clients rarely leave an advisory firm over the portfolio. They leave over the week they did not hear back.' -> Unsourced, and overstated. At a firm with my client age profile the biggest asset loss is heirs and surviving spouses moving money after a death, plus divorce and spending. Service-driven attrition is real, but it is a smaller slice. A CEO checks the first sentence against his own attrition report.",
+  "Leak 1 section: 'A CPA's introduction waits two days' -> The client-voice slide frames Leak 1 as 'I emailed my adviser two days ago' and the steps cover every client request, but the heading switches to a CPA introduction, which is new business. Service response and referral response have different owners and different clocks, and the deck merges them.",
+  "Leak 3 title: 'Orion, Black Diamond, Tamarac and Addepar calculate the fee. Nobody checks it.' -> Too absolute. These platforms have billing exception and audit reports, and most CCOs test fees in the annual 206(4)-7 review. The real gap is that the schedule keyed into the platform drifts from the signed agreement, plus proration on new and closed accounts. The right side of the slide gets this right. The title overclaims.",
+  "Leak 2 split: 'Rejects need a fixed form.' -> Reads as 'a standard form'. You mean a corrected resubmission: a title mismatch, a missing signature or medallion, a wrong account number. Small, but my ops lead would trip on it."
+ ],
+ "missing": [
+  "Who 'us' is: no firm name, no RIA background, no client result. The deck never says who is asking for my NIGO rate.",
+  "The new-business cost. P (introductions per month) and W (share answered past one business day) are on the cost table but no formula uses them, so the late-CPA-introduction loss is never priced.",
+  "Fee-error cost: refund and overbilling exposure and the deficiency-letter risk are not in the cost math, though that is the leak my CCO actually loses sleep over.",
+  "Benchmarks for the three precall numbers: what a good median reply time and first-pass NIGO rate look like, so I can tell whether mine are bad before I spend the 20 minutes.",
+  "Where the AI sits in my stack: does it read Redtail or Wealthbox and the Schwab or Fidelity feeds, does it archive through Smarsh or Global Relay, and what is its own Reg S-P and SOC 2 posture as a service provider.",
+  "Heir and next-generation attrition after a client death, even as a one-line 'out of scope'."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What the leaks cost you, from your own records", "fix": "Either drop P and W or add the formula they feed: lost introductions = P x 12 x W x (conversion lost when the reply is late) x R. Add a fourth line for fee-error exposure: sampled variance rate x billed revenue.", "why": "I am handed six inputs and two formulas that use four of them. The two unpriced lines, new business and refund exposure, are the numbers that would actually move a CEO."},
+  {"rank": 2, "where": "The free 20-minute call", "fix": "Cut this slide, because the renderer already adds the closing call slide, and move 'We pull your Form ADV Part 2A and Form CRS ourselves and read both with your numbers' into that close. Use the slide you free up for who you are and one RIA result with a number on it.", "why": "Two call slides back to back reads as a pitch, and I do not book with an unnamed sender however good the content is. The ADV line is the most credible sentence in the close, so keep it."},
+  {"rank": 3, "where": "Invented example: what fixing the two worst teams keeps", "fix": "Scale it to the reader (a $1.4B, 9-adviser firm) and stack the other lines on top of service attrition: hours spent chasing status, late CPA introductions and fee variance, so the total shows the whole leak set.", "why": "$108,000 on roughly $12M of revenue is under 1%. On its own it argues I do not need the call."},
+  {"rank": 4, "where": "Opening @statement", "fix": "Source the claim or narrow it ('Of the clients who leave for reasons the firm controls, most leave over service'), and add a half-line naming death and heir transitions as a separate problem.", "why": "The first sentence is the one I test against my own attrition report. If it overclaims, everything after it gets read with a discount."},
+  {"rank": 5, "where": "The free 20-minute call / closing precall ask", "fix": "Next to each of the three numbers, give the benchmark or the threshold where it becomes a leak, for example a target for first-pass NIGO and a target reply time.", "why": "Asking me to compute median reply time before a call is real work for my COO. A benchmark tells us whether the number is worth sending and makes the call feel diagnostic rather than a sales call."}
+ ],
+ "best_part": "Leak 2's 'Three kinds of transfer, three different clocks', together with the step 'Pull every transfer open more than 10 business days and sort it into the three kinds'. It is correct on FINRA 11870 (it binds the custodian, not me), my ops team can run it this week, and it is exactly what a client calling about a stuck 401(k) rollover needs us to know.",
+ "cut": "Merge the two @note compliance slides ('Every one of these messages is a firm record' and 'Three more rules that bite') into one slide of four plain one-line rules, and move the CFR paragraph numbers to the source list. My CCO needs the citations. The deck slide does not.",
+ "stopped_reading_at": "Three more rules that bite: I skimmed the CFR-dense note slides and picked back up at the scorecard, then finished."
+}

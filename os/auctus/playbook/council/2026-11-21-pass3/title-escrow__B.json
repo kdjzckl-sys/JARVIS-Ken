@@ -1,0 +1,32 @@
+{
+ "slug": "title-escrow",
+ "seat": "B",
+ "persona": "Closing and escrow operations manager at a 25-person NJ title agency; I schedule closings and chase lender conditions.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is my actual day: the lender package at nine for a ten o'clock, the file waiting on a CCO with nobody chasing it, and keeping the original closing date as its own field is something I would set up Monday. I would forward it to our owner rather than book the call myself, because the call is about lost referral sources and net fees, sending an order export to an outside firm needs the owner's sign-off under our security program, and nothing in the deck tells me who 'we' are.",
+ "wrong_for_my_industry": [
+  "Leak 2 steps: 'No Closing Disclosure issued six to seven business days out gets a call that day' -> TRID only needs the CD received three business days before consummation, and most of our lenders issue around day three to five. A trigger at six to seven business days fires on files that are on schedule. The earlier real signal is the lender's CD balancing request not coming in, or conditions still open.",
+  "Leak 3 split: 'Holds your fee quote and the settlement statement, and can run a variance report' -> I do not know of a stock quote-versus-statement variance report in SoftPro. If it is a custom report someone has to build, say so, because if I go looking and it is not there I stop believing the other 'what your system can do' lines.",
+  "Leak 2 steps: 'confirm the seller's CD is balanced and approved' -> on our North Jersey attorney files the seller side usually runs on the ALTA settlement statement, approved by the seller's attorney. 'Seller's CD' reads like lender language, not ours. Minor, but it is the word my closers would trip on."
+ ],
+ "missing": [
+  "The NJ items that actually make my files go quiet or move a number: final water and sewer readings, the smoke/CO/fire extinguisher certificate, municipal tax and assessment searches, open permits, bulk sale (C-9600) holdbacks on investment property, GIT/REP seller residency forms, realty transfer fee. The CCO is the only one named.",
+  "Lender conditions get one phrase ('open lender conditions') but chasing them is half my job. I expected a rule like: every open condition listed on the file with who owns it and the date it was asked for.",
+  "Scheduling as a cause of slips: closer and notary assignment, attorney availability, double-booked rooms. The deck treats every slip as the lender's fault.",
+  "A starting number for the quiet-file alert. 'A set number of days' leaves me to guess.",
+  "Anchors for the 0, 1 and 2 scores on the scorecard.",
+  "Who the firm behind this is, and one anonymized result at a title agency, before I am asked to send an order export."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 4 steps: Tell the attorney before they have to ask", "fix": "Name the NJ stalls the two-line notes should cover (CCO, final water/sewer reading, smoke/CO certificate, payoff letter, tax and assessment search, bulk sale holdback), and give a starting quiet threshold such as three business days with no activity, adjustable after the baseline.", "why": "Naming my real stalls proves you know NJ title, and a starting number means I can set the alert this week instead of debating it."},
+  {"rank": 2, "where": "Leak 2 steps: Watch the next seven business days every morning", "fix": "Change the CD trigger to the lender's balancing request not received by day five or the CD not issued by day four, and add a step: every open lender condition is listed on the file with its owner and the date it was requested.", "why": "At six to seven days the current rule has me calling on half my board for nothing, and open conditions are where I actually lose the closing."},
+  {"rank": 3, "where": "What you get from the free 20-minute call", "fix": "Merge this slide with the rendered closing slide, since both say the same thing. Use the freed slide to say who you are, show one anonymized result, and say who on our side approves sending the export and how it stays inside our written security program.", "why": "I cannot send an order export out without the owner signing off, and the deck has already told me to keep any outside tool inside Pillar 3."},
+  {"rank": 4, "where": "Score your agency before you spend a dollar", "fix": "Define the scores (0 = not done, 1 = done sometimes or only by one person, 2 = done on every file with a named owner), change 'Is CTC and lender package receipt logged' to 'Are', and explain what 'under 0.8 start with measurement' means in practice.", "why": "Without anchors my closers and processors will score the same habit differently, and the averages mean nothing."},
+  {"rank": 5, "where": "Leak 3 split: Your software holds both documents, but nobody compares them", "fix": "Name the actual report or say plainly it is a custom report to build, and note that in NJ the premium is a filed rate, so what moves is endorsements, search and municipal fees, recording, the transfer fee and the loan amount.", "why": "It is the one software claim I could not confirm from my own screen, and the NJ point shows you know why fees move here."}
+ ],
+ "best_part": "Keep the original closing date as its own field, because a moved date overwrites the original. Combined with the daily board of closings inside seven business days, it is the one change that lets me count slips instead of remembering them.",
+ "cut": "Merge each Leak section slide with its one-line quote slide. That is eight slides carrying about four lines of content.",
+ "stopped_reading_at": "Price your worst leak in your own numbers (skimmed from there; sources, net fee and margin are the owner's math, not mine)"
+}

@@ -1,0 +1,36 @@
+{
+ "slug": "at-scale",
+ "seat": "A",
+ "persona": "CEO of a PE-backed residential HVAC and plumbing platform, 30 locations across NJ/NY/PA, about $120M revenue, on ServiceTitan with a mix of core and recently acquired brands.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 7, "credibility": 5, "clarity": 8, "length": 6, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "The location-gap math rolled up to profit and enterprise value at my sponsor's multiple is the language my operating partner speaks, and the pilot-against-control plan is how I'd actually want to run it. But every quote is invented, there's no proof this firm has done it for a platform my size, clinic lines keep reminding me it was written for everyone, and I'm not sending internal call data to a stranger before a first call.",
+ "wrong_for_my_industry": [
+  "Leak 1 steps: \"Answer after-hours leads that night, even if only 'someone will call at 8.'\" -> In residential HVAC and plumbing an after-hours call is a no-heat or burst-pipe emergency billed at premium rates. Promising a call at 8 hands that job to whoever dispatches tonight. After-hours needs an on-call dispatch rule, not a morning promise.",
+  "Worksheet: \"Leak 2 is N x S x what a slot is worth\" with \"share late or no-show (S)\" -> In my business the late party is usually my tech, not the customer, and a late job still gets done and billed. The cost is cancellations, callbacks and one-star reviews, not a lost slot. The formula mixes up customer no-shows, which are a clinic problem, with company lateness.",
+  "Invented example: \"Share that book (C) 30%\" -> Answered inbound calls in residential HVAC and plumbing book well above 30%. We track call booking rate by CSR, and 30% would be a coaching conversation. Even as an invented number, it makes me think the author hasn't seen a home-services contact-center dashboard.",
+  "Leak 2 steps: \"Keep a same-day waitlist that fills cancelled slots\" -> In peak season my problem is more demand than capacity, not empty slots. The lever there is the dispatch board and pushing non-urgent maintenance. A waitlist is a clinic tool.",
+  "Tools split: \"ServiceTitan, Housecall Pro, RingCentral or Podium\" -> Housecall Pro is a small-shop tool. Listing it next to ServiceTitan for a 30-location platform tells me the deck wasn't tuned for my size."
+ ],
+ "missing": [
+  "The central contact center. At 30 locations, Leak 1 is mostly about call-center overflow on peak days, the after-hours answering service and booking rate by CSR and by brand, not voicemail at a single location.",
+  "Follow-up on unsold and open replacement estimates. In residential HVAC that is the biggest revenue leak I have, and it isn't one of the four.",
+  "Seasonality. Missed calls spike on the first heat wave and the first cold snap, and staffing for that is the real fix. \"Your worst week\" only hints at it.",
+  "Any proof: one sourced benchmark on missed-call or review content, one anonymized multi-location case, or one line on what the author has actually done for an operator my size.",
+  "A cost line for Leak 4 in the worksheet, such as membership renewal rate or review rating tied to lead volume. Two of the four leaks have no usable formula.",
+  "Score bands for the 8-question scorecard. It doesn't say what a total of 4 or 11 means.",
+  "How my pre-call data is handled: an NDA, who sees it, and whether it gets deleted.",
+  "The NJ, NY and PA home-improvement contract rules by name. For an in-home replacement sale those matter more to my counsel than the FTC rule, and \"check each one\" leaves that work to me."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 2, 3 and 4 quote slides", "fix": "Replace the composite quotes with a real, sourced count from public reviews, for example the share of 1-2 star home-services reviews in a named NJ/NY market that cite each leak. Add one line on who has done this for a multi-location operator.", "why": "Between the composite quotes, the invented example and the absence of benchmarks, nothing in the deck counts as evidence. One real number would do more to earn my 20 minutes than the rest of the deck combined."},
+  {"rank": 2, "where": "Kenneth Lionel, who wrote this, runs the free 20-minute call", "fix": "Make the public-review read the default pre-call, since it needs nothing from me. Make the missed-call data optional, offer an NDA and say in one line what happens to the data. Then cut this slide, because the closing slide right after it says the same thing.", "why": "A PE-backed CEO doesn't send internal call data to an unknown vendor before a first call, and my sponsor wouldn't want me to. As written, the ask is the main reason I'd hesitate."},
+  {"rank": 3, "where": "Fix the missed call with a fast text and one named owner", "fix": "Rewrite it for a platform: central contact center versus local CSRs at acquired brands, overflow routing on peak days, after-hours handled as on-call emergency dispatch, and booking rate by CSR and by brand as the metric.", "why": "That's how Leak 1 actually works at 30 locations. The single-location version reads like advice for a shop I bought two years ago."},
+  {"rank": 4, "where": "Clinic lines throughout (tools split, step 5 on Leaks 1-3, worksheet J line, 30-day step 5)", "fix": "Cut the clinic references from this edition or move them to a separate one. In their place, name the ServiceTitan reports I already have, such as unbooked calls and estimate-versus-invoice.", "why": "Every mention of a patient tells me this deck was written for everyone, not for me, and it costs a line on slides that are already tight."},
+  {"rank": 5, "where": "Fill this in once per location, then add it up", "fix": "Redefine Leak 2 for home services as jobs cancelled or called back because of lateness, times J. Add a Leak 4 line based on membership renewal or review rating, and add score bands to the scorecard.", "why": "The worksheet is the slide I'd hand to FP&A this week, and at the moment only two of the four leaks produce a number."}
+ ],
+ "best_part": "The invented 40-location example: the gap between a worse and a better location, rolled up to $1.2M of revenue, $428K of profit and $3.4M of value at the sponsor's multiple. That's the slide I'd forward to my operating partner, and the pilot-against-control 30-day plan behind it is how we'd actually run it.",
+ "cut": "The final 'Kenneth Lionel, who wrote this, runs the free 20-minute call' slide. It repeats the rendered closing slide almost word for word, back to back. The four section dividers, which repeat slide 2's lines verbatim, could also go.",
+ "stopped_reading_at": "Leak 2 composite quote slide. I skimmed Leaks 2-4 and picked back up at the 40-location example."
+}

@@ -1,0 +1,108 @@
+{
+ "for": "2026-11-23",
+ "footer_lines": [
+  "--",
+  "Auctus Systems & Ops, {address}",
+  "If you'd rather not hear from me, reply and I won't email again."
+ ],
+ "rows": [
+  {
+   "lead": "librett-real-estate-group",
+   "to": "steve@librett.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Steve,\n\nFollowing up on my note from earlier this month. When owner and tenant calls come in after the office closes, does someone pick up, or do they go to voicemail? Curious how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "fortune-title-agency",
+   "to": "nicole@fortunetitle.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Nicole,\n\nCircling back on my email from earlier this month. How many emails does a typical file take between contract and closing just to answer where things stand?\n\nI'd like to hear how your team does it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "christina-gibbons-group",
+   "to": "christina@christinagibbonsgroup.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Christina,\n\nNot sure my note from earlier this month reached you. When a seller asks how their listing is doing, how long does it take your team to pull an answer together? No agenda, I'm just curious how it works on your end.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "tarvin-realtors",
+   "to": "contact@tarvinrealtors.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Everett,\n\nFollowing up on my note from earlier this month. When a portal lead lands while the listing agent is at a showing, who picks it up, and how fast?\n\nCurious how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "young-america-capital-llc",
+   "to": "peter@yacapital.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Peter,\n\nFollowing up on my note from earlier this month. When a client emails a question late on a Friday, how long before they hear back, and who tracks it? Curious how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "zona-properties",
+   "to": "dick.zona@zonaproperties.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Richard,\n\nFollowing up on my note from earlier this month. When an owner asks for the month's numbers, how many people touch that report before it goes out? Curious how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "chemed-health-center",
+   "to": "dfriedman@chemedhealth.org",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Dr. Friedman,\n\nNot sure my note from last week reached you. When the front desk is on another line, how many patient calls go to voicemail, and who calls them back? Curious how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "gold-coast-property-maintenance",
+   "to": "service@goldcpm.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi,\n\nCircling back on my email from earlier this month. When a tenant reports a leak at night, how long until they hear back from a person? Curious how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "the-chen-agency-port-imperial-real-estate-studio",
+   "to": "nelson@chenagency.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Nelson,\n\nCircling back on my email from last week. When someone fills out the contact form on your site after hours, who sees it first, and when?\n\nCurious how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "petra-best-realty-llc",
+   "to": "ehernandez@petrabestrealty.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Enrique,\n\nFollowing up on my note from last week. When a buyer inquiry comes in on a Saturday night, how long until someone on your team calls back?\n\nCurious how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "new-venture-escrow",
+   "to": "info@newventureescrow.com",
+   "step": 2,
+   "kind": "reply",
+   "body": "Hi Casey,\n\nFollowing up on my note from last week. When an agent or a buyer asks where a file stands, how many people does it take to answer?\n\nCurious how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "berkshire-global-advisors",
+   "to": "jmitchell@berkshireglobal.com",
+   "step": 1,
+   "kind": "new",
+   "body": "Hi Julie,\n\nI'm Kenneth Lionel. I run Auctus Systems & Ops, a small AI consultancy in Hoboken. I noticed Berkshire Global has posted six exclusive mandates since July, Spire, Ironbark and ORIX among them, on a team of about 26. I'm curious how operations keeps up when deal flow runs that hot, with buyer lists and status updates going out on every mandate.\n\nI'd love to get on the phone sometime and hear how you handle it.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "ed-ryan-real-estate-group",
+   "to": "eryan@edryanrealestategroup.com",
+   "step": 1,
+   "kind": "new",
+   "body": "Hi Ed,\n\nI'm Kenneth Lionel. I run Auctus Systems & Ops, a small AI consultancy in Hoboken. Congratulations to Paige on her election as LIBOR's 2027 Secretary/Treasurer. With about 19 agents working Long Island, I'm curious how your team handles the leads that come in at night and on weekends.\n\nI'd love to get on the phone sometime and hear how it works at your office.\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "patrick-parker-realty",
+   "to": "pparker@patrickparkerrealty.com",
+   "step": 1,
+   "kind": "new",
+   "body": "Hi Patrick,\n\nI'm Kenneth Lionel. I run Auctus Systems & Ops, a small AI consultancy in Hoboken. You run two offices, Bradley Beach and Oakhurst, and I couldn't find a transaction coordinator on your roster, so I'm guessing a lot of the coordination lands on you.\n\nI'd love to get on the phone sometime and hear how you keep it all moving.\n\nBest,\nKenneth"
+  }
+ ]
+}

@@ -164,7 +164,7 @@ The same firm's 8% share of the vacancy rent its owners lose is about $850 a mon
 ---
 @steps
 # Your first 30 days
-1. Week 1: pull the numbers and score the firm. Under 40% overall, no software yet.
+1. Week 1: pull the numbers and score the firm. Scoring under 40%, wait on software.
 2. Week 2: fix the lowest-scoring leak in one portfolio, and keep another as comparison.
 3. Week 3: a second lead takes the next leak. The first fix keeps running.
 4. Week 4: an hour with the baseline and the new numbers. Did they move?

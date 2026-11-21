@@ -1,0 +1,38 @@
+{
+ "slug": "title-escrow",
+ "seat": "C",
+ "persona": "Agency-compliance rep at a title underwriter who runs ALTA Best Practices assessments on issuing agents and has no patience for sloppy claims.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "no",
+ "why": "It is cleaner than most consultant material my agents forward me: the composites are labeled, the made-up math says it is made up, the survey sponsor is disclosed, and the wire callback rule is exactly what I test. But it files compliance controls under customer service, puts the tolerance cure in the wrong place (it is Loan Estimate to final CD, not your quote to your own statement), and asks an agent to send an outside firm an order export without one word on NDA, retention or deletion, so I would not book it and I would not tell an agent to.",
+ "wrong_for_my_industry": [
+  "'Your title fees are over the estimate and I have to cure it' / 'Holds your fee quote and the settlement statement, and can run a variance report' -> a tolerance cure is measured from the lender's Loan Estimate to the final Closing Disclosure, and only for fees in the zero or 10% aggregate buckets (borrower used a provider from the lender's written list). If the borrower shopped off the list there is no cure. Comparing your quote to your own settlement statement catches the problem after the lender has already eaten it.",
+  "'No Closing Disclosure issued six to seven business days out gets a call that day' -> fine as an internal buffer, but the deck never names the rule it protects: the borrower must receive the CD three business days before consummation, and an APR change beyond tolerance, a loan product change or an added prepayment penalty restarts that clock. That is the real reason closings slip at the last minute.",
+  "'Between clear to close and a balanced Closing Disclosure' -> clear to close and the borrower CD are the lender's. The settlement agent controls balancing its figures with the lender and the seller's side, so the leak should be framed where the agent can act.",
+  "'Answer in minutes and copy the attorney' vs the scorecard's 'a named reply the same day' -> two different standards for the same control. An assessment tests against one written standard; pick it.",
+  "'Sources that sent fewer files this quarter' x 'Files per quarter they used to send' -> the formula prices the entire prior volume as lost, not the drop. If a source went from 6 files to 4, you lost 2, not 6.",
+  "'SoftPro and Qualia can add the attorney to milestone emails and open a portal' / 'can flag a file with no activity' / 'can run a variance report' -> vendor capability claims with no module, version or source. Some agents will be on setups that cannot do it as described; say 'check whether your setup can' or cite the feature.",
+  "'Days waiting on a CCO' -> a Continued Certificate of Occupancy is a New Jersey municipal resale item. Unexpanded, it means nothing to an agent in New York or anywhere else, and the deck's audience line is not limited to NJ."
+ ],
+ "missing": [
+  "Any tie to the ALTA Best Practices pillars beyond one Pillar 3 mention: Leak 1 and the '60 percent of complaints' exception assume a complaint log, which is Pillar 7; Leak 4 runs to 'policy issued' with no clock, and timely policy issue and remittance is Pillar 5; recording and discharge tracking sit with settlement procedures.",
+  "The TRID three-business-day receipt rule and the re-disclosure triggers behind the seven-day board.",
+  "How the pre-call export is handled: NDA, which fields are kept, where it is stored, who sees it, when it is deleted, and a note that the agency should treat the recipient as a service provider under its own Pillar 3 vendor oversight.",
+  "Definitions of what earns a 0, 1 or 2 on each scorecard question.",
+  "First-use expansions of CTC, CD and CCO.",
+  "Who is speaking in each composite quote (attorney, loan officer, buyer, agent). The 'I have to cure it' line only makes sense from the lender side.",
+  "Any evidence for the opening claim that referrers who leave over service usually leave because information did not move. It is stated as fact with no source.",
+  "The loss side of the wire slide: a wire fraud loss is an escrow shortage, an E&O claim and potentially a closing protection letter claim against the underwriter. The 40% stat sits there with no consequence attached."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Explain every moved line before the statement goes out (and the Leak 3 split)", "fix": "Re-anchor the variance check on the lender's Loan Estimate title and settlement lines against your fees, run before the CD is issued, and say which tolerance bucket applies: zero, 10% aggregate when the borrower chose from the lender's list, none when they shopped off it.", "why": "The cure in the quote is measured LE to CD. A quote-versus-settlement-statement report catches it after the lender has already paid it, and that is the file you lose."},
+  {"rank": 2, "where": "What you get from the free 20-minute call", "fix": "Add one line on data handling (NDA, de-identified fields only, storage, deletion within a stated number of days) and merge this slide with the renderer's closing slide so the ask appears once.", "why": "I tell agents not to send order data to outside firms that do not say how they hold it, and the deck currently ends on two back-to-back call slides that say the same thing."},
+  {"rank": 3, "where": "Check four things before you automate anything, and the scorecard", "fix": "Map each leak to what a Best Practices assessment tests: complaint log (Pillar 7) for Leak 1 and the complaints exception, written wire verification procedure for the Leak 3 callback, policy issue and remittance timeliness (Pillar 5) plus recording for Leak 4. Add a scorecard row for days from closing to policy issued.", "why": "Agents already pay for an assessment and answer to their underwriter on it. Tying the fixes to it turns a service tip into something they must do, and it gives Leak 4 a second scorecard row instead of one."},
+  {"rank": 4, "where": "Watch the next seven business days every morning", "fix": "State the three-business-day CD receipt rule and the three re-disclosure triggers, and label the 6-to-7-day call as an internal buffer against them.", "why": "Without the rule the seven-day number reads as arbitrary, and the agent cannot explain to the attorney why a moved date is moving."},
+  {"rank": 5, "where": "Price your worst leak in your own numbers, and the invented example", "fix": "Change 'Files per quarter they used to send' to 'Drop in files per quarter, per source' and rework the example on the drop; define 0, 1 and 2 on the scorecard; make the reply standard one number on both slides.", "why": "Once I find an arithmetic error or two conflicting standards late in a deck, I discount every number before it."}
+ ],
+ "best_part": "The callback rule: 'Call back on every wire instruction or change, payoffs and seller proceeds included. Dial a number you already had, never the email's. Log the call on the file.' Together with 'Wire changes stay with a person', that is the one control in the deck written the way I would test it.",
+ "cut": "The four composite quote slides. Each repeats its section subtitle in different words; fold the quote into the section slide and name who is speaking.",
+ "stopped_reading_at": "finished, but trust dropped at 'Price your worst leak in your own numbers', where the formula prices total prior volume as lost instead of the decline"
+}

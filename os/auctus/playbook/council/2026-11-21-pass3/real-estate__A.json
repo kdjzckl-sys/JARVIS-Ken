@@ -1,0 +1,36 @@
+{
+ "slug": "real-estate",
+ "seat": "A",
+ "persona": "Owner and broker of record of a 160-agent, 5-office residential brokerage in North Jersey",
+ "scores": {"relevance": 9, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that knows my world: attorney review, the CIS, company leads versus agent leads, and that I can't mandate anything to independent contractors. But your own math says a brokerage exactly my size loses about $8,500 a year to profit, and you want 90 days of consumer lead data from a firm that never says who it is, so it stays a maybe until you show me the listing-side money and how you handle my data.",
+ "wrong_for_my_industry": [
+  "\"3 business days ... a disapproval restarts the talk\" -> In New Jersey a disapproval inside attorney review ends the contract. Any new terms make a new deal, and the seller is free to take another offer. Calling it a restart understates exactly the risk the client message at that milestone has to explain.",
+  "\"Put the office number on signs and open-house signage\" -> New Jersey advertising rules already require the brokerage name and office phone on signs and ads, so we have it. The real gap is the second half: who picks up on Sunday at 1.",
+  "\"the town's resale certificate and smoke or CO inspection\" -> It's one combined smoke, carbon monoxide and fire extinguisher certificate, plus the CO/CCO where the town requires one. The list also misses the graduated mansion tax that moved onto sellers above $1M in 2025, which is the North Jersey net-sheet line that has actually surprised sellers this year.",
+  "\"Company dollar per closed deal ... Own site $2,800\" -> Company-generated leads usually run on a lower agent split, so at North Jersey prices company dollar on a company lead is well above that. The invented example understates the leak, and I noticed it.",
+  "\"Texts to cell phones need prior express consent\" -> For marketing texts sent by a bot or autodialer the bar is prior express written consent. That's minor, but it's the exact distinction my counsel will ask about.",
+  "\"SkySlope, dotloop, Brokermint and Lone Wolf\" -> Brokermint is part of Lone Wolf. That's minor, but it reads like a list pulled off the web."
+ ],
+ "missing": [
+  "A dollar figure for Leak 2 or Leak 4. A listing that walks to the next brokerage, or a deal that dies in attorney review or financing, costs far more than a late portal lead.",
+  "Who is behind this, and one real result at a brokerage, instead of composite quotes.",
+  "How the pre-call export is handled: which fields to strip (consumer names, phones, emails), whether agent IDs can be masked, and when the file is deleted.",
+  "Past-client and sphere follow-up after closing. Repeat and referral business is where most of my agents' deals come from, and it's the quietest leak of all.",
+  "A wire-fraud warning built into the milestone messages between attorney review and closing.",
+  "How re-routing works with the big teams inside my brokerage that run their own leads and ISAs, and how to roll this out without producers feeling watched.",
+  "A key for the scorecard: what total per leak means fix it now."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "In an invented example, a 5-office, 160-agent brokerage leaves about $21,000 a year", "fix": "Put a number on all four leaks, not just Leak 1. Show the listing-side cost of one seller who relists elsewhere (listing company dollar plus the lost buy side) and the cost of one deal lost in attorney review. Use a realistic company dollar for company-generated leads. Then rank the four leaks by dollars so I see which one is biggest.", "why": "$8,500 a year to profit on a brokerage my size is a rounding error, and as written the deck argues against its own call. The money I lose sleep over is listings and blown deals, not portal leads."},
+  {"rank": 2, "where": "The free 20-minute call", "fix": "Say exactly which columns to send and which to strip: timestamps, source and a masked agent ID, with no consumer names, phones or emails. Add one line on how the file is stored and when it's deleted.", "why": "I'm the broker of record. I'm not exporting 90 days of consumer contact data to a firm I've never heard of, and my agents will ask whose leads those are."},
+  {"rank": 3, "where": "Leak 1 and Leak 3 quote slides", "fix": "Replace the two composite-quote slides with one line on who you are and one real before-and-after from a brokerage (median first response, seller updates sent), even if it's anonymized.", "why": "Labelling the quotes as invented is honest, but it leaves me with nothing real to believe. Public brokerage reviews exist; quote patterns from them, or show a result."},
+  {"rank": 4, "where": "On a North Jersey net sheet, the lines that move are not the price / 3 business days", "fix": "Add the seller-paid graduated mansion tax above $1M and seller concessions or credits as moving lines. Name the combined smoke/CO/extinguisher certificate correctly. Rewrite the attorney review line as: a disapproval ends the contract, and new terms make a new deal.", "why": "These are the details that tell a North Jersey broker you've sat at a closing table here. Getting the disapproval wrong is the kind of thing my attorneys would circle."},
+  {"rank": 5, "where": "Score yourself / The invented example, one line per source", "fix": "Add a key under the scorecard (for example, 0-1 on a leak means fix this first). In the example table, put the inputs in one table and the math in separate rows or a callout, and either use the Variable cost per deal input or drop it.", "why": "I scored myself and didn't know what the number meant. The example table mixes input rows with calculation rows in the wrong columns, and the worksheet asks for a variable-cost figure the math never uses."}
+ ],
+ "best_part": "The text-bot note: TCPA consent and the New Jersey Consumer Information Statement are two separate rules, and a bot asking about pre-approval can trip the CIS. No vendor has ever said that to me, and it's the line that made me trust the rest. Keep it, along with 'Re-route company leads only' and 'Do not mandate them,' which show you understand independent-contractor agents.",
+ "cut": "The final @steps 'The free 20-minute call' slide, because it says nearly word for word what the rendered closing slide says. Fold 'fee credited to the build' into the closing line and drop 'No price in writing', which reads like you'll size me up before you quote.",
+ "stopped_reading_at": "The invented example, one line per source"
+}

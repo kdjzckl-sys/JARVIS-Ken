@@ -1,0 +1,38 @@
+{
+ "slug": "real-estate",
+ "seat": "B",
+ "persona": "Director of operations at a 160-agent, 5-office New Jersey brokerage; owns the CRM, lead routing and the transaction coordinators.",
+ "scores": {"relevance": 9, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that names my CRM, my transaction system and the NJ rules I actually work under, and it admits my alerts already fire, so I believe it and I'll run the scorecard on all five offices Monday. I'd book only if I can send an anonymized export and you put a price on the listing side, because $8,500 a year of profit across 160 agents is not a meeting my CEO takes.",
+ "wrong_for_my_industry": [
+  "'Put the office number on signs and open-house signage' -> NJ advertising rules already want the brokerage name and office phone on our signs. The real gap is the second half of that line, who picks up on a Sunday at 1, so lead with that.",
+  "'a disapproval restarts the talk' -> strictly, a disapproval inside attorney review ends the contract. What keeps the deal talking is the attorney's 'disapproval unless' letter with proposed changes. Say it that way or every attorney we work with will roll their eyes.",
+  "'Every estimate ... points to the lender's Loan Estimate' -> this sits in a leak about seller net sheets, and the Loan Estimate is the buyer's lender document. A seller has no Loan Estimate. Split buyer cost estimates from seller net sheets.",
+  "'Office managers read it Monday' -> a Monday report finds a lead that died Friday night. Speed to lead needs a same-day exception alert to the queue owner. A weekly list is only good for accountability.",
+  "'publish it weekly by agent' -> my agents are 1099 contractors. Post a late-lead list by name and I have a fight in the bullpen by noon. Send each agent and their manager their own line instead.",
+  "Precall line: 'a 90-day export ... with created time, first-contact time' -> in my experience a standard contact export doesn't have a first-contact column. That number sits in the speed-to-lead or response report, or I rebuild it from the activity log. Tell me which report to pull in Follow Up Boss, BoldTrail and Lofty."
+ ],
+ "missing": [
+  "A cost for Leaks 2, 3 and 4. A listing that relists with a competitor, or a past client who never refers, is worth far more to me than a late portal lead.",
+  "Data handling for the precall ask: what you need, what to strip (names, phones, emails), whether there's an NDA, and where the file lives.",
+  "Any proof. Even one anonymized brokerage that ran the 30 days, and what moved.",
+  "What you actually build: a bot, CRM rules, a dashboard, a TC workflow. And what it touches in my stack.",
+  "How to get 160 independent contractors off their personal cells and onto CRM texting, since the seller-update fix depends on it.",
+  "The graduated mansion fee that now falls on sellers above $1M. On North Jersey net sheets that's the line that surprises people at the table.",
+  "How Zillow Flex and other portal leads fit when their routing and response rules live outside my CRM. Right now it gets half a sentence.",
+  "The outsourced-TC case. Plenty of our agents pay their own coordinator, so 'name the coordinator as file owner' doesn't map cleanly.",
+  "A price range by brokerage size."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call (and the frontmatter precall line)", "fix": "Ask for an anonymized export: lead ID, source, created time, first-contact time and agent ID, with a line saying to strip names, phones and emails. Offer an NDA, and name the exact report to pull in each of Follow Up Boss, BoldTrail and Lofty.", "why": "My broker of record won't let consumer contact data go to a firm we've never met, and I'm not spending an afternoon building first-contact time from the activity log just to qualify for a sales call."},
+  {"rank": 2, "where": "The invented example, one line per source / the $21,000 statement", "fix": "Price the seller side next to the lead side. One lost listing or relist with a competitor = list price x listing-side rate x company split. Show that line beside the late-lead line in the same invented 160-agent example.", "why": "$8,500 of profit on 160 agents tells me Leak 1 isn't worth a project. The listing side is where my company dollar lives, and the deck never prices it."},
+  {"rank": 3, "where": "Fill in your numbers. Leak 1 is late leads x (prompt close rate minus late close rate) x company dollar", "fix": "Deal with selection bias. Compare prompt and late leads from the same source and the same hour band, or compare leads the claim timer reassigned with leads it didn't. Also make the threshold the reader's to fill in, not 'my threshold'.", "why": "The first thing my CEO will say is that the late leads were the junk ones agents skipped on purpose. Unless the math answers that, the number dies in the room."},
+  {"rank": 4, "where": "The free 20-minute call (authored slide) vs the rendered closing slide", "fix": "Cut the authored call slide, because it repeats the rendered close almost word for word. Move the fee line into the close, and swap 'No price in writing' for a range by brokerage size.", "why": "Two call slides back to back reads as a pitch, and 'no price in writing' reads as dodging to the person who has to fit this into a budget."},
+  {"rank": 5, "where": "On a North Jersey net sheet, the lines that move are not the price", "fix": "Add the graduated mansion fee on sellers above $1M, the final water and sewer reading, and municipal liens or open permits. Move the Loan Estimate reference out of the seller steps.", "why": "Those are the lines our attorneys actually see blow up a seller's net. Leaving them out tells me the writer hasn't sat through a North Jersey closing."}
+ ],
+ "best_part": "The recurring 'What your system does / Where it stops' splits. They credit Follow Up Boss, BoldTrail, Lofty, ShowingTime, SkySlope and dotloop for what they already do and put the failure on the human handoff, which is exactly where it lives in my shop. That's why I kept reading.",
+ "cut": "The 'Since August 17, 2024, buyer agreements go in writing' note. Fifteen months on, every NJ brokerage has rewritten its buyer agreements, and the note doesn't connect to the number the client heard on the phone.",
+ "stopped_reading_at": "The invented example, one line per source (skimmed from there to the end)"
+}

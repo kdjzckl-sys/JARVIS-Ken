@@ -1,0 +1,33 @@
+{
+ "slug": "home-services",
+ "seat": "A",
+ "persona": "Owner of a $45M residential HVAC, plumbing and electrical company, 4 branches in NJ, running ServiceTitan",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 6, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is written in my language: booking rate on bookable calls, comfort advisors, unsold estimates, the price book, and the cooling-off trap on a replacement sold off a service call. I'd hand the scorecard to my call center manager on Monday, but most of it is what my peer group already drills, nothing says who is behind it, and I'm not emailing a stranger 90 days of customer-level reports just to find out.",
+ "wrong_for_my_industry": [
+  "'Check in two weeks after an install and ask for the review then.' -> ServiceTitan sends the review request when the job closes, and my install lead asks on site. Waiting two weeks loses the moment. A two-week comfort call is fine, but the review ask belongs on install day.",
+  "'Service calls usually hold, except drain and sewer jobs once the camera goes in.' -> In a flat-rate shop the price moves whenever the diagnosis escalates, on every trade: an electrical service call that turns into a panel, a water-heater repair that turns into a replacement. The leak is options not presented and signed before work, not just drain and sewer.",
+  "'Set overflow and callback rules before the first heat wave.' -> Leak 1 opens on a no-heat call on a cold night, and it is November in New Jersey. The surge I'm about to have is the first cold snap, not a heat wave."
+ ],
+ "missing": [
+  "ServiceTitan named, with the actual reports and settings (calls by CSR and booking rate, unbooked call reasons, capacity in online booking, technician-on-the-way notifications, unsold estimates, membership conversion) so my team can pull them in five minutes.",
+  "A dollar example on unsold replacement estimates. At my size that's where the real money is, not a $450 service ticket.",
+  "Membership conversion on the service call (does the tech offer it to every non-member?), not just renewals and tune-ups.",
+  "Recall and callback rate (return trips and warranty truck rolls), which costs me margin every week.",
+  "Who Auctus is, what 'with help' actually means, and one proof point that anyone here has worked a multi-branch shop.",
+  "How my files are handled if I send them: what fields you need, whether customer names and phones can be stripped, and when they get deleted.",
+  "An electrical-specific example (panel upgrades, generators, EV chargers) beyond one line about a heat pump the panel can't carry."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call (and the rendered closing slide)", "fix": "Ask for summary exports only: counts and rates by branch, CSR and advisor, with no customer names, phones or addresses. Say in one line how the files are handled and deleted. Merge this slide with the rendered closing slide so the offer appears once.", "why": "I won't send 90 days of customer data to a firm I've never heard of, and seeing the same offer twice in a row reads like a pitch."},
+  {"rank": 2, "where": "$36,000 number slide", "fix": "Put a version of the number on slide 2, and add a second worked example for Leak 4: open replacement estimates over 7 days, times the close-rate gap between branches, times an average replacement ticket.", "why": "The first dollar figure doesn't show up until about slide 22. A multi-branch owner loses most of his money on unsold replacements, not on a $450 service call."},
+  {"rank": 3, "where": "The four composite @quote slides", "fix": "Cut them, or fold one line into each section slide. Replace them with an instruction: search your own 1- and 2-star reviews for 'recording', 'hold', 'never called', 'more than the estimate'.", "why": "Four slides of quotes labeled as made up tell me nothing. My own reviews, searched by branch, would."},
+  {"rank": 4, "where": "Fix the call before you buy anything / Your platform sends the text", "fix": "Name ServiceTitan and the exact report or setting behind each step (booking rate by CSR, unbooked call reasons, capacity in online booking, on-the-way notifications), with a one-line equivalent for Housecall Pro or FieldEdge.", "why": "'Your platform's call and booking report' makes my call center manager guess. Report names make the week-1 pull a five-minute job."},
+  {"rank": 5, "where": "Before you automate anything", "fix": "Add two lines: who reads the reports (a name and a background), and what 'fix it with help' looks like in practice, in scope and rough shape, even if the price is quoted on the call.", "why": "The deck never says who is behind it. I'll book 20 minutes with someone I can place, not with an unnamed firm promising a straight answer."}
+ ],
+ "best_part": "The cooling-off note together with 'Sign the add-on before the crew starts'. 'A repair the customer asked for is excluded, but anything extra you sell is not' is the one line I'd forward straight to my GM and my attorney.",
+ "cut": "The four composite review-quote slides.",
+ "stopped_reading_at": "Leak 4 (by the fourth section-quote-points-steps cycle I skimmed, and picked back up at the scorecard)"
+}

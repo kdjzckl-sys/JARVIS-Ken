@@ -1,0 +1,37 @@
+{
+ "slug": "at-scale",
+ "seat": "C",
+ "persona": "Operating partner at a middle-market PE firm; sees three vendor decks a week and is looking for the reason to delete this one.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 7, "credibility": 5, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the rare vendor deck that doesn't lie to me: the composites are labeled as composites, the example math ties, and sizing the gap to my own best location with a pilot against control is how I would actually underwrite it across a platform. But it never says who Kenneth Lionel is or shows one real location where this worked, so the worksheet goes to a portco COO and the call waits until I see a real before-and-after and an NDA for the call data.",
+ "wrong_for_my_industry": [
+  "'Appointments a month (N), share late or no-show (S)' and 'Leak 2 is N x S x what a slot is worth' -> In home services a tech who shows up two hours late still does and bills the job; lateness costs cancellations, refunds, callbacks and the review, not the slot. Only a patient no-show loses the slot. One blended S overstates Leak 2 for my home-services portcos, and 'what a slot is worth' has no letter and no source row on the worksheet.",
+  "'At scale the work is routing: which location, and who covers.' -> At 40 locations the real decision is central contact center (in-house or outsourced) vs location-level answering vs hybrid overflow. Every multi-site platform I have worked on hits that question first, and the deck never names it.",
+  "'Spend the first 30 days measuring and naming owners' with 'Measure each fix 30 days before and after, pilot against control' -> You cannot baseline, launch a pilot and read 30 days of post-period inside the first 30 days. That is a 60 to 90 day plan, and as written it would not survive a board meeting.",
+  "'Your sponsor's multiple (X), if you use one' -> I am the sponsor. The worksheet talks to the portco CEO while the audience line says operating partners. And putting 8x on an upper-bound contribution number is the vendor math I discount on sight; the multiple belongs on run-rate EBITDA after the pilot proves the lift.",
+  "'Many of your worst reviews are not about the work.' -> Unsourced opening claim. The only evidence offered is composite quotes. Not wrong, but asserted rather than shown."
+ ],
+ "missing": [
+  "Who is behind this: firm name, Kenneth's background in one line, and one real deployment with location count, metric and before/after, even anonymized.",
+  "Benchmarks for what good looks like (speed to lead, missed-call rate, answered-to-booked, no-show rate) by vertical, so I can tell whether my worst location is bad or just worse than my best.",
+  "A cost line for Leak 4. The worksheet prices three of the four leaks.",
+  "Score bands for the 8-question scorecard: what a 4 means versus a 12.",
+  "What fixing it costs and the payback period. I get the size of the prize, not the cost to capture it.",
+  "Data handling: an NDA or a line on what happens to a month of location-level call logs I send to someone I have never met.",
+  "The clinic equivalent of the FTC note: No Surprises Act good-faith estimates for self-pay patients on the price leak.",
+  "How this drops into a 100-day plan for a freshly closed add-on, which is where I would actually use it.",
+  "A choice of vertical. HVAC price books and a PT 'new-patient plan of care' sit in different portcos; serving both on every slide reads like it was written for nobody's portfolio in particular."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Kenneth Lionel, who wrote this, runs the free 20-minute call", "fix": "Replace this slide, which repeats the rendered closing CTA almost word for word, with a credibility slide: firm name, one line on who Kenneth is, and one real result (locations, metric, before/after, period), even anonymized. If no real result exists yet, say so and state the pilot's cost and that the first one is read against control.", "why": "Two back-to-back slides make the same ask and neither tells me why to trust the person asking. No 'who' and no proof is the first reason I delete a vendor deck."},
+  {"rank": 2, "where": "Fill this in once per location, then add it up", "fix": "Split Leak 2 into late arrivals (cancellations, refunds, callbacks) and no-shows (N x no-show rate x slot value), give slot value its own letter and source row, and add a Leak 4 line such as callbacks or lost plan renewals.", "why": "The worksheet is the slide I would forward. If one formula is wrong for home services, the portco COO throws out the whole worksheet and the deck with it."},
+  {"rank": 3, "where": "Opening @statement and 'Customers describe the four leaks in plain words'", "fix": "Lead with a real count: of N public 1-2 star reviews across X multi-location operators, Y% were about response, timing, price or explanation. Keep the composites, labeled, as color behind the number.", "why": "You say you read every location's public reviews before the call. Show me you have done it at scale once, or the first slide is an assertion I have no reason to accept."},
+  {"rank": 4, "where": "Fix the missed call with a fast text and one named owner", "fix": "Replace step 4 with the actual at-scale decision: central contact center vs location answering vs hybrid with overflow, and roughly at what location count and call volume each one wins.", "why": "It is the first question on every multi-site platform. Without it, the deck reads like a single-shop playbook with 'at scale' added to the title."},
+  {"rank": 5, "where": "Spend the first 30 days measuring and naming owners", "fix": "Make it a 90-day plan: days 1-30 baseline and owners, 31-60 pilot vs control, 61-90 read-out and a go/no-go threshold named in advance (e.g. booked-lead lift of X% net of control), plus the pilot's cost.", "why": "The 30-day version cannot hold a 30-day before/after read, and I do not approve a pilot that has no kill threshold."}
+ ],
+ "best_part": "'Automation multiplies a process that exists in 40 versions.' It is the one slide that shows the author understands roll-ups: every acquired location runs its own version, and automating that just scales the mess. Paired with sizing the gap to my own better location instead of to zero, it is the part I would steal for a value creation plan.",
+ "cut": "The four @section divider slides. Each one repeats a leak already listed on slide 2 with a subtitle that restates the title. Fold the leak name into the next slide's title and get four slides back in a 10-minute read.",
+ "stopped_reading_at": "Leak 2's composite quotes. I skimmed the reminder, on-my-way and summary steps my portcos already run, picked back up at the scorecard and worksheet, and finished."
+}

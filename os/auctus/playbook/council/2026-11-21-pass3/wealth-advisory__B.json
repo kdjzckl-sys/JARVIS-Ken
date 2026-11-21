@@ -1,0 +1,35 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "B",
+ "persona": "COO of a $1.4B AUM NJ/NY RIA; owns onboarding, transfers, the CRM and service requests.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 8, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that knows an ACATS reject from a non-ACATS annuity transfer and that the custody-rule legend goes on my report, not on Schwab's statement, so I'd keep it and forward the fee-testing slide to my CCO. I'd book only once I know who you are, what your AI actually reads and writes in Redtail and Schwab, and whether you'd pass my own Reg S-P vendor review, and the deck never tells me any of that.",
+ "wrong_for_my_industry": [
+  "'Tell the client before they ask' step 4 ('The adviser confirms the reason and sends it') and 'Break the silence' step 5 ('The adviser checks it and sends it') -> at my size the client service associate or operations owner sends transfer and NIGO status. Running every status note through the adviser puts the slowest, most expensive person back in the path, which is Leak 1 all over again.",
+  "'If the CPA is paid or sends referrals back, compliance reviews it as an endorsement first' -> reads backwards. The compensation test is whether WE pay the CPA or send referrals to the CPA (reciprocal referrals can count as compensation). Any CPA referral meets the definition of an endorsement. Compensation is what triggers the paragraph (b) conditions, and the $1,000-a-year de minimis threshold isn't mentioned.",
+  "'A paid CPA referral is an endorsement under paragraph (b)' -> the definition is in paragraph (e). Paragraph (b) holds the conditions (disclosure, written agreement, disqualification). My CCO will catch this on the one slide that is trying hardest to be precise.",
+  "'Orion, Black Diamond, Tamarac and Addepar calculate the fee. Nobody checks it.' -> overstated. We run pre-billing exception reports in Orion every quarter. The true gap is that the platform checks the invoice against its own configured schedule, not against the signed agreement. The slide body says that; the title doesn't.",
+  "'Week 4. Compare to the baseline by team and keep what moved' -> billing runs quarterly and attrition is measured yearly, so four weeks can only show reply time and transfer-status changes. Leak 3 and household retention can't be read in 30 days.",
+  "'L. Households lost last year citing service / Attrition report' -> most RIA attrition reports don't record a reason, or they record 'consolidated', 'death' or 'moved'. A service-cited count has to be rebuilt from complaint tags and exit calls; it isn't sitting in a report."
+ ],
+ "missing": [
+  "Who Auctus is, whether you've done this inside an RIA, and what the AI connects to: custodian NIGO and transfer reports (Schwab Advisor Center, Fidelity Wealthscape, Pershing NetX360), Redtail/Wealthbox/Salesforce tasks, drafts only or more.",
+  "How you'd clear my Reg S-P service-provider oversight yourselves. At $1.4B I'm a smaller entity and that compliance date (June 3, 2026) has passed, so the deck's own 'before you automate' rule applies to you first.",
+  "The address change treated as a fraud flag when a distribution or wire follows it. The deck puts address changes in the queue but never ties them to the hold.",
+  "Onboarding as its own clock (first 90 days, e-signature returns, time to funded). It's my highest-risk window and it gets one line.",
+  "A cost line for Leak 1 (lost introductions) and Leak 3 (refunds and exam exposure). Only lost households and chasing time get a formula.",
+  "A source for the opening claim that clients leave over service rather than the portfolio."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call (final slide)", "fix": "Replace this slide, which duplicates the rendered closing slide, with a 'Who we are and what the AI touches' slide: the systems it reads, the fact that it drafts and never sends, where client data lives, and that you'll go through the firm's Reg S-P service-provider review. Move 'We pull your Form ADV Part 2A and Form CRS ourselves' into the closing call line.", "why": "I won't book a vendor that will touch client data when the deck tells me to vet every outside party and then never vets itself. The ADV/CRS line is the most credible sentence in the ask and shouldn't get lost in a duplicate slide."},
+  {"rank": 2, "where": "Tell the client before they ask / Break the silence on a set rhythm", "fix": "Change 'the adviser confirms and sends' to 'the service associate or operations owner confirms and sends from an archived channel; the adviser is copied on exceptions and anything touching advice.'", "why": "That's how a $1B+ firm is staffed. As written, the fix makes my advisers the bottleneck for transfer status."},
+  {"rank": 3, "where": "What the leaks cost you, from your own records", "fix": "Use P and W in a formula (P x W x 12 x close rate x R = introductions lost to slow replies) or drop them. Add a note that L comes from CCO complaint tags plus exit calls, not the attrition report.", "why": "I'd fill in six blanks and only four get used. I also don't have a 'citing service' field, so the number I'd bring to the call would be wrong."},
+  {"rank": 4, "where": "Fix the introduction first (step 5) and Three more rules that bite", "fix": "Rewrite as: 'Every CPA referral is an endorsement. If you compensate the CPA, including by sending referrals back to them, the paragraph (b) conditions apply: disclosure, a written agreement above $1,000 a year, and a disqualification check.' Cite the definition in (e) and the conditions in (b).", "why": "The current wording reverses who is paying whom and cites the wrong paragraph. My CCO is the person who decides whether we take the call, and she'll stop trusting the deck at exactly this slide."},
+  {"rank": 5, "where": "Orion, Black Diamond, Tamarac and Addepar calculate the fee. Nobody checks it.", "fix": "Retitle as 'Your billing platform checks the invoice against its own setup, not the signed agreement.'", "why": "'Nobody checks it' reads as hype to the person who signs off the billing run. The configuration-versus-agreement drift is the sharp, true point and should be the title."}
+ ],
+ "best_part": "'Three kinds of transfer, three different clocks' with FINRA 11870 binding the custodian, not me, followed by 'Pull every transfer open more than 10 business days and sort it into the three kinds'. I can run that Monday morning from Schwab and Fidelity without hiring anyone.",
+ "cut": "The deck's own 'The free 20-minute call' steps slide. The renderer already closes on the same ask, so I'd read it twice in a row. Keep only the ADV/CRS line.",
+ "stopped_reading_at": "finished; attention dipped at 'Three more rules that bite' (dense cite block) and came back at the scorecard"
+}

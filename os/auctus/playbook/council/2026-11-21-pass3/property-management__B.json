@@ -1,0 +1,36 @@
+{
+ "slug": "property-management",
+ "seat": "B",
+ "persona": "VP of Operations at a 2,400-door NJ property management firm; owns maintenance dispatch, the vendor bench and the after-hours line.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is my week on paper: the Saturday 'water stain' logged routine, the $400 estimate that became $900 on a phone yes, the no-access visit closed as done, and I'd run that scorecard with my coordinators on Monday. I'd book if I knew who you are and could send the export with resident names stripped under an NDA, but right now the ask is resident-level data and owner termination reasons going to an unnamed firm, and the only dollar example is owner churn, not dispatch, which is where my money goes.",
+ "wrong_for_my_industry": [
+  "'Water, gas, heat or power pages on-call' -> gas is in the wrong order. The answering service tells the resident to get out and call the utility (PSE&G) or 911 first, then pages us. Paging my tech first for a gas smell is the wrong script.",
+  "'Give the answering service the emergency list' as the fix for the 'water stain' example -> that example is a misclassification problem. The service already has a list. What it needs is triage questions ('is water dripping right now, is the ceiling soft or bulging, is it coming from the unit above'), and someone re-reading every after-hours 'routine' the next morning.",
+  "Precall 'created, first-response and completed times' -> my standard work order report gives me created, scheduled and completed. First response isn't a clean column; it's buried in notes, or in Property Meld if you run it. Asking for it as if it's a standard field tells me you haven't pulled one yourself.",
+  "'When a work order closes, send a plain note: what was done, by whom, what it cost, why' -> the cost goes to the owner, not the resident, unless it's a tenant chargeback. Putting cost on every resident closing note invites disputes and calls to my coordinators.",
+  "'Your system covers part of each leak' names only AppFolio and Property Meld -> a lot of NJ firms at 2,400 doors run Yardi Voyager/RentCafe or Entrata, and association books run Vantaca or CINC. The precall mentions Yardi, but this slide doesn't.",
+  "'$160 a door a month' in the invented example -> that's a scattered-site rental fee (about 8% of $2,000 rent). A mixed book with association doors at $15-30 a month, or large multifamily at a few percent of collections, won't recognize it. It's labeled invented, but it inflates the example for most firms my size."
+ ],
+ "missing": [
+  "The NJ turnover items that actually add make-ready vacancy days: municipal certificate of occupancy / rental inspections at tenant change, and lead-safe certification for pre-1978 units at turnover.",
+  "The NJ rules my after-hours line and scheduling sit on: heat requirements for multiple dwellings during heat season, and the one-day notice for non-emergency entry. A morning-of reminder isn't notice.",
+  "A vendor scorecard: on-time rate, recall rate, and invoice against estimate by vendor, plus COI tracking. Leaks 2 and 3 are mostly vendor problems, and nothing here measures the vendor.",
+  "Recalls and first-time fix: wrong diagnosis or no part, so a second trip. In my shop that misses more windows than notifications do. It shows up in the scorecard but gets no slide.",
+  "After-hours economics: call volume, the share of after-hours calls that are true emergencies, and emergency premium or overtime rates. That's the number I'd actually be defending.",
+  "A dollar example for leak 2 or 3, worked for the same 2,400-door firm with the inputs shown (work orders a month x failed-visit rate x trip plus tech hour).",
+  "Who you are, one proof point, and how you handle my data: NDA, PII stripped, deleted after the call."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing slide (Book the free 20-minute call)", "fix": "Add one line on who you are and one proof line, plus a data line: 'Strip resident names and unit numbers before you send it; we sign an NDA and delete the file after the call.' Say the termination reasons can be rough or a sentence each.", "why": "I'm not sending a resident-level work-order export and owner termination reasons to a firm I can't name. That's the only thing between me and booking."},
+  {"rank": 2, "where": "Fixing unreturned requests", "fix": "Replace step 3 with a triage script for the answering service ('Is water dripping now? Is the ceiling soft? Smell gas? Get out, call the utility or 911, then we page on-call'), and add a step: someone re-reads every after-hours 'routine' by 9 a.m. the next day.", "why": "Your own water-stain example is misclassification, which a category list doesn't fix, and the gas order as written is wrong."},
+  {"rank": 3, "where": "Invented example, 2,400 doors", "fix": "Add a leak 2 line and a leak 3 line for the same firm with the inputs shown, e.g. work orders a month x failed-visit rate x (trip charge + tech hour), and overages absorbed a month. Show the leases-a-month, extra-days and rent inputs behind the $850.", "why": "My budget sits in dispatch, not owner churn, and I won't believe a number I can't rebuild."},
+  {"rank": 4, "where": "Visits fail in three places before the tech arrives", "fix": "Add a fourth failure: wrong diagnosis or no part, so a second trip (recall). Under make-ready, name the NJ turnover inspections, the municipal CO and lead-safe certification, as the thing booked late.", "why": "Recalls and parts runs miss more windows than notifications do, and the NJ turnover inspections are what actually add vacancy days. Naming them proves you know NJ."},
+  {"rank": 5, "where": "Your system covers part of each leak. Ask your rep what is switched on.", "fix": "Add Yardi Voyager/RentCafe (and Entrata, or Vantaca for associations) next to AppFolio. Reword the precall to 'created, scheduled and completed times, plus first response if you track it'.", "why": "Many 2,400-door NJ firms aren't on AppFolio, and the precall asks for a field my report doesn't export cleanly."}
+ ],
+ "best_part": "Leak 3: 'The estimate said $400. The invoice said $900. The coordinator said yes on a call.' Then: a not-to-exceed on every dispatch, stop and get a timestamped owner approval with photos, and the approved estimate beside the final invoice. That happens to me monthly, and I can enforce it tomorrow without buying anything.",
+ "cut": "The deck's own 'The free 20-minute call' steps slide. It repeats the rendered closing slide almost word for word. Keep one line, 'Software drafts, a person sends. No bot talks to your residents on its own,' and move it into the close.",
+ "stopped_reading_at": "finished (attention dipped at 'Before you automate anything', which is generic, and its 'if three or more are missing' doesn't map cleanly onto two bullets)"
+}

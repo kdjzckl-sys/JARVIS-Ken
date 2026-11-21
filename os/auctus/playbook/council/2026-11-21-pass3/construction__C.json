@@ -1,0 +1,38 @@
+{
+ "slug": "construction",
+ "seat": "C",
+ "persona": "Controller of a $70M commercial and residential contractor who judges everything by margin and cash, reads the WIP every month and answers to the surety and the bank.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 6, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "Leak 3 is the first thing I've read from a consultant that knows unpriced change work shows up on my WIP as fade and underbilling, and matching every sub CO to our own submittal to the owner is a report I can pull from Procore and Sage this week. But the $801,120 headline adds margin on bids we never submitted to costs we actually ate, the cash the subtitle promises never gets its own number, and I am not sending my WIP to a firm that doesn't say who it is or that it will sign an NDA.",
+ "wrong_for_my_industry": [
+  "\"Contractors rarely lose money on the work.\" (opening slide) -> Overstated. Jobs fade on labor productivity, takeoff misses and buyout busts all the time. The defensible claim is that the gaps are the leak you can control, not that the work never loses.",
+  "Invented example: \"Leak 1 $180,000 ... That is $801,120 a year, about 1.1% of revenue and 11.4% of gross profit\" -> Leak 1 is margin on work we never bid, not money that left the building. Adding opportunity margin to realized fade and carrying cost inflates the total; my surety would back it out and so would I. It also never says the 11.4% assumes a 10% gross margin.",
+  "Cost table row \"Retainage held past its earned date, and your line rate\" and Leak 4 at $24,000 -> Pricing retainage only at the line rate understates it. Held retainage ties up working capital and bonding capacity, which is what the surety reads off the WIP, and retainage payable to subs often runs on a different clock than retainage receivable.",
+  "Leak 2, \"Tell the owner the day you know\" -> No line between owner-caused (excusable and compensable) slips and our own, and nothing on no-damages-for-delay clauses. Extended general conditions are recoverable only on the first kind; on our own slips the math is LD exposure, not recovery.",
+  "Leak 1 split, \"Nothing says an invitation sat untouched unless someone builds that report\" -> BuildingConnected's bid board already shows undecided invitations against due dates. The gap is that nobody owns the decision, not that the view doesn't exist.",
+  "Leak 3 quote slide, \"Composites written to show the pattern, not real reviews.\" -> \"Reviews\" means nothing for a contractor. It reads like a leftover from a template written for another industry."
+ ],
+ "missing": [
+  "The residential side of a mixed shop: lender draw schedules and draw inspections, deposits, and the fact that on NJ home improvement work change orders have to be written and signed before the work, so the A201 rule on the note slide flips.",
+  "A cash number, not just a P&L number: underbillings sitting in pending COs, retainage receivable aged past its release date, DSO, and what each does to bonding capacity.",
+  "Over and under billing by job used as the scoreboard. It is named once on the Procore slide and never used again.",
+  "What to do with the NJ 20-day rule: date-stamp receipt of every pay app, treat day 20 with no written withholding statement as approved, chase by the payment date, and charge the interest.",
+  "New York. A Tri-State contractor with NY jobs runs under different prompt pay and retainage rules, and nothing covers them.",
+  "Pay-when-paid and pay-if-paid with subs, and matching sub retainage release to owner retainage release.",
+  "Who \"we\" are, one contractor you have done this for, and a confidentiality line before you ask for a WIP.",
+  "The eight prerequisites the automation slide counts against. Only four lines are on the slide.",
+  "What 0, 1 and 2 mean on the scorecard."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What the leaks cost you, in your numbers / Invented example", "fix": "Give every input its own blank (contract value, gross margin, slips a year, cost per slip, retainage held, line rate as a percent) and show Leak 1 as a separate opportunity-margin line after win rate, kept out of the realized total. State the assumed gross margin next to the 11.4%.", "why": "I would fill in a table with one number per blank this week. The headline loses me the moment I see bid margin we never earned added to fade we actually ate."},
+  {"rank": 2, "where": "What the leaks cost you, in your numbers", "fix": "Add a cash line beside the margin line: underbillings tied up in pending COs and retainage past its release date, in dollars and in days of cash.", "why": "The subtitle promises margin and cash, and cash is what my bank and surety read. That number is the one that would get me to send the WIP."},
+  {"rank": 3, "where": "The free 20-minute call (closing)", "fix": "Say who reads my WIP and pending CO log, that it is covered by an NDA, and name one contractor you have aged a pending CO log for and what you found.", "why": "A WIP is the most sensitive report I produce. I don't send it to a firm I can't name before a free call."},
+  {"rank": 4, "where": "On commercial work, \"no change order, no changed work\" is the wrong rule", "fix": "Add one line for residential: on NJ home improvement contracts the rule flips, and change orders need to be written and signed before the work starts.", "why": "Half my mix is residential, and right now the deck reads as if every job is an A201 job."},
+  {"rank": 5, "where": "Leak 4, 20 days", "fix": "Turn the statute into a habit: date-stamp receipt of every pay app, flag day 20 with no written withholding statement as approved, chase on the payment date and bill the interest.", "why": "As written it is a fact. With the action it is a collections routine my AR clerk can start Monday."}
+ ],
+ "best_part": "Leak 3: the A201 note that a directive means proceed and bill pending final cost, so refusing can put you in default, together with matching each sub CO to our own submittal to the owner and the line that unpriced work shows on the WIP as fade and underbilling. That is the part that sounds like someone who has actually read a WIP.",
+ "cut": "The deck's own \"The free 20-minute call\" steps slide. The closing slide says the same thing nearly word for word, so I read the same ask twice in a row.",
+ "stopped_reading_at": "finished, though I skimmed Leak 1 because bid/no-bid is not my desk and leaned back in at Leak 3"
+}

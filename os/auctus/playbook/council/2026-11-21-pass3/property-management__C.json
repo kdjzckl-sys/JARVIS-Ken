@@ -1,0 +1,35 @@
+{
+ "slug": "property-management",
+ "seat": "C",
+ "persona": "Seasoned regional property manager who thinks most 'AI for property management' is a chatbot that annoys residents.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first AI deck I've read that knows a 'water stain' at 9:40 on a Saturday is a leak from the unit upstairs, and it keeps the bot away from my residents. But it hands me the scorecard and the formulas, never says what 'with help' is, and asks me to send a work-order export full of resident data to people I've never met, so I'd score myself first and decide after.",
+ "wrong_for_my_industry": [
+  "Fixing the silence: 'When a work order closes, send a plain note: what was done, by whom, what it cost, why.' -> Residents don't get a cost line unless it's a chargeback. The resident note is what was done and when. Cost and why go to the owner.",
+  "Precall line: 'AppFolio's Work Order report, or Yardi's work order report with created, first-response and completed times' -> The standard exports give you created, scheduled and completed dates. First response usually isn't a field unless you run Property Meld or your people log it. Ask for what actually exports.",
+  "What the leaks cost, Leak 1: 'Extra vacancy days against your best portfolio' -> Most vacancy days come from late turnover inspections and slow make-ready, which the deck itself put under Leak 2. Leasing-inquiry lag is only part of it, so the formula charges the vacancy to the wrong leak.",
+  "Invented example: 'at $160 a door a month' and Leak 4 'doors lost x monthly fee x 12' -> That fits rental doors at about 8% of $2,000 rent. Association doors pay a fraction of that, and when you lose a board you lose the whole contract at renewal, not one door at a time. A mixed firm's math comes out wrong.",
+  "New Jersey deposit note -> Fine for NJ, but a regional manager runs NY too, where the deposit comes back in 14 days with an itemized statement (GOL 7-108). Showing NJ only reads like the deck assumes every reader is in Jersey."
+ ],
+ "missing": [
+  "Any proof: one real firm, a before and after, or a plain line saying you haven't run one yet.",
+  "What 'fixing it with help' means: what you build, what my people still do, how long it takes and roughly what it costs.",
+  "Resident turnover cost (non-renewals x make-ready, vacancy and leasing fee). The 56% vs 31% renewal slide sets it up, then the cost table drops it.",
+  "A data-handling line for the precall export: NDA on request, strip resident names and unit numbers, who sees it, when it's deleted.",
+  "Recalls and repeat work orders. They show up in the scorecard but get no slide.",
+  "The labor reality: my portfolio managers carry 150-250 doors each. Who writes a note on 2,400 owner statements a month?",
+  "NY (and CT) rules next to the NJ ones."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Say in one line what 'with help' is: what gets built, what a person still sends. Add a data line: NDA on request, strip resident names and units, deleted after the call. Merge it with the renderer's closing slide so I don't see two call slides in a row.", "why": "I won't send a stranger a work-order export with resident data, and 'fix it yourself or with help' gives me no reason to pick help."},
+  {"rank": 2, "where": "What the leaks cost, and whose money it is", "fix": "Add a resident turnover row (non-renewals x make-ready + vacancy days x rent/30 + leasing fee) tied to the 56/31 stat. Split vacancy into leasing-inquiry lag (Leak 1) and late turns (Leak 2).", "why": "Turnover is where owners lose the most money, and right now the table charges vacancy to the wrong leak, so I don't trust my own number."},
+  {"rank": 3, "where": "Fixing the silence", "fix": "Split the close-out note by who reads it: the resident gets what was done and when, the owner gets cost and why. Say the statement notes are drafted from the work order and checked by the PM, not typed from scratch.", "why": "Residents don't see repair costs, and no PM carrying 200 doors will hand-write notes on every statement. This is the one place software earns its keep, and the slide doesn't say so."},
+  {"rank": 4, "where": "Precall line (frontmatter) / The free 20-minute call step 1", "fix": "Ask for fields that actually export: created, scheduled, completed, status, category, vendor, plus 'first response if you track it.' For terminations, take 'lost doors and dates, reasons if you have them.'", "why": "Most firms don't log first response or code termination reasons. If the ask looks like a week of digging, I won't send it."},
+  {"rank": 5, "where": "Invented example, 2,400 doors", "fix": "Show the fee math for rental doors and association contracts separately, and pair the invented firm with one real anonymized result, or say plainly there isn't one yet.", "why": "Labeling it invented is honest and I respect that. But it leaves me with zero evidence you've done this for a firm like mine, and the $160 figure doesn't fit my association book."}
+ ],
+ "best_part": "The table 'Your system covers part of each leak. Ask your rep what is switched on.' It gives AppFolio and Property Meld their due and names what's still left for a person. That's what told me this isn't another chatbot pitch. Keep 'Software drafts, a person sends' with it.",
+ "cut": "The deck's own 'The free 20-minute call' steps slide. It repeats the closing slide the renderer adds. Move 'No bot talks to your residents on its own' into 'Before you automate anything' and drop the rest.",
+ "stopped_reading_at": "finished (skimmed 'What the leaks cost, and whose money it is')"
+}
