@@ -36,9 +36,8 @@ import json
 import os
 import re
 import sys
-from dataclasses import dataclass
 from pathlib import Path, PurePath
-from typing import Mapping
+from typing import Mapping, NamedTuple
 
 DATA_ENV = "JARVIS_DATA_ROOT"
 PIN_NAME = "st-autosend-pin.txt"
@@ -57,8 +56,9 @@ class LayoutError(Exception):
     """The layout is unsafe or incomplete. Callers refuse to run."""
 
 
-@dataclass(frozen=True)
-class Layout:
+class Layout(NamedTuple):
+    """Immutable. A NamedTuple, not a dataclass: it loads by exact path without first being
+    registered in sys.modules (a dataclass with string annotations needs that lookup)."""
     mode: str                 # "repo" or "send-root"
     code: Path                # where the pinned code lives (the repo, or <root>\code)
     data: Path                # where the outbox, contacts and outcomes live (the repo)
