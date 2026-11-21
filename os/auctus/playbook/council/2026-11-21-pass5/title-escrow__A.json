@@ -1,0 +1,35 @@
+{
+ "slug": "title-escrow",
+ "seat": "A",
+ "persona": "President and owner of a 25-person NJ title agency, 3 offices, on SoftPro, mix of North Jersey attorney closings and settlement-agent closings",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 8, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows a Jersey closing: CCOs, discharges, water and sewer readings, attorney offices versus settlement-agent offices, the fee sheet to the lender before CD prep. I'd hand the scorecard to my three closing managers Monday. But it never says SoftPro, it shows no title agency you've done this for, and the price of the call is my source list or my closing board, so it's a maybe until I can check a reference.",
+ "what_would_make_it_yes": "One NJ title agency on SoftPro I can call, who tells me you found and fixed one of these leaks without ever touching our NPI, plus a pre-call ask I can pull as counts with no attorney or lender names on it.",
+ "wrong_for_my_industry": [
+  "Pre-call line 'bring this week's closing board' -> my closing board has buyer and seller names, property addresses, lenders and loan amounts. That is NPI under GLBA and my own Pillar 3 security program, and I don't put it on a screenshare with a vendor I haven't vetted.",
+  "Pre-call line 'Strip the client names first, we only need the dates' -> the summary is 'by source', so what you're really asking for is my attorney and lender list, which is my book of business. Names also aren't the only NPI: a SoftPro order report carries property addresses and loan numbers too.",
+  "'Answer in minutes and copy the attorney', step 1 'Message within minutes of every order' -> attorneys email orders at 10pm and on weekends, so 'minutes' isn't the standard. Your own scorecard says 'named same-day reply'. Pick one.",
+  "Leak 2 section 'It is usually the lender's package, not the closing table' -> on my files a slip is just as often a CCO inspection that failed, a payoff letter that never came, or an open judgment. Your steps slide gets this right, so the headline undersells your own point.",
+  "The 'What your system can do' splits ('Check your setup', 'can flag a file with no activity') -> you hedge because you don't know my system. In a SoftPro shop, whether an attorney gets milestone notices and whether there's an inactivity alert depends on how we configured it. Say SoftPro, and say what's built in versus custom."
+ ],
+ "missing": [
+  "SoftPro (or Qualia, RamQuest, ResWare) named anywhere, and what you would actually build on top of it",
+  "Any proof you've done this for a title agency: a client, a before-and-after, or a reference I can call. ALTA tells me to check references before I take on any vendor",
+  "What Auctus builds and roughly how an engagement works after the call. 'We build the systems in this deck' doesn't tell me what the systems are",
+  "A sourced referrer number behind the opening claim that referrers leave because information didn't move",
+  "Where AI fits: what it drafts, what a person signs off on, and that it's read-only with no NPI. One line about the inbox and the security program isn't a data answer",
+  "Real referrer or seller review lines instead of composites"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing slide pre-call ask (frontmatter precall)", "fix": "Ask only for counts I can run from a SoftPro report: files opened and closed per month by source TYPE (attorney, lender, agent), with no source names, addresses, loan numbers or borrower names. Drop 'bring this week's closing board'. Keep 'NDA if you want one' and 'we delete it'.", "why": "My referrer list and my closing board are the two things I'd never give a vendor I haven't vetted. The ask as written makes me close the deck."},
+  {"rank": 2, "where": "What happens in the 20 minutes", "fix": "Add one proof line: a title or settlement agency you've worked with and a reference I can call. If you have none yet, say so plainly. Name what you build on SoftPro.", "why": "'Founder in Hoboken' is a name, not a track record, and references are the first thing I check on a vendor."},
+  {"rank": 3, "where": "Opening @statement", "fix": "Put a sourced referrer number on slide one, such as an agent survey that ranks the title officer's responsiveness above the accuracy of the title work. Keep the three-leak line under it.", "why": "The whole deck rests on referrers leaving over communication. Slide one asserts it and never proves it."},
+  {"rank": 4, "where": "The four 'What your system can do / Where it usually stops' splits", "fix": "Name SoftPro, Qualia, RamQuest and ResWare. For each leak, say what is out of the box and what is a custom report or rule, for example a variance report or an inactivity flag.", "why": "'Check your setup' tells me you don't know my system. Naming it tells me you do."},
+  {"rank": 5, "where": "Leak 1, 2 and 4 @quote slides", "fix": "Replace the composite quotes with real, attributed lines from public seller or referrer reviews, or cut the quote slides.", "why": "Made-up quotes in a deck that asks me to trust you with my data cost more credibility than they add, even with the label on them."}
+ ],
+ "best_part": "The scorecard, with nine questions scored per office 'since attorney and settlement-agent closings run differently'. That's exactly how my three offices split, and I can run it this week without anyone's help.",
+ "cut": "The three composite quote slides. They're labeled as made up, so they only slow the deck down.",
+ "stopped_reading_at": "finished, but skimmed from 'Invented numbers, to show the arithmetic only' through 'Your first 30 days'"
+}

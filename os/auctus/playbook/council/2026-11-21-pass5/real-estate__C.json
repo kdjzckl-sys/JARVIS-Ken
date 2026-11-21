@@ -1,0 +1,34 @@
+{
+ "slug": "real-estate",
+ "seat": "C",
+ "persona": "Managing broker of a 40-agent North Jersey office who has sat through every proptech pitch since 2015 and trusts none of them.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first pitch in years that admits my Follow Up Boss already alerts, keeps company leads apart from my agents' sphere, and gets the NJ net sheet, the CIS and attorney review right, so I kept reading. But it never says whether this is one more login for my agents or one more annual contract, it has zero outside proof, and the pre-call export it asks for can't produce the close-rate gap it promises, so I'm not giving up 20 minutes yet.",
+ "wrong_for_my_industry": [
+  "Precall line: 'a masked export of company leads with created time, first-contact time, source and an agent ID ... We work out prompt against late close rates ourselves' -> that export has no outcome field. You can't get lead-to-close rates from created and first-contact times. Closed status lives in the transaction system or in FUB deal stages that agents rarely update, and you'd have to match the two.",
+  "Worksheet: 'Cuts or concessions at the table a month (Q), and dollars each (D)', counted toward the $98,000 company-dollar total -> repair credits and price concessions come out of the seller's pocket, not my company dollar. Only commission cuts hit my P&L, so the Numbers row overstates what I lose.",
+  "Your first 30 days: 'The COO and office managers pull reports' and 'The CEO compares...' -> a 40-agent office has no COO or CEO. The managing broker and one admin do all of it. The single-office line ('One office compares teams or weeks') is there but buried.",
+  "Leak 1 steps: 'Company leads go to agents whose client messages the CRM can see' -> it's legally fine, but it's the one policy that makes producers threaten to leave. Saying it with no plan for the top-producer pushback is naive about how independent-contractor offices work."
+ ],
+ "missing": [
+  "One dated outside test of how many brokerage inquiries go unanswered. Labelled composites are honest, but I can wave them off.",
+  "Whether my agents have to log into anything new, and the contract terms: per seat or per office/file, annual lock-in or month to month.",
+  "What 'we build the follow-up and status systems' actually is: inside my FUB, a bot, Zapier? And who maintains it when the CRM changes its API.",
+  "Adoption: what happens to the third of agents who ignore the claim window no matter what you build.",
+  "Any number on how far a typical net sheet misses at closing. Leak 3 has rules but no stakes.",
+  "A version of the 30-day plan written for a single office, not a five-office rollout."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Who is behind this, and what the 20 minutes are", "fix": "Add one line: the fix is built inside the Follow Up Boss / BoldTrail / Lofty and transaction system you already pay for, there's no new login for agents, no annual contract, and it's priced per office or per file, never per seat.", "why": "Every proptech pitch since 2015 ended in another login nobody used and a contract I couldn't exit. Without this line I assume this one does too."},
+  {"rank": 2, "where": "Precall line and 'What a late lead costs you: one worksheet'", "fix": "Ask for an outcome field in the export (closed yes/no or a transaction-system export keyed by lead), or say plainly how you match leads to closings. If you can't, say the gap is estimated.", "why": "I spotted in ten seconds that created time plus first-contact time can't give a close rate. Once one number is unbuildable, I stop trusting the $98,000."},
+  {"rank": 3, "where": "Leak 1 quote slide", "fix": "Keep the composites, but add one dated, sourced secret-shopper result across big brands: share unanswered in 24 hours, sample size, date.", "why": "A brand-level test I can't argue with is what makes me pull my own speed-to-lead report. Composites alone read like marketing."},
+  {"rank": 4, "where": "The invented example, Numbers row", "fix": "Define Q as commission cuts only, the company dollar actually given up. Move seller concessions to client experience, not the dollar total.", "why": "Putting the seller's repair credits on my P&L inflates the total and tells me you don't know where company dollar comes from."},
+  {"rank": 5, "where": "Audit the rule first, then name who reads the exceptions", "fix": "Cut it to four short lines, move the portal referral-fee caveat to a footnote, and add the adoption rule: what happens to an agent who misses the claim window three times.", "why": "It's the densest slide in the deck, and it skips the real problem, which is agents who ignore any system, not the alert setting."}
+ ],
+ "best_part": "The 'What your system does / Where it stops' splits. They name my actual CRM and showing tool, admit those tools already alert and report, and put the leak where it really is: nobody checks. Add the line that company leads get re-routed and the agent's sphere stays the agent's.",
+ "cut": "The @number slide on 3 business days of attorney review. Every NJ broker has lived it for twenty years. It's a fact, not a leak, and it spends a slide I'd rather see a quiet-file number on.",
+ "stopped_reading_at": "Since August 17, 2024, buyer agreements go in writing before touring (known news, so I skimmed), and I picked back up at the scorecard",
+ "what_would_make_it_yes": "One plain line before the call ask: you build it inside the Follow Up Boss I already pay for, my agents get no new login, and there's no annual contract. With that, plus the three numbers I already know as the only homework, I'd give you 20 minutes this week."
+}
