@@ -102,21 +102,22 @@ The promise is made at order entry, before the warehouse or the vendor confirms.
 
 Delivery windows and will-call are their own seam. The route is built the night before. A customer who asked for a morning window learns at 2 p.m. that it is afternoon. A will-call order shows "ready" and the counter does not know the customer was told 10 a.m.
 
-> **The number to pull.** Promise date against ship date and delivery date, by customer and by line, plus on-time and in-full by customer. Add the count of backorders and partials where the customer was told before the date, and where they were not. A target I suggest: when a date moves, the account owner tells the customer the same day, with the reason and the new date.
+> **The number to pull.** Promise date against ship date and delivery date, by customer and by line, plus on-time and in-full by customer. Add the count of backorders and partials where the customer was told before the date, and where they were not. Add one list from purchasing: open POs with no vendor acknowledgment, or an acknowledged date later than your promise. A target I suggest: when a date moves, the account owner tells the customer the same day, with the reason and the new date.
 
 ### The fix, in order
 
-1. No firm date on a special-order line until the vendor acknowledges it.
-2. When the vendor's acknowledged date is later than your promise, a person is alerted that day.
-3. A backorder and partial-shipment notice the day you learn of it: what shipped, what did not, the new date.
-4. Order confirmation with the date and delivery window, and a will-call ready notice with a pickup time.
-5. A named person who calls when a date moves on a job-critical line.
+1. A daily list, worked by a buyer, of open POs with no vendor acknowledgment or an acknowledged date later than your promise.
+2. No firm date on a special-order line until the vendor acknowledges it.
+3. When the vendor's acknowledged date is later than your promise, a person is alerted that day and the customer is told the same day.
+4. A backorder and partial-shipment notice the day you learn of it: what shipped, what did not, the new date. Check the notices are switched on for each top account, to the right contact.
+5. Order confirmation with the date and delivery window, and a will-call ready notice with a pickup time.
+6. A named person who calls when a date moves on a job-critical line.
 
-> **Rule of thumb.** What your system already does, and where it stops. Most ERPs track promise date, backorders and PO receipts, and many send confirmations and ship notices through EDI or a portal. The system records the slip. It rarely tells a person that the vendor's date is later than yours, or tells the customer, without setup. Check whether PO acknowledgment dates are entered, whether a changed date triggers anything and who reads it.
+> **Rule of thumb.** What your system already does, and where it stops. Most ERPs track promise date, backorders and PO receipts, and can send backorder notices and ship notices by email, EDI or a portal. The gap is setup and ownership: which accounts have the notices on, whether the contact on file is right, and whether anyone reads the open POs with no acknowledgment. Check whether PO acknowledgment dates are entered, whether a changed date triggers anything and who reads it.
 
 > **Where AI helps, where a person decides.** Software can compare vendor acknowledgments to promise dates, flag lines that will miss, draft the backorder notice and send routine confirmations. A person decides whether to expedite, split-ship or source elsewhere.
 
-> **Quick win this week.** List every open order due in the next 10 days with a backordered or special-order line. Name one person who owns each and one who tells the customer if it moves.
+> **Quick win this week.** Run the open POs with no vendor acknowledgment, oldest first, and have a buyer chase each one today. Then list every open order due in the next 10 days with a backordered or special-order line. Name one person who owns each and one who tells the customer if it moves.
 
 <!-- pagebreak -->
 
@@ -357,4 +358,4 @@ I did not verify how Prophet 21, Eclipse, Infor, NetSuite or Sage configure quot
 
 ---
 
-**Disclaimer.** This playbook is general information for distributors anywhere in the United States. It is not legal advice. Rules on quotes, contract formation, texting and customer data differ by state. Talk to your counsel before you change quote terms, pricing practices or customer messaging. Every customer line here is a com
+**Disclaimer.** This playbook is general information for distributors anywhere in the United States. It is not legal advice. Rules on quotes, contract formation, texting and customer data differ by state. Talk to your counsel before you change quote terms, pricing practices or customer messaging. Every customer line here is a composite written to show a pattern, not a quote from a real person.

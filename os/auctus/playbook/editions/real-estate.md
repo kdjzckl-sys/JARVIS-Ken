@@ -242,8 +242,9 @@ I found no industry average I trust. Fill in each office and add them up. Do not
 | Input | Where it lives | Your number |
 |---|---|---|
 | Company-generated leads per month, by source (L) | CRM | ____ |
-| Of those, answered late or never (M) | CRM timestamps | ____ |
+| Of those, answered late or never (M). Late means no human contact in 5 minutes in business hours or by the next morning after hours, my threshold | CRM timestamps | ____ |
 | Lead-to-closed-deal rate for promptly answered leads, by source (C) | CRM, 12 months | ____ |
+| Lead-to-closed-deal rate for late-answered leads, by source (Cl) | CRM, 12 months | ____ |
 | Company dollar per closed deal, after agent split and portal fee, by source (J) | Accounting | ____ |
 | Variable cost per deal: franchise fee, E&O, coordinator (V) | Accounting | ____ |
 | Listings in the last 30 days that expired or went elsewhere with no seller update (X) | CRM, listing log | ____ |
@@ -252,7 +253,7 @@ I found no industry average I trust. Fill in each office and add them up. Do not
 
 **The arithmetic.**
 
-- **Leak 1:** per source, M x C x J, then add the sources. An upper bound, because not every missed lead would have closed with you.
+- **Leak 1:** per source, M x (C - Cl) x J, then add the sources. Late leads still close some of the time, so the cost is the gap between prompt and late, not the whole close rate. Still an upper bound, because not every lead would have closed with you.
 - **Leak 2:** count X. Do not price it until you know how many listed elsewhere.
 - **Leak 3:** Q x D, plus the hours managing brokers spend on disputes.
 - **Leak 4:** count files that fell through where the complaint was lack of updates. No dollar figure until you have a baseline.

@@ -84,10 +84,11 @@ At most RIAs your size, new households come from CPA and attorney introductions,
 
 **What it sounds like.** Composites:
 - "My transfer has been pending for weeks and no one told me why."
-- "The report was due last week."
-- "The meeting was rescheduled twice with no notice."
+- "My wire request went in on Monday and I have heard nothing."
 
-**Where it hides in your workflow.** The paperwork is signed. Operations submits it, the custodian reviews it and finds a title that does not match or a missing signature. The custodian returns it not in good order, which ops calls NIGO. The client is not told. Quarterly reports wait on reconciliation in the portfolio accounting platform, and review meetings move without a reason.
+**Where it hides in your workflow.** The paperwork is signed. Operations submits it, the custodian reviews it and finds a title that does not match or a missing signature. The custodian returns it not in good order, which ops calls NIGO. The client is not told.
+
+The queue is more than transfers. Distributions, wires, standing letters of authorization, RMDs and address changes can all come back not in good order, and new-account paperwork gets returned too, so time to funded belongs on the same list. A wire needs a callback to a number you already hold, so an automatic acknowledgment should never repeat account details.
 
 Transfers come in three kinds, and one threshold hides the difference. FINRA Rule 11870 sets the ACATS clock for your custodian and the firm the client is leaving: validate or take exception within one business day, then complete within three business days of validation. The rule binds those member firms, not you. It lets a firm reject for a Social Security or tax ID mismatch, an account title or type mismatch, missing documentation or authorization, or an invalid account number.
 
@@ -95,7 +96,7 @@ Transfers come in three kinds, and one threshold hides the difference. FINRA Rul
 - **ACATS rejects** are paperwork problems that need a fixed form and a resubmission.
 - **Non-ACATS moves**, such as annuities, 401(k) rollovers and held-away assets, do not run on that clock. They wait on another institution's own process.
 
-> **The number to pull.** First-pass NIGO rate: the share of account openings and transfer submissions the custodian returned not in good order, by form type and by custodian. Then days open, split into ACATS in good order, ACATS rejected and non-ACATS, with custodian wait counted apart from your own. It lives in the operations queue and the custodian's status screens. Our suggested flags, not industry facts: an ACATS not complete five business days after submission, any reject the same day, any non-ACATS move at ten days. Count per 100 households.
+> **The number to pull.** First-pass NIGO rate: the share of account openings, transfer submissions and money-movement requests (distributions, wires, standing letters of authorization, RMDs) the custodian returned not in good order, by form type and by custodian. Then days open, split into ACATS in good order, ACATS rejected and non-ACATS, with custodian wait counted apart from your own. It lives in the operations queue and the custodian's NIGO and pending-transfer report. Our suggested flags, not industry facts: an ACATS not complete five business days after submission, any reject the same day, any non-ACATS move at ten business days. Count per 100 households.
 
 **How custodian status reaches your CRM.** This is the gap a spreadsheet cannot close. Here is what I could verify on 2026-11-21 from vendors' own pages. Vendors change these, so confirm with your rep.
 
@@ -113,7 +114,7 @@ A worked example: the daily file shows a transfer returned for a title mismatch.
 
 **What your system already does, and where it stops.** Custodian portals show status and some send alerts. They do not tell your client or assign an owner on your side. Check which alerts are on.
 
-> **Quick win this week.** Pull every transfer open more than 10 days, sort each into the three kinds, and message each client a one-sentence status today.
+> **Quick win this week.** Pull every transfer open more than 10 business days, sort each into the three kinds, and message each client a one-sentence status today.
 
 > **Watch out.** A status message about moving funds or securities is a record (17 CFR 275.204-2(a)(7)). Send it only through a channel your firm archives.
 
@@ -138,12 +139,13 @@ That is the SEC's count, not an industry rate, and a risk alert is staff guidanc
 **The fix, in order.**
 1. Do not write a second fee explanation that can drift from the ADV. Quote the agreement and Item 5.
 2. Add a billing-review step that flags an invoice outside the client's expected range, or calculated differently from the agreement.
-3. Confirm every fee change in writing and update the billing platform the same day.
-4. Keep a dated list of clients moved to a new fee schedule, and check it.
+3. Each quarter, sample invoices by team against the fee schedule in the agreement, not only against Item 5. Item 5 describes the schedule and the range. It will not catch a breakpoint that was never applied. Test four errors: breakpoints, householding, excluded or cash assets, and the valuation date. Where you bill in advance, add proration for deposits and withdrawals, and the refund of a prepaid fee at termination.
+4. Confirm every fee change in writing and update the billing platform the same day.
+5. Keep a dated list of clients moved to a new fee schedule, and check it.
 
 > **Where AI helps, where a person decides.** AI can compare each invoice with the client's last three, flag a rate that differs from the agreement and draft the "how this was calculated" note from the agreement text. A person decides whether to adjust, refund or hold, approves the language and calls the client when the surprise is large.
 
-**What your system already does, and where it stops.** Your accounting platform calculates the fee. It does not compare it with what the client was told or with the ADV. That comparison is the missing step.
+**What your system already does, and where it stops.** Your portfolio accounting and billing platform (Orion, Black Diamond, Tamarac or Addepar) calculates the fee. It does not compare it with what the client was told, the fee schedule in the agreement or the ADV. That comparison is the missing step.
 
 > **Quick win this week.** Sort the last billing run by change from the prior quarter. Read the top 20 with the adviser and ask of each: would this client be surprised? Check three against the agreement and Item 5.
 
@@ -156,8 +158,10 @@ That is the SEC's count, not an industry rate, and a risk alert is staff guidanc
 **What it sounds like.** Composites:
 - "I do not understand my statement."
 - "No one told me why my portfolio changed."
+- "The report was due last week."
+- "The meeting was rescheduled twice with no notice."
 
-**Where it hides in your workflow.** The ticket says "pending with custodian" and the client does not know whether the wait is a day or a month. A performance report shows numbers without saying what they mean. An allocation change is made and no note goes out. The adviser knows what happened. The client sees a silence.
+**Where it hides in your workflow.** The ticket says "pending with custodian" and the client does not know whether the wait is a day or a month. Quarterly reports wait on reconciliation in the portfolio accounting platform, and review meetings move without a reason. A performance report shows numbers without saying what they mean. An allocation change is made and no note goes out. The adviser knows what happened. The client sees a silence.
 
 Some exits are not service leaks: an adviser departure, or heirs leaving after a death. Tag them separately in your attrition report.
 
@@ -169,7 +173,7 @@ I found no verified figure on what drives attrition in wealth management. That t
 1. Message every open transfer and request at a set rhythm, even when the status is "no change."
 2. Attach a plain summary to each report: what changed, why, what it means, what happens next.
 3. Send a short note for a material allocation or strategy change. Routine rebalancing across hundreds of households does not need one.
-4. Have compliance review each template once, then reuse it.
+4. Have compliance review each fixed template once, then reuse it. A note on why one client's account changed is new advice-related text every time, so compliance also samples the AI-drafted part on a set rhythm, or reviews it before it goes out.
 
 > **Where AI helps, where a person decides.** AI can turn the custodian's status and the adviser's notes into a plain draft. A note explaining a change in an advisory account is about advice. A person checks that it matches what the client was told in writing, including the IPS and your ADV, promises nothing on performance, and sends it from an archived channel. It is a record under 204-2(a)(7).
 
@@ -363,6 +367,4 @@ All accessed 2026-11-21 unless noted.
 17. Fidelity Institutional, Salesforce Financial Services Cloud integration, September 21, 2022 (vendor claim). https://newsroom.fidelity.com/pressreleases/fidelity-institutional--offers-new-integration-with-salesforce-to-deliver-more-streamlined-digital-p/s/f73fcc76-bbed-4862-9205-13954acbe88c
 18. Anthropic, Commercial Terms of Service, Sections B and C. https://www.anthropic.com/legal/commercial-terms
 19. Anthropic Privacy Center, "Is my data used for model training?" https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
-20. SEC, Form CRS relationship summary. https://www.sec.gov/rules-regulations/2019/06/form-crs-relationship-summary-amendments-form-adv
-
-Every client line is a composite written by Auctus, not a real quote. Every example is invented. This playbook is general operations guidance, not legal or compliance advice.
+20. SEC, Form CRS relationship summary. https://www.sec.gov/rules-regulations/2019/06/form-crs-relationship-summary-amendments
