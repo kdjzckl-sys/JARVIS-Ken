@@ -1,0 +1,17 @@
+{
+ "at": "2026-11-21 01:35",
+ "cmd": "scan",
+ "results": {
+  "memory-lf": "ok",
+  "memory-size": "ok",
+  "stale-temp": "ok",
+  "tracker-missed": "ok",
+  "resume-drift": "ok (17 PDFs checked, GPA 3.9)",
+  "packet-facts": "ok (GPA 3.9, coverage Industrials)",
+  "stale-dates": "ok",
+  "sent-reconcile": "skipped: no Sent Items dump from today and Outlook is not open",
+  "shu-recipients": "skipped: Outlook is not open (this loop never opens it: ~1.2 GB)",
+  "sender-pin": "ok (19 pinned files)",
+  "tests": "ok (5 suites)"
+ }
+}

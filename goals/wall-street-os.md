@@ -6,6 +6,29 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-21, stark, 106th pass)
+**No increment — re-verified, still blocked, unchanged from the 105th pass (and the ~35 passes
+before it, all identical).** Re-ran the four checks fresh: lessons ledgers
+(`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`) still don't exist
+(direct Read on both → "File does not exist"). Checklist grep confirms 13 `[x]`, exactly one
+`[ ]` — `Postgres parity for new workspaces` (line 2054), unchanged text/scoping. `mcp__neon__
+list_projects` (full list, 6 projects: keel, Auctus-Portal, Alt-Ego, auctus-portal-verify, WOW
+Brand Cockpit, Rev Engine) has nothing named wall-street-os — same zero result a `search:
+"wall-street"` call also confirms. Worktree (`../wso-worktree-stark`) clean, `git log -1` still
+`689c13b` on `feat/accounts-connectors` — unchanged since the 50th pass (now 56 passes stale).
+
+**Flagging directly: this is the ~40th consecutive pass to reconfirm the exact same external
+blocker with the exact same finding.** There is nothing left to verify that hasn't been verified
+dozens of times — stark cannot provision a database, Postgres project creation is explicitly
+Kenneth's hosting decision per this checklist item's own text, and re-running this loop on its
+current cadence is spending budget to re-derive a fact that was already true 40 passes ago.
+**Recommend pausing this loop (or dropping its cadence to something far slower, e.g. weekly)
+until Kenneth either (a) provisions a Neon or Supabase project for wall-street-os and hands over
+`DATABASE_URL` + `WSO_ORG_ID`, or (b) names an existing project above to reuse.** Either one
+unblocks migration 0008 (composite PKs on all six `wso_*` tables) and this goal moves again
+immediately. Not changing `status:` or cadence myself — that's Kenneth's call, flagging it here
+so it surfaces in `/weekly` and isn't just buried under 105 more identical paragraphs.
+
 ## Status note (2026-11-20, stark, 105th pass)
 **No increment — re-verified, still blocked, unchanged from the 104th pass.** Lessons ledgers
 named in the brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)

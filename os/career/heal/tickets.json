@@ -1,0 +1,291 @@
+{
+ "ml-386762": {
+  "auto_ok": true,
+  "detail": "",
+  "fix": {
+   "path": "os/career/agents/dean/MEMORY.md"
+  },
+  "healer": "memory-lf",
+  "id": "ml-386762",
+  "key": "os/career/agents/dean/MEMORY.md",
+  "kind": "lf",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "os/career/agents/dean/MEMORY.md has CRLF line endings",
+  "updated": "2026-11-21 01:35"
+ },
+ "ml-64c43d": {
+  "auto_ok": true,
+  "detail": "",
+  "fix": {
+   "path": "os/career/agents/gordon/MEMORY.md"
+  },
+  "healer": "memory-lf",
+  "id": "ml-64c43d",
+  "key": "os/career/agents/gordon/MEMORY.md",
+  "kind": "lf",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "os/career/agents/gordon/MEMORY.md has CRLF line endings",
+  "updated": "2026-11-21 01:35"
+ },
+ "ml-ae104c": {
+  "auto_ok": true,
+  "detail": "",
+  "fix": {
+   "path": "os/career/agents/belfort/MEMORY.md"
+  },
+  "healer": "memory-lf",
+  "id": "ml-ae104c",
+  "key": "os/career/agents/belfort/MEMORY.md",
+  "kind": "lf",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "os/career/agents/belfort/MEMORY.md has CRLF line endings",
+  "updated": "2026-11-21 01:35"
+ },
+ "ml-e483db": {
+  "auto_ok": true,
+  "detail": "",
+  "fix": {
+   "path": "os/career/MEMORY-archive.md"
+  },
+  "healer": "memory-lf",
+  "id": "ml-e483db",
+  "key": "os/career/MEMORY-archive.md",
+  "kind": "lf",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "os/career/MEMORY-archive.md has CRLF line endings",
+  "updated": "2026-11-21 01:35"
+ },
+ "ml-fd4d33": {
+  "auto_ok": true,
+  "detail": "",
+  "fix": {
+   "path": "os/career/agents/kenny/MEMORY.md"
+  },
+  "healer": "memory-lf",
+  "id": "ml-fd4d33",
+  "key": "os/career/agents/kenny/MEMORY.md",
+  "kind": "lf",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "os/career/agents/kenny/MEMORY.md has CRLF line endings",
+  "updated": "2026-11-21 01:35"
+ },
+ "ms-fff603": {
+  "auto_ok": true,
+  "detail": "Move superseded bullets to os/career/MEMORY-archive.md (append-only). Needs judgment about which bullets are spent, so an OUTCRY session does it, not this loop.",
+  "fix": null,
+  "healer": "memory-size",
+  "id": "ms-fff603",
+  "key": "os/career/MEMORY.md",
+  "kind": "report",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "OUTCRY session",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "os/career/MEMORY.md is 194 lines (cap ~150): archive pass due",
+  "updated": "2026-11-21 01:35"
+ },
+ "pf-268465": {
+  "auto_ok": true,
+  "detail": "- | GPA band | **3.7-4.0**. The page prints \"GPA: 3.9 / 4.0\". |\n+ | GPA band | **3.9-4.0**. The page prints \"GPA: 3.9 / 4.0\". |",
+  "fix": {
+   "new_line": "| GPA band | **3.9-4.0**. The page prints \"GPA: 3.9 / 4.0\". |",
+   "old_line": "| GPA band | **3.7-4.0**. The page prints \"GPA: 3.9 / 4.0\". |",
+   "path": "areas/career/roles/bridgewater-investment-associate-intern-2028.md"
+  },
+  "healer": "packet-facts",
+  "id": "pf-268465",
+  "key": "areas/career/roles/bridgewater-investment-associate-intern-2028.md#4095a44f",
+  "kind": "edit_line",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "areas/career/roles/bridgewater-investment-associate-intern-2028.md L125 states a retired fact",
+  "updated": "2026-11-21 01:35"
+ },
+ "pf-bd385d": {
+  "auto_ok": true,
+  "detail": "- | GPA | **3.7-3.9** | PDF prints 3.9 / 4.0. The form's bands are 4.0 and above / 3.7-3.9 / 3.0-3.6 / 2.9 and below; 3.9 falls in the second. |\n+ | GPA | **3.9-3.9** | PDF prints 3.9 / 4.0. The form's bands are 4.0 and above / 3.7-3.9 / 3.0-3.6 / 2.9 and below; 3.9 falls in the second. |",
+  "fix": {
+   "new_line": "| GPA | **3.9-3.9** | PDF prints 3.9 / 4.0. The form's bands are 4.0 and above / 3.7-3.9 / 3.0-3.6 / 2.9 and below; 3.9 falls in the second. |",
+   "old_line": "| GPA | **3.7-3.9** | PDF prints 3.9 / 4.0. The form's bands are 4.0 and above / 3.7-3.9 / 3.0-3.6 / 2.9 and below; 3.9 falls in the second. |",
+   "path": "areas/career/roles/bessemer-summer-analyst-2028.md"
+  },
+  "healer": "packet-facts",
+  "id": "pf-bd385d",
+  "key": "areas/career/roles/bessemer-summer-analyst-2028.md#39a5d2ad",
+  "kind": "edit_line",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "areas/career/roles/bessemer-summer-analyst-2028.md L88 states a retired fact",
+  "updated": "2026-11-21 01:35"
+ },
+ "pf-fe7530": {
+  "auto_ok": true,
+  "detail": "- | GPA band | **3.7-4.0**. The page prints \"GPA: 3.9 / 4.0\". |\n+ | GPA band | **3.9-4.0**. The page prints \"GPA: 3.9 / 4.0\". |",
+  "fix": {
+   "new_line": "| GPA band | **3.9-4.0**. The page prints \"GPA: 3.9 / 4.0\". |",
+   "old_line": "| GPA band | **3.7-4.0**. The page prints \"GPA: 3.9 / 4.0\". |",
+   "path": "areas/career/drafts/bridgewater-investment-associate-intern-2028.md"
+  },
+  "healer": "packet-facts",
+  "id": "pf-fe7530",
+  "key": "areas/career/drafts/bridgewater-investment-associate-intern-2028.md#4095a44f",
+  "kind": "edit_line",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "areas/career/drafts/bridgewater-investment-associate-intern-2028.md L120 states a retired fact",
+  "updated": "2026-11-21 01:35"
+ },
+ "sp-495586": {
+  "auto_ok": true,
+  "detail": "Files: bin/loops/agent-loop.ps1, bin/loops/guard.ps1, os/forge/st-autosend/run.py, os/forge/st-autosend/transport.py, os/forge/st-autosend/venv-pin.json, os/forge/st-autosend/writethrough.py\nLatest audit: 2026-11-21-st-autosend-regate8.md: SHIP on 3efa8c02e507ef15ab23c236979cc9997c4a9587f014c9aae0d11903a38a60ae (pinned content). Do not write the manifest yet: land RG8-P1-1 first (it moves guard.ps1, so regate 9 is a guard-only delta). The unattended arm stays gated on Track B\nANVIL's delta, not OUTCRY's. The manifest write is Kenneth's keystroke, only at a digest an audit marks SHIP and says to write.",
+  "fix": null,
+  "healer": "sender-pin",
+  "id": "sp-495586",
+  "key": "forge|efcfc5b3ba",
+  "kind": "report",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "ANVIL / Kenneth",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "sender pin moved: 6 forge file(s) differ from MANIFEST.json",
+  "updated": "2026-11-21 01:35"
+ },
+ "st-b357a8": {
+  "auto_ok": true,
+  "detail": "",
+  "fix": {
+   "min_age_h": 2,
+   "no_proc": [
+    "WINWORD.EXE"
+   ],
+   "path": "C:\\Users\\lionelke\\Downloads\\Resumes - ATS 11-11\\_fit-e60baa960646.docx"
+  },
+  "healer": "stale-temp",
+  "id": "st-b357a8",
+  "key": "C:\\Users\\lionelke\\Downloads\\Resumes - ATS 11-11\\_fit-e60baa960646.docx",
+  "kind": "delete",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "stale Word temp file Resumes - ATS 11-11\\_fit-e60baa960646.docx (221 h old)",
+  "updated": "2026-11-21 01:35"
+ },
+ "st-fcc84c": {
+  "auto_ok": true,
+  "detail": "",
+  "fix": {
+   "min_age_h": 2,
+   "no_proc": [
+    "WINWORD.EXE"
+   ],
+   "path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\_fit-2c78bf6879d1.docx"
+  },
+  "healer": "stale-temp",
+  "id": "st-fcc84c",
+  "key": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\_fit-2c78bf6879d1.docx",
+  "kind": "delete",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "stale Word temp file resume-2026-08\\_fit-2c78bf6879d1.docx (221 h old)",
+  "updated": "2026-11-21 01:35"
+ },
+ "t-0d8c88": {
+  "auto_ok": true,
+  "detail": "no tests ran in 0.13s",
+  "fix": null,
+  "healer": "tests",
+  "id": "t-0d8c88",
+  "key": "bin/career/test_seat_gate.py",
+  "kind": "report",
+  "llm_ok": true,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "OUTCRY session / heal-agent",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "test suite bin/career/test_seat_gate.py is red (rc=5)",
+  "updated": "2026-11-21 01:35"
+ },
+ "t-3c4bda": {
+  "auto_ok": true,
+  "detail": "no tests ran in 0.12s",
+  "fix": null,
+  "healer": "tests",
+  "id": "t-3c4bda",
+  "key": "bin/network/test_apply_findings.py",
+  "kind": "report",
+  "llm_ok": true,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "OUTCRY session / heal-agent",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "test suite bin/network/test_apply_findings.py is red (rc=5)",
+  "updated": "2026-11-21 01:35"
+ },
+ "t-c15f88": {
+  "auto_ok": true,
+  "detail": "no tests ran in 0.15s",
+  "fix": null,
+  "healer": "tests",
+  "id": "t-c15f88",
+  "key": "bin/career/test_apply_board.py",
+  "kind": "report",
+  "llm_ok": true,
+  "note": "",
+  "opened": "2026-11-21 01:35",
+  "owner": "OUTCRY session / heal-agent",
+  "seen": "2026-11-21 01:35",
+  "status": "open",
+  "title": "test suite bin/career/test_apply_board.py is red (rc=5)",
+  "updated": "2026-11-21 01:35"
+ }
+}

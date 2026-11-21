@@ -14,7 +14,8 @@
   "horizon_days": 60,
   "exclude": [
     "^five-rings-",
-    "^mlt-"
+    "^mlt-",
+    "^emergent-ventures"
   ],
   "build_notes": {},
   "cadence": {

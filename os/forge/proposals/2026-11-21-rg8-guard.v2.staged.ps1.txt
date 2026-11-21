@@ -456,8 +456,12 @@ function Test-GuardGit($rest, $bases, [bool]$inRepoX) {
     if ($a -notmatch '^--[A-Za-z]') { continue }
     $on = (($a -split '=', 2)[0]).ToLowerInvariant()
     if ($on.Length -lt 4) { continue }
-    foreach ($bad in @('--upload-pack', '--receive-pack', '--exec', '--exec-path', '--config-env', '--open-files-in-pager', '--ext-diff',
-                       '--output', '--textconv', '--global', '--system', '--file', '--local', '--worktree')) {
+    # The scope flags matter only outside `config`, which has its own read/write rule below
+    # (so `git config --global --get user.name` stays allowed: r8 G38).
+    $badList = @('--upload-pack', '--receive-pack', '--exec', '--exec-path', '--config-env', '--open-files-in-pager', '--ext-diff',
+                 '--output', '--textconv')
+    if ($verb -ne 'config') { $badList += @('--global', '--system', '--file', '--local', '--worktree') }
+    foreach ($bad in $badList) {
       if ($bad.StartsWith($on)) { Deny "loops may not pass git an option that runs a program ('$a')." }
     }
   }
