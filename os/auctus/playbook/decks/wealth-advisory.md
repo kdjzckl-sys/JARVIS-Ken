@@ -134,7 +134,7 @@ A reply sent to many prospects that offers your services can be an advertisement
 ---
 @note
 # Three more rules that bite
-A current client's statement about their experience, a solicitation or a referral is a testimonial [17 CFR 275.206(4)-1(e)(17)]. A CPA's referral is an endorsement [(e)(5)]. Pay the CPA or send referrals back and the paragraph (b) conditions apply, with a written agreement above $1,000 a year.
+A current client's statement about their experience, a solicitation or a referral is a testimonial [17 CFR 275.206(4)-1(e)(17)]. A CPA's referral is an endorsement [(e)(5)]. Pay the CPA or send referrals back and the paragraph (b) conditions apply, with a written agreement when compensation tops $1,000 over twelve months.
 Service providers need oversight before client data leaves the firm [Reg S-P, 17 CFR 248.30(a)(5)]. Fee notes must match Form ADV Part 2A, Item 5 and Form CRS. General operations guidance, not legal or compliance advice.
 
 ---
@@ -162,12 +162,14 @@ The full 15-question scorecard is in the playbook. Of 16: 13 to 16 small gaps, 7
 | L. Households lost last year citing service | Complaint tags, exit calls | ____ |
 | P. Introductions and inquiries per month | CRM | ____ |
 | W. Share answered past one business day | Timestamps | ____ |
-| M x G x A. Meeting rate, signing rate, first-year revenue | CRM, billing | ____ |
+| M. Share that become a meeting | CRM | ____ |
+| D. Signing rate on time minus signing rate late, in points | CRM | ____ |
+| A. First-year revenue of a new household | Billing | ____ |
 | F x E. Invoices billed wrong, average overbilled amount | Invoice sample | ____ |
 | T. Hours a week chasing custodian status | Log one week | ____ |
 | C. Loaded hourly cost of that time | Payroll | ____ |
 
-Lost clients: L x R. Late introductions: P x W x 12 x M x G x A. Chasing status: T x C x 52. Fee refunds, a cost and not revenue: F x E x quarters, plus interest.
+Lost clients: L x R. Late introductions: P x W x 12 x M x D x A, the gap, not the whole late pool. Chasing status: T x C x 52. Fee refunds, a cost and not revenue: F x E x quarters, plus interest.
 
 ---
 @steps
@@ -176,14 +178,14 @@ Lost clients: L x R. Late introductions: P x W x 12 x M x G x A. Chasing status:
 2. The two worst teams lose 9 of 300 a year citing service. The other four lose 3.
 3. Each worst team at the best rate keeps 6. Two teams keep 12 households.
 4. 12 x $9,000 is $108,000 a year.
-5. Add late introductions: 12 a month, 25% late, 60% to a meeting, 40% sign, is $77,760 a year. Together $185,760. At a 40% margin and 8x, about $594,000 of firm value.
+5. Add late introductions: 12 a month, 25% late, 60% to a meeting, signing 10 points lower when late, is $19,440 a year. Together $127,440. At a 40% margin and 8x, about $408,000 of firm value, if the revenue recurs.
 
 ---
 @steps
 # Your first 30 days
 1. Week 1. The COO pulls the records and the CCO tags the complaint log.
-2. Week 2. Fix the biggest leak. If unsure, start with Leak 1.
-3. Week 3. Fix the second, usually the status message for open transfers.
+2. Weeks 2 and 3. Pilot the biggest fix on one team. The CCO signs off the template first. If unsure, start with Leak 1.
+3. Week 3. Draft the second, usually the status message for open transfers.
 4. Week 4. Compare reply time and transfer status to the baseline. Fees and retention need a quarter or a year.
 
 ---
@@ -199,4 +201,4 @@ Lost clients: L x R. Late introductions: P x W x 12 x M x G x A. Chasing status:
 # Who is asking, and what the 20 minutes are
 Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
 We read your Form ADV Part 2A and Form CRS ourselves, then go through your numbers with you. You leave with your biggest leak, what it costs on your numbers, and a straight answer on fixing it yourself or with help.
-Strip the client names first, we only need the numbers. NDA if you wan
+Strip the client names first, we only need the numbers. NDA if you want one. We delete it after the call.
