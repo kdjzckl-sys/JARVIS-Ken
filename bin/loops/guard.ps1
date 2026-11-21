@@ -56,7 +56,9 @@ function Deny($msg) { [Console]::Error.WriteLine("BLOCKED by guard.ps1: $msg"); 
 # and spaces dropped, a :stream suffix cut), and relative tokens joined to the hook cwd. A glob
 # segment is matched against the fenced segments, so `bin/l*ps` and `**/_runner.ps1` reach a fence.
 $script:GHome = (("$env:USERPROFILE") -replace '\\', '/').TrimEnd('/').ToLowerInvariant()
-$script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$'
+# guard.settings.json: agent-loop.ps1 writes the loop's --settings FILE into <project>/.loops/
+# <agent>/<run>/, where the loop's own seat could rewrite it mid-run.
+$script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|(^|/)guard\.settings\.json$'
 # Command words that put the NEXT word in command position (`xargs cp`, `bash -c "cp ..."`,
 # `find -exec cp`, `ForEach-Object { Copy-Item ... }`). Shell keywords count only at a segment start.
 $script:GPrefixWords = @('xargs', 'sudo', 'env', 'nohup', 'exec', 'builtin', 'command', '-exec', '-execdir', '-ok',
@@ -601,7 +603,8 @@ if ($tool -in @('Write', 'Edit', 'MultiEdit', 'NotebookEdit')) {
     $rw = [regex]::Escape($script:GRepoJ)
     $hw = [regex]::Escape($script:GHome)
     if ($f -match ('^' + $rw + '/(bin/loops/|bin/agents/([^/]+\.(ps1|psm1|psd1|py|pyw|cmd|bat)$|prompts/|__pycache__/)|bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|\.claude/(?!worktrees/))') -or
-        $f -match ('^' + $hw + '/\.claude/(?!projects/)') -or $f -match '(^|/)__pycache__/') {
+        $f -match ('^' + $hw + '/\.claude/(?!projects/)') -or $f -match '(^|/)__pycache__/' -or
+        $f -match '/guard\.settings\.json$') {
       Deny "write to '$p2' is not permitted in the loop (a guard launcher, a lib it loads before the guard, or a settings layer)."
     }
   }

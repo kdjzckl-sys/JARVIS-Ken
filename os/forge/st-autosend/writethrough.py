@@ -19,7 +19,16 @@ from __future__ import annotations
 import os
 import re
 import sys
+import tempfile
+import uuid
 from pathlib import Path
+
+# ANVIL 2026-11-20 (found in the RG5 batch, for ultron's regate 6): MANIFEST pins SOURCE hashes,
+# but `import` runs a valid __pycache__/*.pyc in place of the source, and a .pyc stamped with the
+# source's mtime and size is valid. This child imports mark_sent (pinned), so it never reads or
+# writes cached bytecode: the prefix is a fresh path nobody can have planted anything under.
+sys.dont_write_bytecode = True
+sys.pycache_prefix = os.path.join(tempfile.gettempdir(), "st-autosend-nopyc-" + uuid.uuid4().hex)
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -68,9 +77,17 @@ def main(argv: list[str]) -> int:
         print(__doc__.split("\n")[2].strip())
         return 2
     try:
+        # ultron RG5-P3-1: under -I stdout is cp1252, so a non-ASCII byte in a message would break
+        # the parent's UTF-8 reader. Reconfigure before the first print.
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:  # noqa: BLE001  a closed or replaced stdout must not stop the write-through
+        pass
+    try:
         # ultron RG4-P3-2: under -I, sys.stdin decodes as cp1252 (utf8_mode 0, PYTHONIOENCODING
         # ignored) while the parent writes UTF-8, so curly quotes and dashes arrived as mojibake.
-        body = sys.stdin.buffer.read().decode("utf-8")
+        # RG5-P3-1: the parent's text-mode pipe writes \n as \r\n on Windows, and the bytes read
+        # here kept it, so body_sha disagreed with an LF read-back of the same mail. Normalize.
+        body = sys.stdin.buffer.read().decode("utf-8").replace("\r\n", "\n")
         rc, msg = apply(argv[0], argv[1], body, REPO / "areas" / "network" / "contacts")
     except Exception as exc:  # noqa: BLE001
         rc, msg = 2, f"write-through error: {exc!r}"

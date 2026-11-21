@@ -41,8 +41,18 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import uuid
 from pathlib import Path
+
+# ANVIL 2026-11-20 (found in the RG5 batch, for ultron's regate 6): MANIFEST pins SOURCE hashes,
+# but `import` runs a valid __pycache__/*.pyc in place of the source, and a .pyc stamped with the
+# source's mtime and size is valid (reproduced in a temp dir: the planted body ran). So before the
+# first pinned import, this process stops reading and writing cached bytecode: every module it
+# loads (policy, transport, ledger, and the gates policy imports) compiles from the source the pin
+# hashed. The prefix is a fresh path nobody can have planted anything under.
+sys.dont_write_bytecode = True
+sys.pycache_prefix = os.path.join(tempfile.gettempdir(), "st-autosend-nopyc-" + uuid.uuid4().hex)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -253,13 +263,16 @@ def record_send(slug: str, day: str, body: str) -> str | None:
     # run in a CHILD process with the arm variable stripped, never in this one.
     env = {k: v for k, v in os.environ.items() if k != "ST_AUTOSEND_ALLOW"}
     try:
+        # ultron RG5-P3-1: errors="replace", so a non-UTF-8 byte from the child can't kill the
+        # reader thread and leave stdout as None (which made the line below raise TypeError and
+        # skip the WRITETHROUGH_FAILED row inside _send_next's finally).
         p = subprocess.run([sys.executable, "-I", str(HERE / "writethrough.py"), slug, day],
-                           input=body, text=True, encoding="utf-8", capture_output=True,
+                           input=body, text=True, encoding="utf-8", errors="replace", capture_output=True,
                            env=env, cwd=str(P.REPO), timeout=120)
     except Exception as exc:  # noqa: BLE001
         return f"{slug}: write-through could not run: {exc!r}"
     if p.returncode != 0:
-        return f"{slug}: write-through rc={p.returncode}: {(p.stdout + p.stderr).strip()[:200]}"
+        return f"{slug}: write-through rc={p.returncode}: {((p.stdout or '') + (p.stderr or '')).strip()[:200]}"
     return None
 
 

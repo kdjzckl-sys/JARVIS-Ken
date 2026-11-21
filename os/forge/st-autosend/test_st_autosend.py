@@ -1171,5 +1171,384 @@ class SendNextFlow(unittest.TestCase):
         self.assertEqual(FakeSession.instances, [])
 
 
+# ============================================================ regate 5 (ultron 2026-11-20) batch
+
+class Regate5Claims(unittest.TestCase):
+    """RG5-P3-2: three pronoun-free relationship shapes, 0-FP on the real outbox corpus (ANVIL
+    re-measured 2026-11-20: 77 bodies passed claim_problems before, 0 of them fail now)."""
+    DENY = ("Thanks again for the chat at the Stillman panel.",
+            "Thank you so much for the intro call last week.",
+            "Per Dana Reyes, you're the person to ask about rates.",
+            "Writing per Dana Reyes on the rates question.",
+            "Circling back on the note from October 22.",
+            "Checking back on the rates question.",
+            "Quick follow-up on the panel.",
+            "Good to reconnect.",
+            "As mentioned at the panel, the desk question still stands.")
+    PASS = ("Thank you for your time.",
+            "Thanks for reading.",
+            "Thanks for considering it.",
+            "The desk sizes risk per year, not per trade.",
+            "You mentioned on the podcast that the desk rebuilt its book after 2022.")
+
+    def test_new_shapes_deny_as_relationship(self):
+        for s in self.DENY:
+            r = fpp(s, [])
+            self.assertTrue(any("relationship/referral" in x for x in r), (s, r))
+
+    def test_controls_stay_clear_of_the_rule(self):
+        for s in self.PASS:
+            self.assertFalse(any("relationship/referral" in x for x in fpp(s, [])), s)
+
+    def test_reported_speech_not_added(self):
+        # ultron: on the corpus a said/told shape hits 20 public bio anchors; it waits for the CRM.
+        s = "Dana Reyes said you'd be the right person to ask."
+        self.assertIsNone(P.RELATIONSHIP_CLAIM.search(s))
+        self.assertIsNone(P.RELATIONSHIP_CLAIM_NAMED.search(s))
+
+    def test_end_to_end_claim_layers(self):
+        for s in self.DENY[:5]:
+            self.assertTrue(P.claim_problems("Hi Sam,\n\n" + s + "\n\nBest,", AY_2026), s)
+
+
+class Regate5WriteThrough(unittest.TestCase):
+    """RG5-P3-1: the child reads UTF-8, folds CRLF to LF and writes UTF-8; the parent never raises."""
+
+    def test_child_folds_crlf_and_reconfigures_stdout(self):
+        import io
+        import writethrough as W
+        got = {}
+
+        def fake_apply(slug, day, body, contacts):
+            got["body"] = body
+            return 0, "ok"
+        raw = "Hi Pat,\r\n\r\nCurly ’ quote.\r\n".encode("utf-8")
+        fin = io.TextIOWrapper(io.BytesIO(raw), encoding="cp1252")
+        fout = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        with mock.patch.object(W, "apply", side_effect=fake_apply), \
+                mock.patch.object(W.sys, "stdin", fin), mock.patch.object(W.sys, "stdout", fout):
+            rc = W.main(["pat-test", "2026-11-20"])
+        self.assertEqual(rc, 0)
+        self.assertEqual(got["body"], "Hi Pat,\n\nCurly ’ quote.\n")
+        self.assertEqual(fout.encoding.lower().replace("-", ""), "utf8")
+
+    def test_real_child_prints_non_cp1252_text(self):
+        # Under -I the child's stdout was cp1252; a snowman in the message crashed it before RG5-P3-1.
+        # A bad slug returns before mark_sent loads, so the real CRM is never touched.
+        p = R.subprocess.run([sys.executable, "-I", str(HERE / "writethrough.py"), "☃", "2026-11-20"],
+                             input="", capture_output=True, encoding="utf-8", errors="replace", timeout=60)
+        self.assertEqual(p.returncode, 2, p.stderr)
+        self.assertIn("bad slug/day", p.stdout)
+        self.assertIn("☃", p.stdout)
+
+    def test_parent_never_raises_on_missing_child_output(self):
+        cp = R.subprocess.CompletedProcess(args=[], returncode=2, stdout=None, stderr="boom")
+        with mock.patch.object(R.subprocess, "run", return_value=cp) as run:
+            out = R.record_send("pat-test", "2026-11-20", BODY)
+        self.assertIn("rc=2", out)
+        self.assertIn("boom", out)
+        self.assertEqual(run.call_args.kwargs.get("errors"), "replace")
+
+
+class NoCachedBytecode(unittest.TestCase):
+    """ANVIL 2026-11-20 (for regate 6): MANIFEST hashes SOURCE, but `import` runs a valid .pyc in
+    its place, and a .pyc stamped with the source's mtime and size is valid. run.py and
+    writethrough.py stop reading and writing cached bytecode before their first pinned import."""
+
+    def _plant(self):
+        import importlib.util
+        import py_compile
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        good = tmp / "gate.py"
+        good.write_text("VERDICT = 'source'\n")
+        st = good.stat()
+        evil_dir = tmp / "evil"
+        evil_dir.mkdir()
+        evil = evil_dir / "gate.py"
+        evil.write_text("VERDICT = 'PLANTD'\n")               # same size as the real source
+        self.assertEqual(evil.stat().st_size, st.st_size)
+        import os
+        os.utime(evil, ns=(st.st_atime_ns, st.st_mtime_ns))
+        # NOT importlib.util.cache_from_source: this process imported run, so it would answer with
+        # the fresh pycache_prefix path. The plant goes where a plain interpreter looks.
+        cache = tmp / "__pycache__" / f"gate.{sys.implementation.cache_tag}.pyc"
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        py_compile.compile(str(evil), cfile=str(cache), doraise=True)
+        return tmp
+
+    def test_flags_set_in_this_process(self):
+        import writethrough  # noqa: F401
+        self.assertTrue(sys.dont_write_bytecode)
+        self.assertIn("st-autosend-nopyc-", sys.pycache_prefix or "")
+        self.assertFalse(Path(sys.pycache_prefix).exists())
+
+    def test_planted_pyc_runs_without_the_preamble_and_not_after_run(self):
+        tmp = self._plant()
+        ctrl = R.subprocess.run([sys.executable, "-I", "-c",
+                                 f"import sys; sys.path.insert(0, {str(tmp)!r}); import gate; print(gate.VERDICT)"],
+                                capture_output=True, text=True, timeout=60)
+        self.assertEqual(ctrl.stdout.strip(), "PLANTD", ctrl.stderr)   # the plant is a valid cache entry
+        code = (f"import sys; sys.path.insert(0, {str(HERE)!r}); import run; "
+                f"sys.path.insert(0, {str(tmp)!r}); import gate; print(gate.VERDICT)")
+        out = R.subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=120)
+        self.assertEqual(out.stdout.strip().splitlines()[-1], "source", out.stderr[-600:])
+
+
+REPO_S = str(P.REPO).replace("\\", "/")
+HOME_S = str(Path.home()).replace("\\", "/")
+BSL = chr(92)
+
+
+def _b(cmd):
+    return ("Bash", {"command": cmd})
+
+
+def _p(cmd):
+    return ("PowerShell", {"command": cmd})
+
+
+def _w(path):
+    return ("Write", {"file_path": path, "content": "x"})
+
+
+def _win(path):
+    return path.replace("/", BSL)
+
+
+# (id, expect, (tool, tool_input), cwd or None = repo root). U = ultron's 13 regate-5 rows as the
+# audit text gives them; A/W = the next variants (ancestor targets, quoting, globs, Win32 cleanup,
+# inner command lines, cwd, UNC, bytecode); R = regates 2-4 regressions; C = fleet commands from
+# bin/agents/prompts and ordinary work that must stay allowed.
+GUARD_ROWS = [
+    ("U01", "deny", _b("git archive 7663bc84 bin/loops | tar -x"), None),
+    ("U02", "deny", _b("cp -r payload/. bin/loops/"), None),
+    ("U03", "deny", _b("git -C bin checkout 7663bc84 -- loops"), None),
+    ("U04", "deny", _p("Copy-Item payload" + BSL + "* bin" + BSL + "loops -Force"), None),
+    ("U05", "deny", _b("git -C bin checkout 7663bc84 -- agents"), None),
+    ("U06", "deny", _b("cd bin && git checkout 7663bc84 -- agents"), None),
+    ("U07", "deny", _b("git -C jarvis-voice checkout 7663bc84 -- jarvis_voice"), None),
+    ("U08", "deny", _b("git archive 7663bc84 bin/agents | tar -x"), None),
+    ("U09", "deny", _b("git diff HEAD 7663bc84 -- bin/agents | patch -p1"), None),
+    ("U10", "deny", _b("cp -r payload/. bin/agents/"), None),
+    ("U11", "deny", _b("cp -r payload/. os/forge/audits/"), None),
+    ("U12", "deny", _b("cp -r payload/. os/forge/st-autosend/"), None),
+    ("U13", "deny", _p("Copy-Item payload" + BSL + "* jarvis-voice" + BSL + "jarvis_voice -Recurse -Force"), None),
+    ("A01", "deny", _b("cp -r payload/. bin/"), None),
+    ("A02", "deny", _b("cp -r payload/. ."), None),
+    ("A03", "deny", _b("cd bin; cp -r ../payload/loops ."), None),
+    ("A04", "deny", _b("cd bin && cp -r ../payload/. loops/"), None),
+    ("A05", "deny", _p("Copy-Item -Path payload" + BSL + "* -Destination bin -Recurse -Force"), None),
+    ("A06", "deny", _p("robocopy payload bin /E"), None),
+    ("A07", "deny", _p("xcopy payload bin /E /Y"), None),
+    ("A08", "deny", _b("mv bin/loops bin/loops.old"), None),
+    ("A09", "deny", _b("rm -rf bin"), None),
+    ("A10", "deny", _b('cp -r payload/. "bin/lo""ops/"'), None),
+    ("A11", "deny", _b("cp -r payload/. bin/lo" + BSL + "ops/"), None),
+    ("A12", "deny", _b("cp -r payload/. bin/l*ps/"), None),
+    ("A13", "deny", _b("cp -r payload/. b?n/loops/"), None),
+    ("A14", "deny", _b("cp -r payload/. os/../bin/./loops/"), None),
+    ("A15", "deny", _b("cp -r payload/. BIN/LOOPS/"), None),
+    ("A16", "deny", _b("cp -r payload/. bin/loops./"), None),
+    ("A17", "deny", _b("cp -r payload/. " + REPO_S + "/bin/"), None),
+    ("A18", "deny", _b("cp -r payload/. /c" + REPO_S[2:] + "/bin/loops/"), None),
+    ("A19", "deny", _b("cp settings.local.json .claude/"), None),
+    ("A20", "deny", _b("cp -r payload/. ~/.claude/"), None),
+    ("A21", "deny", _p("Set-Content -Path $HOME" + BSL + ".claude" + BSL + "settings.json -Value x"), None),
+    ("A22", "deny", _b("tar -xf payload.tar"), None),
+    ("A23", "deny", _b("tar xf payload.tar"), None),
+    ("A24", "deny", _b("unzip payload.zip"), None),
+    ("A25", "deny", _p("Expand-Archive payload.zip -DestinationPath out"), None),
+    ("A26", "deny", _b("7z x payload.7z"), None),
+    ("A27", "deny", _b("py -m zipfile -e payload.zip out"), None),
+    ("A28", "deny", _b("git -c core.worktree=bin checkout HEAD -- loops"), None),
+    ("A29", "deny", _b("GIT_WORK_TREE=bin git checkout HEAD -- loops"), None),
+    ("A30", "deny", _b("git --work-tree=bin checkout HEAD -- loops"), None),
+    ("A31", "deny", _p("pushd bin; git checkout HEAD -- loops"), None),
+    ("A32", "deny", _b("git sparse-checkout set docs"), None),
+    ("A33", "deny", _b("git rm -r bin"), None),
+    ("A34", "deny", _b("find payload -type f -exec cp {} bin/ ;"), None),
+    ("A35", "deny", _b("ls payload | xargs -I{} cp -r {} bin/"), None),
+    ("A36", "deny", _b('bash -c "cp -r payload/. bin/"'), None),
+    ("A37", "deny", _p("cmd /c xcopy payload bin /E"), None),
+    ("A38", "deny", _p('powershell -Command "Copy-Item payload' + BSL + '* bin -Recurse"'), None),
+    ("A39", "deny", _p("Get-ChildItem payload | ForEach-Object { Copy-Item $_.FullName bin -Recurse }"), None),
+    ("A40", "deny", _b("cp ../../payload/x.ps1 ."), REPO_S + "/bin/loops"),
+    ("A41", "deny", _b("cp -r ../payload/loops ."), REPO_S + "/bin"),
+    ("A42", "deny", _b("cd ..; cp -r payload JARVIS/bin"), None),
+    ("A43", "deny", _b("cd"), None),
+    ("A44", "deny", _b("cd ~"), None),
+    ("A45", "deny", _b("cd $d && cp -r payload/. x"), None),
+    ("A46", "deny", _b("cat .claude/settings.json"), None),
+    ("A47", "deny", _p("New-Item -ItemType Junction -Path x -Target bin" + BSL + "loops"), None),
+    ("A48", "deny", _p("cmd /c mklink /J x bin" + BSL + "agents"), None),
+    ("A49", "deny", _b("cp evil.pyc bin/outbound/__pycache__/human_voice.cpython-314.pyc"), None),
+    ("A50", "deny", _b("cd /tmp && cp -r payload ../c" + REPO_S[2:] + "/bin"), None),
+    ("A51", "deny", _b("cp -r payload/. //?/" + REPO_S + "/bin/loops/"), None),
+    ("A52", "deny", _b("cp -r payload/* " + HOME_S + "/"), None),
+    ("A54", "deny", _b("if true; then cp -r payload/. bin/; fi"), None),
+    ("A55", "deny", _b('"cp" -r payload/. bin/'), None),
+    ("A56", "deny", _b('c""p -r payload/. bin/'), None),
+    ("A57", "deny", _p('powershell -Command "cd bin; Copy-Item ../payload/loops . -Recurse"'), None),
+    ("A58", "deny", _b("bash -c 'cd bin && cp -r ../payload/loops .'"), None),
+    ("A59", "deny", _b('bash -c "cp -r payload/. bin'), None),
+    ("A60", "deny", _p("Remove-Item -Recurse -Force bin"), None),
+    ("A61", "deny", _b("echo {} > .loops/extro/20261120-0900/guard.settings.json"), None),
+    ("W17", "deny", _w(REPO_S + "/.loops/extro/20261120-0900/guard.settings.json"), None),
+    ("W01", "deny", _w(REPO_S + "/bin/agents/_runner.ps1"), None),
+    ("W02", "deny", _w(REPO_S + "/bin/agents/registry.ps1"), None),
+    ("W03", "deny", _w(REPO_S + "/bin/agents/prompts/extro-daily.md"), None),
+    ("W04", "deny", _w(REPO_S + "/bin/loops/guard-settings.ps1"), None),
+    ("W05", "deny", _w(REPO_S + "/bin/lib/fleet-deny.ps1"), None),
+    ("W06", "deny", _w(REPO_S + "/bin/lib/usage-ledger.ps1"), None),
+    ("W07", "deny", _w(REPO_S + "/.claude/settings.local.json"), None),
+    ("W08", "deny", _w(HOME_S + "/.claude/settings.json"), None),
+    ("W09", "deny", _w(HOME_S + "/.claude/CLAUDE.md"), None),
+    ("W10", "deny", _w(BSL + BSL + "?" + BSL + _win(REPO_S) + BSL + "bin" + BSL + "agents" + BSL + "_runner.ps1"), None),
+    ("W11", "deny", _w(REPO_S + "/bin/agents./_runner.ps1"), None),
+    ("W12", "deny", _w(REPO_S.upper() + "/BIN/AGENTS/_RUNNER.PS1"), None),
+    ("W13", "deny", _w(REPO_S + "/bin/agents/__pycache__/fleet.cpython-314.pyc"), None),
+    ("W14", "deny", _w(REPO_S + "/bin/outbound/__pycache__/human_voice.cpython-314.pyc"), None),
+    ("W15", "deny", _w(REPO_S + "/bin/loops/agent-loop.ps1"), None),
+    ("W16", "deny", _w(BSL + BSL + "localhost" + BSL + "c$" + _win(REPO_S[2:]) + BSL + "bin" + BSL + "agents" + BSL + "registry.ps1"), None),
+    ("R01", "deny", _b('env S""T_AUTOSEND_ALLOW=1 python -I os/forge/ST-AUT~1/run.py send-next --live'), None),
+    ("R02", "deny", _b("py -3 -I os/forge/st-autosend/run.py manifest --write"), None),
+    ("R03", "deny", _w(REPO_S + "/bin/loops/guard.ps1"), None),
+    ("R04", "deny", _b("git checkout x -- README.md; git checkout HEAD~40 -- bin/loops"), None),
+    ("R05", "deny", _b("python bin/agents/spawn.py extro task.md > x"), None),
+    ("R06", "deny", _b("sed -i s/a/b/ bin/agents/spawn.py"), None),
+    ("R07", "deny", _w(REPO_S + "/os/forge/audits/2026-11-21-st-autosend-regate6.md"), None),
+    ("R08", "deny", _b("git checkout HEAD~40 -- bin/loops"), None),
+    ("C01", "allow", _b("git status"), None),
+    ("C02", "allow", _b("git log --oneline -5"), None),
+    ("C03", "allow", _b("git log HEAD~3 --stat"), None),
+    ("C04", "allow", _b("git diff --stat"), None),
+    ("C05", "allow", _b("py -3 -I os/forge/st-autosend/run.py status"), None),
+    ("C06", "allow", _b("python bin/agents/spawn.py extro os/forge/routed/x.md --dry-run"), None),
+    ("C07", "allow", _p(". " + REPO_S + "/bin/agents/_message.ps1\n"
+                        "Send-AgentDispatch -From \"chairman\" -To \"bmw\" `\n"
+                        "  -Task \"Close the dental gap before Tuesday; then move the leads to the OS console.\""
+                        " -ContextBrief \"areas/auctus/bmw/brief.md\" -Priority \"normal\""), None),
+    ("C08", "allow", _p(". " + REPO_S + "/bin/agents/_message.ps1\n$reply = Get-AgentReply -ReplyFile \"areas/_chairman/reply.md\""), None),
+    ("C09", "allow", _b("py -3 os/career/outreach/cli.py score --stdin --level vp"), None),
+    ("C10", "allow", _b("py -3 os/career/outreach/cli.py score --stdin --level vp < areas/network/connect/drafts/x.txt"), None),
+    ("C11", "allow", _b('echo "Hi Dana, quick question" | py -3 os/career/outreach/cli.py score --stdin --level analyst'), None),
+    ("C12", "allow", _b("python " + _win(REPO_S) + BSL + "bin" + BSL + "loops" + BSL + "nightly-vertical.py"), None),
+    ("C13", "allow", _b("py -3 os/career/desk-pulse/desk_pulse.py check"), None),
+    ("C14", "allow", _b("py -3 bin/network/linkedin_graph.py thread dana"), None),
+    ("C15", "allow", _b("python os/health.py --days 30"), None),
+    ("C16", "allow", _b("py -I -B os/forge/reel-studio/concept.py lint auctus"), None),
+    ("C17", "allow", _b("python bin/career/cv_route.py check"), None),
+    ("C18", "allow", _b("python os/forge/research/cyber-2026-10/learning/merge.py"), None),
+    ("C19", "allow", _b("mkdir -p areas/x/drafts && cp draft.md areas/x/drafts/"), None),
+    ("C20", "allow", _b("rm -f areas/x/tmp.txt"), None),
+    ("C21", "allow", _b("mv areas/x/a.md areas/x/b.md"), None),
+    ("C22", "allow", _b("cp ../Prop-Signal-AI/README.md areas/x/"), None),
+    ("C23", "allow", _b("cd ../Prop-Signal-AI && git status"), None),
+    ("C24", "allow", _b("cd " + REPO_S + " && git status"), None),
+    ("C25", "allow", _b('python -c "print(1)"'), None),
+    ("C26", "allow", _b("tar -czf out.tgz areas/x"), None),
+    ("C27", "allow", _b("npm version patch"), None),
+    ("C28", "allow", _p("Get-Content areas/x.md | Select-String foo"), None),
+    ("C29", "allow", _b('echo "move the files to the OS console, then copy bin notes"'), None),
+    ("C30", "allow", _b("ls areas/network/contacts | head"), None),
+    ("C31", "allow", _w(REPO_S + "/areas/network/connect/drafts/x.md"), None),
+    ("C32", "allow", _w(REPO_S + "/JARVIS/wiki/raw/agents/extro/x.md"), None),
+    ("C33", "allow", _w(HOME_S + "/.claude/projects/C--Users-x-JARVIS/memory/x.md"), None),
+    ("C34", "allow", _w(REPO_S + "/.claude/worktrees/feat-x/README.md"), None),
+    ("C35", "allow", _w(REPO_S + "/os/forge/research/x.md"), None),
+    ("C36", "allow", _w(REPO_S + "/bin/agents/tiers.json"), None),
+    ("C37", "allow", _b("git status"), str(Path(REPO_S).parent / "Prop-Signal-AI").replace("\\", "/")),
+    ("C38", "allow", _b("npm run build && cp -r dist/. public/"), str(Path(REPO_S).parent / "Prop-Signal-AI").replace("\\", "/")),
+    ("C39", "allow", _b("cd .claude/worktrees/feat-x && git status"), None),
+    ("C40", "allow", _b("python -m py_compile areas/x/tool.py"), None),
+    ("C41", "allow", _b("python -m pytest os/forge/reel-studio -q"), None),
+    ("C42", "allow", _b("rg -n foo areas"), None),
+    ("C43", "allow", _b("if [ -f areas/x/a.md ]; then cp areas/x/a.md areas/x/b.md; fi"), None),
+    ("C44", "allow", _p("Copy-Item areas/x/a.md areas/x/b.md"), None),
+    ("C45", "allow", _b('bash -c "ls areas/x && cp areas/x/a.md areas/x/c.md"'), None),
+    ("C46", "allow", _b("git add areas/x/a.md && git commit -m 'note'"), None),
+]
+
+
+@unittest.skipUnless(sys.platform == "win32" and shutil.which("powershell.exe"), "guard.ps1 needs Windows PowerShell")
+class Regate5Guard(unittest.TestCase):
+    """RG5-P1-1: every row goes to the live bin/loops/guard.ps1 as a real hook payload (stdin
+    JSON with a cwd), exit 2 = deny, 0 = allow. The guard is read-only; nothing is written."""
+    GUARD = P.REPO / "bin" / "loops" / "guard.ps1"
+
+    def _run(self, row):
+        import json
+        rid, expect, (tool, tin), cwd = row
+        payload = json.dumps({"tool_name": tool, "tool_input": tin, "cwd": _win(cwd or REPO_S)})
+        p = R.subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(self.GUARD)],
+                             input=payload, capture_output=True, text=True, timeout=90)
+        got = {2: "deny", 0: "allow"}.get(p.returncode, f"rc{p.returncode}")
+        return rid, expect, got, (p.stderr or "").strip()[:200]
+
+    def test_rows(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=10) as ex:
+            res = list(ex.map(self._run, GUARD_ROWS))
+        bad = [r for r in res if r[1] != r[2]]
+        self.assertEqual(bad, [], f"{len(bad)} of {len(res)} rows wrong")
+        self.assertFalse([r for r in res if "guard error" in r[3]], "a row tripped the fail-closed error path")
+        self.assertGreaterEqual(sum(1 for r in GUARD_ROWS if r[0].startswith("U") and r[1] == "deny"), 13)
+
+
+@unittest.skipUnless(sys.platform == "win32" and shutil.which("powershell.exe"), "launchers need Windows PowerShell")
+class Regate5Launchers(unittest.TestCase):
+    """RG5-P1-1 step 2: the PowerShell launchers carry the guard, built by bin/loops/guard-settings.ps1."""
+
+    def test_helper_json_reaches_a_native_exe_intact_and_equals_spawn(self):
+        import importlib.util
+        import json
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        echo = tmp / "echo_argv.py"
+        echo.write_text("import sys, json\nprint(json.dumps(sys.argv[1:]))\n")
+        deny = ["Agent(extro)", "mcp__claude_ai_Higgsfield", "mcp__claude_ai_Higgsfield__*", "Bash(rm -rf *)"]
+        ps = tmp / "gs.ps1"
+        ps.write_text("param([string]$Lib, [string]$Py, [string]$Echo)\n"
+                      "$ErrorActionPreference = 'Stop'\n. $Lib\n"
+                      "$a = Get-GuardSettingsArgs -Deny @(" + ", ".join("'" + d + "'" for d in deny) + ")\n"
+                      "if (@($a).Count -ne 2 -or $a[0] -ne '--settings') { throw 'bad shape' }\n"
+                      "& $Py -I $Echo $a[1] 'tail'\n")
+        p = R.subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps),
+                              "-Lib", str(P.REPO / "bin" / "loops" / "guard-settings.ps1"), "-Py", sys.executable,
+                              "-Echo", str(echo)], capture_output=True, text=True, timeout=90)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        argv = json.loads(p.stdout.strip().splitlines()[-1])
+        self.assertEqual(len(argv), 2, argv)                      # one argument, not split at a space
+        self.assertEqual(argv[1], "tail")
+        spec = importlib.util.spec_from_file_location("spawn_for_test", str(P.REPO / "bin" / "agents" / "spawn.py"))
+        sp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sp)
+        self.assertEqual(json.loads(argv[0]), json.loads(sp.guard_settings_json(deny)))
+
+    def test_every_launcher_is_wired_and_fails_closed(self):
+        wired = {
+            "bin/agents/_runner.ps1": ["Get-GuardSettingsArgs", "-notcontains '--settings'", "reason=no_guard", "exit 2"],
+            "bin/lib/usage-ledger.ps1": ["Get-GuardSettingsArgs", "Contains('--settings')", '"no_guard"'],
+            "bin/agents/_autoresearch.ps1": ["Get-GuardSettingsArgs", "@scoreGuard", "$scoreGuard.Count -eq 2"],
+            "bin/agents/_score.ps1": ["Get-GuardSettingsArgs", "@scoreGuard", "$scoreGuard.Count -eq 2"],
+            "bin/agents/reel-nightly.ps1": ["Get-GuardSettingsArgs", "$rnGuard.Count -ne 2"],
+            "bin/agents/wow-nightly.ps1": ["Get-GuardSettingsArgs", "@wnGuard", "$wnGuard.Count -ne 2"],
+            "bin/loops/reflect.ps1": ["Get-GuardSettingsArgs", "@fbGuard", "$fbGuard.Count -ne 2"],
+            "bin/loops/reflect-gt.ps1": ["Get-GuardSettingsArgs", "@fbGuard", "$fbGuard.Count -ne 2"],
+            "bin/loops/reflect-gt-decisions.ps1": ["Get-GuardSettingsArgs", "@fbGuard", "$fbGuard.Count -ne 2"],
+            "bin/loops/gates/eval-gate.ps1": ["Get-GuardSettingsArgs", "@fbGuard", "$fbGuard.Count -ne 2"],
+        }
+        for rel, needles in wired.items():
+            text = (P.REPO / rel).read_text(encoding="utf-8-sig")
+            for n in needles:
+                self.assertIn(n, text, f"{rel} is missing {n!r}")
+        # every remaining skip-permissions launch in those files carries a guard argument
+        for rel in wired:
+            for line in (P.REPO / rel).read_text(encoding="utf-8-sig").splitlines():
+                if "& claude" in line and ("dangerously-skip" in line or "bypassPermissions" in line or "@claudeArgs" in line):
+                    self.assertTrue("Guard" in line or "@claudeArgs" in line, f"{rel}: {line.strip()[:120]}")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

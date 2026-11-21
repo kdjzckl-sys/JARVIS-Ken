@@ -509,8 +509,16 @@ RELATIONSHIP_CLAIM = re.compile(
     r"|\bas (?:discussed|promised)\b"
     r"|\bper our\b"
     r"|\breferr(?:ed|al)\b"
-    r"|\bintro(?:duction)? from\b",
+    r"|\bintro(?:duction)? from\b"
+    # ultron RG5-P3-2 (2026-11-20): pronoun-free variants, each 0-FP on the real outbox corpus.
+    # Reported speech ("Dana said you...") is deliberately NOT here: on the corpus it hits public
+    # bio anchors ("Your PGIM bio says you..."); it waits for a CRM-backed check.
+    r"|\b(?:thanks|thank you)(?: so much)?(?: again)? for (?!reading\b|your time\b|considering\b)"
+    r"|\b(?:circling|checking|looping|coming) back\b|\bfollow(?:ing)?[- ]?up\b|\bas mentioned\b|\breconnect\w*\b",
     re.I)
+# RG5-P3-2, case-sensitive on the NAME: "per Dana Reyes" / "Per Dana Reyes, ..." is a referral
+# claim; "per year" is not. [Pp] because ultron's own example opens a sentence with "Per".
+RELATIONSHIP_CLAIM_NAMED = re.compile(r"\b[Pp]er [A-Z][a-z]+")
 
 
 def _norm_sentence(s: str) -> str:
@@ -591,7 +599,7 @@ def first_person_problems(body: str, ok: list[str], today: dt.date | None = None
                 continue
             if PRONOUNLESS_CLAIM.search(s1) or PRONOUNLESS_CLAIM_ANY.search(s1):
                 return [f"claim about Kenneth without a pronoun (goes manual): {s1[:90]!r}"]
-            if RELATIONSHIP_CLAIM.search(s1):          # RG4-P2-4
+            if RELATIONSHIP_CLAIM.search(s1) or RELATIONSHIP_CLAIM_NAMED.search(s1):   # RG4-P2-4, RG5-P3-2
                 return [f"relationship/referral claim the transport cannot check against the CRM (goes manual): {s1[:90]!r}"]
             n_fp = len(FIRST_PERSON.findall(s1))
             if n_fp == 0:
