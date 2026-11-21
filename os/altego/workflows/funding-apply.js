@@ -181,8 +181,16 @@ Programs (verified first-party): ${JSON.stringify(live)}
 For each: apply_now / apply_later (with by_date) / skip. Give why it fits at this real stage, what the application needs that does not exist yet (entity, metric, deck, demo, video, co-founder), and a bear case (equity or time cost, odds at this traction, conflict with school or the S&T path). draftable = false when a missing item blocks the form itself. Rank apply_now first by deadline. Opinions rest on the facts given; "unknown" beats invented traction. Write nothing.`,
   { model: 'opus', effort: 'high', label: 'fit', phase: 'Fit', schema: FIT })
 const picks = (fit && fit.picks) || []
-const toDraft = picks.filter(p => p.decision === 'apply_now' && p.draftable).slice(0, MAX_DRAFTS)
-const overflow = picks.filter(p => p.decision === 'apply_now' && p.draftable).length - toDraft.length
+// Daily runs (wfloop; Kenneth 11-21 "I want these to run every day"): never redraft a program already filed.
+// A draft older than redraft_after_days (default 21) is refreshed; submitted / declined / killed never are.
+const REDRAFT = A.redraft_after_days == null ? 21 : A.redraft_after_days
+const sameProg = (a, b) => { const x = norm(a), y = norm(b); return !!x && !!y && (x === y || x.startsWith(y) || y.startsWith(x) || x.split(' ').slice(0, 2).join(' ') === y.split(' ').slice(0, 2).join(' ')) }
+const filedHit = p => (prof.filed || []).find(f => sameProg(f.program, p.program) && (f.status !== 'drafted' || day(f.date) == null || day(TODAY) - day(f.date) < REDRAFT))
+const ready = picks.filter(p => p.decision === 'apply_now' && p.draftable)
+const fresh = ready.filter(p => !filedHit(p))
+if (ready.length > fresh.length) log(`${ready.length - fresh.length} apply_now pick(s) already filed (drafted inside ${REDRAFT} days, submitted, declined or killed): kept on the board, no new draft`)
+const toDraft = fresh.slice(0, MAX_DRAFTS)
+const overflow = fresh.length - toDraft.length
 if (overflow > 0) log(`${overflow} draftable apply_now pick(s) beyond max_drafts=${MAX_DRAFTS}: on the board, no draft this run`)
 
 const rowOf = name => live.find(r => norm(r.name) === norm(name)) || live.find(r => norm(r.name).startsWith(norm(name).split(' ')[0])) || {}

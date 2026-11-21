@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|50719|20261119035721 -->
+<!-- reflect-artifact: apply-queue.md|51284|20261121054413 -->
 ## Lessons (newest first)
 - [les-00034] helpful=0 harmful=0 seen=2026-11-20 [2026-11-20] When a packet carries an unreadable-source estimate (e.g., a Google Form returning 401), label the time budget and every drafted answer as "estimate, not the form's wording" in the packet itself, and write answers against the page's stated selection criteria with a closing "adapt to whatever it actually asks" instruction. Evidence: the Berkeley packet says "about 15-20 minutes... The form could not be read, so that is an estimate, not a count," names the two likely questions as "not the form's wording," and the Thrive packet opens with "Open the form first and check which of these it actually wants before pasting anything," so Kenneth can't paste a guess as if it were the real prompt.
 - [les-00033] helpful=0 harmful=0 seen=2026-11-16 [2026-11-16] When a posting's close date has no stated time and sits on a UK-hosted portal (Oleeo/tal.net), treat the true close as the preceding midnight UK time, which is 19:00 ET the prior evening. Label the row "assume already closed" and tell Kenneth to try anyway, but not to plan around it. Evidence: Standard Chartered's UK-hosted posting stating 15/11 came down at 19:00 ET on 11-15 with the packet unsubmitted. The Evercore 3260/3262 rows, which state "close November 15, 2026" on Oleeo, were re-read at 19:33 ET and still carried "last safe evening: NOW" and "~35 min" budgets.
