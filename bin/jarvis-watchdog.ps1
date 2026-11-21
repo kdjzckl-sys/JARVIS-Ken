@@ -23,6 +23,15 @@
 
 $ErrorActionPreference = "Stop"
 
+# RG8-P1-1 layer 1 (os/forge/proposals/2026-11-21-rg8-p1-1-git-config-persistence.md, Kenneth chose
+# both keys): this script runs git as Kenneth outside every guard (sync, stash, push), so pin the two
+# command-running keys off. GIT_CONFIG_COUNT acts like `git -c` and outranks every config file.
+$env:GIT_CONFIG_COUNT   = '2'
+$env:GIT_CONFIG_KEY_0   = 'core.fsmonitor'
+$env:GIT_CONFIG_VALUE_0 = 'false'
+$env:GIT_CONFIG_KEY_1   = 'core.hooksPath'
+$env:GIT_CONFIG_VALUE_1 = 'NUL'
+
 $RepoRoot  = (Resolve-Path "$PSScriptRoot\..").Path
 $Log       = Join-Path $RepoRoot "runtime\watchdog.log"
 $StatePath = Join-Path $RepoRoot "runtime\watchdog-state.json"

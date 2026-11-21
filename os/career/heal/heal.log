@@ -4,3 +4,4 @@
 2026-11-21 01:39  run (dry): 9 open, 0 auto-applied, results {"memory-lf": "ok", "memory-size": "ok", "stale-temp": "ok", "tracker-missed": "ok", "resume-drift": "ok", "packet-facts": "ok", "stale-dates": "ok", "sent-reconcile": "skipped: no Sent Items dump from today and Outlook is not open", "shu-recipients": "skipped: Outlook is not open", "sender-pin": "ok", "tests": "ok"}
 2026-11-21 01:39  launcher rc=0
 2026-11-21 01:39  heal-agent: REFUSED: policy llm_repair.enabled is not true
+2026-11-21 12:23  ratify recommended mode=recommended by Kenneth 2026-11-21: 'the approves you do the install, they are fine'

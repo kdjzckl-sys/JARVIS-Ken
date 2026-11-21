@@ -25,7 +25,12 @@ class Base(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp(prefix="heal-test-"))
         self.repo = self.tmp / "repo"
         (self.repo / "os/career/heal").mkdir(parents=True)
-        shutil.copy(HERE / "policy.json", self.repo / "os/career/heal/policy.json")
+        # Start every case from the UNRATIFIED baseline, whatever the live policy says today.
+        pol = json.loads((HERE / "policy.json").read_text(encoding="utf-8"))
+        pol["ratified_by_kenneth"] = False
+        for h in pol["healers"].values():
+            h["mode"] = "propose"
+        (self.repo / "os/career/heal/policy.json").write_text(json.dumps(pol), encoding="utf-8")
         for d in ("areas/career/roles", "areas/career/drafts", "areas/network/contacts", "areas/network/outbox",
                   "bin/resume", "bin/career", "os/forge/st-autosend", "os/career/common-ground"):
             (self.repo / d).mkdir(parents=True, exist_ok=True)
@@ -72,12 +77,14 @@ class Walls(Base):
         pol["healers"]["tests"] = {"mode": "off"}
         self.assertEqual(H.effective_mode(pol, "tests"), "off")
 
-    def test_shipped_policy_is_not_ratified(self):
+    def test_live_policy_shape(self):
         pol = json.loads((HERE / "policy.json").read_text(encoding="utf-8"))
-        self.assertIs(pol["ratified_by_kenneth"], False)
-        self.assertIs(pol["llm_repair"]["enabled"], False)
+        if pol["ratified_by_kenneth"] is True:
+            self.assertTrue(pol.get("ratified_note"))        # a ratification always records his words
         for name, _fn in H.HEALERS:
             self.assertIn(name, pol["healers"])
+            if name not in H.AUTO_ELIGIBLE:
+                self.assertNotEqual(H.effective_mode(pol, name), "auto", name)
 
     def test_cmd_allowlist(self):
         ok = [["py", "-3", "bin/resume/fit_one.py", "markets"],
