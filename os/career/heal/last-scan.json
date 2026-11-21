@@ -1,6 +1,6 @@
 {
- "at": "2026-11-21 01:35",
- "cmd": "scan",
+ "at": "2026-11-21 01:39",
+ "cmd": "run",
  "results": {
   "memory-lf": "ok",
   "memory-size": "ok",

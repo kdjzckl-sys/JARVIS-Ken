@@ -6,6 +6,18 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-21, stark, 107th pass)
+**No increment — re-verified, still blocked, unchanged from the 106th pass (now 41 consecutive
+identical passes).** Lessons ledgers named in the brief still don't exist (`Glob
+bin/loops/lessons/*.md` → 22 files, neither `wall-street-os.md` nor `stark-content.md` among
+them). Checklist: 13 `[x]`, exactly one `[ ]` — `Postgres parity for new workspaces` (line 2077).
+`mcp__neon__list_projects(search: "wall-street")` → zero results. Worktree (`../wso-worktree-stark`)
+clean, still at `689c13b` on `feat/accounts-connectors`. **Not re-writing the full verification
+paragraph this pass — the 106th pass's note above already covers it in full and nothing changed.**
+Seconding that pass's recommendation directly: this loop should be paused or its cadence dropped
+to weekly until Kenneth provisions a Postgres host (new Neon/Supabase project, or names an existing
+one to reuse) and hands over `DATABASE_URL` + `WSO_ORG_ID`. Not changing `status:`/cadence myself.
+
 ## Status note (2026-11-21, stark, 106th pass)
 **No increment — re-verified, still blocked, unchanged from the 105th pass (and the ~35 passes
 before it, all identical).** Re-ran the four checks fresh: lessons ledgers

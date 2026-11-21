@@ -13,9 +13,9 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:35",
+  "seen": "2026-11-21 01:39",
   "status": "open",
-  "title": "os/career/agents/dean/MEMORY.md has CRLF line endings",
+  "title": "os/career/agents/dean/MEMORY.md has CRLF (it was committed LF) line endings",
   "updated": "2026-11-21 01:35"
  },
  "ml-64c43d": {
@@ -32,9 +32,9 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:35",
+  "seen": "2026-11-21 01:39",
   "status": "open",
-  "title": "os/career/agents/gordon/MEMORY.md has CRLF line endings",
+  "title": "os/career/agents/gordon/MEMORY.md has CRLF (it was committed LF) line endings",
   "updated": "2026-11-21 01:35"
  },
  "ml-ae104c": {
@@ -51,9 +51,9 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:35",
+  "seen": "2026-11-21 01:39",
   "status": "open",
-  "title": "os/career/agents/belfort/MEMORY.md has CRLF line endings",
+  "title": "os/career/agents/belfort/MEMORY.md has CRLF (it was committed LF) line endings",
   "updated": "2026-11-21 01:35"
  },
  "ml-e483db": {
@@ -70,9 +70,9 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:35",
+  "seen": "2026-11-21 01:39",
   "status": "open",
-  "title": "os/career/MEMORY-archive.md has CRLF line endings",
+  "title": "os/career/MEMORY-archive.md has CRLF (it was committed LF) line endings",
   "updated": "2026-11-21 01:35"
  },
  "ml-fd4d33": {
@@ -89,9 +89,9 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:35",
+  "seen": "2026-11-21 01:39",
   "status": "open",
-  "title": "os/career/agents/kenny/MEMORY.md has CRLF line endings",
+  "title": "os/career/agents/kenny/MEMORY.md has CRLF (it was committed LF) line endings",
   "updated": "2026-11-21 01:35"
  },
  "ms-fff603": {
@@ -106,7 +106,7 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "OUTCRY session",
-  "seen": "2026-11-21 01:35",
+  "seen": "2026-11-21 01:39",
   "status": "open",
   "title": "os/career/MEMORY.md is 194 lines (cap ~150): archive pass due",
   "updated": "2026-11-21 01:35"
@@ -124,13 +124,13 @@
   "key": "areas/career/roles/bridgewater-investment-associate-intern-2028.md#4095a44f",
   "kind": "edit_line",
   "llm_ok": false,
-  "note": "",
+  "note": "gone on the 2026-11-21 01:37 scan",
   "opened": "2026-11-21 01:35",
   "owner": "",
   "seen": "2026-11-21 01:35",
-  "status": "open",
+  "status": "resolved",
   "title": "areas/career/roles/bridgewater-investment-associate-intern-2028.md L125 states a retired fact",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 01:37"
  },
  "pf-bd385d": {
   "auto_ok": true,
@@ -145,13 +145,13 @@
   "key": "areas/career/roles/bessemer-summer-analyst-2028.md#39a5d2ad",
   "kind": "edit_line",
   "llm_ok": false,
-  "note": "",
+  "note": "gone on the 2026-11-21 01:37 scan",
   "opened": "2026-11-21 01:35",
   "owner": "",
   "seen": "2026-11-21 01:35",
-  "status": "open",
+  "status": "resolved",
   "title": "areas/career/roles/bessemer-summer-analyst-2028.md L88 states a retired fact",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 01:37"
  },
  "pf-fe7530": {
   "auto_ok": true,
@@ -166,13 +166,13 @@
   "key": "areas/career/drafts/bridgewater-investment-associate-intern-2028.md#4095a44f",
   "kind": "edit_line",
   "llm_ok": false,
-  "note": "",
+  "note": "gone on the 2026-11-21 01:37 scan",
   "opened": "2026-11-21 01:35",
   "owner": "",
   "seen": "2026-11-21 01:35",
-  "status": "open",
+  "status": "resolved",
   "title": "areas/career/drafts/bridgewater-investment-associate-intern-2028.md L120 states a retired fact",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 01:37"
  },
  "sp-495586": {
   "auto_ok": true,
@@ -186,7 +186,7 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "ANVIL / Kenneth",
-  "seen": "2026-11-21 01:35",
+  "seen": "2026-11-21 01:39",
   "status": "open",
   "title": "sender pin moved: 6 forge file(s) differ from MANIFEST.json",
   "updated": "2026-11-21 01:35"
@@ -209,7 +209,7 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:35",
+  "seen": "2026-11-21 01:39",
   "status": "open",
   "title": "stale Word temp file Resumes - ATS 11-11\\_fit-e60baa960646.docx (221 h old)",
   "updated": "2026-11-21 01:35"
@@ -232,7 +232,7 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:35",
+  "seen": "2026-11-21 01:39",
   "status": "open",
   "title": "stale Word temp file resume-2026-08\\_fit-2c78bf6879d1.docx (221 h old)",
   "updated": "2026-11-21 01:35"
@@ -246,13 +246,13 @@
   "key": "bin/career/test_seat_gate.py",
   "kind": "report",
   "llm_ok": true,
-  "note": "",
+  "note": "gone on the 2026-11-21 01:37 scan",
   "opened": "2026-11-21 01:35",
   "owner": "OUTCRY session / heal-agent",
   "seen": "2026-11-21 01:35",
-  "status": "open",
+  "status": "resolved",
   "title": "test suite bin/career/test_seat_gate.py is red (rc=5)",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 01:37"
  },
  "t-3c4bda": {
   "auto_ok": true,
@@ -263,13 +263,13 @@
   "key": "bin/network/test_apply_findings.py",
   "kind": "report",
   "llm_ok": true,
-  "note": "",
+  "note": "gone on the 2026-11-21 01:37 scan",
   "opened": "2026-11-21 01:35",
   "owner": "OUTCRY session / heal-agent",
   "seen": "2026-11-21 01:35",
-  "status": "open",
+  "status": "resolved",
   "title": "test suite bin/network/test_apply_findings.py is red (rc=5)",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 01:37"
  },
  "t-c15f88": {
   "auto_ok": true,
@@ -280,12 +280,12 @@
   "key": "bin/career/test_apply_board.py",
   "kind": "report",
   "llm_ok": true,
-  "note": "",
+  "note": "gone on the 2026-11-21 01:37 scan",
   "opened": "2026-11-21 01:35",
   "owner": "OUTCRY session / heal-agent",
   "seen": "2026-11-21 01:35",
-  "status": "open",
+  "status": "resolved",
   "title": "test suite bin/career/test_apply_board.py is red (rc=5)",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 01:37"
  }
 }
