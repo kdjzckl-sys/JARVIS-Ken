@@ -69,7 +69,7 @@ on the page, so none of them gets added.
 playbook says send one when it's optional. Build it with `python os/career/cover-letters/build_pdf.py
 coinbase-credit-risk-intern-summer-2027`, then look at the PNG preview.
 
-### Before you click: two things only you can decide
+### Before you click: three things only you can decide
 1. **Coinbase's 3-application cap.** The posting says: *"Candidates may submit a maximum of 3 applications within a
    6-month period."* This role uses one of the three. The other open Coinbase rows are Forward Deployed Engineer Intern,
    HR Technology (76) and Institutional Operations Intern (72). Pick at most two more, and pick them before you send
@@ -144,7 +144,7 @@ financial statement interpretation, written substantiation, liquidity, sensitivi
 >
 > Two pieces of my record fit the work. At the Hall Street Fund I pitch ideas to the investment committee, and I authored the thesis behind a 200-share allocation to Merck & Co. That is the closest I've come to a written recommendation that someone else has to approve. Then in September I built a limit order book simulator with a market-making seat and calibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified 5 of my parameters and exposed 1 missing mechanism. That's the habit I'd bring to per-asset liquidity analysis: a liquidity assumption is worth what it survives against real data.
 >
-> Your posting names market makers, bank partners and payment providers among the counterparties the team underwrites, and asks for volatility and liquidity analysis on each asset alongside them. Two of those counterparty types sit next to work I've done: the market-making seat in that simulator, and payment processing, which I sold to merchants at WOW Brand. In digital asset lending the asset can move faster than the counterparty, so the analysis has to hold both. I haven't worked in digital assets yet. The order-book build is my evidence that I learn a new market structure quickly and test it before I trust it.
+> Your posting names market makers, bank partners and payment providers among the counterparties the team underwrites, and asks for volatility and liquidity analysis on each asset alongside them. Two of those counterparty types sit next to work I've done: the market-making seat in that simulator, and payment processing, which I sold to merchants at WOW Brand. In digital asset lending the asset can move faster than the counterparty, so the analysis has to hold both. I haven't worked in digital assets yet. The order-book build is my evidence that I test a new market structure against real data before I trust it.
 >
 > I'd welcome the chance to talk about how the team sets a risk-based limit on a volatile asset. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.
 >
