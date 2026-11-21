@@ -16,3 +16,4 @@
 {"ts": "2026-11-21T16:52:46", "id": "outcry-jobs-open", "event": "end", "ok": false, "cls": "budget_stop", "detail": "hit the $12 per-run cap at $12.31; raise max_budget_usd in os\\career\\loops\\jobs.wfloop.json and the next fire resumes from cache", "cost_usd": 12.312816379999997, "session_id": "8734084e-613e-4102-bb2f-3f307de47c72", "timed_out": false, "subtype": "success"}
 {"ts": "2026-11-21T17:00:05", "id": "outcry-jobs-open", "event": "wait", "reason": "ram", "free_mb": 1163, "commit": 84.6}
 {"ts": "2026-11-21T17:00:00", "id": "torque-funding-apply", "event": "correction", "cost_usd": -4.471655725, "cost_session": 8.483524625, "note": "15:19 resume row logged the cumulative session cost; this row nets out the 14:55 attempt so the 7-day sum counts torque once (real spend 8.48)"}
+{"ts": "2026-11-21T17:03:58", "id": "outcry-events", "event": "start", "resume": false, "max_parallel": 1, "free_mb": 1728}
