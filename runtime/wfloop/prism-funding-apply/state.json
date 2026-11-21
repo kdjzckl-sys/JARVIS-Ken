@@ -3,5 +3,7 @@
   "fail_days": [],
   "attempts": {
     "2026-11-21": 1
-  }
+  },
+  "last_ok": "2026-11-21",
+  "pending_resume": null
 }

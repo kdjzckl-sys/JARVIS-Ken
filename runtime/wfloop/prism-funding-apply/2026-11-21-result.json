@@ -1,0 +1,6 @@
+﻿{
+    "run_id":  "wf_d82ec3b8-1d9",
+    "status":  "completed",
+    "error":  "",
+    "summary":  "{\"board\":\"os/altego/vc-playbook/2026-11-21-FUNDING-BOARD.md\",\"swept\":false,\"counts\":{\"programs\":6,\"live\":7,\"apply_now\":2,\"drafted\":1},\"ready\":[{\"program\":\"1517 Fund — Medici Project\",\"path\":\"C:/Users/lionelke/Downloads/JARVIS/os/altego/vc-playbook/apply/2026-11-21/1517-medici.md\",\"verdict\":\"fix\"}],\"blockers\":[\"Both Nov 1 kill conditions fired (APPLICATION-CORE section 5). Whether Alt. Ego keeps applying to programs at all is Kenneth\u0027s call, and every pick above assumes he continues.\",\"Every section 5 traction number is restricted until Kenneth OKs it. Drafts for Medici, Z Fellows and Pirates P"
+}
