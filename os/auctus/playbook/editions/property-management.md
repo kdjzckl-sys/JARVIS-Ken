@@ -319,7 +319,7 @@ You can do all of this yourself. The harder part is making the pieces you alread
 
 A frustrated resident reaches a person in one reply. Messages are capped at one a day unless there is a visit. A person writes every message that delivers bad news.
 
-**What we read.** Work-order timestamps, the answering service log, leasing inquiry data, owner approval records, estimate and invoice pairs, resident tickets and complaint tags, owner termination notes, and your public Google reviews by office.
+**What we read.** Work-order timestamps, the answering service log, leasing inquiry data, owner approval records, estimate and invoice pairs, resident tickets and complaint tags, owner termination notes, and the owner termination list with reasons.
 
 **What you get.** A portfolio-by-portfolio leak comparison, a cost for each leak on your numbers, a ranked fix list with an owner for each, and a written plan for the first fix.
 
@@ -347,11 +347,11 @@ Edit each to your voice and have counsel check any before it goes out as an auto
 
 ## The free 20-minute call: what you get
 
-**What to send before the call, optional.** Your office or location list, and your portfolio manager names if you want them in the comparison. If you send nothing, we start from your public reviews.
+**What to send before the call.** A 90-day work-order export from your own system, with created, first-response and completed times, plus last year's owner terminations and the reason for each. In AppFolio that is the Work Order report. In Yardi, the work order report. It is a read-only export. We need no login, and nothing in it has to be cleaned up first. If your system has no first-response time, send created and completed and we will tell you what the missing field costs you.
 
-**What we do before it.** We read your public Google reviews and sort them into the four leaks.
+**What we do before it.** We read the export before we talk. We sort work orders by portfolio manager and by leak, find where the clock runs longest, and separate the owners who left over service from the ones who sold. The software we use drafts, and a person checks. No bot talks to your residents on its own.
 
-**What you leave with.** Your top leak, its rough monthly cost on your numbers, and a straight answer on whether to fix it yourself or with help. If the answer is yourself, you keep the answer.
+**What you leave with.** Your biggest leak, what it costs on your numbers, and a straight answer on whether to fix it yourself or with help. If the answer is yourself, you keep the answer.
 
 There is no price in this playbook. The fee is fixed by size, quoted on the call, and credited to the build if you go ahead with one.
 
@@ -376,6 +376,6 @@ Accessed 2026-11-20 unless noted.
 
 <!-- pagebreak -->
 
-**Book a free 20-minute call.** Bring your office list, or nothing at all. We will have read your reviews.
+**Book a free 20-minute call.** Send a 90-day work-order export and last year's owner terminations. We will have read them before we talk.
 
 *This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits, rent and charges differ by state and sometimes by city. Check the rules where you operate with a licensed attorney before you change your leases, notices, fees or resident messaging.*
