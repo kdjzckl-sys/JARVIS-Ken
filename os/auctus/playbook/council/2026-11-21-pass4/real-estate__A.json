@@ -1,0 +1,34 @@
+{
+ "slug": "real-estate",
+ "seat": "A",
+ "persona": "Owner and broker of record of a 160-agent, 5-office residential brokerage in North Jersey",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 7, "clarity": 6, "length": 7, "design_structure": 6, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've seen that knows the mansion fee moved to the seller, that attorney review is the first real milestone, and that the CIS has to come before a bot asks about pre-approval. It reads like someone who has sat in a North Jersey closing. But nothing in it shows they have done this for any brokerage, the example lands at $39,000 to profit, and the pre-call homework asks for a close-rate split I don't have, so I'd forward it to my COO to vet before I give it 20 minutes myself.",
+ "wrong_for_my_industry": [
+  "Invented example, 'Company dollar ... $2,800' on own-site leads -> on a company-generated lead in North Jersey at our average prices, company dollar after a company-lead split runs well above that. The example understates the leak, and a broker spots the low number right away and discounts the whole table.",
+  "'X = 1 a month' listings that left with no seller update -> none of my systems records why a listing left. Expireds and withdrawns in the MLS don't carry a 'no updates' reason, so I can't fill in X. And one a month across 160 agents looks low.",
+  "'Portal leads carry the portal's own response rules' -> too thin. Zillow Flex and Premier Agent leads come with their own routing and referral-fee terms, and I can't freely reassign them under a claim-window rule without checking that contract.",
+  "Leak 1 note on texting consent -> not wrong, but the risk my agents actually run is texting numbers on the federal and New Jersey no-call lists. The slide covers consent and says nothing about scrubbing against those lists.",
+  "'Week 2: ... Leave two similar offices alone' -> a broker of record won't knowingly leave offices without a fix for a month just to have a control group. Call it a staggered rollout and I'd accept it."
+ ],
+ "missing": [
+  "Any proof: one real brokerage, office or pilot, with before-and-after response times and dollars, or a broker I can call.",
+  "A ballpark of what the build costs. 'Quoted on the call' with no range makes me think it's expensive.",
+  "How to get 160 independent-contractor agents off personal-cell texting when I can't mandate it, for example by tying company-lead eligibility to logging in the CRM.",
+  "Which exact Follow Up Boss or BoldTrail report gives first-contact time, so my COO can pull the pre-call numbers in 10 minutes.",
+  "The link to agent retention and recruiting, which is the other thing a broker of record loses sleep over."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Who is behind this, and what the 20 minutes are", "fix": "Add one real result: a brokerage, or one office, where you ran the Leak 1 fix, with median first response and recovered company dollar before and after, plus a reference broker. If you have none yet, say so plainly, and promise a written one-page leak report I keep after the call.", "why": "I won't send even a masked lead export to a firm I can't verify, and I see a different 'speed to lead' pitch every week."},
+  {"rank": 2, "where": "Closing call ask / pre-call line", "fix": "Make the no-export option need no prep from me. Name the exact CRM report for first-contact time, or offer to read it off a screen-share during the 20 minutes. Drop 'close rate prompt against late' from what I have to bring, because that's the number I'd want you to work out.", "why": "As written, the cheap option still asks for a number most brokers have never calculated, so the call keeps sliding to next week."},
+  {"rank": 3, "where": "Fill in your numbers. Leak 1 is M x (C minus Cl) x J", "fix": "Put a plain-English title on it ('What a late lead costs you') and move the formula into the table. Rewrite the garbled threshold line '5 minutes in hours, next morning after' as two clear thresholds. Give each input the real report or field where it lives.", "why": "This is where my attention dropped. A formula in a title and a sentence I had to read three times make the math feel like a trick."},
+  {"rank": 4, "where": "The invented example / Leaks 2 to 4", "fix": "Merge the two example tables into one clean table, one row per leak. Fix the title that says 'Leaks 2 to 4' but includes the Lead row. Use company-dollar and volume inputs that look like a real 160-agent North Jersey firm, and show the total as a share of company dollar.", "why": "The columns don't line up with the rows and the inputs look low. A broker sizes this against company dollar, not as a raw $98,000."},
+  {"rank": 5, "where": "Leak 2, steps", "fix": "Add the policy lever for agents who are independent contractors: company leads and brokerage-generated listings go only to agents whose client messages are visible in the CRM or transaction portal. Personal-cell agents keep their own sphere.", "why": "'Personal-cell texts are invisible' is true, but without a lever I can actually pull, the step dies at the first office meeting."}
+ ],
+ "best_part": "Leak 3 and Leak 4 are written for North Jersey. Each net-sheet line gets a date: the seller-paid 1% to 3.5% fee over $1M since July 10, 2025, the realty transfer fee, the resale certificate, and the smoke, CO and extinguisher inspection. And getting out of attorney review is the first milestone the client hears about. Keep all of it.",
+ "cut": "The composite-quotes slide. Fake reviews labeled as fake don't move me, and my own Zillow and Google reviews would make the point better.",
+ "stopped_reading_at": "Fill in your numbers. Leak 1 is M x (C minus Cl) x J. I skimmed the example tables and came back at the $98,000 statement.",
+ "what_would_make_it_yes": "Show me one real brokerage or office where you ran this, with before-and-after median first response and the company dollar it recovered, and a broker I can call to confirm it. With that, I'd book this week and have my COO send the export."
+}

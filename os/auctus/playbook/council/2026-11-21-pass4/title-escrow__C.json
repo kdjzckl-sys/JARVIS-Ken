@@ -1,0 +1,40 @@
+{
+ "slug": "title-escrow",
+ "seat": "C",
+ "persona": "Agency-compliance rep at a title underwriter who audits agents against ALTA Best Practices. Not the buyer, but agents ask me which vendors they can trust.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 8, "length": 8, "design_structure": 8, "pull_to_call": 3},
+ "overall": 6,
+ "book_call": "no",
+ "why": "Most of the operations are right: CTC to a balanced CD, payoff and per diem drift, CCO and discharge tracking, and wire callbacks at a known number. I also respect that the composites, the invented numbers and the self-selected sample are all labeled. But the 40% headline claims more than its own footnote, ALTA gets cited for things ALTA does not say, and an unknown AI vendor that wants to sit in my agents' inboxes shows me no security posture at all, so I would not book this call or forward the deck to an agent under my name.",
+ "what_would_make_it_yes": "A one-page vendor due-diligence sheet I could hand my agents. It would show how your tool touches NPI, email and wire instructions (where the data sits, who at Auctus can see it, retention, MFA, cyber and E&O coverage), mapped to ALTA Pillar 3 and the FTC Safeguards Rule, plus one named title agency that will take my call. With that, I would book 20 minutes to vet you as a resource for my agents.",
+ "wrong_for_my_industry": [
+  "@number '40% of title companies got at least one email a month...' -> the source line says a self-selected sample of 360 participants. The headline turns that into a claim about all title companies. It should say 40% of respondents.",
+  "'One named owner per leak, plus a complaint log (ALTA Best Practices)' -> Pillar 7 requires written procedures for consumer complaints. It says nothing about leak owners, and an attorney's or lender's service complaint is not a consumer complaint. The citation is stretched over your own recommendation.",
+  "'CCO (certificate of occupancy)' -> in NJ a CCO is a continued (continuing) certificate of occupancy issued on resale, not the original CO.",
+  "'compare your title lines to the lender's Loan Estimate' -> tolerance against the LE is the creditor's TRID obligation, and agents often never see the LE. The agent's job is to balance against the lender's CD and flag any title line that moved from your own quote.",
+  "'The borrower must have the CD three business days before closing' -> close, but the rule is receipt before consummation under TRID's own business-day definition (every day except Sundays and federal holidays). The mailbox rule applies, and the clock only exists on TRID-covered loans, not on cash or most commercial files.",
+  "'Dial a number you already had, never the email's' -> the standard is an independently verified number. A number you already had from an earlier, compromised email or document is not safe.",
+  "Wire-instruction callbacks filed under 'The figure that moved' -> wire fraud is an escrow-loss and claim risk, not a fee-variance service problem. Leak 3 is priced at $350 a month while it holds the one risk that can close an agency.",
+  "'Invented numbers' prices Leak 1 per quarter and Leaks 2-4 per month, while the 30-day plan says to fix 'the one with the largest dollar figure' -> mixed units invite the wrong comparison.",
+  "Leak 1 pricing assigns the whole drop in files from a source (net of the book's overall change) to the unanswered call -> the cause is asserted, not shown. Rates, the referrer's own volume and lender panels all move that number.",
+  "Audience line says 'escrow companies', but the content assumes attorney-closing states (copy the attorney, CCO, discharge) -> an escrow shop in a non-attorney state has no attorney to copy."
+ ],
+ "missing": [
+  "Policy production and premium remittance timeliness (ALTA Pillar 5 and the agency agreement window). That is the metric I actually cite agents on, and 'days to policy issued' is right there with no anchor.",
+  "The FTC Safeguards Rule (GLBA) next to Pillar 3. For any tool that reads email or NPI, vendor oversight is a legal requirement, not just a best practice.",
+  "Escrow trust account controls (Pillar 2: reconciliation, dual control on disbursements), given that wire changes are in scope.",
+  "Auctus's own security posture: where client data sits, who has access, retention, MFA, insurance.",
+  "Any title-industry proof: a client agency, a before-and-after number, or prior title or escrow experience on the team.",
+  "How an agent verifies that the pre-call file was deleted. 'We delete it after the call' comes with no mechanism and no confirmation."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "@number 40% slide", "fix": "Change the headline to '40% of the 360 survey respondents' (or 'of surveyed title professionals') so it matches the self-selected footnote.", "why": "A headline that claims more than its own source is exactly the overreach I write up in an audit, and it makes me discount every other claim in the deck."},
+  {"rank": 2, "where": "Check four things before you automate anything", "fix": "Point each citation at the right pillar. Complaint procedures go to Pillar 7 (consumer complaints, with referrer complaints labeled as your own addition). Mark 'one named owner per leak' as your recommendation, not ALTA's. Put the FTC Safeguards Rule next to Pillar 3 for any tool that reads the inbox, and add an escrow reconciliation line under Pillar 2.", "why": "Citing ALTA for things ALTA does not say costs more trust than citing nothing, and the Safeguards Rule is the one that actually binds my agents."},
+  {"rank": 3, "where": "What happens in the 20 minutes", "fix": "Add a short vendor-posture line: where data sits, who at Auctus sees it, retention, MFA, cyber and E&O coverage. Add one title agency you have done this for, with a before-and-after number.", "why": "An unknown AI vendor asking for inbox access is a Pillar 3 finding waiting to happen, and 'We build the systems in this deck' is not a security posture."},
+  {"rank": 4, "where": "Leak 3: Explain every moved line before the statement goes out", "fix": "Move wire callbacks onto their own slide, framed as escrow-loss risk, and change the wording to 'an independently verified number, never one from the email or the documents attached to it'. Replace the LE comparison with 'check your title lines on the lender's CD against your original quote'.", "why": "Wire fraud is the claim that closes an agency, not a fee-variance annoyance. Tolerance cures against the LE are the lender's job, and agents often never get the LE."},
+  {"rank": 5, "where": "Leak 4: Tell the attorney before they have to ask, and the scorecard", "fix": "Tie 'days to policy issued' to Pillar 5 and the agency agreement's remittance window, and add it as a scorecard row. Correct 'CCO (certificate of occupancy)' to 'continued certificate of occupancy'. Put all the invented numbers in one unit, per month.", "why": "Late policies and late remittance are what the underwriter already measures. Wrong terms and mixed units look sloppy to anyone who checks."}
+ ],
+ "best_part": "The 'Check four things before you automate anything' slide: wire changes stay with a person, called back at a known number, and any tool that reads the inbox sits inside the written security program. That is the right order, and it is the slide I would show an agent.",
+ "cut": "The three @quote composite slides. They are honestly labeled, but invented referrer quotes add nothing a compliance reader trusts, and the section subtitle already makes the point.",
+ "stopped_reading_at": "finished"
+}

@@ -1,0 +1,34 @@
+{
+ "slug": "at-scale",
+ "seat": "C",
+ "persona": "Operating partner at a middle-market PE firm, gets three vendor decks a week and reads each one looking for a reason to delete it.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 8, "length": 6, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the rare vendor deck that thinks like an operating partner: per-location baselines, acquired sites first, a control group and a go/no-go number set before the pilot, and it admits the multiple only counts once the lift is proven. But it closes on 'we have no case studies,' and everything the call promises I can get by handing the worksheet to a portco COO, so I would forward it and file it, not book it this week.",
+ "what_would_make_it_yes": "One real result I can check: a multi-location operator who ran the missed-call pilot against a control group, with the actual lift, who will take a 10-minute reference call from me. Without that, the free call is a sales call I can replicate with the worksheet.",
+ "wrong_for_my_industry": [
+  "Invented example: 'Missed leads a month (M) 60 vs 20' -> raw counts across locations of different size. A location with twice the inbound volume misses twice the calls. The first thing I would ask a portco is missed-call rate (missed / inbound) and booked rate, then the gap times volume. As written the $2.04M looks naive to anyone who has run a location comparison.",
+  "Worksheet: 'Leak 2 is N x S x J' with J defined as 'per new-patient plan of care' -> one missed visit is not a lost plan of care, and many no-shows and late cancels rebook. Full J on every no-show overstates the leak; it needs a never-rebooked share and a per-visit value for clinics.",
+  "Worksheet: 'Leak 4 is renewals lost with no follow-up, times J' -> there is no input row for renewals lost, and J is the average job, not membership or plan value. The formula cannot be filled in from the table above it.",
+  "Leak 1 formula M x C x J applies the answered-lead booking rate to missed leads. The deck flags it as an upper bound, which is honest, but the worksheet should carry a recovery rate so the number a portco CEO writes down is not the upper bound by default."
+ ],
+ "missing": [
+  "Any proof: a reference, a pilot readout, a named operator. 'We have no case studies' is honest and it is also the reason I delete vendor decks.",
+  "What happens after the call: engagement shape, timeline across 40 locations, who does the ServiceTitan / RingCentral / EMR configuration, and at least a price range so I know whether the 20 minutes leads somewhere I can fund.",
+  "Which 'three numbers' to bring if I do not send the location list. The fallback is the easy path and it is undefined.",
+  "A normalized metric: missed-call rate and speed-to-lead by location, not counts.",
+  "A portfolio angle: can the scorecard run across several portcos at once, and how does the output plug into a value creation plan or EBITDA bridge.",
+  "Data handling beyond 'NDA if you want one, we delete it': where portco data sits and who sees it."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Kenneth Lionel runs the call, and will say if you do not need us", "fix": "Replace 'We have no case studies' with one checkable proof point: a pilot readout (locations, control group, lift, go/no-go result) or a reference I can call. If none exists yet, offer a concrete pre-call deliverable instead: send a raw call-log export and get back a ranked, volume-normalized location list before the call.", "why": "No proof is the cleanest reason an operating partner has to delete a cold deck. Honesty about it earns respect but not a calendar slot."},
+  {"rank": 2, "where": "Opening statement and the invented 40-location example", "fix": "Move the dollar example to slide 2 or 3, right after the four leaks, so the money lands before the four leak sections. Lead with revenue and value per location; reviews are the evidence, not the headline.", "why": "I decide in the first three slides. The deck opens on reviews and does not show a dollar figure until about slide 19, which is where an operating partner has already moved on."},
+  {"rank": 3, "where": "Invented example, not a client: the worksheet's letters across 40 locations", "fix": "Show inbound volume per location, compute missed-call rate and booked rate, and size the gap as (rate gap x volume x booked rate x J). Add a recovery-rate line so the headline number is a base case, not the upper bound.", "why": "Comparing raw missed counts across differently sized locations is the first flaw I would spot, and it makes the $5.7M value line look like a vendor number."},
+  {"rank": 4, "where": "Fill this in once per location, then add it up", "fix": "Add an input row for plans or memberships lost and their value, and use it in the Leak 4 formula. For Leak 2 add a never-rebooked share and use per-visit value for clinics, not plan-of-care value.", "why": "A worksheet that cannot be filled in from its own table, or that overstates by design, gets thrown back by the portco CFO and takes the deck's credibility with it."},
+  {"rank": 5, "where": "The three composite-quote slides and the FTC Cooling-Off note", "fix": "Cut all three invented-quote slides and replace them with one: 'Pull your own 1- and 2-star reviews for the last 12 months and tag each by leak.' Fold the Cooling-Off Rule into one line on the Leak 3 steps slide and leave the detail in the playbook.", "why": "Invented quotes are filler to me even when labeled, and a compliance footnote slide in a 10-minute deck is padding. Tagging my own reviews turns the hook into a data exercise I can run."}
+ ],
+ "best_part": "The 90-day plan: baseline per location starting with acquired ones, four named owners, a pilot at the worst locations against similar ones that wait, and the go/no-go number set before the pilot starts. Keep 'Automation multiplies a process that exists in 40 versions' with it.",
+ "cut": "The three composite-quote slides.",
+ "stopped_reading_at": "Skimmed from the Leak 2 composite quotes through Leak 4 (the section / quote / steps rhythm repeats); re-engaged at the scorecard and finished."
+}

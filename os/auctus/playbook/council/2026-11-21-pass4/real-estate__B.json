@@ -1,0 +1,37 @@
+{
+ "slug": "real-estate",
+ "seat": "B",
+ "persona": "Director of operations at a 160-agent, 5-office NJ brokerage; runs the CRM, lead routing and the transaction coordinators.",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 6, "clarity": 6, "length": 7, "design_structure": 7, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've seen that knows attorney review, the CIS, the RTF and CO inspections, and claim timers in Follow Up Boss and BoldTrail. It's also honest that the $98k brokerage is invented, even though it's my exact size. I'd bring the three numbers, not a lead export, and I'm only a maybe because nothing shows you've done this for a brokerage before or what I'd walk away holding.",
+ "what_would_make_it_yes": "Show me one real readout from a brokerage you've already run this for, with names masked: median first response by office and source, the untouched-lead count and the dollar line. Then I know the 20 minutes give me something my own FUB speed-to-lead report doesn't.",
+ "wrong_for_my_industry": [
+  "'Fill in your numbers... the others are counts x J' -> the Numbers leak is Q x D, not x J. The title contradicts its own table.",
+  "Precall line and worksheet: 'first-contact time' -> a standard FUB, BoldTrail or Lofty people export doesn't carry a first-contact timestamp per lead. It comes from the speed-to-lead report or the API, so the ask is heavier than it reads.",
+  "'Listings a month that left with no seller update (X) | CRM, listing log' -> no system records why a listing expired or walked. That cause is a guess, and it's the biggest line in the example ($42,000 of $98,000).",
+  "'Files a year lost where the complaint was no updates (F) | Transaction system' -> SkySlope and dotloop don't log a cancellation reason as a complaint. That lives in the coordinator's head or the manager's notes.",
+  "'Over $1M, the seller pays a 1% to 3.5% fee on contracts since July 10, 2025' -> the graduated fee is keyed to transfers on or after that date, with a carve-out for contracts signed earlier. Calling it 'contracts since' is loose, though in practice it's moot now.",
+  "'Ask your attorneys which lines they see change most' -> fine for North Jersey. My South Jersey office closes through title with no seller attorney, so that step has no owner there."
+ ],
+ "missing": [
+  "Any proof this has been done at a brokerage: one before and after, an unnamed client or a reference.",
+  "A sample of the readout I'd get from the masked export.",
+  "A price range or the shape of the engagement. 'Quoted on the call' means I can't pre-clear it with my CEO.",
+  "What actually gets built and how it connects: does it sit on top of FUB or BoldTrail through the API, does it replace anything, and who maintains it.",
+  "Team-level routing: big teams inside the brokerage run their own CRM accounts, and their late leads never show up in the brokerage view.",
+  "Agent adoption with independent contractors: how to roll out the weekly per-agent line without team leaders pushing back.",
+  "Coordinator capacity: files per coordinator, and in-house versus outsourced coordinators."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Who is behind this, and what the 20 minutes are", "fix": "Add one real proof point: a brokerage where you ran this, even unnamed, with the before and after median first response. If there isn't one yet, say so plainly and make that the reason the call is free.", "why": "Credibility is the only thing between me and the booking link. Every proptech vendor tells me they 'build follow-up systems'."},
+  {"rank": 2, "where": "Closing slide / precall", "fix": "Show one slide with a sample of the readout from a masked export: median first response by office and source, untouched leads by office, and the dollar line.", "why": "It proves the 20 minutes produce something I can't already pull from FUB's speed-to-lead report myself."},
+  {"rank": 3, "where": "Precall line", "fix": "Name the exact report that gives first-contact time in FUB, BoldTrail and Lofty, or say you'll take the speed-to-lead report as it comes out.", "why": "First-contact time per lead isn't a column in a standard export, and I won't build an API pull for a free call."},
+  {"rank": 4, "where": "Leaks 2 to 4, same invented brokerage", "fix": "Replace X and F with things I can count: expired or withdrawn listings that relisted with another brokerage within 90 days (MLS), and cancelled files by stage. Or label them as the soft lines.", "why": "$53,000 of the $98,000 rests on a cause nobody records, and my CEO will poke there first."},
+  {"rank": 5, "where": "Fill in your numbers / The invented example", "fix": "Write the title in words, not 'M x (C minus Cl) x J'. Fix the 'counts x J' versus Q x D mismatch, rewrite 'my threshold: 5 minutes in hours, next morning after', and merge the three money tables into two.", "why": "This is where I stopped reading. Three formula tables in a row read like homework."}
+ ],
+ "best_part": "The 30-day plan: measure in week 1 and change nothing, fix the worst two or three offices, and leave two similar offices alone as a control. Add the seven-day no-message dashboards and 're-route company leads only, in your agent policy'. That's how I'd actually run it.",
+ "cut": "The composite quotes slide. Invented reviews labeled as invented add nothing and spend credibility the regulatory citations earned.",
+ "stopped_reading_at": "Fill in your numbers. Leak 1 is M x (C minus Cl) x J. Attention dropped through the three math tables and came back at the $98,000 statement and the 30-day plan."
+}
