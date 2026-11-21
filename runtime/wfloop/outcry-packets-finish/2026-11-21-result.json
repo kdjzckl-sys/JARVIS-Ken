@@ -1,0 +1,6 @@
+{
+  "run_id": "",
+  "status": "refused",
+  "error": "Pre-launch handoff pulse reported 1111 MB free (floor 1500), commit 94% — thread at risk of being killed. System instruction: 'no subagents, workflows or renders until it clears.' Refused to call Workflow to avoid crashing mid-run before a result could be captured. Not retried per instructions.",
+  "summary": ""
+}

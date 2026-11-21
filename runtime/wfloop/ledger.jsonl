@@ -1,1 +1,5 @@
 {"ts": "2026-11-21T13:44:56", "id": "wfloop-model-bakeoff", "event": "wait", "reason": "ram", "free_mb": 1353, "commit": 97.6}
+{"ts": "2026-11-21T14:35:42", "id": "prism-funding-apply", "event": "start", "resume": false, "max_parallel": 1, "free_mb": 1855}
+{"ts": "2026-11-21T14:36:06", "id": "torque-funding-apply", "event": "start", "resume": false, "max_parallel": 2, "free_mb": 3072}
+{"ts": "2026-11-21T14:40:11", "id": "outcry-packets-finish", "event": "start", "resume": false, "max_parallel": 1, "free_mb": 2366}
+{"ts": "2026-11-21T14:41:18", "id": "outcry-packets-finish", "event": "end", "ok": false, "cls": "refused", "detail": "Pre-launch handoff pulse reported 1111 MB free (floor 1500), commit 94% \u2014 thread at risk of being killed. System instruction: 'no subagents, workflows or renders until it clears.' Refused to call Workflow to avoid crashing mid-run before a result could be captured. Not retried per instructions.", "cost_usd": 0.2505072, "session_id": "d712b2a9-cb1e-4750-a27b-81e24c436885", "timed_out": false, "subtype": "success"}
