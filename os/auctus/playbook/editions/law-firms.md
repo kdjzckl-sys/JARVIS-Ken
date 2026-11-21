@@ -60,14 +60,14 @@ At a firm of 20 to 200 lawyers the chain is usually:
 4. The engagement letter.
 5. The matter opening, which gives the number that time can be billed to.
 
-Larger firms run steps 2 and 3 on Intapp Intake and Intapp Conflicts or on a billing system's intake module, with documents in iManage or NetDocuments. Intapp describes its products as firm-configured questionnaires, risk scoring, approval routing and engagement letter collection. That is the vendor's description, not a measured result. Smaller firms often run intake in Clio or PracticePanther. Whichever you have, the gaps are the same.
+Larger firms run steps 2 and 3 on Intapp Intake and Conflicts or a billing system's intake module, with documents in iManage or NetDocuments. Intapp describes its products as questionnaires, risk scoring, approval routing and engagement letter collection. That is the vendor's description, not a measured result. Smaller firms often use Clio or PracticePanther.
 
 - **The form is incomplete.** A search cannot run until the form names the adverse parties, related entities and the corporate family. The form goes back and forth.
 - **The hit is not cleared.** A search returns hits. A responsible partner has to review each one, and a waiver or consent may be needed. That partner is in court or travelling.
-- **The letter is late.** In New York, 22 NYCRR 1215.1 requires a written letter of engagement before the representation begins, or within a reasonable time after. It must explain the scope of services, the fees, expenses and billing practices, and, where applicable, the client's right to fee arbitration under Part 137. Part 1215.2 lists exceptions, including fees expected to be under $3,000 and services of the same general kind the client already paid for. The letter is not the problem. Waiting for it is.
+- **The letter is late.** In New York, 22 NYCRR 1215.1 requires a written letter of engagement before the representation begins, or within a reasonable time after. It must explain the scope, the fees, expenses and billing practices and, where applicable, the right to fee arbitration under Part 137. Section 1215.2 exempts fees expected under $3,000 and services of the same general kind the client already paid for.
 - **The work starts anyway.** An associate begins on the email from the general counsel. The time is entered somewhere, then moved, then written off.
 
-A prospective client is covered by Rule 1.18. New York's text: a person who consults a lawyer "about the possibility of forming a client-lawyer relationship with respect to a matter is a prospective client." Even when no relationship follows, the lawyer "shall not use or reveal" what was learned. Rule 1.18(d)(2) also asks the lawyer to take "reasonable measures to avoid exposure to more disqualifying information than was reasonably necessary to determine whether to represent the prospective client." In plain terms: do not invite confidential documents before the preliminary search clears.
+A prospective client is covered by Rule 1.18. New York's text: a person who consults a lawyer "about the possibility of forming a client-lawyer relationship with respect to a matter is a prospective client," and the lawyer "shall not use or reveal" what was learned. Rule 1.18(d)(2) asks for "reasonable measures to avoid exposure to more disqualifying information than was reasonably necessary." In plain terms: do not invite confidential documents before the preliminary search clears.
 
 > **The number to pull.** Matter-opening cycle time: days from the first request to the matter number, split into four segments (request to complete form, form to cleared search, cleared search to signed letter, signed letter to number). Where it lives: the intake system's timestamps, or the matter-open date against the first email. A target I suggest, not an industry fact: a matter number inside a set number of business days that you write down, with the slowest 10 percent reviewed by name. Pull the median and the tail. Then pull hours entered to the matter, or to a pre-opening code, before the open date.
 
@@ -104,13 +104,13 @@ Composites, not real quotes.
 
 ### Where it hides in your workflow
 
-A firm of this size usually has a rules-based docketing system run by a docketing department. CompuLaw and CourtAlert are two names. Many firms also keep a second set of dates in the practice system and in partners' calendars. The gap is not a private spreadsheet. It is three things.
+A firm of this size usually has a rules-based docketing system run by a docketing department. CompuLaw and CourtAlert are two names. Dates also live in the practice system and in partners' calendars. The gap is three handoffs.
 
-- **Docketing to the attorney.** A date is entered, but nobody confirms the responsible attorney has seen it, or that the date was recomputed after an order changed it.
-- **The attorney to the client.** When a date is adjourned, the client hears when the attorney next has a minute.
-- **The client's own dates.** Transactional work has deadlines the client controls: a signature, a document, a payment. They sit in an email thread.
+- **Docketing to the attorney.** Nobody confirms the responsible attorney saw the entry, or that the date was recomputed after an order.
+- **The attorney to the client.** An adjourned date reaches the client when the attorney next has a minute.
+- **The client's own dates.** A signature, a document or a payment the client controls sits in an email thread.
 
-If your carrier or general counsel asks for a second check on court dates, you already know the stakes. A missed deadline is a different event from an adjourned one. It goes to your general counsel and your carrier, and it does not go out as a templated client notice.
+A missed deadline is a different event from an adjourned one. It goes to your general counsel and your carrier, not into a templated client notice.
 
 > **The number to pull.** Dates adjourned or moved per 100 matters, and for each one, the hours between the change and the client being told, in writing. Where it lives: the docketing system's change log against the sent mail. Also pull the exceptions: dates where the responsible attorney never acknowledged the entry. A target I suggest, not an industry fact: the client hears about a moved date from the responsible attorney the same business day, with the new date and the reason.
 
@@ -150,7 +150,7 @@ Time is supposed to be entered daily. In practice it often is not, and entries m
 
 A partner agrees to extra work on a call. The engagement letter still describes the old scope. In New York, 22 NYCRR 1215.1(a) says that where there is "a significant change in the scope of services or the fee to be charged, an updated letter of engagement shall be provided to the client." Rule 1.5(b) says changes "shall also be communicated to the client." Then the WIP report shows the overrun a month later.
 
-Generative AI adds a billing question. ABA Formal Opinion 512 (July 29, 2024) says a lawyer billing hourly "must bill for their actual time." It adds that if a tool lets a lawyer finish much faster, "it may be unreasonable under Rule 1.5 for the lawyer to charge the same flat fee." If you automate work, expect the pricing conversation to change, and expect clients with guidelines to ask about it.
+Generative AI adds a billing question. ABA Formal Opinion 512 (July 29, 2024) says a lawyer billing hourly "must bill for their actual time," and that where a tool makes the work much faster, "it may be unreasonable under Rule 1.5 for the lawyer to charge the same flat fee."
 
 > **The number to pull.** Realization, by billing partner and by client: billed over standard, then collected over billed. Beside it: the share of invoices rejected or reduced by an e-billing platform last quarter and the reason codes, time entered more than a set number of days late, and the date a client was told about an overrun. A target I suggest, not an industry fact: no client sees a bill more than 10 percent over budget without written approval before the extra work. I found no published figure for how often law firm bills exceed budgets, so this chapter runs on your records.
 
@@ -170,7 +170,7 @@ Elite 3E, Aderant and Clio can warn on a budget and hold a bill. They stop at th
 
 > **Quick win this week.** Run your WIP report. Sort by overrun against budget. Take the top five and ask of each: was the client told in writing before it happened? The count of "no" is your number.
 
-> **Watch out.** Rule 1.5(a) bars an excessive fee. Rule 1.5(b) requires you to communicate the scope and the basis or rate of the fee. New York's text is on the NYSBA copy cited below. I could not read the ABA Model Rule text at americanbar.org, which returned a block, so the ABA citations here are to Formal Opinion 512, read in a copy hosted by LawNext, and to the New York rules.
+> **Watch out.** Rule 1.5(a) bars an excessive fee and Rule 1.5(b) requires you to communicate the scope and the basis or rate of the fee. The ABA's own site returned a block, so I did not read the ABA Model Rules there. The ABA citations here are to Formal Opinion 512, read in a LawNext-hosted copy, and the New York rules are read in the NYSBA copy.
 
 <!-- pagebreak -->
 
@@ -189,9 +189,9 @@ Composites, not real quotes.
 
 The status lives in an associate's head and in the document system, and reaches the client when something big happens. Rule 1.4(a)(3) in New York says a lawyer shall "keep the client reasonably informed about the status of the matter." Rule 1.4(a)(4) says "promptly comply with a client's reasonable requests for information."
 
-Status goes by email from the responsible attorney, or through a client portal if the client asked for one. Do not text matter status. Confidentiality, retention and client guidelines all cut against it.
+Status goes by email from the responsible attorney, or a portal if the client asked for one. Do not text matter status.
 
-AI changes this chapter more than the others. ABA Formal Opinion 512 says a lawyer must consider Rule 1.6 before inputting client information into a tool, and that "informed consent is required prior to inputting information relating to the representation" into a self-learning tool. It says that to get informed consent, "merely adding general, boiler-plate provisions to engagement letters purporting to authorize the lawyer to use GAI is not sufficient." On communication, it says a client may require disclosure "under the terms of the engagement agreement or the client's outside counsel guidelines," and that the lawyer must consult clients when AI use "is relevant to the basis or reasonableness of a lawyer's fee." NYC Bar Formal Opinion 2024-5 says lawyers "may wish to obtain advance client consent to use Generative AI that will involve sharing of client information," and that the consent must be knowing. New York Rule 1.6(c) says a lawyer "shall make reasonable efforts to prevent the inadvertent or unauthorized disclosure or use of, or unauthorized access to" protected information.
+AI changes this chapter most. ABA Formal Opinion 512 says "informed consent is required prior to inputting information relating to the representation" into a self-learning tool, and that "merely adding general, boiler-plate provisions to engagement letters" is not enough. It says a client may require disclosure under "the client's outside counsel guidelines." NYC Bar Formal Opinion 2024-5 says lawyers "may wish to obtain advance client consent," and that it must be knowing. New York Rule 1.6(c) requires "reasonable efforts to prevent the inadvertent or unauthorized disclosure."
 
 > **The number to pull.** Status contacts per 100 matters: calls and emails from a client asking where things stand, from the phone log and inbox. Then the age of the last substantive update on each of your active matters over a set size. A target I suggest, not an industry fact: every matter over a size you choose has a written update at a rhythm the client agreed to, so they never have to ask.
 
@@ -281,7 +281,7 @@ I will not hand you an industry average. I found no verified published figure fo
 
 Leak 2 is a count first: dates moved or missed per month, and which clients they touched. Put dollars on it only for clients you lost or discounted after a miss.
 
-**From fees to profit.** Recovered fees are not the same as recovered profit. Take what you could recover, multiply by the share that reaches profit (J), then divide by your equity partners (K). In a law firm, lawyer pay is mostly fixed in the short run, so J can be high where lawyers have capacity, and low where they are already full. Pick J honestly. Do not use the revenue figure in your partner meeting.
+**From fees to profit.** Recovered fees are not recovered profit. Take what you could recover (L), multiply by the share that reaches profit (J), and divide by your equity partners (K). Lawyer pay is mostly fixed in the short run, so J is high where lawyers have capacity and low where they are full. Pick J honestly, and never take the revenue figure to your partner meeting.
 
 | Input | Your number |
 |---|---|
@@ -290,7 +290,7 @@ Leak 2 is a count first: dates moved or missed per month, and which clients they
 | Profit per month: L x J | ____ |
 | Per equity partner per year: L x J x 12 / K | ____ |
 
-> **Invented example.** Not a client, an average or a benchmark. A firm opens 30 matters a month. 40 percent have time worked before the open, averaging 6 hours, at a $450 realized rate. Fees at risk: 30 x 0.40 x 6 x $450 = $32,400 a month, or $388,800 a year. Suppose it fixes half: $16,200 a month. Assume 90 percent reaches profit, an invented assumption. That is $14,580 a month, or $174,960 a year. With 20 equity partners, $8,748 a partner a year. Your records give the real inputs, and some pre-open time may not be billable at all.
+> **Invented example.** Not a client, an average or a benchmark. A firm opens 30 matters a month. 40 percent have time worked before the open, averaging 6 hours, at a $450 realized rate. Fees at risk: 30 x 0.40 x 6 x $450 = $32,400 a month. Suppose it fixes half: $16,200. Assume 90 percent reaches profit, also invented: $14,580 a month, $174,960 a year. With 20 equity partners, $8,748 each a year. Some pre-open time may not be billable at all, so your records give the real inputs.
 
 <!-- pagebreak -->
 
@@ -311,9 +311,7 @@ Leak 2 is a count first: dates moved or missed per month, and which clients they
 3. **Your clients' guidelines are read.** You know which ones restrict AI use, require consent or limit what you may send to a vendor.
 4. **Confidentiality is reviewed.** Your general counsel has seen what client data an outside tool would receive, where it sits and who can see it.
 5. **Consent is settled.** Where client information enters a tool, consent is informed and specific, not a clause in the letter.
-6. **Every message has an owner.** A named person for each type: holding note, adjournment, approval, status.
-7. **A person reads anything that interprets.** A legal position, a deadline and a fee change never go out unread.
-8. **You know today's number.** The week 1 baseline tells you whether the change worked.
+6. **Every message has an owner, and a person reads anything that interprets.** A legal position, a deadline or a fee change never goes out unread.
 
 > **Rule of thumb.** How we handle your data. We sign an NDA before any access. We use read-only exports, never logins we keep. Client data is processed only with Anthropic's Claude under its commercial terms. Anthropic's privacy center says it does not use inputs or outputs from its commercial products to train models by default. Verify that wording at anthropic.com before you rely on it. We delete everything at the end of the engagement on request. For law firms, client confidentiality comes first: we start with your own intake and billing timestamps, not matter content, and we work inside your clients' guidelines.
 
