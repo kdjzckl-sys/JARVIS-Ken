@@ -369,4 +369,4 @@ I did not verify how Prophet 21, Eclipse, Infor, NetSuite or Sage configure quot
 
 ---
 
-**Disclaimer.** This playbook is general information for distributors anywhere in the United States. It is not legal advice. Rules on quo
+**Disclaimer.** This playbook is general information for distributors anywhere in the United States. It is not legal advice. Rules on quotes, contract formation, texting and customer data differ by state. Talk to your counsel before you change quote terms, pricing practices or customer messaging. Every customer line here is a composite written to show a pattern, not a quote from a real person.

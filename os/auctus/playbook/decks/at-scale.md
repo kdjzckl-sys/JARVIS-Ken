@@ -131,7 +131,7 @@ Composites written to show the pattern, not real reviews.
 | Do you know how many calls each location missed last month? | 1 | |
 | If a visit will slip, is the customer told before it does? | 2 | |
 | Is a cancelled slot offered to someone else the same day? | 2 | |
-| Is every quote approved in writing before the work starts? | 3 | |
+| Is every quote, or patient share, approved before the work starts? | 3 | |
 | Do you report jobs where the invoice beats the approved quote? | 3 | |
 | Does every customer get a plain-language summary after the visit? | 4 | |
 | Is there one named owner for each of the four leaks? | All | |
@@ -142,30 +142,30 @@ Composites written to show the pattern, not real reviews.
 # Fill this in once per location, then add it up
 | Input | Where it lives | Your number |
 |---|---|---|
-| Average revenue per job, or per new-patient plan of care (J) | Billing system | $ ____ |
+| Average revenue per job, or per visit in a clinic (J), by call type | Billing system | $ ____ |
 | Missed leads a month (M), net of repeat callers and spam | Phone system, CRM | ____ |
-| Share of answered leads that book (C) | CRM | ____ % |
-| Appointments a month (N), share that no-show or cancel late (S) | Schedule | ____ , ____ % |
-| Jobs a month where the price moved with no written approval (Q) | Quote and invoice | ____ |
-| Average dollars written off on those (D) | Billing | $ ____ |
+| Share of answered leads that book (C), of missed ones you could win back (R) | CRM | ____ %, ____ % |
+| Appointments a month (N), share that no-show or cancel late and never rebook (S) | Schedule | ____ , ____ % |
+| Jobs a month where price moved unapproved (Q), average write-off (D) | Quote and invoice | ____ , $ ____ |
+| Renewals or plan dropouts a month with no follow-up (L) | Membership list | ____ |
 | Contribution margin on recovered revenue (K) | Finance | ____ % |
 | Your sponsor's multiple (X), if you use one | Finance | ____ x |
-Leak 1 costs M x C x J a month per location. Leak 2 is N x S x J. Where your own crews run late, count the cancels and refunds it causes. Leak 3 is Q x D. Leak 4 is renewals lost with no follow-up, times J.
+Leak 1 costs M x R x C x J a month per location. Leak 2 is N x S x J. Where your crews run late, count the cancels and refunds. Leak 3 is Q x D. Leak 4 is L x J. Run J by call type: a replacement quote is not a tune-up.
 
 ---
 @table
 # Invented example, not a client: the worksheet's letters across 40 locations
 | Line | Worse location | Better location |
 |---|---|---|
+| Inbound leads a month | 200 | 200 |
+| Missed-call rate | 30% | 10% |
 | Missed leads a month (M) | 60 | 20 |
-| Share that book (C) | 50% | 50% |
-| Average job (J) | $850 | $850 |
-| M x C x J, a month | $25,500 | $8,500 |
+| Booking rate (C), average job (J) | 50%, $850 | 50%, $850 |
+| M x C x J a month, R at 100% | $25,500 | $8,500 |
 | Gap per worse location, a month | $17,000 | |
 | Ten worse locations, 12 months | $2,040,000 revenue | |
-| At 35% margin (K) | $714,000 profit | |
-| At 8x (X) | $5,712,000 value | |
-All inputs invented. An upper bound on one leak, since not every missed lead would have hired you. Apply a multiple only after a pilot proves the lift.
+| At 35% margin (K), then 8x (X) | $714,000 profit | $5,712,000 value |
+All inputs invented, one blended job value. An upper bound on one leak, since R is 100% here. Run it by call type. Apply a multiple only after a pilot proves the lift.
 
 ---
 @steps
@@ -189,5 +189,5 @@ All inputs invented. An upper bound on one leak, since not every missed lead wou
 # Kenneth Lionel runs the call, and will say if you do not need us
 - Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ.
 - We build the follow-up and status systems in this deck.
-- We have no case studies to show you, and we promise no result.
-- The twenty minutes is your top leak, worke
+- No case studies, no promised result. The call is the diagnostic.
+- Before it, we rank your locations by missed-call rate, not raw counts.
