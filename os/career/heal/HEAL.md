@@ -1,6 +1,6 @@
 # Career self-healing board (OUTCRY)
 
-Written by `os/career/heal/heal.py` on every scan; don't hand-edit it. Last scan: **2026-11-21 13:13**.
+Written by `os/career/heal/heal.py` on every scan; don't hand-edit it. Last scan: **2026-11-21 15:13**.
 
 Policy: **ratified** (2026-11-21 12:23, recommended: Kenneth 2026-11-21: 'the approves you do the install, they are fine'). Healers set to auto fix their own tickets.
 
@@ -31,6 +31,7 @@ Nothing.
 
 ## Healed recently
 
+- 2026-11-21 15:14 `ml-3f0e4f` memory-lf: resolved. os/career/agents/hunter/MEMORY.md has mixed line endings
 - 2026-11-21 13:13 `ms-fff603` memory-size: resolved. os/career/MEMORY.md is 208 lines (cap ~150): archive pass due
 - 2026-11-21 13:05 `rd-dcd358` resume-drift: resolved. standing resume 'IB (Scotiabank)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\s*(?:3\.7|3\.8)(?!\d)/
 - 2026-11-21 13:04 `rd-a23862` resume-drift: resolved. standing resume 'S&T (Evercore ISI)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\s*(?:3\.7|3\.8)(?!\d)/
@@ -42,4 +43,3 @@ Nothing.
 - 2026-11-21 12:47 `rd-fa9239` resume-drift: resolved. standing resume 'BUYSIDE-SELLSIDE (PE)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\s*(?:3\.7|3\.8)(?!\d)/
 - 2026-11-21 12:24 `st-b357a8` stale-temp: resolved. stale Word temp file Resumes - ATS 11-11\_fit-e60baa960646.docx (221 h old)
 - 2026-11-21 12:24 `st-fcc84c` stale-temp: resolved. stale Word temp file resume-2026-08\_fit-2c78bf6879d1.docx (231 h old)
-- 2026-11-21 12:23 `ml-386762` memory-lf: resolved. os/career/agents/dean/MEMORY.md has CRLF (it was committed LF) line endings

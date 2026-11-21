@@ -1,6 +1,8 @@
 {
   "held": false,
-  "fail_days": [],
+  "fail_days": [
+    "2026-11-21"
+  ],
   "attempts": {
     "2026-11-21": 2
   },

@@ -18,6 +18,25 @@
   "title": "os/career/agents/dean/MEMORY.md has CRLF (it was committed LF) line endings",
   "updated": "2026-11-21 12:23"
  },
+ "ml-3f0e4f": {
+  "auto_ok": true,
+  "detail": "",
+  "fix": {
+   "path": "os/career/agents/hunter/MEMORY.md"
+  },
+  "healer": "memory-lf",
+  "id": "ml-3f0e4f",
+  "key": "os/career/agents/hunter/MEMORY.md",
+  "kind": "lf",
+  "llm_ok": false,
+  "note": "applied by auto: CRLF -> LF",
+  "opened": "2026-11-21 15:13",
+  "owner": "",
+  "seen": "2026-11-21 15:13",
+  "status": "resolved",
+  "title": "os/career/agents/hunter/MEMORY.md has mixed line endings",
+  "updated": "2026-11-21 15:14"
+ },
  "ml-64c43d": {
   "auto_ok": true,
   "detail": "",
@@ -466,7 +485,7 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "ANVIL / Kenneth",
-  "seen": "2026-11-21 13:13",
+  "seen": "2026-11-21 15:13",
   "status": "open",
   "title": "sender pin moved: 6 forge file(s) differ from MANIFEST.json",
   "updated": "2026-11-21 01:35"

@@ -324,6 +324,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - **[P1] auto-commit blocked: `areas/career/drafts/bridgewater-investment-associate-intern-2028.md` (2026-11-20)** — git cannot index this file (reserved Windows name). Rename or delete it. Details: `runtime/auto-commit.log`. (memory `project_autocommit_stop_hook`)
 - **[P1] auto-commit blocked: `os/auctus/playbook/editions/accounting-firms.md` (2026-11-21)** — git cannot index this file (reserved Windows name). Rename or delete it. Details: `runtime/auto-commit.log`. (memory `project_autocommit_stop_hook`)
 - **Auctus call-prep: 8 callbacks due, 1 Lost lead at revisit date (2026-11-21)** — DM-first sheet at `os/auctus/dial/sheets/2026-11-21.md`. Run `/dial` → DM-first.
+- [P1] **auto-commit blocked: `os/auctus/playbook/editions/title-escrow.md` (2026-11-21)** — git cannot index this file (reserved Windows name). Rename or delete it. Details: `runtime/auto-commit.log`. (memory `project_autocommit_stop_hook`)
+- [P1] **Self: Gym 28d+ unconfirmed — train today (optional pump + live 5v5 on the note)** — (Chairman 2026-11-21) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md`
+- [P1] **Auctus: Conroy 3d past kill check (2026-11-17) — name + spec + deposit or close-lost today** — (Chairman 2026-11-21) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md`
+- [P1] **Career: Bessemer SA 2028 (fit 86) closes 11-30 — 9 days, no packet (hunter dispatched)** — (Chairman 2026-11-21) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md`
+- [P1] **JARVIS fleet: 76% failure rate — disk-full root cause needs actual disk reclaim (not another escalation)** — (Chairman 2026-11-21) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md`
+- [P1] **Career: Extro Rizzo + España drafts ready — first-ever network sends, go Mon 11-23** — (Chairman 2026-11-21) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md`
 
 ---
 
@@ -441,23 +447,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
 [?] [2026-11-12 15:47] — "I have a real word for it. No? And it's a... No? It's a... No. No. No. No." (garbled voice; no context)
 [?] [2026-11-16 16:22] — "is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story." (ambient voice fragment; no work context)
-[2026-11-21 12:24] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-21-ies-prints-clean-into-the-liquidation-and-a-us-business-listed-in-london.md (turns=30, cost=$3.7303)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-21): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-21 12:59] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-21T12-09-36.log) (turns=7, cost=$1.0469)
-[2026-11-21 13:02] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.77)
-- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-21): git cannot index `os/auctus/playbook/editions/title-escrow.md` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-21 13:52] bmw FAILED — API max_turns: max_turns
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-21)
-[2026-11-21T14:46:52] [P1] chairman escalation — self: Gym 28d+ unconfirmed — train today (optional pump + live 5v5 is on the note)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
-[2026-11-21T14:46:53] [P1] chairman escalation — auctus: 185 emails unblocked since Oct 19 — fire the batch transport today  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
-[2026-11-21T14:46:53] [P1] chairman escalation — auctus: Conroy: 3d past kill check — name + spec + deposit or close-lost today  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
-[2026-11-21T14:46:53] [P1] chairman escalation — career: Bessemer SA 2028 (fit 86) closes 11-30 — 9 days, no packet (hunter dispatched)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
-[2026-11-21T14:46:53] [P1] chairman escalation — alt-ego: Option A kill check fired 11-15 (0 posts, 0 starts) — restart manually or formally park  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
-[2026-11-21T14:46:53] [P1] chairman escalation — jarvis: Fleet 76% failure rate — disk-full root cause same since October, needs actual disk reclaim not another escalation  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
-[2026-11-21T14:46:53] [P1] chairman escalation — career: Extro Rizzo + España drafts ready — first-ever network sends, go Mon 11-23  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
-[2026-11-21T14:46:53] [P1] chairman escalation — auctus: BMW kill check tripped (5 api_max_turns since 10-28) — confirm reset or retire the lane  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
-[2026-11-21 14:47] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md (turns=32, cost=$1.5703)
-[2026-11-21 20:01] vision: the 11-20 run saved its brief (2026-11-20-guardrail-enforcement-layer-shared-chokepoint.md) but left the queue line uncommented and skipped state.md + Wire 2 — backfilled state, commented the line; today's Wire 2 dispatch covers the same surface. Queue now 0 active, lifetime cap 50/50 — add topics manually or raise the cap in vision-daily.md.
-[2026-11-21 20:01] Vision→Ultron (Wire 2): command-text-denylists-vs-capability-boundary applies to jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-21-command-text-denylists-vs-capability-boundary.md
-[2026-11-21 15:02] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-21-command-text-denylists-vs-capability-boundary.md (turns=35, cost=$2.663)
+[2026-11-21 15:19] wfloop torque-funding-apply: per-run cap $4 hit at $8.48 (run stopped mid-way). Raise max_budget_usd in os\auctus\loops\funding.wfloop.json; finished agents resume from cache the same day.
+[2026-11-21 15:20] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-21T15-15-36.log) (turns=8, cost=$1.0678)
