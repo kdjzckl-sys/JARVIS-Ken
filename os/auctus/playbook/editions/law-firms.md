@@ -22,20 +22,20 @@ Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctu
 
 Clients rarely leave a law firm over the law. They leave over a request that sat for a week, a date nobody explained, a bill that did not match the budget, or a matter they could not see into. Most of that is information that did not move between people.
 
-At 20 to 200 lawyers, the same four leaks show up in the same places. Here they are in a law firm's words.
+At 20 to 200 lawyers the same four leaks show up in the same places, here in a law firm's words.
 
 - **The matter that takes too long to open.** It hides between the client's first request, the intake form, the conflicts search, the engagement letter and the matter number. Associates often start work before the number exists.
 - **The date nobody explained.** It hides between the docketing system and the responsible attorney, and in the client who learns a date moved from the other side.
 - **The bill that did not match the budget.** It hides in time entered late, scope that grew on a call, and invoices an outside counsel guideline rejects.
 - **The matter the client cannot see into.** It hides in the weeks between big events, when the only update is the one the client has to ask for.
 
-The rules matter here more than in most industries, so this playbook reads them where they are published and says plainly what I could not read. After 90 minutes you will have scored your firm, pulled one number per leak from your own systems, and priced the worst leak in fees and in profit. If you want a second pair of eyes, the free 20-minute call is at the end.
+The rules matter more here than in most industries, so I read them where they are published and say plainly what I could not read. After 90 minutes you will have scored your firm, pulled one number per leak and priced the worst one in fees and in profit. The free 20-minute call is at the end.
 
 ## How to use this
 
 Read it yourself. Then give the scorecard to the heads of new business intake, docketing and billing, and the worksheet to whoever runs firm finance.
 
-Plan 90 minutes. Pull your last 40 opened matters with the request date and the matter-open date, your docketing exceptions for 60 days, and your last quarter of WIP, write-offs and rejected e-bills. Status calls are a hash-mark count by the phone for ten business days.
+Plan 90 minutes. Pull your last 40 opened matters with request and open dates, 60 days of docket changes, and a quarter of WIP, write-offs and rejected e-bills. Count status calls by hash mark for ten business days.
 
 <!-- pagebreak -->
 
@@ -65,7 +65,7 @@ Larger firms run steps 2 and 3 on Intapp Intake and Conflicts or a billing syste
 - **The form is incomplete.** A search cannot run until the form names the adverse parties, related entities and the corporate family. The form goes back and forth.
 - **The hit is not cleared.** A search returns hits. A responsible partner has to review each one, and a waiver or consent may be needed. That partner is in court or travelling.
 - **The letter is late.** In New York, 22 NYCRR 1215.1 requires a written letter of engagement before the representation begins, or within a reasonable time after. It must explain the scope, the fees, expenses and billing practices and, where applicable, the right to fee arbitration under Part 137. Section 1215.2 exempts fees expected under $3,000 and services of the same general kind the client already paid for.
-- **The work starts anyway.** An associate begins on the email from the general counsel. The time is entered somewhere, then moved, then written off.
+- **The work starts anyway.** An associate begins on the general counsel's email. The time is entered, moved, then written off.
 
 A prospective client is covered by Rule 1.18. New York's text: a person who consults a lawyer "about the possibility of forming a client-lawyer relationship with respect to a matter is a prospective client," and the lawyer "shall not use or reveal" what was learned. Rule 1.18(d)(2) asks for "reasonable measures to avoid exposure to more disqualifying information than was reasonably necessary." In plain terms: do not invite confidential documents before the preliminary search clears.
 
@@ -81,9 +81,9 @@ A prospective client is covered by Rule 1.18. New York's text: a person who cons
 
 ### What your system already does, and where it stops
 
-Intapp, Elite, Aderant and Clio can route an intake form for approval and flag a hit. They stop at the human steps. They do not tell you the form is stuck with a lateral's former client, or that a partner has had a hit for four days. The fix is to audit what is configured and who acts on each alert, not to buy a new alert.
+Intapp, Elite, Aderant and Clio can route an intake form and flag a hit. They stop at the human steps: a partner sitting on a hit for four days, or a form stuck with a lateral's former client. Audit what is configured and who acts on each alert. Do not buy a new alert.
 
-> **Where AI helps, where a person decides.** Software can send the holding message, check the form for missing fields, draft the engagement letter from the form and flag a request older than your limit. A person decides whether you take the matter, whether a hit clears, whether a waiver is asked for and what the letter says.
+> **Where AI helps, where a person decides.** Software can send the holding note, check the form for missing fields and draft the letter from the form. A person decides whether you take the matter, whether a hit clears and what the letter says.
 
 > **Quick win this week.** Take the last 20 matters opened. Write the request date and the open date for each. Circle the ones over your limit, then find the segment where each sat. Your chase list and your first leak number are on that sheet.
 
@@ -123,9 +123,9 @@ A missed deadline is a different event from an adjourned one. It goes to your ge
 
 ### What your system already does, and where it stops
 
-Docketing systems compute dates from rules and remind. They stop at the human handoff: whether the attorney read the reminder, and whether the client heard. Audit who sees the alert and who acts, not whether an alert exists.
+Docketing systems compute dates from rules and remind. They stop at the handoff: whether the attorney read it and whether the client heard.
 
-> **Where AI helps, where a person decides.** Software can watch the change log, list unacknowledged entries, draft an adjournment note and remind the owner of a client-controlled date. A person decides the new date, what to tell the client and whether a missed date goes to general counsel. Nothing that touches a court date goes out unread.
+> **Where AI helps, where a person decides.** Software can list unacknowledged entries, draft an adjournment note and remind the owner of a client date. A person decides the new date, what to tell the client and whether a missed date goes to general counsel.
 
 > **Quick win this week.** List every court and transaction date in the next 14 days. For each, name the responsible attorney, the docketing owner and the person who tells the client if it moves. A line with a missing name is where the next surprise comes from.
 
@@ -164,9 +164,9 @@ Generative AI adds a billing question. ABA Formal Opinion 512 (July 29, 2024) sa
 
 ### What your system already does, and where it stops
 
-Elite 3E, Aderant and Clio can warn on a budget and hold a bill. They stop at the guideline: the rules a given client enforces are usually in a PDF, not in the system. Audit which clients' rules are configured as checks and which live in someone's head.
+Elite 3E, Aderant and Clio can warn on a budget and hold a bill. They stop at the guideline, which usually lives in a PDF. Audit which clients' rules are configured as checks and which live in someone's head.
 
-> **Where AI helps, where a person decides.** Software can compare time to budget, list late entries, check a draft invoice against a guideline you give it and draft the approval request. A person decides whether to bill, discount or write off, and signs the approval.
+> **Where AI helps, where a person decides.** Software can compare time to budget, list late entries and check a draft invoice against a guideline you give it. A person decides whether to bill, discount or write off.
 
 > **Quick win this week.** Run your WIP report. Sort by overrun against budget. Take the top five and ask of each: was the client told in writing before it happened? The count of "no" is your number.
 
@@ -204,13 +204,13 @@ AI changes this chapter most. ABA Formal Opinion 512 says "informed consent is r
 
 ### What your system already does, and where it stops
 
-Most practice systems can list the matters with no recent activity. They stop at the update itself. Whether it goes out, in what words, and from whom, is a person's call.
+Most practice systems can list matters with no recent activity. They stop at the update itself: whether it goes out, in what words, from whom.
 
-> **Where AI helps, where a person decides.** Software can find matters with no update in your set number of days, pull the facts for a draft and write the first version for the attorney. A person reads and edits anything that describes a legal position, and decides whether client information may enter a tool at all.
+> **Where AI helps, where a person decides.** Software can find matters with no recent update and write a first draft. A person edits anything that describes a legal position, and decides whether client information may enter a tool at all.
 
 > **Quick win this week.** Send your five largest clients a three-line status, from the responsible attorney, unasked. Count the questions you could have answered earlier.
 
-> **Watch out.** Check your clients' outside counsel guidelines for AI-use clauses before any client data goes into a tool. Some require consent or disclosure. Opinion 512 names this possibility.
+> **Watch out.** Read your clients' outside counsel guidelines for AI-use clauses before any client data enters a tool. Opinion 512 names this.
 
 <!-- pagebreak -->
 
@@ -242,7 +242,7 @@ Score each question 0, 1 or 2. Zero means never, one means sometimes, two means 
 - **0.8 to 1.4:** you have a pattern. Start with the leak that averaged lowest.
 - **Under 0.8:** do not start with all four. Two weeks of baseline first.
 
-If one practice group scores far below the others, the process exists at your firm. One group does not follow it.
+One group far below the others means the process exists at your firm and that group does not follow it.
 
 The free 20-minute call at the end covers how we would read your firm.
 
@@ -319,15 +319,15 @@ Leak 2 is a count first: dates moved or missed per month, and which clients they
 
 ## What a diagnostic looks like for a law firm
 
-You can do everything above yourself, and many firms do. It gets hard when the intake system, docketing, billing and the inbox have to connect so the fixes run without anyone copying data between screens. I build that part.
+You can do everything above yourself, and many firms do. It gets hard when intake, docketing, billing and the inbox have to connect without anyone copying data between screens. I build that part.
 
 **What I read.** Timestamps and exports, not matter content: your request log, intake and search timestamps, docket change logs, WIP and write-off reports, and e-billing rejection codes.
 
-**Who I interview.** The managing partner, the COO, the heads of intake, docketing and billing, and whoever answers the phone. Three to ten people.
+**Who I interview.** The managing partner, the COO and the heads of intake, docketing and billing. Three to ten people.
 
 **What you get.** Ranked leaks with your numbers, a group-by-group comparison, a written plan for the first fix and an honest note on whether you need me.
 
-**How long.** About a week for a firm under 50 lawyers. Two to four weeks for a larger firm or several offices.
+**How long.** About a week under 50 lawyers. Two to four weeks for a larger firm or several offices.
 
 **What it is not.** A promise of a result. I will not guess in writing what will improve. I have not built this for a law firm yet, and I will say so on the call.
 

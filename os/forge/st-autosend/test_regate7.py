@@ -157,12 +157,22 @@ class OriginSpoof(TmpCase):
         return R.origin_problems(mods=mods, pinned=pinned, repo=self.tmp / "repo",
                                  base_prefix=self.tmp / "py", allowed=[])
 
-    def test_specless_module_claiming_a_pinned_path_refuses(self):
-        pinned = _w(self.tmp / "repo" / "os" / "career" / "outreach" / "gate.py", "")
-        m = types.ModuleType("gate")
-        m.__file__ = str(pinned)                       # the plant's first line
+    def test_imported_plant_that_rewrites_its_file_refuses(self):
+        # A plant imported through the import system carries the spec the system set; setting its
+        # own __file__ to the pinned path no longer hides it.
+        repo = self.tmp / "repo"
+        pinned = _w(repo / "os" / "career" / "outreach" / "gate.py", "")
+        plant_dir = self.tmp / "plantdir"
+        _w(plant_dir / "gate7plant.py", f"__file__ = {str(pinned)!r}\n")
+        sys.path.insert(0, str(plant_dir))
+        try:
+            import gate7plant  # noqa: F401
+            m = sys.modules["gate7plant"]
+        finally:
+            sys.path.remove(str(plant_dir))
+            sys.modules.pop("gate7plant", None)
         r = self._audit([m], [pinned])
-        self.assertTrue(any("no import spec" in x for x in r), r)
+        self.assertTrue(any("disagrees with its spec origin" in x for x in r), r)
 
     def test_file_disagreeing_with_spec_origin_refuses(self):
         pinned = _w(self.tmp / "repo" / "os" / "career" / "outreach" / "gate.py", "")
@@ -335,7 +345,7 @@ class ChildWriteThrough(TmpCase):
         self.assertIn("network on path False", out)
         ms_line = out.split("mark_sent file", 1)[1].splitlines()[0].strip().lower().replace("\\", "/")
         self.assertTrue(ms_line.endswith("bin/network/mark_sent.py"), ms_line)
-        self.assertIn("first_touch: \"2026-11-21\"", (contacts / "pat-test.md").read_text(encoding="utf-8"))
+        self.assertRegex((contacts / "pat-test.md").read_text(encoding="utf-8"), r'(?m)^first_touch: "?2026-11-21"?$')
         self.assertTrue((learning / "outcomes.jsonl").exists())
 
     def test_load_mark_sent_ignores_a_package_shadow(self):

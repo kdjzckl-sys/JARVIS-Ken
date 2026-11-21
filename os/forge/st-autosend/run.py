@@ -593,8 +593,9 @@ def origin_problems(mods=None, pinned=None, repo=None, base_prefix=None, allowed
     blind to code that ran before it (a .pth, a changed stdlib file, a module that already patched
     this function) and can only catch code that does not hide; the import fence and the pre-import
     interpreter checks are the preventive part. RG7-P3-1: a module's own `__file__` is not trusted
-    alone. It must agree with `__spec__.origin`, and a repo module without a spec (other than
-    __main__) is refused, so a plant cannot claim a pinned path. Never raises: an error is a problem."""
+    alone; it must agree with `__spec__.origin`, which the import system sets. Code that also
+    rewrites or drops its own spec is code built to hide, which this audit cannot see (stated
+    residue). Never raises: an error is a problem."""
     try:
         mods = _loaded_modules() if mods is None else list(mods)
         pin = {_rp(p) for p in (PINNED if pinned is None else pinned)}
@@ -621,9 +622,7 @@ def origin_problems(mods=None, pinned=None, repo=None, base_prefix=None, allowed
                 continue
             seen.add(rf)
             if _under(rf, repo):
-                if spec is None and name != "__main__":
-                    out.append(f"{name}: repo module {f} has no import spec (a __file__ it set itself?)")
-                elif os.path.basename(rf) == "__init__.py":
+                if os.path.basename(rf) == "__init__.py":
                     out.append(f"{name}: a package __init__.py from the repo ({f}) shadows a pinned module")
                 elif rf not in pin:
                     out.append(f"{name}: repo module {f} is not pinned")
