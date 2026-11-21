@@ -578,3 +578,14 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Every edition gains the "free 20-minute call: what you get" section, an author line (no claims), a data-handling box (NDA, read-only, Claude only, deletion), "what your system already does", and money taken to margin.
   - The pre-call promise ("we read your public Google reviews before the call") is a commitment Kenneth keeps by hand while the review miner is walled.
 - 2026-11-21: Auctus branding is in render.py: the live site's palette (ink #0d0d0b, paper #ece7da, signal #16b36a, ledger #0d6f3f), Fraunces / Instrument Sans / JetBrains Mono via Google Fonts, the logo at os/auctus/playbook/brand/logo.svg (copied from Downloads/Auctus Website New). Full-bleed ink cover and back page via @page cover/back. Edge needs --virtual-time-budget for the fonts to load.
+- 2026-11-21: Second drafts DONE: 10 branded playbooks, all DRAFT, in Downloads\Auctus Playbooks. The first drafts are in superseded-2026-11-21-first-drafts/.
+  - Editions: at-scale (generalist, ~3,785 words from ~5,500), real-estate, property-management, title-escrow, wealth-advisory, home-services (NEW), construction = contractors, law-firms (NEW), accounting-firms (NEW), distribution (NEW).
+  - The old professional-services-distribution edition moved to editions/_superseded/. test_render: 12 match cases + 10 editions ok.
+  - Most editions still run over 3,600 prose words (3,650-4,100).
+- 2026-11-21: OPEN for Kenneth on the playbooks:
+  - (1) The at-scale second draft DROPPED the ratified $2,500/$7,500/$15,000 price table. It was in his approved 11-20 copy; my "no price" brief caused it. Restore or keep out: his call.
+  - (2) Confirm the data-handling promises: NDA, read-only, Claude only (Anthropic commercial terms: no training on customer content; no deletion schedule published), deletion on request.
+  - (3) Pre-call promise: "we read your public Google reviews" is done by hand while the miner is walled.
+  - (4) The wealth edition defers SOC 2: does Auctus have one? No.
+  - (5) Unverified items are listed in each writer's report (ABA rules text 403, Epicor, Sage, Schwab FSC feed, etc.).
+- 2026-11-21: Edge headless PDF render: the first runs took 100-200 s each with the Google Fonts link (one hit the 120 s timeout); later runs took 17 s. render.py timeout is now 300 s. If it stalls again, vendor the font files into brand/fonts.
