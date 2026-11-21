@@ -95,7 +95,7 @@ fabrication.
 - Built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared
   price-time-priority book; calibrated it against 1.2 million messages of real NASDAQ order-book data, and the corrected model
   passes 59 of 60 stylized-fact checks. *(Posting: "technical knowledge of programming/coding languages preferred".)*
-- Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind
+- Produce industrials equity research and pitch investment ideas to the investment committee; authored the thesis behind
   a 200-share allocation to Merck & Co. *(Posting: "trade ideas in equity". Weakest of the five: the page names the allocation, not the thesis or the outcome.)*
 - Shipped 8 working systems on Node and Postgres backends (deal origination, distress scoring, a client portal with Stripe
   billing). *(Posting: "engineering tools and streamline processes to aid efficiency".)*
@@ -211,3 +211,4 @@ esume-2026-08ionel, kenneth cover letter - rbc.pdf` (one page, preview checked).
 - 2026-11-17 hunter-daily: re-read Workday CXS R-0000191757-1 (HTTP 200): canApply true. Close unchanged (2027-01-01, effectively 12-31 11:59 PM). 44 days. Queue slot 3.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
 - 2026-11-20 — OUTCRY: ATS gate re-run on the regenerated S&T.pdf (prints "GPA: 3.9 / 4.0"): `py -3 -I bin/resume/ats_check.py --cv "<resume-2026-08>/Lionel, Kenneth Resume - S&T.pdf" --posting areas/career/postings/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.txt` -> PASS (exit 0), 5 of 5 hard checks, 5,207 chars, 46.7% of the top 30 terms, no keyword added. Posting text saved first-party from the Workday CXS API (R-0000191757). The 11-12 submit block ("until the S&T PDF is regenerated and the ATS gate re-runs") is CLEARED. Still open from 11-12: the swap-test gap on P3 / Why RBC and no re-review after the revision. Submit is Kenneth's (Workday, Sign In).
+- 2026-11-20 — OUTCRY workflow: Hall Street Fund coverage lines now say Industrials (Kenneth 11-20: "Industrials is current"); the Merck thesis is described as written.

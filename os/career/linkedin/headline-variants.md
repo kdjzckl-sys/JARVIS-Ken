@@ -30,6 +30,6 @@ Mathematical Finance @ Seton Hall | Markets research: Fed reaction-function mode
 
 ## Before setting one
 
-- The live headline says "Senior Equity Research Analyst (Industrials)". The resume's research bullet (content.HSF_B "buyside") says healthcare-sector research and the Merck allocation. Variants A to C leave the sector out. Kenneth confirms which sector is current before any page names one.
+- SETTLED 2026-11-20: Kenneth, "Industrials is current". The live headline was right. The resume's research bullets now say "Produce industrials equity research" (bin/resume/content.py HSF_B; the Merck thesis is unchanged). Any variant may carry the title, e.g. C as "... | Co-VP & Senior ER Analyst (Industrials), Hall Street Fund | ...", provided it stays under 220 characters.
 - The Edit-intro form's "Update your profile headline" radio defaults to overwriting the headline with a new title. Click the second radio (see the JARVIS memory note on LinkedIn profile edits).
 - Turn off "Notify network" before saving, unless he wants the change announced.

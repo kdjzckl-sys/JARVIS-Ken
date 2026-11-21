@@ -190,8 +190,12 @@ def load_log() -> list[dict]:
 
 def suppressed() -> set[str]:
     try:
-        return {ln.strip().lower() for ln in SUPPRESSION.read_text(encoding="utf-8").splitlines()
-                if ln.strip() and not ln.startswith("#")}
+        out = set()
+        for ln in SUPPRESSION.read_text(encoding="utf-8").splitlines():
+            a = ln.split("#", 1)[0].strip().lower()     # "addr  # bounced 2026-10-20 (...)"
+            if a:
+                out.add(a)
+        return out
     except OSError:
         return set()
 
@@ -296,6 +300,36 @@ def lead_addresses(deal: dict, side: dict, fu_rows: list[dict]) -> set[str]:
     return {a for a in out if "@" in a}
 
 
+FREEMAIL = {"gmail.com", "googlemail.com", "yahoo.com", "aol.com", "outlook.com", "hotmail.com", "live.com",
+            "msn.com", "icloud.com", "me.com", "comcast.net", "verizon.net", "optonline.net", "att.net",
+            "protonmail.com", "proton.me", "ymail.com"}
+AUTO_SUBJ = re.compile(r"^\s*(automatic reply|auto[- ]?reply|autoreply|out of (the )?office|ooo\b|undeliverable|"
+                       r"delivery status|read:|accepted:|declined:|tentative:)", re.I)
+FOLLOWUP_CAT = re.compile(r"Auctus follow-up (\d)|Follow-up touch (\d)", re.I)
+
+
+def inbound_from_lead(addrs: set[str], first_sent: str, inbox: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(replies, auto) from the SHU Inbox index: mail from one of the lead's addresses, or from the lead's own
+    company domain (never a free-mail domain), dated on or after the first SHU send to them."""
+    doms = {a.split("@", 1)[1] for a in addrs if "@" in a and a.split("@", 1)[1] not in FREEMAIL}
+    replies, auto = [], []
+    for r in inbox:
+        f = str(r.get("from") or "").lower()
+        if r.get("kind") != "mail" or "@" not in f:
+            continue
+        if f not in addrs and f.split("@", 1)[1] not in doms:
+            continue
+        if not first_sent or str(r.get("date") or "") < first_sent:
+            continue
+        (auto if AUTO_SUBJ.search(str(r.get("subject") or "")) else replies).append(r)
+    return replies, auto
+
+
+def bounced_addrs(inbox: list[dict]) -> set[str]:
+    """Every address a non-delivery report in the SHU Inbox names."""
+    return {str(a).lower() for r in inbox if r.get("kind") == "ndr" for a in (r.get("named") or [])}
+
+
 def touches_for(deal: dict, log_rows: list[dict], fu_rows: list[dict], today: dt.date,
                 sent_dates: list[str] | None = None) -> tuple[list[tuple], list[tuple]]:
     """(touches, notes). touches = sorted {(date, channel)}; notes = [(date, text, source)] newest last.
@@ -395,9 +429,15 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
     for r in shu.get("drafts", []):
         drafts_by.setdefault(r.get("to", ""), []).append(r)
     sent_by: dict[str, list] = {}
+    sent_rows: dict[str, list] = {}
     for r in shu.get("sent", []):
         sent_by.setdefault(r.get("to", ""), []).append(r.get("date", ""))
+        sent_rows.setdefault(r.get("to", ""), []).append(r)
         sent_to.add(r.get("to", ""))
+    inbox = shu.get("inbox", [])
+    bounced = bounced_addrs(inbox)
+    supp = supp | bounced                      # a bounce in the SHU Inbox turns email off even before it's suppressed
+    min_gap = cad.get("min_gap_bdays", {})
 
     log_by: dict[str, list] = {}
     index = {}
@@ -412,7 +452,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
             for a in re.findall(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", r.get("notes") or ""):
                 sent_to.add(a.lower())
 
-    calls, emails, links, callbacks, enroll_pool = [], [], [], [], []
+    calls, emails, links, callbacks, enroll_pool, replies = [], [], [], [], [], []
     stats = {"active_sequences": 0, "resting": 0, "lost": 0, "strong_unenrolled": 0,
              "dated_unchecked": 0, "checked_no": 0, "spoken": 0}
     check_queue = []
@@ -425,6 +465,14 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         sent_dates = [s for a in addrs for s in sent_by.get(a, [])]
         touches, notes = touches_for(dl, log_by.get(dl["id"], []), fu_by_lead.get(dl["id"], []), today, sent_dates)
         flags = outcome_flags(notes)
+        came_back, auto = inbound_from_lead(addrs, min(sent_dates) if sent_dates else "", inbox)
+        if came_back:
+            # lambo owns it from here: every channel goes quiet
+            last = sorted(came_back, key=lambda r: r.get("date", ""))[-1]
+            replies.append({"id": dl["id"], "company": dl.get("title", ""), "from": last.get("from"),
+                            "date": last.get("date"), "subject": last.get("subject", "")[:80], "n": len(came_back)})
+            continue
+        dead = sorted(a for a in addrs if a in bounced)
         if flags["lost"]:
             stats["lost"] += 1
             continue
@@ -443,7 +491,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         if written:
             w = sorted(written, key=lambda r: r.get("modified", ""))[-1]
             if email and w.get("to") == email.lower():
-                if re.search(r"Auctus send \d", w.get("folder", "")):
+                if re.search(r"Auctus send \d", w.get("folder", "")) or "Auctus first touch" in (w.get("categories") or ""):
                     draft_note = f"WRITTEN: {w.get('folder')} · \"{w.get('subject', '')[:60]}\" (read, edit, send)"
                 elif "hold" in w.get("folder", "").lower():
                     # held 11-12 for no signal, in the retired "Quick call about X" shape: rewrite, don't send
@@ -458,7 +506,14 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
                 "email": email, "email_why": email_why, "linkedin": li, "state": state,
                 "window_et": call_window_et(state, today, cad), "signal": sig_text, "tier": tier,
                 "spoken": spoken, "last_note": flags["last_note"], "stage": dl.get("stage"), "draft": draft_note,
-                "open": (opened.get(dl["id"]) or {}).get("status", "unknown"), "qual": q.get("score") or 0}
+                "open": (opened.get(dl["id"]) or {}).get("status", "unknown"), "qual": q.get("score") or 0,
+                "bounced": dead, "auto_replies": [f"{r.get('date')}: {r.get('subject', '')[:60]}" for r in auto]}
+        thread = sorted(sent_rows.get(email.lower(), []), key=lambda r: r.get("date", "")) if email else []
+        fu_drafted = {}
+        for r in written:
+            m = FOLLOWUP_CAT.search(r.get("categories") or "")
+            if m and email and r.get("to") == email.lower():
+                fu_drafted[int(m.group(1) or m.group(2))] = r
 
         ep = current_episode(touches)
         last_touch = ep[-1][0] if ep else None
@@ -485,7 +540,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
                     due = bday_add(d0, s["day"])
                     if due > today or (last_on[ch] and last_on[ch] >= today):
                         continue
-                    if k and last_on[ch] and bdays_between(last_on[ch], today) < 1:
+                    if k and last_on[ch] and bdays_between(last_on[ch], today) < min_gap.get(ch, 1):
                         continue
                     item = {**base, "step": s["id"], "due": due.isoformat(), "day": age,
                             "overdue": max(0, bdays_between(due, today)), "what": s["what"]}
@@ -495,10 +550,25 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
                             item["followups"] = f"{fr[-1].get('status')}: {fr[-1].get('why') or fr[-1].get('hint') or ''}"[:160]
                         if s["id"] != "email-1":
                             item["draft"] = ""          # a first-touch draft is never a thread reply
-                            if not fr:
+                            n = int(s["id"].split("-")[1])
+                            if thread:
+                                t0 = thread[-1]
+                                item["thread"] = {"entry_id": t0.get("entry_id", ""), "conv": t0.get("conv", ""),
+                                                  "subject": t0.get("subject", ""), "greeting": t0.get("greeting", ""),
+                                                  "last_sent": t0.get("date", ""), "first_sent": thread[0].get("date", ""),
+                                                  "sent_count": len({(r.get("date"), r.get("subject")) for r in thread})}
+                            if n in fu_drafted:
+                                item["followups"] = (f"DRAFTED: follow-up {n} saved in SHU Outlook Drafts "
+                                                     f"{fu_drafted[n].get('modified', '')} (category "
+                                                     f"'{fu_drafted[n].get('categories')}'): read it and send by hand")
+                            elif thread:
+                                item["followups"] = (f"NEEDS DRAFTING: follow-up {n} in the thread "
+                                                     f"\"{thread[-1].get('subject', '')[:50]}\" (last sent "
+                                                     f"{thread[-1].get('date')}); followup.py writes it")
+                            elif not fr:
                                 last_sent = max(sent_dates) if sent_dates else ""
-                                item["followups"] = (f"REPLY IN THREAD to the email sent {last_sent} from SHU "
-                                                     "(not on the follow-up board): two lines, a day and time")
+                                item["followups"] = (f"REPLY IN THREAD to the email sent {last_sent} (not from SHU, "
+                                                     "so followup.py can't reach the thread): write it by hand")
                     {"call": calls, "email": emails, "linkedin": links}[ch].append(item)
                 continue
             if last_touch and bdays_between(last_touch, today) < rest:
@@ -555,6 +625,8 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         "emails": emails[: caps["emails"]], "emails_over_cap": max(0, len(emails) - caps["emails"]),
         "linkedin": links[: caps["linkedin"]], "linkedin_over_cap": max(0, len(links) - caps["linkedin"]),
         "new": [r["id"] for r in new],
+        "replies": sorted(replies, key=lambda r: r.get("date", ""), reverse=True),
+        "bounced_seen": sorted(bounced),
         "shu_index_built": shu.get("built", ""),
         "signal_check_queue": check_queue[:60],
     }
@@ -598,6 +670,12 @@ def render(p: dict) -> str:
     L += ["## 1. Replies first",
           "", "Anything that came back goes to lambo before you dial: `/front-door`. Check SHU Outlook Inbox + Junk "
           "and the Auctus inbox. Every channel goes quiet on a lead the moment it replies.", ""]
+    if p.get("replies"):
+        L += ["Found in the SHU Inbox (these leads are off every list below until lambo hands them back):", "",
+              "| Lead | From | Date | Subject |", "|---|---|---|---|"]
+        for r in p["replies"]:
+            L.append(f"| {cell(r['company'])} `{r['id']}` | {cell(r['from'])} | {r['date']} | {cell(r['subject'])} |")
+        L.append("")
     L += ["## 2. Calls", "",
           "Callbacks first, then sequence calls (most overdue first), then new leads. Never leave your number "
           "with a gatekeeper: ask when the decision-maker is in. Log each one: "
@@ -612,9 +690,10 @@ def render(p: dict) -> str:
     if p["calls_over_cap"]:
         L.append(f"\n{p['calls_over_cap']} more calls are due but over today's cap of {caps['calls']}; they lead tomorrow.")
     L += ["", "## 3. Emails", "",
-          "WRITTEN and DRAFTED rows are already in SHU Outlook Drafts: read, edit, send. REWRITE and NEEDS DRAFTING "
-          "rows need the email written first (tell TORQUE \"draft today's desk emails\"; it saves them to Drafts, never "
-          "sends). Touch 2/3 are replies inside the original thread. SHU sends are picked up from Sent Items.", "",
+          "WRITTEN and DRAFTED rows are already in SHU Outlook Drafts: read, edit, send. Follow-ups 2-5 are replies "
+          "inside the original thread: `py -3 -I os/auctus/outreach/followup.py` writes them and "
+          "`followup_drafts.ps1 -Create` saves them to Drafts (never sends). REWRITE rows need a new first email "
+          "(tell TORQUE \"draft today's desk emails\"). SHU sends are picked up from Sent Items.", "",
           "| # | Lead | To | Step | Status / why them |", "|---|---|---|---|---|"]
     for i, r in enumerate(p["emails"], 1):
         status = r.get("followups") or r.get("draft") or ("NEEDS DRAFTING · " + cell(r["signal"])[:90])

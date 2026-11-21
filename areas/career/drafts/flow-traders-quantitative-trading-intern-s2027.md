@@ -71,7 +71,7 @@ misses include arbitrage, strategies, mental math and programming: reported, not
 
 - **Trading Floor (Independent Research)** — built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book; calibrated against **1.2 million** messages of real NASDAQ order-book data; the tape falsified **5** parameters and **1** missing mechanism, and the corrected model passes **59 of 60** stylized-fact checks across six names.
 - **FOMC Reaction-Function Engine (Independent Research)** — ordered-logit model of the Fed’s reaction function in dependency-free Python, scored walk-forward across **233** scheduled meetings: **84.6%** directional accuracy against a **68.7%** always-hold baseline; benchmarked against the fed funds futures strip and published the loss (the market prices moves **18.5** points better at equal false-alarm cost).
-- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch process; healthcare equity research pitched to the investment committee; authored the thesis behind a **200-share allocation to Merck & Co.**
+- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch process; industrials equity research pitched to the investment committee; authored the thesis behind a **200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower middle-market targets via CIMs, P&Ls and full financial statements; advanced **100+** to pre-LOI.
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; shipped **8** working systems on Node and Postgres backends; built a **970+** target outbound pipeline in-house.
 - **2x High School Chess Champion**; competitive chess on the Interests line — the one competitive-under-a-clock credential on the page.
@@ -82,7 +82,7 @@ misses include arbitrage, strategies, mental math and programming: reported, not
 
 > Trading is the only job I’ve found where the scoreboard updates the same day.
 >
-> Most of my work has slow feedback. On the Hall Street Fund, Seton Hall’s student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position, which I defended against investment committee challenge; I’ll know in years if it was right. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI.
+> Most of my work has slow feedback. On the Hall Street Fund, Seton Hall’s student-managed fund, I cover industrials, and I wrote the thesis behind our 200-share Merck position, which I defended against investment committee challenge; I’ll know in years if it was right. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI.
 >
 > So this fall I built the fast version. Trading Floor is a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared book. I calibrated it against 1.2 million messages of real NASDAQ order-book data, and the tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names. Quoting from the market-making seat on that book is the closest I’ve come to your traders’ work, and I want to see the real version: how they seize arbitrage opportunities and work together to optimize and improve their desk.
 >

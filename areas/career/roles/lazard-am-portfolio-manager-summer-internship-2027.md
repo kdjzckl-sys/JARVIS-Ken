@@ -133,3 +133,4 @@ Available June 7 - August 13, 2027, in New York for the full program. [Kenneth: 
 - 2026-10-01 — liveness spot-check: Oracle REST req 6613 returns 1 item, "2027 Portfolio Manager Summer Internship", ExternalPostedStartDate 2026-09-23, ExternalPostedEndDate null. Live; no close date.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
 - 2026-10-28 (hunter via JARVIS): live. Oracle HCM REST recruitingCEJobRequisitionDetails Id 6613 (LazardStudentCareers) HTTP 200, 1 item, "2027 Portfolio Manager Summer Internship", ExternalPostedStartDate 2026-09-23, ExternalPostedEndDate null; body: "we will review applications on a rolling basis". closes stays rolling.
+- 2026-11-20 — OUTCRY workflow: Hall Street Fund coverage lines now say Industrials (Kenneth 11-20: "Industrials is current"); the Merck thesis is described as written.

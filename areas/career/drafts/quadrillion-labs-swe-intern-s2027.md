@@ -118,8 +118,8 @@ below. **Read this version only.**
   small-business owners **from 61 to 1,100+**, each record carrying a named owner, a direct line
   and a sourced hook; wrote 1,100+ individually researched outreach packets.
   *(This is the zero-to-one evidence. The first draft omitted it entirely.)*
-- **Co-Vice President, Hall Street Fund** — healthcare equity research
-  pitched to the investment committee; authored the thesis behind a 200-share allocation to
+- **Co-Vice President, Hall Street Fund** — Produce industrials equity
+  research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to
   Merck & Co.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9 / 4.0**, expected May 2029 —
   **currently a sophomore at a US university**, and **based in Hoboken, one PATH stop from
@@ -141,7 +141,7 @@ below. **Read this version only.**
 > client out of a pipeline I built myself. At WOW Brand I took a verified owner list from 61 to
 > over 1,100. I'm not describing a disposition here — that's what the last eight months were.
 >
-> On your users: I'm a Mathematical Finance sophomore, I cover healthcare on our
+> On your users: I'm a Mathematical Finance sophomore, I cover industrials on our
 > student-managed fund and wrote the thesis behind our Merck position, and I worked a
 > three-statement model, DCF and comps set in a four-person team for a Point72 case study. I'm not a quant researcher
 > and I won't claim to be one. But the specific twenty minutes I lose every week is re-deriving

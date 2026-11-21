@@ -78,7 +78,7 @@ fabrication.
 - Built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared
   price-time-priority book; calibrated it against 1.2 million messages of real NASDAQ order-book data, and the corrected model
   passes 59 of 60 stylized-fact checks. *(Posting: "technical knowledge of programming/coding languages preferred".)*
-- Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind
+- Produce industrials equity research and pitch investment ideas to the investment committee; authored the thesis behind
   a 200-share allocation to Merck & Co. *(Posting: "trade ideas in equity". Weakest of the five: the page names the allocation, not the thesis or the outcome.)*
 - Shipped 8 working systems on Node and Postgres backends (deal origination, distress scoring, a client portal with Stripe
   billing). *(Posting: "engineering tools and streamline processes to aid efficiency".)*
