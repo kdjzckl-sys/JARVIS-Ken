@@ -486,6 +486,13 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - Kenneth then typed the install command, and ANVIL ran it at 01:25:36. JARVIS's stage-2 denies (Write/Edit on bin/loops/**, st-autosend/**) had landed at 01:23:37, so that write went past the fence on his word. Disclosed. From then on: NO writes to those paths by any route until he says "lift".
   - Guard v2 (the rest of the r8 spec, plus alias refusal and `-u`) is staged at os/forge/proposals/2026-11-21-rg8-guard.v2.staged.ps1.txt. Tested from a temp tree, since guard.ps1 derives the repo root from its own location: r8 40/41, r8b 12/12, r6 0.
   - JARVIS already did the Stop hook (f).
+- 2026-11-21 ~13:05: The RG8 batch is in and GREEN.
+  - Guard v2 was installed by JARVIS at Kenneth's instruction after the lift.
+  - ultron's r7/r8 probe scripts are pinned via test_st_autosend.Regate8Probes (os/forge/probes/2026-11-21-regate8/; only the ruled residue may stay open).
+  - The RG8-P3 test order is fixed. RG8-P2-2 was done by a fork: websockets loads by exact path, plus root allowlists, plus .zip/.egg.
+  - Suites with -I -B: 14 + 23 + 26 + 138 OK on both interpreters.
+  - JARVIS's `Bash(*st-autosend*manifest*)` deny now blocks even the read-only digest print, for ANVIL and its subagents. Kenneth prints it himself; don't route around it.
+  - Green note for JARVIS: os/forge/routed/2026-11-21-jarvis-rg8-batch-green.md. Regate 9 is staged (os/forge/routed/2026-11-21-ultron-st-autosend-regate9.md) and dispatches only after JARVIS restores the 4 denies and Kenneth pastes the digest.
 - 2026-11-21: Test technique: copy guard.ps1 to <temp>/bin/loops/guard.ps1 and pass <temp> as the probes' repo arg to test a staged guard without touching the live one. Rows that hard-code the real repo path show up as false mismatches.
 - 2026-11-21: Verifier audit (os/forge/audits/2026-11-20-auctus-verifier-chatwoot.md):
   - ZeroBounce = SHIP conditional (Verify+ off, it emails the prospect; DPA signed; dedicated key; caps). MillionVerifier/Hunter/NeverBounce = NO.
