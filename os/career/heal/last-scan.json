@@ -1,12 +1,12 @@
 {
- "at": "2026-11-21 01:39",
- "cmd": "run",
+ "at": "2026-11-21 12:25",
+ "cmd": "scan",
  "results": {
   "memory-lf": "ok",
   "memory-size": "ok",
   "stale-temp": "ok",
   "tracker-missed": "ok",
-  "resume-drift": "ok (17 PDFs checked, GPA 3.9)",
+  "resume-drift": "ok (25 PDFs checked, GPA 3.9)",
   "packet-facts": "ok (GPA 3.9, coverage Industrials)",
   "stale-dates": "ok",
   "sent-reconcile": "skipped: no Sent Items dump from today and Outlook is not open",

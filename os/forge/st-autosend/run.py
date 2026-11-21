@@ -141,12 +141,31 @@ def _sha(p) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def venv_problems(pin=None, prefix=None, site_dirs=None, base_prefix=None, version=None) -> list[str]:
-    """The running interpreter is the pinned send venv, unchanged. Never raises."""
+# RG8-P2-2 (ultron regate 8): names that must RESOLVE to their pinned file on this sys.path (the
+# venv root and the base root sit ahead of site-packages, so a same-named file there wins), and
+# the only entries the two roots may hold. Measured on the send venv 2026-11-21: the venv root
+# holds exactly .gitignore .lock CACHEDIR.TAG Lib Scripts pyvenv.cfg (Include allowed, absent);
+# the base root holds no .py/.pyc/.pyd/.pth/.zip and no package dir. `.zip` is ANVIL's addition:
+# python311.zip in the base root is the FIRST sys.path entry (absent today), so a planted one
+# would shadow the whole stdlib.
+_RESOLVE = {"websockets": "Lib/site-packages/websockets/__init__.py",
+            "_virtualenv": "Lib/site-packages/_virtualenv.py",
+            "pywin32_bootstrap": "Lib/site-packages/win32/lib/pywin32_bootstrap.py"}
+_VENV_ROOT_OK = {"lib", "scripts", "include", "pyvenv.cfg", ".gitignore", ".lock", "cachedir.tag"}
+_BASE_ROOT_BAD = {".py", ".pyc", ".pyd", ".pth", ".zip", ".egg"}
+
+
+def venv_problems(pin=None, prefix=None, site_dirs=None, base_prefix=None, version=None, search_path=None) -> list[str]:
+    """The running interpreter is the pinned send venv, unchanged, and the pinned names resolve
+    to the pinned files on `search_path` (default sys.path). Never raises."""
     try:
         pin = load_venv_pin() if pin is None else pin
         if not pin:
             return ["venv pin missing or unreadable (os/forge/st-autosend/venv-pin.json)"]
+        # The RUNNING interpreter is checked on its own sys.path; a DESCRIBED layout (prefix and/or
+        # base passed in, as the tests do) is checked on that layout's own path order instead.
+        running = prefix is None
+        base_given = base_prefix is not None
         prefix = sys.prefix if prefix is None else prefix
         if _rp(prefix) != os.path.normcase(pin.get("prefix", "")):
             return [f"this interpreter ({prefix}) is not the pinned send venv"]
@@ -197,6 +216,32 @@ def venv_problems(pin=None, prefix=None, site_dirs=None, base_prefix=None, versi
             want = {k.replace("\\", "/").lower() for k in files if k.replace("\\", "/").lower().startswith(pkg.lower() + "/")}
             for extra in sorted(have - want):
                 out.append(f"file in pinned package not in the venv pin: {extra}")
+        # RG8-P2-2 (2): where the pinned names RESOLVE, not only what the pinned bytes are.
+        _PathFinder.invalidate_caches()
+        if search_path is None and not running:
+            sp_dir = Path(prefix) / "Lib" / "site-packages"
+            search_path = ([str(base)] if base_given else []) + [str(prefix), str(sp_dir), str(sp_dir / "win32" / "lib")]
+        pinned_rels = {k.replace("\\", "/").lower() for k in files}
+        for name, rel in _RESOLVE.items():
+            if rel.lower() not in pinned_rels:
+                continue
+            spec = _PathFinder.find_spec(name, search_path)      # None = sys.path; never imports
+            origin = getattr(spec, "origin", None) if spec is not None else None
+            if not origin or _rp(origin) != _rp(Path(prefix) / rel):
+                out.append(f"{name} resolves to {origin} on this sys.path, not the pinned {rel}")
+        # RG8-P2-2 (3): both roots are on sys.path ahead of site-packages.
+        if os.path.isdir(prefix):
+            for e in sorted(os.listdir(prefix)):
+                if e.lower() not in _VENV_ROOT_OK:
+                    out.append(f"unexpected entry in the venv root (on sys.path ahead of site-packages): {e}")
+        broot = _rp(base)
+        if (running or base_given) and os.path.isdir(broot):
+            for e in sorted(os.listdir(broot)):
+                p = os.path.join(broot, e)
+                if os.path.isfile(p) and os.path.splitext(e)[1].lower() in _BASE_ROOT_BAD:
+                    out.append(f"code file in the base interpreter root (on sys.path): {e}")
+                elif os.path.isdir(p) and os.path.isfile(os.path.join(p, "__init__.py")):
+                    out.append(f"package dir in the base interpreter root (on sys.path): {e}")
         cfg = Path(prefix) / "pyvenv.cfg"
         if cfg.is_file() and re.search(r"(?im)^\s*include-system-site-packages\s*=\s*true", cfg.read_text(errors="replace")):
             out.append("pyvenv.cfg includes system site-packages")

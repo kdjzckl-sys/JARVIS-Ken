@@ -6,3 +6,10 @@
 2026-11-21 01:39  heal-agent: REFUSED: policy llm_repair.enabled is not true
 2026-11-21 12:23  ratify recommended mode=recommended by Kenneth 2026-11-21: 'the approves you do the install, they are fine'
 2026-11-21 12:23  OUTCRY on Kenneth's 'the approves you do' ml-386762 [memory-lf] os/career/agents/dean/MEMORY.md has CRLF (it was committed LF) line endings -> applied: CRLF -> LF
+2026-11-21 12:23  OUTCRY on Kenneth's 'the approves you do' ml-64c43d [memory-lf] os/career/agents/gordon/MEMORY.md has CRLF (it was committed LF) line endings -> applied: CRLF -> LF
+2026-11-21 12:23  OUTCRY on Kenneth's 'the approves you do' ml-ae104c [memory-lf] os/career/agents/belfort/MEMORY.md has CRLF (it was committed LF) line endings -> applied: CRLF -> LF
+2026-11-21 12:23  OUTCRY on Kenneth's 'the approves you do' ml-e483db [memory-lf] os/career/MEMORY-archive.md has CRLF (it was committed LF) line endings -> applied: CRLF -> LF
+2026-11-21 12:23  OUTCRY on Kenneth's 'the approves you do' ml-fd4d33 [memory-lf] os/career/agents/kenny/MEMORY.md has CRLF (it was committed LF) line endings -> applied: CRLF -> LF
+2026-11-21 12:24  OUTCRY on Kenneth's 'the approves you do' st-b357a8 [stale-temp] stale Word temp file Resumes - ATS 11-11\_fit-e60baa960646.docx (221 h old) -> applied: deleted
+2026-11-21 12:24  OUTCRY on Kenneth's 'the approves you do' st-fcc84c [stale-temp] stale Word temp file resume-2026-08\_fit-2c78bf6879d1.docx (231 h old) -> applied: deleted
+2026-11-21 12:25  scan: 10 open, 0 auto-applied, results {"memory-lf": "ok", "memory-size": "ok", "stale-temp": "ok", "tracker-missed": "ok", "resume-drift": "ok", "packet-facts": "ok", "stale-dates": "ok", "sent-reconcile": "skipped: no Sent Items dump from today and Outlook is not open", "shu-recipients": "skipped: Outlook is not open", "sender-pin": "ok", "tests": "ok"}

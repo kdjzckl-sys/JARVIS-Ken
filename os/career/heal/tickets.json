@@ -10,13 +10,13 @@
   "key": "os/career/agents/dean/MEMORY.md",
   "kind": "lf",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'the approves you do': CRLF -> LF",
   "opened": "2026-11-21 01:35",
   "owner": "",
   "seen": "2026-11-21 01:39",
-  "status": "open",
+  "status": "resolved",
   "title": "os/career/agents/dean/MEMORY.md has CRLF (it was committed LF) line endings",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 12:23"
  },
  "ml-64c43d": {
   "auto_ok": true,
@@ -29,13 +29,13 @@
   "key": "os/career/agents/gordon/MEMORY.md",
   "kind": "lf",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'the approves you do': CRLF -> LF",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:39",
-  "status": "open",
+  "seen": "2026-11-21 12:23",
+  "status": "resolved",
   "title": "os/career/agents/gordon/MEMORY.md has CRLF (it was committed LF) line endings",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 12:23"
  },
  "ml-ae104c": {
   "auto_ok": true,
@@ -48,13 +48,13 @@
   "key": "os/career/agents/belfort/MEMORY.md",
   "kind": "lf",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'the approves you do': CRLF -> LF",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:39",
-  "status": "open",
+  "seen": "2026-11-21 12:23",
+  "status": "resolved",
   "title": "os/career/agents/belfort/MEMORY.md has CRLF (it was committed LF) line endings",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 12:23"
  },
  "ml-e483db": {
   "auto_ok": true,
@@ -67,13 +67,13 @@
   "key": "os/career/MEMORY-archive.md",
   "kind": "lf",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'the approves you do': CRLF -> LF",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:39",
-  "status": "open",
+  "seen": "2026-11-21 12:23",
+  "status": "resolved",
   "title": "os/career/MEMORY-archive.md has CRLF (it was committed LF) line endings",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 12:23"
  },
  "ml-fd4d33": {
   "auto_ok": true,
@@ -86,13 +86,13 @@
   "key": "os/career/agents/kenny/MEMORY.md",
   "kind": "lf",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'the approves you do': CRLF -> LF",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:39",
-  "status": "open",
+  "seen": "2026-11-21 12:23",
+  "status": "resolved",
   "title": "os/career/agents/kenny/MEMORY.md has CRLF (it was committed LF) line endings",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 12:23"
  },
  "ms-fff603": {
   "auto_ok": true,
@@ -106,9 +106,9 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "OUTCRY session",
-  "seen": "2026-11-21 01:39",
+  "seen": "2026-11-21 12:25",
   "status": "open",
-  "title": "os/career/MEMORY.md is 194 lines (cap ~150): archive pass due",
+  "title": "os/career/MEMORY.md is 208 lines (cap ~150): archive pass due",
   "updated": "2026-11-21 01:35"
  },
  "pf-268465": {
@@ -174,6 +174,286 @@
   "title": "areas/career/drafts/bridgewater-investment-associate-intern-2028.md L120 states a retired fact",
   "updated": "2026-11-21 01:37"
  },
+ "rd-0e82fa": {
+  "auto_ok": true,
+  "detail": "Rebuilds this one page from content.py (Word COM, one page at a time).",
+  "fix": {
+   "argv": [
+    "py",
+    "-3",
+    "bin/resume/ats_plain.py",
+    "boc"
+   ],
+   "backup": [
+    "C:\\Users\\lionelke\\Downloads\\Resumes - ATS 11-11\\Lionel, Kenneth Resume - Bank of China MKD.pdf"
+   ],
+   "pre": {
+    "heavy": true,
+    "no_proc": [
+     "WINWORD.EXE"
+    ],
+    "ram_mb": 1100
+   },
+   "timeout": 900
+  },
+  "healer": "resume-drift",
+  "id": "rd-0e82fa",
+  "key": "ats/Bank of China MKD",
+  "kind": "cmd",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 12:25",
+  "owner": "",
+  "seen": "2026-11-21 12:25",
+  "status": "open",
+  "title": "ats resume 'Bank of China MKD': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
+  "updated": "2026-11-21 12:25"
+ },
+ "rd-536e54": {
+  "auto_ok": true,
+  "detail": "Rebuilds this one page from content.py (Word COM, one page at a time).",
+  "fix": {
+   "argv": [
+    "py",
+    "-3",
+    "bin/resume/fit_one.py",
+    "rbc_conduit"
+   ],
+   "backup": [
+    "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T (RBC Conduit).pdf"
+   ],
+   "pre": {
+    "heavy": true,
+    "no_proc": [
+     "WINWORD.EXE"
+    ],
+    "ram_mb": 1100
+   },
+   "timeout": 900
+  },
+  "healer": "resume-drift",
+  "id": "rd-536e54",
+  "key": "standing/S&T (RBC Conduit)",
+  "kind": "cmd",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 12:25",
+  "owner": "",
+  "seen": "2026-11-21 12:25",
+  "status": "open",
+  "title": "standing resume 'S&T (RBC Conduit)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
+  "updated": "2026-11-21 12:25"
+ },
+ "rd-5c1692": {
+  "auto_ok": true,
+  "detail": "Rebuilds this one page from content.py (Word COM, one page at a time).",
+  "fix": {
+   "argv": [
+    "py",
+    "-3",
+    "bin/resume/fit_one.py",
+    "boc_mkd"
+   ],
+   "backup": [
+    "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - MARKETS (Bank of China).pdf"
+   ],
+   "pre": {
+    "heavy": true,
+    "no_proc": [
+     "WINWORD.EXE"
+    ],
+    "ram_mb": 1100
+   },
+   "timeout": 900
+  },
+  "healer": "resume-drift",
+  "id": "rd-5c1692",
+  "key": "standing/MARKETS (Bank of China)",
+  "kind": "cmd",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 12:25",
+  "owner": "",
+  "seen": "2026-11-21 12:25",
+  "status": "open",
+  "title": "standing resume 'MARKETS (Bank of China)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
+  "updated": "2026-11-21 12:25"
+ },
+ "rd-6a8738": {
+  "auto_ok": true,
+  "detail": "Rebuilds this one page from content.py (Word COM, one page at a time).",
+  "fix": {
+   "argv": [
+    "py",
+    "-3",
+    "bin/resume/fit_one.py",
+    "strategy"
+   ],
+   "backup": [
+    "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - STRATEGY.pdf"
+   ],
+   "pre": {
+    "heavy": true,
+    "no_proc": [
+     "WINWORD.EXE"
+    ],
+    "ram_mb": 1100
+   },
+   "timeout": 900
+  },
+  "healer": "resume-drift",
+  "id": "rd-6a8738",
+  "key": "standing/STRATEGY",
+  "kind": "cmd",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 12:25",
+  "owner": "",
+  "seen": "2026-11-21 12:25",
+  "status": "open",
+  "title": "standing resume 'STRATEGY': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
+  "updated": "2026-11-21 12:25"
+ },
+ "rd-723d27": {
+  "auto_ok": true,
+  "detail": "Rebuilds this one page from content.py (Word COM, one page at a time).",
+  "fix": {
+   "argv": [
+    "py",
+    "-3",
+    "bin/resume/ats_plain.py",
+    "scotia"
+   ],
+   "backup": [
+    "C:\\Users\\lionelke\\Downloads\\Resumes - ATS 11-11\\Lionel, Kenneth Resume - Scotiabank IB.pdf"
+   ],
+   "pre": {
+    "heavy": true,
+    "no_proc": [
+     "WINWORD.EXE"
+    ],
+    "ram_mb": 1100
+   },
+   "timeout": 900
+  },
+  "healer": "resume-drift",
+  "id": "rd-723d27",
+  "key": "ats/Scotiabank IB",
+  "kind": "cmd",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 12:25",
+  "owner": "",
+  "seen": "2026-11-21 12:25",
+  "status": "open",
+  "title": "ats resume 'Scotiabank IB': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
+  "updated": "2026-11-21 12:25"
+ },
+ "rd-a23862": {
+  "auto_ok": true,
+  "detail": "Rebuilds this one page from content.py (Word COM, one page at a time).",
+  "fix": {
+   "argv": [
+    "py",
+    "-3",
+    "bin/resume/fit_one.py",
+    "evercore_isi"
+   ],
+   "backup": [
+    "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T (Evercore ISI).pdf"
+   ],
+   "pre": {
+    "heavy": true,
+    "no_proc": [
+     "WINWORD.EXE"
+    ],
+    "ram_mb": 1100
+   },
+   "timeout": 900
+  },
+  "healer": "resume-drift",
+  "id": "rd-a23862",
+  "key": "standing/S&T (Evercore ISI)",
+  "kind": "cmd",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 12:25",
+  "owner": "",
+  "seen": "2026-11-21 12:25",
+  "status": "open",
+  "title": "standing resume 'S&T (Evercore ISI)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
+  "updated": "2026-11-21 12:25"
+ },
+ "rd-dcd358": {
+  "auto_ok": true,
+  "detail": "Rebuilds this one page from content.py (Word COM, one page at a time).",
+  "fix": {
+   "argv": [
+    "py",
+    "-3",
+    "bin/resume/fit_one.py",
+    "scotia_ib"
+   ],
+   "backup": [
+    "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - IB (Scotiabank).pdf"
+   ],
+   "pre": {
+    "heavy": true,
+    "no_proc": [
+     "WINWORD.EXE"
+    ],
+    "ram_mb": 1100
+   },
+   "timeout": 900
+  },
+  "healer": "resume-drift",
+  "id": "rd-dcd358",
+  "key": "standing/IB (Scotiabank)",
+  "kind": "cmd",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 12:25",
+  "owner": "",
+  "seen": "2026-11-21 12:25",
+  "status": "open",
+  "title": "standing resume 'IB (Scotiabank)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
+  "updated": "2026-11-21 12:25"
+ },
+ "rd-fa9239": {
+  "auto_ok": true,
+  "detail": "Rebuilds this one page from content.py (Word COM, one page at a time).",
+  "fix": {
+   "argv": [
+    "py",
+    "-3",
+    "bin/resume/fit_one.py",
+    "buyside_pe"
+   ],
+   "backup": [
+    "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE (PE).pdf"
+   ],
+   "pre": {
+    "heavy": true,
+    "no_proc": [
+     "WINWORD.EXE"
+    ],
+    "ram_mb": 1100
+   },
+   "timeout": 900
+  },
+  "healer": "resume-drift",
+  "id": "rd-fa9239",
+  "key": "standing/BUYSIDE-SELLSIDE (PE)",
+  "kind": "cmd",
+  "llm_ok": false,
+  "note": "",
+  "opened": "2026-11-21 12:25",
+  "owner": "",
+  "seen": "2026-11-21 12:25",
+  "status": "open",
+  "title": "standing resume 'BUYSIDE-SELLSIDE (PE)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
+  "updated": "2026-11-21 12:25"
+ },
  "sp-495586": {
   "auto_ok": true,
   "detail": "Files: bin/loops/agent-loop.ps1, bin/loops/guard.ps1, os/forge/st-autosend/run.py, os/forge/st-autosend/transport.py, os/forge/st-autosend/venv-pin.json, os/forge/st-autosend/writethrough.py\nLatest audit: 2026-11-21-st-autosend-regate8.md: SHIP on 3efa8c02e507ef15ab23c236979cc9997c4a9587f014c9aae0d11903a38a60ae (pinned content). Do not write the manifest yet: land RG8-P1-1 first (it moves guard.ps1, so regate 9 is a guard-only delta). The unattended arm stays gated on Track B\nANVIL's delta, not OUTCRY's. The manifest write is Kenneth's keystroke, only at a digest an audit marks SHIP and says to write.",
@@ -186,7 +466,7 @@
   "note": "",
   "opened": "2026-11-21 01:35",
   "owner": "ANVIL / Kenneth",
-  "seen": "2026-11-21 01:39",
+  "seen": "2026-11-21 12:25",
   "status": "open",
   "title": "sender pin moved: 6 forge file(s) differ from MANIFEST.json",
   "updated": "2026-11-21 01:35"
@@ -206,13 +486,13 @@
   "key": "C:\\Users\\lionelke\\Downloads\\Resumes - ATS 11-11\\_fit-e60baa960646.docx",
   "kind": "delete",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'the approves you do': deleted",
   "opened": "2026-11-21 01:35",
   "owner": "",
   "seen": "2026-11-21 01:39",
-  "status": "open",
+  "status": "resolved",
   "title": "stale Word temp file Resumes - ATS 11-11\\_fit-e60baa960646.docx (221 h old)",
-  "updated": "2026-11-21 01:35"
+  "updated": "2026-11-21 12:24"
  },
  "st-fcc84c": {
   "auto_ok": true,
@@ -229,13 +509,13 @@
   "key": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\_fit-2c78bf6879d1.docx",
   "kind": "delete",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'the approves you do': deleted",
   "opened": "2026-11-21 01:35",
   "owner": "",
-  "seen": "2026-11-21 01:39",
-  "status": "open",
-  "title": "stale Word temp file resume-2026-08\\_fit-2c78bf6879d1.docx (221 h old)",
-  "updated": "2026-11-21 01:35"
+  "seen": "2026-11-21 12:24",
+  "status": "resolved",
+  "title": "stale Word temp file resume-2026-08\\_fit-2c78bf6879d1.docx (231 h old)",
+  "updated": "2026-11-21 12:24"
  },
  "t-0d8c88": {
   "auto_ok": true,
