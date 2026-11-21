@@ -20,7 +20,7 @@ lead_urls:
   - https://builtinlondon.uk/job/2027-summer-internship-sales-rotation/10968723
 crm_link: ""
 packet: none
-cv_variant: ""
+cv_variant: "SALES"
 ats: ""
 reviewed: ""
 sourced: 2026-11-21

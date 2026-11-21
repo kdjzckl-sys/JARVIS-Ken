@@ -22,7 +22,7 @@ lead_urls:
   - freehire.me (aggregator copy)
 crm_link: ""
 packet: none
-cv_variant: ""
+cv_variant: "S&T"
 ats: ""
 reviewed: ""
 sourced: 2026-11-21

@@ -22,7 +22,7 @@ lead_urls:
   - https://careers.moodys.com/sales-intern/job/10475
 crm_link: "areas/network/contacts/ankit-srivastava.md"
 packet: "none"
-cv_variant: ""
+cv_variant: "SALES"
 ats: ""
 reviewed: ""
 sourced: "2026-11-21"

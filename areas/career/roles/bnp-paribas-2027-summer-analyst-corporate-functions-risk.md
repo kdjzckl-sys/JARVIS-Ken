@@ -25,7 +25,7 @@ lead_urls:
   - https://group.bnpparibas/en/careers/job-offer/2027-summer-analyst-internship-corporate-functions-risk
 crm_link: ""
 packet: "none"
-cv_variant: ""                      # set by bin/career/cv_route.py fix once verified; not picked by hand
+cv_variant: "FINANCE"
 ats: ""
 reviewed: ""
 sourced: "2026-11-21"

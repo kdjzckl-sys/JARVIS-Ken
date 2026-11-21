@@ -19,7 +19,7 @@ opens: "2026-11-04"
 closes: ""
 date_confidence: "stated: none (Greenhouse application_deadline null; first_published 2026-11-04T14:39:52-05:00)"
 score: 49
-score_note: "Eligibility 0/35: 'graduating between September 2027 and July 2028'; he is May 2029. Edge 16/25: the stated asks are an Economics/Business/Finance degree, 'strong analytical skills', 'python preferred', intermediate Excel and 'strong interest in financial markets'; Math Finance plus the Python FOMC engine and order-book simulator cover all of them. Vector 17/20: a market-maker research seat that trains 'options theory and core principles of financial markets', the prop side of S&T. Timing 8/10: posted 11-04, no stated close, so early is the only edge. Logistics 8/10: Chicago, in person, but accommodations included and pay stated."
+score_note: "Eligibility 0/35: 'graduating between September 2027 and July 2028'; he is May 2029. Edge 16/25: the stated asks are an Economics/Business/Finance degree, 'strong analytical skills', 'python preferred', intermediate Excel and 'strong interest in financial markets'; Math Finance, the dependency-free Python FOMC engine, the TypeScript order-book simulator and Excel on the skills line cover them. Vector 17/20: a market-maker research seat that trains 'options theory and core principles of financial markets', the prop side of S&T. Timing 8/10: posted 11-04, no stated close, so early is the only edge. Logistics 8/10: Chicago, in person, but accommodations included and pay stated."
 apply_url: "https://job-boards.eu.greenhouse.io/imc/jobs/4823946101"
 source_urls:
   - https://boards-api.greenhouse.io/v1/boards/imc/jobs/4823946101
@@ -30,8 +30,8 @@ crm_link: ""
 packet: "drafted"
 cv_variant: "S&T"
 resume_as_of: "2026-11-04"
-ats: ""
-reviewed: ""
+ats: "pass (2026-11-21)"
+reviewed: "2026-11-21"
 sourced: "2026-11-04"
 applied: ""
 revisit: "2026-12-01"
@@ -67,7 +67,7 @@ the better single IMC application. Kenneth's call.
 | Graduation window | "graduating between September 2027 and July 2028" | May 2029 | **no** (class-year miss) |
 | Degree | "Economics, Business, Finance or related degree" | BS Mathematical Finance | yes |
 | School | "Current student at a university in the United States or Canada" | Seton Hall | yes |
-| Python | "preferred, but not required" | FOMC engine and order-book simulator are Python | yes |
+| Python | "preferred, but not required" | FOMC engine is "dependency-free Python"; Python on the skills line (the order-book simulator is TypeScript) | yes |
 | Start date | "Must be able to start the internship on June 7, 2027" | ⚠ confirm against the spring 2027 exam calendar | confirm |
 | Location | Chicago, in person, accommodations included | Hoboken; housing covered | yes |
 
@@ -99,7 +99,7 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 | Standardized test type | ⚠ **yours** (SAT / ACT / Other) |
 | Best SAT result / Best ACT result | ⚠ **yours**. Both are required fields; pick "I don't have ... score" for the one you didn't take |
 | Anticipated graduation date range | **January 2029 - July 2029**. Never pick a range that isn't true |
-| GPA | **the band that holds 3.9**, to match the resume, which prints "GPA: 3.9 / 4.0" on every standing variant (Kenneth 11-12). ⚠ confirm the band label on the form |
+| GPA | **3.81 - 3.9** (the band that holds 3.9; the resume prints "GPA: 3.9 / 4.0", Kenneth 11-12). Band labels read from the boards API 2026-11-21 |
 | Sponsorship to begin working? | **No** (`areas/career/profile.yml`) |
 | Sponsorship in the future? | **No** |
 | Other context on sponsorship (optional) | leave blank |
@@ -114,18 +114,18 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 
 ### Tailored resume bullets (for the phone screen; every one is on the attached S&T page)
 
-- FOMC reaction-function engine: ordered logit on 36 years of FOMC decisions, scored walk-forward across 233 scheduled meetings on point-in-time ALFRED data: 84.6% directional accuracy against a 68.7% always-hold baseline.
-- The futures strip caught 18.5 points more of the Fed's moves than the model at the same false-alarm rate, and that loss is published on the front page of the project.
-- Limit order book simulator calibrated against 1.2 million NASDAQ messages.
+- FOMC Reaction-Function Engine: built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline, on point-in-time ALFRED vintages.
+- Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
+- Trading Floor: a two-sided limit order book simulator in TypeScript, calibrated against 1.2 million messages of real NASDAQ order-book data across three names; the corrected model passes 59 of 60 stylized-fact checks across six names.
 - BS Mathematical Finance, Seton Hall, GPA: 3.9 / 4.0.
 
 ### Short-answer bank (first round)
 
 **Why IMC?**
-> Because you're a market maker that trains options theory from the first week, and my own work keeps pointing me at price. I built a model of the Fed's reaction function and the futures strip beat it on the meetings where the Fed actually moved. I want to spend a summer where the research question is what the price already knows, and how fast.
+> Because the internship trains options theory and the core principles of financial markets, and my own work keeps pointing me at price. I built an ordered-logit model of the Fed's reaction function and benchmarked it against the fed funds futures strip: the market prices moves 18.5 points better at equal false-alarm cost, and I published that loss. I want to spend a summer at a research-driven trading firm where the question is what the price already knows, and how fast.
 
 **Walk me through the order-book simulator.**
-> Answer from the repo, not from memory. The resume line is "calibrated against 1.2 million NASDAQ messages". Know which message types it replays, what it measures, and one thing it gets wrong, before the call.
+> Answer from the repo, not from memory. The resume line is "Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names", and the build is TypeScript, not Python. Know which message types it replays, what it measures, and one thing it gets wrong, before the call.
 
 **You graduate in 2029. Why apply now?**
 > Say it straight: "I know the window is 2028. I'm applying because the seat is the work I want, and if the answer is Launchpad or next year, I'd rather be in your system now." Don't argue the eligibility rule.
@@ -145,3 +145,4 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
 - 2026-11-21 — hunter daily: Greenhouse API 200, updated_at 2026-11-19; still live. Revisit re-dated 12-01.
+- 2026-11-21 — claims review vs S&T PDF text (pypdf). Fixed 5: (1) Python row and score_note said the order-book simulator is Python; the PDF says "in TypeScript". (2) Bullet 2 "caught 18.5 points more of the Fed's moves ... published on the front page of the project" restated to the PDF: "the market prices moves 18.5 points better at equal false-alarm cost"; "front page" cut. (3) "Why IMC" said the strip beat the model "on the meetings where the Fed actually moved", restated to the PDF line; "trains options theory from the first week" cut to the posting's "training covering options theory". (4) Order-book quote misquoted the resume; now verbatim, and bullet 3 restated in PDF words. (5) GPA band resolved to "3.81 - 3.9" from the live form options. ATS gate run on `Lionel, Kenneth Resume - S&T.pdf` vs the Greenhouse posting text: hard checks pass (text layer, name, email, phone, LinkedIn), exit 0, keyword coverage 40% (report only). reviewer: claims fixed.

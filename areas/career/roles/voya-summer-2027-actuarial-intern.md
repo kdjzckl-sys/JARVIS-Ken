@@ -20,7 +20,7 @@ lead_urls:
   - https://www.builtinaustin.com/job/summer-2027-actuarial-intern/10836333
 crm_link: ""
 packet: none
-cv_variant: ""
+cv_variant: "FINANCE"
 ats: ""
 reviewed: ""
 sourced: 2026-11-21

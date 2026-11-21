@@ -22,6 +22,8 @@ crm_link: ""
 packet: drafted
 resume_as_of: 2026-11-04
 cv_variant: "AI FOUNDER"
+ats: "pass (2026-11-21)"
+reviewed: "2026-11-21"
 sourced: 2026-08-08
 applied: ""
 revisit: ""
@@ -71,87 +73,93 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 
 **Time to submit: ~10 minutes.** Ashby form, CV upload, short answers below already written.
 
-CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
+CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf` · **ATS: pass (2026-11-21)** — `bin/resume/ats_check.py` against the live posting text: all 5 hard checks pass (text layer, name, email, phone, LinkedIn), sections parse in order, keyword coverage 23.3% of the top 30 terms (report only; the misses are posting boilerplate like "engineers", "customers", "bias", not skills to add).
 
-### Resume bullets — use as-is
+### Resume bullets — use as-is (every line restated in the AI FOUNDER PDF's own words, 2026-11-21)
 
-- **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure into
-  small and mid-market operations. Ship production AI systems for real operators; built the
-  entire sourcing, qualification and delivery stack myself.
-- **Founder, Alt. Ego** — identity-intelligence platform built end to end in **Next.js,
-  TypeScript, Node and Supabase**, with Python services and LLM-backed analysis behind it.
-  Architected and wrote the system myself; beta targeted 2026.
-- **Investment Banking Intern, Acquisition Network** — M&A deal sourcing across sectors. Screen
-  and qualify targets against investment criteria — document-heavy discovery work of exactly the
-  kind Auctor automates.
-- **Direct field sales, WOW** — carried a quota door to door. Comfortable owning the explanation
-  when a skeptical buyer wants to know why the thing works.
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.9 GPA.
+- **Founder, Auctus Systems & Ops** (Jan 2026 – Present) — AI implementation consultancy building
+  custom software, automations and agent systems for operators across M&A, real estate, capital
+  markets and consumer products. Architected and shipped the outbound system on **Next.js, Node
+  and Postgres**: a multi-agent sourcing, verification and routing pipeline that has produced
+  **970+ verified targets** and moved **210+ into active outreach**.
+- **Auctus, systems shipped** — **8 working systems to date**, including an agent-orchestration
+  layer with **hybrid keyword and embedding retrieval**, on Node, Python and Postgres backends,
+  plus a deterministic evidence gate that scores and filters every lead before it can be contacted.
+- **Founder, Alt. Ego** — architected the Node and Postgres stack and shipped a V1 web app whose
+  LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a user's weekly
+  plan; targeting a 2026 beta.
+- **Trading Floor (independent research)** — built a two-sided limit order book simulator in
+  **TypeScript**, calibrated against **1.2 million messages** of real NASDAQ data; calibration
+  falsified 5 parameters before the corrected model reached **59 of 60** stylized-fact checks.
+- **Investment Banking Intern, Acquisition Network** (Oct 2025 – Mar 2026) — screened **300+**
+  lower middle-market targets via CIMs, P&Ls and full financial statements; advanced **100+** to
+  the pre-LOI stage against mandate criteria.
 
-### Cover letter — paste (269 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter — paste (rebuilt 2026-11-21 claims review; shape per `os/career/cover-letters/PLAYBOOK.md`)
 
 > Dear Auctor team,
 >
-> I sell what you build, so I already know where it breaks. I'm a Mathematical Finance sophomore at Seton Hall, applying for the Software Engineering internship in New York.
+> I build AI systems for operators, so I already know where they break. I'm a Mathematical Finance sophomore at Seton Hall, applying for the Software Engineering internship in New York.
 >
-> I run Auctus Systems & Ops, an AI consulting practice that implements AI infrastructure into small and mid-market operations. The problems I pitch to prospects are your problem statement: documentation nobody maintains, discovery that lives in one person's head, and decisions that get made slowly because the context is scattered across systems. In the eight systems I've shipped, what fails is almost never the model. It's retrieval returning the wrong chunk, prompts that hold until a document is formatted differently, and output nobody can verify against a source.
+> I founded Auctus Systems & Ops, an AI implementation consultancy building custom software, automations and agent systems for operators across M&A, real estate, capital markets and consumer products. I've shipped 8 working systems so far. The flagship is the outbound system, on Next.js, Node and Postgres: a multi-agent sourcing, verification and routing pipeline that has produced 970+ verified targets and moved 210+ into active outreach. The part I'd point you at is the deterministic evidence gate that scores every lead before it can be contacted, because the model wasn't the hard part. Deciding which output could be trusted was. Your posting asks for retrieval pipelines over messy enterprise data; the closest thing I've built is an agent-orchestration layer with hybrid keyword and embedding retrieval.
 >
-> On the engineering side I built Alt. Ego myself, front to back: Next.js and TypeScript on the client, Node and Postgres behind it, Python services and LLM-backed analysis doing the real work. I'm carrying it to beta. Python and TypeScript are my daily stack, not a course.
+> At Alt. Ego I architected the Node and Postgres stack and shipped a V1 web app whose LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a user's weekly plan. Python and TypeScript are what I ship in: my Fed reaction-function model is dependency-free Python, and my limit order book simulator is TypeScript, calibrated against 1.2 million NASDAQ messages.
 >
-> I'm not a CS major. What I can offer in place of the coursework is a production system I architected and shipped end to end, and an AI practice I run. "Hack first, polish second" is how both got built, and it's why Auctor reads like the team I'd learn fastest on.
+> I'm not a CS major. What I offer in place of the coursework is systems I architected and shipped. "Hack first, polish second" is how they got built: the simulator's first calibration falsified 5 parameters before the corrected model passed 59 of 60 checks. That's why Auctor reads like the team I'd learn fastest on.
 >
 > Your posting lists 10–12 weeks but doesn't name a season. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
 
-*(FIXED: Alt. Ego's backend is Postgres on Neon since 2026-08-17, not Supabase. "Most of that work is your problem statement" is now "the problems I pitch to prospects", and "client-facing AI practice" is now "an AI practice I run", because no client has signed yet. Availability line added. Confirm the summer seat before you paste: the posting wants 5 days a week on-site in NYC.)*
+*(2026-11-21 claims review against the AI FOUNDER PDF text: cut "small and mid-market operations", "the problems I pitch to prospects", "built Alt. Ego myself, front to back", the Next.js/TypeScript/Python stack claimed for Alt. Ego (the PDF says Node and Postgres only), "my daily stack", and the failure-mode list that implied retrieval work the PDF doesn't name. Every fact left is printed on the resume you attach. Confirm the summer seat before you paste: the posting wants 5 days a week on-site in NYC.)*
 
 ### Short answers — paste
 
 **Why Auctor?**
-> Because you're automating a workflow I get paid to fix by hand. My consulting practice drops AI
-> into operations for small and mid-market firms, and the recurring pattern is that the knowledge
-> exists but is undiscoverable — so people rebuild context every time instead of doing the work.
-> That's your wedge. Working on it at the product layer instead of one client at a time is a
-> straight upgrade in leverage, and I'd get to find out where my instincts from the services side
-> are wrong.
+> Because I work the services side of what you're building. Auctus builds custom software,
+> automations and agent systems for operators one engagement at a time, across M&A, real estate,
+> capital markets and consumer products. You're building the layer that does that as a product.
+> Working on it there instead of client by client is a straight upgrade in leverage, and I'd get to
+> find out where my instincts from the services side are wrong.
 
 **Tell us about something you built.**
-> Alt. Ego. I designed and wrote it end to end — Next.js and TypeScript client, Node and Supabase
-> backend, Python and LLM services for the analytical layer — and it's heading to a 2026 beta. The
-> hardest problem wasn't any component, it was making LLM output verifiable: a system that
-> confidently tells someone something and is wrong is worse than one that says less. That pushed
-> me toward grounding every output in something traceable back to a source, which I'd guess is the
-> same constraint you have when a professional-services team has to defend a document you
-> generated.
+> The outbound system at Auctus, on Next.js, Node and Postgres. It's a multi-agent pipeline that
+> sources, verifies and routes targets, and it has produced 970+ verified targets and moved 210+
+> into active outreach. The piece I'm proudest of is a deterministic evidence gate that scores and
+> filters every lead before it can be contacted, plus an intent layer that ranks the pipeline on
+> observed buying signals rather than static firmographics. Generating candidates was easy; deciding
+> which ones I could stand behind was the actual product. I'd guess that's the same constraint a
+> professional-services team has when it has to defend a document your system generated.
 
 **How comfortable are you with Python and TypeScript?**
-> Both are primary. Alt. Ego is TypeScript and Next.js throughout with Python services behind it,
-> and the Auctus tooling is built on the same base. I work in Node on the server and
-> Supabase/Postgres for data and auth. I've shipped and maintained these in production for real
-> real users, not just in coursework.
+> Both are what I ship in. The Auctus outbound system runs on Next.js, Node and Postgres, and its
+> other systems run on Node, Python and Postgres backends. My Fed reaction-function model is an
+> ordered-logit model in dependency-free Python, fitted on 36 years of decisions and scored
+> walk-forward across 233 meetings. My limit order book simulator is TypeScript, calibrated against
+> 1.2 million messages of real NASDAQ data. I also work in React and Postgres/Supabase.
 
 **What's your experience with LLMs and vector databases?**
-> Applied rather than academic. I've built retrieval-backed LLM features into Alt. Ego and into
-> client systems at Auctus — chunking and embedding source material, retrieving against it, and
-> keeping outputs traceable to the retrieved source. The lessons that stuck are unglamorous:
-> retrieval quality dominates prompt cleverness, chunking strategy is most of the answer, and
-> anything the user can't verify will eventually be disbelieved even when it's right.
+> Applied, not academic. At Auctus I built an agent-orchestration layer with hybrid keyword and
+> embedding retrieval, and the outbound system is a multi-agent sourcing, verification and routing
+> pipeline. At Alt. Ego the V1 web app's LLM mentor runs a tool-calling layer that schedules focus
+> blocks and regenerates a user's weekly plan. The retrieval I've shipped is that hybrid
+> keyword-plus-embedding layer; retrieval over large, messy enterprise datasets is the part of your
+> posting I'd most want to work on.
 
 **Tell us about a time you shipped fast and imperfectly.**
-> The whole first version of Auctus's delivery stack. I needed to prove I could actually implement
-> for a client before I had any right to a polished internal system, so I built the minimum thing
-> that let me deliver, used it live, and rewrote the parts that hurt. Doing it in the reverse order
-> would have produced a beautiful tool for a business that didn't exist yet.
+> Trading Floor, my limit order book simulator. I built the two-sided book in TypeScript first,
+> with market-making and execution seats on one shared price-time-priority book, then calibrated it
+> against 1.2 million messages of real NASDAQ data. The calibration falsified 5 parameters. I fixed
+> them, and the corrected model reached 59 of 60 stylized-fact checks. Shipping the rough version
+> first is what let real data show me where I was wrong.
 
 **Are you able to work on-site in NYC 5 days/week?**
-> ⚠ **This one needs Kenneth.** Answer honestly — do not overcommit. South Orange to Manhattan is
-> ~35 minutes by train, so it is physically commutable, but **5 days/week during a full sophomore
-> semester alongside two companies is not realistic and saying otherwise sets up a broken
-> commitment.** If the term is Summer 2027 the answer is a clean yes. **Ask which season this is
-> before answering** — the posting doesn't say, and it's a fair question to raise in the
-> application.
+> The summer is full time and in person; during the academic semester I can work hybrid or remote
+> only.
+
+*(Kenneth 2026-10-20 availability rule. If they confirm the seat runs during the semester, that
+answer means no, and it should stay no: 5 days/week on-site alongside a full sophomore courseload is
+a commitment you can't keep.)*
 
 ### What's missing — you must supply
 
@@ -235,3 +243,5 @@ CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
+- 2026-11-21 — reviewer: claims review against the AI FOUNDER PDF text (pypdf), 31 claims checked, 15 fixed in place. Cut or restated in the PDF's words: "small and mid-market" (x3, PDF says operators across M&A, real estate, capital markets and consumer products); "built the entire sourcing, qualification and delivery stack myself" and "delivery stack" story (PDF: architected and shipped the outbound system); Alt. Ego "built end to end / myself, front to back" in Next.js, TypeScript, Supabase and Python (PDF: architected the Node and Postgres stack, shipped a V1 web app with an LLM mentor tool-calling layer); "Supabase backend" for Alt. Ego (x2); "shipped and maintained in production for real users"; "Supabase/Postgres for data and auth"; "retrieval-backed LLM features into client systems", chunking/embedding lessons; "the problems I pitch to prospects"; "a workflow I get paid to fix by hand"; "my daily stack"; "I sell what you build"; WOW "carried a quota door to door" (PDF: Business Development Intern, Outbound; no quota or D2D) dropped from the bullets; Acquisition Network bullet moved to past tense with the PDF's 300+ screened / 100+ pre-LOI. Shipped-fast answer rebuilt on Trading Floor (PDF: 5 parameters falsified, 59 of 60 checks). On-site answer now pre-written from Kenneth's 10-20 availability line. Education bullet dropped to hold 5 bullets (school and 3.9 GPA print on the attached PDF; graduation date on any form is the real one, May 2029).
+- 2026-11-21 — ATS: pass. ats_check.py on `Lionel, Kenneth Resume - AI FOUNDER.pdf` against the live posting text (Ashby API HTTP 200, id 9d67c881 still `isListed: true`, publishedAt 2026-04-13, still no season or close date): 5/5 hard checks pass, sections in order, keyword coverage 23.3% of top 30 (report only).

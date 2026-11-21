@@ -24,7 +24,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/view/4487465168
 crm_link: ""
 packet: "none"
-cv_variant: ""
+cv_variant: "S&T"
 ats: ""
 reviewed: ""
 sourced: "2026-11-21"

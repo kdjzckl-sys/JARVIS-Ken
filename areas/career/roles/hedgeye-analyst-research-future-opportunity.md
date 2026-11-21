@@ -25,7 +25,7 @@ lead_urls:
   - https://careers-hedgeye.icims.com/jobs/1342/analyst%2c-research-%28future-opportunity%29/job
 crm_link: ""
 packet: none
-cv_variant: ""
+cv_variant: "S&T"
 ats: ""
 reviewed: ""
 sourced: 2026-11-21

@@ -22,7 +22,7 @@ lead_urls:
   - https://app.joinhandshake.com/jobs/10588931/share_preview
 crm_link: ""
 packet: "none"
-cv_variant: ""
+cv_variant: "AI FOUNDER"
 ats: ""
 reviewed: ""
 sourced: "2026-11-21"

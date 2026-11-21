@@ -22,7 +22,7 @@ lead_urls:
   - https://ag.purdue.edu/department/oap/career/college-of-agriculture-internship-and-job-board/_pages/metlife-agfinanceinternship-2026.html
 crm_link: "areas/network/contacts/lou-kruk.md"
 packet: "none"
-cv_variant: ""
+cv_variant: "S&T"
 ats: ""
 reviewed: ""
 sourced: "2026-11-21"
