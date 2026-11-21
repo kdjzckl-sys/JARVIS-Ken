@@ -48,6 +48,11 @@ The pre-edit file is saved at `C:\Users\lionelke\AppData\Local\Temp\claude\32982
 
 - `os/altego/workflows/funding-apply.js` (`prism-funding-apply`) and `os/auctus/workflows/funding-apply.js` (`torque-funding-apply`) draft the funding applications. When your `startup-programs` board is under 7 days old they read it instead of re-sweeping, so **sourcing stays yours**. The 11-09 board is 11 days old, so a fresh `outcry-startup-programs` run saves both seats a sweep.
 
+## Running from JARVIS today (Kenneth said "continue", 2026-11-20). Do not double-run these.
+
+- `outcry-startup-programs`: its profile, sweep, gap and board steps were also moved to Sonnet; critic, verify and fit stay on Opus. JARVIS runs it first (board: `os/career/2026-11-20-startup-programs-board.md`), and then the two funding workflows run, reading that board.
+- `outcry-focus` stays yours: it needs the Chrome session in your window.
+
 ## Unknown
 
 - Whether the claude-in-chrome extension is paired and logged into LinkedIn in the window OUTCRY will run in. The collector reports `stop_reason` if not.

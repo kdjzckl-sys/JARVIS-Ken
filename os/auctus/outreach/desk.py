@@ -53,6 +53,7 @@ SUPPRESSION = REPO / "areas" / "auctus" / "cruise" / "suppression.txt"
 FOLLOWUPS = REPO / "os" / "auctus" / "outbound" / "followups" / "state.json"
 OPEN_TODAY = REPO / "areas" / "auctus" / "lambo" / "open-today.json"
 INBOUND = REPO / "os" / "auctus" / "inbound" / "inbound.jsonl"
+SHU_INDEX = HERE / "shu-drafts.json"      # shu_drafts_index.ps1 (read-only Outlook): drafts by folder + Sent Items
 CADENCE = HERE / "cadence.json"
 OUT = HERE / "desk"
 
@@ -282,9 +283,31 @@ def usable_email(deal: dict, side: dict, sent_to: set[str], supp: set[str]) -> t
 
 
 # ---------------------------------------------------------------- touches
-def touches_for(deal: dict, log_rows: list[dict], fu_rows: list[dict], today: dt.date) -> tuple[list[tuple], list[tuple]]:
-    """(touches, notes). touches = sorted {(date, channel)}; notes = [(date, text, source)] newest last."""
+EMAIL_RX = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+
+
+def lead_addresses(deal: dict, side: dict, fu_rows: list[dict]) -> set[str]:
+    """Every address on file for a lead (any confidence): used only to RECOGNISE a draft or a sent email."""
+    out = {a.lower() for a in EMAIL_RX.findall(str((deal.get("channels") or {}).get("email") or ""))}
+    sc = ((side.get(deal["id"]) or {}).get("channels") or {}).get("email") or {}
+    if sc.get("value"):
+        out.add(str(sc["value"]).lower())
+    out |= {str(r.get("to") or "").lower() for r in fu_rows if r.get("to")}
+    return {a for a in out if "@" in a}
+
+
+def touches_for(deal: dict, log_rows: list[dict], fu_rows: list[dict], today: dt.date,
+                sent_dates: list[str] | None = None) -> tuple[list[tuple], list[tuple]]:
+    """(touches, notes). touches = sorted {(date, channel)}; notes = [(date, text, source)] newest last.
+    sent_dates: SHU Sent Items dates for this lead's addresses (a send from SHU writes no log row)."""
     seen, notes = set(), []
+    for s in sent_dates or []:
+        try:
+            d = dt.date.fromisoformat(s[:10])
+        except ValueError:
+            continue
+        if d <= today:
+            seen.add((d, "email"))
     for r in log_rows:
         ch = EVENT_CHANNEL.get(r.get("event") or "")
         try:
@@ -367,6 +390,14 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         if r.get("to"):
             sent_to.add(r["to"].lower())
     opened = {r["id"]: r for r in load_json(OPEN_TODAY, {}).get("leads", []) if isinstance(r, dict) and r.get("id")}
+    shu = load_json(SHU_INDEX, {})
+    drafts_by: dict[str, list] = {}
+    for r in shu.get("drafts", []):
+        drafts_by.setdefault(r.get("to", ""), []).append(r)
+    sent_by: dict[str, list] = {}
+    for r in shu.get("sent", []):
+        sent_by.setdefault(r.get("to", ""), []).append(r.get("date", ""))
+        sent_to.add(r.get("to", ""))
 
     log_by: dict[str, list] = {}
     index = {}
@@ -390,7 +421,9 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         if dl.get("stage") not in ("sourced", "contacted"):
             continue
         q = dl.get("qual") or {}
-        touches, notes = touches_for(dl, log_by.get(dl["id"], []), fu_by_lead.get(dl["id"], []), today)
+        addrs = lead_addresses(dl, side, fu_by_lead.get(dl["id"], []))
+        sent_dates = [s for a in addrs for s in sent_by.get(a, [])]
+        touches, notes = touches_for(dl, log_by.get(dl["id"], []), fu_by_lead.get(dl["id"], []), today, sent_dates)
         flags = outcome_flags(notes)
         if flags["lost"]:
             stats["lost"] += 1
@@ -405,6 +438,18 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         if flags["bad_phone"]:
             phone = ""
         email, email_why = usable_email(dl, side, sent_to, supp)
+        written = [r for a in addrs for r in drafts_by.get(a, [])]
+        draft_note = ""
+        if written:
+            w = sorted(written, key=lambda r: r.get("modified", ""))[-1]
+            if email and w.get("to") == email.lower():
+                if re.search(r"Auctus send \d", w.get("folder", "")):
+                    draft_note = f"WRITTEN: {w.get('folder')} · \"{w.get('subject', '')[:60]}\" (read, edit, send)"
+                elif "hold" in w.get("folder", "").lower():
+                    # held 11-12 for no signal, in the retired "Quick call about X" shape: rewrite, don't send
+                    draft_note = f"REWRITE: old draft in {w.get('folder')} (pre-11-12 shape); write it signal-first"
+            else:
+                stats["drafts_unverified"] = stats.get("drafts_unverified", 0) + 1
         li = str((dl.get("channels") or {}).get("linkedin") or "").strip()
         if not li.startswith("http"):
             li = ""
@@ -412,7 +457,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         base = {"id": dl["id"], "company": dl.get("title", ""), "dm": dm_name(dl), "phone": phone,
                 "email": email, "email_why": email_why, "linkedin": li, "state": state,
                 "window_et": call_window_et(state, today, cad), "signal": sig_text, "tier": tier,
-                "spoken": spoken, "last_note": flags["last_note"], "stage": dl.get("stage"),
+                "spoken": spoken, "last_note": flags["last_note"], "stage": dl.get("stage"), "draft": draft_note,
                 "open": (opened.get(dl["id"]) or {}).get("status", "unknown"), "qual": q.get("score") or 0}
 
         ep = current_episode(touches)
@@ -448,6 +493,12 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
                         fr = fu_by_lead.get(dl["id"]) or []
                         if fr:
                             item["followups"] = f"{fr[-1].get('status')}: {fr[-1].get('why') or fr[-1].get('hint') or ''}"[:160]
+                        if s["id"] != "email-1":
+                            item["draft"] = ""          # a first-touch draft is never a thread reply
+                            if not fr:
+                                last_sent = max(sent_dates) if sent_dates else ""
+                                item["followups"] = (f"REPLY IN THREAD to the email sent {last_sent} from SHU "
+                                                     "(not on the follow-up board): two lines, a day and time")
                     {"call": calls, "email": emails, "linkedin": links}[ch].append(item)
                 continue
             if last_touch and bdays_between(last_touch, today) < rest:
@@ -486,7 +537,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
                        OPEN_RANK.get(r["open"], 3), r["company"])
     callbacks.sort(key=lambda r: (r["due"], r["company"]))
     calls.sort(key=order)
-    emails.sort(key=order)
+    emails.sort(key=lambda r: (0 if (r.get("followups") or r.get("draft")) else 1,) + order(r))
     links.sort(key=order)
     # Follow-ups come first, but a share of the call block is held for new leads so the pipeline keeps moving.
     seq_calls = [c for c in calls if not c.get("new")]
@@ -504,6 +555,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         "emails": emails[: caps["emails"]], "emails_over_cap": max(0, len(emails) - caps["emails"]),
         "linkedin": links[: caps["linkedin"]], "linkedin_over_cap": max(0, len(links) - caps["linkedin"]),
         "new": [r["id"] for r in new],
+        "shu_index_built": shu.get("built", ""),
         "signal_check_queue": check_queue[:60],
     }
 
@@ -535,6 +587,11 @@ def render(p: dict) -> str:
           f"**Supply:** {st['strong_unenrolled']} strong-signal leads waiting = {p['supply_days']} days at "
           f"{caps['new_enrollments']}/day. {st['dated_unchecked']} more have a dated but unchecked signal "
           f"(signal-check queue in the JSON).", ""]
+    built = p.get("shu_index_built", "")
+    if not built or built[:10] < (dt.date.fromisoformat(p["date"]) - dt.timedelta(days=1)).isoformat():
+        L += [f"> **Outlook index is stale ({built or 'never built'}).** Run "
+              "`powershell -NoProfile -File os\\auctus\\outreach\\shu_drafts_index.ps1` first, or emails you sent "
+              "from SHU won't count and finished steps will show as due.", ""]
     if p["supply_days"] < 10:
         L += [f"> **Refill now.** Under 10 days of strong-signal leads. Run the signal check on the next "
               f"{len(p['signal_check_queue'])} dated leads (queue in desk/{p['date']}.json) before the pool runs dry.", ""]
@@ -559,7 +616,7 @@ def render(p: dict) -> str:
           "replies in the same thread (the follow-up board drafts them). Read, edit, send. Log: `desk.py log <id> email`.", "",
           "| # | Lead | To | Step | Status / why them |", "|---|---|---|---|---|"]
     for i, r in enumerate(p["emails"], 1):
-        status = r.get("followups") or cell(r["signal"])[:110]
+        status = r.get("followups") or r.get("draft") or ("NEEDS DRAFTING · " + cell(r["signal"])[:90])
         L.append(f"| {i} | {cell(r['company'])} `{r['id']}` | {cell(r['email'])} ({r['email_why']}) | "
                  f"{r['step']}{' (new)' if r.get('new') else ''} | {cell(status)} |")
     L += ["", "## 4. LinkedIn (by hand, never automated)", "",
@@ -618,7 +675,8 @@ def score(today: dt.date) -> str:
                         buckets["gatekeeper"] += 1
                     else:
                         buckets["other conversation"] += 1
-    for f in load_json(FOLLOWUPS, {}).get("rows", []):
+    fu_rows = load_json(FOLLOWUPS, {}).get("rows", [])
+    for f in fu_rows:
         for t in f.get("touches") or []:
             try:
                 d = dt.date.fromisoformat(t["date"])
@@ -626,6 +684,23 @@ def score(today: dt.date) -> str:
                 continue
             if week[0] <= d <= week[1]:
                 seen.add((f.get("lead"), d, "email"))
+    # SHU Outlook sends write no log row: count Sent Items mail to any address on file for a lead
+    side = load_json(SIDECAR, {}).get("leads", {})
+    fu_by: dict[str, list] = {}
+    for f in fu_rows:
+        fu_by.setdefault(f.get("lead") or "", []).append(f)
+    owner = {}
+    for dl in deals:
+        for a in lead_addresses(dl, side, fu_by.get(dl["id"], [])):
+            owner.setdefault(a, dl["id"])
+    for s in load_json(SHU_INDEX, {}).get("sent", []):
+        lid = owner.get(s.get("to", ""))
+        try:
+            d = dt.date.fromisoformat(str(s.get("date", ""))[:10])
+        except ValueError:
+            continue
+        if lid and week[0] <= d <= week[1]:
+            seen.add((lid, d, "email"))
     held = qualified = 0
     try:
         for ln in INBOUND.read_text(encoding="utf-8").splitlines():

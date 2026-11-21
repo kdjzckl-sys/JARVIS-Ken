@@ -1,0 +1,4065 @@
+{
+    "built":  "2026-11-20T20:27",
+    "account":  "SHU Outlook (read only)",
+    "drafts":  [
+                   {
+                       "to":  "mburns@hamlincm.com",
+                       "folder":  "Drafts",
+                       "subject":  "Municipal credit research at Hamlin",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kimu@stany.org",
+                       "folder":  "Drafts",
+                       "subject":  "STANY and students learning the trading desk",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jsaluzzi@themistrading.com",
+                       "folder":  "Drafts",
+                       "subject":  "Instinet to Themis",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jgomes@noblecapitalmarkets.com",
+                       "folder":  "Drafts",
+                       "subject":  "A generalist seat on Noble\u0027s research page",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jessica@datatrekresearch.com",
+                       "folder":  "Drafts",
+                       "subject":  "A research desk at 19",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ivan.sirotkin@us.bnpparibas.com",
+                       "folder":  "Drafts",
+                       "subject":  "Baruch IMG to BNP: did the fund work matter?",
+                       "modified":  "2026-10-14",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "hitesh@bestexresearch.com",
+                       "folder":  "Drafts",
+                       "subject":  "From AQR\u0027s trading desk to BestEx",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "gideon.pell@baruch.cuny.edu",
+                       "folder":  "Drafts",
+                       "subject":  "Baruch\u0027s options data and the Challenge",
+                       "modified":  "2026-10-28",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "grussell@roberts-ryan.com",
+                       "folder":  "Drafts",
+                       "subject":  "From the Roberts \u0026 Ryan internship to analyst",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "dsantangelo@titanpartnersgrp.com",
+                       "folder":  "Drafts",
+                       "subject":  "Cantor\u0027s equity desk to Titan",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "cgerne@hudsonedgeip.com",
+                       "folder":  "Drafts",
+                       "subject":  "Short duration credit at Hudson Edge",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "aqiu@nwfinancial.com",
+                       "folder":  "Drafts",
+                       "subject":  "Public Finance at NW Financial",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "bharding@cartyco.com",
+                       "folder":  "Drafts",
+                       "subject":  "UALR basketball to fixed income sales",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mcasamassima@roth.com",
+                       "folder":  "Drafts",
+                       "subject":  "Spencer Trask market maker to Roth",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "tvalentine@northlandsecurities.com",
+                       "folder":  "Drafts",
+                       "subject":  "Fixed income sales three years out",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "tjaglowski@beckercap.com",
+                       "folder":  "Drafts",
+                       "subject":  "Credit trading to Becker\u0027s fixed income desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "pprice@samcocapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Back office to the MBS desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kevin.mclaverty@penserra.com",
+                       "folder":  "Drafts",
+                       "subject":  "Susquehanna to Penserra\u0027s agency desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "bmingione@bancroft4vets.com",
+                       "folder":  "Drafts",
+                       "subject":  "Fidelity\u0027s trading desk to Bancroft",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kbillups@wileybros.com",
+                       "folder":  "Drafts",
+                       "subject":  "Tennessee muni desk question",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kory.kirshenbaum@mesirow.com",
+                       "folder":  "Drafts",
+                       "subject":  "Russell\u0027s FX desk to Berkeley data science",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "lcoohill@hovdegroup.com",
+                       "folder":  "Drafts",
+                       "subject":  "Raymond James to Hovde\u0027s bank research",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "matthew.raab@craig-hallum.com",
+                       "folder":  "Drafts",
+                       "subject":  "Associate on the CEO\u0027s coverage",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "fernando.paez@bbva.com",
+                       "folder":  "Drafts",
+                       "subject":  "Deloitte hedging to BBVA FX strategy",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "alan.greco@ramirezco.com",
+                       "folder":  "Drafts",
+                       "subject":  "Taxable munis at Ramirez",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ayelensky@allianceg.com",
+                       "folder":  "Drafts",
+                       "subject":  "From Gruntal to A.G.P.",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "amy.raymond@cumber.com",
+                       "folder":  "Drafts",
+                       "subject":  "Structuring new-issue maturities",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "amorgan@chevychasetrust.com",
+                       "folder":  "Drafts",
+                       "subject":  "Fannie Mae to Chevy Chase Trust",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jmasterson@bfsinvest.com",
+                       "folder":  "Drafts",
+                       "subject":  "Risk fund accounting to the trading desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "cp@gatorcapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Chesapeake\u0027s futures desk to Gator",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "connor.gobble@aamcompany.com",
+                       "folder":  "Drafts",
+                       "subject":  "Corporate bond trading at AAM",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ddavis@castleoaklp.com",
+                       "folder":  "Drafts",
+                       "subject":  "Agencies and money markets at CastleOak",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "gmileszko@hjsims.com",
+                       "folder":  "Drafts",
+                       "subject":  "Credit analysis at HJ Sims",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "gmatsuda@cliffordswan.com",
+                       "folder":  "Drafts",
+                       "subject":  "Twenty years on Clifford Swan\u0027s bond desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "gparsons@cavusecurities.com",
+                       "folder":  "Drafts",
+                       "subject":  "From the Marine Corps to running CAVU",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jsmith@buckheadcapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Deutsche Bank reorgs to Buckhead\u0027s desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jdillon@jwkorth.com",
+                       "folder":  "Drafts",
+                       "subject":  "Corporates and munis on the Korth desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jparker@investdavenport.com",
+                       "folder":  "Drafts",
+                       "subject":  "MicroVentures to municipal bonds",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kiernan.m.mccloskey@chartwellip.com",
+                       "folder":  "Drafts",
+                       "subject":  "Duff \u0026 Phelps to Chartwell\u0027s bond desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kyle.collazo@tocqueville.com",
+                       "folder":  "Drafts",
+                       "subject":  "Rollins to Tocqueville\u0027s desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mdunn@ziegler.com",
+                       "folder":  "Drafts",
+                       "subject":  "RBC\u0027s muni desk to Ziegler",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mkiselica@tswinvest.com",
+                       "folder":  "Drafts",
+                       "subject":  "Running the international desk",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "nhasty@crossmarkglobal.com",
+                       "folder":  "Drafts",
+                       "subject":  "Citi securities lending to Crossmark",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "petek@navellier.com",
+                       "folder":  "Drafts",
+                       "subject":  "Thirty years at Navellier",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "pday@soundpointcap.com",
+                       "folder":  "Drafts",
+                       "subject":  "Head trader on Sound Point\u0027s CLO platform",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "rfine@breancapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Descap, 1991",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "sgonzalez@eagleglobal.com",
+                       "folder":  "Drafts",
+                       "subject":  "Equity trader to head trader",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "rmakino@gabelli.com",
+                       "folder":  "Drafts",
+                       "subject":  "Gabelli semis coverage after ARGA",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "tkerr@zacks.com",
+                       "folder":  "Drafts",
+                       "subject":  "The DFNS initiation and its DCF",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "campus.recruiting@prudential.com",
+                       "folder":  "Drafts",
+                       "subject":  "",
+                       "modified":  "2026-10-27",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "campus.recruiting@prudential.com",
+                       "folder":  "Drafts",
+                       "subject":  "HireVue for R-124932: PGIM 2027 Public and Private Credit Sophomore Externship",
+                       "modified":  "2026-10-29",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "michael.gormally@pgim.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: From PGIM\u0027s portfolio-analyst team to the HY book",
+                       "modified":  "2026-10-29",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "matthew.raskin@db.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Mester on Fed frameworks, and the front end",
+                       "modified":  "2026-10-29",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "michael.perilli@mackayshields.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: TCNJ accounting to a MacKay Shields muni book",
+                       "modified":  "2026-10-29",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "laurie.mcmullen@clking.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Siena, First Albany, C.L. King - the whole career in one region",
+                       "modified":  "2026-10-29",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "florence.s.chan@pgim.com",
+                       "folder":  "Drafts",
+                       "subject":  "Actuarial program to securitized research",
+                       "modified":  "2026-10-29",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "brent.huggins@pgim.com",
+                       "folder":  "Drafts",
+                       "subject":  "Energy mezzanine to the Windhill CLO",
+                       "modified":  "2026-10-29",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ty.bowman@pgim.com",
+                       "folder":  "Drafts",
+                       "subject":  "Private placements for power co-ops",
+                       "modified":  "2026-10-29",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "elise.moulinier@pgim.com",
+                       "folder":  "Drafts",
+                       "subject":  "From HSBC to direct lending at PGIM",
+                       "modified":  "2026-10-29",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mshea@needhamco.com",
+                       "folder":  "Drafts",
+                       "subject":  "Value-based care coverage at Needham",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "owen.engbretson@ny.frb.org",
+                       "folder":  "Drafts",
+                       "subject":  "Repo and the liquidity risk premium",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "azhin.abdulkarim@wellsfargo.com",
+                       "folder":  "Drafts",
+                       "subject":  "From the IMF to Wells Fargo Economics",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "sgerber@hudsonbaycapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Options market making to the Gerber Statistic",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "alex@rebellionresearch.com",
+                       "folder":  "Drafts",
+                       "subject":  "Machine learning at Rebellion Research",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kevin@kevinonthestreet.com",
+                       "folder":  "Drafts",
+                       "subject":  "Market structure research at Coalition Greenwich",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ty@healthymarkets.org",
+                       "folder":  "Drafts",
+                       "subject":  "From Senate counsel to Healthy Markets",
+                       "modified":  "2026-10-30",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "bmingione@bancroft4vets.com",
+                       "folder":  "Drafts",
+                       "subject":  "Fidelity\u0027s equity desk to Bancroft",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "azhin.abdulkarim@wellsfargo.com",
+                       "folder":  "Drafts",
+                       "subject":  "From the IMF to Wells Fargo FX",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "aqiu@nwfinancial.com",
+                       "folder":  "Drafts",
+                       "subject":  "Economics to public finance at NW Financial",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "amorgan@chevychasetrust.com",
+                       "folder":  "Drafts",
+                       "subject":  "Fannie Mae mortgage trading to Chevy Chase",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "amy.raymond@cumber.com",
+                       "folder":  "Drafts",
+                       "subject":  "Structuring new-issue maturities",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "alex@rebellionresearch.com",
+                       "folder":  "Drafts",
+                       "subject":  "Rebellion\u0027s think tank and the fund",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ayelensky@allianceg.com",
+                       "folder":  "Drafts",
+                       "subject":  "From Gruntal advisor to trading director",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "alan.greco@ramirezco.com",
+                       "folder":  "Drafts",
+                       "subject":  "Taxable munis at Ramirez",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "gparsons@cavusecurities.com",
+                       "folder":  "Drafts",
+                       "subject":  "From the Marine Corps to running CAVU",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jmasterson@bfsinvest.com",
+                       "folder":  "Drafts",
+                       "subject":  "Fund accounting, research, then trading",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "brent.huggins@pgim.com",
+                       "folder":  "Drafts",
+                       "subject":  "Energy mezzanine to the Windhill CLO",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "bharding@cartyco.com",
+                       "folder":  "Drafts",
+                       "subject":  "UALR basketball to fixed income sales",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "cp@gatorcapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Civil engineering to futures trading",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "cgerne@hudsonedgeip.com",
+                       "folder":  "Drafts",
+                       "subject":  "One credit question for Hudson Edge",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "connor.gobble@aamcompany.com",
+                       "folder":  "Drafts",
+                       "subject":  "Nationwide\u0027s credit desk to AAM",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ddavis@castleoaklp.com",
+                       "folder":  "Drafts",
+                       "subject":  "Money markets to head of fixed income",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "dsantangelo@titanpartnersgrp.com",
+                       "folder":  "Drafts",
+                       "subject":  "Cantor\u0027s equity desk to Titan",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "elise.moulinier@pgim.com",
+                       "folder":  "Drafts",
+                       "subject":  "From HSBC to direct lending at PGIM",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "fernando.paez@bbva.com",
+                       "folder":  "Drafts",
+                       "subject":  "Deloitte hedging to BBVA FX strategy",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "florence.s.chan@pgim.com",
+                       "folder":  "Drafts",
+                       "subject":  "Actuarial program to securitized research",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "grussell@roberts-ryan.com",
+                       "folder":  "Drafts",
+                       "subject":  "From Roberts \u0026 Ryan intern to Vice President",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "gmileszko@hjsims.com",
+                       "folder":  "Drafts",
+                       "subject":  "Appropriations to credit analysis at HJ Sims",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "gideon.pell@baruch.cuny.edu",
+                       "folder":  "Drafts",
+                       "subject":  "Imperial maths to enterprise risk",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "gmatsuda@cliffordswan.com",
+                       "folder":  "Drafts",
+                       "subject":  "Twenty years on Clifford Swan\u0027s bond desk",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "hitesh@bestexresearch.com",
+                       "folder":  "Drafts",
+                       "subject":  "Computer science to ITG to BestEx",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jessica@datatrekresearch.com",
+                       "folder":  "Drafts",
+                       "subject":  "A research desk at 19",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jgomes@noblecapitalmarkets.com",
+                       "folder":  "Drafts",
+                       "subject":  "Covering the whole market from Noble",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jsmith@buckheadcapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Invesco managed accounts to Buckhead\u0027s desk",
+                       "modified":  "2026-11-10",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jsaluzzi@themistrading.com",
+                       "folder":  "Drafts",
+                       "subject":  "From Instinet\u0027s desk to Broken Markets",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kimu@stany.org",
+                       "folder":  "Drafts",
+                       "subject":  "From NASD to leading STANY",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "tkerr@zacks.com",
+                       "folder":  "Drafts",
+                       "subject":  "The DFNS initiation and its DCF",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "sgonzalez@eagleglobal.com",
+                       "folder":  "Drafts",
+                       "subject":  "Running trading and settlement at Eagle",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "sgerber@hudsonbaycapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Options market making to the Gerber Statistic",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "rmakino@gabelli.com",
+                       "folder":  "Drafts",
+                       "subject":  "Gabelli semis coverage after ARGA",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "rfine@breancapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Descap to running Brean",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "pprice@samcocapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "Back office to the MBS desk",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "pday@soundpointcap.com",
+                       "folder":  "Drafts",
+                       "subject":  "Criminology and law to head trader",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "petek@navellier.com",
+                       "folder":  "Drafts",
+                       "subject":  "Trading Large Cap Growth since 1996",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "owen.engbretson@ny.frb.org",
+                       "folder":  "Drafts",
+                       "subject":  "A question on your repo paper",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "nhasty@crossmarkglobal.com",
+                       "folder":  "Drafts",
+                       "subject":  "Citi securities lending to Crossmark",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mshea@needhamco.com",
+                       "folder":  "Drafts",
+                       "subject":  "Piper Sandler to Needham\u0027s value-based care",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "matthew.raab@craig-hallum.com",
+                       "folder":  "Drafts",
+                       "subject":  "Associate analyst under Craig-Hallum\u0027s CEO",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mkiselica@tswinvest.com",
+                       "folder":  "Drafts",
+                       "subject":  "Broker desk to buy-side international trading",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mcasamassima@roth.com",
+                       "folder":  "Drafts",
+                       "subject":  "Spencer Trask market maker to Roth",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mburns@hamlincm.com",
+                       "folder":  "Drafts",
+                       "subject":  "Private bank to high yield muni credit",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mdunn@ziegler.com",
+                       "folder":  "Drafts",
+                       "subject":  "Journalism degree to a muni trading desk",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "lcoohill@hovdegroup.com",
+                       "folder":  "Drafts",
+                       "subject":  "Covering US banks at Hovde",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kyle.collazo@tocqueville.com",
+                       "folder":  "Drafts",
+                       "subject":  "Rollins to Tocqueville\u0027s trading desk",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "kory.kirshenbaum@mesirow.com",
+                       "folder":  "Drafts",
+                       "subject":  "Berkeley data science to a currency desk",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ty@healthymarkets.org",
+                       "folder":  "Drafts",
+                       "subject":  "From Senate counsel to Healthy Markets",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ty.bowman@pgim.com",
+                       "folder":  "Drafts",
+                       "subject":  "Private placements for power co-ops",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "tvalentine@northlandsecurities.com",
+                       "folder":  "Drafts",
+                       "subject":  "Buena Vista basketball to fixed income sales",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "daniel.hibshman@craig-hallum.com",
+                       "folder":  "Drafts",
+                       "subject":  "Your Frequency Electronics initiation",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "dpeterson@tcb.org",
+                       "folder":  "Drafts",
+                       "subject":  "Federal Reserve Board to Chief Economist",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "dveru@palcap.com",
+                       "folder":  "Drafts",
+                       "subject":  "From research director to CIO",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "channon@roberts-ryan.com",
+                       "folder":  "Drafts",
+                       "subject":  "History degree to distressed sales",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "cathleen.mack@solomonpartners.com",
+                       "folder":  "Drafts",
+                       "subject":  "Seton Hall physics to compliance",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "anagha.sridharan@wellsfargo.com",
+                       "folder":  "Drafts",
+                       "subject":  "A Bolder Blend and productivity growth",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "tjaglowski@beckercap.com",
+                       "folder":  "Drafts",
+                       "subject":  "Credit trading to Becker",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "edward.j.zychowicz@hofstra.edu",
+                       "folder":  "Drafts",
+                       "subject":  "The CFA and CMT behind Hofstra\u0027s fund",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "fstrickland@hovdegroup.com",
+                       "folder":  "Drafts",
+                       "subject":  "Credit risk analyst to bank research",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "ingrid.tierens@gs.com",
+                       "folder":  "Drafts",
+                       "subject":  "Strats seats to Data Strategy",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "jp@roberts-ryan.com",
+                       "folder":  "Drafts",
+                       "subject":  "From floor clerk to NYSE director",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "julian.togelius@nyu.edu",
+                       "folder":  "Drafts",
+                       "subject":  "Your Math and me post and Nof1",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "mreichman@noblecapitalmarkets.com",
+                       "folder":  "Drafts",
+                       "subject":  "International affairs under mining coverage",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "michalis.onisiforou@bbva.com",
+                       "folder":  "Drafts",
+                       "subject":  "Equity research to flow derivatives",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "pablo.ramacuriel@bbva.com",
+                       "folder":  "Drafts",
+                       "subject":  "Covering SSAs from BBVA London",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "rgerdy@hovdegroup.com",
+                       "folder":  "Drafts",
+                       "subject":  "Thirteen years on the Chicago floor",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "rbacon@castleoaklp.com",
+                       "folder":  "Drafts",
+                       "subject":  "From UBS funding desks to CastleOak",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "rteeter@silvercrestgroup.com",
+                       "folder":  "Drafts",
+                       "subject":  "Silvercrest\u0027s August Economic Review",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "info@wallstreetbound.org",
+                       "folder":  "Drafts",
+                       "subject":  "Trading veteran building Wall Street Bound",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "vb@longtailalpha.com",
+                       "folder":  "Drafts",
+                       "subject":  "From PIMCO to LongTail Alpha",
+                       "modified":  "2026-11-11",
+                       "categories":  ""
+                   },
+                   {
+                       "to":  "blair.martin@sb-fg.com",
+                       "folder":  "Drafts",
+                       "subject":  "Following up on my call",
+                       "modified":  "2026-11-18",
+                       "categories":  "Call follow-up"
+                   },
+                   {
+                       "to":  "jason@rentaloptionsmgmt.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: After speaking with Mya",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "ldibartolomeo@atlpartners.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Your first year as COO",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "christina@christinagibbonsgroup.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: $240M last year from one team",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "nicole@fortunetitle.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Following up on my voicemail",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "info@henryjaustin.org",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Scheduling at the call center",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "steve@librett.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: New Rochelle\u0027s lead certificate rule",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "contact@tarvinrealtors.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Passaic rent control and your rentals",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "info@teamfrancesco.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Following up on today\u0027s call",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "peter@yacapital.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: Your intern program",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "dick.zona@zonaproperties.com",
+                       "folder":  "Drafts",
+                       "subject":  "RE: After-hours leasing calls",
+                       "modified":  "2026-11-20",
+                       "categories":  "Follow-up touch 2"
+                   },
+                   {
+                       "to":  "syoon@chelsealighting.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Chelsea Lighting",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "kross@sharpdecisions.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Sharp Decisions",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "smilano@allegrosanitation.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Allegro Sanitation",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "john.costa@phytontalent.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Phyton Talent Advisors",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jphillips@tpgarchitecture.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about TPG Architecture",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dderose3@majorproducts.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Major Products",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rob.sheehan@jordanoelectric.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Jordano Electric",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jackie@parkpictures.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Park Pictures",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "kstanisce@barrandbarr.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Barr \u0026 Barr",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rosemary@e-titlesolutions.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about e-Title Solutions",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "sadams@metrotitle.net",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Metro Title",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "trudy@forescenetitle.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Forescene Title",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jennifer@fpstitle.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about FinePrint",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mdonoghue@premiummortgage.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Premium Mortgage",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "ewetherall@mfmbankers.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Meadowbrook",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "zjafri@lynxmortgageny.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Lynx Mortgage",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jpenzone@penzonerealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Penzone Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jhaberl@ourshorerealestate.net",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Our Shore",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "michelle@michelledavidgroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Michelle?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "drosko@hamptonsrealtyassoc.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Hamptons Realty Associates",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "johnsavoretti@optonline.net",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, John?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "bhussung@mccaffreyrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about McCaffrey Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mrmalikcrichlow@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about GoodBuy Homes",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "kschneider@lsrnj.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Lois Schneider Realtor",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jan@netterrealestate.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Netter Real Estate",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "john@corporatefuel.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Corporate Fuel",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dkerrigan@mpival.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about MPI",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "drodriguez@prealtyny.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Premium Group Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jfeinman@ddkcpas.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about DDK",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "houdinihomeimprovements@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Houdini Plumbing",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "tpomponio@aecadvisors.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about AEC Advisors",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "efasten@fhllp.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Fasten Halberstam",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "floodwatchnj@yahoo.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Flood Watch",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "michele@silversons.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Silversons",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mara@homesbymara.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Homes By Mara",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "curcioplumbing@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Curcio Plumbing",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "continentalplumbers@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Continental Plumbers",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "aboveandbeyondtowaco@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Above and Beyond",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "gknepper@icgrisk.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about ICG",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "danl@njhomepartners.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Partners Realty Group",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "sturano@abstractsinc.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Abstracts, Incorporated",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "sean.shallis@remax.net",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Sean?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "gary@realmart.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Realmart",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "frank.demaria@century21.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Frank?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "joelle.chilazi@compass.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Joelle?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "matt.perasso@compass.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Matt?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "francesco@teamfrancesco.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Team Francesco",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "gpine@gebroehammer.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Greg?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "annetterubin@exitonthehudson.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Annette?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "vickysucato@aol.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about The Property Shop",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "t.lobue@able-title.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Able Title",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "gustavo@accessrealtynj.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Access Homes",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "steve@bussel.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Bussel Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "steve@milesquarepm.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Mile Square",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "padraic.gallagher@compass.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Story Residential",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "puzzolino@acrestitle.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Acres Land Title",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "martin.laderman@memproperty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about MEM Property Management",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "brian@shoreviewpm.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Shore View",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rondinellire@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Rondinelli Real Estate",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "tom@fischerbrokers.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Fischer",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "simonthebroker@aol.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Simon?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "nicole@fortunetitle.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Fortune Title",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "ameccia@firstbergentitle.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about First Bergen Title",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "michael@mdsquaredpropertygroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about MD Squared",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rick@remny.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about R.E.M.",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jfornino@hqmloans.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about HQM",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "tark@goldmortgage.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Golden Mortgage",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mmorgado@amsmtg.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about AMS Mortgage",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "bob@harpermgt.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Harper Management",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "keith.duffy@kw.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about KW Park Views",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "elysianrealty@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Elysian Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "oscar.alban@century21.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Oscar?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "paige.wilgocki@kw.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about KW City Life",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "brian@boynerealtyjc.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Boyne Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "robert@dekanski.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Robert?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jan@cocciarealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Coccia Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "independenceabst@aol.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Sanal?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dbarbosa@davidrealtygroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about David Realty Group",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "douglas.hendrickson@midcapadvisors.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about MidCap Advisors",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "peter@yacapital.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Young America Capital",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "aramos@qmgllc.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Quintessential Mortgage",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dee@kerriganrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Kerrigan Country Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "lbyrnes@leesabrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Leesa Byrnes Realty",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "matthew@richmondpm.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Richmond Property Management",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "susanmontanti@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Driftwood",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "joseph.pinto@wardellrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Wardell Realty",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jeffreyslattimer@aol.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Lattimer Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "meechanbroker@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about The Gallery",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "steve@librett.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Following up on my call Tuesday",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "cooper@afrmtitle.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about AFRM",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "bmorgenweck@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Power Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "christine@salmonrealestate.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Salmon Real Estate",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "carole@hudsonheritagerealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Hudson Heritage",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "abriante@brianterealtygroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Briante Realty Group",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "cpayne@empireval.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Empire Valuation",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "brianchung@primemtgusa.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Prime Mortgage",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "lisa.poggi@elliman.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Douglas Elliman Hoboken",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jhg@lesliegarfield.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Leslie J. Garfield",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rosaagencyhomes@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Rosa Agency",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "pauldelforno@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Del Forno",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "matt@colemanrealestate.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Coleman Real Estate",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "davep@pvts.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Passaic Valley Title",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jacobsj@vss.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about VSS",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "nick@nicholasrealestate.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Nicholas Real Estate",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "ray@prestigetitle.net",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Prestige Title",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jill.biggs@coldwellbankermoves.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Jill?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jhaas@clarion-capital.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Clarion",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jguzman@brewsterrealtors.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Brewster Realtors",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "cristinalacerda01@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Lacerda REALTORS",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "cfahey@fahey-realtors.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Fahey Realtors",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jburkeplumbing@optimum.net",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Burke Plumbing",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rflower@americanamortgage.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Americana Mortgage",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "croth@nextstopny.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Next Stop NY",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "ruaneaidan@yahoo.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Ruane Realty",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "chanitateitz@yahoo.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Astor Brokerage",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mtcarella@evidenttitle.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Evident Title",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "pstefanou@rbsmllp.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about RBSM",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "david@newbrookins.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Newbrook",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "scott@eidmanagency.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Eidman Agency",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "adam@oberonsecurities.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Oberon",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "carla@portliberte.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Century 21 Viewpoint",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "gina@northshorepropertiesrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Northshore Properties",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "renee@agencyontheave.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Renee?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "tdonovan@donovanrealtygroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Donovan Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "plaporta@benchmarkta.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Benchmark Title",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "ryanmurray30@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about All Ways Lending",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "srutkay@concourselt.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Concourse Land Transfer",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "tricia@spireabstract.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Spire Abstract",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "astupakevich@tamarixcapital.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Tamarix",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "azaccone@option1realtygroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Option 1 Realty",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "glenkellyrealestate@aol.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Glen?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "carol@defelicerealtygroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about DeFelice Realty Group",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "k.saladino@miradorny.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Mirador",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "kleier@kleiers.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Kleier Residential",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "eisa@triumphbrokerage.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Triumph",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "gtwill@twillrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Twill Realty",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "pparker@patrickparkerrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Patrick Parker Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "paulhourihan@atlanticcoastabstract.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Atlantic Coast Abstract",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rrusso@russorealestate.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Russo Real Estate",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "costanzarealestate@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Costanza Realtors",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "sanjeev@ontrackrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about On Track Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "todd@brightwireloans.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Brightwire Loans",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "patrick@taofnj.net",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Patrick?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "luis.nogueira@luckyrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Exit Realty Lucky",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "miriam@dwellrealtynj.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Dwell Realty",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "peter@ginerrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Giner Realty",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mtyoung@allied-title.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Allied Title",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "sosher@corenyc.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about CORE",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "eryan@edryanrealestategroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Ed?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rfa@coastaltitleagency.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Coastal Title",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "paris@mtgxpress.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Mortgage Xpress",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "bilal@hlresidential.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Highline Residential",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "asb@mns.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about MNS",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "karen@karendemarco.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Karen?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "daniell@ccm.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about CrossCountry Hoboken",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mark.trompeter@serhant.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Trompeter Real Estate",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "pcossio@bhsusa.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Hudson Realty Group",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "diana@sutherlingroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Diana?",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "eric.leventhal@compass.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about The Pinto Group",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "ralph@counsellorstitle.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Counsellors Title",
+                       "modified":  "2026-11-11",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "tina@getheritageloans.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Heritage Financial",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rob@migraterealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Migrate Realty",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "adam@hudsonatlantic.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Hudson Atlantic Realty",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "yakubovalla7@gmail.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Alla?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "robert.marvin@realtyperformanceadvisors.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Realty Performance Group",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "vaiello@thebeekmangroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about The Beekman Group",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "nader@hudsongold.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Hudson Gold",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jmitchell@berkshireglobal.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Berkshire Global Advisors",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "grisela@florostone.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about FloroStone Realty",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "william@ridgecoproperties.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Ridgeco Properties",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "sbreyer@breyerrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Scott?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "farah.alli@compass.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Story Residential",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "ben.oconnell@stationcities.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Station Cities",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "morgan@sackmanrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Sackman Realty",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "snigro@tagfingroup.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call, Steven?",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "prbogle@bogleagency.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Bogle Agency",
+                       "modified":  "2026-11-13",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "tosullivan@frontierabstract.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Frontier Abstract",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "george@premierprosnj.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about Premier Homes",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "sberkin@wernewyork.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Quick call about R New York",
+                       "modified":  "2026-11-12",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "davis.briones@kislakrealty.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "The new Woodbridge headquarters",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "ksherlock@archerlaw.com",
+                       "folder":  "Drafts \u003e Auctus hold - no signal",
+                       "subject":  "Before you hire the legal assistants",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rguzior@bstco.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Gallagher Flynn, three months in",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jrallo@efhutton.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Building out ops at E.F. Hutton",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dave@northstartitle.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "North Star\u0027s new GM",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "bresler@sewkis.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Ten lawyers from McDermott",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "rlamparello@chasanlaw.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Two co-managing partners at Chasan",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "scharney@pecklaw.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Denver, and the back office",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "acifaldi@wilentz.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Woodbridge through 2042",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "scooperman@morrisoncohen.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "The new Independent Sponsors practice",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "skapoor@moderawealth.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Your first months as COO",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "tknych@fustcharles.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "After the Stephen Flood practice joined",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jdamiano@saxadvisorygroup.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Three firms in one January",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "james.pellen@hertzherson.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Two client file systems, one firm",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "vanessa@bluewolfcapital.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Your first months as CFO",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "steveb@botwinick.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "Rochelle Park, Boca Raton, one back office",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "sreilly@oneilllogistics.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "24 robots, then the office",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "gbotwinick@einhornlawyers.com",
+                       "folder":  "Drafts \u003e Auctus send 1",
+                       "subject":  "After the Aronsohn Weiner combination",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "ar@guardhill.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "Before you hire the next processor",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "samah@megatitle.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "That AccuTitle job posting",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jgagliardi@mspc.cpa",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "Before you hire the staff accountant",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "weiss@stellapoint.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "After the TRX Services investment",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "cbloise@courtsquare.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "After the CallTower deal",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "laurelio@kinderhook.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "Platform six in Fund 8",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "annie.shick@leedsequity.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "Fund VIII and the back office",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dave@stonegoff.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "5Q, One11 and the paperwork",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mrollins@krscpas.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "Before you hire the bookkeeper",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "cbernstein@cbtitlegroup.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "That production specialist opening",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "amantel@truarcpartners.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "Fund V, same back office?",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "azuckerman@soundcorecap.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "Fund III and the add-ons",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "briant@investmenttitle.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "Before you fill the closing role",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mcohen@tworiverstitle.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "Before you hire for order entry",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "droth@rrbb.com",
+                       "folder":  "Drafts \u003e Auctus send 2",
+                       "subject":  "After the Gail Rosen merger",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "doug@lanzoplumbingandsewer.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Catching calls while you\u0027re on a job",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dwollman@gumleyhaft.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Keeping 58 buildings\u0027 registrations current",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dion@blueowlglobal.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Keeping 46 HPD registrations current",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "glennjpacc@thalleindustries.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "A quarry in the AI Intensive",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "iliya@dbdinvestmentbank.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Four offices, one back office",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "adam@modlingroup.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Knight Frank and your back office",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "agioffre@cuddyfeder.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "After the AI Intensive",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "cwarren@frblaw.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "The Newark AI office",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mark@blueislandhomesny.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Greenvale plus a commercial division",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "gschor@protegrityadvisors.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "New HQ, old workflows?",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jsweeney@parkmadisonpartners.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Growing capital advisory without more admin",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "pmorris@signaturepremier.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Office 23, same paperwork",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "pfallon@csgpartners.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "More ESOP clients, same team?",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "kzama@aol.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Bronx to Westchester",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jordan@kaled.com",
+                       "folder":  "Drafts \u003e Auctus send 3",
+                       "subject":  "Keeping 52 HPD registrations current",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "jpavlis732@aol.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Eatontown\u0027s new CO rule",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "katora@katorarealty.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Bradley Beach lead inspections",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "mark@paschrealestate.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "The new Bradley Beach lead chapter",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "cvasquez@cornellpace.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "New Rochelle\u0027s lead registry",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "esther@silverarealtyco.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Eatontown CO rule and your rentals",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "doublecrealty@aol.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Yonkers lead registry, unit by unit",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "shawsold@gmail.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Yonkers inspections every three years",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dallingrealestate@gmail.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Mount Vernon pre-1980 rentals",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "dbrus@riserealestatenj.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "South Amboy turnover inspections",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "lrose@fleetwoodrealty.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Mount Vernon\u0027s lead registry",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "joncarrealty@yahoo.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Beacon\u0027s Good Cause rules",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "gregberardi@berardirealty.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Kingston\u0027s two new rental rules",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "johnvarghese@firstflagrealty.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "New Hyde Park\u0027s yearly permit rule",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "edmcniffjr@mcniffrealestate.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Poughkeepsie\u0027s lead certificate rule",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   },
+                   {
+                       "to":  "amodiorealestate@gmail.com",
+                       "folder":  "Drafts \u003e Auctus send 4",
+                       "subject":  "Kingston lead certificates",
+                       "modified":  "2026-11-14",
+                       "categories":  "Auctus outreach"
+                   }
+               ],
+    "sent":  [
+                 {
+                     "to":  "anzarfnu@msu.edu",
+                     "date":  "2026-08-25",
+                     "subject":  "Re: Auctus - Ken \u0026 Anzar"
+                 },
+                 {
+                     "to":  "randy.silver@efkgroup.com",
+                     "date":  "2026-09-02",
+                     "subject":  "Re: EFK meeting"
+                 },
+                 {
+                     "to":  "randy.silver@efkgroup.com",
+                     "date":  "2026-09-04",
+                     "subject":  "RE: EFK meeting"
+                 },
+                 {
+                     "to":  "hcruz@pace.edu",
+                     "date":  "2026-09-09",
+                     "subject":  "On behalf of John Gaiters: Invitation to Unity x Soho House: The Journey"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-09-09",
+                     "subject":  "On behalf of John Gaiters: Invitation to Unity x Soho House: The Journey"
+                 },
+                 {
+                     "to":  "hcruz@pace.edu",
+                     "date":  "2026-09-09",
+                     "subject":  "RE: On behalf of John Gaiters: Invitation to Unity x Soho House: The Journey"
+                 },
+                 {
+                     "to":  "hcruz@pace.edu",
+                     "date":  "2026-09-09",
+                     "subject":  "RE: On behalf of John Gaiters: Invitation to Unity x Soho House: The Journey"
+                 },
+                 {
+                     "to":  "hcruz@pace.edu",
+                     "date":  "2026-09-10",
+                     "subject":  "The Unity x Soho House Eventbrite \u0026 etc"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-09-10",
+                     "subject":  "The Unity x Soho House Eventbrite \u0026 etc"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-09-13",
+                     "subject":  "Re: Happy Birthday + Important Unity Soho House Event Follow-Up"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-09-12",
+                     "subject":  "Re: website update"
+                 },
+                 {
+                     "to":  "kenneth.lionel73@gmail.com",
+                     "date":  "2026-09-12",
+                     "subject":  "Re: website update"
+                 },
+                 {
+                     "to":  "janis@wowpublishing.org",
+                     "date":  "2026-09-12",
+                     "subject":  "Re: website update"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-09-13",
+                     "subject":  "FW: Unity Event "
+                 },
+                 {
+                     "to":  "janis@wowpublishing.org",
+                     "date":  "2026-09-15",
+                     "subject":  "Re: trying to post this morning"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-09-15",
+                     "subject":  "Re: trying to post this morning"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-09-21",
+                     "subject":  "SHU x Unity "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-09-28",
+                     "subject":  "Re: Email Test - Did you get my email"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-03",
+                     "subject":  "Birmingham Chapter Unity Trendsetters"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-05",
+                     "subject":  "Flights for Nov 19th to Nov 22th"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-05",
+                     "subject":  "Flight Details: Nov 19th to Nov 22th Newark to LAX "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-07",
+                     "subject":  "Lionsgate deck Revised"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-07",
+                     "subject":  "Lionsgate Deck Final "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-08",
+                     "subject":  "Lionsgate Deck Final V2 "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-08",
+                     "subject":  "Nasdaq possible sponsorships "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-08",
+                     "subject":  "Nasdaq Possible Sponsorships"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-11",
+                     "subject":  "LA Summit Deck "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-11",
+                     "subject":  "Nasdaq deck"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-11",
+                     "subject":  "Nasdaq deck with the unity trendsetters logo"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-11",
+                     "subject":  "Nasdaq deck V3 "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-11",
+                     "subject":  "LA Summit Deck "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-12",
+                     "subject":  "E-Board for Unity Trendsetters"
+                 },
+                 {
+                     "to":  "alejandro.cuadrado@bbva.com",
+                     "date":  "2026-10-12",
+                     "subject":  "What sovereign ratings taught a currency strategist"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-12",
+                     "subject":  "SHU x Unity Trendsetters: LA Summit (Email that will go out to Joyce)"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-12",
+                     "subject":  "SHU x Unity Trendsetters: LA Summit"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-14",
+                     "subject":  "SHU x Unity Trendsetters: LA Summit"
+                 },
+                 {
+                     "to":  "ethan@mixpeek.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Seton Hall, Oct 20: semantic crons without the idle LLM bill"
+                 },
+                 {
+                     "to":  "dave@tanookilabs.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Seton Hall Oct 20: what first-time founders get wrong with AI"
+                 },
+                 {
+                     "to":  "ckuenne62@princeton.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "Founder personality in an AI-built startup, Oct 20, Seton Hall"
+                 },
+                 {
+                     "to":  "charlie@brooklynbridge.vc",
+                     "date":  "2026-10-14",
+                     "subject":  "Seton Hall E-Club, Oct 20: AI that makes you more human"
+                 },
+                 {
+                     "to":  "ben@espresso.ai",
+                     "date":  "2026-10-14",
+                     "subject":  "Seton Hall, Oct 20: from neural optimizers to a Snowflake bill"
+                 },
+                 {
+                     "to":  "awl2108@columbia.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "Oct 20 at Seton Hall: which AI founders actually win"
+                 },
+                 {
+                     "to":  "ankur@ankurapatel.io",
+                     "date":  "2026-10-14",
+                     "subject":  "Seton Hall Oct 20: evals as the moat, from Multimodal"
+                 },
+                 {
+                     "to":  "angela@aifurnace.co",
+                     "date":  "2026-10-14",
+                     "subject":  "Seton Hall Oct 20: what the AI Furnace sees in NYC founders"
+                 },
+                 {
+                     "to":  "alec@bushwickdaily.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Seton Hall Oct 20: running a Brooklyn newsroom on agents"
+                 },
+                 {
+                     "to":  "a@anildash.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Seton Hall Oct 20: little indie AIs and student founders"
+                 },
+                 {
+                     "to":  "toby.shea@moodys.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Chemical engineering, Fletcher, then utilities credit"
+                 },
+                 {
+                     "to":  "phil.mackintosh@nasdaq.com",
+                     "date":  "2026-10-14",
+                     "subject":  "From KPMG chartered accountant to Nasdaq"
+                 },
+                 {
+                     "to":  "lbarker@silvercrestgroup.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Global Equity Analyst at Silvercrest: coverage split"
+                 },
+                 {
+                     "to":  "volodymyr.kmetyk@bbva.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Seton Hall sophomore - Equity Derivatives intern to Equity \u0026 ESG Strategy"
+                 },
+                 {
+                     "to":  "david.fritz@bbva.com",
+                     "date":  "2026-10-14",
+                     "subject":  "IMF, World Bank, Exante, then a BBVA FX seat"
+                 },
+                 {
+                     "to":  "ashley.teti@psc.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Liquidnet training program to head of electronic sales"
+                 },
+                 {
+                     "to":  "bvazquez@williamblair.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Investor relations to the sell-side"
+                 },
+                 {
+                     "to":  "claramay.bradbury@bbva.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Corporate Banking to Credit Desk Strategy in two years"
+                 },
+                 {
+                     "to":  "wolk@rowan.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "A Seton Hall alum invite, Oct 20"
+                 },
+                 {
+                     "to":  "ron.bekkerman@njit.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "PaperBasket, and a build talk Oct 20"
+                 },
+                 {
+                     "to":  "mark.annett@njit.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "Human and AI collaboration for founders"
+                 },
+                 {
+                     "to":  "blaufer@edisonpartners.com",
+                     "date":  "2026-10-14",
+                     "subject":  "KnowledgeLake and Seton Hall student founders"
+                 },
+                 {
+                     "to":  "ryan@edisonpartners.com",
+                     "date":  "2026-10-14",
+                     "subject":  "What makes an AI startup fundable"
+                 },
+                 {
+                     "to":  "renee.robinson1@shu.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "Generative AI and getting noticed, Oct 20"
+                 },
+                 {
+                     "to":  "hemannja@shu.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "Oct 20, AI literacy for founders"
+                 },
+                 {
+                     "to":  "bl7159@princeton.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "Poets and Thinkers, and an invite"
+                 },
+                 {
+                     "to":  "faviojasso@gmail.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Camino Code, and our Oct 20 night"
+                 },
+                 {
+                     "to":  "saad@saadbinshafiq.com",
+                     "date":  "2026-10-14",
+                     "subject":  "Decision traces, and a Seton Hall ask"
+                 },
+                 {
+                     "to":  "rroy@njit.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "AI gold rushes, for Seton Hall founders"
+                 },
+                 {
+                     "to":  "aaaltone@stevens.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "After your Business + AI Hackathon"
+                 },
+                 {
+                     "to":  "kathy.naasz@njit.edu",
+                     "date":  "2026-10-14",
+                     "subject":  "NJIT\u0027s Startup AI Assistant, Oct 20"
+                 },
+                 {
+                     "to":  "angela@aifurnace.co",
+                     "date":  "2026-10-19",
+                     "subject":  "RE: Seton Hall Oct 20: what the AI Furnace sees in NYC founders"
+                 },
+                 {
+                     "to":  "saad@nodes.inc",
+                     "date":  "2026-10-19",
+                     "subject":  "Your decision traces paper"
+                 },
+                 {
+                     "to":  "sr357@njit.edu",
+                     "date":  "2026-10-19",
+                     "subject":  "RE: NJIT\u0027s Startup AI Assistant, Oct 20"
+                 },
+                 {
+                     "to":  "kathy.naasz@njit.edu",
+                     "date":  "2026-10-19",
+                     "subject":  "RE: NJIT\u0027s Startup AI Assistant, Oct 20"
+                 },
+                 {
+                     "to":  "sf377@njit.edu",
+                     "date":  "2026-10-19",
+                     "subject":  "RE: NJIT\u0027s Startup AI Assistant, Oct 20"
+                 },
+                 {
+                     "to":  "isaac@waypoint-learning.org",
+                     "date":  "2026-10-19",
+                     "subject":  "Waypoint\u0027s MCP hiring challenge"
+                 },
+                 {
+                     "to":  "david@boxgroup.com",
+                     "date":  "2026-10-19",
+                     "subject":  "Fundraising as permission"
+                 },
+                 {
+                     "to":  "alexa@inspiredcapital.com",
+                     "date":  "2026-10-19",
+                     "subject":  "Vertical AI and student founders"
+                 },
+                 {
+                     "to":  "noah@bevyl.ai",
+                     "date":  "2026-10-19",
+                     "subject":  "AI editing real footage"
+                 },
+                 {
+                     "to":  "george@monk.com",
+                     "date":  "2026-10-19",
+                     "subject":  "Context vs. configuration"
+                 },
+                 {
+                     "to":  "contact@just-be.dev",
+                     "date":  "2026-10-19",
+                     "subject":  "Your plugin marketplace post"
+                 },
+                 {
+                     "to":  "daniel@work-bench.com",
+                     "date":  "2026-10-19",
+                     "subject":  "AI as an operating layer"
+                 },
+                 {
+                     "to":  "sr357@njit.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: NJIT\u0027s Startup AI Assistant, Oct 20"
+                 },
+                 {
+                     "to":  "kathy.naasz@njit.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: NJIT\u0027s Startup AI Assistant, Oct 20"
+                 },
+                 {
+                     "to":  "sf377@njit.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: NJIT\u0027s Startup AI Assistant, Oct 20"
+                 },
+                 {
+                     "to":  "msa223@njit.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Human and AI collaboration for founders"
+                 },
+                 {
+                     "to":  "jsun54@stevens.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: After your Business + AI Hackathon"
+                 },
+                 {
+                     "to":  "aaaltone@stevens.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: After your Business + AI Hackathon"
+                 },
+                 {
+                     "to":  "alec@bushwickdaily.com",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Seton Hall Oct 20: running a Brooklyn newsroom on agents"
+                 },
+                 {
+                     "to":  "faviojasso@gmail.com",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Camino Code, and our Oct 20 night"
+                 },
+                 {
+                     "to":  "ron.bekkerman@njit.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: PaperBasket, and a build talk Oct 20"
+                 },
+                 {
+                     "to":  "ford@ftrain.com",
+                     "date":  "2026-10-20",
+                     "subject":  "Stellate, and a quick call?"
+                 },
+                 {
+                     "to":  "shillakimparker@princeton.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "From Thrilling to Amex Digital Labs"
+                 },
+                 {
+                     "to":  "ckuenne62@princeton.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Founder personality in an AI-built startup, Oct 20, Seton Hall"
+                 },
+                 {
+                     "to":  "rose.kennedy@rosemark.com",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Founder personality in an AI-built startup, Oct 20, Seton Hall"
+                 },
+                 {
+                     "to":  "cesar.bandera@njit.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "Your HICSS paper with Katia Passerini"
+                 },
+                 {
+                     "to":  "charlie@brooklynbridgeventures.com",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Seton Hall E-Club, Oct 20: AI that makes you more human"
+                 },
+                 {
+                     "to":  "rattray.alex@gmail.com",
+                     "date":  "2026-10-20",
+                     "subject":  "Stainless, and a question"
+                 },
+                 {
+                     "to":  "andrew.yc.yeung@gmail.com",
+                     "date":  "2026-10-20",
+                     "subject":  "Your 2026 AI stack post"
+                 },
+                 {
+                     "to":  "rroy@njit.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: AI gold rushes, for Seton Hall founders"
+                 },
+                 {
+                     "to":  "alexander@hatchet.run",
+                     "date":  "2026-10-20",
+                     "subject":  "Coding agents and Murphy\u0027s Law"
+                 },
+                 {
+                     "to":  "awl2108@gsb.columbia.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Oct 20 at Seton Hall: which AI founders actually win"
+                 },
+                 {
+                     "to":  "tarek@rivergtm.com",
+                     "date":  "2026-10-20",
+                     "subject":  "River"
+                 },
+                 {
+                     "to":  "jack@guac-ai.com",
+                     "date":  "2026-10-20",
+                     "subject":  "Betting odds and beer sales"
+                 },
+                 {
+                     "to":  "ben@espresso.ai",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Seton Hall, Oct 20: from neural optimizers to a Snowflake bill"
+                 },
+                 {
+                     "to":  "bethany@buildfirst.ai",
+                     "date":  "2026-10-20",
+                     "subject":  "A company with no employees"
+                 },
+                 {
+                     "to":  "andrew@l2labs.ai",
+                     "date":  "2026-10-20",
+                     "subject":  "The anomaly that never happens"
+                 },
+                 {
+                     "to":  "ethan@mixpeek.com",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Seton Hall, Oct 20: semantic crons without the idle LLM bill"
+                 },
+                 {
+                     "to":  "jeffreyemanuel@gmail.com",
+                     "date":  "2026-10-20",
+                     "subject":  "Slack to Mattermost in a weekend"
+                 },
+                 {
+                     "to":  "dave@tanookilabs.com",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Seton Hall Oct 20: what first-time founders get wrong with AI"
+                 },
+                 {
+                     "to":  "joe@courted.io",
+                     "date":  "2026-10-20",
+                     "subject":  "TCNJ to Courted"
+                 },
+                 {
+                     "to":  "ankur@ankurapatel.io",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Seton Hall Oct 20: evals as the moat, from Multimodal"
+                 },
+                 {
+                     "to":  "jason@withclad.com",
+                     "date":  "2026-10-20",
+                     "subject":  "811 tickets"
+                 },
+                 {
+                     "to":  "a@anildash.com",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Seton Hall Oct 20: little indie AIs and student founders"
+                 },
+                 {
+                     "to":  "jonathan@inspiredcapital.com",
+                     "date":  "2026-10-20",
+                     "subject":  "Specification is the bottleneck"
+                 },
+                 {
+                     "to":  "wolk@rowan.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: A Seton Hall alum invite, Oct 20"
+                 },
+                 {
+                     "to":  "blaufer@edisonpartners.com",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: KnowledgeLake and Seton Hall student founders"
+                 },
+                 {
+                     "to":  "ryan@edisonpartners.com",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: What makes an AI startup fundable"
+                 },
+                 {
+                     "to":  "hemannja@shu.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Oct 20, AI literacy for founders"
+                 },
+                 {
+                     "to":  "bl7159@princeton.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "RE: Poets and Thinkers, and an invite"
+                 },
+                 {
+                     "to":  "msa223@njit.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "Re: Human and AI collaboration for founders"
+                 },
+                 {
+                     "to":  "contact@freshriver.ai",
+                     "date":  "2026-10-20",
+                     "subject":  "AI essentials for founders"
+                 },
+                 {
+                     "to":  "contact@lyzr.ai",
+                     "date":  "2026-10-20",
+                     "subject":  "SivaClaw and the Series B"
+                 },
+                 {
+                     "to":  "entrepreneur@nyu.edu",
+                     "date":  "2026-10-20",
+                     "subject":  "Starting your startup with AI"
+                 },
+                 {
+                     "to":  "angela@aifurnace.co",
+                     "date":  "2026-10-21",
+                     "subject":  "Re: Seton Hall Oct 20: what the AI Furnace sees in NYC founders"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-20",
+                     "subject":  "Re: Find his email and his assistants please - I will send him a note"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-20",
+                     "subject":  "Re: Find his email and his assistants please - I will send him a note"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-20",
+                     "subject":  "Re: Find his email and his assistants please - I will send him a note"
+                 },
+                 {
+                     "to":  "angela@aifurnace.co",
+                     "date":  "2026-10-21",
+                     "subject":  "RE: Seton Hall Oct 20: what the AI Furnace sees in NYC founders"
+                 },
+                 {
+                     "to":  "laurie.mcmullen@clking.com",
+                     "date":  "2026-10-22",
+                     "subject":  "Siena, First Albany, C.L. King - the whole career in one region"
+                 },
+                 {
+                     "to":  "mbarnes@tcb.org",
+                     "date":  "2026-10-22",
+                     "subject":  "The CFA that went to Brookings instead"
+                 },
+                 {
+                     "to":  "michael.perilli@mackayshields.com",
+                     "date":  "2026-10-22",
+                     "subject":  "TCNJ accounting to a MacKay Shields muni book"
+                 },
+                 {
+                     "to":  "michael.gormally@pgim.com",
+                     "date":  "2026-10-22",
+                     "subject":  "From PGIM\u0027s portfolio-analyst team to the HY book"
+                 },
+                 {
+                     "to":  "matthew.raskin@db.com",
+                     "date":  "2026-10-22",
+                     "subject":  "Mester on Fed frameworks, and the front end"
+                 },
+                 {
+                     "to":  "lauren.steiner@us.hsbc.com",
+                     "date":  "2026-10-22",
+                     "subject":  "Netflix\u0027s bridge: why $59bn stepped down to $34bn"
+                 },
+                 {
+                     "to":  "ltabb@bloomberg.net",
+                     "date":  "2026-10-22",
+                     "subject":  "Liquidity gets liquidity, and the overnight session"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-25",
+                     "subject":  "Invitation"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-25",
+                     "subject":  "Invitation v2 "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-26",
+                     "subject":  "Re: Can you do a group email chain with the e-board?"
+                 },
+                 {
+                     "to":  "institutional-recruiting@stifel.com",
+                     "date":  "2026-10-27",
+                     "subject":  "Sophomore Explorers this fall?"
+                 },
+                 {
+                     "to":  "recruiting@siebertwilliams.com",
+                     "date":  "2026-10-27",
+                     "subject":  "Sales, Trading \u0026 Research internship timing"
+                 },
+                 {
+                     "to":  "hr@loopcapital.com",
+                     "date":  "2026-10-27",
+                     "subject":  "Taxable S\u0026T 2027 intern timing"
+                 },
+                 {
+                     "to":  "yshulyatyeva@tcb.org",
+                     "date":  "2026-10-27",
+                     "subject":  "Reading the June jobs brief"
+                 },
+                 {
+                     "to":  "pxk583@miami.edu",
+                     "date":  "2026-10-27",
+                     "subject":  "From Courant to Miami Herbert"
+                 },
+                 {
+                     "to":  "ken.freeman@rutgers.edu",
+                     "date":  "2026-10-27",
+                     "subject":  "A Road to Wall Street question"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-10-30",
+                     "subject":  "RE: Request: Co-Sponsor Four Seton Hall Students and Building Partnership"
+                 },
+                 {
+                     "to":  "jordan.cila@citadelsecurities.com",
+                     "date":  "2026-11-01",
+                     "subject":  "Scheduling a call - Kenneth Lionel (Seton Hall)"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-03",
+                     "subject":  "Request: Co-Sponsor Three Seton Hall Students and Building Partnership"
+                 },
+                 {
+                     "to":  "maggie.ajello@citadelsecurities.com",
+                     "date":  "2026-11-03",
+                     "subject":  "Re: [EXTERNAL] Scheduling a call - Kenneth Lionel (Seton Hall)"
+                 },
+                 {
+                     "to":  "jordan.cila@citadelsecurities.com",
+                     "date":  "2026-11-03",
+                     "subject":  "Re: [EXTERNAL] Scheduling a call - Kenneth Lionel (Seton Hall)"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-03",
+                     "subject":  "RE: Welcome to Seton Hall University, Mr. Mulik! | Connection to SHU Podcast Host"
+                 },
+                 {
+                     "to":  "sid@fmkinfra.com",
+                     "date":  "2026-11-03",
+                     "subject":  "RE: Welcome to Seton Hall University, Mr. Mulik! | Connection to SHU Podcast Host"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-03",
+                     "subject":  "Nasdaq x SHU x Unity: Next Steps For The Event "
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-03",
+                     "subject":  "RE: Welcome to Seton Hall University, Mr. Mulik! | Connection to SHU Podcast Host"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-03",
+                     "subject":  "RE: Welcome to Seton Hall University, Mr. Mulik! | Connection to SHU Podcast Host"
+                 },
+                 {
+                     "to":  "maggie.ajello@citadelsecurities.com",
+                     "date":  "2026-11-04",
+                     "subject":  "RE: [EXTERNAL] Scheduling a call - Kenneth Lionel (Seton Hall)"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-04",
+                     "subject":  "Unity Trendsetters x SHU: Next Steps"
+                 },
+                 {
+                     "to":  "jodie@infistrategies.com",
+                     "date":  "2026-11-04",
+                     "subject":  "Emory math to S\u0026P Dow Jones"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-05",
+                     "subject":  "Re: Nasdaq MarketSite Visit"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-05",
+                     "subject":  "LA Summit deck revisions "
+                 },
+                 {
+                     "to":  "maggie.ajello@citadelsecurities.com",
+                     "date":  "2026-11-05",
+                     "subject":  "RE: [EXTERNAL] Scheduling a call - Kenneth Lionel (Seton Hall)"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-05",
+                     "subject":  "LA Agenda timeline of show"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-05",
+                     "subject":  "LA Summit deck \u0026 Invitation"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-05",
+                     "subject":  "LA Summit Deck"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-05",
+                     "subject":  "Program for the LA Summit "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-05",
+                     "subject":  "RE: Student Event Gathering"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-05",
+                     "subject":  "RE: Student Event Gathering"
+                 },
+                 {
+                     "to":  "annerobertson6@gmail.com",
+                     "date":  "2026-11-05",
+                     "subject":  "RE: Student Event Gathering"
+                 },
+                 {
+                     "to":  "chris@iamchrisglass.com",
+                     "date":  "2026-11-05",
+                     "subject":  "RE: Student Event Gathering"
+                 },
+                 {
+                     "to":  "bobjnash@sbcglobal.net",
+                     "date":  "2026-11-05",
+                     "subject":  "RE: Student Event Gathering"
+                 },
+                 {
+                     "to":  "janis@wowpublishing.org",
+                     "date":  "2026-11-05",
+                     "subject":  "RE: Student Event Gathering"
+                 },
+                 {
+                     "to":  "waded@netflix.com",
+                     "date":  "2026-11-05",
+                     "subject":  "RE: Student Event Gathering"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-05",
+                     "subject":  "Re: Student Event Gathering"
+                 },
+                 {
+                     "to":  "annerobertson6@gmail.com",
+                     "date":  "2026-11-05",
+                     "subject":  "Re: Student Event Gathering"
+                 },
+                 {
+                     "to":  "chris@iamchrisglass.com",
+                     "date":  "2026-11-05",
+                     "subject":  "Re: Student Event Gathering"
+                 },
+                 {
+                     "to":  "bobjnash@sbcglobal.net",
+                     "date":  "2026-11-05",
+                     "subject":  "Re: Student Event Gathering"
+                 },
+                 {
+                     "to":  "janis@wowpublishing.org",
+                     "date":  "2026-11-05",
+                     "subject":  "Re: Student Event Gathering"
+                 },
+                 {
+                     "to":  "waded@netflix.com",
+                     "date":  "2026-11-05",
+                     "subject":  "Re: Student Event Gathering"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-06",
+                     "subject":  "Re: Welcome to Seton Hall University, Mr. Mulik! | Connection to SHU Podcast Host"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-06",
+                     "subject":  "Re: Welcome to Seton Hall University, Mr. Mulik! | Connection to SHU Podcast Host"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-11",
+                     "subject":  "Re: Can you join our call at 11:20am? I added you to invite - Call with Professors about Unity course"
+                 },
+                 {
+                     "to":  "jdillon@jwkorth.com",
+                     "date":  "2026-11-10",
+                     "subject":  "Corporates and munis at J W Korth"
+                 },
+                 {
+                     "to":  "jparker@investdavenport.com",
+                     "date":  "2026-11-10",
+                     "subject":  "From a startup to Davenport\u0027s muni desk"
+                 },
+                 {
+                     "to":  "kbillups@wileybros.com",
+                     "date":  "2026-11-10",
+                     "subject":  "Tennessee utility bonds at Wiley Bros."
+                 },
+                 {
+                     "to":  "kevin@kevinonthestreet.com",
+                     "date":  "2026-11-10",
+                     "subject":  "Computer science to market structure research"
+                 },
+                 {
+                     "to":  "kiernan.m.mccloskey@chartwellip.com",
+                     "date":  "2026-11-10",
+                     "subject":  "Real estate advisory to Chartwell\u0027s bond desk"
+                 },
+                 {
+                     "to":  "kevin.mclaverty@penserra.com",
+                     "date":  "2026-11-10",
+                     "subject":  "Susquehanna to Penserra\u0027s agency desk"
+                 },
+                 {
+                     "to":  "chrystal.mateo@campus.shu.edu",
+                     "date":  "2026-11-11",
+                     "subject":  "Re: Kenneth (Ken), Schedule a Student Success Advising appointment!"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-11",
+                     "subject":  "Re: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "sid@fmkinfra.com",
+                     "date":  "2026-11-11",
+                     "subject":  "Re: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-11",
+                     "subject":  "Re: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "sid@fmkinfra.com",
+                     "date":  "2026-11-11",
+                     "subject":  "Re: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "jordan.cila@citadelsecurities.com",
+                     "date":  "2026-11-12",
+                     "subject":  "Kenneth from Seton Hall - Thank you"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-13",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "peter@yacapital.com",
+                     "date":  "2026-11-13",
+                     "subject":  "Your intern program"
+                 },
+                 {
+                     "to":  "info@teamfrancesco.com",
+                     "date":  "2026-11-13",
+                     "subject":  "Following up on today\u0027s call"
+                 },
+                 {
+                     "to":  "nicole@fortunetitle.com",
+                     "date":  "2026-11-13",
+                     "subject":  "Following up on my voicemail"
+                 },
+                 {
+                     "to":  "steve@librett.com",
+                     "date":  "2026-11-13",
+                     "subject":  "New Rochelle\u0027s lead certificate rule"
+                 },
+                 {
+                     "to":  "ldibartolomeo@atlpartners.com",
+                     "date":  "2026-11-13",
+                     "subject":  "Your first year as COO"
+                 },
+                 {
+                     "to":  "jason@rentaloptionsmgmt.com",
+                     "date":  "2026-11-13",
+                     "subject":  "After speaking with Mya"
+                 },
+                 {
+                     "to":  "dick.zona@zonaproperties.com",
+                     "date":  "2026-11-13",
+                     "subject":  "After-hours leasing calls"
+                 },
+                 {
+                     "to":  "contact@tarvinrealtors.com",
+                     "date":  "2026-11-13",
+                     "subject":  "Passaic rent control and your rentals"
+                 },
+                 {
+                     "to":  "justinassociates@theagencyre.com",
+                     "date":  "2026-11-13",
+                     "subject":  "After speaking with Maria"
+                 },
+                 {
+                     "to":  "christina@christinagibbonsgroup.com",
+                     "date":  "2026-11-13",
+                     "subject":  "$240M last year from one team"
+                 },
+                 {
+                     "to":  "info@henryjaustin.org",
+                     "date":  "2026-11-13",
+                     "subject":  "Scheduling at the call center"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-13",
+                     "subject":  "LA Fundraiser "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-13",
+                     "subject":  "RE: LA Fundraiser "
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-13",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "diya.mathews@chugh.com",
+                     "date":  "2026-11-13",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "executive.director@nj.tie.org",
+                     "date":  "2026-11-13",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "sid@fmkinfra.com",
+                     "date":  "2026-11-13",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-15",
+                     "subject":  "LA Summit dinner Eventbrite"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-15",
+                     "subject":  "LA Gathering Run of Show "
+                 },
+                 {
+                     "to":  "hmiller@lionsgate.com",
+                     "date":  "2026-11-15",
+                     "subject":  "Adam Fogelson | Unity Student Leadership Gathering, Thursday, November 19"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-15",
+                     "subject":  "Adam Fogelson | Unity Student Leadership Gathering, Thursday, November 19"
+                 },
+                 {
+                     "to":  "service@goldcpm.com",
+                     "date":  "2026-11-15",
+                     "subject":  "Following up on my voicemail"
+                 },
+                 {
+                     "to":  "hmiller@lionsgate.com",
+                     "date":  "2026-11-15",
+                     "subject":  "Adam Fogelson | Unity Leadership Gathering, Thursday, November 19"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-15",
+                     "subject":  "Adam Fogelson | Unity Leadership Gathering, Thursday, November 19"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-15",
+                     "subject":  "RE: LA Gathering Run of show"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-15",
+                     "subject":  "LA gathering Program"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-16",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-16",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-16",
+                     "subject":  "LA Fundraiser"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-16",
+                     "subject":  "LA Gathering PDF \u0026 Pamphlet, Unity Syllabus "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-16",
+                     "subject":  "RE: LA Gathering PDF \u0026 Pamphlet, Unity Syllabus "
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-16",
+                     "subject":  "RE: LA Gathering PDF \u0026 Pamphlet, Unity Syllabus "
+                 },
+                 {
+                     "to":  "shiju.krishnan@hotmail.com",
+                     "date":  "2026-11-17",
+                     "subject":  "RE: Harsh/TiE/Shiju\u003c\u003eKen"
+                 },
+                 {
+                     "to":  "assetforge1@gmail.com",
+                     "date":  "2026-11-17",
+                     "subject":  "RE: Harsh/TiE/Shiju\u003c\u003eKen"
+                 },
+                 {
+                     "to":  "ehernandez@petrabestrealty.com",
+                     "date":  "2026-11-17",
+                     "subject":  "AI In Petra Realty"
+                 },
+                 {
+                     "to":  "orders@rainforestdistribution.com",
+                     "date":  "2026-11-17",
+                     "subject":  "Following up on my call"
+                 },
+                 {
+                     "to":  "matthew@sydor.com",
+                     "date":  "2026-11-17",
+                     "subject":  "Following up on my call"
+                 },
+                 {
+                     "to":  "dfriedman@chemedhealth.org",
+                     "date":  "2026-11-17",
+                     "subject":  "Following up on my call"
+                 },
+                 {
+                     "to":  "michael@mdsquaredpropertygroup.com",
+                     "date":  "2026-11-17",
+                     "subject":  "Following up on my call"
+                 },
+                 {
+                     "to":  "tnardone@cp-management.com",
+                     "date":  "2026-11-17",
+                     "subject":  "Following up on my voicemail"
+                 },
+                 {
+                     "to":  "nelson@chenagency.com",
+                     "date":  "2026-11-17",
+                     "subject":  "Following up on my call"
+                 },
+                 {
+                     "to":  "spiciarich@windrose.com",
+                     "date":  "2026-11-17",
+                     "subject":  "Following up on my call"
+                 },
+                 {
+                     "to":  "sgeedipalli@simanor.com",
+                     "date":  "2026-11-17",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-17",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "sgeedipalli@simanor.com",
+                     "date":  "2026-11-17",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-17",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-18",
+                     "subject":  "RE: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "maggie.ajello@citadelsecurities.com",
+                     "date":  "2026-11-18",
+                     "subject":  "Re: [EXTERNAL] RE: Kenneth from Seton Hall - Thank you"
+                 },
+                 {
+                     "to":  "info@newventureescrow.com",
+                     "date":  "2026-11-18",
+                     "subject":  "Following up on my call"
+                 },
+                 {
+                     "to":  "jordan.cila@citadelsecurities.com",
+                     "date":  "2026-11-18",
+                     "subject":  "RE: Kenneth from Seton Hall - Thank you"
+                 },
+                 {
+                     "to":  "maggie.ajello@citadelsecurities.com",
+                     "date":  "2026-11-18",
+                     "subject":  "RE: Kenneth from Seton Hall - Thank you"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-18",
+                     "subject":  "Re: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "sgeedipalli@simanor.com",
+                     "date":  "2026-11-18",
+                     "subject":  "Re: Meet to define SHU campaign"
+                 },
+                 {
+                     "to":  "olivia.simpson@sohohouse.com",
+                     "date":  "2026-11-18",
+                     "subject":  "RE: 11.19.26 / Unity - Welcome Dinner"
+                 },
+                 {
+                     "to":  "chris.smith@sohohouse.com",
+                     "date":  "2026-11-18",
+                     "subject":  "RE: 11.19.26 / Unity - Welcome Dinner"
+                 },
+                 {
+                     "to":  "privateevents.losangeles@sohohouse.com",
+                     "date":  "2026-11-18",
+                     "subject":  "RE: 11.19.26 / Unity - Welcome Dinner"
+                 },
+                 {
+                     "to":  "olivia.simpson@sohohouse.com",
+                     "date":  "2026-11-18",
+                     "subject":  "RE: 11.19.26 / Unity - Welcome Dinner"
+                 },
+                 {
+                     "to":  "sandy.suresh@joulent.com",
+                     "date":  "2026-11-18",
+                     "subject":  "RE: Joulent- AI Engineer, Company Brain"
+                 },
+                 {
+                     "to":  "harsh.mulik@humlife360.com",
+                     "date":  "2026-11-18",
+                     "subject":  "TiE NJ Speaker Night"
+                 },
+                 {
+                     "to":  "sgeedipalli@simanor.com",
+                     "date":  "2026-11-18",
+                     "subject":  "TiE NJ Speaker Night"
+                 },
+                 {
+                     "to":  "olivia.simpson@sohohouse.com",
+                     "date":  "2026-11-19",
+                     "subject":  "RE: 11.19.26 / Unity - Welcome Dinner"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-19",
+                     "subject":  "RE: 11.19.26 / Unity - Welcome Dinner"
+                 },
+                 {
+                     "to":  "olivia.simpson@sohohouse.com",
+                     "date":  "2026-11-19",
+                     "subject":  "RE: 11.19.26 / Unity - Welcome Dinner"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-19",
+                     "subject":  "RE: 11.19.26 / Unity - Welcome Dinner"
+                 },
+                 {
+                     "to":  "jason.dunn@sohohouse.com",
+                     "date":  "2026-11-19",
+                     "subject":  "RE: UNITY 11/19"
+                 },
+                 {
+                     "to":  "avwh@sohohouse.com",
+                     "date":  "2026-11-19",
+                     "subject":  "RE: UNITY 11/19"
+                 },
+                 {
+                     "to":  "olivia.simpson@sohohouse.com",
+                     "date":  "2026-11-19",
+                     "subject":  "RE: UNITY 11/19"
+                 },
+                 {
+                     "to":  "john@unitymanagement.co",
+                     "date":  "2026-11-19",
+                     "subject":  "RE: UNITY 11/19"
+                 },
+                 {
+                     "to":  "jordan.cila@citadelsecurities.com",
+                     "date":  "2026-11-20",
+                     "subject":  "FW: Kenneth from Seton Hall - Thank you"
+                 },
+                 {
+                     "to":  "bryce.dolan@citadelsecurities.com",
+                     "date":  "2026-11-20",
+                     "subject":  "RE: CitSec Chat"
+                 },
+                 {
+                     "to":  "dylan.ankersen@citadelsecurities.com",
+                     "date":  "2026-11-20",
+                     "subject":  "RE: CitSec Chat"
+                 },
+                 {
+                     "to":  "maggie.ajello@citadelsecurities.com",
+                     "date":  "2026-11-20",
+                     "subject":  "RE: CitSec Chat"
+                 },
+                 {
+                     "to":  "isabella.mcclary@citadelsecurities.com",
+                     "date":  "2026-11-20",
+                     "subject":  "RE: CitSec Chat"
+                 }
+             ]
+}
