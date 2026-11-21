@@ -11,7 +11,7 @@ how_met: cold
 status: replied
 first_touch: 2026-11-01
 first_touch_note: "Kenneth's LinkedIn DM ('Hey Jordan, I'll keep it short...') was sent at 3:56 PM on a day BEFORE Wed 10-28. The exact date is unknown, so it isn't on the ledger until Kenneth gives it."
-last_touch: 2026-11-01
+last_touch: 2026-11-18
 next_touch: ""
 email: jordan.cila@citadelsecurities.com
 email_status: verified
@@ -33,6 +33,7 @@ first_touch_mailbox: outlook
 
 ## Touchpoints
 
+- 2026-11-18 - **Follow-up SENT** by Kenneth (email, re-engage; mark_sent printed its generic "first touch" label, first_touch stays 11-01). Logged via `bin/network/mark_sent.py --reengage`.
 - 2026-11-01 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - (date unknown, before 10-28) Kenneth sent a LinkedIn DM: soccer-to-sales story plus S&T advice, asking for 15 minutes by phone, Wed/Fri.
 - 2026-10-28 20:38: Jordan REPLIED on LinkedIn (three emoji reactions, then "Please send me an email at Jordan.cila@citadelsecurities.com and we can get time scheduled. Thanks").
@@ -50,6 +51,7 @@ first_touch_mailbox: outlook
 - 2026-11-17: Follow-up drafted at Kenneth's request, threaded reply to the 11-12 thank-you, To Jordan only: nudges the two-colleague intros, offers Maggie to set times. In SHU Drafts, NOT SENT. The Jenny Xia intro ask (connect/drafts/2026-11-14.md) still waits for Jordan's reply.
 - 2026-11-20 13:14 ET: **Intro #1 delivered.** Bryce Dolan (FICC Sales, reports to Jordan) emailed Kenneth ("My manager Jordan Cila mentioned you reached out"), cc Maggie Ajello, Dylan Ankersen and Isabella McClary, asking for a call the week of 11-30. See bryce-dolan.md. Intro #2 is not yet identified. Whether the 11-17 follow-up was ever sent is not on file.
 - 2026-11-20 (goal-run): Tried to settle "intro #2 not yet identified" by WebSearching Dylan Ankersen and Isabella McClary (plain name + "Citadel Securities" + `site:linkedin.com`) — zero public hits for either. The cc confirms both work at Citadel Securities (internal email) but not their seat, so neither clears the CRM's five-field gate on public sourcing alone. **Negative result, not a new contact**: whether either is "intro #2" (or neither — Jordan may still name someone new) stays Kenneth's own read of the thread or the 11-30-week call, not a research gap. See bryce-dolan.md.
+- 2026-11-21 (OUTCRY, SHU mailbox read via M365, read-only) settles "whether the 11-17 follow-up was ever sent": **YES.** 2026-11-18 14:47 ET it went out from SHU Sent Items, To Jordan, cc Maggie ("Following up on my note from last week... introducing me to the two colleagues you mentioned"). 16:21 ET Maggie replied offering Fri 11-20 at 10:30-11:15, 12pm or 1-2pm "with Jordan for a 15 min call". 16:27 ET Kenneth took 1-2pm. Calendar: "Call: Kenneth Lionel / Jordan Cila", organizer Jordan, **Fri 2026-11-20 13:00-13:15 ET, Kenneth dials 305-753-5836.** 2026-11-20 12:58 ET Kenneth forwarded the 11-12 thank-you to Jordan with his resume ("Just pushing this to the top of your inbox"). Bryce's intro email followed at 13:14 ET. **Whether the 13:00 call was HELD, and what Jordan said, is NOT on file:** Kenneth's word only. Ledger: mark_sent --reengage --date 2026-11-18 + mark_reply --date 2026-11-18 --booked (logged 11-21). Maggie is out of office until Mon 11-23 (auto-reply 11-20).
 
 ## Next
 

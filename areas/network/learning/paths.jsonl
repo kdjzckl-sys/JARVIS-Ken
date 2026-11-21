@@ -40,3 +40,4 @@
 {"id": "aaron-karl-van-kan", "rung": "cold", "move": "park", "hooks": [], "frozen_at": "2026-11-20"}
 {"id": "mathew-brodman", "rung": "cold", "move": "park", "hooks": [], "frozen_at": "2026-11-20"}
 {"id": "mack-dalrymple", "rung": "cold", "move": "park", "hooks": [], "frozen_at": "2026-11-20"}
+{"id": "bryce-dolan", "rung": "intro", "move": "ask_for_intro", "hooks": [], "frozen_at": "2026-11-20"}

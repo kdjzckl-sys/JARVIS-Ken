@@ -460,3 +460,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-21 16:25] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-21-pirate-alumni-refire.md (turns=38, cost=$3.0135)
 [2026-11-21 16:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-21-markets-close.md (turns=30, cost=$1.4541)
 [2026-11-21 16:52] wfloop outcry-jobs-open: per-run cap $12 hit at $12.31 (run stopped mid-way). Raise max_budget_usd in os\career\loops\jobs.wfloop.json; finished agents resume from cache the same day.
+[2026-11-21 17:32] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8467)
