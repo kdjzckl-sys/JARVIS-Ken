@@ -129,7 +129,7 @@ Surface these in `/weekly` as one line each, no editorializing.
 
 When a task needs a tool outside your context, pick the **most precise path first**. Never default to the browser when a connector exists.
 
-1. **CONNECTOR** — if a direct integration exists, use it. Fastest, most reliable. Gmail (hermes-mail), Google Drive / Calendar, Supabase, Canva, M365.
+1. **CONNECTOR** — if a direct integration exists, use it. Fastest, most reliable. Gmail (hermes-mail), Google Drive / Calendar, Supabase, Canva, M365, Framer (official remote MCP `https://mcp.framer.com/mcp`, connected from the Claude Directory, OAuth with Kenneth's Framer account; added 2026-11-21).
 2. **BROWSER** — only when no connector covers it.
    - Headless / scheduled dispatch → **playwright MCP** (`.mcp.json`; no Desktop dependency, survives Task Scheduler).
    - Interactive desktop session → the Claude-in-Chrome connector (Desktop + paired extension, awake only).
@@ -140,6 +140,7 @@ When a task needs a tool outside your context, pick the **most precise path firs
 
 - Web research / ingestion → **mercedes | bugatti | ford** (Exa + Firecrawl MCP — *planned, not yet wired; use WebSearch/WebFetch until then*)
 - Design / visual assets → **pagani | midas | aston** (Canva MCP = the real "Claude Design" path)
+- Websites and landing pages built in Framer → the **Framer connector** (pages, layouts, content, CMS collections), from JARVIS or **stark**; **ultron** reviews its tool list once before first use
 - Browser automation (headless) → whichever worker owns the task, via **playwright MCP**
 - LinkedIn / CRM (interactive) → **extro**
 - Quant / market data → **kenny**
