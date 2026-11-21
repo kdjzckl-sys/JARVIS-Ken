@@ -1,0 +1,6 @@
+{
+  "run_id": "",
+  "status": "refused",
+  "error": "PreToolUse:Workflow hook error: [python -I -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or 'C:/Users/lionelke/Downloads/JARVIS','bin','agents','ram-floor.py');sys.exit(0) if not os.path.isfile(p) else runpy.run_path(p,run_name='__main__')\"]: ram-floor: refused this Workflow launch. Free RAM is 1276 MB, below the 1500 MB floor (waited 45s). A new agent here risks Claude Code's low-memory reaper killing every open seat and tab (2026-10-27). Do NOT retry in a loop. Finish with the agents already running, do the work inline, or tell Kenneth how much is free so he can close an app. Floor: bin/agents/ram-floor.json.",
+  "summary": ""
+}
