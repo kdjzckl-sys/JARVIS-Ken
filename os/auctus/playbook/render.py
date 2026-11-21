@@ -70,9 +70,11 @@ def read_sector(slug: str) -> dict:
 
 
 def sectors() -> list[dict]:
-    """What --lead matches against: the standalone industry editions once they exist, else the old sector files."""
-    eds = editions()
-    return eds if eds else [read_sector(Path(p).stem) for p in sorted(glob.glob(str(SECTORS / "*.md")))]
+    """What --lead matches against: per industry, the standalone edition if it exists, else the old sector file
+    (which --lead then renders as the generalist edition, since sector files are evidence only now)."""
+    eds = {e["slug"]: e for e in editions()}
+    old = [read_sector(Path(p).stem) for p in sorted(glob.glob(str(SECTORS / "*.md")))]
+    return [eds.get(s["slug"], s) for s in old] + [e for k, e in eds.items() if k not in {s["slug"] for s in old}]
 
 
 def read_edition(slug: str) -> dict:

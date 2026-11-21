@@ -1,4 +1,5 @@
-"""Matcher and assembler checks for render.py. py -3 -I os/auctus/playbook/test_render.py"""
+"""Matcher, assembly and layout checks for render.py. py -3 -I os/auctus/playbook/test_render.py"""
+import re
 import sys
 from pathlib import Path
 
@@ -20,27 +21,63 @@ CASES = [
 ]
 
 bad = 0
+
+
+def fail(msg):
+    global bad
+    bad += 1
+    print("FAIL", msg)
+
+
 for lead, want in CASES:
     got = R.match_sector(lead)
     got = got["slug"] if got else None
     if got != want:
-        bad += 1
-        print("FAIL", lead["primary"][:50], "| want", want, "got", got)
+        fail(f"{lead['primary'][:50]} | want {want} got {got}")
 
-# assembly: every marker filled for every edition, generic leaves none behind, sources carried through
-for s in [None] + R.sectors():
-    md = R.assemble(s)
-    if "<!-- sector:" in md:
-        bad += 1
-        print("FAIL markers left in", s and s["slug"])
-    if s and not all(s["parts"].get(k) for k in R.MARKERS):
-        bad += 1
-        print("FAIL empty part in", s["slug"], [k for k in R.MARKERS if not s["parts"].get(k)])
-    if "Legal disclaimer" not in md:
-        bad += 1
-        print("FAIL legal disclaimer missing", s and s["slug"])
-    if "Dropped-claims" in md:
-        bad += 1
-        print("FAIL internal note leaked", s and s["slug"])
-print(f"render tests: {'ok' if not bad else str(bad) + ' failed'} ({len(CASES)} match cases, {len(R.sectors()) + 1} editions)")
+# the generalist edition: no sector inserts left, the legal disclaimer kept, the internal note never shown
+core = R.assemble(None)
+if "<!-- sector:" in core:
+    fail("markers left in the generalist edition")
+if "Legal disclaimer" not in core:
+    fail("legal disclaimer missing from the generalist edition")
+if "Dropped-claims" in core:
+    fail("internal note leaked into the generalist edition")
+
+# every industry edition stands alone: its own title, the four leak chapters, a scorecard, a worksheet, sources,
+# known callout labels only, no tier price in writing, no frontmatter in the body
+eds = R.editions()
+for e in eds:
+    md = R.assemble_edition(e)
+    s = e["slug"]
+    if not re.search(r"(?m)^# \S", md):
+        fail(f"{s}: no title")
+    if not e.get("match"):
+        fail(f"{s}: no match line (--lead can't route to it)")
+    if md.lstrip().startswith("---"):
+        fail(f"{s}: frontmatter in body")
+    if not re.search(r"(?mi)^## .*sources", md):
+        fail(f"{s}: no Sources section")
+    if not re.search(r"(?m)^\|.*\|\s*Score", md):
+        fail(f"{s}: no scorecard table")
+    if "____" not in md:
+        fail(f"{s}: no worksheet blanks")
+    if re.search(r"\$\s?(2,500|7,500|15,000)\b", md):
+        fail(f"{s}: a diagnostic price is written in")
+    for lab in re.findall(r"(?m)^>\s*\*\*([^*]+?)\.?\*\*", md):
+        if lab.strip().rstrip(".").lower() not in R.CALLOUTS:
+            fail(f"{s}: unknown callout label {lab!r}")
+    html = R.to_html(md, e.get("title", s), False, e)
+    for part in ("coverpage", "backpage", "Draft"):
+        if part not in html:
+            fail(f"{s}: {part} missing from the page")
+
+# layout pieces render
+h = R.md_html("> **Quick win this week.** Do the thing.\n\n!! 61% | same day | Buildium\n\n<!-- pagebreak -->\n\n"
+              "| Question | Leak | Score (0-2) |\n|---|---|---|\n| Do you? | 1 | |\n\n| Input | Yours |\n|---|---|\n| Leads | ____ |")
+for part in ('class="callout c-win"', 'class="stat"', 'class="pb"', "class='score'", 'class="box"', 'class="blank"'):
+    if part not in h:
+        fail(f"layout: {part} not rendered")
+
+print(f"render tests: {'ok' if not bad else str(bad) + ' failed'} ({len(CASES)} match cases, generalist + {len(eds)} industry editions)")
 sys.exit(1 if bad else 0)

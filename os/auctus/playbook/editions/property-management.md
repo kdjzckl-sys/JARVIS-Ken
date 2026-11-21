@@ -42,7 +42,7 @@ Plan on 90 minutes: 30 to read, 60 to pull your numbers. Before you start, get a
 
 ## Most requests are not ignored. They sit where nobody is watching
 
-A maintenance request enters the resident portal at 9:40 on a Saturday night. Nobody is alerted. The after-hours line rolls to a voicemail box that gets checked once a day. A leasing inquiry from a listing site lands in a shared inbox that three people can see and nobody owns.
+A maintenance request enters the resident portal at 9:40 on a Saturday night. Nobody is alerted. The after-hours line rolls to a voicemail box that gets checked once a day. A leasing inquiry from a listing site sits in a shared inbox that nobody owns.
 
 !! 61% | of 1,500 US renters said they expect a reply from their property manager the same day or faster | Buildium 2026
 
@@ -72,7 +72,7 @@ That is what renters say they expect. It is not a measured response time, and th
 3. Route emergencies to a named on-call person, with an escalation to a second person if nobody answers in a set number of minutes.
 4. Put a reply clock on leasing inquiries and a link to book a showing in the first message.
 
-> **Where AI helps, where a person decides.** AI helps with sorting. It can tell an emergency from a routine request, send the acknowledgment, draft the first leasing reply and nudge the owner of a queue when a clock runs out. A person decides what counts as an emergency under your management agreements, who goes on call, and what gets said to an upset owner. The system should never be the only thing that answers a flood.
+> **Where AI helps, where a person decides.** AI helps with sorting. It can tell an emergency from a routine request, send the acknowledgment, draft the first leasing reply and nudge the owner of a queue when a clock runs out. A person decides what counts as an emergency under your management agreements, who goes on call, and what gets said to an upset owner.
 
 > **Quick win this week.** Pull last week's leasing inquiries from your busiest listing source and mark the time of the first reply on 25 of them. Then call your own after-hours line at 9 p.m. on a Friday and write down what happens.
 
@@ -111,7 +111,7 @@ The lateness is a problem. The silence is what gets written in the review.
 
 **An analogy, labeled as one.** The best evidence on reminders comes from clinics, not from housing. A BMJ Open meta-analysis of randomized trials (Robotham and colleagues, 2016) found electronic reminders cut no-shows by about a quarter in relative terms, with a pooled no-show rate of 15% for notified patients against 21% for those not notified. I found no verified study of reminders for showings, vendor windows or maintenance visits. Treat it as direction from another setting.
 
-> **Where AI helps, where a person decides.** AI helps send the confirmations and reminders, read the vendor's reply and flag a work order where no confirmation came back. A person picks the vendor, decides when to reschedule an emergency ahead of a routine job, and handles the vendor who keeps missing windows.
+> **Where AI helps, where a person decides.** AI helps send the confirmations and reminders, read the vendor's reply and flag a work order where no confirmation came back. A person picks the vendor, decides when to reschedule an emergency ahead of a routine job, and deals with the vendor who keeps missing windows.
 
 > **Quick win this week.** Pick your five most-used vendors. For each, ask whether the resident gets any message between "scheduled" and "completed." If the answer is no, add one reminder text this week for one branch.
 
@@ -147,7 +147,7 @@ I found no verified published figure on how often estimates change after approva
 2. Put the approved estimate beside the final invoice on every work order, so a variance is visible to the owner and the manager at once.
 3. Send written notice for any charge to a resident before it posts.
 
-> **Where AI helps, where a person decides.** AI helps build the approval request, attach the estimate and photos, flag every invoice that exceeds its approved estimate, and write the plain-language explanation of the difference. A person decides whether to approve a variance, whether to absorb a cost the firm caused, and how to handle an owner who is angry.
+> **Where AI helps, where a person decides.** AI helps build the approval request, attach the estimate and photos, flag every invoice that exceeds its approved estimate, and draft the explanation of the difference. A person decides whether to approve a variance, whether to absorb a cost the firm caused, and how to handle an owner who is angry.
 
 > **Quick win this week.** Pick the last ten repairs that went over an owner's threshold. Check whether a timestamped approval exists for each. For any that lack one, write down who approved and how.
 
@@ -186,7 +186,7 @@ Both numbers come from software vendors. Both measure what renters say they plan
 2. Put one paragraph on each owner statement: what changed this month, in two or three sentences.
 3. Tell the owner at move-out and at re-lease milestones, in a message that is not the statement.
 
-> **Where AI helps, where a person decides.** AI helps draft the completion note from the vendor's notes and photos, summarize the month on a statement, and spot a work order that has sat in one status past your limit. A person reads the note before it goes, decides what to say when the news is bad, and calls the owner who has had two bad months in a row.
+> **Where AI helps, where a person decides.** AI helps draft the completion note from the vendor's notes and photos, summarize the month on a statement, and spot a work order that has sat in one status past your limit. A person reads the note before it goes, decides what to say when the news is bad, and calls the owner who is upset.
 
 > **Quick win this week.** Take one owner statement you sent last month and add three plain sentences at the top: what changed, why, and what happens next. Send it to one owner and ask if it was clearer.
 

@@ -22,6 +22,30 @@ $script:KitSidUsers    = 'S-1-5-32-545'
 $script:KitStRel       = 'os\forge\st-autosend'
 $script:KitKitFiles    = @('sender-kit.ps1', 'promote.ps1', 'install-sender-task.ps1', 'preflight.ps1')
 
+# System tools are called by FULL PATH, never through PATH: lionelke can write directories on
+# its own PATH (measured: Git's /usr/bin answers `whoami.exe` from a Git Bash parent), and a
+# planted icacls.exe or schtasks.exe would run elevated. The folder comes from the shell API,
+# not from %SystemRoot%.
+$script:KitSys = [Environment]::GetFolderPath([Environment+SpecialFolder]::System)
+
+# Runs a System32 tool. Returns stdout lines and the exit code; stderr is folded in only with
+# -WithStderr. Never throws on stderr (PS 5.1 turns native stderr into an error under Stop).
+function Invoke-KitNative([string]$Exe, [string[]]$ArgList, [switch]$WithStderr) {
+    $path = Join-Path $script:KitSys $Exe
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "system tool missing: $path" }
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        if ($WithStderr) { $out = & $path @ArgList 2>&1 } else { $out = & $path @ArgList 2>$null }
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $old
+    }
+    $lines = @($out | ForEach-Object {
+        if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { [string]$_ } })
+    return [pscustomobject]@{ Code = $code; Lines = $lines }
+}
+
 function Write-KitError([string]$Message) {
     [Console]::Error.WriteLine("ERROR: $Message")
 }
@@ -458,8 +482,8 @@ function Revoke-KitLogonRight([string]$Account, [string]$Right) {
 function Invoke-KitIcacls([string[]]$IcaclsArgs, [switch]$Apply) {
     $shown = ($IcaclsArgs | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }) -join ' '
     if (-not $Apply) { Write-Host "  [plan] icacls $shown"; return }
-    $out = & icacls.exe @IcaclsArgs 2>&1
-    if ($LASTEXITCODE -ne 0) { throw "icacls exited $LASTEXITCODE`: icacls $shown`n$($out -join "`n")" }
+    $r = Invoke-KitNative 'icacls.exe' $IcaclsArgs -WithStderr
+    if ($r.Code -ne 0) { throw "icacls exited $($r.Code): icacls $shown`n$($r.Lines -join "`n")" }
     Write-Host "  [done] icacls $shown"
 }
 

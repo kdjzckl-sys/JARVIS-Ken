@@ -273,7 +273,7 @@ if (Test-Path -LiteralPath (Join-Path $PythonSource 'python.exe')) {
     $links = @(Get-ChildItem -LiteralPath $PythonSource -Recurse -Force -ErrorAction SilentlyContinue | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
     $why = "$PythonSource ($($dll.Name -join ','))"
     if ($hooks.Count -gt 0 -or $links.Count -gt 0) { Add-Result 'BLOCKED' 'interpreter source' "$why holds startup hooks outside site-packages ($($hooks.FullName -join ', ')) or links ($($links.FullName -join ', ')): inspect before copying" }
-    else { Add-Result 'GO' 'interpreter source' "$why: no .pth/customize outside site-packages, no links. Lionelke can write this tree, so the copy is only as clean as it is today (README residual 5)." }
+    else { Add-Result 'GO' 'interpreter source' "${why}: no .pth/customize outside site-packages, no links. Lionelke can write this tree, so the copy is only as clean as it is today (README residual 5)." }
 } else {
     Add-Result 'BLOCKED' 'interpreter source' "no python.exe in $PythonSource"
 }

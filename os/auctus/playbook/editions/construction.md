@@ -36,13 +36,13 @@ Before you start, pull these from the systems you already run:
 - Final invoices next to the signed contracts for 20 recent jobs
 - Google reviews for each branch, last 24 months
 
-You do not need all of it. Start with what you have.
+Start with what you have.
 
 <!-- pagebreak -->
 
 ## Leak 1: Most quote requests are lost before an estimator ever calls
 
-The first company to answer usually gets the visit. The homeowner who filled out your form at 9 pm has also filled out three others.
+The homeowner who filled out your form at 9 pm has probably filled out three others.
 
 ### What it sounds like
 
@@ -54,7 +54,7 @@ These are composites I wrote to show the pattern. They are not quotes from real 
 
 ### Where it hides in your workflow
 
-A lead arrives by phone, web form, a lead service or a referral. In ServiceTitan or Housecall Pro it becomes a record. A dispatcher or CSR is meant to book an estimate visit. Often it goes to one estimator who is in an attic, in a truck or on another site. Nobody else sees it. After hours it sits until morning. On Monday there are 14 of them and the easy ones get called first.
+A lead arrives by phone, web form, lead service or referral. In ServiceTitan or Housecall Pro it becomes a record. Often it pings one estimator who is in an attic or on another site. Nobody else sees it. After hours it sits until morning. By Monday there is a pile, and the easy ones get called first.
 
 For commercial and bid work the same leak looks different. A bid invitation sits in a shared inbox. An RFI answer arrives after the answer was needed. Your customers there are general contractors and owners. They do not post reviews, so the leak shows up in your own logs.
 
@@ -68,15 +68,15 @@ For commercial and bid work the same leak looks different. A bid invitation sits
 2. Route every request to a queue, not a person. One owner watches the queue each hour.
 3. If a request is untouched after 15 minutes, it moves to the next estimator on the roster.
 4. Bid invitations and RFIs go in a log with an owner and a due date. Anything aging past its date alerts the project executive.
-5. Review the callback number every Monday at the branch meeting.
+5. Review the callback number every Monday.
 
-A word on the vendor claim. ServiceTitan's release note says leads that wait more than five minutes are "significantly less likely to convert into booked jobs." It gives no data for that. The note says the feature is available only on its Max and Virtual Agent plans. I cite it to show what the software vendors are selling toward, not as a fact about your market. Measure your own callback times. Source: https://help.servicetitan.com/release-hub/docs/convert-new-leads-into-booked-jobs-faster-with-speed-to-lead
+ServiceTitan's note also says leads that wait more than five minutes are less likely to book. It gives no data for that, and the feature is limited to its Max and Virtual Agent plans. I cite it to show what vendors sell toward, not as a fact about your market. Measure your own callback times. Source: https://help.servicetitan.com/release-hub/docs/convert-new-leads-into-booked-jobs-faster-with-speed-to-lead
 
-> **Where AI helps, where a person decides.** AI can text back every missed call and form in seconds, collect the address and the job type, and offer two visit windows. A person decides who gets the visit, what a rush job is worth and what you say to a lead that sounds like a bad fit. A person also owns the queue, so a fast text is followed by a real call.
+> **Where AI helps, where a person decides.** AI can text back every missed call and form in seconds, collect the address and job type, and offer two visit windows. A person decides who gets the visit and what a rush job is worth, and owns the queue so a fast text is followed by a real call.
 
-> **Quick win this week.** Put your own number into your web form and phone line as a test lead on a Saturday night. Time how long until a human responds. That one number will tell you more than any dashboard.
+> **Quick win this week.** Submit your own web form on a Saturday night. Time how long until a human responds.
 
-> **Watch out.** Automated texts fall under the Telephone Consumer Protection Act (47 U.S.C. 227), and some states add their own texting rules. Confirm your consent and opt-out setup before any automated text goes live. Source: https://www.law.cornell.edu/uscode/text/47/227
+> **Watch out.** Automated texts fall under the Telephone Consumer Protection Act (47 U.S.C. 227), and some states add texting rules. Confirm your consent and opt-out setup before any automated text goes live. Source: https://www.law.cornell.edu/uscode/text/47/227
 
 <!-- pagebreak -->
 
@@ -94,7 +94,7 @@ Composites I wrote, not real quotes.
 
 ### Where it hides in your workflow
 
-The contract says a start date. The schedule in Buildertrend, Procore or your field-service board says another. The foreman's phone says a third. Weather, a late material delivery or a crew pulled to a bigger job moves the real date. The office hears at 10 am. The homeowner hears when they call to ask. For service work the same thing happens by the hour: the tech runs long at the 9:00 and nobody tells the 11:00.
+The contract says one start date. The schedule in Buildertrend, Procore or your field-service board says another. The foreman's phone says a third. Weather, a late delivery or a crew pulled to a bigger job moves the real date. The homeowner hears when they call to ask. On service work it happens by the hour: the tech runs long at the 9:00 and nobody tells the 11:00.
 
 > **The number to pull.** Scheduled start (or arrival window) against actual start, by crew lead, for the last 60 days. Count every job or visit that started more than 30 minutes late, or more than one working day late for project work. Then count how many of those customers were told before it happened. The second count is the leak. Where it lives: your scheduling board and dispatch log. A target I suggest: every slip told to the customer the same day you know about it.
 
@@ -105,15 +105,15 @@ The contract says a start date. The schedule in Buildertrend, Procore or your fi
 3. For service calls, an "on my way" text with an ETA when the tech leaves the last job.
 4. A two-tap "running late" message the tech can send from the truck. It also tells dispatch.
 5. A schedule-change notice the moment any date moves, with the reason and the new date.
-6. For multi-week jobs, a rule: if a crew is pulled off a job, the customer hears before the next working day.
+6. If a crew is pulled off a multi-week job, the customer hears before the next working day.
 
-A note on evidence. The best research on reminders is from clinics, not from contractors. A BMJ Open meta-analysis of randomized trials (Robotham and colleagues, 2016) found electronic reminders cut patient no-shows by about a quarter in relative terms: a pooled no-show rate of 15% for notified patients against 21% for those not notified. I found no verified study of reminders for contractor arrival windows. Treat it as direction from another setting, nothing more. Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/
+The best research on reminders is from clinics, not contractors. A BMJ Open meta-analysis of randomized trials (Robotham and colleagues, 2016) found a pooled patient no-show rate of 15% with electronic reminders against 21% without. I found no verified study for contractor arrival windows. Treat it as direction from another setting. Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/
 
-> **Where AI helps, where a person decides.** AI can send the reminders, build the "on my way" text from the dispatch board and draft the schedule-change notice from the foreman's note. A person decides to move a crew, what to tell a homeowner whose start date slipped a second time and who gets the next open slot.
+> **Where AI helps, where a person decides.** AI can send the reminders, build the "on my way" text from the dispatch board and draft the schedule-change notice. A person decides to move a crew and what to tell a homeowner whose date slipped twice.
 
-> **Quick win this week.** Pick your three worst-reviewed jobs from the last year. Find the first date that slipped on each. Check whether the homeowner was told the same day. If not, that is your first rule.
+> **Quick win this week.** Take your three worst-reviewed jobs. Find the first date that slipped on each. Was the homeowner told that day?
 
-> **Watch out.** A start date in a signed contract is a promise you made in writing. Your state's home-improvement rules, and your contractor licensing board, may set what a contract must say about start and completion dates. Check the rules where you work. In New Jersey, the Division of Consumer Affairs home improvement rules are a place to start. Source: https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf
+> **Watch out.** A start date in a signed contract is a promise in writing. Your state's home-improvement rules and licensing board may set what a contract must say about start and completion dates. Check the rules where you work. Source for one state: https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf
 
 <!-- pagebreak -->
 
@@ -131,9 +131,9 @@ Composites I wrote, not real quotes.
 
 ### Where it hides in your workflow
 
-The estimate becomes a quote, the quote becomes a contract and the contract becomes a job in the system. Then the crew opens a wall and finds rot, or the homeowner asks for one more outlet. The foreman says "we'll take care of it." The work is done Tuesday. The change order is priced Friday, or at final invoice, when memory differs. On the commercial side the same thing happens with extra work done on a verbal go-ahead from a superintendent, then submitted weeks later.
+The estimate becomes a quote, the quote a contract, the contract a job in the system. Then the crew opens a wall and finds rot, or the homeowner asks for one more outlet. The foreman says "we'll take care of it." The work is done Tuesday. The change order is priced Friday, or at final invoice, when memories differ. On commercial work it is extra work on a verbal go-ahead from a superintendent, submitted weeks later.
 
-I looked for a verified figure on how often change orders are disputed or what they cost, and found none that survived checking. So this leak runs on your own records. The only outside signal I have is thin. The Consumer Federation of America's 2025 survey of consumer agencies (a small sample of 23 to 25 agencies, depending on which page you read) ranked Professional Services, which includes home improvement contractors, third among complaint categories, behind Automotive. The ranks are ordinal points, not counts or shares. Read it as "contractors are near the top of what agencies hear about," not as a number. Source: https://consumerfed.org/news/reports/consumer-agency-survey-report-2025/
+I found no verified figure on how often change orders are disputed or what they cost. This leak runs on your own records. The only outside signal is thin. The Consumer Federation of America's 2025 survey of consumer agencies (23 to 25 agencies, depending on the page) ranked Professional Services, which includes home improvement contractors, third among complaint categories, behind Automotive. The ranks are ordinal points, not counts. Read it as "contractors are near the top of what agencies hear about." Source: https://consumerfed.org/news/reports/consumer-agency-survey-report-2025/
 
 !! #3 | Professional Services, which includes home improvement contractors, ranked third among consumer-agency complaint categories (ordinal ranking from a 23 to 25 agency sample, not a count) | Consumer Federation of America, 2025
 
@@ -143,17 +143,17 @@ I looked for a verified figure on how often change orders are disputed or what t
 
 1. No change order, no changed work. The crew does not start extra work until the approval is on file. Put that in the foreman's handbook and in your contract.
 2. The change order goes to the customer as a text or email link that shows the new scope and price. Approval is one tap, with a timestamp.
-3. A field condition found on site gets a photo, a price and a written approval the same day.
-4. A weekly report of pending and unapproved change orders by job, aged by days. The project executive owns it.
+3. A field condition gets a photo, a price and written approval the same day.
+4. A weekly report of unapproved change orders by job, aged in days. The project executive owns it.
 5. The final invoice matches a document the customer already approved. No surprises on the last page.
 
-> **Where AI helps, where a person decides.** AI can draft the change order from the foreman's voice note and photos, price it from your price book and chase the approval. A person decides the price, whether to eat a small cost to keep a customer, and what to do about a dispute. A person also signs anything that changes the contract.
+> **Where AI helps, where a person decides.** AI can draft the change order from the foreman's voice note and photos, price it from your price book and chase the approval. A person sets the price, decides whether to eat a small cost to keep a customer and handles a dispute.
 
-> **Quick win this week.** Pull every job open today and list the ones with extra work done and no approved change order. Get those approved this week, before the crew leaves.
+> **Quick win this week.** List every open job with extra work done and no approved change order. Get those approved before the crew leaves.
 
-> **Watch out.** Two layers of rules apply to home work. Federal, in every state: the FTC's Cooling-Off Rule (16 CFR Part 429) covers a sale of $25 or more made at the buyer's home. The buyer can cancel until midnight of the third business day, and you have to tell them so in writing. There is a narrow exception where the buyer called you for a genuine emergency and waives the right in a signed, handwritten statement. Source: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429
+> **Watch out.** Two layers of rules apply to home work. Federal, in every state: the FTC's Cooling-Off Rule (16 CFR Part 429) covers a sale of $25 or more made at the buyer's home. The buyer can cancel until midnight of the third business day, and you have to tell them so in writing. There is a narrow exception where the buyer called you for a true emergency and waives the right in a signed, handwritten statement. Source: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429
 >
-> State: many states require home improvement contracts, and changes to them, to be in writing. New Jersey, for example, requires it for contracts above $500 (N.J.A.C. 13:45A-16.2). Source: https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf . For California and every other state, your contractor licensing board publishes the rules; I have not cited a California section here. I am not an attorney. Check with one before you change your contracts.
+> State: many states require home improvement contracts, and changes to them, to be in writing. New Jersey requires it for contracts above $500 (N.J.A.C. 13:45A-16.2). Source: https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf . For California and every other state, your contractor licensing board publishes the rules; I have not cited a California section here. I am not an attorney. Check with one before you change your contracts.
 
 <!-- pagebreak -->
 
@@ -171,25 +171,23 @@ Composites I wrote, not real quotes.
 
 ### Where it hides in your workflow
 
-The project manager knows the status. The foreman knows the status. The customer has a phone number and a feeling. Between the signed contract and the final invoice, nobody is assigned to tell the customer what is going on. Then the job ends. There is no closeout summary of what was built, what changed and what is covered. When the callback comes six months later, nobody on the phone knows the history.
-
-On commercial work the owner's representative learns about a delay from the next trade, not from you.
+The project manager knows the status. The foreman knows it. The customer has a phone number and a feeling. Between contract and final invoice, nobody is assigned to tell the customer what is going on. Then the job ends with no closeout summary of what was built, what changed and what is covered. When a callback comes six months later, nobody on the phone knows the history. On commercial work the owner's representative hears about a delay from the next trade.
 
 > **The number to pull.** The share of open jobs where the customer received a written status update in the last 7 days. If you do not track it, count by hand for ten open jobs. Also count warranty callbacks and complaints coded to "no update" or "did not know." Where it lives: your project software, your CRM notes and your warranty log. A target I suggest: every open residential job gets an update every week, even if it says nothing changed.
 
 ### The fix, in order
 
 1. A short weekly update on every open job: done this week, next week, anything that changed and why, two photos.
-2. Written from the foreman's notes and photos, reviewed by the project manager, sent on a fixed day.
+2. Built from the foreman's notes and photos, checked by the project manager, sent on a fixed day.
 3. A closeout package in plain words: what was built, every change order, how to reach you and what the warranty covers.
 4. A check-in call or message about two weeks after close. This is also the right moment to ask for a review, where your state's rules allow it.
 5. A warranty callback gets an owner and a same-day reply.
 
-> **Where AI helps, where a person decides.** AI can turn the foreman's notes and photos into the weekly update and draft the closeout package from the change order log. A person reads it before it goes out, decides what to say about a delay or a problem, and makes the call when a customer is upset.
+> **Where AI helps, where a person decides.** AI can turn the foreman's notes and photos into the weekly update and draft the closeout package from the change order log. A person reads it first and makes the call when a customer is upset.
 
-> **Quick win this week.** Pick five open jobs. Send each customer three lines today: what happened this week, what is next, anything that changed. Note how many reply with a thank you.
+> **Quick win this week.** Pick five open jobs. Send each customer three lines today: what happened, what is next, anything that changed.
 
-> **Watch out.** Updates by text need the same consent and opt-out care as any other text (47 U.S.C. 227). Do not promise a completion date in an update that you have not confirmed with the crew. A date you state in writing is a date you will be held to.
+> **Watch out.** Texted updates need the same consent and opt-out care as any text (47 U.S.C. 227). Do not state a completion date the crew has not confirmed. A date in writing is a date you will be held to.
 
 <!-- pagebreak -->
 
@@ -222,13 +220,13 @@ Score each question 0 (no), 1 (sometimes) or 2 (yes, every time, at every branch
 - **12 to 23:** You have a pattern. Find the leak with the lowest subtotal and start there.
 - **0 to 11:** The leaks are structural. Do not try to fix all four. Spend the first month measuring, then fix Leak 1 or Leak 3.
 
-If most of your poor reviews are about the work itself, a failed repair or a bad finish, stop. Software will not fix craft.
+If most poor reviews are about the work itself, a failed repair or a bad finish, software will not fix that.
 
 <!-- pagebreak -->
 
 ## What the leaks cost you: fill this in with your own numbers
 
-I will not give you an industry average. I could not find a source I trust for one, and an invented number is worse than none. Use your own.
+I will not give you an industry average. I found no source I trust, and an invented number is worse than none.
 
 | Input | Where it lives | Your number |
 |---|---|---|
@@ -259,7 +257,7 @@ I will not give you an industry average. I could not find a source I trust for o
 >
 > The prize: if each worst branch ran at the best rate, it would recover $54,000 minus $18,000 = $36,000 a month, so $72,000 a month across the two, or $864,000 a year, as an upper bound.
 >
-> Leak 3: 300 jobs a year, 39 with extra work done before written approval, $4,000 written off on each: 39 x $4,000 = $156,000 a year, before project-manager time. If the worst two branches ran at the best rate, the invented prize is $96,000 a year.
+> Leak 3: 60 jobs a year per branch. In the worst two, 15 jobs each have extra work with no approval on file. In the best three, 3 each. That is 39 jobs x $4,000 written off = $156,000 a year. If the worst two ran at the best rate, they would avoid 24 jobs, or $96,000 a year.
 
 <!-- pagebreak -->
 
@@ -267,13 +265,13 @@ I will not give you an industry average. I could not find a source I trust for o
 
 **Week 1: measure.** Owner: GM or operations lead. Pull the six numbers from the "number to pull" boxes. Score the 16 questions. Name one owner for each leak. Do not change anything yet. You need a baseline.
 
-**Week 2: fix the biggest leak.** Owner: the leak's owner. If you cannot decide, start with Leak 1 if your callback gap is over a day, or Leak 3 if you sell at the customer's home or any job has extra work with no approval on file. Start at your worst two branches, and keep your best two as a comparison.
+**Week 2: fix the biggest leak.** Owner: the leak's owner. If you cannot decide, start with Leak 1 if callbacks take over a day, or Leak 3 if you sell at the customer's home or any job has extra work with no approval on file. Start at your worst two branches and keep the best two as a comparison.
 
-**Week 3: fix the second leak.** Owner: that leak's owner. Same method. Do not start a third until the first two have run for a full week.
+**Week 3: fix the second leak.** Owner: that leak's owner. Same method. Hold the third until the first two have run a full week.
 
 **Week 4: review.** Owner: GM. Pull the same numbers again, by branch. Compare against week 1. Keep what moved, drop what did not and decide what to roll out to the other branches.
 
-Put one leak number on each branch manager's scorecard. What they are reviewed on moves. What they are not reviewed on gets switched off the first busy week.
+Put one leak number on each branch manager's scorecard. What they are not reviewed on gets switched off the first busy week.
 
 <!-- pagebreak -->
 
@@ -287,7 +285,7 @@ Automation makes a process faster. It does not fix a process that does not exist
 4. **Consent.** You have permission to text the people you plan to text, and every text has opt-out language. See the TCPA note above.
 5. **A price book.** Change order approval needs one standard price to approve.
 6. **Your contracts say what you do.** If the contract does not require a written change order, the process will be ignored. Have your attorney read it, along with the FTC Cooling-Off notice where it applies.
-7. **Foremen are on board.** The people on site have to use the tool. If it takes five minutes on a phone, it will not get used.
+7. **Foremen are on board.** If the tool takes five minutes on a phone, it will not get used.
 8. **A 30-day baseline.** Without it you will never know what worked.
 
 If four or more of these are false, fix them first. It is cheaper and it is the real work.
@@ -298,23 +296,23 @@ If four or more of these are false, fix them first. It is cheaper and it is the 
 
 A diagnostic finds your leaks with your own data, before anyone proposes a build.
 
-**What we read.** Your lead and call logs, estimate and bid records, change order log, schedule against actual start dates, a sample of final invoices against signed contracts, warranty callbacks and Google reviews by branch. We work from the systems you already run: ServiceTitan, Housecall Pro, JobNimbus, Buildertrend or Procore.
+**What we read.** Your lead and call logs, estimate and bid records, change order log, schedule against actual start dates, a sample of final invoices against signed contracts, warranty callbacks and Google reviews by branch. We work from the systems you already run.
 
-**Who we talk to.** The owner or GM, the operations lead, one or two project managers or estimators, a dispatcher or CSR and a foreman. We want to hear how the work really moves, not how the org chart says it does.
+**Who we talk to.** The owner or GM, the operations lead, a project manager or estimator, a dispatcher or CSR and a foreman. We want to hear how the work moves, not how the org chart says it does.
 
-**What you get.** The four leaks ranked by what they cost you, branch by branch. A scorecard per branch. A fix order and a written plan for the first fix. An honest answer on whether you should do it with your own team.
+**What you get.** The four leaks ranked by cost, branch by branch. A scorecard per branch. A fix order and a written plan for the first fix. An honest answer if your own team should do it.
 
 **How long it takes.** About a week for a single region or up to ten branches. Two to three weeks for several regions or a larger group. Scope sets the length.
 
 **What it costs.** The fee is quoted on the call, based on size and scope. The full fee is credited to the build if you go ahead with one.
 
-I am not promising a result. I have not run this for enough contractors to tell you what percent your callbacks will improve, and I will not guess in writing.
+I am not promising a result. I have not run this for enough contractors to tell you what will improve, and I will not guess in writing.
 
 <!-- pagebreak -->
 
 ## Templates you can use today
 
-Edit the brackets. Have your attorney read anything that touches your contract.
+Edit the brackets. None promise a result or a date the crew has not confirmed. Have your attorney read anything that touches your contract.
 
 **1. Missed-call or form text-back (Leak 1)**
 
@@ -332,15 +330,13 @@ Edit the brackets. Have your attorney read anything that touches your contract.
 
 "[Name], here is your week. Done: [item]. Next week: [item]. Changed: [item and why, or 'nothing']. Photos attached. Questions? Call [Name] at [number]. Reply STOP to opt out."
 
-None of these promise a result or a date you have not confirmed with the crew.
-
 <!-- pagebreak -->
 
 ## Sources
 
 All accessed 2026-11-20 unless noted.
 
-1. ServiceTitan, release notes, *Convert new leads into booked jobs faster with Speed to Lead*, dated June 23, 2026. https://help.servicetitan.com/release-hub/docs/convert-new-leads-into-booked-jobs-faster-with-speed-to-lead . Vendor claim: text to every new lead within 30 seconds; "leads that wait more than five minutes are significantly less likely to convert"; no data given; Max and Virtual Agent plans; USA and Canada.
+1. ServiceTitan, release notes, *Convert new leads into booked jobs faster with Speed to Lead*, dated June 23, 2026. https://help.servicetitan.com/release-hub/docs/convert-new-leads-into-booked-jobs-faster-with-speed-to-lead . Vendor claim: text to every new lead within 30 seconds; says leads waiting over five minutes are less likely to book; no data given; Max and Virtual Agent plans; USA and Canada.
 2. Telephone Consumer Protection Act, 47 U.S.C. 227 (Cornell LII). https://www.law.cornell.edu/uscode/text/47/227
 3. Federal Trade Commission, Cooling-Off Period for Sales Made at Homes or at Certain Other Locations, 16 CFR Part 429 (eCFR). https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429 . $25 or more at the buyer's home; cancel until midnight of the third business day.
 4. NJ Division of Consumer Affairs, adoption notice for N.J.A.C. 13:45A-16.2. https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf . Home improvement contracts above $500 and changes in writing. One state's example.
