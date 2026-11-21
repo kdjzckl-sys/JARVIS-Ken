@@ -1,28 +1,34 @@
 {
   "_what": "The Auctus outreach cadence. desk.py reads this file; change the numbers here, not in code. Day = business days after the lead's first touch (day 0). Nothing here sends: every step is a line on Kenneth's daily desk.",
-  "_written": "2026-11-20 by TORQUE, on Kenneth's 'create a system of outreach for Auctus'. Same day, later: Kenneth 'the system i meant is for the outreach to have multiple emails after the first email to get them to work with Auctus' -> five emails over 17 business days, each with one job (followup.py writes 2-5 from sequence.json).",
+  "_written": "2026-11-20 by TORQUE. Kenneth, same day: 'create a system of outreach for Auctus'; 'the system i meant is for the outreach to have multiple emails after the first email to get them to work with Auctus'; 'for emails 2 weeks'; then '7 calls, 7 emails until i give up so create a system around that'.",
+  "rule": "7 calls and 7 emails per lead. Emails finish inside two weeks (business days 0-10); calls can run to day 14. A lead that answers nothing after all 14 touches is given up on: it rests and comes back only on a new dated signal.",
   "steps": [
-    {"id": "call-1",  "day": 0,  "channel": "call",     "what": "First call. Ask for the decision-maker by name. Never leave your number with a gatekeeper: ask when they're in and call back then."},
-    {"id": "email-1", "day": 0,  "channel": "email",    "what": "Signal-first email (subject 7 words or fewer, specific to the signal; identity line, signal line, one value line, a day and time ask). Saved to SHU Outlook Drafts; Kenneth sends."},
+    {"id": "call-1",  "day": 0,  "channel": "call",     "what": "Call 1. Ask for the decision-maker by name. Never leave your number with a gatekeeper: ask when they're in and call back then."},
+    {"id": "email-1", "day": 0,  "channel": "email",    "what": "Email 1, the first email: signal-first, subject of 7 words or fewer, a day and time ask. Saved to SHU Outlook Drafts; Kenneth sends."},
     {"id": "li-1",    "day": 0,  "channel": "linkedin", "what": "Connection request, no pitch. A short note naming the signal is fine."},
-    {"id": "call-2",  "day": 2,  "channel": "call",     "what": "Second call, at a different time of day than the first (morning vs afternoon)."},
-    {"id": "email-2", "day": 2,  "channel": "email",    "what": "Follow-up 2, in the thread: the bump. One question about where their customers wait, and a day and time."},
-    {"id": "li-2",    "day": 5,  "channel": "linkedin", "what": "If the request was accepted: a short DM that refers to the email, no link. If not accepted, skip."},
-    {"id": "call-3",  "day": 6,  "channel": "call",     "what": "Third call. If you get voicemail, leave one 20-second message naming the signal and a day you'll call back."},
-    {"id": "email-3", "day": 5,  "channel": "email",    "what": "Follow-up 3, in the thread: the value. Offer the Four Leaks playbook for their sector (offer it, don't attach it). A yes is a reply: lambo takes over."},
-    {"id": "email-4", "day": 7,  "channel": "email",    "what": "Follow-up 4, in the thread: the offer. What working together looks like: a fixed-fee diagnostic on their own records, the fee credited to the build. No price in writing (it's quoted on the call)."},
-    {"id": "call-4",  "day": 10, "channel": "call",     "what": "Last call, the same day as the close-out email. Then the sequence ends."},
-    {"id": "email-5", "day": 10, "channel": "email",    "what": "Follow-up 5, in the thread: the close-out. Stop, and leave a one-word way back ('leaks')."}
+    {"id": "call-2",  "day": 1,  "channel": "call",     "what": "Call 2, at a different time of day than call 1 (morning vs afternoon)."},
+    {"id": "email-2", "day": 2,  "channel": "email",    "what": "Email 2, in the thread: the bump. One question about where their customers wait, and a day and time."},
+    {"id": "email-3", "day": 3,  "channel": "email",    "what": "Email 3, in the thread: who owns this. If it sits with someone else, ask for the name."},
+    {"id": "call-3",  "day": 3,  "channel": "call",     "what": "Call 3. If you get voicemail, leave one 20-second message naming the signal and a day you'll call back."},
+    {"id": "li-2",    "day": 4,  "channel": "linkedin", "what": "If the request was accepted: a short DM that refers to the email, no link. If not accepted, skip."},
+    {"id": "email-4", "day": 5,  "channel": "email",    "what": "Email 4, in the thread: the value. Offer the Four Leaks playbook for their industry (offer it, don't attach it). A yes is a reply: lambo takes over."},
+    {"id": "call-4",  "day": 6,  "channel": "call",     "what": "Call 4, the opposite time of day from call 3."},
+    {"id": "email-5", "day": 7,  "channel": "email",    "what": "Email 5, in the thread: the math. Three numbers that size the leak, and the worksheet offered."},
+    {"id": "call-5",  "day": 8,  "channel": "call",     "what": "Call 5. Try before 9 or just after 5: owners pick up their own phone then."},
+    {"id": "email-6", "day": 8,  "channel": "email",    "what": "Email 6, in the thread: the offer. What working together looks like: a fixed-fee diagnostic on their own records, the fee credited to the build. No price in writing (it's quoted on the call). Day, time, booking link."},
+    {"id": "email-7", "day": 10, "channel": "email",    "what": "Email 7, in the thread: the close-out. Stop, and leave a one-word way back ('leaks'). Email is done."},
+    {"id": "call-6",  "day": 11, "channel": "call",     "what": "Call 6. Name the close-out email: 'I sent a last note, wanted to try you once by phone.'"},
+    {"id": "call-7",  "day": 14, "channel": "call",     "what": "Call 7, the last touch. After this, give up: the lead rests until a new dated signal."}
   ],
   "min_gap_bdays": {
-    "_why": "Kenneth 2026-11-20: 'the process should be two weeks ... for emails 2 weeks'. Five emails on business days 0/2/5/7/10 (Monday to the Monday two weeks later). Emails in one thread never land closer than 2 business days apart, even when an earlier one went late; a late follow-up pushes the rest back instead of stacking them.",
-    "email": 2,
+    "_why": "Seven emails in ten business days means some land a day apart; never two on the same day. A late touch pushes the rest back instead of stacking them.",
+    "email": 1,
     "call": 1,
     "linkedin": 3
   },
   "end": {
     "rest_business_days": 40,
-    "what": "After follow-up 5 and the last call (business day 10, two weeks after the first touch) the lead rests. It re-enters only on a NEW dated signal or after the rest period, as a re-engage."
+    "what": "After call 7 (business day 14) with no answer on any channel, the lead is given up on. It rests and re-enters only on a NEW dated signal, or after the rest period as a re-engage."
   },
   "stop_on": [
     "any reply, callback request or booking -> lambo owns it, every channel goes quiet (desk.py reads the SHU Inbox through the index)",
@@ -32,18 +38,18 @@
     "stage moves past contacted"
   ],
   "daily_caps": {
-    "_why": "Sized to ~3 hours a day: 40 dials is about 1.5-2 hours at measured call lengths; 15 hand-sent emails and 20 LinkedIn requests are about 40 minutes. The SOP says 10 held calls a week needs 50-70 dials a day; raise calls before anything else once the block is a habit.",
-    "new_enrollments": 15,
+    "_why": "7 calls per lead means the call block, not the lead list, sets how many new leads start each day. At a steady state every lead in the 15-day window takes a call about every other day, so 40 dials a day carries about 6 new leads a day (6 x 7 = 42 calls). 15 new a day at 7+7 would need about 105 dials a day. Raise calls first (the SOP says 50-70 a day for 10 held calls a week); new_enrollments follows at about calls / 7.",
+    "new_enrollments": 6,
     "calls": 40,
-    "reserve_new_calls": 10,
-    "emails": 15,
+    "reserve_new_calls": 6,
+    "emails": 30,
     "linkedin": 20
   },
   "call_window_local": {
     "_why": "Business-to-business calls inside the lead's own business hours. A lead's state sets its clock (CA = Pacific). Kenneth's free-call booking hours are separate: Mon-Fri 12-5 PM and Sat 3-5 PM ET (Calendly).",
     "weekdays": [0, 1, 2, 3, 4],
-    "start": "09:00",
-    "end": "17:00"
+    "start": "08:00",
+    "end": "18:00"
   },
   "enroll_rule": {
     "_why": "Kenneth 2026-11-12: 'make sure for the leads there is a strong signal'. A new lead enters a sequence only with a STRONG dated signal on file (the SIGNAL CHECK line, or a BMW signal of 4+ from the signal-first waves) and at least one usable channel. Leads he has spoken to already (dated call notes) are worked regardless: a conversation outranks any web signal.",
