@@ -35,7 +35,7 @@ Read it if you are the CEO, broker of record or COO. Hand the scorecard to each 
 
 You need about 90 minutes. Pull these first:
 
-- A CRM report (Follow Up Boss, kvCORE, Lofty or similar): lead created time and first agent contact, by source and office, last 90 days, with who owns each lead.
+- A CRM report (Follow Up Boss, BoldTrail, Lofty or similar): lead created time and first agent contact, by source and office, last 90 days, with who owns each lead.
 - Your showing tool's requests, confirmations and seller feedback (ShowingTime or similar).
 - Your transaction system export (SkySlope, dotloop, Brokermint, Lone Wolf): contract date, attorney review end, inspection, commitment, clear to close.
 - Your complaint log, if the broker of record keeps one.
@@ -255,7 +255,7 @@ I found no industry average I trust. Fill in each office and add them up. Do not
 
 - **Leak 1:** per source, M x (C - Cl) x J, then add the sources. Late leads still close some of the time, so the cost is the gap between prompt and late, not the whole close rate. Still an upper bound, because not every lead would have closed with you.
 - **Leak 2:** count X. Do not price it until you know how many listed elsewhere.
-- **Leak 3:** Q x D, plus the hours managing brokers spend on disputes.
+- **Leak 3:** Q x D, plus the hours office managers spend on disputes.
 - **Leak 4:** count files that fell through where the complaint was lack of updates. No dollar figure until you have a baseline.
 
 **To the bottom line.** Recovered fee income is not profit. Multiply it by (J - V) / J to get contribution to profit. If you value the brokerage on earnings, one more line: contribution x your EBITDA multiple is the rough value of closing the gap. Use your multiple, not mine.

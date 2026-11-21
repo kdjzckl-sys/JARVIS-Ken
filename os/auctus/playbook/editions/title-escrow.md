@@ -308,11 +308,11 @@ Add to any closing-day message: "We never change wiring instructions by email. I
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** Optional: your office list and the systems you run. Nothing else. No files, no logins.
+**What to send before the call.** A read-only 90-day order export from SoftPro, Qualia, RamQuest or ResWare, by source (attorney, lender or agent), with the opened, clear-to-close and closed dates for each order. Strip borrower names, addresses and loan numbers. Source and dates are enough. No logins.
 
-**What we do before it.** We read your public Google reviews and sort them into the four leaks.
+**What we do before it.** We read the export before we talk. We sort the orders by source, show which attorneys, lenders and agents sent fewer files than the quarter before, and measure the days from opened to clear to close to closed. Public Google reviews are a supplement at best, because the people who send you files rarely write them.
 
-**What you leave with.** Your top leak, its rough monthly cost on your numbers, and a straight answer on whether to fix it yourself or with help. No price on the page: the fee is fixed by size, quoted on the call, and credited to the build.
+**What you leave with.** Your biggest leak, what it costs on your numbers (we price it with your average net fee, which you can give us on the call), and a straight answer on whether to fix it yourself or with help. No price on the page: the fee is fixed by size, quoted on the call, and credited to the build.
 
 <!-- pagebreak -->
 
@@ -330,4 +330,4 @@ All accessed 2026-11-21.
 8. 47 U.S.C. 227, Telephone Consumer Protection Act. https://www.law.cornell.edu/uscode/text/47/227
 9. Anthropic, data use for commercial products. https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
 
-**Legal note.** General information for US title and escrow firms, not legal advice. Rules on settlemen
+**Legal note.** General information for US title and escrow firms, not legal advice. Rules on settlement disclosures, referral fees, customer information and wire handling differ by state, underwriter and lender. Ask your counsel and underwriter before you change a process.

@@ -261,16 +261,16 @@ I could not find a sourced industry average, so fill in your own numbers, one po
 - Leak 1, turnover: N x (T + vacancy days x P / 30) is what maintenance-driven non-renewals cost the owner. Your fee share is vacancy rent x G.
 - Leak 2: W x X per month, plus any water-damage claims you have paid.
 - Leak 3: V x D per month, plus hours spent on disputes.
-- Leak 4, owner churn: O x F x 12 is the management fee you lose each year, every year the owner would have stayed. You can price it this week. Call the last ten owners who left and ask why. Code what they say.
+- Leak 4, owner churn: O x F x 12 is the management fee you lose each year, every year the owner would have stayed. Count only owners who left over service. An owner who sold the building is not a leak. You can price it this week. Call the last ten owners who left and ask why. Code what they say.
 - The prize is the gap between your best portfolio's rate and the rest.
 
 **To the bottom line.** Multiply recovered revenue by your contribution margin (revenue less the coordinator and tech time to deliver it). Subtract the cost of the fix. What is left is profit. If you value the firm on a multiple, add one line: recovered contribution x your EBITDA multiple is the change in enterprise value.
 
-> **Invented example.** Illustrative only. The inputs are invented. It is not a client, an average or a benchmark. A firm has 2,400 doors, two offices and eight portfolio managers. An average door rents for $2,000 and the firm earns an 8% fee, so $160 a door a month. In 12 months the firm loses three owners with 55 doors total. That is 55 x $160 x 12 = $105,600 in management fee a year.
+> **Invented example.** Illustrative only. The inputs are invented. It is not a client, an average or a benchmark. A firm has 2,400 doors, two offices and eight portfolio managers. An average door rents for $2,000 and the firm earns an 8% fee, so $160 a door a month. In 12 months the firm loses three owners with 55 doors total. Two owners with 40 doors leave over service and one sells the building. Only the 40 count: 40 x $160 x 12 = $76,800 in management fee a year.
 >
 > Vacancy: 120 leases a month, and the two slowest portfolios add 4 vacancy days per lease against the best portfolio. Say that affects 40 of the 120 leases. 40 x 4 x ($2,000 / 30) is $10,667 of rent the owners lose a month. The firm's 8% share is $853 a month, about $10,200 a year. Small. Vacancy hurts the owner far more than the firm.
 >
-> If 35% of recovered fees reach contribution margin, the churn fix recovers about $18,500 a year of contribution if the firm keeps half of those owners ($52,800 x 35%), and the vacancy fix about $3,600. Every number is an assumption. Run yours.
+> If 35% of recovered fees reach contribution margin, the churn fix recovers about $13,400 a year of contribution if the firm keeps half of those owners ($38,400 x 35%), and the vacancy fix about $3,600. Every number is an assumption. Run yours.
 
 <!-- pagebreak -->
 
@@ -378,4 +378,4 @@ Accessed 2026-11-20 unless noted.
 
 **Book a free 20-minute call.** Bring your office list, or nothing at all. We will have read your reviews.
 
-*This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits, rent and charges differ by state and sometimes by city. Check the rules where you operate with a licensed attorney before you change your leases, n
+*This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits, rent and charges differ by state and sometimes by city. Check the rules where you operate with a licensed attorney before you change your leases, notices, fees or resident messaging.*
