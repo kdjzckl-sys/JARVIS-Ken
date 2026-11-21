@@ -1,0 +1,48 @@
+{
+  "_what": "The Auctus outreach cadence. desk.py reads this file; change the numbers here, not in code. Day = business days after the lead's first touch (day 0). Nothing here sends: every step is a line on Kenneth's daily desk.",
+  "_written": "2026-11-20 by TORQUE, on Kenneth's 'create a system of outreach for Auctus'.",
+  "steps": [
+    {"id": "call-1",  "day": 0,  "channel": "call",     "what": "First call. Ask for the decision-maker by name. Never leave your number with a gatekeeper: ask when they're in and call back then."},
+    {"id": "email-1", "day": 0,  "channel": "email",    "what": "Signal-first email (subject 7 words or fewer, specific to the signal; identity line, signal line, one value line, a day and time ask). Saved to SHU Outlook Drafts; Kenneth sends."},
+    {"id": "li-1",    "day": 0,  "channel": "linkedin", "what": "Connection request, no pitch. A short note naming the signal is fine."},
+    {"id": "call-2",  "day": 2,  "channel": "call",     "what": "Second call, at a different time of day than the first (morning vs afternoon)."},
+    {"id": "email-2", "day": 3,  "channel": "email",    "what": "Reply in the same thread: two or three lines, one new fact about them or one concrete first step, a day and time."},
+    {"id": "li-2",    "day": 5,  "channel": "linkedin", "what": "If the request was accepted: a short DM that refers to the email, no link. If not accepted, skip."},
+    {"id": "call-3",  "day": 6,  "channel": "call",     "what": "Third call. If you get voicemail, leave one 20-second message naming the signal and a day you'll call back."},
+    {"id": "email-3", "day": 8,  "channel": "email",    "what": "Close-out in the same thread: 'I'll stop here unless it's useful later.' Two lines."},
+    {"id": "call-4",  "day": 10, "channel": "call",     "what": "Last call. Then the sequence ends."}
+  ],
+  "end": {
+    "rest_business_days": 40,
+    "what": "After call-4 the lead rests. It re-enters only on a NEW dated signal or after the rest period, as a re-engage."
+  },
+  "stop_on": [
+    "any reply, callback request or booking -> lambo owns it, every channel goes quiet",
+    "not interested / remove me / do not call -> stage lost, never re-enter",
+    "bounce or opt-out on email -> email channel off for good (CAN-SPAM)",
+    "bad or wrong number -> phone channel off until a new number is verified",
+    "stage moves past contacted"
+  ],
+  "daily_caps": {
+    "_why": "Sized to ~3 hours a day: 40 dials is about 1.5-2 hours at measured call lengths; 15 hand-sent emails and 20 LinkedIn requests are about 40 minutes. The SOP says 10 held calls a week needs 50-70 dials a day; raise calls before anything else once the block is a habit.",
+    "new_enrollments": 15,
+    "calls": 40,
+    "emails": 15,
+    "linkedin": 20
+  },
+  "call_window_local": {
+    "_why": "Business-to-business calls inside the lead's own business hours. A lead's state sets its clock (CA = Pacific). Kenneth's free-call booking hours are separate: Mon-Fri 12-5 PM and Sat 3-5 PM ET (Calendly).",
+    "weekdays": [0, 1, 2, 3, 4],
+    "start": "09:00",
+    "end": "17:00"
+  },
+  "enroll_rule": {
+    "_why": "Kenneth 2026-11-12: 'make sure for the leads there is a strong signal'. A new lead enters a sequence only with a STRONG dated signal on file (the SIGNAL CHECK line, or a BMW signal of 4+ from the signal-first waves) and at least one usable channel. Leads he has spoken to already (dated call notes) are worked regardless: a conversation outranks any web signal.",
+    "require_strong_signal": true,
+    "markets": ["NJ", "NY", "CT", "CA", ""]
+  },
+  "scoreboard": {
+    "target_qualified_calls_per_week": 15,
+    "kill_rule": "A channel with 100+ touches in 4 weeks and 0 conversations is cut back to follow-up only. A channel's touches move to whichever channel produced the most held calls per hour of Kenneth's time."
+  }
+}

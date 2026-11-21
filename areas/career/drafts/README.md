@@ -1,19 +1,19 @@
 # Application drafts - review index
 
-Generated 2026-11-18 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-11-20 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-27 | 9 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
-| 2026-12-04 | 16 | The Depository Trust & Clearing Corporation (DTCC) - Model Risk Management Intern [2027 Internship Program] | no | 46 | FINANCE | pending | no | [dtcc-model-risk-management-intern-2027](dtcc-model-risk-management-intern-2027.md) |
-| 2026-12-04 | 16 | DTCC (The Depository Trust & Clearing Corporation) - Financial Risk & Governance Intern [2027 Internship Program] | no | 44 | FINANCE | pending | no | [dtcc-financial-risk-governance-intern-2027](dtcc-financial-risk-governance-intern-2027.md) |
-| 2026-12-06 | 18 | Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027) | yes | 76 | S&T | pending | no | [traders-at-berkeley-berkeley-trading-competition-2027](traders-at-berkeley-berkeley-trading-competition-2027.md) |
-| 2026-12-11 | 23 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
-| 2026-12-31 | 43 | RBC Capital Markets - 2028 Capital Markets, Global Markets Sales & Trading Summer  | yes | 88 | S&T | pending | no | [rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst](rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md) |
-| 2026-12-31 | 43 | New York Life - 2027 Business Strategy & Operations Summer Internship | yes | 70 | MASTER | pending | no | [new-york-life-business-strategy-operations-2027](new-york-life-business-strategy-operations-2027.md) |
-| 2027-01-10 | 53 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
+| 2026-11-27 | 7 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
+| 2026-12-04 | 14 | The Depository Trust & Clearing Corporation (DTCC) - Model Risk Management Intern [2027 Internship Program] | no | 46 | FINANCE | pending | no | [dtcc-model-risk-management-intern-2027](dtcc-model-risk-management-intern-2027.md) |
+| 2026-12-04 | 14 | DTCC (The Depository Trust & Clearing Corporation) - Financial Risk & Governance Intern [2027 Internship Program] | no | 44 | FINANCE | pending | no | [dtcc-financial-risk-governance-intern-2027](dtcc-financial-risk-governance-intern-2027.md) |
+| 2026-12-06 | 16 | Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027) | yes | 76 | S&T | pending | no | [traders-at-berkeley-berkeley-trading-competition-2027](traders-at-berkeley-berkeley-trading-competition-2027.md) |
+| 2026-12-11 | 21 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
+| 2026-12-31 | 41 | RBC Capital Markets - 2028 Capital Markets, Global Markets Sales & Trading Summer  | yes | 88 | S&T | pending | no | [rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst](rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md) |
+| 2026-12-31 | 41 | New York Life - 2027 Business Strategy & Operations Summer Internship | yes | 70 | MASTER | pending | no | [new-york-life-business-strategy-operations-2027](new-york-life-business-strategy-operations-2027.md) |
+| 2027-01-10 | 51 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
 | none | none stated | BNP Paribas - Open Sophomore Opportunity Summit | yes | 83 | S&T | pending | no | [bnp-paribas-open-sophomore-opportunity-summit](bnp-paribas-open-sophomore-opportunity-summit.md) |

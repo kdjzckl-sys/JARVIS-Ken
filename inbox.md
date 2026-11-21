@@ -438,3 +438,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-11-12 15:47] — "I have a real word for it. No? And it's a... No? It's a... No. No. No. No." (garbled voice; no context)
 [?] [2026-11-16 16:22] — "is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story." (ambient voice fragment; no work context)
 [2026-11-20 20:05] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-20T20-00-37.log) (turns=5, cost=$1.0512)
+- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-20): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+
+- [2026-11-20 20:17] keeper HELD eb2b5eaf-8f29-4421-82b0-2a3227996548: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release eb2b5eaf-8f29-4421-82b0-2a3227996548` and reopen by hand.

@@ -1,18 +1,40 @@
 {
- "date": "2026-11-18",
- "weekday": "wed",
- "et_time": "22:00",
+ "date": "2026-11-20",
+ "weekday": "fri",
+ "et_time": "20:15",
  "utc_offset": -5,
- "generated_at": "2026-11-19T03:00:55+00:00",
+ "generated_at": "2026-11-21T01:15:37+00:00",
  "rule": "open now (closing soonest) > opens later today > hours unknown > closed today; contacted before sourced",
  "callable_counts": {
-  "open-now": 6,
+  "open-now": 8,
   "opens-later": 1,
   "unknown": 1288,
-  "closed-for-today": 64
+  "closed-for-today": 62
  },
  "hours_coverage": "82 of 1679 leads",
  "leads": [
+  {
+   "id": "le-botaniste-corp",
+   "title": "Le Botaniste Corp.",
+   "stage": "contacted",
+   "phone": "(646) 870-7770",
+   "status": "open-now",
+   "hours_today": "11:00-21:00",
+   "hours_source": "https://lebotaniste.us/",
+   "confidence": "medium",
+   "why": null
+  },
+  {
+   "id": "keller-williams-park-views-secaucus-mc",
+   "title": "Keller Williams Park Views (Secaucus MC)",
+   "stage": "contacted",
+   "phone": "201-939-0050",
+   "status": "open-now",
+   "hours_today": "06:00-22:00",
+   "hours_source": "https://www.kwparkviews.com/offices",
+   "confidence": "medium",
+   "why": null
+  },
   {
    "id": "bathhouse",
    "title": "Bathhouse",
@@ -17746,17 +17768,6 @@
    "why": null
   },
   {
-   "id": "keller-williams-park-views-secaucus-mc",
-   "title": "Keller Williams Park Views (Secaucus MC)",
-   "stage": "contacted",
-   "phone": "201-939-0050",
-   "status": "closed-for-today",
-   "hours_today": "06:00-22:00",
-   "hours_source": "https://www.kwparkviews.com/offices",
-   "confidence": "medium",
-   "why": null
-  },
-  {
    "id": "md-squared-property-group",
    "title": "MD Squared Property Group",
    "stage": "contacted",
@@ -17883,7 +17894,7 @@
    "stage": "contacted",
    "phone": null,
    "status": "closed-for-today",
-   "hours_today": "08:00-20:00",
+   "hours_today": "08:00-16:00",
    "hours_source": "https://www.chemedhealth.org/contact?location=madison",
    "confidence": "medium",
    "why": null
@@ -17984,17 +17995,6 @@
    "status": "closed-for-today",
    "hours_today": "08:00-17:00",
    "hours_source": "https://sydor.com/",
-   "confidence": "medium",
-   "why": null
-  },
-  {
-   "id": "le-botaniste-corp",
-   "title": "Le Botaniste Corp.",
-   "stage": "contacted",
-   "phone": "(646) 870-7770",
-   "status": "closed-for-today",
-   "hours_today": "11:00-21:00",
-   "hours_source": "https://lebotaniste.us/",
    "confidence": "medium",
    "why": null
   },
@@ -18103,7 +18103,7 @@
    "stage": "sourced",
    "phone": "877-228-4404",
    "status": "closed-for-today",
-   "hours_today": "09:00-16:59, 09:00-16:59, 09:00-16:59, 09:00-16:59, 09:00-16:59",
+   "hours_today": "09:00-12:00, 09:00-12:00, 09:00-12:00, 09:00-12:00, 09:00-12:00",
    "hours_source": "https://www.fortfunding.com/",
    "confidence": "high",
    "why": null
@@ -18444,7 +18444,7 @@
    "stage": "sourced",
    "phone": "973-377-2007",
    "status": "closed-for-today",
-   "hours_today": "10:00-18:00, 10:00-18:00",
+   "hours_today": "10:00-19:00, 10:00-19:00",
    "hours_source": "https://www.uniquephoto.com/",
    "confidence": "high",
    "why": null
@@ -18455,7 +18455,7 @@
    "stage": "sourced",
    "phone": "646-633-4300",
    "status": "closed-for-today",
-   "hours_today": "10:00-17:45",
+   "hours_today": "09:30-18:30",
    "hours_source": "https://kleinfeldbridal.com/pages/store-hours",
    "confidence": "medium",
    "why": null

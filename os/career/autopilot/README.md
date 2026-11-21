@@ -8,6 +8,20 @@ blueprint, an ATS resume, cold outreach to hiring managers and STAR practice. Ke
 
 **Status: built, dry-run verified, NOT armed.** Nothing has been sent or submitted.
 
+## The post's seven prompts, mapped (OUTCRY, 2026-11-20)
+
+| # | Prompt in the post | Where it lives | State |
+|---|---|---|---|
+| 1 | 30-day hiring blueprint (resume, LinkedIn authority plan, how to reach hiring managers) | step 1 `PLAN-30.md`, incl. the "LinkedIn authority" section | built |
+| 2 | Resume rewrite for ATS and humans | step 3: routed variant + `ats_check.py`; per-posting rebuilds by `bin/resume/fit_one.py` / `ats_plain.py` | built; a daily per-posting rebuild is not automated (Word COM needs ~1.1 GB free) |
+| 3 | LinkedIn headline, 3 variations | `os/career/linkedin/headline-variants.md`, listed in the plan | drafted; Kenneth sets it (LinkedIn is never automated) |
+| 4 | Cold message to a hiring manager, under 100 words, clear ask | steps 4-5: extro writes from the contact's own facts; st-autosend sends | built; sends 0 until armed AND a verified door exists |
+| 5 | STAR story from an achievement | step 7: belfort's `st-interview` deck, answer keys quote his bullets | built |
+| 6 | Salary negotiation: counter email + talking points | `negotiation_card` / `offer_lines`: a card per role file at `status: offer` (add `offer_amount:`, `offer_deadline:`, `offer_contact:`) in `offers/` | built 11-20, inert until an offer exists; the reply is Kenneth's send |
+| 7 | 30-day master map with an honest day-30 outcome | `PLAN-30.md` "Honest day-30 outcome", computed from `outcomes.jsonl` | built |
+
+The negotiation card asks for the top of the posted band and never above it (Kenneth, 11-02). It names no figure when no band is on file, cites leverage only from role files at interview or offer, and holds any draft that fails `honesty_problems`.
+
 ## What a run does
 
 | Step | What | Source / sink |
@@ -46,6 +60,13 @@ for the transport's `run.py check` (send_day and the hook-reuse check never read
 row, deck card, CRM edit, send, submit or spawn.
 
 ## Arming (in order; none of it done)
+
+State on 2026-11-20: MANIFEST.json still reads 8c58eb43. Ultron's regate 5 (`os/forge/audits/2026-11-20-st-autosend-regate5.md`)
+is SHIP on 4b316163 and binds once Kenneth runs `py -3 -I os/forge/st-autosend/run.py manifest` (it must print 4b3161639f04...)
+and then `... manifest --write`. RG5-P1-1 (guard bypass by copy, `git archive` or `-C`; `bin/agents/_runner.ps1` launching extro,
+hunter and pirate with skip-permissions and no guard) blocks registering the unattended transport task. The fix brief is
+`inbox/routed/2026-11-20-st-autosend-rg5-guard-fixes.md`, then regate 6. That ANVIL batch edits pinned files, so it voids
+4b316163: write the manifest (and run any supervised send) first, or skip the supervised send.
 
 1. **The autopilot task:** `powershell -NoProfile -ExecutionPolicy Bypass -File os\career\autopilot\install-autopilot-cron.ps1`
    registers `OUTCRY-Career-Autopilot`, daily 10:40 ET. It sends nothing by itself.

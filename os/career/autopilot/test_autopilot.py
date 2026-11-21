@@ -226,5 +226,61 @@ class Ledger(unittest.TestCase):
         self.assertEqual(live, {"new", "sent"})
 
 
+class PostPieces(unittest.TestCase):
+    """2026-11-20: prompts 1+3 (LinkedIn authority) and 6 (offer negotiation) from the source post."""
+
+    def _role(self, **kw):
+        r = {"_slug": "example-st-2028", "_path": REPO / "areas" / "career" / "roles" / "example-st-2028.md",
+             "employer": "Example Securities, LLC", "role": "2028 Sales & Trading Summer Analyst",
+             "status": "offer", "track_class": "st",
+             "pay_note": "\"The good-faith expected salary range for the above position is $100,000 to $110,000\""}
+        r.update(kw)
+        return r
+
+    def test_money_units(self):
+        self.assertEqual([round(v) for v, _, _ in A.money("$100,000 to $110,000")], [100000, 110000])
+        self.assertEqual(A.money("$35/hr")[0][1], "hour")
+        self.assertEqual(A.money("$110k")[0][0], 110000)
+
+    def test_pay_ask_is_top_of_band_and_traces(self):
+        r = self._role(offer_amount="$100,000", offer_contact="Dana Recruiter")
+        text = "offer_amount: $100,000\npay_note: " + r["pay_note"]
+        card, probs = A.negotiation_card(r, text, "", A.dt.date(2026, 11, 20), [r])
+        self.assertIn("$110,000, the top of the posted range", card)
+        self.assertIn("Hi Dana,", card)
+        self.assertEqual(probs, [])
+        self.assertIn("pay is set for the whole class", card)  # bank SA caveat
+
+    def test_no_counter_above_band(self):
+        r = self._role(offer_amount="$110,000")
+        card, _ = A.negotiation_card(r, "", "", A.dt.date(2026, 11, 20), [r])
+        self.assertIn("Don't counter on base", card)
+        self.assertNotIn("bring the base", card)
+
+    def test_no_band_names_no_figure(self):
+        r = self._role(offer_amount="$30/hr", pay_note="", track_class="", role="Trading Intern")
+        card, _ = A.negotiation_card(r, "", "", A.dt.date(2026, 11, 20), [r])
+        self.assertIn("don't name a figure", card)
+        self.assertNotIn("bring the base", card)
+
+    def test_no_invented_leverage(self):
+        r = self._role(offer_amount="$100,000")
+        card, _ = A.negotiation_card(r, "", "", A.dt.date(2026, 11, 20), [r])
+        self.assertIn("Don't mention another process", card)
+
+    def test_ready_posts(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "a.md").write_text("# Post A\nStatus: DRAFT, **READY** (2026-11-14).\n", encoding="utf-8")
+            (d / "b.md").write_text("# Post B\nStatus: POSTED 2026-11-01, was READY\n", encoding="utf-8")
+            (d / "c.md").write_text("# Post C\nStatus: HELD until the refresh\n", encoding="utf-8")
+            got = A.ready_posts(d)
+            self.assertEqual([t for _, t in got], ["Post A"])
+            lines = A.authority_lines(d, d / "missing.md")
+            self.assertTrue(lines[0].startswith("- READY, not posted: Post A"))
+            self.assertIn("no variants drafted", lines[-1])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

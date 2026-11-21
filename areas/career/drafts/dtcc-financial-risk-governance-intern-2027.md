@@ -6,12 +6,12 @@ role_status: open
 eligible: no
 score: 44
 closes: 2026-12-04
-days_left: 16
+days_left: 14
 apply_url: https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214400
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/dtcc-financial-risk-governance-intern-2027.md
-generated: 2026-11-18
+generated: 2026-11-20
 review: pending
 reviewed_on: ""
 submitted: ""

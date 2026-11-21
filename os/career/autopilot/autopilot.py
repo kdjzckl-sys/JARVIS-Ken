@@ -23,6 +23,8 @@ Each run, in order:
   6. apply     submit where no account and no CAPTCHA stand in the way; everything else goes to
                the one-click queue with the packet inline
   7. star      STAR behavioral questions for the role onto belfort's deck (track st-interview)
+  8. offers    a negotiation card (talking points + a counter draft) per role file at `status: offer`, and
+               the plan's LinkedIn authority lines (READY post drafts, headline variants). Drafts only
 
 --dry-run writes ONLY under os/career/autopilot/runs/<date>-dryrun/ (plus .eml previews under
 %LOCALAPPDATA%/jarvis/career-autopilot/dryrun/<date>/eml/, outside the repo, and a held, never-sent copy of the
@@ -966,10 +968,138 @@ def deck_add(cards: list[dict]) -> int:
             pass
 
 
+# ------------------------------------------------------------------ prompts 1+3 (LinkedIn authority) and 6 (offers)
+# Added 2026-11-20 (OUTCRY) to cover the two of the post's seven prompts the 11-18 build left out. Both are
+# drafts: Kenneth posts, edits his headline and sends every offer reply himself (LinkedIn is never automated,
+# CLAUDE.md §6; the transport carries S&T first touches only).
+
+POSTS = REPO / "os" / "career" / "posts"
+HEADLINES = REPO / "os" / "career" / "linkedin" / "headline-variants.md"
+OFFERS_DIR = HERE / "offers"
+NEG_STORIES = ["WOW", "ACQ", "FOMC"]  # content.py entries with a measured result; bullets quoted verbatim
+
+
+def _status(r: dict) -> str:
+    return str(r.get("status", "")).strip().strip("\"'").lower()
+
+
+def ready_posts(d: Path = POSTS) -> list[tuple[str, str]]:
+    """(path, title) of LinkedIn post drafts whose Status line says READY and nothing has posted or retired."""
+    out = []
+    for f in sorted(d.glob("*.md")):
+        head = read(f).splitlines()[:8]
+        st = next((h for h in head if h.lower().startswith("status:")), "")
+        if re.search(r"\bREADY\b", st) and not re.search(r"\b(?:POSTED|SUPERSEDED|RETIRED)\b", st, re.I):
+            title = next((h.lstrip("#").strip() for h in head if h.startswith("# ")), f.stem)
+            title = re.sub(r"^LinkedIn post:\s*", "", title, flags=re.I)
+            out.append((rel(f), title))
+    return out
+
+
+def authority_lines(posts_dir: Path = POSTS, headlines: Path = HEADLINES) -> list[str]:
+    posts = ready_posts(posts_dir)
+    L = [f"- READY, not posted: {t} ({p}). Read its Status block first; some numbers need a same-day re-read."
+         for p, t in posts] or ["- No post draft is READY in os/career/posts/."]
+    if posts:
+        L.append(f"- Pace: one post a week, so the {len(posts)} ready draft(s) cover the next {len(posts)} week(s). "
+                 "Each post is a reason to message the people who engage with it.")
+    L.append(f"- Headline: recruiter-facing variants at {rel(headlines)}; the live headline changes only when Kenneth "
+             "picks one." if headlines.exists() else "- Headline: no variants drafted.")
+    return L
+
+
+MONEY_RE = re.compile(r"\$\s?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*([kK]\b)?(\s*(?:/|an?\s|per\s)\s*(?:hr|hour))?")
+
+
+def money(text: str) -> list[tuple[float, str, str]]:
+    """(value, 'hour'|'year', raw token) for each dollar figure, so hourly and annual pay never get compared."""
+    out = []
+    for m in MONEY_RE.finditer(text or ""):
+        v = float(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
+        out.append((v, "hour" if m.group(3) or v < 500 else "year", m.group(0).strip()))
+    return out
+
+
+def negotiation_card(r: dict, text: str, record_src: str, today: dt.date, others: list[dict],
+                     content=None) -> tuple[str, list[str]]:
+    """Prompt 6: talking points + a counter draft for a role file at `status: offer`. Facts come only from the
+    role file (offer_amount, offer_deadline, offer_contact, pay_note) and content.py. Never sent."""
+    firm, role = short_employer(str(r.get("employer", ""))), short_role(str(r.get("role", "")))
+    offer = money(str(r.get("offer_amount", "")))
+    band = money(str(r.get("pay_note", "")) + " " + str(r.get("pay", "")))
+    first = (str(r.get("offer_contact", "")).split() or ["there"])[0]
+    bank_sa = str(r.get("track_class", "")).strip() == "st" or "summer analyst" in role.lower()
+    top = None
+    if not offer:
+        kind = "amount"
+    else:
+        same = [b for b in band if b[1] == offer[0][1]]
+        top = max(same, key=lambda b: b[0]) if same else None
+        kind = "pay" if top and offer[0][0] < top[0] else "terms"
+    L = [f"# Offer: {firm}, {role}", "",
+         f"Built {today} by os/career/autopilot/autopilot.py from {rel(r['_path'])}. A draft: Kenneth sends any reply "
+         "himself.", "",
+         "## The facts on file", "",
+         f"- Offer: {r.get('offer_amount') or 'not recorded (add offer_amount: to the role file)'}",
+         f"- Respond by: {r.get('offer_deadline') or 'not recorded (add offer_deadline:)'}",
+         f"- Posted pay: {r.get('pay_note') or r.get('pay') or 'none on file'}", "",
+         "## The ask", ""]
+    if kind == "amount":
+        L.append("- Record the offer amount first. No number goes in a reply that isn't on file.")
+    elif kind == "pay":
+        L.append(f"- Ask for the top of the posted range, {top[2]}. Kenneth's rule (2026-11-02): inside the posted "
+                 "band, at the top, never above.")
+    elif band:
+        L.append("- The offer already sits at or above the top of the posted range. Don't counter on base; ask about "
+                 "the decision date, start date or housing instead.")
+    else:
+        L.append("- No posted range on file, so there's no sourced number to ask for. Ask what flexibility exists "
+                 "on base or the decision date; don't name a figure.")
+    if bank_sa:
+        L.append("- Common practice, not verified for this firm: bank summer-analyst pay is set for the whole class, "
+                 "so a pay counter rarely moves. A decision-date extension is the usual ask.")
+    L += ["", "## Leverage on file", ""]
+    lev = [o for o in others if o.get("_slug") != r.get("_slug")]
+    L += [f"- {o.get('employer', '')}, {o.get('role', '')} (status {_status(o)}) [{o.get('_slug')}]" for o in lev] \
+        or ["- None. Don't mention another process: no role file shows one at interview or offer."]
+    L += ["", "## Talking points (his resume bullets, verbatim)", ""]
+    for key in NEG_STORIES:
+        h, b = entry_story(content, key, "persuade") if content is not None else ("", "")
+        closed = (getattr(content, key + "_B", None) or {}).get("closed") if content is not None else None
+        if isinstance(closed, list) and closed:
+            b = closed[0]  # the measured sales result (Kenneth's stated $3M+) beats a process bullet here
+        if h and b:
+            L.append(f"- {h}: \"{b}\"")
+    ask = (f"Before I sign, could you bring the base to {top[2]}, the top of the posted range?" if kind == "pay"
+           else "Is there any flexibility on the decision date?")
+    body = f"Hi {first},\n\nThank you for the offer for the {role} at {firm}. {ask}\n\nBest,\nKenneth"
+    probs = honesty_problems(body, record_src + NL + text)
+    L += ["", "## Counter draft" + (" (HELD: " + "; ".join(probs) + ")" if probs else ""), "",
+          f"Subject: {role} offer", "", body, ""]
+    return NL.join(L), probs
+
+
+def offer_lines(allroles: list[dict], record_src: str, today: dt.date, outdir: Path, live: bool,
+                content=None) -> list[str]:
+    """Write a negotiation card per `status: offer` role. A live card Kenneth may have edited is never overwritten."""
+    others = [o for o in allroles if _status(o) in ("offer", "interview")]
+    L = []
+    for r in (o for o in others if _status(o) == "offer"):
+        path = outdir / f"{r['_slug']}.md"
+        if not (live and path.exists()):
+            card, _ = negotiation_card(r, read(r["_path"]), record_src, today, others, content)
+            outdir.mkdir(parents=True, exist_ok=True)
+            path.write_text(card, encoding="utf-8")
+        L.append(f"- {r.get('employer', '')}, {r.get('role', '')}: respond by {r.get('offer_deadline') or 'unknown'}; "
+                 f"card {rel(path)}")
+    return L or ["- None on file. A card is drafted the day a role file reads `status: offer`."]
+
+
 # ------------------------------------------------------------------ the 30-day plan
 
 def plan_md(today: dt.date, start: dt.date, roles: list[dict], ledger: list[dict], queue_n: int, outs: list[dict],
-            log_lines: list[str], doors_needed: int, packets_needed: int) -> str:
+            log_lines: list[str], doors_needed: int, packets_needed: int,
+            authority: list[str] | None = None, offers: list[str] | None = None) -> str:
     day = (today - start).days + 1
     end = start + dt.timedelta(days=29)
     sent = [o for o in outs if o.get("sent_at")]
@@ -1009,6 +1139,10 @@ def plan_md(today: dt.date, start: dt.date, roles: list[dict], ledger: list[dict
          "## Deadlines inside 14 days", ""]
     L += [f"- {r['_closes']} ({(r['_closes'] - today).days}d): {r.get('employer', '')}, {r.get('role', '')} "
           f"[{r['_slug']}]" for r in soon] or ["- none"]
+    if authority is not None:
+        L += ["", "## LinkedIn authority (Kenneth posts by hand)", ""] + authority
+    if offers is not None:
+        L += ["", "## Offers (counter drafts; Kenneth sends)", ""] + offers
     L += ["", "## Honest day-30 outcome", "",
           f"Measured reply rate on logged sends (areas/network/learning/outcomes.jsonl): {len(replied)}/{len(sent)}"
           f" = {rate:.0%}, {len(calls)} call(s) booked. With {weekdays_left} weekdays left at the transport's cap of 10, "
@@ -1459,8 +1593,13 @@ def cmd_run(a) -> int:
     old_log = [ln for ln in read(plan_path).split("## Log", 1)[-1].splitlines() if ln.startswith("- ")] \
         if plan_path.exists() else []
     old_log = [ln for ln in old_log if not ln.startswith(f"- {today}:")]
+    offers = offer_lines(qq.load(), record_src, today, OFFERS_DIR if live else outdir / "offers", live, content)
+    authority = authority_lines()
+    p(f"\n[offers] {sum(1 for x in offers if '; card ' in x)} offer card(s); [authority] "
+      f"{sum(1 for x in authority if x.startswith('- READY'))} post draft(s) READY, headline variants "
+      f"{'on file' if HEADLINES.exists() else 'none'}")
     plan = plan_md(today, start, roles, led, len(queue_rows) - len(autos), outs, old_log + [log_line],
-                   len(extro_req), len(hunter_req))
+                   len(extro_req), len(hunter_req), authority, offers)
     (plan_path if live else outdir / "PLAN-30.preview.md").write_text(plan, encoding="utf-8")
     p(f"\n[plan] day {(today - start).days + 1} of 30 -> {rel(plan_path if live else outdir / 'PLAN-30.preview.md')}")
 

@@ -2,6 +2,121 @@
 
 Superseded bullets moved out of MEMORY.md. Append-only; never edited or deleted.
 
+## Archived 2026-11-20 (the 11-01/11-02 portal-week block; its still-live facts are condensed in MEMORY.md)
+
+- 2026-11-01: STARTUP PROGRAMS sweep (Kenneth: "all start up programs with applications that close today and in the near future"): os/career/2026-11-01-startup-programs.md.
+  - Kenneth's LinkedIn = linkedin.com/in/kenneth-lionel73. His application email is kenneth.lionel73@gmail.com (he typed it into speedrun himself; don't overwrite it with the resume's lionelke@shu.edu). The speedrun form autosaves across tabs.
+  - 23:00: kenny fact-check panel findings, applied to the solo deck and the TL answers:
+    - The TAM was in the wrong units. Market slide is now LEADS 36M+ / BUYERS 4,336 FDIC banks (Q4 2025) / SAM / TARGET.
+    - SEC filings cover about 0.1% of SMBs, so the claim is now "web signals, plus SEC filings where they exist".
+    - "1,300+ commits" is inflated by the auto-commit hook. Never cite it.
+    - "took 100+ to pre-LOI" changed to "advanced".
+    - "Stripe live" next to "$0" now says "takes payments; no paying clients yet".
+    - $0.70-$1.00 a lead is list-tier pricing (UCC lists sell for $0.05-$0.75), so expect a quality question.
+    - Panels 2 and 3 (VC, design) were refused by ram-floor (715 MB). The Chrome extension disconnected at ~22:58.
+  - 11-02 YC W27 founder profile (Auctus) filled, proofed and saved; details in os/career/applications/2026-11-02-yc-w27-auctus-answers.md.
+    - Kenneth's decisions: take a leave of absence, commit exclusively = Yes, 100% equity.
+    - 5 work entries: Unity EA, Auctus "Founder & CEO" with a description rewritten to his AI-services/growth-operator positioning, Alt. Ego, "WOW Brand (NY)", Acquisition Network rewritten with 300+/100+ and the "have gained" tense fixed.
+    - The balancing answer merges Kenneth's own JARVIS multi-OS draft with OUTCRY's mornings/evenings text.
+    - FAILURE + LESSON: typing into YC fields that already held values APPENDED to them ("CEOCEO…", "100100", and text spliced into Kenneth's draft). Caught by read-back and fixed.
+      - ALWAYS ctrl+a before typing into any prefilled web field, and read every value back with JS before saving.
+      - Kenneth's earlier drafts in most-impressive / things-built / awards / clubs may have been overwritten. Unknown, so ask him.
+    - Hack story still says "I haven't done any sort of hacking." That's Kenneth's text and it needs a real story.
+  - 11-02 State Street Workday: Kenneth signed in as lionelke@shu.edu and chose source "Campus or University".
+    - OUTCRY filled: worked before = No, name, Hoboken, NJ, 07030, phone.
+    - LEFT FOR KENNETH: Address Line 1 (no street on file) and Phone Device Type (Mobile/Android vs Mobile/Apple iOS, unknown).
+    - The Standard Chartered tab closed; whether Apply was clicked is unknown, so ask.
+    - Page 1 SAVED by Kenneth: address 923 Garden St (matches the Auctus footer address "923 Garden St, Apt 2, Hoboken, NJ 07030").
+    - Page 2 was filled by OUTCRY: 5 jobs, education, 4 skills, 3 websites. The session then DIED ("Something went wrong", then the Sign In page), so page 2 is LOST.
+    - Second Workday loss today. Root cause: the CV upload is the required gate, OUTCRY can't upload, and a session expires while a long page is filled.
+    - FIX: Kenneth runs /add-dir on resume-2026-08 so OUTCRY uploads first and clicks Save and Continue within minutes. Or Kenneth drops the CV and clicks Save right after OUTCRY fills each block.
+    - LATER: page 2 refilled; Kenneth uploaded the CV and saved.
+      - Saved: 5 jobs, education, English + Tamil (Fluent in all five), 11 skills.
+      - Websites and the 7 LinkedIn skills were NOT added because RAM was at 523 MB and Chrome froze.
+      - Kenneth's LinkedIn skills (read 11-02): Business Development Support, SEO, Business Development Consultancy, Strategic Business Development, SQL, Sales Operations, Direct Sales, Business Relationship Management, Financial Modeling, DCF Valuation.
+    - Questions page 2, saved by OUTCRY:
+      - notice period None
+      - salary "$65,000 annualized, the top of the posted range, reflecting my financial modeling and programming work and $3M+ closed in business development." (Kenneth chose top of range: "I want to be compensated for my skills")
+      - relocation at own expense = Yes (Kenneth's choice)
+      - no prior employers checked
+    - Now at Voluntary Disclosures (step 5), then Review. Submit is Kenneth's.
+    - Rule kept: answer salary questions inside the posted band, at the top, never above (screen-out risk).
+    - State Street's Field of Study list does NOT filter (it picked Accounting / Architectural Engineering), so leave it blank; it's optional.
+  - 11-02 New tailored resume: make_all.TAILORED["strategy"], output resume-2026-08/"Lionel, Kenneth Resume - STRATEGY".
+    - Built for Advantage Solutions Strategy Consulting Intern 2027: remote, $23/hr, rising juniors; posting in areas/career/postings/advantage-solutions-strategy-consulting-intern-2027.txt.
+    - Fit 10.25pt with 0.61" slack. ATS hard checks pass; 30% keyword coverage.
+    - New in content.py: WOW_B["closed"] (Kenneth's $3M+) and SKILLS_STRATEGY. P72 is off (adding it back cost a step, down to 9.75pt).
+  - 11-02 Kenneth: "apply to rbc & apply to evercore tailor it to them". Submit stays his click; the gate is unratified.
+    - Tailored pages built:
+      - make_all.rbc_conduit = "S&T (RBC Conduit)", 10.25pt, 0.47" slack. Order: ACQ deep, WOW closed, Auctus, FOMC, TFLOOR two, HSF; SKILLS_FUNDING.
+      - make_all.evercore_isi = "S&T (Evercore ISI)", 9.75pt, 0.75" slack. Order: WOW closed, ACQ, Auctus, HSF, P72, TFLOOR, FOMC two; SKILLS_BUYSIDE.
+    - Both packets (roles + drafts) carry a TAILORED RESUME note.
+    - The Evercore v2 letter and the "Sales or trading" answer now cite WOW $3M+.
+    - SC draft SAVED via the portal's Save button ("The draft application was saved successfully").
+    - RBC Workday: Kenneth created the account (kenneth.lionel73@gmail.com). OUTCRY filled My Information:
+      - source: Corporate Website > RBC Capital Markets Career Site
+      - worked at RBC: No
+      - name, city Hoboken, NJ, 07030, phone
+      - Address Line 1 is BLANK because no street address is on file. Kenneth types it.
+    - Evercore tal.net tab showed "Quick Check Needed" (a bot check). Kenneth clears it; never touch it.
+  - 11-02 Evercore pair chosen (Kenneth: "chose 2 which you think I would like"):
+    - Equities S&T 2028 (3260)
+    - Equities Equity Research 2028 (3262). New role file: areas/career/roles/evercore-isi-equity-research-2028.md, attach BUYSIDE-SELLSIDE.
+    - The posting says verbatim: "Students may submit a maximum of two applications"; a withdrawn one still counts.
+    - ER live posting: grad Dec 2028–Jun 2029, GPA 3.5+, $115k, closes 11-15, no rolling review.
+    - Evercore's tal.net serves an ALTCHA "Quick Check Needed" page to curl and to new tabs. Never bypass it; Kenneth clears it.
+  - 11-02 SC Spring Insight: all questions filled and draft saved.
+    - D&I (4 questions) set to "Prefer not to disclose" (Kenneth may change).
+    - External Audit = No. Source = "saw a role advertised online".
+    - CV slot STILL EMPTY: the upload opens a native file picker, so Kenneth attaches it. Apply is his click.
+    - UPDATE 11-02 later: Kenneth attached "Lionel, Kenneth Resume - S&T.pdf" and changed the dates to 25/08/2025 and 18/05/2029.
+    - Every required field was verified visually, so the form is complete. NOT yet applied: the page still shows Save/Apply/Delete Application.
+    - The tab title "Applied to ..." is SuccessFactors chrome, not a confirmation.
+  - 11-02 RBC Workday step 2 (My Experience):
+    - Filled: Seton Hall University, Bachelor Degree, Field "Finance" (single-select, so Mathematics was dropped), GPA 3.9.
+    - English, with Listening, Oral, Overall and Reading all Fluent; the "fluent" checkbox was clicked but not verified.
+    - Skill: Python (Programming Language).
+    - file_upload is REFUSED for Downloads/resume-2026-08 ("only files this session is allowed to read"). Kenneth attaches the CV, or runs /add-dir on that folder.
+    - Workday type-ahead trap: typing a word into an open select jumps letter by letter. It set Listening to Beginner/Intermediate and Language to "Embu". Type ONE letter ("F") then Enter, or click the option by find-ref, and verify with find.
+    - RAM was ~677 MB at that point: screenshots and zoom time out, and the renderer froze.
+    - LATER 11-02: the RBC Workday session expired. The tab reset to "Create Account" after a click in Websites > Add, so step 2 (unsaved) is probably lost.
+    - Kenneth must use **Sign In** (top right, the account already exists), not Create Account.
+    - Refilled after re-sign-in (Kenneth: "add Alt. Ego and the executive assistant position add more skills and add the alt ego & auctus website"):
+      - 5 experiences: ACQ 10/25–03/26, WOW 05/26–08/26 ($3M+ line), Auctus current from 01/26, Alt. Ego current from 01/26, Unity/Trendsetters Executive Assistant current from 09/26.
+      - Alt. Ego text drops "identity-intelligence" because of the trademark flag.
+      - 11 skills: Python, Financial Modeling, Excel, Financial Statement Analysis, Equity Research, DCF, TypeScript, SQL, Statistical Models, Macroeconomics, Public Speaking.
+      - 3 websites: LinkedIn, https://auctussystemsops.com, https://alt-ego.org.
+      - The CV still has to be dropped in by Kenneth before Save and Continue.
+      - Workday multi-select trick: click the list icon to open the search, type the term, Enter, then click the first-row checkbox. Clicking an option by ref is unreliable.
+    - Lesson: Workday keeps only what "Save and Continue" commits. Upload the CV FIRST, then fill the rest and Save quickly.
+  - OPEN FLAG: ALTEGO_B["short"] says "consumer identity-intelligence platform". PRISM 11-02 says IDENTITY INTELLIGENCE is a registered mark (Reg. 4551031) and banned in public copy. That bullet is on most resume pages, and changing it re-fits all 7. Kenneth's call.
+  - 11-02 09:45, deadlines CONFIRMED live:
+    - State Street 11-06 (Workday page)
+    - RBC Global Markets SA Origination DE 11-13 (Workday cxs API endDate, canApply true)
+    - Evercore ISI Equities S&T 2028 11-15 (tal.net text "close November 15, 2026")
+    - Standard Chartered Spring Insight US 15/11/2026
+    - All 4 packets exist in areas/career/drafts. Each portal waits on Kenneth signing in; there is no auto-submit.
+  - 11-02 01:30: Kenneth asked to "add a permission gate to autoapply". Staged at os/career/proposals/2026-11-02-auto-apply-permission-gate.md, needing a JARVIS decision because it reverses this OS's hard rule.
+    - Design: Kenneth signs in; the agent fills, shows a review card, and clicks Submit only on the exact chat phrase "SUBMIT <role-slug>".
+    - Limits: no accounts, passwords, IDs or CAPTCHAs; eligible:no never; 5 a day.
+    - Scope A = insight/early-career registrations only (recommended), B = also internships.
+    - Until ratified, the human click stays.
+  - DECLINED to run a user-approved curl that spoofed a Chrome User-Agent to get past Cloudflare on solomonpartners.com. That is bot-check circumvention, which stays prohibited even with user approval. Mack's email stays "Kenneth checks it in his own browser".
+  - 11-02 00:56: Alt. Ego deck v6 is CURRENT (os/career/applications/altego-deck-v6.pptx + .pdf). Kenneth asked for "aligned + more pop".
+    - Pop: stronger glows, a glowing violet bar under every headline, solid world pills, 3pt orb rings, filled step nodes, glowing timeline dots, bigger numbers (54/88pt), and a solid gold ask band.
+    - Alignment: the founder name is level with the top of the rows, and the list is one column.
+    - v5 below is superseded.
+  - 11-02 00:53: Alt. Ego deck v5 (superseded by v6): os/career/applications/altego-deck-v5.pptx + .pdf (script: scratchpad altego_cine_deck.py).
+    - Kenneth wanted it to look different from Auctus. The cinematic layout is centered, with glowing orbs for the 3 worlds, dot timelines, rounded pills and no boxed card grid.
+    - Rule going forward: Auctus = boxed card grid in green; Alt. Ego = centered, cinematic, violet/cyan/gold.
+  - WOW Brand ran MAY to AUG 2026 and has ENDED (Kenneth 11-02). The resume said "Jul 2026 – Present"; fixed in bin/resume/content.py. Write it in past tense, and never "before Auctus" (Auctus started Jan 2026).
+  - Kenneth 11-02 00:20, his own claims (use only as he states them):
+    - At WOW Brand he "closed 3M+ in payment processing".
+    - Auctus has 4 projects in negotiation worth "upwards of 80k per month" once finalized, by his own calculation. That figure is a projection, never revenue.
+  - Kenneth 23:05, positioning: Auctus targets ANY industry it understands, with projects so far in M&A, real estate and solar. It works only where it can improve the business in the short term, leading into the long term. Commercial lending is the current flagship (largest live deal), not the whole company. These are "projects", never "clients" (0 paying).
+  - Kenneth is a SOPHOMORE as of fall 2026 (started Aug 2025, class of 2029). CLAUDE.md's "freshman" is stale; that's kernel, so I can't fix it.
+  - The Alt. Ego application story belongs to PRISM.
+
 ## Archived 2026-11-12 (superseded or spent: packs built/loaded and send batches logged, keeper restarts, past deadlines and closed or submitted applications, sweep counts a later bullet replaced, 11-01/02 startup-program and deck detail, incidents with no standing lesson)
 
 - 2026-10-01: S&T workbook lives at os/career/st-workbook/ST-Recruiting-Workbook.xlsx, regenerated by `py os/career/st-workbook/build.py` (Class C; needs the `py` launcher - the PATH `python` is the hermes venv with no openpyxl). Rebuild OVERWRITES Kenneth's yellow input columns. LibreOffice is not installed, so recalc.py cannot run here; the file sets fullCalcOnLoad and Excel computes on open.
