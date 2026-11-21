@@ -1,0 +1,36 @@
+{
+ "slug": "real-estate",
+ "seat": "B",
+ "persona": "Director of operations at a 160-agent, 5-office New Jersey brokerage; I run the CRM, lead routing and the transaction coordinators.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 7, "length": 6, "design_structure": 8, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've seen that knows a company lead from an agent's own lead, names the Follow Up Boss and kvCORE claim timers, and cites the CIS and the three-day attorney review, so I'd run the Leak 1 audit and the scorecard Monday without calling anyone. I'd book the call only if you looked at my CRM timestamps instead of our Google reviews, told me what actually gets built, and sized the example to a shop like mine instead of an invented $21,000.",
+ "wrong_for_my_industry": [
+  "\"The principal broker owns the numbers\" (Your first 30 days) -> New Jersey says broker of record. Principal broker is another state's title, and it tells me the deck wasn't written for NJ end to end.",
+  "\"Leak 1 is late leads x close rate x company dollar\" -> late leads still close some of the time. The cost is late leads x (prompt close rate minus late close rate) x company dollar. As written it overstates the leak, and my broker of record will catch that in the first minute.",
+  "\"We read your public Google reviews and sort them into the four leaks\" -> our clients review the agent on Zillow, Realtor.com and RateMyAgent. Office-level Google reviews are thin and mostly friends and family, so they can't size my top leak or put a monthly cost on it.",
+  "\"Follow Up Boss, kvCORE and Lofty\" -> kvCORE has been sold as BoldTrail since 2024. It's minor, but anyone who sat through the rebrand notices the old name.",
+  "\"A bot that qualifies a buyer may start a clock\" -> the CIS is a delivery trigger, not a clock, and TCPA consent is a separate rule. The title blurs two different obligations my compliance person would want kept apart."
+ ],
+ "missing": [
+  "Transaction coordinators. 'Name an owner for every file' is my TC team, and Leak 4 never names them or where milestones actually live (SkySlope, dotloop, Brokermint, Lone Wolf).",
+  "A target response time for the re-route rule: minutes for company leads during business hours, plus a separate after-hours rule.",
+  "How to see seller and client messages agents send from their personal cells. Most never reach the CRM, so a 'no seller message in seven days' dashboard shows silence that isn't real.",
+  "ShowingTime or the showing-feedback system as the data source for the weekly seller report.",
+  "Portal lead rules (Zillow Flex, Realtor.com) in Leak 1. The portals already grade my agents on speed, and their referral fee is in the company-dollar math.",
+  "The NJ attorney handoff: once attorneys take the file, who tells the client what. North Jersey closes with attorneys and South Jersey often with title companies only.",
+  "One slide on what Auctus actually builds or runs after the call. The deck says 'automation' and 'the build' but never says what the automation does.",
+  "A worked example at 150 to 200 agents and five offices, or at least the formula run at that size."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Replace 'we read your public Google reviews' with a read of my CRM lead-response export and untouched-lead list, sent ahead or pulled on screen. Add one line on what gets built after the call.", "why": "Google reviews won't find my biggest leak and my timestamps will. And I need to know what I'm buying before I give up 20 minutes."},
+  {"rank": 2, "where": "In an invented example, four weak offices leave about $52,000 a year", "fix": "Rerun the example for a 150 to 200 agent, five-office brokerage using the close-rate gap (prompt minus late), and show the arithmetic in one line under the number.", "why": "An invented $21,000 spread over 'four weak offices' makes me think the fix isn't worth a meeting. A gap-based number at my size would hold up when my broker of record checks it."},
+  {"rank": 3, "where": "The four quote slides (Leaks 1-4)", "fix": "Cut them to one quote slide for the whole deck, or swap the composites for real anonymized review lines with platform and month.", "why": "Four slides of invented quotes, each with the same disclaimer, cost me a minute and tell me nothing I don't already hear from sellers every week."},
+  {"rank": 4, "where": "Silence after accepted offer reads as trouble", "fix": "Name the transaction coordinator as file owner and the transaction system as where milestones live. Make 'out of attorney review' the first milestone, and spell out who updates the client once the attorneys take over.", "why": "That's my TC team and my NJ process. Without it, Leak 4 reads like it was written for a state with no attorney review."},
+  {"rank": 5, "where": "Audit the rule first, then name who reads the exceptions", "fix": "State the claim window to set in minutes for company leads, a separate after-hours rule, and a note that portal leads carry the portal's own response rules.", "why": "I can't set a re-route rule without a number, and Zillow Flex is already grading my agents on speed whether I set one or not."}
+ ],
+ "best_part": "The Leak 1 steps with the split slide in front of them: the CRM already alerts and nobody checks that anyone acted. Audit the claim timer, re-route company leads only and put it in the agent policy, one queue owner per office, and a Monday untouched-lead list by agent. Re-routing company leads only is the line that tells me you've dealt with agents.",
+ "cut": "The composite quote slides. Keep one at most, because four repeats of 'composites, not real reviews' undercut the honest tone the rest of the deck earns.",
+ "stopped_reading_at": "Leak 3, at the third composite quote slide. I skimmed until the scorecard table pulled me back, then dropped again at the invented $52,000 slide."
+}

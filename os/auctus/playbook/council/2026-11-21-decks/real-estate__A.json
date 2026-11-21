@@ -1,0 +1,33 @@
+{
+ "slug": "real-estate",
+ "seat": "A",
+ "persona": "Owner and broker of record of a 160-agent, 5-office residential brokerage in North Jersey",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 8, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that knows a company lead from an agent's own lead, cites the CIS rule and attorney review correctly, and tells me to audit what I already pay for before buying anything. But four slides of made-up reviews and an invented $21,000 payoff across four offices give me no reason to spend the 20 minutes, so I'd book only if my COO pulls our untouched-lead numbers first and they look bad.",
+ "wrong_for_my_industry": [
+  "Audience line and 'Your first 30 days' ('principal broker', 'managing brokers') -> In New Jersey the titles are broker of record and branch office manager. 'Principal broker' is another state's term, and it tells me the deck wasn't written in Jersey.",
+  "'3 business days of attorney review before a New Jersey residential contract becomes final' -> Right on paper. In North Jersey practice, attorney review routinely stays open a week or more while the attorneys trade disapproval and modification letters. That stretch is the real quiet period, and the hero number understates it.",
+  "'A bot that qualifies a buyer may start a clock' -> The CIS is a delivery trigger: hand it over before you discuss motivation or ability to buy. It isn't a clock. The point is right but the title muddles it.",
+  "'Post an office number to call at open houses' -> Our yard signs and open-house signage already carry the office name and number. The step needs to say where the number goes and who picks up on a Sunday at 1."
+ ],
+ "missing": [
+  "Transaction coordinators and the transaction platform (dotloop, SkySlope, Brokermint). My first answer to 'the deal went quiet' is 'my TC handles that', and the deck never says why that isn't enough.",
+  "ShowingTime. It already sends seller showing and feedback reports, so tell me where the gap is instead of telling me to build a weekly seller report.",
+  "The North Jersey net-sheet surprises: realty transfer tax, the 2025 mansion-tax change landing on sellers, tax prorations, and the town resale CO and smoke/CO certificate fees and delays.",
+  "The cost of Leak 2 in the worksheet: expired or withdrawn listings that relist with a competitor. That is where a seller leak shows up in my company dollar.",
+  "How agents will react. These are independent contractors, and a published untouched-lead list by agent is a retention and recruiting question for me, not just an ops step.",
+  "One line on who is behind this and what 'the build' is."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "In an invented example, four weak offices leave about $52,000 a year", "fix": "Work the arithmetic on the slide for a firm shaped like mine (5 offices, ~160 agents): company leads a month x share answered late x close rate x company dollar after split and portal fee. Show each step. If the honest answer is small, say so, but show where it comes from.", "why": "I can't believe or scale a result whose math I can't see, and $21,000 of profit across four offices reads as not worth my time or yours."},
+  {"rank": 2, "where": "The composite quote slides under Leaks 1-4", "fix": "Replace them with real, anonymized excerpts from public Google reviews of NJ/NY brokerages, or cut them to one slide. The call promises you read reviews, so prove it here.", "why": "Four slides of invented quotes in a row read as filler, and I already know what my clients complain about."},
+  {"rank": 3, "where": "Leak 4: the 3 business days slide and 'Silence after accepted offer reads as trouble'", "fix": "Swap the 3-day hero number for the real North Jersey sequence: attorney review that runs past three days, inspection, mortgage commitment, town CO and smoke certificate, title, clear to close. Say what the TC owns and what the agent owns at each step.", "why": "Every NJ licensee knows the 3 days. What I don't have is a clear map of who goes silent during the stretch my clients actually call about."},
+  {"rank": 4, "where": "Leak 3: Every number is a dated document, not a text", "fix": "Add the NJ-specific lines that move a seller's net: realty transfer tax, the mansion-tax change, prorations, and municipal resale inspection costs. Make them standard caveats on every estimate.", "why": "Those lines are where 'the agent said we'd net more' actually comes from in Bergen and Essex, and naming them shows you know my market."},
+  {"rank": 5, "where": "The free 20-minute call", "fix": "Say in one line who you are and what 'the build' is. Replace 'No price in writing' with a range or a size band.", "why": "I get pitched by proptech vendors every week. I won't give 20 minutes to someone whose product and fee I only learn on the call."}
+ ],
+ "best_part": "The Leak 1 steps: put the re-route rule on company leads only and write it into the agent policy, name one queue owner per office, and have office managers read the untouched-lead list every Monday. I can do that this week with the kvCORE I already pay for.",
+ "cut": "Three of the four composite quote slides (Leaks 2-4). One set makes the point.",
+ "stopped_reading_at": "Leak 3 composite quote slide. I skimmed from there and picked back up at the scorecard."
+}

@@ -1,0 +1,36 @@
+{
+ "slug": "at-scale",
+ "seat": "C",
+ "persona": "Operating partner at a middle-market PE firm who gets three vendor decks a week and opens each one looking for a reason to delete it.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 7, "credibility": 5, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It's honest, and the per-location worksheet is something I could send a portco COO tomorrow, but every proof point is a composite, an invented example or a 2007 stat, and none of it is in EBITDA or EV terms. I'd pass it to the COO of my worst-reviewed platform and let them take the 20 minutes. I won't take it myself until you show me one real multi-site before-and-after.",
+ "wrong_for_my_industry": [
+  "Leak 1 '21x ... InsideSales/MIT 2007' -> that study timed responses to web leads, not missed inbound calls to a service branch. Someone whose call goes unanswered rings the next listing within minutes, so the stat backs the wrong behavior. Using a 2007 stat with six unnamed vendors on the first data slide tells me there's nothing better.",
+  "'Invented example ... moves ten locations to its better rate and recovers $1,224,000 a year' -> the deck never defines 'better rate', and no input on the worksheet produces it, so I can't reproduce the number. A number I can't trace in a vendor deck gets discounted to zero.",
+  "Leak 3 relies on the FTC Cooling-Off Rule and state change-order law. Those fit field service, but for the clinics the deck keeps naming, the price-change rule that matters is the No Surprises Act good-faith estimate for self-pay patients, and the deck never mentions it.",
+  "Leak 2 steps ('on my way' text, techs, dispatch) and Leak 3 (change orders, price book) are written for field service. Clinics get one clause ('Clinics start with scheduling'). A platform holding both kinds of business gets a deck that really fits only one of them.",
+  "Leak 4 'Follow up a few days later and ask if everything works. Ask for a review then' -> carried out literally across 40 locations, that turns into review gating (asking only the happy customers). Google prohibits it and the FTC reviews rule creates exposure. It needs a line saying you ask everyone, not just the satisfied ones.",
+  "The Leak 1 steps say text 'inside a minute', but the scorecard asks about a reply 'within 5 minutes'. Pick one standard, or location managers will grade themselves on the easier one."
+ ],
+ "missing": [
+  "An EBITDA-to-EV bridge: what $428,400 of profit is worth at a stated exit multiple, net of implementation cost, with a payback period.",
+  "Any real proof, even one anonymized multi-site client with real before-and-after numbers. 'Invented example, not a client' reads as an admission that there isn't one.",
+  "Named systems and settings: ServiceTitan, Housecall Pro, RingCentral or Dialpad, Podium or Birdeye, Dentrix or Open Dental, and which missed-call or reminder setting is usually off.",
+  "Benchmarks for multi-site operators (typical missed-call share, after-hours share of leads, answered-lead booking rate), so I know whether a portco is bad before anyone fills in a worksheet.",
+  "The add-on integration angle: acquired locations sit on different phone, CRM and billing stacks, and there's no word on how this fits a 100-day plan for a roll-up.",
+  "Who Auctus is, what happens after the call, and a rough cost range. Without that I can't tell whether this is a $5k project or a retainer.",
+  "Any reason I wouldn't simply turn on the vendor features the portcos already pay for."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Invented example statement slide", "fix": "Replace it with a worked example where every number comes from the worksheet letters (e.g. M = 60, C = 40%, J = $425 gives $10,200 a month per location; x10 locations x12 months = $1,224,000). Define 'better rate', apply K, then add one line on EV at a stated multiple minus implementation cost.", "why": "I can't reproduce $1,224,000 from what's on the slide, and I underwrite in EBITDA and EV, not revenue."},
+  {"rank": 2, "where": "Leak 2, 3 and 4 quote slides", "fix": "Swap the composites for real public review excerpts with the business name removed and the star rating and date kept. If you can't, cut the three quote slides and fold one line into each section divider.", "why": "You promise to read my reviews before the call. Show me you can do it on someone's real ones. Made-up quotes in a vendor deck are my first reason to delete it."},
+  {"rank": 3, "where": "Leak 1, the 21x number slide", "fix": "Lead with a phone-specific number or a multi-site benchmark range (share of calls missed, share of callers who never leave a voicemail), and move the 2007 InsideSales stat to a footnote.", "why": "Putting your weakest, oldest stat on the first data slide sets my credibility read for the rest of the deck."},
+  {"rank": 4, "where": "Your tools already do part of this", "fix": "Name the platforms (ServiceTitan, Housecall Pro, RingCentral, Podium, Dentrix) and the exact setting that's usually off or set at only one location.", "why": "It's the one check I could run across a whole portfolio this afternoon, and it proves you know the stack my portcos actually run."},
+  {"rank": 5, "where": "The free 20-minute call gives you a first view", "fix": "Add one line on who runs the call, one real result, and what comes after it (scope, timeline, rough price band). Keep 'send us your list of locations', which is the right low-friction ask.", "why": "Op partners don't take calls with vendors who have no visible track record. Give me a reason to forward it, not just permission to."}
+ ],
+ "best_part": "The per-location input table ('Fill this in once per location, then add it up'), especially missed leads net of repeat callers and spam, plus pilot-against-control on the worst ten locations. It's the one slide I'd forward to a portco COO as is.",
+ "cut": "The three composite-quote slides. They're invented, they repeat what the section dividers already say, and each one costs credibility.",
+ "stopped_reading_at": "Leak 3 quote slide (the second 'Composites written to show the pattern' disclaimer). I skimmed from there to the scorecard and worksheet, then re-engaged."
+}

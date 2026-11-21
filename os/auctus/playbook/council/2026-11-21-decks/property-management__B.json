@@ -1,0 +1,36 @@
+{
+ "slug": "property-management",
+ "seat": "B",
+ "persona": "VP of operations at a 2,400-door NJ property management firm; owns maintenance dispatch, the vendors and the after-hours line.",
+ "scores": {"relevance": 7, "accuracy": 6, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 6},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It's my world and it's honest: the water-stain call logged routine, the $400 estimate that lands at $900, the ticket closed on a no-access visit all happen in my shop every week. But at 2,400 doors I already run NTEs, a written emergency list and an emergency carve-out, the deck never touches my vendors or what the after-hours line actually costs, and the cost table hands me six blanks with no math, so the only reason I'd take the call is to see what my Google reviews say.",
+ "wrong_for_my_industry": [
+  "\"Name one owner and one backup per request type\" and \"Week 3: a new owner takes the second leak\" -> in property management \"owner\" means the property owner, the client. It reads like you're handing a leak to a client. Say \"a named lead\" or \"one person\".",
+  "\"No clock runs on any of it\" -> overstated for a firm my size. Anyone on AppFolio, Yardi or Rent Manager at 2,400 doors has work-order aging. The gap is that nobody gets alerted on it after hours or on weekends, not that no clock exists.",
+  "\"Return the deposit with interest, or an itemized list of deductions, within 30 days\" -> it isn't \"or\". The balance with interest goes back together with the itemized list of what was deducted, by personal delivery or registered or certified mail. Also, a tenant deposit rule doesn't belong in a leak about owners being billed for repairs they never approved.",
+  "\"An auto-reply that says 'no vouchers' is an exposure\" cited to 42 U.S.C. 3604(c) -> the source-of-income exposure comes from the NJ Law Against Discrimination. The federal Fair Housing Act doesn't list source of income, so the federal cite overreaches. It's also a leasing point sitting in the middle of the maintenance-request leak.",
+  "\"Tell the board the same plain way\" -> which board? Rental management has owners, not boards. It reads like association management slipped in with no setup.",
+  "\"Acknowledge every request the minute it arrives, with a time you will meet\" -> the portal already auto-acknowledges. Promising a time before triage and before I know vendor availability is exactly how the missed window in Leak 2 gets created."
+ ],
+ "missing": [
+  "After-hours line economics: what share of after-hours calls are true emergencies, what after-hours trip charges cost, the on-call tech rotation, and the triage script the answering service reads from.",
+  "The vendor side: a vendor scorecard (response time, first-time fix, recall rate), COI tracking, and pay speed. Vendors put slow-paying managers at the back of the line, and that drives missed windows more than resident reminders do.",
+  "Make-ready and unit turn time as the vacancy driver. Turns cost far more vacancy days than leasing reply speed.",
+  "NJ maintenance rules I live under right now: heat-season minimums (Oct 1 to May 1) driving 'no heat' calls, the lead-safe inspection requirement for pre-1978 rentals at turnover, and entry-notice language for scheduled visits.",
+  "Any named system (AppFolio, Yardi, Rent Manager, Buildium, Property Meld, LeadSimple) and where in it each fix lives.",
+  "A key for the scorecard: what a total out of 16 means and where to start.",
+  "Who is behind this deck and one line of proof that they've done it with a property management firm."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What the leaks cost, on your own numbers", "fix": "Give each row its formula and carry the invented example through all of them: owner doors lost x fee x 12; extra vacancy days x leases per month x 12 x (rent / 30); failed visits x (trip charge + tech hour). Then total them. Drop the 'extra vacancy days from slow replies' input or say how to attribute it, because I can't split vacancy days by cause from inquiry timestamps.", "why": "Six blanks with no math gives me nothing to bring to my COO. The call promises 'rough monthly cost on your numbers,' so the deck should show me how that number is built."},
+  {"rank": 2, "where": "Fixing unreturned requests", "fix": "Replace 'write the emergency list down' with the triage questions the answering service must ask (is water actively dripping, is it coming through a ceiling, is heat out or below the legal minimum, is power out, is there a gas smell) and one escalation rule: any water, heat, gas or power answer pages the on-call tech, whatever the resident chose as the category. Tie it to NJ heat season.", "why": "At 2,400 doors we already have a list. Your own water-stain example fails at triage, not at the list, and from now to May 1 'no heat' is most of my after-hours line."},
+  {"rank": 3, "where": "Leak 2: The visit that missed its window", "fix": "Add one slide on vendors: response time, first-time fix and recall rate by vendor, COI on file, and days-to-pay. Add 'never close a ticket on a no-access visit, reschedule it' as a step.", "why": "Half my missed windows are a third-party vendor who never logs into our portal. A deck about dispatch that skips the vendor reads like it was written from the leasing office."},
+  {"rank": 4, "where": "Do not hold every vendor for the owner, build three pieces", "fix": "Retitle it as a full sentence that says what it means, e.g. 'Cap every dispatch and get every overage approved in writing.' The title says three pieces and the slide has four steps, so make them match. Throughout the deck, swap 'owner' for 'a named lead' wherever it means an internal person.", "why": "I read the title three times and still wasn't sure what 'hold every vendor for the owner' means, and in my business 'owner' is the client."},
+  {"rank": 5, "where": "The free 20-minute call", "fix": "Merge this slide with the closing call slide so the ask appears once. Add one line on who is on the call and what they've done for a property manager. Either drop 'send your portfolio manager names' or say why you need them.", "why": "Two call slides back to back feels like a pitch. I'd give 20 minutes to someone with proof, and asking for my PMs' names before I know who you are reads like you're prospecting my staff."}
+ ],
+ "best_part": "Leak 3's fix: a not-to-exceed ceiling on every dispatch, a timestamped overage request with photos, and the approved estimate printed beside the final invoice on every work order. I could run that variance check on Monday, and it's the owner complaint I field most.",
+ "cut": "The two composite-quote slides. They're honestly labeled as invented, but that's exactly why they don't land. Either show real patterns from public reviews (you say you'll read mine anyway) or cut them and get two slides back.",
+ "stopped_reading_at": "What the leaks cost, on your own numbers"
+}

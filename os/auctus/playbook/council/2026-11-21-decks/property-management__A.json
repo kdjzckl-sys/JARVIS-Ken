@@ -1,0 +1,37 @@
+{
+ "slug": "property-management",
+ "seat": "A",
+ "persona": "Owner of a New Jersey property management firm running 2,400 residential doors plus 30 HOAs, on AppFolio.",
+ "scores": {"relevance": 6, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "The four leaks are real at my shop. My maintenance director could set up the not-to-exceed plus photo approval and the written emergency list for the answering service on Monday, and the deposit and source-of-income notes tell me somebody checked New Jersey law. But the deck never says AppFolio, gives my 30 associations one line, and every quote and dollar figure in it is invented, so I'd take the call to see how my Google reviews sort, not because I believe they've fixed this for a firm my size.",
+ "wrong_for_my_industry": [
+  "'Return the deposit with interest, or an itemized list of deductions, within 30 days' -> under N.J.S.A. 46:8-21.1 it is the balance with interest AND an itemized list of deductions, by personal delivery or registered/certified mail. 'Or' reads like I get to choose one. It also skips the 5-day rule after a fire, flood, condemnation or evacuation.",
+  "New Jersey deposit note placed under Leak 3 (vendor bills) -> nothing on the slide connects it to move-out chargebacks, so it reads like it landed in the wrong section.",
+  "'Do not hold every vendor for the owner, build three pieces' -> the title is garbled, and it promises three pieces and then lists four steps.",
+  "'Week 3: a new owner takes the second leak' -> in this business 'owner' means the property owner. A staff lead or manager takes a leak. My COO would read this as a client.",
+  "'Tell the board the same plain way' -> running an association is not owner reporting. The board approves spend against a budget and contracts, under NJ PREDFDA/Radburn meeting and election rules, and it votes on my contract. One line on a step slide doesn't cover it.",
+  "'What the leaks cost' table -> it mixes owner money and firm money without saying which is which. Vacancy days cost the owner rent, and I lose my percentage and the leasing fee. Lost doors cost me the management fee. The table gives no formula to combine either.",
+  "'Residents and owners don't leave over the work' -> residents mostly leave over rent increases and life events. The churn that costs me is owner terminations and boards not renewing. The opening claims more than the deck can source."
+ ],
+ "missing": [
+  "Anything about AppFolio, or Yardi, Buildium or Rent Manager: which of these fixes my system already does (portal auto-acknowledgment, property maintenance limits, work order statuses, owner packet notes, AppFolio's own AI triage and leasing tools) and what is still left for a person or an outside build.",
+  "An association lane: what the four leaks look like for an HOA board, such as repair approvals against the budget, violation and ARC letters, resale certificates, and board updates between meetings.",
+  "The New Jersey turnover items that actually cause my vacancy days and missed visits: the municipal Certificate of Continued Occupancy inspection, lead-safe certification at turnover, and the one-day entry notice rule for multiple dwellings.",
+  "A key for the scorecard: what 0, 1 and 2 mean, and what a total out of 16 tells me.",
+  "The formulas behind the cost table, so the blanks produce a number.",
+  "Any proof the author has done this for a firm of several thousand doors: one anonymized before/after, or who is on the call.",
+  "Repeat work orders and recalls, plus vendor scorecards, as part of Leak 2."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Your system shows what happened, not why", "fix": "Name the systems. Add one slide that maps each leak to what AppFolio (and Yardi/Buildium) already does: auto-acknowledgment, maintenance limits, statuses, owner packet notes, and its built-in AI for maintenance triage and leasing replies. Then say exactly what is still left for a person.", "why": "I already pay AppFolio for AI. If the deck doesn't know that, I assume the call is a pitch for something I already own."},
+  {"rank": 2, "where": "Leak 4: The person left in the dark", "fix": "Add an association version of the leaks. Board approval of repairs against the budget, violation and ARC letter turnaround, updates between meetings, plus a New Jersey PREDFDA/Radburn note the way the deposit note is done.", "why": "30 boards is a separate book of business. Each one votes on my contract every year, and that is the client I lose without warning."},
+  {"rank": 3, "where": "What the leaks cost, on your own numbers", "fix": "Put the math on the slide and label whose money it is. Doors lost x fee x 12 = firm revenue. Extra vacancy days x leases x rent / 30 = owner loss, of which my fee is a percentage. Failed visits x cost per truck roll = my cost. Then give one total line.", "why": "A table of blanks isn't a calculator. I'll fill it in only if it gives me a number I can take to my partners."},
+  {"rank": 4, "where": "Score yourself in ten minutes", "fix": "Define 0, 1 and 2 for each question. Add bands for the total (for example 0-6, 7-11, 12-16) and say which leak to start on when scores tie.", "why": "Without a key I score a 9 and have no idea whether that is good or bad, so the scorecard leads nowhere."},
+  {"rank": 5, "where": "Leak 2: The visit that missed its window", "fix": "Replace the composite quotes with a measured number. Add the New Jersey turnover reality to the fixes: CCO and lead-safe inspection scheduling, and the one-day entry notice in the confirmation text. Also fix the 'three pieces' title and the 'new owner' wording in the 30-day plan.", "why": "Made-up quotes are a slide I skip. In New Jersey my vacancy days go to town inspection scheduling, and a deck that knows that would earn the call."}
+ ],
+ "best_part": "The Leak 3 fix: a not-to-exceed amount on every dispatch, stop and send the owner timestamped photos when the vendor finds more, an emergency carve-out in the management agreement, and the approved estimate beside the final invoice. That ends owner billing disputes, and I can put it into my agreement and my work orders this month.",
+ "cut": "The two composite-quote slides in Leaks 2 and 3. The deck admits the quotes are made up, so they add nothing. Replace each with one number or cut it.",
+ "stopped_reading_at": "finished"
+}
