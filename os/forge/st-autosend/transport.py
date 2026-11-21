@@ -438,4 +438,38 @@ class Page:
         if ctxid is not None:
             p["contextId"] = ctxid
         r = await self.cmd("Runtime.evaluate", p)
-       
+        return r.get("result", {}).get("result", {}).get("value")
+
+
+SEARCH_STATE = r"""(function(){
+  var vis=function(e){return !!(e.offsetParent||e.getClientRects().length);};
+  var mains=[].slice.call(document.querySelectorAll('[role="main"]')).filter(vis);
+  if(!mains.length)return {ready:false,hash:location.hash};
+  var n=0,txt='';
+  mains.forEach(function(mn){txt+=' '+(mn.innerText||'');
+    n+=[].slice.call(mn.querySelectorAll('tr.zA')).filter(vis).length;});
+  return {ready:true,hash:location.hash,rows:n,empty:/No messages matched your search/i.test(txt)};})()"""
+
+SENT_SUBJECTS = ("(function(){return [].slice.call(document.querySelectorAll('tr.zA'))"
+                 ".map(function(x){var s=x.querySelector('.bog');return s?s.innerText:'';});})()")
+
+SENT_RECIPIENTS = ("(function(){var out=[];[].slice.call(document.querySelectorAll('div[role=\"main\"] tr.zA'))"
+                   ".slice(0,10).forEach(function(r){[].slice.call(r.querySelectorAll('[email]'))"
+                   ".forEach(function(e){out.push(e.getAttribute('email')||'');});});return out;})()")
+
+PROBE = ("(function(){try{var ce=document.querySelector("
+         "'[contenteditable=\"true\"],[contenteditable=\"plaintext-only\"]');"
+         "return (!!ce||document.designMode==='on');}catch(e){return false}})()")
+
+FIELDS = ("(function(){var d=document.querySelector('[role=\"dialog\"]')||document;"
+          "var s=d.querySelector('input[name=\"subjectbox\"]');"
+          "var chips=[].slice.call(d.querySelectorAll('[data-hovercard-id]'))"
+          ".map(function(x){return (x.getAttribute('data-hovercard-id')||'').toLowerCase();})"
+          ".filter(function(x){return x.indexOf('@')>0;});"
+          "return {subject:s?s.value:null, chips:chips};})()")
+
+CLICK_SEND = r"""(function(){
+  var d=document.querySelector('[role="dialog"]')||document;
+  var b=d.querySelector('[role="button"][aria-label^="Send"]');
+  if(!b)return'no-send-button';
+  b.click();return'clicked';})()"""

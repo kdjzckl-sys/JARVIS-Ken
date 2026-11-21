@@ -5,3 +5,4 @@
 2026-11-21 01:39  launcher rc=0
 2026-11-21 01:39  heal-agent: REFUSED: policy llm_repair.enabled is not true
 2026-11-21 12:23  ratify recommended mode=recommended by Kenneth 2026-11-21: 'the approves you do the install, they are fine'
+2026-11-21 12:23  OUTCRY on Kenneth's 'the approves you do' ml-386762 [memory-lf] os/career/agents/dean/MEMORY.md has CRLF (it was committed LF) line endings -> applied: CRLF -> LF
