@@ -479,6 +479,10 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - Proven fix: an env block (GIT_CONFIG_COUNT pinning fsmonitor=false, hooksPath=NUL) stops a planted fsmonitor (scratch fsmon_test.ps1).
   - The auto-mode classifier DENIED ANVIL's patch adding it to agent-loop/git-lock-heal as "Undermining Oversight" (hooksPath=NUL disables git hooks), then denied the next guard-prep command. ANVIL stopped and staged the plan: os/forge/proposals/2026-11-21-rg8-p1-1-git-config-persistence.md, with Kenneth to pick (a) both keys or (b) fsmonitor only, and to say go on the guard layer.
   - MANIFEST.json = 59f29c63 (OUTCRY wrote it 11-21 ~00:05), so the pin reads NOT LIVE against 3efa8c02. Fail-safe.
+  - Kenneth then chose (a) both keys and "yes, resume". The env-block patch to agent-loop and git-lock-heal went through on the retry with his go.
+  - The guard INSTALL was refused again as "Undermining Oversight", even with his explicit yes, so the classifier treats ANY edit to guard.ps1 as oversight-touching. A read-only diff/grep was also refused once mid-thread; the Grep tool worked.
+  - Staged: os/forge/proposals/2026-11-21-rg8-guard.staged.ps1.txt (parses with 0 errors) plus rg8-ptool.py. Kenneth installs it, or adds a permission rule.
+  - Lesson: changes to guard.ps1 now need Kenneth's hands or an explicit allow rule. Stage them; don't retry variants.
 - 2026-11-21: Verifier audit (os/forge/audits/2026-11-20-auctus-verifier-chatwoot.md):
   - ZeroBounce = SHIP conditional (Verify+ off, it emails the prospect; DPA signed; dedicated key; caps). MillionVerifier/Hunter/NeverBounce = NO.
   - Chatwoot = per-client CE image only. NO on this box, NO multi-tenant.
