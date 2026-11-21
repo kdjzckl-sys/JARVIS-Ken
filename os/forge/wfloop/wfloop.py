@@ -219,11 +219,38 @@ def frontmatter(path):
         return {}
     end = txt.find("\n---", 3)
     fm = {}
+    cur = None
     for line in txt[3:end].splitlines():
         m = re.match(r"^([a-z_]+):\s*(.*)$", line)
         if m:
-            fm[m.group(1)] = m.group(2).split(" #")[0].strip().strip('"').strip("'")
+            cur = m.group(1)
+            fm[cur] = m.group(2).split(" #")[0].strip().strip('"').strip("'")
+            continue
+        li = re.match(r"^\s+-\s+(.*)$", line)  # YAML list item (source_urls etc.) -> fm["<key>[]"]
+        if li and cur:
+            fm.setdefault(cur + "[]", []).append(li.group(1).strip().strip('"').strip("'"))
     return fm
+
+
+def recent_verified(today, days, near_days=14):
+    """Role files first-party verified within `days` that do not close within `near_days`: the sweeps carry these
+    from their role files instead of re-verifying them on Opus (Kenneth 2026-11-21: "yes")."""
+    t = day(today)
+    out = []
+    for f in sorted(glob.glob(str(REPO / "areas" / "career" / "roles" / "*.md"))):
+        fm = frontmatter(f)
+        if fm.get("status") not in ("open", "watch"):
+            continue
+        lv = day(fm.get("last_verified"))
+        if not lv or lv > t or (t - lv).days > days:
+            continue
+        closes = day(fm.get("closes"))
+        if closes and (closes - t).days <= near_days:
+            continue
+        urls = [u for u in [fm.get("apply_url", "")] + fm.get("source_urls[]", []) if u.startswith("http")]
+        out.append({"slug": Path(f).stem, "employer": fm.get("employer", ""), "program": fm.get("program") or fm.get("role", ""),
+                    "urls": urls, "last_verified": lv.isoformat()})
+    return out
 
 
 def packet_targets(today, cfg):
@@ -420,6 +447,9 @@ def tick(cfg_path, today, guard_file=None, dry=False):
     args = fill(cfg.get("args", {}), today)
     args["max_parallel"] = min(int(args.get("max_parallel", 3)), maxp)
     targets = None
+    if cfg.get("recent_days"):
+        args["recent_days"] = int(cfg["recent_days"])
+        args["recent"] = recent_verified(today, args["recent_days"])
     if cfg.get("args_from") == "packets_targets":
         review, build = packet_targets(today, cfg)
         notes = cfg.get("build_notes", {})
@@ -599,10 +629,4 @@ def main(argv):
             g["approved_by_kenneth"] = True
             g["approved_at"] = stamp()
         save_json(GLOBAL, g)
-        print(f"approved: {', '.join(hit) or 'none'}; weekly budget ${g.get('weekly_budget_usd')}; global {g.get('approved_by_kenneth')}")
-        return 0
-    return 2
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+        print(f"approved: {', '.join(hit) or 'none'}; weekly budget ${g.get('

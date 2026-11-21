@@ -142,14 +142,25 @@ for (const c of results.flatMap(r => r.candidates)) {
 const cands = [...seen.values()].sort((a, b) => norm(a.employer) < norm(b.employer) ? -1 : 1)
 log(`${cands.length} unique candidates; ${closed} dropped as already closed`)
 
+// Kenneth 2026-11-21 ("yes" to re-verifying only what is stale): a candidate whose role file was verified within
+// recent_days and that does not close within 14 days is CARRIED from its role file, not re-verified on Opus.
+// wfloop computes args.recent from role-file frontmatter (last_verified, closes, apply_url, source_urls).
+const nurl = u => String(u || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/+$/, '')
+const RECENT = A.recent || []
+const recentByUrl = new Map(RECENT.flatMap(r => (r.urls || []).map(u => [nurl(u), r])))
+const recentByKey = new Map(RECENT.map(r => [key({ employer: r.employer, program: r.program, role: r.program }), r]))
+const carried = []
+const toVerify = cands.filter(c => { const r = recentByUrl.get(nurl(c.url)) || recentByKey.get(key(c)); if (r && !carried.includes(r)) carried.push(r); return !r })
+if (carried.length) log(`${carried.length} candidate(s) verified within ${A.recent_days || 3} days and not closing within 14: carried from their role files, not re-verified`)
+
 const batches = []
-for (let i = 0; i < cands.length; i += 5) batches.push(cands.slice(i, i + 5))
+for (let i = 0; i < toVerify.length; i += 5) batches.push(toVerify.slice(i, i + 5))
 
 phase('Verify')
 const verified = await par(batches.map((b, i) => () =>
   agent(`Verify these ${b.length} candidate programs first-party, then file them.
 For each: open the first-party page or ATS; confirm open (or the stated open date), deadline, verbatim eligibility text, location, pay. Set gate pass, kill or ask (ask = Kenneth's call) with a reason.
-Then write or update its role file per areas/career/ROLE-SPEC.md. Match an existing slug first (\`ls areas/career/roles | grep -i <employer>\`) and update it with a dated log line instead of duplicating. A killed item gets a file only if one already exists.
+Then write or update its role file per areas/career/ROLE-SPEC.md. Match an existing slug first (\`ls areas/career/roles | grep -i <employer>\`) and update it with a dated log line instead of duplicating. Set last_verified: ${TODAY} in its frontmatter. A killed item gets a file only if one already exists.
 Do NOT edit apply-queue.md, any apply board or any shared index: C: is near full and a rewrite of a big file can truncate it.
 ${RULES}
 Candidates: ${JSON.stringify(b)}`,
@@ -170,6 +181,7 @@ const board = await agent(`Write the apply board to ${BOARD} (new file; do not t
 Order: (1) closes within 14 days of ${TODAY}, (2) open later, (3) opens later (watch, with expected window), (4) ask (Kenneth's call, one line each), (5) killed/ineligible (one line each, verbatim class text for eligible: no).
 Per row: days left, program, kind, eligible, gate, packet status, next action, role-file link. Mark these as "packet: building this run": ${packetSet.map(t => t.slug).join(', ') || 'none'}.
 Open with three lines: open count, closing within 14 days, the single next submission. Terse table, no narration.
+Carried rows (verified within ${A.recent_days || 3} days and not closing within 14, so not re-checked today): read each role file in areas/career/roles/ for status, deadline, eligibility, gate and packet, place it in its section, and mark it "carried, verified <its last_verified>": ${carried.map(r => r.slug).join(', ') || 'none'}
 Rows: ${JSON.stringify(rows)}`,
   { ...H, model: 'sonnet', effort: 'medium', label: 'board', phase: 'Board' })
 
@@ -183,7 +195,7 @@ Every claim about Kenneth must appear in the TEXT of the resume PDF you attach (
 return {
   board: BOARD,
   board_note: typeof board === 'string' ? board.slice(0, 600) : null,
-  counts: { candidates: cands.length, rows: rows.length, open: rows.filter(r => r.status === 'open').length, pass: rows.filter(r => r.gate === 'pass').length },
+  counts: { candidates: cands.length, carried: carried.length, rows: rows.length, open: rows.filter(r => r.status === 'open').length, pass: rows.filter(r => r.gate === 'pass').length },
   next_deadlines: rows.filter(r => r.status === 'open' && r.gate !== 'kill').sort((a, b) => dkey(a) < dkey(b) ? -1 : 1).slice(0, 10),
   packets: packets.filter(Boolean),
   gaps,
