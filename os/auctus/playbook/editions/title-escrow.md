@@ -7,11 +7,11 @@ audience: Owners and presidents of title agencies and escrow companies with roug
 match: title|escrow|settlement|closing services|abstract|title insurance|title agency|signing service|notary
 title_suffix: for Title and Escrow Companies
 icp: Independent title agencies and escrow companies with one or several offices, roughly 5 to 60 staff, NJ first and California second. The buyer is the owner or president. The closing or title manager in each office owns the fix.
-precall: a read-only 90-day order export from SoftPro, Qualia, RamQuest or ResWare, by source (attorney, lender or agent), with opened, clear-to-close and closed dates
-cta: Book the free 20-minute call. Send a 90-day order export by source, and we will read it first and bring your top leak and what it costs.
+precall: a 90-day order summary by source (attorney, lender or agent) with opened and closed dates. Strip the client names first, we only need the dates. NDA if you want one, and we delete it after the call. No file at all is fine: bring three numbers, orders last quarter, orders this quarter last year, and your top five sources
+cta: Book the free 20-minute call. Send a 90-day order summary by source, or just three numbers, and we will bring your top leak and what it costs.
 ---
 
-Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
+Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook.
 
 ## The short version
 
@@ -67,11 +67,11 @@ The order usually does not start at the contract. A broker-prepared NJ residenti
 
 <!-- pagebreak -->
 
-## The closing that slips is usually the lender's package, not the notary
+## The closing that slips is usually the lender's package, not the closing table
 
 A closing is the one date nobody can move quietly. When the table is not ready, everyone in the room remembers, and the attorney remembers longest.
 
-In NJ most purchase closings happen at the attorney's office or yours. A late notary is mostly a refinance problem. The usual cause is upstream.
+In NJ most purchase closings happen at the attorney's office or yours. A late notary is mostly a refinance problem. The usual cause is upstream. Scheduling slips exist too, such as a double-booked room or an attorney's calendar. Tag each moved date with its cause for a month before you blame the lender.
 
 **What it sounds like.** Composites I wrote, not real quotes.
 
@@ -90,8 +90,8 @@ The creditor stays responsible for the borrower's CD, even when a settlement age
 **The fix, in order.**
 
 1. Put every milestone date in the system, not in a side sheet. Add the original closing date as its own field.
-2. Run a daily board of files closing in the next seven business days. For each, show CTC, lender package, a balanced CD, open lender conditions (who owes what, by when, including CPL, payoff, CCO and smoke or CO certificate) and open municipal items. A file with no CD issued at six to seven business days out gets a call that day. Checking at three days fires after the closing is already lost.
-3. The day before closing, confirm the seller's CD is balanced against the lender's and approved. Closing morning is too late to find a seller figure that is off.
+2. Run a daily board of files closing in the next seven business days. For each, show CTC, lender package, a balanced CD, open lender conditions (each with its owner and the date it was asked for, including CPL, payoff, CCO and smoke or CO certificate) and open municipal items. The borrower must receive the CD three business days before closing, and an APR change beyond tolerance, a product change or an added prepayment penalty restarts that clock (12 CFR 1026.19(f)(2)). Our suggested buffer, not a rule: a file with no CD issued five business days out, or no balancing request from the lender, gets a call that day. A mailed CD needs about six, so mailed files fire earlier. Checking at three days fires after the closing is already lost.
+3. The day before closing, confirm the seller's figures (CD, or the settlement statement your attorney approves) are balanced against the lender's and approved. Closing morning is too late to find a seller figure that is off.
 4. When any date moves, message the attorney, the agent and the client at once with the reason and the new date.
 5. Keep reminders for the signer and, on refinances, the notary. They fix the smallest slice.
 
@@ -117,7 +117,7 @@ In NJ, title premiums are filed rates. Under the Title Insurance Act, a title ag
 
 What moves in NJ files: payoffs, tax adjustments, added and omitted assessments, final water and sewer, municipal liens and search charges, CO fees, endorsements, the realty transfer fee and lender charges.
 
-**What your system already does, and where it stops.** SoftPro and Qualia hold your fee quote and the settlement statement and can run a variance report. Out of the box nothing compares them line by line, so someone has to build the report and own it. The fix is that report and an owner, not a new tool.
+**What your system already does, and where it stops.** SoftPro and Qualia hold your fee quote and the settlement statement. Ask your admin whether a quote-versus-statement variance report exists in your setup. Expect that it is a custom report someone builds and owns. The tolerance cure is measured from the lender's Loan Estimate to the final CD, so also line up your title lines against the Loan Estimate before the CD is issued. The fix is that report and an owner, not a new tool.
 
 > **The number to pull.** For your last 20 closed files, line up what you quoted the lender or the client against the final statement. Count files where any line moved, and where the lender or customer got a written reason before closing. A target I suggest, not an industry fact: no line moves without a written reason in the customer's hands before closing.
 
@@ -163,8 +163,8 @@ After closing the file is still open: the seller's discharge, recording and the 
 
 1. Write a two-line note for each common stall: what it is, what clears it, who does it, by when. Make a short list for CCO and certifications, municipal searches, payoff letters, judgments and name clearance, open permits and seller residency.
 2. Send an update at each milestone: commitment out, conditions cleared, CTC, CD, funded, discharge tracked, recorded, policy issued.
-3. Set a quiet-file alert. No movement in a set number of days goes to the closing manager.
-4. Track discharge and recording as a number, not a hope.
+3. Set a quiet-file alert. No movement goes to the closing manager. A starting point I suggest, not a rule: three business days, then adjust after your baseline.
+4. Track discharge, recording and days from closing to policy issued as numbers, not a hope. ALTA Best Practices (v4) Pillar 5 expects written procedures for policy production, delivery and premium remittance, and Pillar 7 a complaint log. Check ALTA's site for the current numbering, since a 5.0 revision was proposed in 2026.
 
 > **Where AI helps, where a person decides.** Software can turn a file note into a plain update, send it at each milestone and raise the quiet-file alert. A person decides how a title exception is described. Nothing automated explains one on its own.
 
@@ -176,7 +176,7 @@ After closing the file is still open: the seller's discharge, recording and the 
 
 ## Score your agency before you spend a dollar
 
-Score each question 0, 1 or 2. Zero means never, one means sometimes, two means always. Do it per office if you can. An office that is not scored is not owned.
+Score each question 0, 1 or 2. Zero means never, one means sometimes or in one office only, two means always, in every office, with a named owner. Score each office on its own. With three offices the honest answer is often "yes in one, no in two." An office that is not scored is not owned.
 
 | Question | Leak | Score (0-2) |
 |---|---|---|
@@ -212,10 +212,12 @@ The free 20-minute call at the end covers how we would read your files.
 
 I will not hand you an industry average. I found no source I trust. Title orders do not convert like sales leads, because the attorney or agent already picked you. What you lose is the next file going somewhere else, so the math follows referrers. Fill this in once per office.
 
+Compare each quarter with the same quarter last year, not the quarter before. Rates and the season move every source at once. Take your whole book's change out of each source's drop, and count only what is left.
+
 | Input | Where it lives | Your number |
 |---|---|---|
-| A: referral sources that sent fewer files this quarter than last | Order log by source, last two quarters | ____ |
-| F: average files per quarter those sources used to send | Order log | ____ |
+| A: referral sources that sent fewer files than the same quarter last year | Order log by source | ____ |
+| F: files lost per source per quarter, after taking out your whole-book change | Order log | ____ |
 | J: average net fee per order, meaning agent-retained premium after underwriter remittance plus settlement and escrow fees | Fee schedule, closed files | ____ |
 | K: contribution margin on a file, after processor and closer time and direct costs | Your books | ____ |
 | N: closings per month | Escrow software | ____ |
@@ -227,7 +229,7 @@ I will not hand you an industry average. I found no source I trust. Title orders
 | T: minutes per status call | Staff time | ____ |
 | L: loaded cost per staff hour | Payroll | ____ |
 
-**Leak 1, the callback.** A x F x J = fees at risk per quarter, from drifting referrers. This is an upper bound. Count only sources you can tie to a missed call or a late commitment.
+**Leak 1, the callback.** A x F x J = fees at risk per quarter, from drifting referrers. This is an upper bound. Count only sources you can tie to a missed call or a late commitment. Multiply by K for margin.
 
 **Leak 2, timing.** N x S x R = monthly cost per office. Add the fees from any referrer who stopped sending after a bad closing.
 
@@ -239,7 +241,7 @@ I will not hand you an industry average. I found no source I trust. Title orders
 
 **The prize is the gap.** Ask what your other offices would recover at your best office's rate.
 
-> **Invented example.** Made up to show the arithmetic. Not a client, an average or a benchmark. One agency, 25 staff, two offices. Last quarter four referral sources sent fewer files than the quarter before (A = 4). Each used to send 6 files a quarter (F = 6). Net fee per order is $1,900 (J). A x F x J = 4 x 6 x $1,900 = $45,600 a quarter at risk. Say a third of that is tied to slow replies, about $15,200. At a 35 percent contribution margin (K), that is about $5,300 of contribution a quarter. On the full $45,600 the margin gives about $16,000. For timing, say 40 closings a month (N), 10 percent moved (S) and $300 per move (R): 40 x 0.10 x $300 = $1,200 a month. Run the figures yourself, because every input here is an assumption.
+> **Invented example.** Made up to show the arithmetic. Not a client, an average or a benchmark. One agency, 25 staff, two offices. This quarter four referral sources sent fewer files than the same quarter last year (A = 4). After taking out the whole book's change, each lost 2 files (F = 2). Net fee per order is $1,900 (J). A x F x J = 4 x 2 x $1,900 = $15,200 a quarter at risk. At a 35 percent contribution margin (K), that is $5,320 of contribution a quarter. For timing, say 40 closings a month (N), 10 percent moved (S) and $300 per move (R): 40 x 0.10 x $300 = $1,200 a month. For figures, say 10 files a month with a moved line and no reason (Q), 1 hour each (H) at $35 an hour (L): $350 a month. For the quiet file, say 120 status calls a month (P) at 6 minutes (T) and $35 an hour (L): 120 x 6 x $35 / 60 = $420 a month. Run the figures yourself, because every input here is an assumption.
 
 <!-- pagebreak -->
 
@@ -308,9 +310,13 @@ Add to any closing-day message: "We never change wiring instructions by email. I
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** A read-only 90-day order export from SoftPro, Qualia, RamQuest or ResWare, by source (attorney, lender or agent), with the opened, clear-to-close and closed dates for each order. Strip borrower names, addresses and loan numbers. Source and dates are enough. No logins.
+**What to send before the call.** A 90-day order summary by source (attorney, lender or agent), with the opened and closed dates for each order. Strip the client names first, we only need the dates. NDA if you want one. We delete it after the call. No logins. No file at all is fine: bring three numbers, orders last quarter, orders this quarter last year, and your top five sources. Your agency's security program may need the owner to approve sending anything outside (ALTA Pillar 3), and we treat that as normal.
 
-**What we do before it.** We read the export before we talk. We sort the orders by source, show which attorneys, lenders and agents sent fewer files than the quarter before, and measure the days from opened to clear to close to closed. Public Google reviews are a supplement at best, because the people who send you files rarely write them.
+**What we do before it.** We read the summary before we talk. We sort the orders by source, show which attorneys, lenders and agents sent fewer files than the same quarter last year, and measure the days from opened to closed. Public Google reviews are a supplement at best, because the people who send you files rarely write them.
+
+**Who we are.** Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook.
+
+**What happens in the 20 minutes.** We walk through what we read, price your biggest leak on your average net fee, and tell you whether to fix it yourself or with help.
 
 **What you leave with.** Your biggest leak, what it costs on your numbers (we price it with your average net fee, which you can give us on the call), and a straight answer on whether to fix it yourself or with help. No price on the page: the fee is fixed by size, quoted on the call, and credited to the build.
 

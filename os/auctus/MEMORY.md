@@ -641,3 +641,6 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Stops at >=15 yes and 0 no, after 2 rounds with no yes gain, or after 4 rounds.
   - Honesty guard: no invented proof, clients, prices or data section. If yes stalls on proof Auctus doesn't have, report the plateau, don't fake it.
   - Simulated readers are a gap-finder, not real buyers.
+- 2026-11-21: Kenneth: "then create them where real prospects will say yes to". Two parts:
+  - (1) Real-buyer evidence: council/evidence/BRIEF.md; 5 agents cover the 10 industries plus 1 on Kenneth's own calls (_own-calls.md, anonymized). From round 5 of the yes-loop, REVISE-LOOP.md and RUBRIC-DECK.md tell revisers and seats to defer to it.
+  - (2) Real test: `desk.py log <lead> playbook --note <edition>` is the new playbook-sent event. `desk.py score` shows PLAYBOOK TEST (all time): sent / replied / booked by edition. The only true yes rate.

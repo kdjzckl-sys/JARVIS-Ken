@@ -10,6 +10,19 @@
 - `council/RUBRIC.md` (what readers score).
 - Your seats' feedback from the last round, given in your prompt.
 
+## Real buyers first (added 2026-11-21: "create them where real prospects will say yes to")
+
+Before you write, read two evidence files, if they exist:
+- `council/evidence/<your slug>.md`: what REAL operators in this industry say about these problems, vendors, AI and taking a first call;
+- `council/evidence/_own-calls.md`: what real prospects said to Kenneth on his calls, anonymized.
+
+When the simulated seats and the real evidence disagree, the real evidence wins:
+- **Wording:** use their words for the leaks.
+- **Objections:** answer the objections real buyers actually raise.
+- **The call offer:** shape it to what real buyers say makes them take a call.
+
+Cite the evidence file in your report for each change it drove.
+
 ## What you may change (deck AND playbook edition)
 
 1. **The data line.** Kenneth approved it on 11-21. Put ONE line next to the "before the call, send us X" ask, written for your industry. Example:

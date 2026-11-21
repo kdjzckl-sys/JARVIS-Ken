@@ -4,7 +4,7 @@ title: The Four Leaks for Home Services
 subtitle: Where calls, arrival windows, replacement quotes and memberships leak money across your branches
 audience: Owners, GMs and call-center managers of HVAC, plumbing, electrical and roofing companies
 source: os/auctus/playbook/editions/home-services.md
-precall: your platform's call and booking report and your unsold-estimates list for the last 90 days, by branch (public Google reviews are an optional extra)
+precall: a summary export of your call and booking report and your unsold-estimates list for the last 90 days, by branch, with customer names stripped. Or just bring three numbers: booking rate, open estimates over 7 days, replacement close rate. Strip the client names first, we only need the dates and counts. NDA if you want one. We delete it after the call.
 ---
 
 @statement
@@ -26,12 +26,6 @@ A no-heat call that rings out is a job your competitor ran
 At 9 pm on a cold night the caller does not request a quote. They call until someone books a truck.
 
 ---
-@quote
-"Called three times, got a recording."
-"Waited on hold 20 minutes and hung up."
-Composites written to show the pattern, not real reviews.
-
----
 @points
 # The call leaks four ways
 - The call rings out, or the caller hangs up on hold.
@@ -43,9 +37,9 @@ Composites written to show the pattern, not real reviews.
 @steps
 # Fix the call before you buy anything
 1. Classify every unbooked and abandoned call, every week.
-2. Rank CSRs by booking rate on bookable calls. Listen to the top and the bottom.
+2. Define bookable once for every branch. Rank CSRs by booking rate on it. Listen to the top and the bottom.
 3. Test the after-hours path on a Saturday night.
-4. Set overflow and callback rules before the first heat wave. Count no-capacity calls apart.
+4. Set overflow and callback rules before the first cold snap or heat wave. Count no-capacity calls apart.
 5. Make online booking offer only slots dispatch can run.
 
 ---
@@ -53,12 +47,6 @@ Composites written to show the pattern, not real reviews.
 Leak 2
 The window the tech missed costs you the review and the repeat call
 The window was 8 to 12. At 12:15 nobody had called.
-
----
-@quote
-"Window was 8 to 12. Nobody came and nobody called."
-"The tech showed up at 4 and never said sorry."
-Composites written to show the pattern, not real reviews.
 
 ---
 @split
@@ -73,7 +61,7 @@ It does not decide who moves the window when a job runs long. That is a dispatch
 # Tell the customer the hour dispatch knows
 1. Check notifications are on at every branch. Do not rebuild them.
 2. Dispatch, not the tech, moves the window and sends the message.
-3. Keep install dates, with permit and inspection, on the install coordinator's schedule.
+3. Keep install dates, with permit, inspection and equipment, on the install coordinator's schedule. Do not install inside the cancel window unless the customer signed the emergency waiver.
 4. Write a surge rule for who is bumped, who calls them and what they get.
 5. Review late arrivals and untold slips by tech, weekly.
 
@@ -84,18 +72,12 @@ The price that moves on the job is where the exposure sits
 The customer said yes to a $9,200 changeout. Then the install lead finds the flue needs a liner.
 
 ---
-@quote
-"The final bill was more than the estimate."
-"They found something after we signed and never explained it."
-Composites written to show the pattern, not real reviews.
-
----
 @points
 # The leak is on installs, not service calls
-- Service calls usually hold, except drain and sewer jobs once the camera goes in.
+- Service calls hold only if the options were shown and signed before work. A repair that turns into a panel or a water heater is the same leak.
 - A flue liner, a gas line upsize, a panel a heat pump cannot live on.
 - The install lead agrees on site, the crew proceeds, the paperwork comes later.
-- No verified figure exists for how often installs change price. Use your own records.
+- The cost is margin: extra work done and never billed, or eaten to avoid a fight. No verified figure exists for how often. Use your own records.
 
 ---
 @steps
@@ -108,7 +90,7 @@ Composites written to show the pattern, not real reviews.
 
 ---
 @note
-# A replacement sold on a service call has a three-day cancel right
+# Any replacement or membership sold in the home has a three-day cancel right
 A sale of $25 or more at the buyer's home can be cancelled until midnight of the third business day, and you must say so in writing. A repair the customer asked for is excluded, but anything extra you sell is not. A true emergency is excluded only with the buyer's own dated, handwritten waiver. [16 CFR Part 429]
 New Jersey requires contracts above $500, and changes to them, in writing. Ask an attorney. [N.J.A.C. 13:45A-16.2]
 
@@ -117,12 +99,6 @@ New Jersey requires contracts above $500, and changes to them, in writing. Ask a
 Leak 4
 An estimate nobody follows up is revenue you already paid to earn
 A comfort advisor ran a two-hour visit and left a proposal. If it did not sell that day, whose job is it?
-
----
-@quote
-"Got a quote and never heard back."
-"Our tune-up reminder never came. The system died in July."
-Composites written to show the pattern, not real reviews.
 
 ---
 @points
@@ -139,7 +115,7 @@ Composites written to show the pattern, not real reviews.
 2. Run a Monday list of estimates over 7 days old, by advisor.
 3. Book membership tune-ups ahead of season.
 4. Contact every lapsed member once before you write them off.
-5. Check in two weeks after an install and ask for the review then.
+5. Ask for the review on install day. Make the comfort check and referral call two weeks later.
 
 ---
 @table
@@ -168,13 +144,19 @@ The full 16-question scorecard is in the playbook.
 | Replacement close rate, best branch and each other | Estimates | ____ % |
 | Open estimates over 7 days old, by advisor | Unsold estimates | ____ |
 | Average replacement ticket | Invoices | $ ____ |
-| Installs a year with changed work before signature | Install job estimates | ____ |
+| Installs a year where work changed and the change was not signed before the crew did it | Install job estimates | ____ |
 | Members and renewal rate, by branch | Agreements | ____ |
 
 ---
 @number
 $36,000
-a month per branch, invented: 800 bookable calls, a 10-point gap, a $450 ticket, before cancels and margin
+a month per branch, invented: 800 bookable calls, a 10-point gap, a $450 ticket, before cancels and margin. It leaves out the replacement a booked call can become
+source: Invented example, not a client or a benchmark
+
+---
+@number
+$21,600
+a month per branch, invented: 60 replacement presentations, a 3-point close-rate gap, a $12,000 ticket, before margin
 source: Invented example, not a client or a benchmark
 
 ---
@@ -192,11 +174,4 @@ source: Invented example, not a client or a benchmark
 - Check what your platform already sends before you buy another tool.
 - Permission to text, with opt-out language on every message.
 - A price book and a 30-day baseline. If three of these are missing, fix them first.
-
----
-@steps
-# The free 20-minute call
-1. Send your platform's call and booking report and unsold estimates, last 90 days, by branch.
-2. We read them before the call. Public reviews are an optional extra.
-3. You leave with your biggest leak and its cost on your numbers.
-4. You get a straight answer on whether to fix it yourself or with help.
+- Who we are: Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.

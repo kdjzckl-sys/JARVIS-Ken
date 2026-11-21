@@ -3,7 +3,7 @@ slug: real-estate
 title: The Four Leaks for Brokerages
 subtitle: Where leads, listings, numbers and closings slip between your agents and your clients
 audience: CEOs, brokers of record and COOs of brokerages with 50 to 500 agents across several offices
-precall: a 90-day export of company leads from your CRM with created time, first-contact time, source and assigned agent
+precall: a masked export of company leads with created time, first-contact time, source and an agent ID. Strip consumer names, phones and emails first, we only need the times. NDA if you want one. We delete it after the call. No export? Bring three numbers instead: late company leads a month, close rate prompt against late, company dollar per deal
 source: os/auctus/playbook/editions/real-estate.md
 ---
 @statement
@@ -41,11 +41,11 @@ It cannot make an agent act on the alert, or a manager read the report.
 1. Audit the alert, the claim timer, the reassignment rule and the after-hours text. Write down what is on.
 2. Set the claim window in minutes, with its own after-hours rule. Re-route company leads only, in your agent policy.
 3. Name one queue owner per office. An ISA team owns it if you have one.
-4. Tell agents the list exists, then publish it weekly by agent. Office managers read it Monday.
+4. Tell agents the list exists. The queue owner gets a same-day list of untouched leads, and each agent and manager sees their own line weekly.
 ---
 @note
 # Two rules a text bot can trip, and they are separate
-Texts to cell phones need prior express consent. New Jersey wants the Consumer Information Statement handed over before any talk of a buyer's motivation or ability to buy. Counsel sets the flow per state. [47 U.S.C. 227; N.J.A.C. 11:5-6.9]
+Texts to cell phones need consent, and marketing texts from a bot are usually held to written consent. Courts have split on it. New Jersey wants the Consumer Information Statement handed over before any talk of a buyer's motivation or ability to buy. Counsel sets the flow per state. [47 U.S.C. 227; N.J.A.C. 11:5-6.9]
 ---
 @section
 Leak 2
@@ -65,22 +65,17 @@ Feedback requests go unanswered, nobody forwards the report, and nobody sees a l
 2. Build a dashboard of listings with no seller message in seven days, by office.
 3. Count only messages the brokerage can see: CRM texting, the transaction portal, or a copy to the coordinator. Personal-cell texts are invisible.
 4. Offer agents saved running-late replies and an on-my-way text. Do not mandate them.
-5. Put the office number on signs and open-house signage. Say who picks up on a Sunday at 1.
+5. Say who picks up the office line on a Sunday at 1. Your signs already carry the office number.
 ---
 @section
 Leak 3
 The numbers that changed
 A net sheet said one thing on the phone. The lender said another.
 ---
-@quote
-"We were told one number for closing costs and the final number was different."
-"The agent said we'd net more than we did."
-"Nobody warned us about the extra fees."
-Composites written to show the pattern, not real reviews.
----
 @points
 # On a North Jersey net sheet, the lines that move are not the price
-- Realty transfer fee, tax prorations, and the town's resale certificate and smoke or CO inspection.
+- Realty transfer fee, tax prorations, the town's resale certificate and smoke, CO and extinguisher inspection.
+- Over $1M, the seller pays a 1% to 3.5% fee on contracts since July 10, 2025.
 - Put each on every seller estimate as its own dated line.
 - Ask your attorneys which lines they see change most. Do not guess at local fees.
 ---
@@ -90,7 +85,7 @@ Offers of compensation can no longer sit on the MLS. The agreement needs a speci
 ---
 @steps
 # Every number is a dated document, not a text
-1. Every estimate is dated and written, with its assumptions, and points to the lender's Loan Estimate.
+1. Every estimate is dated and written, with its assumptions. A buyer's cost estimate points to the lender's Loan Estimate. A seller's net sheet points to the payoff letter and the attorney's figures.
 2. Every estimate carries a standard note on what could move the number.
 3. Every change in terms goes out in writing and the client confirms it.
 4. Use one counsel-approved buyer-agreement explainer, word for word. Count cuts and concessions monthly.
@@ -102,7 +97,7 @@ The agent thinks the hard part is done. The client thinks it just began.
 ---
 @number
 3
-business days is how long attorney review runs on paper. It can be extended in writing, and a disapproval restarts the talk.
+business days of attorney review on paper. A disapproval stops the contract becoming final, and new terms are a new deal.
 source: N.J.A.C. 11:5-6.2(g)
 ---
 @split
@@ -136,28 +131,37 @@ It does not know the attorneys finished or the lender cleared. Someone has to ke
 The full 16-question scorecard is in the playbook.
 ---
 @table
-# Fill in your numbers. Leak 1 is late leads x (prompt close rate minus late close rate) x company dollar
+# Fill in your numbers. Leak 1 is M x (C minus Cl) x J, and the others are counts x J
 | Input | Where it lives | Your number |
 |---|---|---|
-| Company-generated leads per month, by source | CRM | ____ |
-| Of those, answered late or never (my threshold: 5 minutes in hours, next morning after hours) | CRM timestamps | ____ |
-| Lead-to-closed rate, promptly answered | CRM, 12 months | ____ |
-| Lead-to-closed rate, answered late | CRM, 12 months | ____ |
-| Company dollar per closed deal, after split and portal fee | Accounting | ____ |
-| Variable cost per deal | Accounting | ____ |
+| Company leads answered late or never a month (M), my threshold: 5 minutes in hours, next morning after | CRM timestamps | ____ |
+| Lead-to-closed rate, prompt (C) and late (Cl), same source | CRM, 12 months | ____ |
+| Company dollar per closed deal, after split and portal fee (J) | Accounting | ____ |
+| Listings a month that left with no seller update (X) | CRM, listing log | ____ |
+| Cuts or concessions at the table a month (Q), and dollars each (D) | Closing statements | ____ |
+| Files a year lost where the complaint was no updates (F) | Transaction system | ____ |
 ---
 @table
 # The invented example, one line per source
 | Source | Late leads a month | Close rate, prompt minus late | Company dollar |
 |---|---|---|---|
-| Own site | 60 | 1.2% minus 0.4% | $2,800 |
+| Own site (use your own company dollar, it may be higher) | 60 | 1.2% minus 0.4% | $2,800 |
 | Paid portal | 45 | 0.8% minus 0.3% | $1,900 |
 | Own site, a month | 60 x 0.8% x $2,800 | | $1,344 |
 | Paid portal, a month | 45 x 0.5% x $1,900 | | $428 |
 ---
+@table
+# Leaks 2 to 4, same invented brokerage, with J as the company dollar
+| Leak | Invented input | A year |
+|---|---|---|
+| Seller | X = 1 a month x J of $3,500 listing side | $42,000 |
+| Numbers | Q = 4 a month x D of $500 | $24,000 |
+| Quiet | F = 4 files a year x J of $2,800 | $11,200 |
+| Lead (from above) | $1,771.50 a month | $21,258 |
+---
 @statement
-In an invented example, a 5-office, 160-agent brokerage leaves about $21,000 a year in fee income on late company leads.
-Invented inputs, not a client or a benchmark. About $8,500 reaches profit at an assumed 40% margin. If yours is small, that is a finding too.
+In an invented example, a 5-office, 160-agent brokerage leaves about $98,000 a year in fee income across the four leaks.
+Invented inputs, no client or benchmark. About $39,000 reaches profit at an assumed 40% margin. A small number is a finding too.
 ---
 @steps
 # Your first 30 days
@@ -173,9 +177,9 @@ Invented inputs, not a client or a benchmark. About $8,500 reaches profit at an 
 - Counsel approved the templates, and your agent agreements allow brokerage-sent messages.
 - One owner per leak. Someone answers the replies. Thirty days of baseline numbers come first.
 ---
-@steps
-# The free 20-minute call
-1. Before the call, send us a 90-day export of company leads from your CRM with created time, first-contact time, source and assigned agent.
-2. We read it before the call and count your late and untouched leads.
-3. You leave with your biggest leak, its cost on your numbers, and a straight answer on whether to fix it yourself.
-4. If you want help, we build what this deck describes. No price in writing. The fee is fixed by size and credited to the build.
+@points
+# Who is behind this, and what the 20 minutes are
+- Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
+- We read what you send first, then count your late and untouched leads.
+- You leave with your biggest leak, its cost on your numbers, and a straight answer on fixing it yourself.
+- If you want help, the fee is quoted on the call and credited to the build.

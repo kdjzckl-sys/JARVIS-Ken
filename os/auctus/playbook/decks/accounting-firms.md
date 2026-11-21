@@ -4,7 +4,7 @@ title: The Four Leaks in an Accounting Firm
 subtitle: Where clients quietly leave a CPA firm, and what to do about each one
 audience: Managing partners and COOs of 20 to 150 person accounting and CPA firms
 source: os/auctus/playbook/editions/accounting-firms.md
-precall: last season's realization and WIP report by partner from your practice system, plus a list of your fixed-fee engagements that ran over
+precall: last season's realization by partner letter (A, B, C) plus a count and dollar total of fixed-fee jobs that ran over, no client names. Strip the names first, NDA if you want one, we delete it after the call. No file? Bring three numbers, firm realization percent, fixed-fee jobs over the letter, write-down dollars
 ---
 
 @statement
@@ -37,14 +37,14 @@ Composites written to show the pattern, not real reviews.
 left: What Karbon, Canopy, TaxDome, Ignition and Anchor do
 Proposals and engagement letters inside the platform. Canopy says a signed letter can start the workflow (vendor claims).
 right: Where it stops
-Acceptance and continuance under SQMS No. 1 is your firm's step, not the tool's. Nobody acts on an unsigned letter after a week.
+Acceptance is your firm's step, not the tool's: SQMS No. 1 for audit and attest, firm policy for tax work. Nobody acts on an unsigned letter after a week.
 
 ---
 @steps
 # Fix Leak 1 in this order
 1. One queue for new inquiries, with an age on each, not one inbox per partner.
 2. Reply with a name and a time: "Priya will send your proposal by Thursday noon."
-3. Write down the acceptance step for your SQMS No. 1 file, with partner sign-off and the independence check for attest clients.
+3. Write down the acceptance step: partner sign-off, a conflicts check and, for attest clients, the independence check. Audit and attest work sits under SQMS No. 1.
 4. Send the engagement letter the week of the yes. No budget opens until it is signed.
 5. In season, a named "not this season, here is who can help, call us in May" is a good reply. That is triage, not a leak.
 
@@ -65,7 +65,8 @@ source: IRS, failure-to-pay penalty
 # Where it hides, and what your tools already do
 - Karbon says it can auto-chase clients until requests are completed (vendor claim).
 - Form 8879 must be signed and in your hands before the return is transmitted. SafeSend is where many firms chase it.
-- New Jersey: the NJ-630 extension holds only if 80 percent of the NJ tax is paid by the original due date. Check the current instructions.
+- New Jersey: a payment with an NJ extension goes in on the NJ-630, and it holds only if 80 percent of the NJ tax is paid by the original due date. Check the current instructions.
+- Interest runs on unpaid tax during an extension too, and it is the part clients forget.
 - A tool sends the reminder. It does not decide who calls the client who ignored three.
 - Nobody owns telling a client on extension what they owe by April.
 
@@ -95,13 +96,13 @@ Composites written to show the pattern, not real reviews.
 - A partner agrees on a call to look at a rental property. The letter stays the same.
 - Karbon and Canopy can show a budget at 80 percent (vendor claims). No tool makes anyone call.
 - The write-down is decided at WIP and billing review, long after anyone can ask the client.
-- The Rosenberg and AICPA PCPS MAP surveys publish realization each year. Your spread between partners tells you more.
+- The Rosenberg MAP survey is annual, the AICPA PCPS one every two years. Your spread between partners tells you more.
 
 ---
 @steps
 # Fix Leak 3 in this order
 1. Set a budget in the practice system the day the letter is signed.
-2. Alert the partner and manager at 80 percent. The partner calls the client within a week.
+2. Alert the partner and manager at 80 percent. Above a fee you set, the partner calls within a week. Below it, the manager does.
 3. Approve any added scope by email reply before the work, even if the fee does not move.
 4. Review write-downs monthly, with the reason coded: scope, error, estimate, client delay.
 
@@ -114,13 +115,13 @@ Composites written to show the pattern, not real reviews.
 | Share that went past the letter with no approved change order | ____ |
 | Average fee value of the extra scope | ____ |
 | Share you could have billed with a change order | ____ |
-| Contribution margin (the work is already done) | ____ |
-| Profit: engagements x past the letter x extra scope x billable x margin | ____ |
+| Share of the recovered fee that reaches profit (near 100 percent if the hours are spent) | ____ |
+| Profit: engagements x past the letter x extra scope x billable x that share | ____ |
 
 ---
 @statement
-Invented example, not a client or a benchmark. A $9 million firm: 400 fixed-fee engagements, 25 percent past the letter, $4,500 of extra scope each, half billable, 80 percent margin.
-That is $180,000 of profit a year. For scale, one point of realization on $9 million is about $90,000.
+Invented example, not a client or a benchmark. A $9 million firm: 400 fixed-fee engagements, 25 percent past the letter, $2,000 of extra scope each, half billable, 90 percent reaches profit. That is $90,000 a year, about one point of realization.
+Leak 1 on the same invented firm: 60 inquiries, 15 answered late, 30 percent convert, $9,000 first-year fee, 35 percent margin, $14,175. Leak 4: 270 status contacts, 12 minutes, $65 an hour, $3,510.
 
 ---
 @section
@@ -183,9 +184,6 @@ The full 14 question scorecard and what the total means are in the playbook.
 - A person reads anything that interprets a finding, an opinion or a tax result.
 
 ---
-@steps
-# The free 20-minute call
-1. Send us last season's realization and WIP report by partner, plus the fixed-fee engagements that ran over. A read-only export from your practice system is enough.
-2. Before the call, we read it and tag the write-downs to the four leaks.
-3. You leave with your biggest leak and its cost on your numbers.
-4. You also get a straight answer on whether to fix it yourself or with help.
+@statement
+The 20 minutes: we go through your biggest leak and what it costs on your numbers. You leave with that, and a straight answer on fixing it yourself or with help.
+Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.

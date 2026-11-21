@@ -4,7 +4,7 @@ title: The Four Leaks in a Law Firm
 subtitle: Where clients and new matters slip away between the first request and the final bill
 audience: Managing partners, COOs and firm administrators of 20 to 200 lawyer firms
 source: os/auctus/playbook/editions/law-firms.md
-precall: a 90-day anonymized export of new-matter requests from your intake or conflicts system, with the dates the request came in, conflicts cleared, the engagement letter was signed and the matter opened, and no client names
+precall: four dates per new matter over 90 days (form opened, conflicts cleared, letter signed, matter opened), one row each with no names or matter details, or just bring your four median stage times. Mutual NDA if you want one, and we delete it after the call
 ---
 
 @statement
@@ -26,25 +26,20 @@ Your new matters wait on a form, a search and a letter
 Five things happen in order, and each has a different owner.
 
 ---
-@quote
-"Our general counsel asked for you on Monday and we still had no engagement letter on Friday."
-"We sent the documents the first day. Nobody told us you had not cleared the conflict yet."
-Composites written to show the pattern, not real reviews.
-
----
 @steps
 # The chain from request to matter number
 1. A request reaches a partner by email or phone.
-2. Intake form.
+2. Intake form: client, related entities, adverse parties, approvals.
 3. An analyst runs the conflicts search, then a partner reviews each real hit.
-4. Engagement letter, then the matter number.
-5. Associates often start work before the number exists. Some of that time is never billed.
+4. A hit may need a waiver, consent or ethical screen. That is often the real delay.
+5. Engagement letter, then the matter number.
+6. Work before the number exists is a conflicts risk first and a lost-time problem second.
 
 ---
 @split
 # Where your system stops
 left: What it already does
-Intapp, Elite, Aderant and Clio can route an intake form and flag a hit.
+Intapp, Elite, Aderant and the conflicts module in your practice system can route an intake form and flag a hit.
 right: Where it stops
 A partner sits on a hit for four days. Audit who acts on each alert. Do not buy a new alert.
 
@@ -54,25 +49,19 @@ A partner sits on a hit for four days. Audit who acts on each alert. Do not buy 
 1. Keep a request log with an age on each request, owned by one person.
 2. Block the intake form until adverse parties and related entities are named.
 3. Move an aged hit to conflicts counsel or the intake committee after a time you set.
-4. Draft the engagement letter from the form once the search clears. New York requires one.
+4. No substantive work until the search clears. Then draft the engagement letter from the form. New York requires one for most clients, with exceptions. New Jersey requires the fee basis in writing for a client you have not regularly represented. [22 NYCRR 1215, NJ RPC 1.5(b)]
 5. Send the client a same-day holding message saying what you need and do not want yet.
 
 ---
 @note
 # A holding message can imply you took the matter
-Say you do not represent them until the search clears and a letter is signed. Ask them not to send confidential documents yet. That is New York's text, so check your own state's rule. [NY Rule 1.18]
+Say you do not represent them until the search clears and a letter is signed. Ask them not to send confidential documents yet. That is practice advice drawn from Rule 1.18 and its comments, not the rule's text. Check your own state's version. [NY Rule 1.18]
 
 ---
 @section
 Leak 2
 A deadline that moved is a conversation, not a notice
 The leak sits between the people who hold the date and the people who talk to the client.
-
----
-@quote
-"We heard the hearing moved from opposing counsel's email."
-"Nobody told us the closing date depended on a document we still owed."
-Composites written to show the pattern, not real reviews.
 
 ---
 @points
@@ -100,22 +89,21 @@ Was the notice entered, did the attorney read it, did the client hear? Audit whi
 5. List client-controlled dates on each transactional matter, with a named chaser.
 
 ---
+@note
+# A missed date is a malpractice exposure
+Not only a service problem. Ask your carrier what docket controls it wants to see at renewal. Route a missed date to your general counsel and carrier first, never into a templated client notice.
+
+---
 @section
 Leak 3
 The invoice is where the client's budget and your time entries meet
 Often the work was fine. The client remembers the surprise.
 
 ---
-@quote
-"You told us about the extra work after it was done."
-"The invoice was rejected for a late entry and a rate we never approved."
-Composites written to show the pattern, not real reviews.
-
----
 @split
 # Where a bill goes wrong
 left: What your system does
-Elite 3E and Clio can warn on a budget and hold a bill.
+Elite 3E and Aderant can warn on a budget and hold a bill.
 right: Where it stops
 The client's guideline usually lives in a PDF. Audit which rules are checks and which are in someone's head.
 
@@ -135,15 +123,9 @@ A client who has to ask for an update is already unhappy
 The matter may be going well. The client cannot tell, so they call.
 
 ---
-@quote
-"We heard about the filing from our own team before we heard from you."
-"I do not know what the budget looks like or where we are against it."
-Composites written to show the pattern, not real reviews.
-
----
 @steps
 # Updates before the client asks
-1. Agree a status rhythm and the client's channel at the start. New York asks you to keep clients informed.
+1. Agree a status rhythm and the client's channel at the start. New York Rule 1.4 requires you to keep clients informed.
 2. A short written update from the responsible attorney at each stage.
 3. Budget line in every update, for clients who watch budgets.
 4. One named person the client can reach, with a reply time.
@@ -171,13 +153,18 @@ Composites written to show the pattern, not real reviews.
 | Share with time before the open date (B) | Timekeeping | ____ |
 | Average hours worked before the open (C) | Timekeeping | ____ |
 | Average realized rate (D) | Realization report | ____ |
-| Share written off or never entered (E) | Write-off and transfer reports | ____ |
+| Share written off at transfer (E), a floor, since never-entered time is in no report | Write-off and transfer reports | ____ |
 | Monthly fees lost: A x B x C x D x E | | ____ |
 
 ---
 @statement
 Invented example, not a client or a benchmark. 80 matters a month, 30 percent with 5 pre-open hours, $400 an hour.
 Suppose 25 percent is written off: $12,000 a month lost. Fix half, assume 90 percent reaches profit, also invented: $64,800 a year.
+
+---
+@statement
+Leak 3 is usually bigger. Invented example: 40 invoices a month reduced or rejected (M), $900 lost each time (N): $36,000 a month.
+Recover half (L, $18,000) and assume 90 percent reaches profit (J): $16,200 a month, $194,400 a year. Your records give the real M and N.
 
 ---
 @steps
@@ -191,14 +178,11 @@ Suppose 25 percent is written off: $12,000 a month lost. Fix half, assume 90 per
 @points
 # Before you automate anything
 - Intake and billing agree on the matter number and the client.
-- Read client guidelines for AI clauses. ABA Opinion 512 requires informed consent for self-learning tools.
-- General counsel should see what client data an outside tool would receive.
+- Read client guidelines for AI clauses. ABA Opinion 512 is advisory, and it concludes informed consent is needed before client information goes into a self-learning tool. NYC Bar 2024-5 is the closer New York guidance.
+- General counsel should see what client data an outside tool would receive, and supervise any outside vendor.
 - A person reads any message that interprets a legal position or a fee.
 
 ---
-@steps
-# The free 20-minute call
-1. Send a 90-day anonymized export of new-matter requests with four dates and no client names.
-2. We read it before we talk and find the median days for each stage.
-3. You leave with your biggest leak and what it costs on your numbers.
-4. You get a straight answer on whether to fix it yourself or with help.
+@statement
+Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
+We have not built this for a law firm yet. On the 20 minutes we read your four dates, name your slowest stage, and tell you whether to fix it yourself.

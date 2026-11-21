@@ -3,17 +3,17 @@ slug: construction
 title: The Four Leaks for Contractors
 subtitle: Where margin and cash leak between the bid and the last retainage check
 audience: Owners, presidents, CFOs and controllers of general contractors doing roughly $10M to $100M a year
-precall: your pending change order log and last month's WIP report, from Procore or your accounting system, plus retainage held by job
+precall: your pending change order log with the names stripped, or just three numbers (how many are pending, their total value and the oldest age in days). Strip the client names first, we only need the dates and amounts. NDA if you want one. We delete it after the call.
 source: os/auctus/playbook/editions/construction.md
 ---
 @statement
-Contractors rarely lose money on the work. They lose it in the gaps between the field, the office and the pay app.
+Not every loss is in the work. A lot of it sits in the gaps between the field, the office and the pay app.
 At your size, nobody sees all of those gaps at once.
 
 ---
 @points
 # Four leaks, in contractor words
-- A bid nobody answered.
+- Bid coverage nobody checked.
 - Slips nobody announced.
 - Changed work nobody priced.
 - Owners left in the dark.
@@ -21,8 +21,8 @@ At your size, nobody sees all of those gaps at once.
 ---
 @section
 Leak 1
-The bid nobody answered
-An invitation sits in an inbox until the bid date is close, or gone.
+The bid nobody checked
+A sub never answers your ITB, an owner invitation sits in an inbox, and the number gets plugged.
 
 ---
 @statement
@@ -33,17 +33,18 @@ Lay twelve months of invitations over PM and superintendent bandwidth and bondin
 @split
 # Your tools track bids. They do not make anyone decide.
 left: What your system does
-Procore and BuildingConnected log invitations and responses.
+Owner invitations reach you by email, Dodge, ConstructConnect or a public portal. Procore and BuildingConnected mostly run the ITBs you send to subs.
 right: Where it stops
-Nothing says an invitation sat untouched unless someone builds that report. Who reads the bid log every morning?
+Nothing says an invitation sat untouched, or that a trade has no sub quote, unless someone builds that report. Plugged numbers bust at buyout.
 
 ---
 @steps
 # Decide on purpose, and log why
 1. Acknowledge every invitation, and name the day you will decide.
 2. The chief estimator makes bid or no-bid within two working days.
-3. Log each invitation with an owner, a due date and the no-bid reason.
-4. Review hit ratio by estimator and project type, against capacity.
+3. Log each trade's ITB responses, and name who chases the silent subs.
+4. Log each invitation with an owner, a due date and the no-bid reason.
+5. Compare the bid number to committed sub cost at buyout.
 
 ---
 @section
@@ -59,11 +60,11 @@ The contract says one date, the schedule says another and the superintendent's p
 ---
 @steps
 # Tell the owner the day you know
-1. The scheduler owns the baseline. The field owns the three-week look-ahead.
-2. When a date moves, send written notice of delay and reserve your claim for time.
+1. The PM or scheduler owns the baseline. The field owns the three-week look-ahead.
+2. When a date moves, send written notice of delay and reserve your claim for time and money.
 3. Check the contract's notice window. Miss it and you can lose the extension.
-4. Run a Friday three-week look-ahead on permits and deliveries.
-5. Code the reason for every slip.
+4. Run a Friday look-ahead with the sub foremen: activities, manpower, inspections, submittals and long-lead items.
+5. Code every slip as owner-caused or your own. Only the first can be recovered.
 
 ---
 @section
@@ -74,8 +75,8 @@ The field did it. The change order came three weeks later, or never.
 ---
 @quote
 "We'll take care of it."
-The crew does the work. The cost lands on the base cost code. The job looks like it is losing margin.
-Composites written to show the pattern, not real reviews.
+The super says it, a sub does the work and the cost lands on the base cost code. No prime CO ever goes to the owner.
+A composite scene to show the pattern, not a real job.
 
 ---
 @number
@@ -95,7 +96,7 @@ source: AIA A201-2017 sample, Univ. of Wisconsin copy, section 15.1.3.1
 ---
 @note
 # On commercial work, "no change order, no changed work" is the wrong rule
-In the A201-2017 text reviewed, a directive means you proceed promptly and bill pending final cost. Refusing can put you in default. [A201-2017 sections 7.3.6 and 7.3.9, a modified copy. Read your own contract.]
+In the A201-2017 text reviewed, a directive means you proceed promptly and bill pending final cost. Refusing can put you in default. [A201-2017 sections 7.3.6 and 7.3.9, a modified copy. Read your own contract.] Residential flips it: New Jersey home improvement changes go in writing first, and allowances and selections are the usual source.
 
 ---
 @split
@@ -121,18 +122,19 @@ source: NJ Prompt Payment Act, N.J.S.A. 2A:30A-2
 @split
 # Procore holds the tools. Someone has to use them.
 left: What your system does
-Procore has RFI, submittal and punch tools, with ball-in-court and due dates. Retainage sits in Sage 300 CRE, Vista or Foundation.
+Procore has RFI, submittal and punch tools, with ball-in-court and due dates. Retainage sits in Procore invoicing, or in Sage 300 CRE, Vista or Foundation.
 right: Where it stops
 Nothing stops a PM from ignoring an overdue RFI. Nothing says a release waits on a missing document.
 
 ---
 @steps
 # Update weekly and close out on a clock
-1. Update every owner on the contract's cadence, in OAC minutes or a short report.
-2. Review aged RFIs weekly. Ask which answer changed scope and never became a change event.
-3. Put an owner and a date on the punch list the day it is issued.
-4. Track retainage by job with a release date. Someone owns each one.
-5. Hit each pay app cutoff with lien waivers and sub insurance certificates in hand.
+1. Date-stamp every pay app when the owner receives it. Put day 20 on the calendar and chase any withholding with no written statement.
+2. Update every owner on the contract's cadence, in OAC minutes or a short report.
+3. Review aged RFIs weekly. Ask which answer changed scope and never became a change event.
+4. Put an owner and a date on the punch list the day it is issued.
+5. Track retainage by job with a release date. Someone owns each one.
+6. Hit each pay app cutoff with lien waivers and sub insurance certificates in hand.
 
 ---
 @table
@@ -161,11 +163,13 @@ The full 16-question scorecard is in the playbook.
 | Changed work a year, and the share never recovered | 3 | $ ____ |
 | Pending change order value, average outstanding | 3 | $ ____ |
 | Retainage held past its earned date, and your line rate | 4 | $ ____ |
+| Cash tied up: pending COs plus late retainage | 3, 4 | $ ____ |
 
 ---
 @statement
-Invented example, a $70M firm. Leak 1 $180,000, Leak 2 $169,920, Leak 3 $427,200, Leak 4 $24,000.
-That is $801,120 a year, about 1.1% of revenue and 11.4% of gross profit. Every input is invented to show the arithmetic.
+Invented example, a $70M firm at a 10% gross margin ($7M gross profit). Every input is made up.
+Leak 3: $6,000,000 changed work x 6% never recovered = $360,000, plus $67,200 carry saved. Leak 2 $169,920. Leak 4: $1.5M x 8% x 73/365 = $24,000. Realized: $621,120, about 8.9% of gross profit.
+Leak 1 is opportunity margin, $180,000, kept apart. Cash tied up: $1.8M pending COs and $1.5M late retainage.
 
 ---
 @steps
@@ -182,12 +186,9 @@ That is $801,120 a year, about 1.1% of revenue and 11.4% of gross profit. Every 
 - Bids, jobs, change orders and billings live in one system, or in systems that sync.
 - Name one owner per leak, not "the PMs."
 - Set a rate sheet and a cost code for change work.
-- If four or more of the eight prerequisites are false, fix them first.
+- If two or more of these are false, fix them first.
 
 ---
-@steps
-# The free 20-minute call
-1. Send your pending change order log and last month's WIP report. A Procore or accounting export is fine.
-2. We read both before we talk, and age every pending change order.
-3. You leave with your biggest leak and what it costs on your numbers.
-4. A straight answer on whether to fix it yourself or with help.
+@statement
+Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
+On the call we age your pending change orders and name your biggest leak. No file at all? Bring three numbers.

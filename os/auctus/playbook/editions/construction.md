@@ -3,22 +3,22 @@ name: construction
 title: The Four Leaks for Contractors
 subtitle: Find where margin and cash leak between the bid and the last retainage check, and what each leak costs you
 kicker: A free playbook for contractors
-precall: your pending change order log and last month's WIP report, from Procore or your accounting system, plus retainage held by job
+precall: your pending change order log with the names stripped, or just three numbers (how many are pending, their total value and the oldest age in days). Strip the client names first, we only need the dates and amounts. NDA if you want one. We delete it after the call.
 audience: Owners, presidents, CFOs and controllers of general contractors, remodelers, design-build firms and specialty and light-commercial contractors doing roughly $10M to $100M a year
 match: construction|general contractor|general building|general engineering|builder|homebuilder|remodel|paving|excavat|mechanical contractor|design-build|cslb|contractor
 title_suffix: for Contractors
 icp: General and specialty contractors, remodelers, design-build firms and builders with roughly $10M to $250M revenue, 50 to 500 employees, in NJ/NY and licensed California general building or engineering contractors; buyer is the CEO, president, COO or CFO, with project executives and the controller owning the fix.
 ---
 
-Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
+Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook.
 
 ## The short version
 
-Contractors rarely lose money on the work itself. They lose it in the gaps: between the field and the office, between the directive and the signed change order, between the change order and the pay app. At your size nobody sees all of them at once.
+Not every loss is in the work itself. A lot of it sits in the gaps: between the field and the office, between the directive and the signed change order, between the change order and the pay app. At your size nobody sees all of them at once.
 
 The four leaks, in contractor words:
 
-- **The bid nobody answered.** An invitation sits in an inbox until the bid date is close, or gone, while you have the people and bonding room to build it.
+- **The bid nobody checked.** An invitation sits in an inbox, or a sub never answers your ITB and the number gets plugged. You pay at buyout, or you never bid it.
 - **The slip nobody announced.** The date moves in the field. The owner hears when they ask. You pay in idle crews, remobilization and extended general conditions.
 - **The changed work nobody priced.** The field did it. The change order was priced three weeks later, or never. That is margin you ate and cash you carried.
 - **The owner nobody updated.** RFIs age, the closeout drags and retainage waits on a punch list nobody owns.
@@ -69,7 +69,7 @@ Commercial owners do not post reviews, so this leak shows up in your own bid log
 
 > **Watch out.** A no-bid you did not choose is a bid you lost to the inbox. Log the reason either way, so you can see whether capacity or attention made the call.
 
-**What your system already does, and where it stops.** Procore and BuildingConnected track invitations and responses. They do not make anyone decide, and neither will tell you an invitation sat untouched unless someone builds that report. Audit: who reads the bid log every morning?
+**What your system already does, and where it stops.** Owner and developer invitations reach a GC by email, Dodge, ConstructConnect or a public portal. Procore and BuildingConnected mostly run the ITBs you send to subs. None of them makes anyone decide, or tells you a trade has no sub quote, unless someone builds that report. Audit: who reads the bid log every morning, and who chases the silent subs? At buyout, compare the bid number to committed sub cost.
 
 <!-- pagebreak -->
 
@@ -85,11 +85,11 @@ The contract says one date, the schedule in Procore, P6 or MS Project says anoth
 
 ### The fix, in order
 
-1. The scheduler or PM owns the baseline schedule. The field owns the three-week look-ahead that feeds it. Letting everyone edit the baseline wrecks the record you need for a delay claim.
-2. Written notice of delay the moment a date moves, with the reason, the new date and the effect on the owner's path, and a reservation of your claim for time.
+1. The PM or scheduler owns the baseline schedule. The field owns the three-week look-ahead that feeds it. Letting everyone edit the baseline wrecks the record you need for a delay claim.
+2. Written notice of delay the moment a date moves, with the reason, the new date and the effect on the owner's path, and a reservation of your claim for time and money.
 3. Check the notice window in your contract, and put it on the same calendar as the 21-day claim clock in Leak 3.
-4. A Friday three-week look-ahead on permits, inspections, deliveries and crews.
-5. Code the reason for every slip: weather, material, inspection or your own staffing.
+4. A Friday three-week look-ahead with the sub foremen: activities, manpower, inspections, submittals, deliveries and long-lead items.
+5. Code the reason for every slip, and whether the owner caused it or you did. Extended general conditions are recoverable only on the first kind, and a no-damages-for-delay clause can block even that. On your own slips the exposure is liquidated damages.
 
 > **Where AI helps, where a person decides.** AI can build the look-ahead, flag a date that moved and draft the notice from the superintendent's note. A person decides to move a crew and what to tell an owner whose date slipped twice.
 
@@ -154,12 +154,13 @@ RFIs sit with the architect or in your own inbox past the day the answer was nee
 
 ### The fix, in order
 
-1. An update to every owner on the cadence the contract sets, in OAC meeting minutes or a short report: done, next, what changed and why, open RFIs.
-2. A weekly review of aged RFIs and submittals. Ask which answer changed scope and has no change event yet.
-3. A punch list with an owner and a date from the day it is issued.
-4. A plain-words closeout package: what was built, every change order, warranty terms, contacts.
-5. Retainage tracked by job with a release date and the conditions that free it. Someone owns each one.
-6. Hit every pay app cutoff with lien waivers and sub insurance certificates in hand. A missed cutoff pushes the cash out a month.
+1. Date-stamp every pay app the day the owner receives it. Put day 20 and day 30 on the calendar, and send a written follow-up the day a window closes with no written statement of what is withheld.
+2. An update to every owner on the cadence the contract sets, in OAC meeting minutes or a short report: done, next, what changed and why, open RFIs.
+3. A weekly review of aged RFIs and submittals. Ask which answer changed scope and has no change event yet.
+4. A punch list with an owner and a date from the day it is issued.
+5. A plain-words closeout package: what was built, every change order, warranty terms, contacts.
+6. Retainage tracked by job with a release date and the conditions that free it. Someone owns each one.
+7. Hit every pay app cutoff with lien waivers and sub insurance certificates in hand. A missed cutoff pushes the cash out a month.
 
 > **Where AI helps, where a person decides.** AI can turn daily reports and photos into the owner update, summarize open RFIs by age and holder and draft the closeout package from the CO log. A person reads it first and handles an angry owner.
 
@@ -167,7 +168,7 @@ RFIs sit with the architect or in your own inbox past the day the answer was nee
 
 > **Watch out.** Payment timing is law. New Jersey's Prompt Payment Act sets payment within 30 calendar days after billing for approved work, deems a bill approved 20 days after receipt unless the owner sends a written statement of what is withheld and why, and gives a prime 10 days to pay a sub after receiving payment (N.J.S.A. 2A:30A-2). Retainage limits differ by state and by public or private work. Ask an attorney how the rules apply to your contracts.
 
-**What your system already does, and where it stops.** Procore holds RFI, submittal, punch and closeout tools, which work when people and the owner use them. They do not stop a PM from ignoring an overdue RFI or skipping a week. Foundation, Vista and Sage 300 CRE hold retainage in the books and AR aging shows it, but none tells a PM that a release waits on a missing document. Audit: who reviews retainage by job each month?
+**What your system already does, and where it stops.** Procore holds RFI, submittal, punch and closeout tools, which work when people and the owner use them. They do not stop a PM from ignoring an overdue RFI or skipping a week. Retainage held and released is tracked in Procore invoicing if you bill through it. Foundation, Vista and Sage 300 CRE hold it in the books and AR aging shows it, but none tells a PM that a release waits on a missing document. Audit: who reviews retainage by job each month?
 
 <!-- pagebreak -->
 
@@ -234,15 +235,18 @@ I will not give you an industry average. I found no source I trust. Every figure
 | Average pending CO value outstanding (P) | Weekly CO report | $ ____ |
 | Your line-of-credit rate (r) | Bank | ____ % |
 | Retainage held past its earned date (R) | AR aging | $ ____ |
+| Cash tied up: pending COs plus retainage past release (P + R) | CO report, AR aging | $ ____ |
 | Average days it sat past that date (d) | AR aging | ____ |
 
-**Leak 1.** D x V x W x J x G x C = yearly margin not captured. An upper bound: not every invitation you passed on would have been won.
+**Leak 1.** D x V x W x J x G x C = yearly opportunity margin, margin on work you never bid. It is not money that left the building, so keep it out of the realized total. An upper bound: not every invitation you passed on would have been won.
 
 **Leak 2.** S x (H + E) = yearly cost. Add liquidated damages if a contract applies them.
 
 **Leak 3.** Margin eaten: K x U. Cash carried: P x r a year, which falls in proportion as you cut the days to bill.
 
 **Leak 4.** R x r x d / 365 = yearly carry on retainage held past its earned date. Price the rest from lost repeat work only after you have a baseline.
+
+**Cash, not just margin.** Pending CO value and late retainage are cash you carry, and retainage ties up bonding capacity your surety reads off the WIP. Track P + R in dollars and in days of cash beside the margin figures.
 
 **To the bottom line.** Recovered margin lands on overhead you already carry, so most of it reaches profit. If you or your banker value the firm on EBITDA, each recurring dollar recovered is worth that dollar times your multiple. I give no multiple.
 
@@ -258,7 +262,7 @@ I will not give you an industry average. I found no source I trust. Every figure
 >
 > Leak 4: $1,500,000 of retainage held 73 days past its earned date (R, d) at 8% (r): $24,000 a year.
 >
-> Margin and carry at these invented inputs: $180,000 + $169,920 + $360,000 + $67,200 + $24,000 = $801,120 a year, before the cost of fixing it. That is about 1.1% of revenue and 11.4% of gross profit.
+> Realized at these invented inputs: $169,920 + $360,000 + $67,200 + $24,000 = $621,120 a year, before the cost of fixing it. That is about 0.9% of revenue and 8.9% of the $7M gross profit at the 10% margin assumed. Leak 1's $180,000 is opportunity margin and stays apart; with it the figure is $801,120. Cash tied up: $1,800,000 of pending COs and $1,500,000 of late retainage.
 
 <!-- pagebreak -->
 
@@ -335,9 +339,11 @@ Edit the brackets. None promise a result or a date the field has not confirmed. 
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** Your pending change order log and last month's WIP report. A Procore or accounting export is fine. Retainage held by job helps too. Read-only exports are enough, and nothing needs to be shared in a live system.
+**What to send before the call.** Your pending change order log with the client names stripped, or just three numbers: how many are pending, their total value and the oldest age in days. We only need dates and amounts. NDA if you want one. We delete it after the call. No file at all is fine; bring the three numbers. Nothing needs to be shared in a live system.
 
-**What we do before it.** We read both and age every pending change order. We look for changed work with no signed directive, change orders that waited weeks for approval and fade on the WIP that the change work explains. You do not need to clean anything first.
+**Who reads it.** Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook.
+
+**What we do before it.** We read what you send and age every pending change order. We look for changed work with no signed directive, change orders that waited weeks for approval and fade on the WIP that the change work explains. You do not need to clean anything first.
 
 **What you leave with.** Your biggest leak, what it costs on your numbers, and a straight answer on whether to fix it yourself or with help.
 

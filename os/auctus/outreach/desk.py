@@ -824,12 +824,44 @@ def score(today: dt.date) -> str:
          f"  NORTH STAR  qualified calls this week: {qualified} / {target}", ""]
     if not held:
         L.append("  Held calls come from inbound.jsonl (`inbound.py log ... --held yes`). None logged this week.")
+    L += playbook_funnel(index)
     return "\n".join(L)
+
+
+def playbook_funnel(index: dict) -> list[str]:
+    """The real-prospect test (Kenneth 2026-11-21: 'create them where real prospects will say yes to'): every playbook
+    sent, all time, by edition -> did that lead reply -> did it book. Logged with `desk.py log <lead> playbook --note <edition>`."""
+    rows = load_log()
+    sent = {}
+    for r in rows:
+        if r.get("event") == "playbook-sent":
+            lid = index.get(norm(r.get("company", ""))) or norm(r.get("company", ""))
+            ed = (re.split(r"\s*·\s*", (r.get("notes") or "").strip()) or ["?"])[0] or "?"
+            sent.setdefault(lid, (r.get("date", "")[:10], ed))
+    if not sent:
+        return ["  PLAYBOOK TEST  none sent yet: when a lead says 'send it', log `desk.py log <lead> playbook --note <edition>`."]
+    replied, booked = set(), set()
+    for r in rows:
+        lid = index.get(norm(r.get("company", ""))) or norm(r.get("company", ""))
+        if lid in sent and (r.get("date", "")[:10] >= sent[lid][0]):
+            if r.get("event") == "reply":
+                replied.add(lid)
+            if r.get("to_stage") in ("meeting", "proposal", "won"):
+                booked.add(lid)
+    eds = {}
+    for lid, (_, ed) in sent.items():
+        e = eds.setdefault(ed, [0, 0, 0])
+        e[0] += 1
+        e[1] += lid in replied
+        e[2] += lid in booked
+    line = " · ".join(f"{ed} {s} sent/{r} replied/{b} booked" for ed, (s, r, b) in sorted(eds.items()))
+    return [f"  PLAYBOOK TEST (all time)  {len(sent)} sent · {len(replied)} replied · {len(booked)} booked", f"    {line}"]
 
 
 # ---------------------------------------------------------------- log
 LOG_EVENTS = {"call": "call", "email": "email-sent", "li-invite": "linkedin-invite-sent",
-              "li-dm": "linkedin-dm-sent", "reply": "reply", "booked": "stage-change", "note": "note"}
+              "li-dm": "linkedin-dm-sent", "reply": "reply", "booked": "stage-change", "note": "note",
+              "playbook": "playbook-sent"}
 
 
 def find_deal(q: str) -> dict:

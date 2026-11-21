@@ -11,3 +11,4 @@ Kenneth: "run the council again on the new decks". Use `RUBRIC.md` in full (same
 - **Grade it as the 10-minute version** of a longer playbook that sits behind it. Judge whether this deck alone would make you keep reading and book the call. Don't mark it down for omitting detail a deck shouldn't carry.
 - **design_structure:** judge the slide flow, one idea per slide, the titles and the tables.
 - **Output path:** the one in your prompt. `slug` = the deck slug.
+- **Calibrate to real people (added 2026-11-21).** Before you read the deck, read `council/evidence/<your slug>.md`, if it exists. It records what REAL operators in your seat say about vendors, AI pitches, data and taking a first call. React the way those real people react: their objections, their deal-breakers, their reasons to take a call. Not the way a helpful reviewer would. A real owner who says yes has a reason a real owner would have.

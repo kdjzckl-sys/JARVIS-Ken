@@ -4,7 +4,7 @@ title: The Four Leaks in Title and Escrow
 subtitle: Where files go quiet between order and recording, and what each leak costs your agency
 audience: Owners and presidents of title agencies and escrow companies with roughly 5 to 60 staff
 source: os/auctus/playbook/editions/title-escrow.md
-precall: a read-only 90-day order export from SoftPro, Qualia, RamQuest or ResWare, by source (attorney, lender or agent), with opened, clear-to-close and closed dates
+precall: a 90-day order summary by source (attorney, lender or agent) with opened and closed dates. Strip the client names first, we only need the dates. NDA if you want one, and we delete it after the call. No file at all is fine: bring three numbers, orders last quarter, orders this quarter last year, and your top five sources
 ---
 
 @statement
@@ -18,9 +18,9 @@ A call nobody returned, a closing that slipped, a number that moved.
 | Leak | Where it hides |
 |---|---|
 | The call nobody returned | A new-order email sitting in a shared inbox |
-| The closing that slipped | Between clear to close and a balanced Closing Disclosure |
+| The closing that slipped | Between clear to close (CTC) and a balanced Closing Disclosure (CD) |
 | The figure that moved | A payoff or tax figure that changed after you quoted |
-| The file that went quiet | Days waiting on a CCO or a payoff letter, with no word |
+| The file that went quiet | Days waiting on a CCO (certificate of occupancy) or a payoff letter, with no word |
 
 ---
 @section
@@ -37,9 +37,9 @@ Composites written to show the pattern, not real reviews.
 @split
 # Your system can copy the attorney, but most setups do not
 left: What your system can do
-SoftPro and Qualia can add the attorney to milestone emails and open a portal.
+Check your setup: milestone emails and a portal can often copy the attorney, once someone sets the rules.
 right: Where it usually stops
-Nobody set the attorney as a recipient, and nobody owns the shared inbox.
+The attorney was never added as a recipient, and nobody owns the shared inbox.
 
 ---
 @steps
@@ -53,7 +53,7 @@ Nobody set the attorney as a recipient, and nobody owns the shared inbox.
 @section
 Leak 2
 The closing that slipped
-It is usually the lender's package, not the notary.
+It is usually the lender's package, not the closing table.
 
 ---
 @quote
@@ -64,7 +64,7 @@ Composites written to show the pattern, not real reviews.
 @split
 # Your software holds the dates, but only you know the package is late
 left: What your system can do
-Holds milestone dates, raises tasks, and can keep the original closing date in its own field.
+Holds milestone dates and tasks, and can usually take a custom original-closing-date field.
 right: Where it usually stops
 Nobody logs the lender's package, and a moved date overwrites the original.
 
@@ -72,10 +72,10 @@ Nobody logs the lender's package, and a moved date overwrites the original.
 @steps
 # Watch the next seven business days every morning
 1. Keep every milestone date in the system, plus the original closing date as its own field.
-2. Run a daily board of closings inside seven business days: package, CD and open lender conditions.
-3. No Closing Disclosure issued six to seven business days out gets a call that day.
+2. Daily board of closings inside seven business days: package, CD, and each open lender condition with its owner.
+3. The borrower must have the CD three business days before closing. No CD out at five days gets a call.
 4. When a date moves, tell the attorney and client at once, with the reason.
-5. The day before closing, confirm the seller's CD is balanced and approved.
+5. The day before closing, confirm the seller's figures are balanced and approved.
 
 ---
 @section
@@ -84,23 +84,18 @@ The figure that moved
 A number that moves after you quoted it costs you the next file.
 
 ---
-@quote
-"Your title fees are over the estimate and I have to cure it."
-Composites written to show the pattern, not real reviews.
-
----
 @split
 # Your software holds both documents, but nobody compares them
 left: What your system can do
-Holds your fee quote and the settlement statement, and can run a variance report.
+Holds your fee quote and the settlement statement. A variance report is usually a custom build.
 right: Where it usually stops
-Nobody built the report or gave it an owner.
+Nobody built the report, and nobody compares your lines to the lender's Loan Estimate.
 
 ---
 @steps
 # Explain every moved line before the statement goes out
-1. Give lenders and attorneys a plain list of what can move: payoffs, proration, endorsements, search fees.
-2. Run a variance check before any settlement statement goes out, one-line reason per moved line.
+1. Give lenders and attorneys a plain list of what can move: payoffs and per diem, assessments, municipal searches.
+2. Before the CD is issued, compare your title lines to the lender's Loan Estimate. Give a reason for each moved line.
 3. Call back on every wire instruction or change, payoffs and seller proceeds included.
 4. Dial a number you already had, never the email's. Log the call on the file.
 5. Tell the lender and attorney the day a number changes.
@@ -133,10 +128,10 @@ Nobody wrote that rule, and nobody reads the alert each morning.
 ---
 @steps
 # Tell the attorney before they have to ask
-1. Write a two-line note per common stall: what clears it, and who does it by when.
+1. Write a two-line note per stall: CCO, water and sewer reading, tax search, payoff letter. Who clears it, by when.
 2. Send an update at each milestone, from commitment out to policy issued.
-3. Set a quiet-file alert that goes to the closing manager after a set number of days.
-4. Track discharge and recording as a number, not a hope.
+3. Quiet-file alert to the closing manager. Start at three business days with no movement, adjust after your baseline.
+4. Track discharge, recording and days to policy issued as numbers, not hopes.
 
 ---
 @table
@@ -144,16 +139,16 @@ Nobody wrote that rule, and nobody reads the alert each morning.
 
 | Question | Leak | Score (0-2) |
 |---|---|---|
-| Does every new order get a named reply the same day, copying the attorney? | Callback | |
+| Does every new order get a named same-day reply, copying the attorney? | Callback | |
 | Does every file have a backup processor? | Callback | |
-| Is CTC and lender package receipt logged on the file? | Timing | |
+| Are CTC and lender package receipt logged on the file? | Timing | |
 | Is a daily board run on files closing inside seven business days? | Timing | |
 | Does a moved closing date reach the attorney the same day? | Timing | |
 | Is every wire instruction or change called back at a number you already had? | Figures | |
 | Is a variance check run before every settlement statement goes out? | Figures | |
 | Is a quiet-file alert read every morning? | Quiet file | |
 
-Average each leak. 1.5 to 2.0 is small gaps, 0.8 to 1.4 a pattern, under 0.8 start with measurement. The full scorecard is in the playbook.
+Score 0 never, 1 sometimes or in one office, 2 always in every office. Score each office. Average each leak: 1.5 to 2.0 small gaps, 0.8 to 1.4 a pattern, under 0.8 fix first after two weeks of baseline. Full scorecard in the playbook.
 
 ---
 @table
@@ -161,17 +156,20 @@ Average each leak. 1.5 to 2.0 is small gaps, 0.8 to 1.4 a pattern, under 0.8 sta
 
 | Input | Where it lives | Your number |
 |---|---|---|
-| Sources that sent fewer files this quarter | Order log by source | ____ |
-| Files per quarter they used to send | Order log | ____ |
+| Sources that sent fewer files than the same quarter last year | Order log by source | ____ |
+| Files lost per source, less your whole-book change | Order log | ____ |
 | Average net fee per order | Fee schedule, closed files | ____ |
 | Contribution margin on a file | Your books | ____ |
 | Closings a month, and the share that move | Original closing date field | ____ |
 | Cost per moved closing | Rework hours, rush fees, cures | ____ |
 
 ---
-@statement
-Invented example: 4 sources x 6 files x $1,900 x 35 percent margin = about $16,000 a quarter.
-Slipped closings: closings a month x share moved x cost per move. Made up to show the arithmetic, not a client or an average.
+@points
+# Invented numbers, to show the arithmetic only
+- Leak 1: 4 sources x 2 files x $1,900 x 35% margin = $5,320 a quarter.
+- Leak 2: 40 closings x 10% moved x $300 = $1,200 a month.
+- Leak 3: 10 files x 1 hour x $35 = $350 a month.
+- Leak 4: 120 calls x 6 minutes x $35 an hour / 60 = $420 a month.
 
 ---
 @steps
@@ -186,15 +184,14 @@ Slipped closings: closings a month x share moved x cost per move. Made up to sho
 @points
 # Check four things before you automate anything
 - Orders and dates live in one system, with two weeks of baseline numbers.
-- One named owner per leak, not a committee.
+- One named owner per leak, plus a complaint log (ALTA Best Practices).
 - Wire changes stay with a person, called back at a number you already had.
 - Any tool that reads your inbox sits inside your written security program (ALTA Pillar 3).
 
 ---
 @steps
-# What you get from the free 20-minute call
-1. Before the call, send a 90-day order export by source, with opened, clear-to-close and closed dates.
-2. Read-only, from SoftPro, Qualia, RamQuest or ResWare. Strip names, addresses and loan numbers.
-3. We read it first and show which sources sent fewer files.
-4. You leave with your biggest leak, priced on your average net fee.
-5. You get a straight answer: fix it yourself or with help.
+# What happens in the 20 minutes
+1. Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the systems in this deck.
+2. We read your summary first and show which sources sent fewer files than a year ago.
+3. We price your biggest leak on your average net fee.
+4. You leave with that leak, its cost, and a straight answer: fix it yourself or with help.

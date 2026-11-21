@@ -6,11 +6,11 @@ kicker: A free playbook for HVAC, plumbing, electrical and roofing companies
 audience: Owners, GMs and call-center managers of residential HVAC, plumbing, electrical and roofing shops doing roughly $10M to $100M across several branches
 match: hvac|heating and cooling|air conditioning|plumb|electrician|electrical service|roofing|garage door|water heater|generator|home services|septic|drain
 title_suffix: for Home Services Companies
-precall: your platform's call and booking report and your unsold-estimates list for the last 90 days, by branch (public Google reviews are an optional extra)
+precall: a summary export of your call and booking report and your unsold-estimates list for the last 90 days, by branch, with customer names stripped. Or just bring three numbers: booking rate, open estimates over 7 days, replacement close rate. Strip the client names first, we only need the dates and counts. NDA if you want one. We delete it after the call.
 icp: Residential HVAC, plumbing, electrical and roofing service-and-replacement companies with roughly $10M to $100M revenue and several branches in NJ/NY and California; buyer is the owner, GM or call-center manager, with the dispatch manager and sales manager owning the fix.
 ---
 
-Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
+Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook.
 
 ## The short version
 
@@ -68,9 +68,9 @@ The queue you staffed for April does not survive the first heat wave or cold sna
 ### The fix, in order
 
 1. Classify every unbooked and abandoned call weekly. ServiceTitan's help says a manager should open abandoned calls and classify them.
-2. Rank CSRs by booking rate on bookable calls. Listen to the top and the bottom. The gap is a training script, not a software purchase.
+2. Define bookable once for every branch, and have someone other than the CSR manager classify the unbooked calls. Rank CSRs by booking rate on it. Listen to the top and the bottom. The gap is a training script, not a software purchase.
 3. Test the after-hours path on a Saturday night: who answers, and how a real emergency reaches the on-call tech.
-4. Set overflow rules and a callback queue before the first heat wave.
+4. Set overflow rules and a callback queue before the first cold snap or heat wave.
 5. Make online booking offer only slots dispatch can run.
 
 **What your system already does, and where it stops.** Your platform logs calls and books jobs. It does not decide who owns the abandoned-call list on Monday or whether the bottom CSR gets coaching. ServiceTitan's Speed to Lead texts new web and lead-service leads and can book on the dispatch board, but only for Max and Virtual Agent customers. Its claim that a lead waiting five minutes is less likely to convert comes with no data. Measure your own.
@@ -131,11 +131,11 @@ Composites I wrote, not real quotes.
 
 ### Where it hides in your workflow
 
-On service calls the tech presents a flat-rate estimate and the customer signs on the tablet. That usually holds, though on plumbing a drain or sewer call can change price once the camera goes in. The leak is on installs: a flue that needs a liner, a gas line that must be upsized, a panel that cannot carry a heat pump. In ServiceTitan, that change should be an added estimate on the job or project. It leaks when the install lead agrees on site, the crew proceeds and the paperwork comes later.
+On service calls the tech presents a flat-rate estimate and the customer signs on the tablet. That holds only if the options were shown and signed first. Any diagnosis that escalates moves the price: a repair that turns into a panel, a water-heater repair that turns into a replacement, a drain call once the camera goes in. The leak is on installs: a flue that needs a liner, a gas line that must be upsized, a panel that cannot carry a heat pump. In ServiceTitan, that change should be an added estimate on the job or project. It leaks when the install lead agrees on site, the crew proceeds and the paperwork comes later.
 
 The second leak is the replacement system or membership a tech sells on a repair visit. That is where the law changes.
 
-I found no verified figure on how often installs change price. This leak runs on your own records.
+The cost is margin as much as surprise: extra work the crew does and never bills, or eats to avoid a fight. Compare job cost by install lead. I found no verified figure on how often installs change price. This leak runs on your own records.
 
 > **The number to pull.** For 20 completed installs per branch: the original estimate, every added estimate, the final invoice, and the dollars written off after a dispute. Count installs where the install lead started changed work before the customer signed. A target I suggest: no changed work without a signed add-on, and no add-on without a photo and a price.
 
@@ -153,7 +153,7 @@ I found no verified figure on how often installs change price. This leak runs on
 
 > **Quick win this week.** List open installs where changed work started with no signed add-on. Get them signed before the crew leaves.
 
-> **Watch out.** Federal: the FTC Cooling-Off Rule, 16 CFR Part 429, covers a sale of $25 or more at the buyer's home. The buyer can cancel until midnight of the third business day and you must say so in writing. Two exclusions matter. A bona fide immediate personal emergency is excluded if the buyer signs a dated, handwritten waiver. A repair or maintenance visit the customer specifically asked for is excluded, but anything additional you sell on that visit, other than replacement parts needed to finish the repair, is not. So the replacement system or membership sold during a service call is where the rule applies. New Jersey: contracts above $500, and changes to their terms, must be in writing (N.J.A.C. 13:45A-16.2), and those practice rules apply to sellers and contractors "whether or not they are exempt" from contractor registration (N.J.A.C. 13:45A-16.1). Licensed plumbers, electrical contractors and HVACR contractors are generally exempt from registration, and a law firm's note says the practice rules still reach them. Whether a given service call is a "home improvement" turns on N.J.A.C. 13:45A-16.1A. For California, the licensing board and Business and Professions Code section 7159 set contract rules, and I have not verified how they treat service and repair contracts. Ask an attorney. I am not one.
+> **Watch out.** Federal: the FTC Cooling-Off Rule, 16 CFR Part 429, covers a sale of $25 or more at the buyer's home. The buyer can cancel until midnight of the third business day and you must say so in writing. Two exclusions matter. A bona fide immediate personal emergency is excluded if the buyer signs a dated, handwritten waiver. A repair or maintenance visit the customer specifically asked for is excluded, but anything additional you sell on that visit, other than replacement parts needed to finish the repair, is not. So the replacement system or membership sold during a service call, or on a sales visit the customer booked, is where the rule applies. A changeout sold Monday and installed Tuesday is inside the three-day window, so schedule it later unless the customer signs the handwritten emergency waiver. New Jersey: contracts above $500, and changes to their terms, must be in writing (N.J.A.C. 13:45A-16.2), and those practice rules apply to sellers and contractors "whether or not they are exempt" from contractor registration (N.J.A.C. 13:45A-16.1). Licensed plumbers, electrical contractors and HVACR contractors are generally exempt from registration, and a law firm's note says the practice rules still reach them. Whether a given service call is a "home improvement" turns on N.J.A.C. 13:45A-16.1A. For California, the licensing board and Business and Professions Code section 7159 set contract rules, and I have not verified how they treat service and repair contracts. Ask an attorney. I am not one.
 
 <!-- pagebreak -->
 
@@ -180,7 +180,7 @@ A tech flags a failing system. A comfort advisor leaves good, better and best op
 2. Run a Monday list of estimates over 7 days old, by advisor.
 3. Book membership tune-ups ahead of season.
 4. Contact every lapsed member once before you write them off.
-5. Check in two weeks after an install, and ask for the review then.
+5. Ask for the review on install day, while the house is warm. Make the check-in and referral call two weeks later.
 
 **What your system already does, and where it stops.** Your platform stores the estimate, the agreement and the reminder, and FieldEdge's pages list automated service reminders. It does not decide that the day-14 close-out is the advisor's job.
 
@@ -245,9 +245,9 @@ Split everything by job type. A $450 service call, a $240 membership and a $12,0
 | Annual membership price (A) | Agreements | $ ____ |
 | Contribution margin on this revenue (G) | Accounting | ____ % |
 | Visits a month that missed the window with no warning (N) | Dispatch log | ____ |
-| Installs a year with changed work before signature (Q) and dollars written off on each (D) | Added estimates on the install job, accounting | ____ and $ ____ |
+| Installs a year where work changed and the change was not signed before the crew did it (Q) and dollars written off on each (D) | Added estimates on the install job, accounting | ____ and $ ____ |
 
-**Leak 1.** C x (best B minus your B) x S = monthly revenue not captured, per branch. It is an upper bound: not every missed caller would have hired you, booked calls cancel, and it prices a call at the service ticket alone. A booked no-heat call can also be a replacement or a membership, which this leaves out. It is revenue, not margin.
+**Leak 1.** C x (best B minus your B) x S = monthly revenue not captured, per branch. It is an upper bound: not every missed caller would have hired you, booked calls cancel, and it prices a call at the service ticket alone. A booked no-heat call can also be a replacement or a membership: add replacement-lead rate x average replacement ticket x G, plus membership attach, using your own rates. It is revenue, not margin.
 
 **Leak 2.** N x share who cancel or do not rebook x S = monthly cost. If you do not know the share, count cancellations by hand for 60 days. Review damage is not priced here.
 
@@ -341,9 +341,11 @@ Edit the brackets. None promises a result or a time you have not confirmed. Have
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** Your platform's call and booking report and your unsold-estimates list, for the last 90 days, by branch. Export them from ServiceTitan, Housecall Pro, FieldEdge or whatever you run. I name no report for the estimates list because I have not verified one. Public Google reviews are an optional extra.
+**What to send before the call.** A summary export of your call and booking report and your unsold-estimates list, for the last 90 days, by branch. Strip the client names first, we only need the dates and counts. NDA if you want one. We delete it after the call. Or just bring three numbers: booking rate, open estimates over 7 days, replacement close rate. I name no report for the estimates list because I have not verified one.
 
 **What we do before it.** We read both before the call and sort what they show into the four leaks. We do not ask for logins.
+
+**What happens in the 20 minutes.** We show what the reports say, name your biggest leak and price it from your numbers.
 
 **What you leave with.** Your biggest leak, what it costs on your numbers, and a straight answer on whether to fix it yourself or with help. If the answer is yourself, you keep it.
 
@@ -373,4 +375,4 @@ All accessed 2026-11-20 or 2026-11-21 unless noted.
 16. Anthropic, Commercial Terms of Service, effective June 17, 2025. https://www.anthropic.com/legal/commercial-terms . "Anthropic may not train models on Customer Content from Services."
 17. Robotham, D. et al., BMJ Open 2016;6:e012116. https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/ . Healthcare trials, reminders and no-shows. Analogy only.
 
-**Legal note.** This playbook is general information for home services companies. It is not legal advice. The Cooling-Off Rule applies in every state. Home improvement, licensing, contract and call-recording rules differ by state, and an example from one state is an illustration. Talk to a licensed attorney before you change contracts or customer messaging.
+**Legal note.** This playbook is general information for home services companies. It is not legal advice. The Cooling-Off Rule applies in every state, and each state, including California and New York, has its own home-solicitation rules on top. Home improvement, licensing, contract and call-recording rules differ by state, and an example from one state is an illustration. Talk to a licensed attorney before you change contracts or customer messaging.

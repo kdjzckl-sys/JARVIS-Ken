@@ -6,14 +6,14 @@ kicker: A free playbook for managing partners and COOs of accounting and CPA fir
 audience: Managing partners, COOs and firm administrators of 20 to 150 person accounting and CPA firms (tax, audit, advisory, client accounting services), NJ and NY first
 match: accounting|cpa|cpas|tax|bookkeep|audit firm|advisory firm llp
 title_suffix: for Accounting Firms
-precall: last season's realization and WIP report by partner from your practice system, plus a list of your fixed-fee engagements that ran over
+precall: last season's realization by partner letter (A, B, C) plus a count and dollar total of fixed-fee jobs that ran over, no client names. Strip the names first, NDA if you want one, we delete it after the call. No file? Bring three numbers, firm realization percent, fixed-fee jobs over the letter, write-down dollars
 icp: Accounting and CPA firms with 20 to 150 people, near Hoboken first then the rest of NJ/NY, running tax, audit, advisory and client accounting services, usually with no full-time IT staff. The buyer is the managing partner or COO. The firm administrator or tax and audit leaders own the fix.
-cta: Book the free 20-minute call. Send last season's realization and WIP report by partner and the fixed-fee jobs that ran over, and we will bring your top leak and its cost on your numbers.
+cta: Book the free 20-minute call. Send last season's realization by partner letter and the fixed-fee jobs that ran over with no client names, or just bring three numbers, and we will bring your top leak and its cost.
 ---
 
 # The Four Leaks in an Accounting Firm
 
-**A free playbook for managing partners and COOs of accounting and CPA firms.** Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
+**A free playbook for managing partners and COOs of accounting and CPA firms.** Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook.
 
 <!-- pagebreak -->
 
@@ -59,11 +59,11 @@ Composites I wrote to show the pattern, not quotes from real clients.
 
 An inquiry arrives by web form, a phone call or a referral email. It lands in a shared inbox or with one partner. Someone decides whether the firm wants the work, a proposal goes out, an engagement letter follows and the client is set up in the practice system.
 
-Three gaps sit in that chain: the shared inbox with no owner, the acceptance decision, and the engagement letter that goes out after the work has started. Acceptance and continuance is a formal step. SQMS No. 1, the AICPA's quality management standard, lists it among its components.
+Three gaps sit in that chain: the shared inbox with no owner, the acceptance decision, and the engagement letter that goes out after the work has started. Acceptance and continuance is a formal step for audit and attest work. SQMS No. 1, the AICPA's quality management standard for a firm's accounting and auditing practice, lists it among its components. For tax-only clients it is firm policy: a conflicts check, Circular 230 due diligence and a signed engagement letter.
 
 !! Dec 15, 2025 | The date by which a CPA firm's system of quality management under AICPA SQMS No. 1 had to be designed and implemented. Acceptance and continuance of client relationships is one of its components | AICPA SQMS No. 1
 
-**What your system already does, and where it stops.** Karbon, Canopy and TaxDome all describe proposals and engagement letters inside the platform, and Canopy says a signed engagement letter can start the workflow (vendor claims). None of them decides whether you accept a client. Firms this size often add Ignition or Anchor for proposals and letters, and run CCH Axcess or Practice CS for workflow (I did not verify what each one ships). Acceptance and continuance is your firm's step under SQMS No. 1, with the independence check for attest clients. A tool that sends the letter does not run that step. Audit what is configured, then check who acts on an unsigned letter after a week.
+**What your system already does, and where it stops.** Karbon, Canopy and TaxDome all describe proposals and engagement letters inside the platform, and Canopy says a signed engagement letter can start the workflow (vendor claims). None of them decides whether you accept a client. Firms this size often add Ignition or Anchor for proposals and letters, and run CCH Axcess or Practice CS for workflow (I did not verify what each one ships). Acceptance and continuance is your firm's step (SQMS No. 1 for audit and attest, firm policy for tax work), with the independence check for attest clients. A tool that sends the letter does not run that step. Audit what is configured, then check who acts on an unsigned letter after a week.
 
 > **The number to pull.** Two numbers. First, the days from inquiry received to first human reply, from your inbox timestamp against the first logged call or email. Second, the days from verbal yes to a signed engagement letter, and how many clients had hours booked before the letter was signed. A target I suggest, not an industry fact: a named reply the same business day, and no hours booked before a signed letter.
 
@@ -71,7 +71,7 @@ Three gaps sit in that chain: the shared inbox with no owner, the acceptance dec
 
 1. One queue for new inquiries, with an age on each, not one inbox per partner.
 2. A reply with a name and a time: "Priya will send your proposal by Thursday at noon."
-3. An acceptance step that is written down and sits in your SQMS No. 1 file. For attest clients it includes the independence check, and for every new client it is a partner sign-off before the letter goes out. Continuance gets the same step each year.
+3. An acceptance step that is written down. For audit and attest clients it sits in your SQMS No. 1 file and includes the independence check. For tax clients it is your policy, a conflicts check and Circular 230 due diligence. Every new client gets a partner sign-off before the letter goes out. Continuance gets the same step each year.
 4. The engagement letter goes out the same week as the yes, and the practice system will not open a budget until it is signed.
 5. A rule for busy season. From February to April you turn work away or defer it on purpose. A named reply that says "not this season, here is who can help, call us in May" counts as a good reply. That is capacity triage, not a leak. Count it separately from the inquiries that got no answer.
 
@@ -99,7 +99,7 @@ Composites, not real quotes.
 
 An organizer goes out in January or February. Documents come in by portal, email and the odd paper envelope. A preparer finds a missing 1099 or K-1 and the request goes into an email thread. The return goes on extension. Form 8879, the e-file signature authorization, must be signed by the client and received by the firm before the return is transmitted, and the firm keeps it three years (IRS Pub 1345). Signature chases run from the partner's inbox, or from a delivery tool such as SafeSend, which is where many firms already chase 8879s (check what yours sends). On audit, the request list sits in one tool and the fieldwork calendar in another, and nobody tells the client when fieldwork moves.
 
-!! 0.5% a month | The IRS failure-to-pay penalty on unpaid tax, capped at 25%. An extension of time to file does not give you more time to pay | IRS
+!! 0.5% a month | The IRS failure-to-pay penalty on unpaid tax, capped at 25%. An extension of time to file does not give you more time to pay, and interest runs alongside | IRS
 
 **What your system already does, and where it stops.** Karbon says it can "auto-chase clients until requests are completed" and shows what has been sent, seen and signed. Canopy says its assistant can suggest request lists and nudge stalled tasks. TaxDome is described as sending request lists and reminders (vendor claims; I could not open TaxDome's own pages, so check them). On audit, Suralink is a common request-list tool. CCH Axcess and UltraTax are preparation engines, and I did not verify what chase tools your version ships. The tools can send a reminder. They do not decide who calls the client who has ignored three reminders, or who tells a client on extension what they owe by April.
 
@@ -107,7 +107,7 @@ An organizer goes out in January or February. Documents come in by portal, email
 
 ### The fix, in order
 
-1. Every extension is filed with a client note: what the extension does, what is still due and when, and who to call. For New Jersey clients the note covers the NJ-630 rule: the state extension holds only if 80 percent of the NJ tax is paid by the original due date (check the current instructions before you quote it).
+1. Every extension is filed with a client note: what the extension does, what is still due and when, and who to call. For New Jersey clients the note covers the NJ-630 rule: a payment with an NJ extension goes in on the NJ-630, and it holds only if 80 percent of the NJ tax is paid by the original due date (check the current instructions before you quote it). New York has its own extension form, IT-370 (I did not verify its terms).
 2. A chase rhythm for missing documents, set by the firm, with a named person for the last step. The first reminder is software. The third is a person.
 3. An 8879 list reviewed weekly in season, and daily in the last two weeks before each deadline, with a name against each unsigned form. Remote signatures can stall at the identity check, so ask what your delivery tool does there.
 4. For audit, a request list the client can see, and a message to the client the same day fieldwork moves.
@@ -136,7 +136,7 @@ Composites, not real quotes.
 
 The engagement letter sets scope and fee. Staff book time every day. A partner agrees on a call to look at a rental property or a new entity, and the letter does not change. The budget in the practice system either exists or it does not. The write-down is decided at monthly WIP and billing review, long after anyone can ask the client.
 
-The number that shows this is realization: what you collected against what the time was worth at standard rates. The Rosenberg MAP Survey and the AICPA PCPS MAP survey publish realization each year (I did not open either, so look up the range for your size). Your own spread between partners is more useful than any average, and the worked example further down starts here.
+The number that shows this is realization: what you collected against what the time was worth at standard rates. The Rosenberg MAP Survey is annual and the AICPA PCPS MAP survey runs every two years (AICPA and CPA Trendlines pages). Both publish realization (I did not open either, so look up the range for your size). Your own spread between partners is more useful than any average, and the worked example further down starts here.
 
 **What your system already does, and where it stops.** Karbon describes Time & Budgets for estimating and tracking time against profitability (vendor claim), and Canopy says logged time flows into invoices and its assistant reports on unbilled time (vendor claim). Those tools can show a budget at 80 percent, and your practice system likely does too. They do not make a partner write a change order, and they do not know a hallway yes happened. Audit whether every engagement has a budget in the system, who sees the alert and what that person is required to do.
 
@@ -348,4 +348,4 @@ Accessed 2026-11-21 unless noted.
 
 ---
 
-**Legal disclaimer.** This playbook is general information for accounting firms anywhere in the United States. It is not legal, tax or professional-standards advice. Rules on tax-return information, confidentiality, independence, quality management and fee disclosure differ by engagement type and by state. Check the rules that govern you, including your state board of accountancy, and talk to your counsel before you change engagement letters, client messaging or the tools that touch client data. Every client line here is a composite written to show a pattern, not a quote from a real person.
+**Legal disclaimer.** This playbook is general information for accounting firms anywhere in the United States. It is not legal, tax or professional-standards advice. Rules on tax-return information, confidentiality, independence, quality management and fee disclosure differ by engagement type and by state. Check the rules that govern you, including your state board of accountancy, and talk to your counsel before you change engagement letters, client messaging or the tools that touch client data. Every client line here is a composite 

@@ -6,13 +6,13 @@ kicker: A free playbook for property management firms
 audience: Owners, COOs and VPs of Operations at property management firms running several hundred to several thousand doors
 match: property management|property manager|asset management|residential management|HOA|association management|community management|leasing|apartment|multifamily|building management|landlord
 title_suffix: for Property Management Firms
-precall: a 90-day work-order export (AppFolio's Work Order report, or Yardi's work order report) with created, first-response and completed times, plus last year's owner terminations and the reason for each
+precall: a 90-day work-order export with created, scheduled and completed dates, plus last year's lost owners as door counts, months and a one-word reason. Strip the names and unit numbers first, we only need the dates. NDA if you want one. We delete it after the call. No export? Bring three numbers: work orders a month, doors lost last year, repairs over estimate last month
 icp: Property management firms running roughly 2,000 to 20,000 doors, or 50 to 500 employees across several branches or regions; buyer is the CEO, COO or VP of Operations; the branch or regional managers own the fix.
 ---
 
 # The Four Leaks in Property Management
 
-Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
+Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook.
 
 ## The short version
 
@@ -72,7 +72,7 @@ A software vendor's survey of stated expectations, not a measured response time.
 
 1. Acknowledge every request when it arrives. Promise a time only by tier: emergency, urgent, routine, each with a response and a completion target you will actually meet. The portal already sends the acknowledgment. Promising a time before triage is how the missed window in Leak 2 starts.
 2. Name one lead and one backup per request type. A queue with a name beats a shared inbox.
-3. Write the emergency list down: no heat, no water, active leak, gas smell, no power, no working lock. It comes from the lease and habitability law. The management agreement decides who may spend. Give the answering service the list, the questions to ask (is water dripping, is it coming through a ceiling, is the heat out, is the power out) and a second number to try. Any water, gas, heat or power answer pages the on-call tech, whatever category the resident chose.
+3. Write the emergency list down: no heat, no water, active leak, gas smell, no power, no working lock. It comes from the lease and habitability law. The management agreement decides who may spend. Add sewage backups, lockouts and broken entry locks, fire, smoke and carbon monoxide alarms, and elevator entrapment where you have elevators. Give the answering service the list, the questions to ask (is water dripping right now, is the ceiling soft or bulging, is it coming from the unit above, is the heat out, is the power out) and a second number to try. Any water, heat or power answer pages the on-call tech, whatever category the resident chose. A gas smell is different: the script tells the resident to leave and call the utility or 911 first, then pages on-call. Then have someone re-read every after-hours request the service classed as routine by 9 a.m. the next day. That catches the "water stain" that is really a leak.
 4. Put a reply clock on leasing inquiries and a booking link in the first message.
 
 > **Where AI helps, where a person decides.** AI sorts. It reads the request, flags the words that mean "water" or "no heat," sends the acknowledgment, drafts the first leasing reply and nudges a queue owner when a clock runs out. A person writes the emergency list, picks the on-call, and talks to an upset owner.
@@ -186,7 +186,7 @@ Both are software vendor surveys of stated intent, and correlations. AppFolio su
 
 **The fix, in order.**
 
-1. When a work order closes, send a short plain note: what was done, by whom, what it cost and why.
+1. When a work order closes, send a short plain note, split by reader. The resident gets what was done and when. The owner or board gets who did it, what it cost and why. Cost goes to a resident only on a chargeback. Software drafts the note from the work order and the coordinator checks it.
 2. Put two or three sentences at the top of every owner statement: what changed this month and what happens next.
 3. Tell the owner at move-out and at re-lease milestones, in a message that is not the statement.
 4. Send the board a variance note and an update between meetings, in the same plain way.
@@ -259,8 +259,8 @@ I could not find a sourced industry average, so fill in your own numbers, one po
 
 - Leak 1, vacancy: E x L x (P / 30) is the daily rent the owner loses each month. Your share is that times G. Add any delayed leasing fee. Use your best portfolio's E as the benchmark, not zero.
 - Leak 1, turnover: N x (T + vacancy days x P / 30) is what maintenance-driven non-renewals cost the owner. Your fee share is vacancy rent x G.
-- Leak 2: W x X per month, plus any water-damage claims you have paid.
-- Leak 3: V x D per month, plus hours spent on disputes.
+- Leak 2: W x X per month, plus any water-damage claims you have paid. Whose money depends on who dispatches. It is yours if your own techs go or you absorb the second trip. Check your lease and management agreement for who pays a vendor's trip charge on a no-access visit. If it is not you, your cost is coordinator time and the complaint. Make-ready and turnover inspections booked late also add vacancy days, so count those here, not under Leak 1. Leak 1 is only the extra days from slow replies.
+- Leak 3: V x D per month, which is the total overage dollars you absorbed or credited, plus hours spent on disputes.
 - Leak 4, owner churn: O x F x 12 is the management fee you lose each year, every year the owner would have stayed. Count only owners who left over service. An owner who sold the building is not a leak. You can price it this week. Call the last ten owners who left and ask why. Code what they say.
 - The prize is the gap between your best portfolio's rate and the rest.
 
@@ -271,6 +271,8 @@ I could not find a sourced industry average, so fill in your own numbers, one po
 > Vacancy: 120 leases a month, and the two slowest portfolios add 4 vacancy days per lease against the best portfolio. Say that affects 40 of the 120 leases. 40 x 4 x ($2,000 / 30) is $10,667 of rent the owners lose a month. The firm's 8% share is $853 a month, about $10,200 a year. Small. Vacancy hurts the owner far more than the firm.
 >
 > If 35% of recovered fees reach contribution margin, the churn fix recovers about $13,400 a year of contribution if the firm keeps half of those owners ($38,400 x 35%), and the vacancy fix about $3,600. Every number is an assumption. Run yours.
+>
+> Dispatch, same invented firm. Say 30 visits a month fail or miss their window (W) and each costs $95 in a second trip charge, tech time and staff time (X). That is $2,850 a month. Say 6 repairs a month go over estimate with no prior approval (V) and the firm absorbs $150 on each (D). That is $900 a month. Together $3,750 a month, $45,000 a year. At the same 35% contribution margin, about $15,750 a year. The fix also costs something, so subtract it. Association doors pay a fraction of $160 a door, and losing a board means losing the whole contract at renewal. Run association and rental doors as separate lines.
 
 <!-- pagebreak -->
 
@@ -347,7 +349,7 @@ Edit each to your voice and have counsel check any before it goes out as an auto
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** A 90-day work-order export from your own system, with created, first-response and completed times, plus last year's owner terminations and the reason for each. In AppFolio that is the Work Order report. In Yardi, the work order report. It is a read-only export. We need no login, and nothing in it has to be cleaned up first. If your system has no first-response time, send created and completed and we will tell you what the missing field costs you.
+**What to send before the call.** A 90-day work-order export from your own system, with created, scheduled and completed dates, status, category and vendor or tech. Add first response only if you track it. Add last year's lost owners as door counts, months and a one-word reason. Strip the names and unit numbers first, we only need the dates. NDA if you want one. We delete it after the call. It is a read-only export and we need no login. No export? Bring three numbers: work orders a month, doors lost last year, repairs over estimate last month.
 
 **What we do before it.** We read the export before we talk. We sort work orders by portfolio manager and by leak, find where the clock runs longest, and separate the owners who left over service from the ones who sold. The software we use drafts, and a person checks. No bot talks to your residents on its own.
 
@@ -376,6 +378,6 @@ Accessed 2026-11-20 unless noted.
 
 <!-- pagebreak -->
 
-**Book a free 20-minute call.** Send a 90-day work-order export and last year's owner terminations. We will have read them before we talk.
+**Book a free 20-minute call.** Send a stripped work-order export and last year's lost doors, or bring three numbers. We will have read them before we talk.
 
 *This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits, rent and charges differ by state and sometimes by city. Check the rules where you operate with a licensed attorney before you change your leases, notices, fees or resident messaging.*

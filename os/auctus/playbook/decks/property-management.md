@@ -61,7 +61,7 @@ Your tech was told Tuesday and came Wednesday, or the resident was not home.
 
 ---
 @points
-# Visits fail in three places before the tech arrives
+# Visits fail in four places before the tech arrives
 - Outside vendors never open your portal, so the resident hears nothing.
 - Turnover inspections and make-ready booked late can add vacancy days.
 - A no-access visit gets closed as done, with no reason recorded.
@@ -105,7 +105,7 @@ source: AppFolio 2026 Renter Preferences Report, 3,002 renters
 ---
 @steps
 # Fixing the silence
-1. When a work order closes, send a plain note: what was done, by whom, what it cost, why.
+1. When a work order closes, the resident gets what was done and when. The owner or board gets who, what it cost and why. Software drafts it, the coordinator checks.
 2. Put two or three sentences at the top of every owner statement.
 3. Tell the owner at move-out and re-lease milestones, outside the statement.
 4. Send the board a variance note and an update between meetings.
@@ -150,18 +150,20 @@ Approves spend against a budget, wants a variance note and updates between meeti
 ---
 @table
 # What the leaks cost, and whose money it is
-| Leak | Formula | Whose money | Your number |
+| Leak | Formula (worksheet letters) | Whose money | Your number |
 |---|---|---|---|
-| 1 | Extra vacancy days against your best portfolio x leases a month x rent / 30 | The owner's rent. Your share is your fee percent | ____ |
-| 2 | Failed visits x (trip charge + tech hour) | Yours | ____ |
-| 3 | Repairs over estimate with no approval x dollars you absorbed | Yours | ____ |
-| 4 | Doors lost to service, not sales, x monthly fee x 12 | Yours | ____ |
-| Total | Leaks 2, 3 and 4, plus your fee share of leak 1 | Yours | ____ |
+| 1 | E x L x P / 30, extra vacancy days from slow replies only | The owner's rent. Yours is G percent of it | ____ |
+| 2 | W x X, plus N x (T + vacancy days x P / 30) for late turns and maintenance non-renewals | Yours if your techs go or you absorb it. Otherwise the owner's | ____ |
+| 3 | V x D, the overage dollars you absorbed | Yours | ____ |
+| 4 | O x F x 12, doors lost to service, not sales | Yours | ____ |
+| Total | Leaks 2, 3 and 4, plus your G share of leak 1 | Yours | ____ |
 
 ---
 @statement
-Invented example, 2,400 doors: 40 doors lost to service at $160 a door a month is $76,800 a year.
-The same firm's 8% share of the vacancy rent its owners lose is about $850 a month. Not a client or a benchmark.
+Invented example, 2,400 doors, not a client or a benchmark.
+O 40 x F $160 x 12 = $76,800 a year. W 30 x X $95 = $2,850 a month. V 6 x D $150 = $900 a month.
+Vacancy: your 8% of the owners' lost rent is about $850 a month.
+At a 35% margin, leaks 2 and 3 leave about $15,750 a year.
 
 ---
 @steps
@@ -182,7 +184,8 @@ The same firm's 8% share of the vacancy rent its owners lose is about $850 a mon
 ---
 @steps
 # The free 20-minute call
-1. Send us a 90-day work-order export and last year's owner terminations. Read-only.
-2. We read it before we talk, by portfolio manager and by leak.
-3. You leave with your biggest leak and what it costs, on your numbers.
-4. You get a straight answer on fixing it yoursel
+1. Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
+2. We read what you send before we talk, by portfolio manager and by leak.
+3. In 20 minutes you get your biggest leak and what it costs, on your numbers.
+4. You get a straight answer: fix it yourself, or with help. The fee is quoted on the call.
+5. Software drafts, a person sends. No bot talks to your residents on its own.

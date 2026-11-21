@@ -4,7 +4,7 @@ title: The Four Leaks for Brokerages
 subtitle: Where leads, listings, numbers and closings slip between your agents and your clients, and what each one costs you
 kicker: A free playbook for brokerages
 audience: CEOs, brokers of record and COOs of brokerages with 50 to 500 agents across several offices
-precall: a 90-day export of company leads from your CRM with created time, first-contact time, source and assigned agent
+precall: a masked export of company leads with created time, first-contact time, source and an agent ID. Strip consumer names, phones and emails first, we only need the times. NDA if you want one. We delete it after the call. No export? Bring three numbers instead: late company leads a month, close rate prompt against late, company dollar per deal
 match: real estate|realty|brokerage|principal broker|managing broker|broker of record|commercial real estate|CRE|residential sales|team lead|re/max|century 21|keller williams|coldwell banker|sotheby|compass|douglas elliman
 title_suffix: for Real Estate Brokerages
 icp: Residential brokerages and CRE firms with roughly 50 to 500 agents or advisers across several offices, NJ/NY/CA first; buyer is the CEO, broker of record or COO, with the office managers as owners of the fix.
@@ -12,7 +12,7 @@ icp: Residential brokerages and CRE firms with roughly 50 to 500 agents or advis
 
 # The Four Leaks for Brokerages
 
-Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
+Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook.
 
 ## The short version
 
@@ -74,14 +74,14 @@ The leak is on the first group. Count it before you size anything.
 1. Audit the alert, claim timer, reassignment rule and after-hours text. Write down what is on and off, and the claim window in minutes, with a separate after-hours rule.
 2. Set the re-route rule on company leads only, and put it in your agent policy. For agent-owned leads, report to the agent and team lead.
 3. Name one queue owner per office. If you run an ISA team, the ISA owns it.
-4. Tell agents the list exists before the first one goes out, because to an independent contractor it is a retention question. Then publish it weekly, by agent. Office managers read it Monday. An agent on it three weeks running has a conversation.
+4. Tell agents the list exists before the first one goes out, because to an independent contractor it is a retention question. The queue owner gets a same-day list of untouched leads, because a Monday report finds a lead that died Friday night. Each agent and their manager see their own line weekly, not a posted list. An agent on it three weeks running has a conversation.
 5. Ask your texting vendor if your number needs carrier registration first. I have not verified the current rules.
 
 > **Where AI helps, where a person decides.** AI can send the first text, answer "is it still available," collect a timeline and log it. A person decides who gets the lead, takes the call, and handles price, offers and fair housing. A bot that asks about budget may trip the New Jersey disclosure rule below.
 
 > **Quick win this week.** Pull the 20 most recent weekend company leads. Write the minutes to first human touch on each. Show the list at Monday's managers meeting.
 
-> **Watch out.** Texting falls under the Telephone Consumer Protection Act, 47 U.S.C. 227: autodialed or prerecorded calls to cell phones need prior express consent. In New Jersey, N.J.A.C. 11:5-6.9 requires the Consumer Information Statement before the first discussion of a buyer's "motivation or financial ability to buy." That is a delivery trigger, not a clock, and it is separate from texting consent. A bot that qualifies a buyer may be that discussion. New York Real Property Law 443 sets a disclosure form at first substantive contact. Counsel sets the flow per state. Sources: https://www.law.cornell.edu/uscode/text/47/227 and https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-11-5-6-9
+> **Watch out.** Texting falls under the Telephone Consumer Protection Act, 47 U.S.C. 227: autodialed or prerecorded calls to cell phones need prior express consent, and marketing texts from a bot or autodialer have been held to prior express written consent under the FCC rule. A February 2026 Fifth Circuit decision (Sovereign Pest Control) says the statute needs only consent, and other circuits differ, so counsel sets the standard and the form language. In New Jersey, N.J.A.C. 11:5-6.9 requires the Consumer Information Statement before the first discussion of a buyer's "motivation or financial ability to buy." That is a delivery trigger, not a clock, and it is separate from texting consent. A bot that qualifies a buyer may be that discussion. New York Real Property Law 443 sets a disclosure form at first substantive contact. Counsel sets the flow per state. Sources: https://www.law.cornell.edu/uscode/text/47/227 and https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-11-5-6-9
 
 <!-- pagebreak -->
 
@@ -113,7 +113,7 @@ Lateness is forgivable. Silence gets written down. A seller who hears nothing fo
 1. A weekly seller report from one system: showings, feedback, views, and the agent's two-line recommendation.
 2. A dashboard of listings with no seller message in seven days, by office. It only counts messages the brokerage can see: CRM texting with logging, the transaction platform's client portal, or the coordinator copied on every update. Texts from an agent's personal cell never reach the brokerage, so the dashboard shows silence that may not be real.
 3. Offer the agent tools, do not mandate them: a saved running-late reply, calendar sync, an on-my-way text. Contractors adopt what is easier than what they do now, and top producers adopt what wins listings.
-4. Put the office name and number on signs and open-house signage, and say who picks up on a Sunday at 1. Two-person staffing is a safety option you offer.
+4. Your signs likely carry the office name and number already under state advertising rules, so confirm that and spend the effort on the second half: who picks up on a Sunday at 1. Two-person staffing is a safety option you offer.
 
 > **Where AI helps, where a person decides.** AI can assemble the seller report, draft reminder and running-late texts, and flag quiet listings. A person decides pricing advice, whether to move a showing, and every word about value.
 
@@ -150,7 +150,7 @@ I found no published figure on how often terms move between estimate and close. 
 
 **The fix, in order.**
 
-1. Every estimate is a dated, written document with assumptions, pointing to the lender's Loan Estimate for buyer costs. On a New Jersey seller net sheet, show the realty transfer fee, tax prorations and the town's resale certificate and smoke or CO inspection as their own lines. Ask your attorneys which of them move most. I have not verified the current amounts, so I give none.
+1. Every estimate is a dated, written document with assumptions, pointing to the lender's Loan Estimate for buyer costs, and to the payoff letter and the attorney's figures for a seller net sheet. On a New Jersey seller net sheet, show the realty transfer fee, tax prorations and the town's resale certificate and smoke or CO inspection as their own lines. Ask your attorneys which of them move most. On sales over $1 million, the graduated fee (the old mansion tax) now falls on the seller at 1% to 3.5% for contracts since July 10, 2025, per the Morgan Lewis and EY summaries in the sources. Check the schedule with counsel. I have not verified the other amounts, so I give none. Name the combined smoke, carbon monoxide and fire extinguisher certificate and any municipal liens or open permits too.
 2. Every estimate carries a standard "what could move this number" note.
 3. Every change in terms goes out as a written change the client confirms.
 4. One counsel-approved buyer-agreement explainer, used word for word. Count commission cuts and concessions monthly by office.
@@ -165,7 +165,7 @@ I found no published figure on how often terms move between estimate and close. 
 
 The agent thinks the hard part is done. The client thinks it just began. In your states the first quiet stretch is the attorneys, not the inspection.
 
-**New Jersey.** Residential contracts a licensee prepares for one to four dwelling units carry attorney review. N.J.A.C. 11:5-6.2(g) requires the notice "THIS IS A LEGALLY BINDING CONTRACT THAT WILL BECOME FINAL WITHIN THREE BUSINESS DAYS." The clause says the contract binds at the end of the three days "unless an attorney for the Buyer or Seller reviews and disapproves of the contract," that you count from delivery of the signed contract, and that weekends and legal holidays do not count. The parties can extend in writing. Deals get renegotiated or die here, while the client waits on an attorney. The three days is the rule on paper. The parties can extend in writing, and attorneys can trade disapproval and modification letters, so the real quiet stretch can run longer. Source: https://law.cornell.edu/regulations/new-jersey/N-J-A-C-11-5-6-2
+**New Jersey.** Residential contracts a licensee prepares for one to four dwelling units carry attorney review. N.J.A.C. 11:5-6.2(g) requires the notice "THIS IS A LEGALLY BINDING CONTRACT THAT WILL BECOME FINAL WITHIN THREE BUSINESS DAYS." The clause says the contract binds at the end of the three days "unless an attorney for the Buyer or Seller reviews and disapproves of the contract," that you count from delivery of the signed contract, and that weekends and legal holidays do not count. The parties can extend in writing. Deals get renegotiated or die here, while the client waits on an attorney. A disapproval stops the contract from becoming final, so any new terms are a new deal and the seller is free to take another offer meanwhile. Counsel confirms the wording. The three days is the rule on paper. The parties can extend in writing, and attorneys can trade disapproval and modification letters, so the real quiet stretch can run longer. Source: https://law.cornell.edu/regulations/new-jersey/N-J-A-C-11-5-6-2
 
 !! 3 | Business days of attorney review in a New Jersey residential contract, counted from delivery of the signed contract. | N.J.A.C. 11:5-6.2(g)
 
@@ -254,15 +254,15 @@ I found no industry average I trust. Fill in each office and add them up. Do not
 **The arithmetic.**
 
 - **Leak 1:** per source, M x (C - Cl) x J, then add the sources. Late leads still close some of the time, so the cost is the gap between prompt and late, not the whole close rate. Still an upper bound, because not every lead would have closed with you.
-- **Leak 2:** count X. Do not price it until you know how many listed elsewhere.
+- **Leak 2:** X x J on the listing side, for listings that left after silence. Count only ones you know went elsewhere.
 - **Leak 3:** Q x D, plus the hours office managers spend on disputes.
-- **Leak 4:** count files that fell through where the complaint was lack of updates. No dollar figure until you have a baseline.
+- **Leak 4:** F x J, files that fell through where the complaint was lack of updates. Add F to your list, files a year. Start with a count, then price it.
 
 **To the bottom line.** Recovered fee income is not profit. Multiply it by (J - V) / J to get contribution to profit. If you value the brokerage on earnings, one more line: contribution x your EBITDA multiple is the rough value of closing the gap. Use your multiple, not mine.
 
 **The prize is the gap.** Ask what your other offices recover at your best office's rate. That beats any benchmark.
 
-> **Invented example.** Not a client, an average or a benchmark. A 5-office, 160-agent brokerage with two routed company sources. Own site: 60 leads a month answered late or never, 1.2% lead-to-closed when answered promptly, 0.4% when late, $2,800 company dollar per closed deal. Paid portal: 45 late leads, 0.8% prompt, 0.3% late, $1,900 after a referral fee. Own site: 60 x (0.012 - 0.004) x $2,800 = $1,344 a month. Portal: 45 x (0.008 - 0.003) x $1,900 = $427.50 a month. Together $1,771.50 a month, $21,258 a year. At an assumed 40% contribution margin, $8,503 a year to profit. At an assumed 6x earnings multiple, about $51,000 of value. It is a modest number, and a modest number is a finding too. Every input is invented. Put yours in the table.
+> **Invented example.** Not a client, an average or a benchmark. A 5-office, 160-agent brokerage with two routed company sources. Own site: 60 leads a month answered late or never, 1.2% lead-to-closed when answered promptly, 0.4% when late, $2,800 company dollar per closed deal. Paid portal: 45 late leads, 0.8% prompt, 0.3% late, $1,900 after a referral fee. Own site: 60 x (0.012 - 0.004) x $2,800 = $1,344 a month. Portal: 45 x (0.008 - 0.003) x $1,900 = $427.50 a month. Company dollar on your own leads may run higher than $2,800, so use yours. Leak 1 together is $1,771.50 a month, $21,258 a year. Leak 2: X = 1 listing a month at an invented $3,500 listing-side J is $42,000 a year. Leak 3: Q = 4 a month x D of $500 is $24,000. Leak 4: F = 4 files a year x $2,800 is $11,200. All four: $98,458 a year in fee income. At an assumed 40% contribution margin, $39,383 a year to profit. At an assumed 6x earnings multiple, about $236,000 of value. A small number is a finding too. Every input is invented. Put yours in the table.
 
 <!-- pagebreak -->
 
@@ -299,7 +299,7 @@ If three or more are false, fix those first.
 
 You can do all of this yourself. It gets harder when the fixes must connect your CRM, showing tool, phone system and transaction system across offices.
 
-**What we read.** We start with a 90-day export of company leads from your CRM: created time, first-contact time, source and assigned agent. If you want to go further, call and text logs, showing and seller-report records, milestone dates, closing statements and your complaint log. Your clients mostly review the agent, on Zillow, Realtor.com and RateMyAgent, so office-level Google reviews are too thin to size a leak. We do not lean on them.
+**What we read.** We start with a masked 90-day export of company leads from your CRM: created time, first-contact time, source and an agent ID. First-contact time often sits in your CRM's response or speed-to-lead report, or has to be built from the activity log, so ask your admin which. No file at all is fine: bring three numbers. If you want to go further, call and text logs, showing and seller-report records, milestone dates, closing statements and your complaint log. Your clients mostly review the agent, on Zillow, Realtor.com and RateMyAgent, so office-level Google reviews are too thin to size a leak. We do not lean on them.
 
 **What you get.** A ranked list of leaks by office, each cost on your numbers down to contribution margin, a per-office scorecard, an owner map, and a written plan for the first fix. If the fix is a setting you already pay for, we say so.
 
@@ -337,13 +337,13 @@ None of these promise a price, an outcome or a date you do not control.
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** A 90-day export of company leads from your CRM (Follow Up Boss, BoldTrail, Lofty or similar) with created time, first-contact time, source and assigned agent. Read-only, and nothing else from the system.
+**What to send before the call.** A masked 90-day export of company leads from your CRM (Follow Up Boss, BoldTrail, Lofty or similar): created time, first-contact time, source and an agent ID. Strip consumer names, phones and emails first, we only need the times. NDA if you want one. We delete it after the call. No export? Bring three numbers: late company leads a month, close rate prompt against late, and company dollar per deal.
 
 **What we do before it.** We read the export before the call. We count your late and untouched leads by source, office and agent, and work out what the gap costs you with the Leak 1 math above.
 
 **What you leave with.** Your biggest leak, its cost on your numbers, and a straight answer on whether to fix it yourself or with help. If you want help, we build the pieces in this playbook: the first text on company leads, the weekly seller report, the milestone updates. A person on your side decides price, offers and compensation.
 
-No price in writing. The fee is fixed by size, quoted on the call, and credited to the build.
+The fee is quoted on the call and credited to the build.
 
 <!-- pagebreak -->
 
@@ -359,6 +359,8 @@ All accessed 2026-11-21 unless noted.
 6. N.J.A.C. 11:5-6.9, Consumer Information Statement. https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-11-5-6-9
 7. N.Y. Real Property Law 443. https://www.nysenate.gov/legislation/laws/RPP/443 . Seen in search results only, not read in full.
 8. CFPB, "What is a Loan Estimate?" https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-estimate-en-1995/ and Closing Disclosure page https://www.consumerfinance.gov/owning-a-home/closing-disclosure/
+8a. New Jersey graduated percent fee (mansion tax) from July 10, 2025: Morgan Lewis https://www.morganlewis.com/pubs/2025/07/new-jersey-mansion-tax-changes-impose-higher-transaction-costs-on-commercial-and-residential-real-estate-sales and EY https://taxnews.ey.com/news/2025-1650
+8b. Holland & Knight, TCPA written-consent split, March 2, 2026. https://www.hklaw.com/en-US/insights/publications/2026/03/tcpa-reset-fifth-circuit-rejects-prior-express-written-consent-rule
 9. Anthropic, Commercial Terms of Service, effective June 17, 2025. https://www.anthropic.com/legal/commercial-terms
 
 I found no study of reminders for showings, and no current figure for how fast brokerages answer leads.

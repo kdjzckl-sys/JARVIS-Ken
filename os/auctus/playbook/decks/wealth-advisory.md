@@ -4,11 +4,11 @@ title: The Four Leaks in an Advisory Firm
 subtitle: Where clients slip away between the CRM, the custodian and the billing run
 audience: Founders, COOs and chief compliance officers of SEC-registered investment advisers
 source: os/auctus/playbook/editions/wealth-advisory.md
-precall: three numbers from your own records: the median reply time to a client request, your first-pass NIGO rate, and the transfers open more than 10 business days
+precall: three numbers from your own records: the median reply time to a client request, your first-pass NIGO rate, and the transfers open more than 10 business days. Rough guesses are fine, no client names, no file needed
 ---
 
 @statement
-Clients rarely leave an advisory firm over the portfolio. They leave over the week they did not hear back.
+Among clients who leave for reasons a firm controls, the week they did not hear back is a common one. Deaths and heirs are a different problem.
 None of this is a skill problem. It is a gap in how information moves between adviser, operations and custodian.
 
 ---
@@ -40,7 +40,7 @@ A person has to act on the overdue list. AI drafts the acknowledgment, a person 
 2. Send an acknowledgment within minutes that names the owner and a time.
 3. Put every request in one queue with a clock, and run a morning list of anything past target.
 4. Route a CPA introduction to the lead adviser with a same-day alert.
-5. If the CPA is paid or sends referrals back, compliance reviews it as an endorsement first.
+5. A CPA's referral is an endorsement. If you pay the CPA or send referrals back, compliance sets up the paragraph (b) conditions once, before the first introduction.
 
 ---
 @section
@@ -70,7 +70,7 @@ Rejects need a fixed form. Annuities and 401(k) rollovers wait on another instit
 1. Pull every transfer open more than 10 business days and sort it into the three kinds.
 2. Each morning, read the NIGO and pending-transfer report from Schwab, Fidelity or Pershing.
 3. Open a task for the operations owner with a due date.
-4. AI drafts a one-sentence status. The adviser confirms the reason and sends it from an archived channel.
+4. AI drafts a one-sentence status. The service associate or operations owner confirms the reason and sends it from an archived channel. The adviser is copied on exceptions and anything touching advice.
 
 ---
 @section
@@ -86,7 +86,7 @@ source: SEC Division of Examinations, risk alert, Nov 10, 2021
 
 ---
 @split
-# Orion, Black Diamond, Tamarac and Addepar calculate the fee. Nobody checks it.
+# Your billing platform checks the invoice against its own setup, not the signed agreement
 left: What your system does
 Runs the billing and produces the invoice.
 right: Where it stops
@@ -97,7 +97,7 @@ It does not test the invoice against the fee schedule in the agreement. Item 5 o
 # Close the gap between what was told and what was billed
 1. Quote the agreement and Item 5. Do not write a second fee explanation.
 2. Each quarter, sample invoices by team against the fee schedule in the agreement.
-3. Test four errors: breakpoints, householding, excluded or cash assets, valuation date.
+3. Test at least these four errors: breakpoints, householding, excluded or cash assets, valuation date.
 4. Confirm every fee change in writing, update billing the same day, and keep a dated list.
 5. AI flags the variance and drafts the note. A person decides to adjust, refund or hold.
 
@@ -122,18 +122,18 @@ Put the plain summary here. Ask your CCO whether it needs a legend telling clien
 2. Put a plain summary on top of each report: what changed, why, what next.
 3. Send a short note for a material allocation or strategy change.
 4. Compliance approves the fixed template once, then samples the AI-drafted text on a set rhythm.
-5. AI drafts from the custodian's status and the adviser's notes. The adviser checks it and sends it.
+5. AI drafts from the custodian's status and the adviser's notes. A person checks it and sends it, and an adviser signs off anything touching advice.
 
 ---
 @note
-# Every one of these messages is a firm record
-Send only from a channel your firm archives, never texting or WhatsApp on a personal phone [17 CFR 275.204-2(a)(7)].
+# Treat every one of these messages as a firm record
+Most are, because they touch advice, money movement or orders [17 CFR 275.204-2(a)(7)]. Send only from a channel your firm archives, never texting or WhatsApp on a personal phone.
 A reply sent to many prospects that offers your services can be an advertisement, kept under [17 CFR 275.204-2(a)(11)] and defined in [17 CFR 275.206(4)-1(e)(1)].
 
 ---
 @note
 # Three more rules that bite
-A client's statement about their experience, a solicitation or a referral is a testimonial [Marketing Rule, 17 CFR 275.206(4)-1(e)(17)]. A paid CPA referral is an endorsement under paragraph (b).
+A current client's statement about their experience, a solicitation or a referral is a testimonial [17 CFR 275.206(4)-1(e)(17)]. A CPA's referral is an endorsement [(e)(5)]. Pay the CPA or send referrals back and the paragraph (b) conditions apply, with a written agreement above $1,000 a year.
 Service providers need oversight before client data leaves the firm [Reg S-P, 17 CFR 248.30(a)(5)]. Fee notes must match Form ADV Part 2A, Item 5 and Form CRS. General operations guidance, not legal or compliance advice.
 
 ---
@@ -158,13 +158,15 @@ The full 15-question scorecard is in the playbook. Of 16: 13 to 16 small gaps, 7
 | Input | Where it lives | Your number |
 |---|---|---|
 | R. Average annual revenue per household | Billing platform | ____ |
-| L. Households lost last year citing service | Attrition report | ____ |
+| L. Households lost last year citing service | Complaint tags, exit calls | ____ |
 | P. Introductions and inquiries per month | CRM | ____ |
 | W. Share answered past one business day | Timestamps | ____ |
+| M x G x A. Meeting rate, signing rate, first-year revenue | CRM, billing | ____ |
+| F x E. Invoices billed wrong, average overbilled amount | Invoice sample | ____ |
 | T. Hours a week chasing custodian status | Log one week | ____ |
 | C. Loaded hourly cost of that time | Payroll | ____ |
 
-Lost clients: L x R. Chasing status: T x C x 52. Both come straight from your own records.
+Lost clients: L x R. Late introductions: P x W x 12 x M x G x A. Chasing status: T x C x 52. Fee refunds, a cost and not revenue: F x E x quarters, plus interest.
 
 ---
 @steps
@@ -173,7 +175,7 @@ Lost clients: L x R. Chasing status: T x C x 52. Both come straight from your ow
 2. The two worst teams lose 9 of 300 a year citing service. The other four lose 3.
 3. Each worst team at the best rate keeps 6. Two teams keep 12 households.
 4. 12 x $9,000 is $108,000 a year.
-5. At a 40% margin and an 8x multiple, that is about $345,600 of firm value.
+5. Add late introductions: 12 a month, 25% late, 60% to a meeting, 40% sign, is $77,760 a year. Together $185,760. At a 40% margin and 8x, about $594,000 of firm value.
 
 ---
 @steps
@@ -181,7 +183,7 @@ Lost clients: L x R. Chasing status: T x C x 52. Both come straight from your ow
 1. Week 1. The COO pulls the records and the CCO tags the complaint log.
 2. Week 2. Fix the biggest leak. If unsure, start with Leak 1.
 3. Week 3. Fix the second, usually the status message for open transfers.
-4. Week 4. Compare to the baseline by team and keep what moved.
+4. Week 4. Compare reply time and transfer status to the baseline. Fees and retention need a quarter or a year.
 
 ---
 @points
@@ -192,9 +194,8 @@ Lost clients: L x R. Chasing status: T x C x 52. Both come straight from your ow
 - Any outside party touching client data has been through Reg S-P oversight.
 
 ---
-@steps
-# The free 20-minute call
-1. Before the call, send us your median reply time, first-pass NIGO rate and transfers open past 10 business days.
-2. We pull your Form ADV Part 2A and Form CRS ourselves and read both with your numbers.
-3. You leave with your biggest leak and what it costs on your numbers.
-4. You get a straight answer on fixing it yourself or with help.
+@note
+# Who is asking, and what the 20 minutes are
+Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
+We read your Form ADV Part 2A and Form CRS ourselves, then go through your numbers with you. You leave with your biggest leak, what it costs on your numbers, and a straight answer on fixing it yourself or with help.
+Strip the client names first, we only need the numbers. NDA if you want one. We delete it after the call.

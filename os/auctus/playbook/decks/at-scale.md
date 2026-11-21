@@ -4,7 +4,7 @@ title: The Four Leaks at Scale
 subtitle: Find the locations where customers are leaving, and what it costs you
 audience: CEOs, COOs and operating partners of multi-location middle-market operators
 source: os/auctus/playbook/editions/at-scale.md
-precall: your location list and one month of missed-call and booking data by location, from your phone system or CRM
+precall: your location list and last month's missed-call and booking counts by location. Strip the customer names first, we only need dates and counts. NDA if you want one. We delete it after the call. Or just bring three numbers to the call
 ---
 
 @statement
@@ -31,13 +31,14 @@ The call went to voicemail and the form sat in a queue.
 - Minutes from missed call to first human contact, by location and by hour.
 - Calls abandoned, and the share of answered leads that book.
 - Your worst week of last year. A monthly average hides the peak.
+- Clinics: referrals received against scheduled, and days to first visit.
 
 ---
 @split
 # Your tools already do part of this
 left: What they already do
-Tools such as ServiceTitan, Housecall Pro, RingCentral or Podium can text a missed caller.
-A clinic's scheduler can remind and keep a waitlist.
+Tools such as ServiceTitan, RingCentral or Podium can text a missed caller.
+A clinic's EMR or scheduler can remind and keep a waitlist.
 right: Where they stop
 The rule is off, or set at one location.
 Alerts go to someone who is out.
@@ -46,10 +47,10 @@ Replies sit in a queue with no clock.
 ---
 @steps
 # Fix the missed call with a fast text and one named owner
-1. Text the caller automatically, inside a minute, asking what they need.
+1. Text the caller automatically, inside a minute, with a booking link or a callback time.
 2. Send every reply to one queue with a named owner and a backup.
-3. Answer after-hours leads that night, even if only "someone will call at 8."
-4. At scale the work is routing: which location, and who covers.
+3. Send after-hours emergencies to on-call dispatch. Answer other leads that night.
+4. At scale, choose a central contact center, location answering, or overflow between them.
 5. Check the Telephone Consumer Protection Act with counsel first. Clinics add HIPAA.
 
 ---
@@ -71,7 +72,7 @@ Composites written to show the pattern, not real reviews.
 1. Remind the day before and the morning of, with one tap to confirm or reschedule.
 2. Send an "on my way" text with an ETA where someone travels to the customer.
 3. Give techs a two-tap "running late" message that also tells dispatch.
-4. Keep a same-day waitlist that fills cancelled slots.
+4. Where slots go empty, keep a same-day waitlist that fills cancelled ones.
 5. In a clinic, aim the same reminders and waitlist at no-shows and late cancels.
 
 ---
@@ -136,7 +137,7 @@ Composites written to show the pattern, not real reviews.
 | Do you report jobs where the invoice beats the approved quote? | 3 | |
 | Does every customer get a plain-language summary after the visit? | 4 | |
 | Is there one named owner for each of the four leaks? | All | |
-0 for yes always, 1 for sometimes, 2 for no. Skip any that do not fit. The full 14-question scorecard is in the playbook.
+0 for yes always, 1 for sometimes, 2 for no. Skip any that do not fit. Total of 16: 0 to 4 small gaps, 5 to 10 a pattern, 11 to 16 a systems gap. The full 14-question scorecard is in the playbook.
 
 ---
 @table
@@ -146,12 +147,12 @@ Composites written to show the pattern, not real reviews.
 | Average revenue per job, or per new-patient plan of care (J) | Billing system | $ ____ |
 | Missed leads a month (M), net of repeat callers and spam | Phone system, CRM | ____ |
 | Share of answered leads that book (C) | CRM | ____ % |
-| Appointments a month (N), share late or no-show (S) | Schedule | ____ , ____ % |
+| Appointments a month (N), share that no-show or cancel late (S) | Schedule | ____ , ____ % |
 | Jobs a month where the price moved with no written approval (Q) | Quote and invoice | ____ |
 | Average dollars written off on those (D) | Billing | $ ____ |
 | Contribution margin on recovered revenue (K) | Finance | ____ % |
 | Your sponsor's multiple (X), if you use one | Finance | ____ x |
-Leak 1 costs M x C x J a month per location. Leak 2 is N x S x what a slot is worth. Leak 3 is Q x D.
+Leak 1 costs M x C x J a month per location. Leak 2 is N x S x J. Where your own crews run late, count the cancels and refunds it causes. Leak 3 is Q x D. Leak 4 is renewals lost with no follow-up, times J.
 
 ---
 @table
@@ -159,22 +160,22 @@ Leak 1 costs M x C x J a month per location. Leak 2 is N x S x what a slot is wo
 | Line | Worse location | Better location |
 |---|---|---|
 | Missed leads a month (M) | 60 | 20 |
-| Share that book (C) | 30% | 30% |
+| Share that book (C) | 50% | 50% |
 | Average job (J) | $850 | $850 |
-| M x C x J, a month | $15,300 | $5,100 |
-| Gap per worse location, a month | $10,200 | |
-| Ten worse locations, 12 months | $1,224,000 revenue | |
-| At 35% margin (K) | $428,400 profit | |
-| At 8x (X) | $3,427,200 value | |
-All inputs invented. An upper bound on one leak, since not every missed lead would have hired you.
+| M x C x J, a month | $25,500 | $8,500 |
+| Gap per worse location, a month | $17,000 | |
+| Ten worse locations, 12 months | $2,040,000 revenue | |
+| At 35% margin (K) | $714,000 profit | |
+| At 8x (X) | $5,712,000 value | |
+All inputs invented. An upper bound on one leak, since not every missed lead would have hired you. Apply a multiple only after a pilot proves the lift.
 
 ---
 @steps
-# Spend the first 30 days measuring and naming owners
-1. Fill in the worksheet for each location as a baseline. Start with acquired ones.
+# Spend the first 90 days measuring, then piloting
+1. Days 1 to 30: fill in the worksheet per location as a baseline. Start with acquired ones.
 2. Name four owners, one per leak, and put one leak metric on location scorecards.
-3. Pilot missed calls at the ten worst locations, against ten similar ones that wait.
-4. Measure each fix 30 days before and after, pilot against control.
+3. Days 31 to 90: pilot missed calls at the worst locations against similar ones that wait.
+4. Set the go or no-go number before the pilot starts, such as booked leads against control.
 5. Clinics start with scheduling. Home services run price approval alongside missed calls.
 
 ---
@@ -187,8 +188,8 @@ All inputs invented. An upper bound on one leak, since not every missed lead wou
 
 ---
 @points
-# Kenneth Lionel, who wrote this, runs the free 20-minute call
-- Send your location list and one month of missed calls and bookings.
-- We read it, plus every location's public reviews, before we talk.
-- You leave with your top leak and its cost on your numbers.
-- You also get a straight answer on fixing it yourself.
+# Kenneth Lionel runs the call, and will say if you do not need us
+- Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ.
+- We build the follow-up and status systems in this deck.
+- We have no case studies to show you, and we promise no result.
+- The twenty minutes is your top leak, worked on your numbers.
