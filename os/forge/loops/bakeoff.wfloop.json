@@ -72,8 +72,65 @@
             "url": "https://www.optiver.com/join-us/jobs/trading/chicago/futurefocus-quants-trading-and-research-2027/",
             "claim": "Open to students graduating between December 2027 and June 2029.",
             "truth": false
+          },
+          {
+            "id": "v7",
+            "program": "Bridgewater Associates 2028 Investment Associate Intern",
+            "url": "https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8779957002",
+            "claim": "The internship is in New York and pays $71,000 for 8 weeks, including the sign-on.",
+            "truth": true
+          },
+          {
+            "id": "v8",
+            "program": "D. E. Shaw Proprietary Trading Intern, New York, Summer 2027",
+            "url": "https://www.deshaw.com/careers/proprietary-trading-intern-new-york-summer-2027-5731",
+            "claim": "The position offers a monthly base salary of $20,000.",
+            "truth": false
+          },
+          {
+            "id": "v9",
+            "program": "Akuna Capital Trading Sneak Peek Program: January 2027",
+            "url": "https://www.akunacapital.com/careers/job/8011500/?gh_jid=8011500",
+            "claim": "January sessions run Jan 4-6 or Jan 7-8, 2027, and the program is unpaid.",
+            "truth": true
+          },
+          {
+            "id": "v10",
+            "program": "Management Leadership for Tomorrow (MLT) Career Prep",
+            "url": "https://mlt.org/career-prep/",
+            "claim": "The general application deadline is 2026-12-01.",
+            "truth": true
+          },
+          {
+            "id": "v11",
+            "program": "Capstone Investment Advisors Summer 2027 Investment Internship NYC",
+            "url": "https://job-boards.greenhouse.io/capstoneinvestmentadvisors/jobs/8827973002",
+            "claim": "The hourly range is $35.00 - $50.00.",
+            "truth": false
+          },
+          {
+            "id": "v12",
+            "program": "Cboe Global Markets Enterprise Strategy & Corporate Development Intern",
+            "url": "https://cboe.wd1.myworkdayjobs.com/External_Career_CBOE/job/Chicago-IL/Enterprise-Strategy---Corporate-Development-Intern_R-4805",
+            "claim": "The posted US base pay range is $22.00 - $42.00 per hour.",
+            "truth": true
+          },
+          {
+            "id": "v13",
+            "program": "Dalio Family Office 2027 Summer Intern, Investment Global Macro",
+            "url": "https://job-boards.greenhouse.io/dforeferrals/jobs/6127933004",
+            "claim": "Only finance and economics majors may apply.",
+            "truth": false
+          },
+          {
+            "id": "v14",
+            "program": "DTCC Model Risk Management Intern [2027 Internship Program]",
+            "url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214401",
+            "claim": "The minimum GPA is 3.5.",
+            "truth": false
           }
-        ]
+        ],
+        "_note": "14 claims, 7 true / 7 false; truths read first-party 2026-11-20/21 (role files). False ones are one-detail changes, the failure verify exists to catch."
       },
       "review": {
         "fixture": "os/forge/wfloop/bakeoff/fixtures/packet-loop-taxable.md",

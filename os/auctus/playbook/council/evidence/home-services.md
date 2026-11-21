@@ -44,7 +44,7 @@ The gap is reporting they can't get out and features they pay for but don't run,
 - Call booking rate, June 2022, 3,000+ ServiceTitan shops: HVAC 38%, electrical 41%, plumbing 43%, all trades 42%. Shops with 25 or more techs book 59%; under 5 techs, 24%. HVAC booking drops in summer (https://www.servicetitan.com/blog/data-call-booking-rates).
 - Install close rate (ACCA and Farmington, 1,000+ contractors, February 2026): 43% overall. Shops that offer four or more options close 52%, against 42% for the rest, and only 10% offer four or more. With financing the rate is 49%; without it, 38% (ACHR 165799 above).
 - Price display: 75% of homeowners are more likely to call a contractor that shows prices, but only 24% of contractors post them (https://www.achrnews.com/articles/167012-what-homeowners-expect-when-they-call-an-hvac-contractor).
-- Membership renewal benchmarks range from 55% to 90% across vendor blogs, with no primary source. Skipped.
+- Membership renewal: vendor blogs range 55% to 90% with no primary source. Skipped.
 
 ## 6. Five rules for the playbook and deck
 
