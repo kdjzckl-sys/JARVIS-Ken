@@ -6,6 +6,7 @@ kicker: A free playbook for HVAC, plumbing, electrical and roofing companies
 audience: Owners, GMs and call-center managers of residential HVAC, plumbing, electrical and roofing shops doing roughly $10M to $100M across several branches
 match: hvac|heating and cooling|air conditioning|plumb|electrician|electrical service|roofing|garage door|water heater|generator|home services|septic|drain
 title_suffix: for Home Services Companies
+precall: your platform's call and booking report and your unsold-estimates list for the last 90 days, by branch (public Google reviews are an optional extra)
 icp: Residential HVAC, plumbing, electrical and roofing service-and-replacement companies with roughly $10M to $100M revenue and several branches in NJ/NY and California; buyer is the owner, GM or call-center manager, with the dispatch manager and sales manager owning the fix.
 ---
 
@@ -13,7 +14,7 @@ Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctu
 
 ## The short version
 
-Your trucks are not the problem. The money leaks in the handoffs: call to CSR, CSR to dispatch board, tech to comfort advisor, install to invoice, sale to renewal. With several branches, nobody sees all five at once.
+Most days your trucks are not the problem. In a heat wave or a cold snap capacity can be, so count no-capacity calls apart from CSR misses. The money leaks in the handoffs: call to CSR, CSR to dispatch board, tech to comfort advisor, install to invoice, sale to renewal. With several branches, nobody sees all five at once.
 
 The four leaks, in your words:
 
@@ -22,7 +23,7 @@ The four leaks, in your words:
 - **The price that moved on the job.** It hides in the flue liner, the gas line upsize or the panel the heat pump cannot live on, found after the customer said yes.
 - **The customer nobody followed up with.** It hides in the unsold replacement estimate, the lapsed membership and the install that never got a check-in.
 
-After 90 minutes you will have scored all four, priced each from your own numbers and picked the one to fix first. If you want it done from public data first, the free call at the end of this playbook does that.
+After 90 minutes you will have scored all four, priced each from your own numbers and picked the one to fix first. If you would rather have it read for you, send two reports before the free call at the end of this playbook and we do that.
 
 <!-- pagebreak -->
 
@@ -103,7 +104,7 @@ The board shows a plan. The first job runs long and the 11:00 slips to 1:30. The
 
 1. Check the notifications are on at every branch. Do not rebuild them.
 2. Have dispatch, not the tech, move the window and send the message. A tech texting while driving is a fleet liability, and New Jersey bars drivers from using a hand-held wireless phone or electronic communication device (N.J.S.A. 39:4-97.3).
-3. Give every install a permit and inspection date with an owner.
+3. Keep install dates, with the permit and inspection date and an owner, on the install coordinator's schedule. They do not belong to the service window.
 4. Write a surge rule: who is bumped, who calls them, what they are offered.
 5. Review late arrivals and untold slips by tech weekly.
 
@@ -130,7 +131,7 @@ Composites I wrote, not real quotes.
 
 ### Where it hides in your workflow
 
-On service calls the tech presents a flat-rate estimate and the customer signs on the tablet. That usually holds. The leak is on installs: a flue that needs a liner, a gas line that must be upsized, a panel that cannot carry a heat pump. In ServiceTitan, that change should be an added estimate on the job or project. It leaks when the install lead agrees on site, the crew proceeds and the paperwork comes later.
+On service calls the tech presents a flat-rate estimate and the customer signs on the tablet. That usually holds, though on plumbing a drain or sewer call can change price once the camera goes in. The leak is on installs: a flue that needs a liner, a gas line that must be upsized, a panel that cannot carry a heat pump. In ServiceTitan, that change should be an added estimate on the job or project. It leaks when the install lead agrees on site, the crew proceeds and the paperwork comes later.
 
 The second leak is the replacement system or membership a tech sells on a repair visit. That is where the law changes.
 
@@ -169,7 +170,7 @@ Composites I wrote, not real quotes.
 
 ### Where it hides in your workflow
 
-A tech flags a failing system. A comfort advisor leaves good, better and best options. If the customer says "let us think," the proposal sits open, nobody owns the next touch, and on day 30 the customer buys from whoever called. Memberships leak the same way: the spring tune-up is never booked, the renewal lapses, and the customer calls whoever is first on Google when the system fails. After an install, nobody checks in. A booked tune-up also fills a shoulder-season truck.
+A tech flags a failing system. A comfort advisor leaves good, better and best options. If the customer says "let us think," the proposal sits open, nobody owns the next touch, and on day 30 the customer buys from whoever called. Memberships leak the same way: the spring tune-up is never booked, the renewal lapses, and the customer calls whoever is first on Google when the system fails. After an install, nobody checks in. Many replacement estimates start as a tech-generated lead on a service call. If the tech does not hand it to a comfort advisor, there is no estimate to follow up. A booked tune-up also fills a shoulder-season truck.
 
 > **The number to pull.** Open replacement estimates by comfort advisor, aged in days, with close rate by advisor and by lead source. Then members, renewal rate by branch, and the count of visits owed and not yet scheduled. Both live in your estimates and agreements modules. If you do not track them, count 20 open estimates and 20 memberships by hand. A target I suggest: every open estimate has an owner and a next touch date, and every membership visit is booked before it is due.
 
@@ -244,9 +245,9 @@ Split everything by job type. A $450 service call, a $240 membership and a $12,0
 | Annual membership price (A) | Agreements | $ ____ |
 | Contribution margin on this revenue (G) | Accounting | ____ % |
 | Visits a month that missed the window with no warning (N) | Dispatch log | ____ |
-| Installs a year with changed work before signature (Q) and dollars written off on each (D) | Add-on log, accounting | ____ and $ ____ |
+| Installs a year with changed work before signature (Q) and dollars written off on each (D) | Added estimates on the install job, accounting | ____ and $ ____ |
 
-**Leak 1.** C x (best B minus your B) x S = monthly revenue not captured, per branch. It is an upper bound, because not every missed caller would have hired you.
+**Leak 1.** C x (best B minus your B) x S = monthly revenue not captured, per branch. It is an upper bound: not every missed caller would have hired you, booked calls cancel, and it prices a call at the service ticket alone. A booked no-heat call can also be a replacement or a membership, which this leaves out. It is revenue, not margin.
 
 **Leak 2.** N x share who cancel or do not rebook x S = monthly cost. If you do not know the share, count cancellations by hand for 60 days. Review damage is not priced here.
 
@@ -304,7 +305,7 @@ If three or more are false, fix them first.
 
 ## What a diagnostic looks like for a home services company
 
-**What we read.** Call metrics, dispatch and arrival data, installs with original and final paperwork, open estimates, the membership list and Google reviews by branch, from reports you already run.
+**What we read.** Call metrics, dispatch and arrival data, installs with original and final paperwork, open estimates, and the membership list, from reports you already run. Public Google reviews by branch are an optional extra.
 
 **What you get.** The four leaks ranked by cost, branch by branch. A scorecard per branch. A fix order and a written plan for the first fix. An honest answer if your own team should do it.
 
@@ -340,11 +341,11 @@ Edit the brackets. None promises a result or a time you have not confirmed. Have
 
 ## The free 20-minute call: what you get
 
-**What to send before the call (optional).** Your branch or location list. That is all.
+**What to send before the call.** Your platform's call and booking report and your unsold-estimates list, for the last 90 days, by branch. Export them from ServiceTitan, Housecall Pro, FieldEdge or whatever you run. I name no report for the estimates list because I have not verified one. Public Google reviews are an optional extra.
 
-**What we do before it.** We read your public Google reviews for each branch and sort them into the four leaks. We do not ask for logins.
+**What we do before it.** We read both before the call and sort what they show into the four leaks. We do not ask for logins.
 
-**What you leave with.** Your top leak, its rough monthly cost on your numbers, and a straight answer on whether to fix it yourself or with help. If the answer is yourself, you keep it.
+**What you leave with.** Your biggest leak, what it costs on your numbers, and a straight answer on whether to fix it yourself or with help. If the answer is yourself, you keep it.
 
 No price in writing. The fee is fixed by size, quoted on the call, and credited to the build if you go ahead.
 

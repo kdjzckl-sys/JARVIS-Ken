@@ -2,7 +2,8 @@
 slug: real-estate
 title: The Four Leaks for Brokerages
 subtitle: Where leads, listings, numbers and closings slip between your agents and your clients
-audience: CEOs, principal brokers and COOs of brokerages with 50 to 500 agents across several offices
+audience: CEOs, brokers of record and COOs of brokerages with 50 to 500 agents across several offices
+precall: a 90-day export of company leads from your CRM with created time, first-contact time, source and assigned agent
 source: os/auctus/playbook/editions/real-estate.md
 ---
 @statement
@@ -30,39 +31,41 @@ Composites written to show the pattern, not real reviews.
 @split
 # Your CRM already alerts, and nobody checks that anyone acted
 left: What your system does
-Follow Up Boss, kvCORE and Lofty offer alerts and claim windows, and can reassign a lead.
-Your admin confirms what your plan has.
+Follow Up Boss, BoldTrail (formerly kvCORE) and Lofty offer alerts and claim windows, and can reassign a lead.
+Your admin confirms what your plan has. Portal leads carry the portal's own response rules.
 right: Where it stops
 It cannot make an agent act on the alert, or a manager read the report.
 ---
 @steps
 # Audit the rule first, then name who reads the exceptions
 1. Audit the alert, the claim timer, the reassignment rule and the after-hours text. Write down what is on.
-2. Set the re-route rule on company leads only, and put it in your agent policy.
+2. Set the claim window in minutes, with its own after-hours rule. Re-route company leads only, in your agent policy.
 3. Name one queue owner per office. An ISA team owns it if you have one.
-4. Publish a weekly list of untouched leads by agent. Managing brokers read it Monday.
+4. Tell agents the list exists, then publish it weekly by agent. Office managers read it Monday.
 ---
 @note
-# A bot that qualifies a buyer may start a clock
-Autodialed or prerecorded calls to cell phones need prior express consent. New Jersey wants the Consumer Information Statement before the first talk of a buyer's motivation or ability to buy. Counsel sets the flow per state. [47 U.S.C. 227; N.J.A.C. 11:5-6.9]
+# Two rules a text bot can trip, and they are separate
+Texts to cell phones need prior express consent. New Jersey wants the Consumer Information Statement handed over before any talk of a buyer's motivation or ability to buy. Counsel sets the flow per state. [47 U.S.C. 227; N.J.A.C. 11:5-6.9]
 ---
 @section
 Leak 2
 The seller nobody updated
 Lateness is forgivable. Silence gets written down.
 ---
-@quote
-"We had four showings and I only know because the lockbox app told me."
-"Agent was 30 minutes late to the showing and never called."
-"The open house was supposed to start at 1 and no one was there."
-Composites written to show the pattern, not real reviews.
+@split
+# Your showing tool already sends reports, and nobody watches the quiet listings
+left: What your system does
+ShowingTime and similar tools confirm, remind and collect feedback. Many send a seller report.
+right: Where it stops
+Feedback requests go unanswered, nobody forwards the report, and nobody sees a listing with traffic and no seller message.
 ---
 @steps
 # A seller who hears nothing for three weeks lists with the next brokerage
 1. Send one weekly seller report from one system: showings, feedback and a two-line recommendation.
 2. Build a dashboard of listings with no seller message in seven days, by office.
-3. Offer agents saved running-late replies and an on-my-way text. Do not mandate them.
-4. Post an office number to call at open houses.
+3. Count only messages the brokerage can see: CRM texting, the transaction portal, or a copy to the coordinator. Personal-cell texts are invisible.
+4. Offer agents saved running-late replies and an on-my-way text. Do not mandate them.
+5. Put the office number on signs and open-house signage. Say who picks up on a Sunday at 1.
 ---
 @section
 Leak 3
@@ -74,6 +77,12 @@ A net sheet said one thing on the phone. The lender said another.
 "The agent said we'd net more than we did."
 "Nobody warned us about the extra fees."
 Composites written to show the pattern, not real reviews.
+---
+@points
+# On a North Jersey net sheet, the lines that move are not the price
+- Realty transfer fee, tax prorations, and the town's resale certificate and smoke or CO inspection.
+- Put each on every seller estimate as its own dated line.
+- Ask your attorneys which lines they see change most. Do not guess at local fees.
 ---
 @note
 # Since August 17, 2024, buyer agreements go in writing before touring
@@ -93,22 +102,23 @@ The agent thinks the hard part is done. The client thinks it just began.
 ---
 @number
 3
-business days of attorney review before a New Jersey residential contract becomes final, unless an attorney disapproves.
+business days is how long attorney review runs on paper. It can be extended in writing, and a disapproval restarts the talk.
 source: N.J.A.C. 11:5-6.2(g)
 ---
-@quote
-"We had no idea where the deal stood."
-"I had to chase our agent for every update."
-"The inspection came back and nobody explained what it meant."
-Composites written to show the pattern, not real reviews.
+@split
+# Your transaction system holds the dates, and your coordinator holds the file
+left: What your system does
+SkySlope, dotloop, Brokermint and Lone Wolf hold documents and the dates someone keys in.
+right: Where it stops
+It does not know the attorneys finished or the lender cleared. Someone has to key it in and tell the client.
 ---
 @steps
 # Silence after accepted offer reads as trouble
-1. List each milestone, accepted offer to clear to close, and who tells the client.
-2. Send a status message at each milestone: what happened, what is next, what the client does.
-3. Check in weekly when nothing changed. Never guess at an appraisal or a lender decision.
-4. Send the inspector's own summary with the report. Do not write the interpretation.
-5. Name an owner for every file. Show files with no client message in seven days.
+1. List each milestone, accepted offer to clear to close. Make out of attorney review the first one.
+2. Say who updates the client at each: agent, coordinator or attorney. Name the coordinator as file owner.
+3. Send a status message at each milestone: what happened, what is next, what the client does.
+4. Check in weekly when nothing changed. Never guess at an appraisal or a lender decision.
+5. Send the inspector's own summary with the report. Do not write the interpretation.
 ---
 @table
 # Score yourself, 0 for no, 1 for sometimes, 2 for yes every time
@@ -126,26 +136,35 @@ Composites written to show the pattern, not real reviews.
 The full 16-question scorecard is in the playbook.
 ---
 @table
-# Fill in your numbers. Leak 1 is late leads x close rate x company dollar, by source
+# Fill in your numbers. Leak 1 is late leads x (prompt close rate minus late close rate) x company dollar
 | Input | Where it lives | Your number |
 |---|---|---|
 | Company-generated leads per month, by source | CRM | ____ |
-| Of those, answered late or never | CRM timestamps | ____ |
-| Lead-to-closed rate for promptly answered leads | CRM, 12 months | ____ |
+| Of those, answered late or never (my threshold: 5 minutes in hours, next morning after hours) | CRM timestamps | ____ |
+| Lead-to-closed rate, promptly answered | CRM, 12 months | ____ |
+| Lead-to-closed rate, answered late | CRM, 12 months | ____ |
 | Company dollar per closed deal, after split and portal fee | Accounting | ____ |
 | Variable cost per deal | Accounting | ____ |
-| Deals a month with a commission or concession cut | Closing statements | ____ |
+---
+@table
+# The invented example, one line per source
+| Source | Late leads a month | Close rate, prompt minus late | Company dollar |
+|---|---|---|---|
+| Own site | 60 | 1.2% minus 0.4% | $2,800 |
+| Paid portal | 45 | 0.8% minus 0.3% | $1,900 |
+| Own site, a month | 60 x 0.8% x $2,800 | | $1,344 |
+| Paid portal, a month | 45 x 0.5% x $1,900 | | $428 |
 ---
 @statement
-In an invented example, four weak offices leave about $52,000 a year in fee income on the table.
-Invented inputs, not a client or a benchmark. About $21,000 reaches profit at an assumed 40% margin.
+In an invented example, a 5-office, 160-agent brokerage leaves about $21,000 a year in fee income on late company leads.
+Invented inputs, not a client or a benchmark. About $8,500 reaches profit at an assumed 40% margin. If yours is small, that is a finding too.
 ---
 @steps
 # Your first 30 days
-1. Week 1: measure. The COO and managing brokers pull reports, audit settings, then score each office. Change nothing.
+1. Week 1: measure. The COO and office managers pull reports, audit settings, then score each office. Change nothing.
 2. Week 2: fix the biggest leak in the two or three worst offices. Leave two similar offices alone.
-3. Week 3: fix the second leak. The principal broker owns the numbers.
-4. Week 4: the CEO compares pilot offices with comparison offices. Keep what moved.
+3. Week 3: fix the second leak. The broker of record owns the numbers.
+4. Week 4: the CEO compares median first response, seller updates sent and files messaged in seven days. One office compares teams or weeks.
 ---
 @points
 # Automation multiplies a process that exists in 12 versions
@@ -156,7 +175,7 @@ Invented inputs, not a client or a benchmark. About $21,000 reaches profit at an
 ---
 @steps
 # The free 20-minute call
-1. Optional: send your office or location list beforehand.
-2. We read your public Google reviews and sort them into the four leaks.
-3. You leave with your top leak and its rough monthly cost. You also hear whether to fix it yourself.
-4. No price in writing. The fee is fixed by size and quoted on the call. It is credited to the build.
+1. Before the call, send us a 90-day export of company leads from your CRM with created time, first-contact time, source and assigned agent.
+2. We read it before the call and count your late and untouched leads.
+3. You leave with your biggest leak, its cost on your numbers, and a straight answer on whether to fix it yourself.
+4. If you want help, we build what this deck describes. No price in writing. The fee is fixed by size and credited to the build.
