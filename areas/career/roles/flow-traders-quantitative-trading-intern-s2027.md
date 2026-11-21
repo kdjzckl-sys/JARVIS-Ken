@@ -102,7 +102,7 @@ misses include arbitrage, strategies, mental math and programming: reported, not
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; shipped **8** working systems on Node and Postgres backends; built a **970+** target outbound pipeline in-house.
 - **2x High School Chess Champion**; competitive chess on the Interests line — the one competitive-under-a-clock credential on the page.
 - **Technical:** Excel; Python — the two the posting names.
-- **BS Mathematical Finance, Seton Hall University**, Expected GPA **3.9 / 4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9 / 4.0**.
 
 ### The essay — SPINE ONLY. Rewrite in your own words before pasting. 239 words as written, inside the 100-250 window; cut before you add.
 

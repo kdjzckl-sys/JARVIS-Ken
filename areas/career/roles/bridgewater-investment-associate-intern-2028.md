@@ -71,19 +71,19 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8779957002 (Greenhouse, no account needed). Page returned HTTP 200 on 2026-11-12.
 
 ### CV variant + ATS result
-`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` (the 2026-11-04 build). `cv_route.py check` returns OK: `niche=hf (bin/resume/learn.py)`. Run it with the AppData Python. Plain `python` lacks python-docx, falls back to the lane table and shows a false REVIEW (expects S&T).
-ATS 2026-11-12: **hard checks pass.** The text layer reads (5,502 chars, 1 page), name, email, phone and LinkedIn all parse, the contact block reads first, and the section order is EDUCATION → INVESTMENT EXPERIENCE → PROFESSIONAL EXPERIENCE → SKILLS. Keyword coverage is 23.3%. The misses are Bridgewater's own nouns and posting prose ("investment associate", "human machine", "collaboration", "systematic"). He can honestly claim "systematic" (walk-forward scoring, a rules-based model), but the page is generated from `content.py` and never hand-edited, so the cover letter carries it instead.
+`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` (regenerated 2026-11-20 22:33; it prints "GPA: 3.9 / 4.0" and industrials, and no "Expected" line). `cv_route.py check` returns OK: `niche=hf (bin/resume/learn.py)`. Run it with the AppData Python. Plain `python` lacks python-docx, falls back to the lane table and shows a false REVIEW (expects S&T).
+ATS 2026-11-12, measured on the older build and not yet re-run on the 11-20 rebuild: **hard checks pass.** The text layer reads (5,502 chars, 1 page), name, email, phone and LinkedIn all parse, the contact block reads first, and the section order is EDUCATION → INVESTMENT EXPERIENCE → PROFESSIONAL EXPERIENCE → SKILLS. Keyword coverage is 23.3%. The misses are Bridgewater's own nouns and posting prose ("investment associate", "human machine", "collaboration", "systematic"). He can honestly claim "systematic" (walk-forward scoring, a rules-based model), but the page is generated from `content.py` and never hand-edited, so the cover letter carries it instead.
 
 ### Tailored resume bullets: interview and backup (the form has no free-text experience box; all five are on the attached page)
 - Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings on point-in-time ALFRED vintages: 84.6% directional accuracy against a 68.7% always-hold baseline.
 - Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
 - Calibrated a two-sided limit order book simulator (TypeScript) against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions. The tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.
-- Co-Vice President, Hall Street Fund (student-managed investment fund): produce industrials equity research and pitch ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.
+- Co-Vice President, Hall Street Fund (student-managed investment fund): produce industrials equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co. in the fund's portfolio.
 - Point72 Equity Research Case Study (Oct 2025), in a team of four: built a three-statement model, DCF and comparable company analysis on Li Auto, and delivered a Buy-rated pitch grounded in valuation, sensitivity and an explicit risk/reward case. *(This is the collaboration evidence. The posting says "If you prefer to work as an individual, this is not for you.")*
 
-### Cover letter: optional field, attach it (312 words; built 2026-11-12 to `os/career/cover-letters/PLAYBOOK.md`, revised once after review)
+### Cover letter: optional field, attach it (314 words; drafted 2026-11-12 to `os/career/cover-letters/PLAYBOOK.md`, revised once after review, Hall Street Fund sentence updated 2026-11-20)
 
-*Paste into the "Cover Letter" text box, or attach the PDF built from this section. "Sophomore" is Kenneth-stated (the brief, and every house letter). The attached page prints "Expected May 2029", not a class year. "18.5 points … on the meetings where the Fed actually moved" is recall on moves, per `Downloads\fomc-engine\README.md` ("18.5 points of recall"). The page prints the 18.5.*
+*Paste into the "Cover Letter" text box. **Do not attach the existing cover-letter PDF** (`Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Bridgewater.pdf`, built 2026-11-12): it is stale and still says "where I pitch healthcare ideas". Rebuild it from this section first with the build command in the 2026-11-12 cover letter PDF log line, then attach the new PDF. "Sophomore" is Kenneth-stated (the brief, and every house letter). The attached resume page prints no class year. "18.5 points … on the meetings where the Fed actually moved" is recall on moves, per `Downloads\fomc-engine\README.md` ("18.5 points of recall"). The page prints the 18.5.*
 
 > Dear Bridgewater Recruiting Team,
 >
@@ -99,7 +99,7 @@ ATS 2026-11-12: **hard checks pass.** The text layer reads (5,502 chars, 1 page)
 
 ### PLAYBOOK §8 pre-ship result
 1. Firm name: "Bridgewater" only, no other firm named. PASS.
-2. Word count: 312 (`wc -w`), under the 320 default. The form sets no cap. PASS.
+2. Word count: 314 (`wc -w`), under the 320 default. The form sets no cap. PASS.
 3. The hook is sentence 1 (a result and a twist). Identity is sentence 2. PASS.
 4. Swap test: P3 rests on the Investor Track Record, reconciling views against the System, and LLM-to-indicator projects, all quoted from this posting. No other firm's name fits. PASS.
 5. Numbers: 36 years, 233, 84.6%, 68.7%, 18.5 and 200 are all printed on the BUYSIDE-SELLSIDE PDF. The 18.5's unit comes from the fomc-engine README. "Sophomore" is marked Kenneth-stated. PASS.
@@ -117,12 +117,12 @@ ATS 2026-11-12: **hard checks pass.** The text layer reads (5,502 chars, 1 page)
 | Preferred first name (optional) | Leave blank unless you use one |
 | Email / Phone | lionelke@shu.edu / 917-703-1115 |
 | Resume/CV | BUYSIDE-SELLSIDE PDF above |
-| Cover Letter (optional) | The letter above (PDF or paste) |
+| Cover Letter (optional) | The letter above (paste, or a PDF rebuilt from it; the 11-12 PDF is stale) |
 | Privacy Policy | Ok |
 | How did you hear about Bridgewater? (From an employee / Other) | **Yours to answer.** Ankur Patel is ex-Bridgewater, not a current employee. Pick "From an employee" only if that's actually how you heard. |
 | How did you hear about this position? | **Yours to answer.** Hunter can't know it. |
 | Expected graduation year | **2029** (the true answer. `content.py` keeps it off the page "for now" but says forms get it) |
-| GPA band | **3.7-4.0**. The page prints "GPA: 3.9 / 4.0". This band holds for 3.8 or 3.9. |
+| GPA band | **3.7-4.0**. The page prints "GPA: 3.9 / 4.0". |
 | Exact undergraduate GPA | **What's missing.** Enter exactly what your transcript shows, since the transcript is uploaded on the same form. |
 | Standardized test + Composite / Math / Verbal percentiles (all required) | **What's missing.** Hunter has no record of any score. If you took none of the four: "None of the above", then "Did not take any of these tests" on all three percentile questions. |
 | Transcript upload (required) | **What's missing.** Official or unofficial. |
@@ -152,7 +152,7 @@ CRM: `areas/network/contacts/ankur-patel.md`, Founder & CEO of Multimodal, **ex-
 ### What's missing: Kenneth must supply
 - **Required uploads and fields only you have:** the transcript, the test choice and three percentile bands, the exact GPA (it must match the transcript), both "how did you hear" answers, the family/household affiliation question, the conflict questions, the interviewing/offers question and the EEO fields. Then click submit.
 - **Optional writing sample:** use something that already exists. Hunter found only `Downloads\Merck and CO DCF model .xlsx` for the Merck thesis, which is a model, not writing. If there is a written Merck pitch or a written FOMC project summary, attach that. Otherwise skip it. The form says there's "no expectation you write something new".
-- **Resume regeneration is pending, so check before you submit.** The attached PDF is the 11-04 build. It still prints "Expected May 2029", which you took off every page on 11-11, and "GPA: 3.9 / 4.0". `content.py` changed to "GPA: 3.9 / 4.0" on 11-12, and only MASTER has been rebuilt since. Regenerate BUYSIDE-SELLSIDE before you apply, so the page's GPA and the exact GPA you type (and your transcript) don't disagree on the same application. Then re-run the ATS check. This packet cites GPA only as the 3.7-4.0 band, which holds either way.
+- **Two things to redo before you submit.** (1) The cover-letter PDF (built 2026-11-12) is stale: it predates the Industrials edit and the 314-word text. Rebuild it from the letter above, then attach the new one. (2) The BUYSIDE-SELLSIDE resume PDF was regenerated 2026-11-20 22:33 (it prints "GPA: 3.9 / 4.0" and industrials, and no "Expected" line), but the ATS check (5,502 chars, 23.3%) was run on the older build. Re-run it. The exact GPA you type must match your transcript.
 - **Not addressed, because nothing on file supports it:** a stated macro view of your own (the posting wants views "from the first week"), and the posting's named research priorities (modern mercantilism, the macro effects of AI). Expect both in a first round. Bring a view you actually hold. Hunter won't write one for you.
 
 ## Log

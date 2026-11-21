@@ -1,0 +1,58 @@
+{
+    "dfriedman@chemedhealth.org#2":  {
+                                         "status":  "drafted",
+                                         "lead":  "chemed-health-center",
+                                         "step":  2,
+                                         "subject":  "RE: Following up on my call",
+                                         "at":  "2026-11-20T22:55:24"
+                                     },
+    "service@goldcpm.com#2":  {
+                                  "status":  "drafted",
+                                  "lead":  "gold-coast-property-maintenance",
+                                  "step":  2,
+                                  "subject":  "RE: Following up on my voicemail",
+                                  "at":  "2026-11-20T22:55:27"
+                              },
+    "nelson@chenagency.com#2":  {
+                                    "status":  "drafted",
+                                    "lead":  "the-chen-agency-port-imperial-real-estate-studio",
+                                    "step":  2,
+                                    "subject":  "RE: Following up on my call",
+                                    "at":  "2026-11-20T22:55:30"
+                                },
+    "ehernandez@petrabestrealty.com#2":  {
+                                             "status":  "drafted",
+                                             "lead":  "petra-best-realty-llc",
+                                             "step":  2,
+                                             "subject":  "RE: AI In Petra Realty",
+                                             "at":  "2026-11-20T22:55:34"
+                                         },
+    "info@newventureescrow.com#2":  {
+                                        "status":  "drafted",
+                                        "lead":  "new-venture-escrow",
+                                        "step":  2,
+                                        "subject":  "RE: Following up on my call",
+                                        "at":  "2026-11-20T22:55:37"
+                                    },
+    "jmitchell@berkshireglobal.com#1":  {
+                                            "status":  "drafted",
+                                            "lead":  "berkshire-global-advisors",
+                                            "step":  1,
+                                            "subject":  "Six mandates since July",
+                                            "at":  "2026-11-20T22:55:42"
+                                        },
+    "eryan@edryanrealestategroup.com#1":  {
+                                              "status":  "drafted",
+                                              "lead":  "ed-ryan-real-estate-group",
+                                              "step":  1,
+                                              "subject":  "After Paige\u0027s LIBOR election",
+                                              "at":  "2026-11-20T22:55:42"
+                                          },
+    "pparker@patrickparkerrealty.com#1":  {
+                                              "status":  "drafted",
+                                              "lead":  "patrick-parker-realty",
+                                              "step":  1,
+                                              "subject":  "Two offices, one broker-owner",
+                                              "at":  "2026-11-20T22:55:42"
+                                          }
+}

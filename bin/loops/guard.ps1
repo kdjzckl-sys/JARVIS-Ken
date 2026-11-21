@@ -57,6 +57,7 @@ function Deny($msg) { [Console]::Error.WriteLine("BLOCKED by guard.ps1: $msg"); 
 # and spaces dropped, a :stream suffix cut), and relative tokens joined to the hook cwd. A glob
 # segment is matched against the fenced segments, so `bin/l*ps` and `**/_runner.ps1` reach a fence.
 $script:GHome = (("$env:USERPROFILE") -replace '\\', '/').TrimEnd('/').ToLowerInvariant()
+$script:GHomeRepl = $script:GHome.Replace('$', '$$')
 # guard.settings.json: agent-loop.ps1 writes the loop's --settings FILE into <project>/.loops/
 # <agent>/<run>/, where the loop's own seat could rewrite it mid-run.
 $script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|(^|/)guard\.settings\.json$'
@@ -76,7 +77,11 @@ function ConvertTo-GuardRel([string]$tok) {
   # cleanup, `.` and `..` resolved as far as the token itself allows. No base is applied.
   $t = $tok -replace '\\', '/'
   if ($t -match '^/([a-zA-Z])(/.*)$') { $t = $Matches[1] + ':' + $Matches[2] }
-  $t = [regex]::Replace($t, '^(?i)(~|\$home|\$env:userprofile|%userprofile%|\$\{env:userprofile\})(?=/|$)', { param($m) $script:GHome })
+  # -replace with a pre-escaped home, NOT [regex]::Replace with a scriptblock evaluator: that cost
+  # ~45 ms a call on PS 5.1 and ran for every token (measured 2026-11-20).
+  if ($t.StartsWith('~') -or $t.StartsWith('$') -or $t.StartsWith('%')) {
+    $t = $t -replace '^(?i)(~|\$home|\$env:userprofile|%userprofile%|\$\{env:userprofile\})(?=/|$)', $script:GHomeRepl
+  }
   $t = $t.ToLowerInvariant()
   $abs = $t -match '^[a-z]:(/|$)'
   $lead = $t.StartsWith('/')
@@ -169,6 +174,7 @@ function Get-GuardTokens([string]$seg) {
   return ,($toks.ToArray())
 }
 
+$script:GSepChars = ";&|`r`n"
 function Split-GuardCommand([string]$s, [string]$shell) {
   # Top-level segments of one command line, read with the QUOTING RULES OF ONE SHELL (RG6-P1-1 #3):
   #   bash: '...' is literal; inside "..." a backslash escapes only \ " $ ` and a newline; outside
@@ -220,7 +226,7 @@ function Split-GuardCommand([string]$s, [string]$shell) {
         if ($qCode) { $code.Add($qs.ToString()) }
         $i++; continue
       }
-      if ($ch -match '^\s$') { $tokWS = $true }
+      if ([char]::IsWhiteSpace($ch[0])) { $tokWS = $true }
       [void]$raw.Append($ch); [void]$tok.Append($ch); [void]$qs.Append($ch); $i++; continue
     }
     if ($q -and $i -ge $n) { $code.Add($qs.ToString()); $q = '' }
@@ -244,10 +250,10 @@ function Split-GuardCommand([string]$s, [string]$shell) {
     elseif ((-not $bash) -and $ch -eq '`' -and $nx) {
       [void]$raw.Append($ch).Append($nx); [void]$tok.Append($nx); $hasTok = $true; $i += 2; continue
     }
-    elseif ($ch -match '^[;&|\r\n]$') { $endTok = $true; $endSeg = $true; $i++ }
-    elseif ($ch -match '^\s$') { $endTok = $true; [void]$raw.Append($ch); $i++ }
-    elseif ($ch -match '^[()<>]$' -or ((-not $bash) -and $ch -match '^[{}]$') -or
-            ($bash -and $ch -match '^[{}]$' -and $tok.Length -eq 0 -and -not $hasTok -and ($nx -eq '' -or $nx -match '^[\s;]$'))) {
+    elseif ($script:GSepChars.IndexOf($ch) -ge 0) { $endTok = $true; $endSeg = $true; $i++ }
+    elseif ([char]::IsWhiteSpace($ch[0])) { $endTok = $true; [void]$raw.Append($ch); $i++ }
+    elseif ('()<>'.IndexOf($ch) -ge 0 -or ((-not $bash) -and '{}'.IndexOf($ch) -ge 0) -or
+            ($bash -and '{}'.IndexOf($ch) -ge 0 -and $tok.Length -eq 0 -and -not $hasTok -and ($nx -eq '' -or $nx -eq ';' -or [char]::IsWhiteSpace($nx[0])))) {
       $endTok = $true; [void]$raw.Append($ch); $own = $ch; $i++
     }
     else {
@@ -333,9 +339,9 @@ $script:GFences = @()
 foreach ($rel in @('bin/loops', 'bin/agents', 'os/forge/st-autosend', 'os/forge/audits', 'os/career/outreach',
                    'jarvis-voice/jarvis_voice', '.claude', 'bin/lib/fleet-deny.ps1', 'bin/lib/fleet-deny.json',
                    'bin/lib/usage-ledger.ps1', 'bin/lib/spend-guard.ps1', 'bin/lib/neutral-cwd.ps1')) {
-  $script:GFences += ,(ConvertTo-GuardSegs $rel $script:GRepoJ)
+  $script:GFences += ,(($script:GRepoJ + '/' + $rel).Split('/'))   # clean literals: a split, not the normalizer (speed)
 }
-$script:GFences += ,(ConvertTo-GuardSegs '.claude' $script:GHome)
+$script:GFences += ,(($script:GHome + '/.claude').Split('/'))
 
 function Test-FleetRunForm([string]$seg, [string]$base) {
   # Exact run forms the daily fleet's prompt templates (bin/agents/prompts) tell a seat to use:
@@ -362,10 +368,10 @@ function Test-FleetRunForm([string]$seg, [string]$base) {
 # startup, even under -I), and the repo's .git (hooks and config run code on the next git call).
 $script:GWFences = @()
 foreach ($rel in @('bin/outbound', 'bin/slop', 'bin/career', 'bin/network', 'os/career/connect', '.git')) {
-  $script:GWFences += ,(ConvertTo-GuardSegs $rel $script:GRepoJ)
+  $script:GWFences += ,(($script:GRepoJ + '/' + $rel).Split('/'))
 }
-$script:GWFences += ,(ConvertTo-GuardSegs 'browser-use-agent/.venv' $script:GHome)
-$script:GWFences += ,(ConvertTo-GuardSegs 'appdata/local/python' $script:GHome)
+$script:GWFences += ,(($script:GHome + '/browser-use-agent/.venv').Split('/'))
+$script:GWFences += ,(($script:GHome + '/appdata/local/python').Split('/'))
 # Every stdlib module name on BOTH send-lane interpreters (3.14.3 and 3.11.15, sys.stdlib_module_names, 328).
 $script:GStdlib = ' __future__ _abc _aix_support _android_support _apple_support _ast _ast_unparse _asyncio _bisect _blake2 _bootsubprocess _bz2 _codecs _codecs_cn _codecs_hk _codecs_iso2022 _codecs_jp _codecs_kr _codecs_tw _collections _collections_abc _colorize _compat_pickle _compression _contextvars _crypt _csv _ctypes _curses _curses_panel _datetime _dbm _decimal _elementtree _frozen_importlib _frozen_importlib_external _functools _gdbm _hashlib _heapq _hmac _imp _interpchannels _interpqueues _interpreters _io _ios_support _json _locale _lsprof _lzma _markupbase _md5 _msi _multibytecodec _multiprocessing _opcode _opcode_metadata _operator _osx_support _overlapped _pickle _posixshmem _posixsubprocess _py_abc _py_warnings _pydatetime _pydecimal _pyio _pylong _pyrepl _queue _random _remote_debugging _scproxy _sha1 _sha2 _sha256 _sha3 _sha512 _signal _sitebuiltins _socket _sqlite3 _sre _ssl _stat _statistics _string _strptime _struct _suggestions _symtable _sysconfig _thread _threading_local _tkinter _tokenize _tracemalloc _types _typing _uuid _warnings _weakref _weakrefset _winapi _wmi _zoneinfo _zstd abc aifc annotationlib antigravity argparse array ast asynchat asyncio asyncore atexit audioop base64 bdb binascii bisect builtins bz2 calendar cgi cgitb chunk cmath cmd code codecs codeop collections colorsys compileall compression concurrent configparser contextlib contextvars copy copyreg cprofile crypt csv ctypes curses dataclasses datetime dbm decimal difflib dis distutils doctest email encodings ensurepip enum errno faulthandler fcntl filecmp fileinput fnmatch fractions ftplib functools gc genericpath getopt getpass gettext glob graphlib grp gzip hashlib heapq hmac html http idlelib imaplib imghdr imp importlib inspect io ipaddress itertools json keyword lib2to3 linecache locale logging lzma mailbox mailcap marshal math mimetypes mmap modulefinder msilib msvcrt multiprocessing netrc nis nntplib nt ntpath nturl2path numbers opcode operator optparse os ossaudiodev pathlib pdb pickle pickletools pipes pkgutil platform plistlib poplib posix posixpath pprint profile pstats pty pwd py_compile pyclbr pydoc pydoc_data pyexpat queue quopri random re readline reprlib resource rlcompleter runpy sched secrets select selectors shelve shlex shutil signal site smtpd smtplib sndhdr socket socketserver spwd sqlite3 sre_compile sre_constants sre_parse ssl stat statistics string stringprep struct subprocess sunau symtable sys sysconfig syslog tabnanny tarfile telnetlib tempfile termios textwrap this threading time timeit tkinter token tokenize tomllib trace traceback tracemalloc tty turtle turtledemo types typing unicodedata unittest urllib uu uuid venv warnings wave weakref webbrowser winreg winsound wsgiref xdrlib xml xmlrpc zipapp zipfile zipimport zlib zoneinfo '
 

@@ -78,7 +78,7 @@ that he lost - that is attribution discipline - then the fund and the models.
 
 - Built an ordered-logit model of the Federal Reserve's reaction function in Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline, on point-in-time data.
 - Benchmarked that model against the fed funds futures strip rather than a baseline it could beat, and published the result: the market prices moves 18.5 points better at equal false-alarm cost.
-- Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund; authored the healthcare thesis behind the fund's 200-share allocation to Merck & Co.
+- Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund; produce industrials equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co. in the fund's portfolio.
 - Built a three-statement model, DCF and comparable company analysis on Li Auto (NASDAQ: LI) in a four-person Point72 equity research case study; delivered a Buy-rated pitch with an explicit risk/reward case.
 - Screened 300+ lower middle-market companies at Acquisition Network through CIMs, P&Ls and full financial statements; advanced 100+ to pre-LOI against mandate criteria.
 
@@ -109,7 +109,7 @@ Because it is a portfolio management seat on a quantitative team, and the postin
 I built a model of Federal Reserve policy decisions: an ordered-logit fit on 36 years of decisions, scored walk-forward across 233 scheduled meetings on point-in-time ALFRED vintages filtered by publication date, so it only ever saw what was published at the time. It hit 84.6% directional accuracy against a 68.7% always-hold baseline. I then compared it with the fed funds futures strip, which priced moves 18.5 points better at equal false-alarm cost, and published that. The lesson I kept: test against the benchmark that can beat you, not the one you can beat.
 
 **Pitch a stock / an idea you have worked on.**
-Merck & Co. I wrote the healthcare thesis behind the Hall Street Fund's 200-share allocation and presented it to the fund's investment committee. [Kenneth: state the thesis in two sentences in your own words from your pitch deck - hunter will not reconstruct the numbers behind it.]
+Merck & Co. I wrote the healthcare thesis behind the Hall Street Fund's 200-share allocation and presented it to the fund's investment committee; my current coverage there is industrials. [Kenneth: state the thesis in two sentences in your own words from your pitch deck - hunter will not reconstruct the numbers behind it.]
 
 **Technical skills.**
 Python and Excel; statistical modeling (the ordered-logit model above); three-statement modeling, DCF, comps and precedent transactions; financial statement analysis; AI prompt engineering and LLM workflow design.
@@ -133,4 +133,4 @@ Available June 7 - August 13, 2027, in New York for the full program. [Kenneth: 
 - 2026-10-01 — liveness spot-check: Oracle REST req 6613 returns 1 item, "2027 Portfolio Manager Summer Internship", ExternalPostedStartDate 2026-09-23, ExternalPostedEndDate null. Live; no close date.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
 - 2026-10-28 (hunter via JARVIS): live. Oracle HCM REST recruitingCEJobRequisitionDetails Id 6613 (LazardStudentCareers) HTTP 200, 1 item, "2027 Portfolio Manager Summer Internship", ExternalPostedStartDate 2026-09-23, ExternalPostedEndDate null; body: "we will review applications on a rolling basis". closes stays rolling.
-- 2026-11-20 — OUTCRY workflow: Hall Street Fund coverage lines now say Industrials (Kenneth 11-20: "Industrials is current"); the Merck thesis is described as written.
+- 2026-11-20 — OUTCRY workflow: Hall Street Fund resume bullet now matches content.py HSF_B["buyside"] (industrials research; Merck thesis kept as written) and the short-answer Merck line now notes current coverage is industrials (Kenneth 11-20: "Industrials is current"). Cover-letter lines name no sector and were left as is.

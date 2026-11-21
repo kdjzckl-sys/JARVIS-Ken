@@ -84,4 +84,12 @@ foreach ($d in @($data.drafts)) {
     $r.Categories = 'Auctus first touch'
   }
   $r.Save()
-  $led
+  $ledger[$key] = [ordered]@{ status = 'drafted'; lead = [string]$d.lead; step = $step; subject = $r.Subject; at = (Get-Date -Format s) }
+  $made++
+  Write-Output "drafted  $to  step $step  $($r.Subject)"
+}
+if ($Create) {
+  New-Item -ItemType Directory -Force (Split-Path $ledgerPath) | Out-Null
+  [System.IO.File]::WriteAllText($ledgerPath, ($ledger | ConvertTo-Json -Depth 4), (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-Output "done: $made drafted (never sent)"
