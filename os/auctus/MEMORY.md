@@ -635,3 +635,9 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Dominant remaining fix (14 of 30): the pre-call data ask needs ONE line (strip names / summary export OK, NDA on request, who reads it, deleted after the call).
   - That conflicts with Kenneth's 11-21 removal of the data section, so it is his call.
   - Next most common: who we are / proof, and costing every leak.
+- 2026-11-21: Kenneth: "keep testing it until we get 50/50 to yes and maybe".
+  - His "ok" approved ONE data line next to each "send us X" ask (no section).
+  - Workflow playbook-yes-loop (run wf_b70f8fac-e2f): rounds 4-7. Each round = 10 aston revisers (REVISE-LOOP.md) + the same 30 isolated seats (council/2026-11-21-pass<N>/).
+  - Stops at >=15 yes and 0 no, after 2 rounds with no yes gain, or after 4 rounds.
+  - Honesty guard: no invented proof, clients, prices or data section. If yes stalls on proof Auctus doesn't have, report the plateau, don't fake it.
+  - Simulated readers are a gap-finder, not real buyers.

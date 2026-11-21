@@ -2,7 +2,7 @@
 slug: property-management
 title: The Four Leaks in Property Management
 subtitle: Where owners and residents lose patience with your firm, and the order to fix it
-precall: a 90-day work-order export (AppFolio's Work Order report, or Yardi's work order report) with created, first-response and completed times, plus last year's owner terminations and the reason for each
+precall: a 90-day work-order export with created, scheduled and completed dates, plus last year's lost owners as door counts, months and a one-word reason. Strip the names and unit numbers first, we only need the dates. NDA if you want one. We delete it after the call. No export? Bring three numbers: work orders a month, doors lost last year, repairs over estimate last month
 audience: Owners, COOs and VPs of Operations at property management firms running several hundred to several thousand doors
 source: os/auctus/playbook/editions/property-management.md
 ---
@@ -44,8 +44,9 @@ source: Buildium 2026 Renters Report
 # Fixing unreturned requests
 1. Acknowledge every request on arrival, and promise a time only by tier: emergency, urgent, routine.
 2. Name one lead and one backup per request type.
-3. Give the answering service the emergency list. Water, gas, heat or power pages on-call.
-4. Put a reply clock on leasing inquiries and a booking link in the first message.
+3. Give the answering service the emergency list and triage questions: is water dripping now, is the ceiling soft. Water, heat, power, sewage, lockouts and alarms page on-call. A gas smell means leave and call the utility or 911 first, then page.
+4. Have someone re-read every after-hours "routine" by 9 a.m.
+5. Put a reply clock on leasing inquiries and a booking link in the first message.
 
 ---
 @note
@@ -64,6 +65,7 @@ Your tech was told Tuesday and came Wednesday, or the resident was not home.
 - Outside vendors never open your portal, so the resident hears nothing.
 - Turnover inspections and make-ready booked late can add vacancy days.
 - A no-access visit gets closed as done, with no reason recorded.
+- A wrong diagnosis or a missing part sends a second trip, and a recall misses its own window.
 
 ---
 @steps
@@ -183,5 +185,4 @@ The same firm's 8% share of the vacancy rent its owners lose is about $850 a mon
 1. Send us a 90-day work-order export and last year's owner terminations. Read-only.
 2. We read it before we talk, by portfolio manager and by leak.
 3. You leave with your biggest leak and what it costs, on your numbers.
-4. You get a straight answer on fixing it yourself or with help.
-5. Software drafts, a person sends. No bot talks to your residents on its own.
+4. You get a straight answer on fixing it yoursel
