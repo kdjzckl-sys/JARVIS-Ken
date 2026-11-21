@@ -1,0 +1,36 @@
+{
+ "slug": "distribution",
+ "seat": "C",
+ "persona": "CFO and controller of a $50M wholesale distributor who judges everything by gross margin dollars and cash.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "The price-leak fixes are the real thing: an override and below-floor report, contracts ending in 60 days, and open quotes priced below a new vendor cost are exactly where my gross margin dollars go, and I can run all three this week without hiring anyone. But the only dollar math is on the quote leak, the one I cannot measure from a report, it calls contribution 'bottom line', and it never mentions rebates or what a disputed invoice does to my DSO, so I'd book only if the call is about my override report, not my reviews.",
+ "wrong_for_my_industry": [
+  "\"Recover a third and pay 8 percent commission, and $51,520 a year reaches the bottom line\" -> that is incremental gross margin less commission, which is contribution. Freight out, picking and delivery labor, card fees and bad debt come off before anything reaches the bottom line. A controller stops trusting the slide on that word.",
+  "Worksheet row \"Share answered after a competitor, or after one business day\" -> no report I own tells me when a competitor answered. Only the one-business-day test is measurable, from the quote entry and send timestamps.",
+  "\"A vendor cost rises between quote and ship. Margin shrinks unseen until month end.\" -> on average or replacement cost the hit shows on the invoice margin report the day it ships, if anyone reads it. The bigger blind spot is a vendor increase that was never loaded, so cost-plus contracts bill off a stale cost and the margin report looks fine while we under-bill.",
+  "Slide 2 says \"Your customers do not review you\" but the closing call slide says they read my public reviews before the call -> a B2B distributor has a handful of Google reviews at most. The two slides contradict each other, and reviews are the wrong pre-call homework for my business.",
+  "\"Epicor says Prophet 21 applies contract pricing...\" -> not wrong, but it is the only ERP named. Plenty of distributors my size run Eclipse, Infor CSD, NetSuite or Acumatica, and the slide reads like it was written for P21 shops only."
+ ],
+ "missing": [
+  "Supplier rebates, special pricing agreement (SPA) and ship-and-debit claims not filed, and price protection on open orders. For a distributor CFO that is the first margin leak I would look for, and it is not here.",
+  "Cash. An invoice that does not match the quote becomes a short-pay, a deduction or a credit memo and adds days to DSO. Partials mean extra freight and split invoices that customers hold until the order is complete. The deck never mentions AR.",
+  "A dollar worksheet for the price leak: override and below-floor lines per month times the gross margin dollars given up per line. It is the easiest leak to put in exact dollars from my own report.",
+  "A cost for the visibility leak in rep hours: status calls per day times minutes times loaded inside-sales cost.",
+  "Freight given away, quoted free or never billed, as its own number.",
+  "Bands on the 0-to-2 scorecard: what 0-6, 7-11 and 12-16 mean, and which leak to fix first.",
+  "One sourced benchmark for how big any of these leaks typically runs. The only number is an invented example.",
+  "A fee range. 'Quoted on the call' is fine for a GM. A CFO wants to know if this is a $5k or a $50k decision before giving it 20 minutes."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What the quote leak costs you, in gross margin dollars", "fix": "Add a price-leak worksheet next to it: override and below-floor lines per month, gross margin dollars given up per line, contract-price misses per month, and the monthly total. Run the invented example on that one too.", "why": "That is the leak I can measure to the dollar from my own report this week. The quote leak is a counterfactual I have to estimate."},
+  {"rank": 2, "where": "Invented example (600 RFQs a month)", "fix": "Replace 'reaches the bottom line' with 'adds to contribution', and show each step on its own line: late RFQs x win rate x margin = upper bound, x one third recovered, less 8 percent commission, less freight and variable handling.", "why": "A controller rejects the whole number on the phrase 'bottom line'. Showing the subtraction makes it a number I can defend to my owner."},
+  {"rank": 3, "where": "Four places the price slips", "fix": "Add two bullets: vendor rebate, SPA and ship-and-debit claims never filed, and vendor increases not loaded so cost-plus contracts bill off a stale cost. Add a matching fix step: a monthly rebate and claim reconciliation owned by AP or purchasing.", "why": "Those are the margin dollars a distributor CFO loses without seeing them, and leaving them out tells me the author has not sat in a distributor's finance seat."},
+  {"rank": 4, "where": "Leak 3, The price that moved", "fix": "Add one line on cash: the invoice that does not match the quote becomes a deduction, a credit memo and extra days of DSO. Add one line on partials in Leak 2: double freight and invoices held until the order is complete.", "why": "I judge on gross margin dollars and cash. The deck covers the first and ignores the second, and a pricing dispute costs me both."},
+  {"rank": 5, "where": "The free 20-minute call, what you get (and the rendered closing slide)", "fix": "Drop 'they read your public reviews' for this edition. Say instead: send one export before the call, your override report or open-quote aging, and we bring back your top leak in gross margin dollars. Add a fee range.", "why": "Reviews contradict slide 2 and mean nothing for a distributor. Looking at my own report is the one thing that would get me to book, because it is work I have not had time to do."}
+ ],
+ "best_part": "Fix the price leak in this order: a weekly override and below-floor report read by a named person, contracts ending in 60 days, and a list of open quotes priced below a new vendor cost. All three come out of the ERP I already own, and they turn straight into gross margin dollars.",
+ "cut": "The four @quote slides. Each one repeats the line already on the slide 2 table. Cut them and use the space for a price-leak dollar slide.",
+ "stopped_reading_at": "Leak 4, The order nobody could see (a service cost with no dollar on it). Attention came back at the gross margin worksheet."
+}
