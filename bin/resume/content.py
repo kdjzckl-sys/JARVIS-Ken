@@ -325,6 +325,9 @@ ALTEGO_B = {
 HSF = dict(left="Hall Street Fund (Student-Managed Investment Fund)  |  South Orange, NJ",
            right="Aug 2025 – Present",
            sub="Co-Vice President")
+# 2026-11-20 (Kenneth, OUTCRY seat): "Industrials is current". The research bullets below said
+# "healthcare-sector" and now say "industrials", matching the MASTER title (11-03) and his LinkedIn
+# headline. The Merck thesis is kept as written: it is the fund's real 200-share position.
 HSF_B = {
  # The old "support portfolio management and drive improvements to the fund's research and pitch
  # process" bullet came out of every list: overseeing the pitch process is now stated outright in
@@ -335,12 +338,12 @@ HSF_B = {
  # MASTER runs the short one because it is the page with no headroom.
  "full": [
   "Oversee the fund's pitch process and general-meeting programming, interview incoming analysts alongside the Presidents, and run its speaker events, office visits, and networking nights.",
-  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+  "Produce industrials equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
   "Develop sector views from company filings, sell-side estimates, and macro data, and defend them against committee challenge.",
  ],
  "markets": [
   "Oversee the fund's pitch process and set the agenda for general meetings; interview incoming analysts alongside the Presidents; and run its external programming — speaker events, office visits, and networking nights.",
-  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+  "Produce industrials equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
   "Develop sector views from company filings, sell-side estimates, and macro data, and defend them against committee challenge.",
  ],
  # The officer bullet alone left this entry at ONE bullet on IB, SALES and AI FOUNDER.
@@ -348,7 +351,7 @@ HSF_B = {
  # the entry is on a finance page at all. Nothing new is claimed.
  "short": [
   "Oversee the fund's pitch process and general-meeting programming, interview incoming analysts alongside the Presidents, and run its speaker events, office visits, and networking nights.",
-  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
+  "Produce industrials equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
  ],
 }
 
@@ -371,14 +374,14 @@ HSF_B = {
 # "manages a portfolio" is exactly the distance a first follow-up question covers.
 HSF_B["buyside"] = [
   HSF_B["markets"][0],
-  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co. in the fund's portfolio.",
+  "Produce industrials equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co. in the fund's portfolio.",
   HSF_B["markets"][2],
 ]
 # HSF_B["master"] -- MASTER-only tight version (2026-11-03; see the AUCTUS_B["master"] note).
 # Same claims as full[:2]; "allocation to Merck & Co." -> "Merck allocation" drops the orphan line.
 HSF_B["master"] = [
   HSF_B["full"][0],
-  "Produce healthcare-sector equity research and pitch ideas to the investment committee; authored the thesis behind a 200-share Merck allocation.",
+  "Produce industrials equity research and pitch ideas to the investment committee; authored the thesis behind a 200-share Merck allocation.",
 ]
 
 

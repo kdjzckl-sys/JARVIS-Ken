@@ -41,6 +41,9 @@ Traders at Berkeley runs the Berkeley Trading Competition 2027 (Feb 27-28, 2027,
 ## Career
 Seat is a student org leader, so this is an applicant question to an organizer, not a recruiting touch. No fund or firm seat claimed. Do not assign him any title beyond "President".
 
+## Touchpoints
+- 2026-11-20 — drafted 2026-11-20, unsent, outbox/2026-11-20-shu-inboxes (manual send from SHU Outlook; network student-org is not carried by the s-and-t auto-sender)
+
 ## Notes
 - Second name at this org (e.g. Annie Yao, Jack Nicks, Co-Heads of External) would be blocked_by: bryan-li.
 - Shared inbox competition [at] traders.berkeley.edu is also first-party printed (competition page) if Kenneth prefers an org address.

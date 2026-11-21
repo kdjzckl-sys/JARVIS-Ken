@@ -38,7 +38,7 @@ Z reads the founder first and asks for "technical builders", so the draft leads 
 
 ### Every [DECIDE] call
 
-1. **One Z Fellows application per venture.** Which single venture gets it: Alt. Ego, fomc-engine or keel? This draft assumes Alt. Ego, and nothing else is written.
+1. **One Z Fellows application per venture.** DECIDED 2026-11-20 (Kenneth): Alt. Ego. Resolved, no action.
 2. **Question 7, Technical?** Suggested: Other, with the write-in below. Alternative: Yes. His call; Z's stated target is "technical builders".
 3. **Usage numbers (all optional, default left out).** Each needs `[DECIDE: Kenneth OK]`. They are in questions 19 and 25 as marked insert lines, and in the paste-ready line below. The core's numbers are 2026-11-02 windows, 18 days old: re-pull the funnel before quoting any of them. The 10-20 Z draft predates them, so none of its numbers (14/5/68, 0 in 7 days to 10-20) is used here.
 4. **"6, me included" or "5 besides me"** (core section 5), settle before any finisher count is quoted. Use one form everywhere, and hand-check the 6 first (completes can over-count, audit B6). Moot if no count is used.

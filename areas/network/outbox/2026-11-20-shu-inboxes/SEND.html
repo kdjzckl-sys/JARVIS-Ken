@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHU send queue</title><style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8e8ea;--mute:#9aa0aa;--acc:#7aa2ff;--warn:#e0a84a}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border-radius:10px;padding:16px;margin:0 0 14px;border:1px solid #232733}
+.card.done{opacity:.45}
+.meta{color:var(--mute);font-size:13px}.subj{font-weight:600;margin:4px 0 8px}
+.note{color:var(--warn);font-size:13px;margin:4px 0}
+pre{white-space:pre-wrap;font:14px/1.5 system-ui,Segoe UI,sans-serif;margin:8px 0;color:#d6d7db}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+a.btn,button{background:var(--acc);color:#0b0d12;border:0;border-radius:6px;padding:7px 12px;font-weight:600;cursor:pointer;text-decoration:none;font-size:14px}
+button.ghost{background:#2a2f3c;color:var(--ink)}
+.tag{font-size:12px;padding:2px 6px;border-radius:4px;background:var(--warn);color:#111}
+label{color:var(--mute);font-size:14px}
+</style></head><body><main><h1>SHU send queue</h1><p class="sub">Open in Outlook fills a draft in SHU Outlook on the web. Read it, press Send yourself, tick Sent, then tell OUTCRY which ones went so they get logged.</p><div id="list"></div></main><script>const KEY="shu-inboxes-1120";const items=[{"id": "thrive-capital-summer-fellows", "to": "summer_fellows@thrivecap.com", "subject": "Thrive Summer Fellowship 2027 question", "body": "Hi Thrive Capital team,\n\nI'm a sophomore at Seton Hall studying Mathematical Finance.\n\nThe Summer Fellowship pairs a 10-week paid internship in New York with a $40,000 grant toward junior year, and your page encourages applicants to bring ideas that reflect their own interests. One question: does the application take a single idea, or is it open-ended? Would someone on the program team have time for a short call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest,", "batch": "2026-11-20-shu-inboxes", "verdict": "", "note": "Checked 2026-11-20: slop score 0.0 clean, no tells; body 82 words (under 100); subject 5 words; ask = question with would/your, names Monday, Wednesday or Friday, 'short call', 'I can work around your schedule.'; no Auctus, no hard dates, no banned cliches. Facts from fellows.thrivecap.com (10-week paid internship, $40,000 grant for junior year costs, 'ideas that reflect your own interests'). The one question is real: the form is JS-rendered and its prompts are unpublished. Manual send from SHU Outlook; inbox, not a person. Role file areas/career/roles/thrive-capital-summer-fellowship.md. Deadline 2026-12-11."}, {"id": "new-york-life-talent-acquisition", "to": "talentacquisition@newyorklife.com", "subject": "Question on 2027 Strategy & Ops internship", "body": "Hi New York Life team,\n\nI'm a sophomore at Seton Hall studying Mathematical Finance.\n\nThe 2027 Business Strategy & Operations Summer Internship posting says office location depends on \"the exact team you are aligned to,\" with New York, Jersey City or White Plains possible. One question: does the office preference on the application carry weight, or does team placement decide it? Would someone in talent acquisition have time for a short call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest,", "batch": "2026-11-20-shu-inboxes", "verdict": "", "note": "Checked 2026-11-20: slop score 0.0 clean, no tells; body 85 words (under 100); subject 7 words; ask = question with would/your, names Monday, Wednesday or Friday, 'short call', 'I can work around your schedule.'; no Auctus, no hard dates, no banned cliches. Quote 'the exact team you are aligned to' and the NY / Jersey City / White Plains list are verbatim from the posting. The one question comes from the role file (office preference vs team placement). Manual send from SHU Outlook; inbox, not a person. Role file areas/career/roles/new-york-life-business-strategy-operations-2027.md. Applications close 2026-12-31."}, {"id": "bryan-li", "to": "lib@berkeley.edu", "subject": "Berkeley Trading Competition 2027 question", "body": "Hi Bryan,\n\nI'm a sophomore at Seton Hall studying Mathematical Finance.\n\nTraders at Berkeley's competition on February 27-28 pairs two days of live trading and research with sessions alongside your industry sponsors, and the page says it's built to welcome newcomers. Would you have time for a short call on a Monday, Wednesday or Friday to hear how the challenges are built? I can work around your schedule.\n\nBest,", "batch": "2026-11-20-shu-inboxes", "verdict": "", "note": "Checked 2026-11-20: slop score 0.0 clean, no tells; body 69 words (under 100); subject 5 words; ask = question with Would/you, names Monday, Wednesday or Friday, 'short call', 'I can work around your schedule.'; no Auctus, no hard dates, no banned cliches. Page facts from traders.studentorg.berkeley.edu/competition/ (Feb 27-28, 'Two days of live trading and research', industry sponsors, built to welcome newcomers). Does not say he applied (he has not). Manual send, not auto-sender (network student-org). Title used is only 'President'. Competition deadline 2026-12-06 11:59 PM PST. Role file areas/career/roles/traders-at-berkeley-berkeley-trading-competition-2027.md."}];
+let sent={};try{sent=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sent))}catch(e){}};
+const list=document.getElementById('list');
+items.forEach((it,i)=>{
+ const url='https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(it.to)+'&subject='+encodeURIComponent(it.subject)+'&body='+encodeURIComponent(it.body);
+ const c=document.createElement('div');c.className='card'+(sent[it.id]?' done':'');
+ const tag=(it.verdict&&it.verdict!=='SEND')?'<span class="tag">'+it.verdict+'</span>':'';
+ c.innerHTML=`<div class="meta">${i+1}. ${it.id} &middot; ${it.batch||''} ${tag}</div>
+ <div class="meta">To: <span class="to"></span></div><div class="note"></div><div class="subj"></div><pre></pre>
+ <div class="row"><a class="btn" target="_blank" rel="noopener">Open in Outlook</a><button class="ghost cp">Copy body</button>
+ <label><input type="checkbox" class="ck"> Sent</label></div>`;
+ c.querySelector('.to').textContent=it.to;c.querySelector('.subj').textContent=it.subject;
+ c.querySelector('.note').textContent=it.note||'';c.querySelector('pre').textContent=it.body;
+ c.querySelector('a').href=url;
+ c.querySelector('.cp').onclick=()=>navigator.clipboard.writeText(it.body);
+ const ck=c.querySelector('.ck');ck.checked=!!sent[it.id];
+ ck.onchange=()=>{sent[it.id]=ck.checked;save();c.classList.toggle('done',ck.checked)};
+ list.appendChild(c);
+});
+</script></body></html>

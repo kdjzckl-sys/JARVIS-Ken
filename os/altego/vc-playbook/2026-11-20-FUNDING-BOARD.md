@@ -32,7 +32,7 @@ None. All 3 apply_now are drafted.
 | Blocker | Effect |
 |---|---|
 | No entity | DE C-corp + 83(b) before Z $10K or any prize moves; first yes triggers it. NJSBDC and Pirates Pitch legal can de-risk. |
-| One application per person (Z Fellows, Medici) | Pick Alt. Ego vs fomc-engine vs keel per slot before submitting. |
+| One application per person (Z Fellows, Medici) | DECIDED 2026-11-20 (Kenneth): Alt. Ego takes both slots. fomc-engine and keel do not use them. |
 | Traction numbers restricted | Every count needs Kenneth's OK; "6 me included" vs "5 besides me" unresolved; 10-20 Z draft predates 11-02 windows. |
 | Funnel decaying | 0 finishes in 14d, 0 starts in 7d to 11-02, 0 reels; weakens selection-based picks. |
 | Emergent Ventures | Kenneth writes it himself; do not reuse drafted wording. |

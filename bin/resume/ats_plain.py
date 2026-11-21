@@ -60,7 +60,7 @@ PLAIN = [
     ("which falsified 5 parameters before the corrected model", "Calibrated it against 1.2 million messages of real NASDAQ data. The data falsified 5 parameters, and the corrected model reached 59 of 60 stylized-fact checks."),
     ("set the agenda for general meetings", "Run the fund's pitch process and set the agenda for general meetings, interview incoming analysts with the Presidents, and run its speaker events, office visits, and networking nights."),
     ("general-meeting programming, interview incoming analysts", "Run the fund's pitch process and general meetings, interview incoming analysts with the Presidents, and organize its speaker events, office visits, and networking nights."),
-    ("authored the thesis behind a 200-share", "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; wrote the thesis behind a 200-share allocation to Merck & Co."),
+    ("authored the thesis behind a 200-share", "Produce industrials equity research and pitch investment ideas to the investment committee; wrote the thesis behind a 200-share allocation to Merck & Co."),
     ("defend them against committee challenge", "Develop sector views from company filings, sell-side estimates, and macro data, and defend them when the committee pushes back."),
     ("Publish equity and macro research on market-moving events", "Publish equity and macro research on market-moving events: rate decisions, earnings, and policy."),
     ("Translate each into concise", "Write each one up as a short, thesis-first piece on a weekly deadline."),

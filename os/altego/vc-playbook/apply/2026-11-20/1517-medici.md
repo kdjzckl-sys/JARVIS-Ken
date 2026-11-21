@@ -32,7 +32,7 @@ Best fit at zero traction. It is a grant with no equity, open to college student
 
 ### Every [DECIDE] call
 
-1. **One Medici application per venture.** Which single venture gets it: Alt. Ego, fomc-engine or keel? This draft assumes Alt. Ego, and nothing else is written.
+1. **One Medici application per venture.** DECIDED 2026-11-20 (Kenneth): Alt. Ego. Resolved, no action.
 2. **Which 1517 team member to email** (firstname@1517fund.com). None chosen. The /team URL returned 404 on 2026-11-20, so no name was pulled. Take it from 1517's own site or whoever pointed you there.
 3. **Path.** Video email only, or video email plus the web form. Same program, so both is cheap but is two touches. Recommended: video email only, form as a fallback if the video slips past 12-05.
 4. **Traction line** (section A, optional, default left out): `[DECIDE: Kenneth OK] Since launching October 4, about 16 people have started the test and 6 finished it, me included, nearly all friends I texted.` The core says to ask before putting section 5 numbers into any other form. If used, also decide "6, me included" or "5 besides me" and hand-check the 6 first (completes can over-count, audit B6).

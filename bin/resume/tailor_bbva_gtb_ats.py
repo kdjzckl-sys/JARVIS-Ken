@@ -67,7 +67,7 @@ SHU_FIN_B = [
 ]
 HSF_B = [
     "Run the fund's pitch process and general meetings and interview new analysts with the Presidents; also organize its speaker events, office visits and networking nights.",
-    "Write healthcare equity research and pitch ideas to the investment committee; wrote the thesis behind a 200-share allocation to Merck & Co.",
+    "Write industrials equity research and pitch ideas to the investment committee; wrote the thesis behind a 200-share allocation to Merck & Co.",
 ]
 CYC_B = [
     "Structure client analysis for the Cramer Connect engagement, turning qualitative findings into frameworks and data-informed decisions.",
