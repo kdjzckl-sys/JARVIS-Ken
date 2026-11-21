@@ -30,16 +30,13 @@ Emails sent from SHU Outlook are picked up from Sent Items by the index, so they
 | Business day | Call | Email | LinkedIn |
 |---|---|---|---|
 | 0 | call 1: ask for the decision-maker by name | email 1: signal-first, subject of 7 words or fewer | connection request, no pitch |
-| 2 | call 2: a different time of day | | |
-| 3 | | follow-up 2, the bump: one question about where their customers wait, a day and time | |
-| 5 | | | DM if they accepted |
+| 2 | call 2: a different time of day | follow-up 2, the bump: one question about where their customers wait, a day and time | |
+| 5 | | follow-up 3, the value: offer the Four Leaks playbook for their industry | DM if they accepted |
 | 6 | call 3: one 20-second voicemail naming the signal | | |
-| 7 | | follow-up 3, the value: offer the Four Leaks playbook for their industry | |
-| 10 | call 4: last | | |
-| 12 | | follow-up 4, the offer: what working together looks like (fixed-fee diagnostic, credited to the build, no price in writing), a day and time, the booking link | |
-| 17 | | follow-up 5, the close-out: stop, and leave a one-word way back ("leaks") | |
+| 7 | | follow-up 4, the offer: what working together looks like (fixed-fee diagnostic, credited to the build, no price in writing), a day and time, the booking link | |
+| 10 | call 4: last | follow-up 5, the close-out: stop, and leave a one-word way back ("leaks") | |
 
-Emails in one thread never land closer than 3 business days apart. Then the lead rests 40 business days, and comes back only with a new dated signal.
+The email run is two weeks, Monday to the Monday two weeks later (Kenneth 2026-11-20: "for emails 2 weeks"). Emails in one thread never land closer than 2 business days apart. Then the lead rests 40 business days, and comes back only with a new dated signal.
 
 **The follow-up emails (Kenneth 2026-11-20: "multiple emails after the first email to get them to work with Auctus").** `followup.py` writes follow-ups 2-5 for every thread due that day from `sequence.json`: per-industry questions and wording (real estate, property management, construction, title/escrow, wealth, professional services, healthcare, private equity, default), every combination checked by `bin/outbound/human_voice.py` and for sameness against the day's batch and the last 30 days, so no two leads get the same email. It reuses the greeting from the first email. `followup_drafts.ps1 -Create` saves each one as a reply in the original SHU thread, with your postal address and opt-out line (from `bin/outbound/gate.config.json`, as on your first emails), category "Auctus follow-up N". Nothing sends. Tests: `test_followup.py`.
 

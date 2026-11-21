@@ -48,6 +48,7 @@ E2E = os.environ.get("SENDER_E2E") == "1"
 def load_layout_module():
     spec = importlib.util.spec_from_file_location("sender_layout_under_test", str(HERE / "patch" / "sender_layout.py"))
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod      # dataclasses resolves string annotations through sys.modules
     spec.loader.exec_module(mod)
     return mod
 

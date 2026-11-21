@@ -6,23 +6,23 @@
     {"id": "email-1", "day": 0,  "channel": "email",    "what": "Signal-first email (subject 7 words or fewer, specific to the signal; identity line, signal line, one value line, a day and time ask). Saved to SHU Outlook Drafts; Kenneth sends."},
     {"id": "li-1",    "day": 0,  "channel": "linkedin", "what": "Connection request, no pitch. A short note naming the signal is fine."},
     {"id": "call-2",  "day": 2,  "channel": "call",     "what": "Second call, at a different time of day than the first (morning vs afternoon)."},
-    {"id": "email-2", "day": 3,  "channel": "email",    "what": "Follow-up 2, in the thread: the bump. One question about where their customers wait, and a day and time."},
+    {"id": "email-2", "day": 2,  "channel": "email",    "what": "Follow-up 2, in the thread: the bump. One question about where their customers wait, and a day and time."},
     {"id": "li-2",    "day": 5,  "channel": "linkedin", "what": "If the request was accepted: a short DM that refers to the email, no link. If not accepted, skip."},
     {"id": "call-3",  "day": 6,  "channel": "call",     "what": "Third call. If you get voicemail, leave one 20-second message naming the signal and a day you'll call back."},
-    {"id": "email-3", "day": 7,  "channel": "email",    "what": "Follow-up 3, in the thread: the value. Offer the Four Leaks playbook for their sector (offer it, don't attach it). A yes is a reply: lambo takes over."},
-    {"id": "call-4",  "day": 10, "channel": "call",     "what": "Last call. After this the sequence is email only."},
-    {"id": "email-4", "day": 12, "channel": "email",    "what": "Follow-up 4, in the thread: the offer. What working together looks like: a fixed-fee diagnostic on their own records, the fee credited to the build. No price in writing (it's quoted on the call)."},
-    {"id": "email-5", "day": 17, "channel": "email",    "what": "Follow-up 5, in the thread: the close-out. Stop, and leave a one-word way back ('leaks')."}
+    {"id": "email-3", "day": 5,  "channel": "email",    "what": "Follow-up 3, in the thread: the value. Offer the Four Leaks playbook for their sector (offer it, don't attach it). A yes is a reply: lambo takes over."},
+    {"id": "email-4", "day": 7,  "channel": "email",    "what": "Follow-up 4, in the thread: the offer. What working together looks like: a fixed-fee diagnostic on their own records, the fee credited to the build. No price in writing (it's quoted on the call)."},
+    {"id": "call-4",  "day": 10, "channel": "call",     "what": "Last call, the same day as the close-out email. Then the sequence ends."},
+    {"id": "email-5", "day": 10, "channel": "email",    "what": "Follow-up 5, in the thread: the close-out. Stop, and leave a one-word way back ('leaks')."}
   ],
   "min_gap_bdays": {
-    "_why": "Emails in one thread never land closer than 3 business days apart, even when an earlier one went late. A late follow-up pushes the rest back instead of stacking them.",
-    "email": 3,
+    "_why": "Kenneth 2026-11-20: 'the process should be two weeks ... for emails 2 weeks'. Five emails on business days 0/2/5/7/10 (Monday to the Monday two weeks later). Emails in one thread never land closer than 2 business days apart, even when an earlier one went late; a late follow-up pushes the rest back instead of stacking them.",
+    "email": 2,
     "call": 1,
     "linkedin": 3
   },
   "end": {
     "rest_business_days": 40,
-    "what": "After follow-up 5 (business day 17) the lead rests. It re-enters only on a NEW dated signal or after the rest period, as a re-engage."
+    "what": "After follow-up 5 and the last call (business day 10, two weeks after the first touch) the lead rests. It re-enters only on a NEW dated signal or after the rest period, as a re-engage."
   },
   "stop_on": [
     "any reply, callback request or booking -> lambo owns it, every channel goes quiet (desk.py reads the SHU Inbox through the index)",

@@ -3,10 +3,11 @@
 Kenneth, 2026-11-20: "the system i meant is for the outreach to have multiple emails after the first email to
 get them to work with Auctus". Each follow-up has one job (sequence.json):
 
-  2  day 3   the bump        one question about where their customers wait, a day and a time
-  3  day 7   the value       offer the Four Leaks playbook for their sector (offered, never attached)
-  4  day 12  the offer       what working together looks like: a fixed-fee diagnostic, credited to the build
-  5  day 17  the close-out   stop, and leave a one-word way back ("leaks")
+  2  day 2   the bump        one question about where their customers wait, a day and a time
+  3  day 5   the value       offer the Four Leaks playbook for their sector (offered, never attached)
+  4  day 7   the offer       what working together looks like: a fixed-fee diagnostic, credited to the build
+  5  day 10  the close-out   stop, and leave a one-word way back ("leaks")
+  (business days; the whole email run is two weeks, Kenneth 2026-11-20. Days live in cadence.json.)
 
 Class C: no model, no network, no send path. Reads the day's desk (desk/<date>.json, built by desk.py), so the
 cadence, the caps and every stop rule (reply, bounce, opt-out, not interested) are applied once, in desk.py.
