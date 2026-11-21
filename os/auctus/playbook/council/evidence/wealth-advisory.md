@@ -42,7 +42,7 @@ Thin. No source shows a vendor call booked by a referral, an audit or an associa
 - SEC 2021: about 130 exams, with fee deficiencies found "during most of these examinations" (SEC PDF above).
 - F2 Strategy: 72% of advisers name onboarding their top pain point (RIABiz, above).
 - Kitces 2026: client referrals used by 88% and COIs by 64%. Client referrals bring 62% of new clients, at $0.34 in acquisition cost per dollar of new revenue (PDF above).
-- ACA 2025 (577 advisers): only 15% had AI-use policies, so the 2026 figure of 86% is a one-year jump *(excerpt)* (https://www.businesswire.com/news/home/20250722816977/en/Survey-Artificial-Intelligence-Identified-as-Top-Compliance-Concern-Among-Investment-Adviser-Firms).
+- ACA 2025 (577 advisers): only 15% had AI-use policies, against 86% in 2026. The samples differ, so treat the jump as direction, not size *(excerpt)* (https://www.businesswire.com/news/home/20250722816977/en/Survey-Artificial-Intelligence-Identified-as-Top-Compliance-Concern-Among-Investment-Adviser-Firms).
 - No sourced NIGO benchmark exists. The 25 to 40% first-pass figures online come from a transition vendor's marketing. Don't cite them.
 
 ## 6. Five rules for the playbook and deck

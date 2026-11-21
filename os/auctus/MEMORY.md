@@ -644,3 +644,8 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-21: Kenneth: "then create them where real prospects will say yes to". Two parts:
   - (1) Real-buyer evidence: council/evidence/BRIEF.md; 5 agents cover the 10 industries plus 1 on Kenneth's own calls (_own-calls.md, anonymized). From round 5 of the yes-loop, REVISE-LOOP.md and RUBRIC-DECK.md tell revisers and seats to defer to it.
   - (2) Real test: `desk.py log <lead> playbook --note <edition>` is the new playbook-sent event. `desk.py score` shows PLAYBOOK TEST (all time): sent / replied / booked by edition. The only true yes rate.
+- 2026-11-21: Real-buyer evidence DONE (council/evidence/*.md, 10 industries + _own-calls.md). Reddit, G2 and Capterra blocked the crawler, so forum voice is thin (lines marked as search excerpts).
+  - Own calls (anonymized): 233 dialed -> 88 humans (52 gatekeepers) -> 11 conversations -> 3 interested -> 1 meeting (outcome never logged). ZERO price/vendor/AI objections; brush-offs: "email us" 20, message taken 16, not in 11, in a meeting 10.
+  - 8 of 11 conversations came Aug 19-28 from a question-led AI opener to small brokerages. Email: 18 sent, 5 bounced, 0 replies.
+  - Implication: real prospects stall at the gatekeeper and "email us", not at the content. Proposed to Kenneth: answer "email us" with "I'll send the [industry] playbook".
+  - Strongest sector facts: RE Pied Piper 2026 (68% of web inquiries unanswered in 24h); PM 207/300 owners fired a manager over communication; HS ServiceTitan HVAC booking rate 38%; GC ~7 weeks work-to-CO; title referrers pick on responsiveness 39% vs accuracy 30%; RIA CCOs with third-party AI policies 30%; consulting buyers who prefer a new firm 1%.
