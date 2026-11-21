@@ -464,7 +464,20 @@ def tick(cfg_path, today, guard_file=None, dry=False):
         except Exception:
             pass
     good, cls, detail = verify(cfg, today, result_path, targets)
-    cost = d.get("cost_usd")
+    session_cost = d.get("cost_usd")
+    cost = session_cost
+    if resume and session_cost is not None:
+        # a resumed session reports its CUMULATIVE cost (11-21: torque logged $8.48 = $4.47 + $4.01); ledger only the delta
+        prev = 0.0
+        if LEDGER.exists():
+            for line in LEDGER.read_text(encoding="utf-8").splitlines():
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if r.get("event") == "end" and r.get("session_id") == resume["session_id"]:
+                    prev = float(r.get("cost_session") or r.get("cost_usd") or 0)
+        cost = max(0.0, float(session_cost) - prev)
     cap = float(cfg.get("max_budget_usd") or 0)
     if not good and cap and cost and float(cost) >= 0.95 * cap:
         # 11-21: torque-funding-apply died at $4.47 against a $4 cap and logged only "no result file"
@@ -472,7 +485,7 @@ def tick(cfg_path, today, guard_file=None, dry=False):
         append_line(INBOX, f"[{stamp()}] wfloop {lid}: per-run cap ${cap:g} hit at ${float(cost):.2f} (run stopped mid-way). Raise max_budget_usd in {cfg_path}; finished agents resume from cache the same day.")
     append_line(USAGE_LOG, f"{now().strftime('%Y-%m-%dT%H:%M:%S')} agent=wfloop-{lid} lane=wfloop status={'ok' if good else 'error'} "
                            f"reason={cls} cost_usd={float(cost or 0):.4f}")
-    ledger(lid, "end", ok=good, cls=cls, detail=detail, cost_usd=cost, session_id=d.get("session_id"),
+    ledger(lid, "end", ok=good, cls=cls, detail=detail, cost_usd=cost, cost_session=session_cost, session_id=d.get("session_id"),
            timed_out=d["timed_out"], subtype=d.get("subtype"))
     st = load_state(lid)
     if good:

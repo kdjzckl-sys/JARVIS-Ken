@@ -42,3 +42,4 @@ None in CRM.
 ## Log
 - 2026-10-12 — sourced (hunter daily, lane sales), watch 69.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (apply to the New York City req R265815, not Paramus R265813).
+- 2026-11-21 — re-surfaced by sweep (builtinnyc lead 10511345, $23.50/hr aggregator, Long Island). Not re-verified first-party this pass. Gate: pass via the NYC req R265815 Kenneth chose 10-16 (Long Island req not used). No duplicate filed.

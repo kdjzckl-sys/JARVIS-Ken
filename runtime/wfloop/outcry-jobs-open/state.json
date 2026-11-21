@@ -3,5 +3,10 @@
   "fail_days": [],
   "attempts": {
     "2026-11-21": 1
+  },
+  "pending_resume": {
+    "session_id": "8734084e-613e-4102-bb2f-3f307de47c72",
+    "run_id": "wf_7474e641-853",
+    "date": "2026-11-21"
   }
 }

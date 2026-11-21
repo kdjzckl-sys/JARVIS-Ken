@@ -27,7 +27,7 @@ reviewed: 2026-10-27
 sourced: 2026-08-09
 applied: ""
 revisit: "2026-12-01"
-last_verified: 2026-11-12
+last_verified: 2026-11-21
 ---
 
 # Thrive Capital — Thrive Capital Summer Fellowship
@@ -117,6 +117,7 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-11-06 - Re-verified first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027'. 35 days. Deferred above the cap behind five closes inside 10 days.
 - 2026-11-12 — overdue revisit (due 11-10) done (https://fellows.thrivecap.com/): HTTP 200, title 'Thrive Capital Summer Fellowship 2027', Apply button live, verbatim 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. Unchanged, 29 days. revisit 2026-11-10 -> 2026-11-19 (weekly re-verify until inside 14 days, then daily passes carry it).
 - 2026-11-17 hunter-daily: moved 5 dated log bullets out of ## Packet into ## Log; their day-counts were being carried into the queue (les-00007).
+- 2026-11-21 hunter verify pass: re-read https://fellows.thrivecap.com/ first-party. Verbatim "Application Deadline, December 11, 2026" (20 days), "Current college student with US work authorization.", "Based in New York or San Francisco.", "Paid internship, annualized at $100,000 salary" + "$40,000 education stipend". Arrangement not stated on the page (location only), so arrangement stays unknown, not in-person. Gate pass; no field changes except last_verified.
 
 ## Packet
 

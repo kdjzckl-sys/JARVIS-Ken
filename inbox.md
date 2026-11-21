@@ -459,3 +459,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-21 16:15] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-21-daily-networking-refire.md at 6/20, retry skipped (cap=2 median=2.81) - weakest: actionability (The brief has zero draft messages: all four new people are held behind blocked_by and both past-cadence contacts are left undrafted, so Kenneth has nothing new he can send.)
 [2026-11-21 16:25] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-21-pirate-alumni-refire.md (turns=38, cost=$3.0135)
 [2026-11-21 16:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-21-markets-close.md (turns=30, cost=$1.4541)
+[2026-11-21 16:52] wfloop outcry-jobs-open: per-run cap $12 hit at $12.31 (run stopped mid-way). Raise max_budget_usd in os\career\loops\jobs.wfloop.json; finished agents resume from cache the same day.

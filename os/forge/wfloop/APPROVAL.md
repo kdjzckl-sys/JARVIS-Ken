@@ -36,7 +36,9 @@ The rule picks the cheapest model within 5 points of the best for finder and bui
 
 Per-run estimates are measured tokens at the blended $0.81 per million from 369 real fleet runs (range $0.47-$1.99, so treat each estimate as up to about 2x). The first live run of each loop records its real `cost_usd` in `runtime/wfloop/ledger.jsonl`. A cap that's too low stops the run mid-way, and the next fire resumes it from cache, so a tight cap costs time, not work.
 
-Proposed weekly budget at the daily cadence: **$120** (estimated ~$85/week at the blended rate plus ~$4 for the bake-off, ~$170 at the high end; the weekly cap holds the line and the loops wait when it binds). The biggest daily line is the startup-programs sweep, about $2.60 a day for a board that changes slowly; dropping it to every 3 days saves about $12 a week. Runs ledger as `lane=wfloop`, which sits outside the fleet's $30/day shared pool, so they never starve the nightly agents.
+**Superseded 2026-11-21 by measured cost.** The first live runs cost about $0.27 per agent all-in (prism funding $3.31 complete; torque funding $8.48 and jobs $12.31, both stopped at their caps), roughly 3-7x the estimates below. Kenneth chose "Keep daily, $300/week": weekly budget $300, funding caps $8, events $8, the rest unchanged. Per-run caps apply per attempt, and a stopped run resumes from cache on its next fire.
+
+Original proposal: weekly budget at the daily cadence **$120** (estimated ~$85/week at the blended rate plus ~$4 for the bake-off, ~$170 at the high end; the weekly cap holds the line and the loops wait when it binds). The biggest daily line is the startup-programs sweep, about $2.60 a day for a board that changes slowly; dropping it to every 3 days saves about $12 a week. Runs ledger as `lane=wfloop`, which sits outside the fleet's $30/day shared pool, so they never starve the nightly agents.
 
 `outcry-focus` reads your logged-in Chrome and LinkedIn. CLAUDE.md section 6 bars headless LinkedIn, so it stays a manual run from the OUTCRY tab: the inbox lane daily, the st and network lanes Mon/Wed/Fri.
 
