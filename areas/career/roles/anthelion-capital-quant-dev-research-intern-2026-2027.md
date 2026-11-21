@@ -105,7 +105,7 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
 - **Shipped 8 working systems** — an M&A deal-origination platform, a real-estate distress-scoring
   engine, a client portal with Stripe billing, and an agent-orchestration layer with hybrid keyword
   and embedding retrieval — on Node, Python and Postgres.
-- **Co-Vice President, Hall Street Fund** — healthcare equity research; authored the thesis behind a
+- **Co-Vice President, Hall Street Fund** — industrials equity research; authored the thesis behind a
   **200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** targets;
   **100+** to pre-LOI.
@@ -161,3 +161,4 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
+- 2026-11-20 — OUTCRY workflow: Hall Street Fund coverage lines now say Industrials (Kenneth 11-20: "Industrials is current"); the Merck thesis is described as written.

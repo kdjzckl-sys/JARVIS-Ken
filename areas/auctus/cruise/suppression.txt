@@ -15,3 +15,6 @@ hiring@hudsondigsrealty.com  # bounced 2026-10-20 (mail-triage th=1a15aa96d6aa51
 info@haussdwell.com  # bounced 2026-10-20 (mail-triage th=1a15aa21507aa9f9)
 lisa.troyano@evrealestate.com  # bounced 2026-10-20 (mail-triage th=1a15a9f605c254c2)
 justinassociates@theagencyre.com  # 2026-11-20 auto-reply 2026-11-13: mailbox not monitored / not a valid address (SHU Inbox, checked 2026-11-20)
+jason@rentaloptionsmgmt.com  # 2026-11-21 bounced 2026-11-15 SHU NDR: 550 5.4.312 DNS query failed for domain
+tnardone@cp-management.com  # 2026-11-21 bounced 2026-11-17 SHU NDR: 550 5.4.1 recipient address rejected
+michael@mdsquaredpropertygroup.com  # 2026-11-21 bounced 2026-11-17 SHU NDR: undeliverable

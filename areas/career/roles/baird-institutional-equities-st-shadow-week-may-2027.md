@@ -70,7 +70,7 @@ https://wd1.myworkdaysite.com/en-US/recruiting/baird/Careers/job/NY-New-York/Ins
 26.7%: the misses are Baird's own nouns ("shadow week", "baird", "york city") and EEO boilerplate, not claims to add.
 
 ### Tailored resume bullets (for any free-text experience box)
-- Co-Vice President, Hall Street Fund (student-managed investment fund): produce healthcare-sector equity research, pitch ideas to the investment committee, and authored the thesis behind a 200-share allocation to Merck & Co.
+- Co-Vice President, Hall Street Fund (student-managed investment fund): produce industrials equity research, pitch ideas to the investment committee, and authored the thesis behind a 200-share allocation to Merck & Co.
 - Built a two-sided limit order book simulator in TypeScript, with a market-making seat, an execution seat and a Nasdaq-style closing auction, calibrated against 1.2 million messages of NASDAQ order-book data.
 - Founder, Auctus Systems & Ops: AI implementation consultancy; built a 970+ target outbound pipeline in-house.
 - Investment Banking Intern (Deal Sourcing), Acquisition Network: screened 300+ lower middle-market targets and advanced 100+ to the pre-LOI stage.
@@ -81,7 +81,7 @@ Dear Baird Recruiting Team,
 
 I want to see how an institutional equity desk turns research into a conversation with a client. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business, and Shadow Week puts me next to the people who do that: sales associates carrying the research to mutual fund, pension and hedge fund clients, and the sales trading and principal trading desks executing around it.
 
-Two things I've done point at that desk from opposite ends. At the Hall Street Fund I write healthcare research and defend it in front of an investment committee, and my Merck thesis became a 200-share position. Separately, I built a limit order book simulator in TypeScript and calibrated it against 1.2 million NASDAQ order-book messages. The real tape broke five of my assumptions, which taught me more about how equities actually trade than building the model did.
+Two things I've done point at that desk from opposite ends. At the Hall Street Fund I write industrials research and defend it in front of an investment committee, and my Merck thesis became a 200-share position. Separately, I built a limit order book simulator in TypeScript and calibrated it against 1.2 million NASDAQ order-book messages. The real tape broke five of my assumptions, which taught me more about how equities actually trade than building the model did.
 
 The sales half I know only from the prospecting end. For my AI consultancy, Auctus, I built a 970+ target outbound pipeline myself, and the lesson so far is that research only matters once someone takes the call.
 
@@ -118,3 +118,4 @@ exam calendar. Do not say yes on hunter's word.
   insight exemption. Score 76, packet drafted, ATS pass.
 - 2026-10-20 — reviewer: no blocking claim; softened two WOW lines ("I run outbound", "behind each one") by replacing WOW with the Auctus 970+ pipeline that is on the attached S&T page; removed the unsupported "only program" line; letter now names Baird's desks and Stillman. The summer-internship-timing line stays flagged as a fit risk in Why/Eligibility.
 - 2026-10-28 (hunter via JARVIS): LIVE. Workday CXS wd1.myworkdaysite.com/wday/cxs/baird/Careers/job/... (R20261061) returns canApply true, 'Posted 22 Days Ago', no end date. Shadow Week dates still stated as May 17-21, 2027. No close date; closes stays blank.
+- 2026-11-20 — OUTCRY workflow: Hall Street Fund coverage lines now say Industrials (Kenneth 11-20: "Industrials is current"); the Merck thesis is described as written.

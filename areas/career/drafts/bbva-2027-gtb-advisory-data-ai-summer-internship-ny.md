@@ -139,7 +139,7 @@ https://www.linkedin.com/jobs/view/4485772562/ and then **Easy Apply** (posted b
 *Kenneth: the posting asks for "flexibility to operate across multiple functions." Close with how you actually run your week. The page doesn't describe a method, so the packet doesn't invent one.*
 
 **Any experience with financial data or banking?**
-> As an investment banking intern in deal sourcing at Acquisition Network, I screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced 100+ to the pre-LOI stage. At the Hall Street Fund I produce healthcare-sector equity research, and I authored the thesis behind the fund's 200-share allocation to Merck & Co.
+> As an investment banking intern in deal sourcing at Acquisition Network, I screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced 100+ to the pre-LOI stage. At the Hall Street Fund I produce industrials equity research, and I authored the thesis behind the fund's 200-share allocation to Merck & Co.
 
 ### Referral path
 CRM grep of `areas/network/contacts/` for "BBVA": 17 files, **none in GTB, GTB Advisory or Data & AI.**

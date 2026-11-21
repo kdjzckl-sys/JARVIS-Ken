@@ -135,7 +135,7 @@ https://www.linkedin.com/jobs/view/4485772562/ and then **Easy Apply** (posted b
 *Kenneth: the posting asks for "flexibility to operate across multiple functions." Close with how you actually run your week. The page doesn't describe a method, so the packet doesn't invent one.*
 
 **Any experience with financial data or banking?**
-> As an investment banking intern in deal sourcing at Acquisition Network, I screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced 100+ to the pre-LOI stage. At the Hall Street Fund I produce healthcare-sector equity research, and I authored the thesis behind the fund's 200-share allocation to Merck & Co.
+> As an investment banking intern in deal sourcing at Acquisition Network, I screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced 100+ to the pre-LOI stage. At the Hall Street Fund I produce industrials equity research, and I authored the thesis behind the fund's 200-share allocation to Merck & Co.
 
 ### Referral path
 CRM grep of `areas/network/contacts/` for "BBVA": 17 files, **none in GTB, GTB Advisory or Data & AI.**
@@ -160,3 +160,4 @@ Both asks are already drafted in `areas/network/outbox/2026-11-11-bbva/`, writte
 - 2026-11-11: Easy Apply filled to the Review page by OUTCRY (contact prefilled; resume "Lionel, Kenneth Resume - AI FOUNDER.pdf" 10/28; sponsorship No). Final "Submit application" click is Kenneth's (auto-mode blocked the agent click). Open tab in Chrome.
 - 2026-11-11: posting read by OUTCRY in Kenneth's logged-in LinkedIn (read-only). BBVA-posted Easy Apply, NY on-site; eligibility, pay and duties copied from the posting. Status open.
 - 2026-11-11: filed as an unverified lead by OUTCRY from JARVIS's LinkedIn read. Verify on BBVA's posting before scoring or packeting.
+- 2026-11-20 — OUTCRY workflow: Hall Street Fund coverage lines now say Industrials (Kenneth 11-20: "Industrials is current"); the Merck thesis is described as written.

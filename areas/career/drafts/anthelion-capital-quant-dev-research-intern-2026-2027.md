@@ -87,7 +87,7 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
 - **Shipped 8 working systems** — an M&A deal-origination platform, a real-estate distress-scoring
   engine, a client portal with Stripe billing, and an agent-orchestration layer with hybrid keyword
   and embedding retrieval — on Node, Python and Postgres.
-- **Co-Vice President, Hall Street Fund** — healthcare equity research; authored the thesis behind a
+- **Co-Vice President, Hall Street Fund** — industrials equity research; authored the thesis behind a
   **200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** targets;
   **100+** to pre-LOI.
