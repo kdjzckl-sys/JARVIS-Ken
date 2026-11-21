@@ -6,6 +6,22 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-21, stark, 108th pass)
+**No increment — re-verified, still blocked, unchanged from the 107th pass (now 42 consecutive
+identical passes).** Lessons ledgers named in the brief (`bin/loops/lessons/wall-street-os.md`,
+`bin/loops/lessons/stark-content.md`) still don't exist — `Glob bin/loops/lessons/*.md` → 22
+files, neither name among them. Checklist grep (`^- \[[ x]\]`) confirms 13 `[x]`, exactly one
+`[ ]` — `Postgres parity for new workspaces` (line 2089). `mcp__neon__list_projects(search:
+"wall-street")` → zero results; full list (6 projects: keel, Auctus-Portal, Alt-Ego,
+auctus-portal-verify, WOW Brand Cockpit, Rev Engine) confirms nothing named wall-street-os.
+Worktree (`../wso-worktree-stark`) clean, `git log -1` still `689c13b` on
+`feat/accounts-connectors` — unchanged since the 50th pass (now 58 passes stale). **Seconding the
+106th/107th pass's recommendation again, more strongly: this is the 42nd consecutive pass to
+reconfirm the exact same external blocker with the exact same finding, spending budget to
+re-derive a fact that was already true 40+ passes ago.** Nothing moves until Kenneth provisions a
+Postgres host (new Neon/Supabase project, or names an existing one to reuse) and hands over
+`DATABASE_URL` + `WSO_ORG_ID`. Not changing `status:`/cadence myself — that's Kenneth's call.
+
 ## Status note (2026-11-21, stark, 107th pass)
 **No increment — re-verified, still blocked, unchanged from the 106th pass (now 41 consecutive
 identical passes).** Lessons ledgers named in the brief still don't exist (`Glob
