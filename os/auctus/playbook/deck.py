@@ -98,6 +98,48 @@ a { color: inherit; }
 .sources h2 { font-size: 24pt; margin-bottom: 0.25in; }
 .sources .list { columns: 2; column-gap: 0.6in; }
 .sources .list p { font-size: 9.5pt; line-height: 1.35; margin: 0 0 0.08in; break-inside: avoid; color: #3b3a35; word-break: break-word; }
+/* ---- Consulting pass (2026-11-21, Kenneth: "the font looks off, make the formatting clean like Strategy/management
+   consulting"). Every slide white. Action title top-left in Georgia over a thin rule; Arial body; one green accent;
+   chapter openers are white with a green chapter label; footer: firm left, page right. System fonts only. */
+:root { --ink:#15181c; --paper:#ffffff; --line:#cdd1d6; --muted:#5d636b; --soft:#7b828a; --green:#0d6f3f; --ledger:#0d6f3f;
+        --serif: Georgia, 'Times New Roman', serif; --sans: Arial, Helvetica, sans-serif; }
+body { font-family: var(--sans); }
+.s, .s.dark { background: #fff; color: var(--ink); padding: 0.7in 0.85in 0.8in; }
+.foot, .dark .foot { left: 0.85in; right: 0.85in; bottom: 0.35in; color: var(--soft); font-size: 8.5pt; border-top: 1px solid var(--line); padding-top: 0.08in; }
+h2 { font-family: var(--serif); font-size: 25pt; line-height: 1.2; letter-spacing: 0; max-width: 11.2in;
+     padding-bottom: 0.16in; border-bottom: 1px solid var(--line); margin-bottom: 0.4in; }
+p, li, td, th { font-size: 16pt; }
+.cover .logo, .back .logo { height: 46px; }
+.cover .t { font-family: var(--serif); font-size: 40pt; line-height: 1.12; letter-spacing: 0; margin-top: 1.5in; color: var(--ink); }
+.cover .t::after { content: ""; display: block; width: 0.8in; height: 3px; background: var(--green); margin-top: 0.3in; }
+.cover .sub { color: var(--muted); font-size: 17pt; }
+.cover .aud { color: var(--soft); font-size: 11pt; }
+.cover .draft { color: #8a2b14; font-size: 9.5pt; top: 0.7in; right: 0.85in; }
+.section .k { color: var(--green); font-weight: 700; font-size: 13pt; margin-top: 2.1in; }
+.section .t { font-family: var(--serif); font-size: 38pt; line-height: 1.12; color: var(--ink); }
+.section .t::after { display: none; }
+.section p { color: var(--muted); font-size: 17pt; }
+.statement .big { font-family: var(--serif); font-size: 32pt; line-height: 1.22; letter-spacing: 0; margin-top: 1.4in; max-width: 10.8in; }
+.statement .big::before { content: ""; display: block; width: 0.6in; height: 3px; background: var(--green); margin-bottom: 0.3in; }
+.statement p { color: var(--muted); font-size: 17pt; }
+.number .n { font-family: var(--serif); font-size: 104pt; color: var(--green); letter-spacing: 0; margin-top: 0.9in; }
+.number .m { font-size: 21pt; }
+.number .src { color: var(--soft); font-size: 10pt; }
+.quote .q { font-family: var(--serif); font-size: 24pt; line-height: 1.3; border-left: 3px solid var(--green); padding-left: 0.3in; }
+.quote .qs { margin-top: 0.9in; }
+.quote .fn { color: var(--soft); font-size: 10pt; bottom: 0.75in; }
+.points li, .steps li { padding: 0.15in 0; border-top: 1px solid var(--line); }
+.steps li::before { font-family: var(--sans); font-weight: 700; color: var(--green); }
+.split .col { border-top: 2px solid var(--ink); }
+.split .lab { font-weight: 700; color: var(--ink); font-size: 13pt; }
+.note .body p { font-size: 18pt; }
+.table th { font-size: 11pt; font-weight: 700; color: var(--ink); border-bottom: 1.5px solid var(--ink); }
+.table td { font-size: 13.5pt; }
+.back .t { font-family: var(--serif); font-size: 34pt; line-height: 1.15; color: var(--ink); margin-top: 1.2in; }
+.back p { color: var(--muted); font-size: 16pt; }
+.back .link { color: var(--green); font-weight: 700; }
+.sources h2 { font-size: 20pt; }
+.sources .list p { color: var(--ink); }
 """
 
 
@@ -243,7 +285,7 @@ def build(path: Path, final: bool) -> Path:
     for pg in sources_slides(slug):
         out.append(wrap(pg, "sources", False))
     html = (f"<!doctype html><html><head><meta charset='utf-8'><title>{H.escape(meta.get('title', slug))}</title>"
-            f"<link rel='stylesheet' href='{R.FONTS}'><style>{CSS}</style></head><body>{''.join(out)}</body></html>")
+            f"<style>{CSS}</style></head><body>{''.join(out)}</body></html>")
     OUTDIR.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="deck-"))
     page = tmp / "deck.html"

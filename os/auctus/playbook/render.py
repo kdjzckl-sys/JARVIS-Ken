@@ -466,16 +466,58 @@ tbody tr:nth-child(even) td { background: transparent; }
 .coverpage .big::after { width: 48px; height: 2px; }
 .coverpage .conf { border: 0; padding: 0; font-family: var(--sans); text-transform: none; letter-spacing: 0; }
 .backpage .btn { font-family: var(--sans); background: transparent; color: var(--paper); border: 1px solid var(--paper); }
+/* ---- Consulting pass (2026-11-21, Kenneth: "the font looks off, make the formatting clean like Strategy/management
+   consulting"). White pages, ink text, Auctus green as the one accent; Georgia headings, Arial body (system fonts:
+   no web-font load); action titles; grey sidebars; ruled tables; white cover and back page with the dark logo. */
+:root { --ink:#15181c; --muted:#5d636b; --rule:#cdd1d6; --soft:#f3f4f6; --accent:#0d6f3f; --ledger:#0d6f3f;
+        --serif: Georgia, 'Times New Roman', serif; --sans: Arial, Helvetica, sans-serif; --mono: Arial, Helvetica, sans-serif; }
+@page { margin: 0.75in 0.85in 0.8in; }
+body { font-family: var(--sans); font-size: 10.2pt; line-height: 1.5; color: var(--ink); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); letter-spacing: 0; }
+h2 { font-size: 17pt; line-height: 1.25; border: 0; border-top: 2px solid var(--ink); padding-top: 8px; margin-top: 26px; }
+h3 { font-size: 12pt; font-weight: 700; font-family: var(--sans); }
+strong { color: var(--ink); }
+th { font-family: var(--sans); font-weight: 700; font-size: 8.6pt; color: var(--ink); background: transparent; border-bottom: 1.5px solid var(--ink); }
+td { border-bottom: 1px solid var(--rule); }
+.callout, .c-win, .c-num, .c-ai, .c-eg, .c-rule, .c-warn { background: var(--soft); border: 0; border-left: 0; padding: 10px 14px; margin: 12px 0 14px; }
+.callout .lab, .c-win .lab, .c-num .lab, .c-ai .lab, .c-eg .lab, .c-rule .lab, .c-warn .lab {
+          font-family: var(--sans); font-style: normal; font-weight: 700; font-size: 9pt; color: var(--ink); }
+.c-warn .lab { color: #8a2b14; }
+.stats { gap: 18px; }
+.stat { background: transparent; border-top: 2px solid var(--accent); padding: 8px 0 0; }
+.stat .n { font-family: var(--serif); font-weight: 400; color: var(--accent); }
+.stat .s { font-family: var(--sans); }
+.coverpage { background: #fff; color: var(--ink); }
+.coverpage .top, .coverpage .who, .coverpage .mark { color: var(--muted); }
+.coverpage .big { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 36pt; letter-spacing: 0; }
+.coverpage .big::after { background: var(--accent); width: 56px; height: 3px; }
+.coverpage .sub { color: var(--muted); font-family: var(--sans); }
+.coverpage .mark b { color: var(--ink); font-family: var(--sans); font-weight: 700; }
+.coverpage .conf { color: #8a2b14; }
+.toc h2 { border-top: 0; }
+.toc li { font-family: var(--sans); }
+.toc li::before { font-family: var(--sans); font-weight: 700; color: var(--accent); }
+.backpage { background: #fff; color: var(--ink); border-left: 0; }
+.backpage .big { font-family: var(--serif); font-weight: 400; color: var(--ink); }
+.backpage p { color: var(--muted); }
+.backpage .btn { background: var(--accent); color: #fff; border: 0; font-family: var(--sans); font-weight: 700; }
+.backpage .small { color: var(--muted); font-family: var(--sans); }
 """
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400;500;600"
          "&family=JetBrains+Mono:wght@400;500&display=swap")
 
 
-def logo_uri() -> str:
+def logo_uri(dark: bool = True) -> str:
+    """The site logo. dark=True recolours the cream wordmark to ink so it reads on white pages."""
     import base64
     p = HERE / "brand" / "logo.svg"
-    return "data:image/svg+xml;base64," + base64.b64encode(p.read_bytes()).decode() if p.exists() else ""
+    if not p.exists():
+        return ""
+    svg = p.read_text(encoding="utf-8")
+    if dark:
+        svg = svg.replace("#ece7da", "#15181c")
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode()
 
 
 def cover_html(meta: dict, title: str, final: bool, company: str = "") -> str:
@@ -520,7 +562,7 @@ def to_html(md: str, title: str, final: bool, meta: dict | None = None, company:
         body = body[m.end():]
     page = cover_html(meta, h1, final, company) + toc_html(body) + body + back_html(meta.get("slug", ""))
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>{H.escape(title)}</title>"
-            f"<link rel='stylesheet' href='{FONTS}'><style>{CSS}</style></head><body>{page}</body></html>")
+            f"<style>{CSS}</style></head><body>{page}</body></html>")
 
 
 def edge() -> str:
