@@ -1,22 +1,25 @@
 {
-  "_what_this_is": "A STAGED routing proposal. It is NOT live. routing/apply.ps1 never reads this directory. Nothing here affects a dispatch until Kenneth ratifies.",
+  "_what_this_is": "A routing proposal for the wfloop scheduled workloads. routing/apply.ps1 never reads this directory; the loops read their own configs (os/*/loops/*.wfloop.json) and os/forge/wfloop/wfloop.json.",
   "staged": "2026-11-21",
-  "staged_by": "JARVIS (kernel), from Kenneth's ask: \"can you create self healing loop automations for the tasks we were doing and I'll approve them\"",
-  "what_it_changes": "Seven new scheduled workloads, each a Workflow script driven headlessly by os/forge/wfloop (Class C supervisor). All Class A, all inside the Anthropic lane. Driver session pinned claude-sonnet-5 (the fleet's ratified pin). Inside each workflow: finders and production on the sonnet tier, verify / judge / claims review on the opus tier at effort high, per docs/token-optimization.md. outcry-focus is excluded: interactive only (no headless LinkedIn).",
+  "staged_by": "JARVIS (kernel), from Kenneth's ask: \"can you create self healing loop automations for the tasks we were doing and I'll approve them\", then \"I want these to run every day and figure out what models at our disposition are the best\"",
+  "ratified_by_kenneth": true,
+  "ratified": "2026-11-21, Kenneth in session: \"approve all\" (budget and caps as proposed in os/forge/wfloop/APPROVAL.md)",
+  "what_it_changes": "Eight new scheduled workloads, each a Workflow script driven headlessly by os/forge/wfloop (Class C supervisor). All Class A, all inside the Anthropic lane. Driver session pinned claude-sonnet-5 (the fleet's ratified pin). Inside each workflow: finders and production on the sonnet tier, verify / judge / claims review on the opus tier at effort high, per docs/token-optimization.md. outcry-focus is excluded: interactive only (no headless LinkedIn).",
   "workloads": [
-    {"id": "wfloop:outcry-st-programs", "os": "career", "operator": "hunter", "class": "A", "script": "os/career/workflows/st-open-programs.js", "cadence": "Mon+Thu 07:00 ET", "proposed_cap_usd": 8},
-    {"id": "wfloop:outcry-jobs-open", "os": "career", "operator": "hunter", "class": "A", "script": "os/career/workflows/jobs-open.js", "cadence": "Tue 07:00 ET", "proposed_cap_usd": 12},
-    {"id": "wfloop:outcry-events", "os": "career", "operator": "extro", "class": "A", "script": "os/career/workflows/events-sweep.js", "cadence": "Sun 17:00 ET", "proposed_cap_usd": 5},
-    {"id": "wfloop:outcry-startup-programs", "os": "career", "operator": "hunter", "class": "A", "script": "os/career/workflows/startup-programs.js", "cadence": "Wed 07:00 ET", "proposed_cap_usd": 10},
-    {"id": "wfloop:outcry-packets-finish", "os": "career", "operator": "hunter", "class": "A", "script": "os/career/workflows/packets-finish.js", "cadence": "daily 13:00 ET, $0 skip when nothing owed", "proposed_cap_usd": 8},
-    {"id": "wfloop:prism-funding-apply", "os": "altego", "operator": "hunter", "class": "A", "script": "os/altego/workflows/funding-apply.js", "cadence": "every 14 days, Thu 09:00 ET", "proposed_cap_usd": 4},
-    {"id": "wfloop:torque-funding-apply", "os": "auctus", "operator": "hunter", "class": "A", "script": "os/auctus/workflows/funding-apply.js", "cadence": "every 14 days, Thu 12:00 ET", "proposed_cap_usd": 4}
+    {"id": "wfloop:outcry-startup-programs", "os": "career", "operator": "hunter", "class": "A", "script": "os/career/workflows/startup-programs.js", "cadence": "daily 04:00 ET", "cap_usd": 10},
+    {"id": "wfloop:outcry-st-programs", "os": "career", "operator": "hunter", "class": "A", "script": "os/career/workflows/st-open-programs.js", "cadence": "daily 06:00 ET", "cap_usd": 8},
+    {"id": "wfloop:prism-funding-apply", "os": "altego", "operator": "hunter", "class": "A", "script": "os/altego/workflows/funding-apply.js", "cadence": "daily 08:30 ET", "cap_usd": 4},
+    {"id": "wfloop:torque-funding-apply", "os": "auctus", "operator": "hunter", "class": "A", "script": "os/auctus/workflows/funding-apply.js", "cadence": "daily 09:30 ET", "cap_usd": 4},
+    {"id": "wfloop:outcry-jobs-open", "os": "career", "operator": "hunter", "class": "A", "script": "os/career/workflows/jobs-open.js", "cadence": "daily 11:00 ET", "cap_usd": 12},
+    {"id": "wfloop:outcry-packets-finish", "os": "career", "operator": "hunter", "class": "A", "script": "os/career/workflows/packets-finish.js", "cadence": "daily 14:30 ET, $0 skip when nothing owed", "cap_usd": 8},
+    {"id": "wfloop:outcry-events", "os": "career", "operator": "extro", "class": "A", "script": "os/career/workflows/events-sweep.js", "cadence": "daily 17:00 ET", "cap_usd": 5},
+    {"id": "wfloop:wfloop-model-bakeoff", "os": "forge", "operator": "checker", "class": "A", "script": "os/forge/wfloop/bakeoff.js", "cadence": "weekly Sun 06:00 ET", "cap_usd": 15}
   ],
-  "proposed_weekly_budget_usd": 35,
-  "budget_basis": "Measured subagent tokens from the 2026-11-20/21 runs x blended $0.81/M from 369 fleet run records (range $0.47-$1.99). Ledgered as lane=wfloop, outside the $30/day shared pool.",
+  "weekly_budget_usd": 120,
+  "budget_basis": "Measured subagent tokens from the 2026-11-20/21 runs x blended $0.81/M from 369 fleet run records (range $0.47-$1.99). Ledgered as lane=wfloop, outside the $30/day shared pool. Each loop's first live run records its real cost_usd.",
+  "model_routes": "Unchanged by this ratification. The weekly bake-off produces evidence per stage; any stage model change is staged here as a new proposal and needs its own ratification.",
   "open_for_council": [
-    "The workflow scripts pass tier aliases (model: 'sonnet' | 'opus') to agent(). The routing law says pin full ids. Verify agent() accepts full ids (claude-sonnet-5-5 / claude-opus-5-5) before switching; an alias that shifts under a Class A workload is a silent re-route.",
+    "The workflow scripts pass tier aliases (model: 'sonnet' | 'opus') to agent(). The routing law says pin full ids. Verify agent() accepts full ids before switching; an alias that shifts under a Class A workload is a silent re-route.",
     "Weekly budget and per-run caps are estimates until each loop's first live run records cost_usd."
-  ],
-  "ratified_by_kenneth": false
+  ]
 }

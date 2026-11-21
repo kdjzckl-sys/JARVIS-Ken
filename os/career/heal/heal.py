@@ -990,8 +990,10 @@ def save_tickets(ctx, T):
 def log(ctx, msg):
     p = ctx.p(HERE_REL + "/heal.log")
     p.parent.mkdir(parents=True, exist_ok=True)
+    # Wall-clock time, not ctx.now: an approve batch of Word rebuilds runs for many minutes, and the log has to
+    # say when each fix actually landed (2026-11-21: every line carried the batch's start time).
     with open(p, "ab") as fh:
-        fh.write(("%s  %s\n" % (now_s(ctx.now), msg)).encode("utf-8"))
+        fh.write(("%s  %s\n" % (now_s(), msg)).encode("utf-8"))
 
 
 def scan(ctx, T, only=None):
@@ -1064,7 +1066,7 @@ def do_apply(ctx, T, i, by, runner=None):
             scan(ctx, T, only={"tests"})
     if status == "refused":
         T[i]["auto_ok"] = False  # deterministic: the auto pass would only refuse it again
-    T[i].update(status=final, updated=now_s(ctx.now), note="%s by %s: %s" % (status, by, note))
+    T[i].update(status=final, updated=now_s(), note="%s by %s: %s" % (status, by, note))
     log(ctx, "%s %s [%s] %s -> %s: %s" % (by, i, t["healer"], t["title"][:90], status, note[:200]))
     return status, note
 

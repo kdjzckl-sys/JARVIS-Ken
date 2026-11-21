@@ -27,8 +27,9 @@
   "measured": "2026-11-20: 10 agents, 0.78M subagent tokens, 26 min",
   "class": "A",
   "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
-  "approved_by_kenneth": false,
-  "max_budget_usd": null,
+  "approved_by_kenneth": true,
+  "max_budget_usd": 4.0,
   "approval_ref": "os/forge/wfloop/APPROVAL.md",
-  "cadence_note": "daily per Kenneth 2026-11-21; staggered start"
+  "cadence_note": "daily per Kenneth 2026-11-21; staggered start",
+  "approved_at": "2026-11-21 12:57"
 }
