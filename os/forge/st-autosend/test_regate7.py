@@ -286,6 +286,10 @@ class ImportOrder(TmpCase):
     def test_live_send_refuses_before_any_repo_import(self):
         # Under an interpreter that is not the pinned send venv (or with any venv problem), a live
         # send stops in run.py's preamble: policy, transport, ledger and websockets never import.
+        # RG8-P3 (ultron regate 8): decide the skip BEFORE running anything. On the send venv this
+        # test used to run the real `send-next --live` first and skip after.
+        if os.path.normcase(os.path.realpath(sys.prefix)) == (R.load_venv_pin() or {}).get("prefix"):
+            self.skipTest("running on the pinned send venv: no early problem to trigger here")
         code = ("import runpy, sys\n"
                 f"sys.argv = [{str(HERE / 'run.py')!r}, 'send-next', '--live']\n"
                 "try:\n"
@@ -297,8 +301,6 @@ class ImportOrder(TmpCase):
             env = dict(os.environ)
         env.pop("ST_AUTOSEND_ALLOW", None)
         p = _py(code, env=env)
-        if os.path.normcase(os.path.realpath(sys.prefix)) == (R.load_venv_pin() or {}).get("prefix"):
-            self.skipTest("running on the pinned send venv: no early problem to trigger here")
         self.assertIn("exit 2", p.stdout, p.stdout + p.stderr[-800:])
         self.assertIn("loaded []", p.stdout, p.stdout)
         self.assertIn("refused before any repo import", p.stderr)

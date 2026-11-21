@@ -604,3 +604,15 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Blockers: the pool is not ratified (Kenneth's command); no route reaches google/gemma-4-31b-it (forge stages it); no AI Studio key for Gemini.
   - The auto-mode classifier DENIED a test fire to the pool as unsanctioned communication: don't retry.
 - 2026-11-21: os/auctus/trust/data-handling.md is a draft of how the 4 data promises are kept (NDA, read-only exports, Claude only, deletion note), plus industry add-ons. Not live until Kenneth approves.
+- 2026-11-21: Kenneth: "remove this" (the "How we handle your data" block). Removed from all 10 playbooks (sections or callouts) and all 10 decks (@note slides).
+  - The wealth Reg S-P Watch out stays, minus its pointer to the removed section.
+  - At Scale sections renumbered (now 1-12).
+  - os/auctus/trust/data-handling.md stays as an internal draft.
+  - Open fact: the old promise was false anyway (Max = consumer terms, SHU-managed laptop, SHU Outlook).
+- 2026-11-21: Kenneth: "the font looks off, make the formatting clean like Strategy/management consulting". Both render.py and deck.py are now consulting style:
+  - white pages, Georgia titles (action sentences over a thin rule), Arial body, Auctus green #0d6f3f as the one accent;
+  - grey sidebars, ruled tables, dark-recoloured logo on white (logo_uri(dark=True));
+  - system fonts only: the Google Fonts link was removed, which also fixes the slow Edge renders.
+- 2026-11-21: Kenneth: "remove the ai studio key find other open source models".
+  - The lane is open-weight only: Gemma 4 31B (nvidia, unprobed), gpt-oss-120b (cerebras, live), Llama 3.3 Nemotron Super 49B (nvidia, live).
+  - Still blocked on Kenneth's ratify + a staged rev-review route (brief os/auctus/routed/2026-11-21-gemma-gemini-lane.md, revised).

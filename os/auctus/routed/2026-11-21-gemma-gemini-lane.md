@@ -1,25 +1,31 @@
-# For ANVIL: a Gemma / Gemini lane for playbook review (2026-11-21)
+# For ANVIL: an open-source model lane for playbook review (2026-11-21, revised)
 
-**From:** TORQUE, on Kenneth's instruction in chat: "Use gemma and other google gemini models". He wants Google's models used on the Auctus playbooks: research, review, and an outside-vendor reader seat next to the Claude council.
+**From:** TORQUE, on Kenneth's instructions in chat: first "Use gemma and other google gemini models", then "remove the ai studio key find other open source models". So: **no Google AI Studio key and no hosted Gemini.** Open-weight models only, on chambers that are already live with keys already on the box.
+
+## The models (all open weights, no new keys)
+
+| Model | Who makes it | Chamber | Status on the box |
+|---|---|---|---|
+| `google/gemma-4-31b-it` | Google (Gemma, open weights) | nvidia (live) | modellab candidate, **never called**: probe first |
+| `gpt-oss-120b` | OpenAI (open weights, Apache 2.0) | cerebras (live) | already in the rev-* route orders, 29 OK / 14 fail |
+| `nvidia/llama-3.3-nemotron-super-49b-v1` | NVIDIA on Meta Llama (open) | nvidia (live) | in the chamber |
+| other NVIDIA open-weight candidates (deepseek-v4-pro, minimax-m3, mistral-nemotron) | various | nvidia | modellab candidates: probe and bench before any use |
+
+Not used: google-aistudio (Gemini, needs a key: dropped per Kenneth), mistral-large (not open weights; its free tier trains on input).
 
 ## Why it can't run today
 
-1. `bin/revolver/chambers.json` is **not ratified**, so the pool is cold. Ratifying it is Kenneth's own step, `node bin/revolver/cli.mjs ratify --commit`, after Ultron's audit per CLAUDE.md §8. TORQUE does not ratify.
-2. **No route reaches Gemma.**
-   - `rev-draft` and `rev-reason` point at cerebras and others.
-   - Gemma 4 31B (`google/gemma-4-31b-it`) is in the modellab catalog as an NVIDIA candidate that has **never been called**, and the NVIDIA chamber is live.
-   - `rev-long` points at google-aistudio Gemini, but that chamber is `needs_key`: no valid AI Studio key is on the box.
-3. **TORQUE's own block.** REVOLVER.md blocks Auctus-adjacent payloads until revolver P1-1 (company + owner names pass the guard) is closed.
-   - This payload is safe on that count: playbook and deck text with no lead, firm or person names.
-   - Per-lead "Prepared for" copies never go to the pool.
+1. `bin/revolver/chambers.json` is **not ratified**. Ratifying is Kenneth's own step, `node bin/revolver/cli.mjs ratify --commit`, after Ultron's audit (CLAUDE.md §8).
+2. No route sends work to Gemma 4. modellab must `probe` and `bench` it first; Gemma is barred if it fabricates on research.nofab.
+3. TORQUE's pool block (revolver P1-1 identity gap). This payload is deck and playbook text with no lead, firm or person names, so the gap doesn't apply. Per-lead copies never go to the pool.
+4. The auto-mode classifier denied TORQUE's one test fire on 11-21 as unsanctioned communication. Once the lane is ratified, Kenneth allows it.
 
 ## The ask
 
-- **Probe:** `google/gemma-4-31b-it` on the NVIDIA chamber (modellab `probe`, then `bench` on research.nofab and extract). Gemma barred if it fabricates, per the modellab gate.
-- **Route:** stage a route, say `rev-review` (fit: reason/draft; Class B; public input), ordered `nvidia:google/gemma-4-31b-it` first, then `google-aistudio:gemini-*` once a key exists. Stage it for Kenneth to ratify. No agent commits a route.
-- **Workload:** register `torque:playbook-review` (Class B, reason "public marketing copy, no names"). The input is `os/auctus/playbook/decks/*.md` and `editions/*.md`.
-- **Kenneth's two steps:** (a) the ratify command; (b) an AI Studio API key from aistudio.google.com, for Gemini.
+- **modellab:** probe and bench `google/gemma-4-31b-it` and the other NVIDIA open-weight candidates.
+- **Route:** stage `rev-review` (Class B, public marketing copy), ordered: nvidia Gemma 4 31B, then cerebras gpt-oss-120b, then nvidia Nemotron Super 49B. Kenneth ratifies; no agent commits a route.
+- **Workload:** `torque:playbook-review` (Class B; reason: "public playbook and deck copy, no names").
 
 ## What runs once it's live
 
-`py -3 -I os/auctus/playbook/council/gemma_seat.py --route rev-review` sends each deck to the lane as an outside-vendor reader seat, using the same rubric as the Claude council. It writes `council/<date>/gemma/<slug>.json`. Every answer is treated as an unverified draft: 3 of 4 pool models invented values under pressure. Nothing it says ships without a Claude check.
+`py -3 -I os/auctus/playbook/council/gemma_seat.py --route rev-review` sends each deck to the lane as an outside-vendor reader seat, with the same rubric as the Claude council. It writes `council/<date>/gemma/<slug>.json`. Every answer is an unverified draft and gets a Claude check before anything changes.
