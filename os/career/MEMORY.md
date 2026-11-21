@@ -205,4 +205,11 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - Regate 8 = SHIP on 3efa8c02, but "do not write the manifest yet". RG8-P1-1 lands first: `git config core.fsmonitor '<cmd>' --` passes the guard, and the auto-commit hook then runs it in unguarded sessions. Regate 9 will be a guard-only delta.
   - status = NOT LIVE. Nothing is lost: the send window is closed until Mon 09:00 and there's no live queue.
   - MANIFEST.json `files` = plain sha256 of each file's bytes, so drift can be checked without run.py.
+- 2026-11-21 ~12:25: KENNETH said "for gpa for it at 3.9 all across all resumes and the approves you do the install, they are fine".
+  - The heal policy is RATIFIED on the recommended set. Auto: memory-lf, stale-temp, tracker-missed, resume-drift, sent-reconcile, shu-recipients. Approve: packet-facts, stale-dates, sender-pin. Report only: tests, memory-size.
+  - OUTCRY-Career-Heal is INSTALLED (09:10 + 15:10; first run 11-21 15:12).
+  - The 7 open fixes were applied: 5 memory files CRLF -> LF, 2 stale _fit-*.docx deleted.
+  - resume_frozen is now EMPTY: no resume stays at 3.8 "as sent" any more. The 8 pages left at 3.8 on 11-20 were rebuilt through `heal.py approve --healer resume-drift` (result in the next bullet).
+  - Outside the walls and NOT touched: .playwright-mcp/uploads/ holds 2 old upload copies at 3.8 + healthcare ("Kenneth Lionel Resume - S&T.pdf", "Kenneth Lionel Resume.pdf").
+  - Left alone on purpose: the resume-2026-08/archive/ backups, and os/career/applications/cronus-pe-intern (the record of what was sent, 3.9 + healthcare).
 - 2026-11-21: Reading .git/config is DENIED to this seat (Bash). I dropped a git-config-watch healer instead of reading the file from a script; fleet git safety is ANVIL's.

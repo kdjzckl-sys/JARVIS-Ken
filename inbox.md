@@ -320,6 +320,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **Self: Reading 21d+ unconfirmed — second non-negotiable in extended breach** — (Chairman 2026-11-20) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md`
 - **Career: Evercore ISI S&T SA — confirm if submitted (deadline was 11-15); hunter + extro to check if re-open** — (Chairman 2026-11-20) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md`
 - **[REMIND] Message Clay Mason (LivX co-founder, Seton Hall MS alum) and Elliot Horowitz (CEO, H Equities, CRE lending) on LinkedIn (skipped 2026-11-20)** — Drafts (#9, #10): `areas/network/connect/drafts/2026-11-20-linkedin-connections.md`. Both Auctus-angle, relationship first; Kenneth sends manually.
+- **[P1] Keeper HELD (UUID eb2b5eaf-8f29-4421-82b0-2a3227996548, 2026-11-20)** — revived 3 times in 60 min and keeps dying. Run `py -3 os/forge/keeper/keeper.py release eb2b5eaf-8f29-4421-82b0-2a3227996548` and reopen by hand.
+- **[P1] auto-commit blocked: `areas/career/drafts/bridgewater-investment-associate-intern-2028.md` (2026-11-20)** — git cannot index this file (reserved Windows name). Rename or delete it. Details: `runtime/auto-commit.log`. (memory `project_autocommit_stop_hook`)
+- **[P1] auto-commit blocked: `os/auctus/playbook/editions/accounting-firms.md` (2026-11-21)** — git cannot index this file (reserved Windows name). Rename or delete it. Details: `runtime/auto-commit.log`. (memory `project_autocommit_stop_hook`)
+- **Auctus call-prep: 8 callbacks due, 1 Lost lead at revisit date (2026-11-21)** — DM-first sheet at `os/auctus/dial/sheets/2026-11-21.md`. Run `/dial` → DM-first.
 
 ---
 
