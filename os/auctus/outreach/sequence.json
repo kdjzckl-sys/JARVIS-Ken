@@ -1,11 +1,12 @@
 {
-  "_what": "The copy for emails 2-7, the follow-ups after the first one (Kenneth 2026-11-20: '7 calls, 7 emails until i give up'). followup.py fills these in per lead and saves them as replies inside the original SHU Outlook thread (Drafts only; Kenneth sends). One job each: 2 the bump, 3 who owns this, 4 the value (playbook offer), 5 the math (three numbers that size the leak), 6 the offer (the diagnostic, no price), 7 the close-out.",
+  "_what": "Follow-ups 2-7, the emails after the first one. Kenneth 2026-11-21: they should read like a person trying to have a conversation, not a sales sequence. Every email asks a real question or shares one observation and invites a reply. One soft call invite (6), no booking links, no fees, no 'we fix', no keyword CTAs. followup.py fills these per lead and saves them as replies in the original SHU Outlook thread (Drafts only).",
   "_written": "2026-11-20 by TORQUE, on Kenneth's 'the system i meant is for the outreach to have multiple emails after the first email to get them to work with Auctus'.",
   "_rules": [
-    "Kenneth's shape (Oct 20, 11-12): short, plain, his own words, a day-and-time ask. No 'Quick call about', no stacked hooks, no paraphrasing their posts.",
-    "No price in writing: the diagnostic fee is quoted on the call (decisions/2026-11-18-auctus-diagnostic-size-tiers.md; the live site shows none either).",
-    "No proof Auctus doesn't have: no client names, no results, no case studies, no statistics.",
-    "Each step is a layout plus interchangeable parts. followup.py tries every combination for a lead and keeps the one that shares the fewest five-word runs with the day's batch and the last 30 days of the same step (human_voice.batch_boilerplate, max 30%), so two leads comparing notes don't see the same email."
+    "Sound like Kenneth writing one person, not a sequence: a question he actually wants answered, or one honest observation.",
+    "No pitch words: no 'we fix', 'we build', 'our diagnostic', 'fixed fee', 'credited', 'book', 'calendar link', 'reply X to get Y'.",
+    "At most one ask for a call in the whole sequence (email 6), and it is soft. Everything else asks for a reply.",
+    "No claims Auctus can't back: no clients, results or statistics. 'Reading reviews' is true (the playbook research).",
+    "Variants exist so two leads comparing notes don't see the same email (human_voice.batch_boilerplate, max 30%)."
   ],
   "footer": {
     "_why": "Same footer as Kenneth's approved first emails (Drafts > Auctus send N): postal address and an opt-out line, both required on commercial email (CAN-SPAM). The address is read from bin/outbound/gate.config.json at run time, never copied here.",
@@ -15,7 +16,6 @@
       "If you'd rather not hear from me, reply and I won't email again."
     ]
   },
-  "booking_link": "https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outlook&utm_content=fu{n}",
   "ask_times": {
     "ET": [
       "12:30",
@@ -36,32 +36,26 @@
   "steps": {
     "_how": "",
     "2": {
-      "job": "the bump",
+      "job": "a real question",
       "layouts": [
-        "{opener} {q}\n\n{bridge}\n\n{ask}",
-        "{opener} {q} {bridge}\n\n{ask}"
+        "{opener} {q}\n\n{close}",
+        "{opener} {q} {close}"
       ],
       "parts": {
         "opener": [
           "Following up on my note from {when}.",
           "Circling back on my email from {when}.",
-          "Coming back to my note from {when}.",
-          "Picking up where my email from {when} left off."
+          "Not sure my note from {when} reached you."
         ],
-        "bridge": [
-          "That's usually the first thing we fix.",
-          "That gap is usually where we start.",
-          "It's the first thing we look at."
-        ],
-        "ask": [
-          "Would {d1} or {d2} at {time} work for 20 minutes?",
-          "Do you have 20 minutes {d1} or {d2} at {time}?",
-          "Could we talk for 20 minutes {d1} or {d2} at {time}?"
+        "close": [
+          "Curious how you handle it.",
+          "I'd like to hear how your team does it.",
+          "No agenda, I'm just curious how it works on your end."
         ]
       }
     },
     "3": {
-      "job": "who owns this",
+      "job": "who to talk to",
       "layouts": [
         "{open} {ask_who}\n\n{close}"
       ],
@@ -72,110 +66,86 @@
           "Small question for you."
         ],
         "ask_who": [
-          "If {owner_area} sits with someone else on your team, who should I be talking to?",
-          "Is {owner_area} yours, or does someone else own it? Happy to reach out to them instead.",
-          "Who on your team owns {owner_area}? If it's not you, I'll go to them directly."
+          "If {owner_area} sits with someone else on your team, who would be the right person to ask?",
+          "Is {owner_area} yours, or does someone else own it? Happy to ask them instead.",
+          "Who on your team knows {owner_area} best? If it's not you, I'll reach out to them."
         ],
         "close": [
+          "Thanks either way.",
           "Either way, thanks for reading.",
-          "A name is all I need.",
-          "Thanks either way."
+          "Appreciate it."
         ]
       }
     },
     "4": {
-      "job": "the value",
+      "job": "share something useful",
       "layouts": [
-        "{frame}\n\n{offer}"
+        "{intro} {offer}"
       ],
       "parts": {
-        "frame": [
-          "Most angry reviews of a {noun} aren't about {not_about}. They're about four things: {four}.",
-          "When {who} leave a bad review for a {noun}, it's usually not about {not_about}. It comes down to four things: {four}.",
-          "Something I keep seeing in reviews: the complaint about a {noun} is rarely {not_about}. It's almost always one of four things: {four}."
-        ],
-        "four": [
-          "nobody called back, nobody showed up on time, {leak3}, and nobody explained what was going on",
-          "a call nobody returned, someone who showed up late, {leak3_noun}, or no one explaining what came next",
-          "unreturned calls, missed times, {leak3_noun}, and no updates while it was happening"
+        "intro": [
+          "I've been writing up what I'm learning about how {plural} handle {leak5}.",
+          "I put together some short notes on where {who} get stuck with {plural}, mostly from reading a lot of reviews.",
+          "I've spent the last few weeks reading reviews of {plural} to see where {who} get frustrated."
         ],
         "offer": [
-          "I wrote a short playbook on fixing each one for {plural}. Want me to send it over?",
-          "I put the fix for each into a short playbook for {plural}. Should I send you a copy?",
-          "There's a short playbook on fixing all four, written for {plural}. Happy to send it if it's useful."
+          "Happy to send it over if it's useful.",
+          "Want a copy? It's short.",
+          "I can send it if you'd find it interesting."
         ]
       }
     },
     "5": {
-      "job": "the math",
+      "job": "an observation, and a question",
       "layouts": [
-        "{intro} {method}\n\n{offer}"
+        "{obs}\n\n{ask}"
       ],
       "parts": {
-        "intro": [
-          "Here's a way to put a number on it.",
-          "One way to size this without anyone's help:",
-          "If it helps to see the size of it:"
+        "obs": [
+          "Something I keep noticing: when {who} complain about a {noun}, it's rarely about {not_about}. It's usually that nobody called back, or {leak3}.",
+          "Reading reviews of {plural}, the complaints are almost never about {not_about}. They're about follow-up: calls nobody returned, {leak3_noun}, updates nobody sent.",
+          "The pattern I keep seeing with {plural}: the work is fine, but {who} are left waiting to hear what's happening."
         ],
-        "method": [
-          "Take {unit_month} a month, the share that waited more than a day for a reply, and {value_unit}. Multiply the three and you have what slow replies cost you each month.",
-          "Three numbers do it: {unit_month} a month, how many waited more than a day, and {value_unit}. Their product is roughly what slow follow-up costs each month.",
-          "Count {unit_month} last month, mark the ones nobody answered within a day, and multiply by {value_unit}. That's the monthly cost of the leak."
-        ],
-        "offer": [
-          "The playbook has a one-page worksheet for it. Want it?",
-          "I can send the one-page worksheet if you want to run it.",
-          "There's a worksheet for this in the playbook. Happy to send it."
+        "ask": [
+          "Does that match what you see?",
+          "Is that true for you, or am I off?",
+          "Curious whether that lines up with your experience."
         ]
       }
     },
     "6": {
-      "job": "the offer",
+      "job": "a soft invite to talk",
       "layouts": [
-        "{intro} {method} {fee}\n\n{ask} {fallback}"
+        "{lead} {ask}"
       ],
       "parts": {
-        "intro": [
-          "To make it concrete, here's how we'd start.",
-          "Here's what working together would look like.",
-          "In case it helps, here's the first step."
-        ],
-        "method": [
-          "We go through {data}, find where {who} are waiting or dropping off, and hand you the fixes ranked by what each one costs you.",
-          "A short diagnostic on {data}: where {who} wait, where they drop off, and what that costs you, ranked.",
-          "We read {data}, mark every place {who} were left waiting, and put a cost next to each fix."
-        ],
-        "fee": [
-          "It's a fixed fee, credited to the build if you keep going.",
-          "The fee comes off the build if you go ahead.",
-          "It's one fixed fee, and it's credited if you build with us."
+        "lead": [
+          "If it'd help to compare notes on {leak5}, I'd enjoy the conversation.",
+          "I'd like to hear how you think about {leak5}, if you're open to a short call.",
+          "I'm trying to learn how firms like yours handle {leak5}, and you'd know better than most."
         ],
         "ask": [
-          "Would {d1} or {d2} at {time} work for 20 minutes?",
-          "Do you have 20 minutes {d1} or {d2} at {time}?",
-          "Could we talk for 20 minutes {d1} or {d2} at {time}?"
-        ],
-        "fallback": [
-          "If not, any open time is here: {link}",
-          "Otherwise, any open time is here: {link}"
+          "Any chance you're free {d1} or {d2} afternoon?",
+          "Would {d1} or {d2} afternoon work for a call?",
+          "Happy to work around your week if so."
         ]
       }
     },
     "7": {
-      "job": "the close-out",
+      "job": "a graceful close",
       "layouts": [
-        "{stop} {back}"
+        "{stop} {door}"
       ],
       "parts": {
         "stop": [
-          "I'll stop here so I'm not crowding your inbox.",
+          "I'll leave it here so I'm not filling your inbox.",
           "This is my last note on it.",
-          "I won't keep filling your inbox."
+          "I won't keep emailing."
         ],
-        "back": [
-          "If {leak5} ever moves up your list, reply \"leaks\" and I'll send the playbook.",
-          "If {leak5} becomes a priority, just reply \"leaks\" and I'll send over the playbook for {plural}.",
-          "If {leak5} comes up later, a one-word reply (\"leaks\") gets you the playbook."
+        "door": [
+          "If {leak5} ever comes up and you want to talk it through, I'm easy to reach.",
+          "If you ever want to compare notes on {leak5}, just reply here.",
+          "Either way, I hope the rest of the year goes well."
         ]
       }
     }
@@ -325,7 +295,7 @@
       "who": "customers",
       "not_about": "the product",
       "leak3": "the quote changed",
-      "leak5": "the portfolio review",
+      "leak5": "follow-up across your portfolio companies",
       "data": "one portfolio company's last 90 days of calls, quotes and service tickets",
       "q": [
         "Across your portfolio, which company loses the most customers between the first call and the first job?",

@@ -149,6 +149,11 @@
     "/markets"
   ],
   "scheduled_tasks": [
+    "JARVIS-WF-outcry-startup-programs",
+    "JARVIS-WF-outcry-st-programs",
+    "JARVIS-WF-outcry-jobs-open",
+    "JARVIS-WF-outcry-packets-finish",
+    "JARVIS-WF-outcry-events",
     "JARVIS-Agent-Hunter",
     "JARVIS-Agent-Extro",
     "JARVIS-Agent-Pirate",

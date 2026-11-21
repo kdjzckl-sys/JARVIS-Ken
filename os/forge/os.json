@@ -221,7 +221,8 @@
   ],
   "scheduled_tasks": [
     "JARVIS-Agent-Reaper",
-    "JARVIS-Agent-Vision"
+    "JARVIS-Agent-Vision",
+    "JARVIS-WF-wfloop-model-bakeoff"
   ],
   "hard_rules": [
     "stark NEVER self-certifies security. Every auth / payments / secrets / RLS surface goes to ultron's audit as the gate.",

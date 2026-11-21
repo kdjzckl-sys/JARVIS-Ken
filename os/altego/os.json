@@ -102,6 +102,7 @@
     "/studio"
   ],
   "scheduled_tasks": [
+    "JARVIS-WF-prism-funding-apply",
     "JARVIS-Agent-Maybach",
     "JARVIS-Agent-Bugatti",
     "JARVIS-Agent-Ferrari"

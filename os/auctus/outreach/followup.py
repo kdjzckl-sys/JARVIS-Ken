@@ -136,7 +136,7 @@ def candidates(step: int, row: dict, sec_key: str, seq: dict, send_on: dt.date) 
     base = {k: v for k, v in sec.items() if isinstance(v, str)}
     base.update({"d1": d1, "d2": d2, "time": pick(times, key),
                  "when": when_phrase((row.get("thread") or {}).get("last_sent", ""), send_on),
-                 "link": seq["booking_link"].replace("{n}", str(step))})
+                 "link": ""})
     names = list(st["parts"])
     # a part that names another part ("{four}" inside "frame") is filled after it
     allp = tuple(names)                    # (list.sort empties `names` while it runs)

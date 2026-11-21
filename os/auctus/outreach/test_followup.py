@@ -1,5 +1,6 @@
 """Checks for followup.py. py -3 -I os/auctus/outreach/test_followup.py"""
 import datetime as dt
+import re
 import importlib.util
 import json
 import sys
@@ -36,6 +37,12 @@ for step in range(2, 8):
             check(f"fu{step} {sec} no braces left", "{" in body or "}" in body, False)
             check(f"fu{step} {sec} no price", "$" in body, False)
             check(f"fu{step} {sec} short", len(F.HV.words(body)) <= 90, True)
+            # Kenneth 2026-11-21: a person having a conversation, not a sales sequence
+            check(f"fu{step} {sec} no link", "http" in body, False)
+            pitch = re.search(r"(?i)\b(we fix|we build|diagnostic|fixed fee|credited|calendar|book a|reply \"|first thing we)\b", body)
+            check(f"fu{step} {sec} no pitch words", pitch.group(0) if pitch else None, None)
+            if step != 6:
+                check(f"fu{step} {sec} no meeting ask outside email 6", bool(re.search(r"(?i)\bfree (?:mon|tue|wed|thu|fri)|\bwork for a call\b", body)), False)
 
 # the greeting is the first email's own line; a generic inbox gets "Hi,"
 check("greeting from thread", F.greeting(row), "Hi Jo,")
@@ -52,11 +59,10 @@ check("when earlier this month", F.when_phrase("2026-11-05", mon), "earlier this
 check("ask days Monday", F.ask_days(mon, set(SEQ["ask_skip_days"])), ("Tuesday", "Wednesday"))
 check("ask days over Thanksgiving", F.ask_days(dt.date(2026, 11, 25), set(SEQ["ask_skip_days"])), ("Monday", "Tuesday"))
 
-# Pacific leads get a Pacific time; step 4 carries the booking link
-ca = {**row, "state": "CA"}
-b4, _, _ = F.choose(F.candidates(6, ca, "title-escrow", SEQ, mon), [], [])
-check("PT time", "Pacific" in b4, True)
-check("fu6 link", "utm_content=fu6" in b4, True)
+# the one soft invite (email 6) names two days; it never carries a link
+b6, _, _ = F.choose(F.candidates(6, row, "title-escrow", SEQ, mon), [], [])
+check("fu6 is the soft invite", bool(re.search(r"(?i)call|conversation|notes", b6)), True)
+check("fu6 no link", "http" in b6, False)
 
 # two same-sector leads on the same day don't get the same email
 r2 = {**row, "id": "y-co", "thread": {**row["thread"], "greeting": "Hi Al,"}}
