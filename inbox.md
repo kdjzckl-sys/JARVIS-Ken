@@ -444,3 +444,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-21 12:24] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-21-ies-prints-clean-into-the-liquidation-and-a-us-business-listed-in-london.md (turns=30, cost=$3.7303)
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-21): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-11-21 12:59] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-21T12-09-36.log) (turns=7, cost=$1.0469)
+[2026-11-21 13:02] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.77)
