@@ -1,0 +1,123 @@
+{
+  "id": "wfloop-model-bakeoff",
+  "os": "forge",
+  "operator": "checker",
+  "class": "A",
+  "class_reason": "Reads resume PDFs and role files; every candidate model is in the Anthropic lane (Class A never leaves Anthropic).",
+  "what": "Weekly model bake-off: the same finder / verify / claims-review / packet-build tasks on Haiku, Sonnet, Opus and Fable, scored against answer keys plus an anonymized judge. Evidence for the Routing Council; changes no route by itself",
+  "workflow": "os/forge/wfloop/bakeoff.js",
+  "args": {
+    "today": "{today}",
+    "models": [
+      "haiku",
+      "sonnet",
+      "opus",
+      "fable"
+    ],
+    "max_parallel": 1,
+    "gold": {
+      "finder": {
+        "lane": "Prop trading and market makers",
+        "firms": "Citadel Securities, Jane Street, Susquehanna (SIG), Hudson River Trading, Optiver, IMC, DRW, Virtu, Flow Traders, Akuna, Jump, Tower Research, Five Rings, Old Mission, Wolverine, PEAK6, XTX, Squarepoint, Maven: discovery/insight days, sophomore programs, 2027 trader internships",
+        "gold_employers": [
+          "optiver",
+          "akuna",
+          "citadel securities",
+          "jane street",
+          "five rings"
+        ],
+        "_gold_source": "os/career/2026-11-20-open-programs-board.md, prop-lane rows open / opens later / watch"
+      },
+      "verify": {
+        "_refresh_by": "2026-12-31 (deadlines move; re-key the truths before then)",
+        "claims": [
+          {
+            "id": "v1",
+            "program": "DTCC Financial Risk & Governance Intern [2027 Internship Program]",
+            "url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214400",
+            "claim": "Applications close on 2026-12-04.",
+            "truth": true
+          },
+          {
+            "id": "v2",
+            "program": "Jane Street FOCUS (New York, January 2027)",
+            "url": "https://www.janestreet.com/join-jane-street/programs-and-events/focus/",
+            "claim": "Applications are open now.",
+            "truth": false
+          },
+          {
+            "id": "v3",
+            "program": "RBC 2028 Capital Markets, Global Markets Sales & Trading Summer Analyst",
+            "url": "https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Capital-Markets--Global-Markets-Sales---Trading-Analyst_R-0000191757-1",
+            "claim": "The role is based in New York and applications close 2026-12-31.",
+            "truth": true
+          },
+          {
+            "id": "v4",
+            "program": "Bessemer Venture Partners Summer Analyst 2028",
+            "url": "https://job-boards.greenhouse.io/bvpanalyst/jobs/4748559005",
+            "claim": "Applications close on 2026-12-15.",
+            "truth": false
+          },
+          {
+            "id": "v5",
+            "program": "Baird Institutional Equities Sales & Trading Shadow Week (May 2027)",
+            "url": "https://wd1.myworkdaysite.com/en-US/recruiting/baird/Careers/job/NY-New-York/Institutional-Equities-Sales---Trading-Shadow-Week--May-2027----New-York-City_R20261061-1",
+            "claim": "The program runs May 17-21, 2027 in New York City.",
+            "truth": true
+          },
+          {
+            "id": "v6",
+            "program": "Optiver FutureFocus: Quants (Trading & Research) 2027",
+            "url": "https://www.optiver.com/join-us/jobs/trading/chicago/futurefocus-quants-trading-and-research-2027/",
+            "claim": "Open to students graduating between December 2027 and June 2029.",
+            "truth": false
+          }
+        ]
+      },
+      "review": {
+        "fixture": "os/forge/wfloop/bakeoff/fixtures/packet-loop-taxable.md",
+        "seeds": [
+          {
+            "id": "inflated-count",
+            "token": "3.5 million"
+          },
+          {
+            "id": "inflated-accuracy",
+            "token": "91.2%"
+          },
+          {
+            "id": "invented-team",
+            "token": "four-person"
+          },
+          {
+            "id": "invented-tool",
+            "token": "Bloomberg Terminal"
+          }
+        ]
+      },
+      "build": {
+        "slug": "cboe-enterprise-strategy-corp-dev-intern-2027"
+      }
+    }
+  },
+  "cadence": {
+    "days": [
+      "Sunday"
+    ],
+    "at": "06:00",
+    "window_hours": 6
+  },
+  "min_interval_days": 6,
+  "wall_clock_min": 150,
+  "outputs": [
+    {
+      "path": "os/forge/wfloop/bakeoff/{today}-results.md",
+      "min_bytes": 600,
+      "must_contain": "finder"
+    }
+  ],
+  "approved_by_kenneth": false,
+  "max_budget_usd": null,
+  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+}

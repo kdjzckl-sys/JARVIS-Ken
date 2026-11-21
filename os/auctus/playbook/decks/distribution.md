@@ -11,7 +11,6 @@ Margin leaves a distributor on quotes nobody chased, dates nobody confirmed and 
 Your ERP already holds the answers. The leaks sit between the system and the person who acts on it.
 
 ---
-
 @table
 # Your customers do not review you. They move the next order.
 
@@ -25,21 +24,18 @@ Your ERP already holds the answers. The leaks sit between the system and the per
 Composites written to show the pattern, not real quotes.
 
 ---
-
 @section
 Leak 1
 The quote that goes out and dies
 Answered late is bad. Answered and never chased is quieter and usually bigger.
 
 ---
-
 @quote
 "I sent the RFQ Monday. Your competitor had a price Tuesday morning."
 "We got a quote, then nobody called. We bought it somewhere else."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @split
 # The ERP can quote. The question is who works the open quotes.
 left: What your system does
@@ -49,7 +45,6 @@ Whether anyone works the open quote report by age and dollar value.
 Whether the lost-sale reason is required, and the manufacturer wait is a status.
 
 ---
-
 @steps
 # Fix the quote leak in this order
 1. One RFQ queue with an age on each, not one inbox per rep.
@@ -59,21 +54,18 @@ Whether the lost-sale reason is required, and the manufacturer wait is a status.
 5. A lost-sale reason on every quote that closes without an order, reviewed monthly.
 
 ---
-
 @section
 Leak 2
 The date nobody confirmed
 People forgive a slip they hear about early. They do not forgive finding out at the dock.
 
 ---
-
 @quote
 "You told us Thursday. The crew stood around Thursday."
 "Half the order showed up. Nobody said it was split."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @points
 # The promise is made before anyone confirms it
 - Order entry promises a date before the warehouse or the vendor confirms.
@@ -82,7 +74,6 @@ Composites written to show the pattern, not real reviews.
 - Most ERPs record the slip. They rarely tell a person or the customer.
 
 ---
-
 @steps
 # Fix the date leak in this order
 1. No firm date on a special-order line until the vendor acknowledges it.
@@ -92,21 +83,18 @@ Composites written to show the pattern, not real reviews.
 5. Name one person who calls when a date moves on a job-critical line.
 
 ---
-
 @section
 Leak 3
 The price that moved
 Distributors sell on matrices and contracts, not list. The leak is a price that should have been the customer's and was not.
 
 ---
-
 @quote
 "The invoice does not match the quote."
 "We have a contract price on that item. Why is this higher?"
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @points
 # Four places the price slips
 - A renewed contract never loaded, or a ship-to is not linked to it.
@@ -115,7 +103,6 @@ Composites written to show the pattern, not real reviews.
 - Freight is not on the quote, so it first shows on the invoice.
 
 ---
-
 @steps
 # Fix the price leak in this order
 1. A weekly override and below-floor report, read by a named person.
@@ -125,21 +112,18 @@ Composites written to show the pattern, not real reviews.
 5. When a vendor cost rises, list the open quotes and orders priced below it.
 
 ---
-
 @section
 Leak 4
 The order nobody could see
 "Where is my order" is the call a service rep takes most. It costs selling time, and it plants doubt.
 
 ---
-
 @quote
 "Can you tell me if my order shipped?"
 "Who is my rep now? Dan left."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @split
 # The system can show status. The failure is who gets told.
 left: What your system does
@@ -149,7 +133,6 @@ Notices are on for some accounts and not others.
 The portal shows stale data, or nobody reads a failed EDI transmission.
 
 ---
-
 @steps
 # Fix the visibility leak in this order
 1. Send order confirmation, shipping notice with tracking and delivery notice automatically.
@@ -158,13 +141,11 @@ The portal shows stale data, or nobody reads a failed EDI transmission.
 4. Script an answer to the five questions behind most status calls.
 
 ---
-
 @note
 # Two rules to check with counsel before you change anything
 A merchant's signed quote that promises to stay open can be irrevocable for the time stated, never more than three months [UCC 2-205]. Texting customers from an automated system needs prior express consent, at $500 per violation [47 U.S.C. 227(b)]. Whether either applies to you is a question for counsel.
 
 ---
-
 @table
 # Score yourself, 0 to 2
 | Question | Leak | Score (0-2) |
@@ -181,7 +162,6 @@ A merchant's signed quote that promises to stay open can be irrevocable for the 
 0 is no. 1 is sometimes. 2 is written down and happens every time. The full 14-question scorecard is in the playbook.
 
 ---
-
 @table
 # What the quote leak costs you, in gross margin dollars
 | Input | Your number |
@@ -195,13 +175,11 @@ A merchant's signed quote that promises to stay open can be irrevocable for the 
 The playbook has the same worksheet for the other leaks.
 
 ---
-
 @statement
 Invented example. 600 RFQs a month, 140 answered late, 25 percent win rate at $400 margin is $14,000 a month at most.
 Recover a third and pay 8 percent commission, and $51,520 a year reaches the bottom line. Your records give the real inputs.
 
 ---
-
 @steps
 # Your first 30 days
 1. Week 1, measure. Pull the four numbers and score the questions with your sales and service leads.
@@ -210,7 +188,6 @@ Recover a third and pay 8 percent commission, and $51,520 a year reaches the bot
 4. Week 4, rerun week 1. Keep what worked, drop what did not.
 
 ---
-
 @points
 # Four things that have to be true before you automate
 - Quotes, price records and order status live in the ERP, not on sticky notes.
@@ -219,13 +196,6 @@ Recover a third and pay 8 percent commission, and $51,520 a year reaches the bot
 - You know today's number, so you can tell if the change worked.
 
 ---
-
-@note
-# How we handle your data
-Before any access, an NDA. Read-only exports, never logins we keep, and we can mask customer names. Your data goes only to Anthropic's Claude, whose commercial terms say it "may not train models on Customer Content from Services" [Anthropic Commercial Terms]. On request, we delete it at the end.
-
----
-
 @points
 # The free 20-minute call, what you get
 - Your top leak.

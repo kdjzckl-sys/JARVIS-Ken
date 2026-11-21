@@ -286,12 +286,6 @@ You can do all of this yourself. A diagnostic is the same work, faster, with the
 
 **What I will not tell you.** What percent your complaints will fall. If the right answer is "do it in-house," I will say so.
 
-### How we handle your data
-
-> **Rule of thumb.** An NDA before any access. Read-only exports, never logins we keep. Client data is processed only with Anthropic's Claude under its commercial terms, which by default do not use customer inputs or outputs to train models. Deleted at the end of the engagement on request. For title, we also sign your vendor terms: ALTA Pillar 3 service-provider requirements and your underwriter's. If you need a SOC 2 report from us, ask, and I will tell you straight whether we have one.
-
-<!-- pagebreak -->
-
 ## Templates you can use today
 
 Fill in the parentheses. Do not promise a date you do not control. Keep dollar figures, loan numbers and balances out of plain email and text.

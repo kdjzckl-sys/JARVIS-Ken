@@ -287,8 +287,6 @@ If you think in firm value, as a firm with outside investors does: profit recove
 7. **A person reads anything that interprets.** Findings, opinions and tax results never go out unread.
 8. **You know today's number.** The week 1 baseline tells you whether it worked.
 
-> **Rule of thumb.** How we handle your data. We sign an NDA before any access. We work from read-only exports, never logins we keep. Your data is processed only with Anthropic's Claude under its commercial terms, which say Anthropic "may not train models on Customer Content from Services." Check that wording at anthropic.com. We delete your data at the end of the engagement on request. For a CPA firm, the diagnostic needs firm operations data (inquiry logs, budgets, write-downs, stage and status records), not return contents. If any return information is in scope, we agree its handling in writing first, after your counsel has read the consent rules.
-
 <!-- pagebreak -->
 
 ## The free 20-minute call: what you get

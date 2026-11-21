@@ -313,8 +313,6 @@ Leak 2 is a count first: dates moved or missed per month, and which clients they
 5. **Consent is settled.** Where client information enters a tool, consent is informed and specific, not a clause in the letter.
 6. **Every message has an owner, and a person reads anything that interprets.** A legal position, a deadline or a fee change never goes out unread.
 
-> **Rule of thumb.** How we handle your data. We sign an NDA before any access. We use read-only exports, never logins we keep. Client data is processed only with Anthropic's Claude under its commercial terms. Anthropic's privacy center says it does not use inputs or outputs from its commercial products to train models by default. Verify that wording at anthropic.com before you rely on it. We delete everything at the end of the engagement on request. For law firms, client confidentiality comes first: we start with your own intake and billing timestamps, not matter content, and we work inside your clients' guidelines.
-
 <!-- pagebreak -->
 
 ## What a diagnostic looks like for a law firm

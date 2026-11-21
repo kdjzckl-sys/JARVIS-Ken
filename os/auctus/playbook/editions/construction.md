@@ -329,10 +329,6 @@ Edit the brackets. None promise a result or a date the field has not confirmed. 
 
 <!-- pagebreak -->
 
-## How we handle your data
-
-> **Rule of thumb.** An NDA before any access. Read-only exports, never logins we keep. Your data is processed only with Anthropic's Claude under its commercial terms, which by default do not train on customer inputs or outputs (verify the current wording at privacy.claude.com). Deleted at the end of the engagement on request. Where a job file holds an owner's confidential plans, we sign that owner's terms first.
-
 ## The free 20-minute call: what you get
 
 **What to send before the call (optional).** Your office or location list.

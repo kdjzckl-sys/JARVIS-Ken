@@ -8,13 +8,11 @@
     "today": "{today}"
   },
   "cadence": {
-    "days": [
-      "Wednesday"
-    ],
-    "at": "07:00",
-    "window_hours": 8
+    "daily": true,
+    "at": "04:00",
+    "window_hours": 4
   },
-  "min_interval_days": 6,
+  "min_interval_days": 1,
   "wall_clock_min": 120,
   "outputs": [
     {
@@ -28,5 +26,6 @@
   "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
   "approved_by_kenneth": false,
   "max_budget_usd": null,
-  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+  "approval_ref": "os/forge/wfloop/APPROVAL.md",
+  "cadence_note": "daily per Kenneth 2026-11-21; staggered start"
 }

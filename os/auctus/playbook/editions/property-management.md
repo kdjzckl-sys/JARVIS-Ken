@@ -297,8 +297,6 @@ Automation speeds up a process. It does not create one. Check these first.
 
 If three or more are false, fix them first. That is the actual work.
 
-> **Rule of thumb.** How we handle your data. We sign an NDA before any access. We work from read-only exports, never logins we keep. Your data is processed only with Anthropic's Claude under its commercial terms, which say Anthropic "may not train models on Customer Content from Services." Check that wording at anthropic.com. We delete your data at the end of the engagement on request. Where a build touches resident or owner personal data, we agree its handling in writing first.
-
 <!-- pagebreak -->
 
 ## What a diagnostic looks like, and what the build is

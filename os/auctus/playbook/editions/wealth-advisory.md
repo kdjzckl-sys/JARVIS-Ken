@@ -40,7 +40,7 @@ Your one-star reviews are filed in your CRM and attrition report, not on Google.
 
 > **Watch out.** The SEC marketing rule is 17 CFR 275.206(4)-1, "Investment adviser marketing." Paragraph (e)(17) defines a testimonial as a statement by a current client, or by an investor in a private fund the adviser advises, that is (i) about their experience with the adviser or its supervised persons, (ii) a solicitation of any client or investor, or (iii) a referral of one. Paragraph (b) allows testimonials with clear disclosure, oversight and, where anyone is paid, a written agreement. This playbook uses client feedback as internal input only. Do not solicit, publish or repost testimonials as marketing without your compliance team's review.
 
-> **Watch out.** Regulation S-P, as amended, requires written policies and procedures for overseeing service providers, including due diligence and monitoring (17 CFR 248.30(a)(5)). A service provider is anyone permitted access to customer information through services to you, including an outside reviewer like me. See "How we handle your data," and settle it with compliance before any record leaves the firm.
+> **Watch out.** Regulation S-P, as amended, requires written policies and procedures for overseeing service providers, including due diligence and monitoring (17 CFR 248.30(a)(5)). A service provider is anyone permitted access to customer information through services to you, including an outside reviewer like me. Settle it with compliance before any record leaves the firm.
 
 <!-- pagebreak -->
 
@@ -290,16 +290,6 @@ Automation speeds up a process. It does not fix one that does not exist.
 If three or more are false, fix them first. A fast acknowledgment also promises a fast answer, so someone must answer the replies.
 
 <!-- pagebreak -->
-
-## How we handle your data
-
-> **Rule of thumb.** (1) An NDA before any access. (2) Read-only exports your staff pulls, never logins we keep, with client names and account numbers masked where the analysis allows. (3) Client data is processed only with Anthropic's Claude under Anthropic's commercial terms, which say Anthropic "may not train models on Customer Content from Services" (Section B), with data processed under Anthropic's Data Processing Addendum. Verify the current wording at anthropic.com. The terms page I read states no retention period for inputs, so I will give your CCO the current documents and not a number from memory. (4) Everything we hold is deleted at the end of the engagement on request.
-
-**Reg S-P terms we will sign.** Amended Regulation S-P requires you to ensure a service provider notifies you "as soon as possible, but no later than 72 hours" after it becomes aware of a breach in a customer information system, and then you run your incident response program. If we notify affected individuals for you, under 17 CFR 248.30(a)(5)(iii) the duty stays with you, and customer notice is due within 30 days. Compliance dates were December 3, 2025 for larger entities (RIAs with $1.5 billion or more in assets under management) and June 3, 2026 for smaller ones. Both have passed. We agree to the 72-hour notice, a seat in your incident response plan and support for the 30-day notice.
-
-**Records and supervision.** We draft. We never send. Every message goes from your archived channel after a person on your team reads it.
-
-**What I will not claim.** I will not claim a certification I cannot show. Your vendor questionnaire gets written answers, including whether we hold a SOC 2 report, before a second meeting.
 
 ## What a diagnostic looks like for an advisory firm
 

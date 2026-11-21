@@ -300,12 +300,6 @@ Leak 2 also costs expedite freight and credits. Add them as a line if you track 
 7. **EDI and portal accounts are mapped.** You know who gets which notices, by which route.
 8. **You know today's number.** The week 1 baseline shows whether the change worked.
 
-## How we handle your data
-
-> **Rule of thumb.** Before any access, an NDA. Read-only exports, never logins we keep. Your data is processed only with Anthropic's Claude under its commercial terms, which say Anthropic "may not train models on Customer Content from Services" (anthropic.com/legal/commercial-terms). At the end of the engagement, on request, we delete it. Customer price files and vendor cost are among the most sensitive things a distributor holds. We ask only for what the diagnostic needs, and we can mask customer names before we read a file.
-
-<!-- pagebreak -->
-
 ## What a diagnostic looks like for a distributor
 
 You can do everything above yourself, and many distributors do. It gets hard when the ERP, the sales inbox and vendor acknowledgments have to connect so the fixes run without anyone copying data between screens. I build that part.

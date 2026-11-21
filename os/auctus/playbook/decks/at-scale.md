@@ -11,7 +11,6 @@ Most of your worst reviews are not about the work.
 They are about four gaps in how the phone, the schedule and the bill pass information along.
 
 ---
-
 @points
 # Customers describe the four leaks in plain words
 - Nobody answered. The call went to voicemail and the form sat in a queue.
@@ -20,21 +19,18 @@ They are about four gaps in how the phone, the schedule and the bill pass inform
 - No one explained. The customer got a bill and no story.
 
 ---
-
 @section
 Leak 1
 Nobody answered
 The call went to voicemail and the form sat in a queue.
 
 ---
-
 @number
 21x
 Higher odds of qualifying a lead called in 5 minutes, not 30. Qualify, not close. Measure your own.
 source: InsideSales/MIT 2007, six unnamed vendors, not peer reviewed
 
 ---
-
 @split
 # Your tools already do part of this
 left: What they already do
@@ -46,7 +42,6 @@ Alerts go to someone who is out.
 Replies sit in a queue with no clock.
 
 ---
-
 @steps
 # Fix the missed call with a fast text and one named owner
 1. Text the caller inside a minute, asking what they need help with.
@@ -56,14 +51,12 @@ Replies sit in a queue with no clock.
 5. Check the Telephone Consumer Protection Act and HIPAA with counsel before going live.
 
 ---
-
 @section
 Leak 2
 Nobody showed up on time
 The customer was never told the visit would slip.
 
 ---
-
 @quote
 "Window was 8 to 12. Nobody came. Nobody called."
 "Showed up two hours late with no heads up."
@@ -71,7 +64,6 @@ The customer was never told the visit would slip.
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @steps
 # Tell the customer before the visit slips
 1. Remind the day before and the morning of, with one tap to confirm or reschedule.
@@ -80,14 +72,12 @@ Composites written to show the pattern, not real reviews.
 4. Keep a same-day waitlist that fills cancelled slots.
 
 ---
-
 @section
 Leak 3
 The price changed
 The number at the end was not the number at the start.
 
 ---
-
 @quote
 "Quoted $4,200, invoiced $5,800."
 "They added work I never agreed to."
@@ -95,7 +85,6 @@ The number at the end was not the number at the start.
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @steps
 # Hold the work until the new price is approved
 1. Let the customer approve a quote on a phone.
@@ -104,20 +93,17 @@ Composites written to show the pattern, not real reviews.
 4. Report every invoice above the approved quote.
 
 ---
-
 @note
 # The FTC Cooling-Off Rule can apply
 It covers sales of $25 or more made at the buyer's home, with a written right to cancel for three business days. It reaches add-ons sold during a visit, not the repair call itself, and not a clinic or office visit. Many states also require written change orders, so check each one. [16 CFR Part 429]
 
 ---
-
 @section
 Leak 4
 Nobody explained
 A bill arrived with no story behind it.
 
 ---
-
 @quote
 "Never told me what was wrong or what they were doing."
 "I had no idea what I was paying for."
@@ -125,7 +111,6 @@ A bill arrived with no story behind it.
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @steps
 # Send a plain summary after every job
 1. Send what we found, what it cost and why, and what is next.
@@ -134,7 +119,6 @@ Composites written to show the pattern, not real reviews.
 4. Ask for a review then, where your industry's rules allow it.
 
 ---
-
 @table
 # Score yourself on the eight questions that matter most
 | Question | Leak | Score (0-2) |
@@ -150,7 +134,6 @@ Composites written to show the pattern, not real reviews.
 0 for yes always, 1 for sometimes, 2 for no. The full 14-question scorecard is in the playbook.
 
 ---
-
 @table
 # Fill this in once per location, then add it up
 | Input | Where it lives | Your number |
@@ -164,13 +147,11 @@ Composites written to show the pattern, not real reviews.
 Leak 1 costs M x C x J a month per location. Leak 3 costs Q x D.
 
 ---
-
 @statement
 Invented example, not a client: a 40-location group moves ten locations to its better rate and recovers $1,224,000 a year in revenue.
 At an invented 35% margin that is $428,400 a year of profit. That is an upper bound on one leak.
 
 ---
-
 @steps
 # Spend the first 30 days measuring and naming owners
 1. Build the review sheet and a baseline. Record every metric by location.
@@ -179,7 +160,6 @@ At an invented 35% margin that is $428,400 a year of profit. That is an upper bo
 4. Measure each fix 30 days before and after, pilot against control.
 
 ---
-
 @points
 # Automation multiplies a process that exists in 40 versions
 - Customer and job records live in one system, or in systems that sync.
@@ -188,13 +168,6 @@ At an invented 35% margin that is $428,400 a year of profit. That is an upper bo
 - Someone answers the replies, with coverage and an after-hours rule.
 
 ---
-
-@note
-# How we handle your data
-We sign an NDA before any access and work from read-only exports, never logins we keep. Client data goes only to Anthropic's Claude under its commercial terms, which by default do not train on it. We delete it at the end if you ask, and sign a HIPAA business associate agreement before any patient data. [privacy.claude.com, accessed 2026-11-21]
-
----
-
 @points
 # The free 20-minute call gives you a first view
 - Before the call, we read your public Google reviews and sort them into the four leaks.

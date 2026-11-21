@@ -11,7 +11,6 @@ Clients rarely leave a CPA firm over the work. They leave over a silence.
 Each of the four leaks sits in a handoff between people, and the handoffs run on email and memory.
 
 ---
-
 @points
 # Four silences, in the order a client meets them
 - The inquiry nobody answered.
@@ -20,21 +19,18 @@ Each of the four leaks sits in a handoff between people, and the handoffs run on
 - The return nobody could explain.
 
 ---
-
 @section
 Leak 1
 A client you never accepted is a client you cannot protect
 A new inquiry has to reach the person who decides, and the decision has to be made on purpose.
 
 ---
-
 @quote
 "I emailed about a review of our books in October and never heard back."
 "Our attorney referred us. Two weeks later I got a proposal after I had already signed with someone else."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @split
 # Your system sends the letter. It does not decide who you take.
 left: What Karbon, Canopy and TaxDome do
@@ -43,7 +39,6 @@ right: Where it stops
 Nobody checks independence for an attest client first. Nobody acts on an unsigned letter after a week.
 
 ---
-
 @steps
 # Fix Leak 1 in this order
 1. One queue for new inquiries, with an age on each, not one inbox per partner.
@@ -52,21 +47,18 @@ Nobody checks independence for an attest client first. Nobody acts on an unsigne
 4. Send the engagement letter the week of the yes. No budget opens until it is signed.
 
 ---
-
 @section
 Leak 2
 The extension is not the leak. The client who never knew what it did is
 Most CPA firms rarely miss a deadline. They extend, and the client is left guessing about the payment.
 
 ---
-
 @number
 0.5% a month
 The IRS failure-to-pay penalty, capped at 25%. An extension to file does not give you more time to pay.
 source: IRS, failure-to-pay penalty
 
 ---
-
 @points
 # Where it hides, and what your tools already do
 - Karbon says it can auto-chase clients until requests are completed (vendor claim).
@@ -75,7 +67,6 @@ source: IRS, failure-to-pay penalty
 - Nobody owns telling a client on extension what they owe by April.
 
 ---
-
 @steps
 # Fix Leak 2 in this order
 1. File every extension with a client note: what it does, what is still due, who to call.
@@ -84,21 +75,18 @@ source: IRS, failure-to-pay penalty
 4. On audit, give the client a request list they can see, and tell them the day fieldwork moves.
 
 ---
-
 @section
 Leak 3
 The fee that moved is the one that ends the relationship
 Fixed-fee work grows past the engagement letter, and the difference is written off at the year-end partner meeting.
 
 ---
-
 @quote
 "The fee was supposed to be fixed. Then there was a separate bill for the state notices."
 "The invoice was higher than the letter. Nobody called first."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @points
 # A hallway yes never changes the engagement letter
 - A partner agrees on a call to look at a rental property. The letter stays the same.
@@ -107,7 +95,6 @@ Composites written to show the pattern, not real reviews.
 - No published benchmark for realization. Your spread between partners tells you more.
 
 ---
-
 @steps
 # Fix Leak 3 in this order
 1. Set a budget in the practice system the day the letter is signed.
@@ -116,21 +103,18 @@ Composites written to show the pattern, not real reviews.
 4. Review write-downs monthly, with the reason coded: scope, error, estimate, client delay.
 
 ---
-
 @section
 Leak 4
 A client who has to call for an update is already worried
 The work may be going fine. The client cannot tell.
 
 ---
-
 @quote
 "I sent everything in February and heard nothing until April."
 "Is my return filed? Nobody can tell me."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @split
 # Your tools can show a stage. They cannot say it in a sentence.
 left: What the firm sees
@@ -139,7 +123,6 @@ right: What the client sees
 Nothing between the February upload and the April return. On audit, the management letter lands weeks after fieldwork.
 
 ---
-
 @steps
 # Fix Leak 4 in this order
 1. Send a status at each stage by portal and email, not text: received, in prep, in review, ready, filed.
@@ -148,7 +131,6 @@ Nothing between the February upload and the April return. On audit, the manageme
 4. Name one person the client can reach, and the time they will reply.
 
 ---
-
 @table
 # Score yourself, 0 to 2 each
 | Question | Leak | Score (0-2) |
@@ -165,7 +147,6 @@ Nothing between the February upload and the April return. On audit, the manageme
 The full 14 question scorecard and what the total means are in the playbook.
 
 ---
-
 @table
 # What Leak 1 costs, on your numbers
 | Input | Your number |
@@ -178,13 +159,11 @@ The full 14 question scorecard and what the total means are in the playbook.
 | Profit: inquiries x late x converts x fee x margin | ____ |
 
 ---
-
 @statement
 Invented example, not a client or a benchmark. 60 inquiries, 15 answered late, 30 percent convert at a $9,000 fee, 35 percent margin.
 That is an upper bound of $14,175 of profit a year from this one leak.
 
 ---
-
 @steps
 # Your first 30 days
 1. Week 1. Measure. Pull the numbers, score the 14 questions, tag six months of departures and write-downs.
@@ -193,7 +172,6 @@ That is an upper bound of $14,175 of profit a year from this one leak.
 4. Week 4. Rerun week 1. Keep what worked. If busy season is six weeks out, start with Leak 2.
 
 ---
-
 @points
 # Before you automate anything
 - Your stages, budgets and dates live in one practice system, not in spreadsheets.
@@ -202,14 +180,6 @@ That is an upper bound of $14,175 of profit a year from this one leak.
 - A person reads anything that interprets a finding, an opinion or a tax result.
 
 ---
-
-@note
-# How we handle your data
-We sign an NDA first and work from read-only exports. Data is processed only with Anthropic's Claude under its commercial terms, and deleted at the end on request.
-The diagnostic needs firm operations data, not return contents. Any return information is agreed in writing first, after your counsel reads the consent rules. [26 CFR 301.7216-3]
-
----
-
 @steps
 # The free 20-minute call
 1. Optional. Send your office list. Nothing else is needed.

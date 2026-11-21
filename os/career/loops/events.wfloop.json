@@ -6,16 +6,15 @@
   "workflow": "os/career/workflows/events-sweep.js",
   "args": {
     "today": "{today}",
-    "to": "{today+30}"
+    "to": "{today+30}",
+    "max_prep": 4
   },
   "cadence": {
-    "days": [
-      "Sunday"
-    ],
+    "daily": true,
     "at": "17:00",
     "window_hours": 5
   },
-  "min_interval_days": 6,
+  "min_interval_days": 1,
   "wall_clock_min": 60,
   "outputs": [
     {
@@ -29,5 +28,6 @@
   "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
   "approved_by_kenneth": false,
   "max_budget_usd": null,
-  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+  "approval_ref": "os/forge/wfloop/APPROVAL.md",
+  "cadence_note": "daily per Kenneth 2026-11-21; staggered start"
 }

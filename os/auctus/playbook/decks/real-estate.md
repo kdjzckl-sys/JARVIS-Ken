@@ -154,10 +154,6 @@ Invented inputs, not a client or a benchmark. About $21,000 reaches profit at an
 - Counsel approved the templates, and your agent agreements allow brokerage-sent messages.
 - One owner per leak. Someone answers the replies. Thirty days of baseline numbers come first.
 ---
-@note
-# How we handle your data
-An NDA comes before any access. We take read-only exports, never logins we keep. Client data goes only to Anthropic's Claude under its commercial terms, and everything is deleted at the end on request. [Anthropic Commercial Terms, effective June 17, 2025]
----
 @steps
 # The free 20-minute call
 1. Optional: send your office or location list beforehand.

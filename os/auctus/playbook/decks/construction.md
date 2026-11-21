@@ -175,11 +175,6 @@ Every input is invented to show the arithmetic. It is not a client, an average o
 - If four or more of the eight prerequisites are false, fix them first.
 
 ---
-@note
-# How we handle your data
-An NDA before any access. Read-only exports, never logins we keep. Processed only with Anthropic's Claude under its commercial terms, deleted at the end on request. [Verify the current wording at privacy.claude.com]
-
----
 @steps
 # The free 20-minute call
 1. Send your office or location list beforehand, if you like.

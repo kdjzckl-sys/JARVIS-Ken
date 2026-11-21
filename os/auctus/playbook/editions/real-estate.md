@@ -41,12 +41,6 @@ You need about 90 minutes. Pull these first:
 
 If a report does not exist, that is a finding.
 
-## How we handle your data
-
-> **Rule of thumb.** An NDA before any access. Read-only exports, never logins we keep. Client data is processed only with Anthropic's Claude under its commercial terms, which say "Anthropic may not train models on Customer Content from Services" (anthropic.com/legal/commercial-terms, effective June 17, 2025; check the live page). Everything is deleted at the end of the engagement on request. Your agents' clients are personal data, so we ask for names and numbers only where the question needs them.
-
-<!-- pagebreak -->
-
 ## Most missed leads were alerted, then ignored
 
 Your agents are contractors, and only some leads are yours to route.

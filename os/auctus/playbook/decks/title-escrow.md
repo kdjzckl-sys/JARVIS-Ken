@@ -11,7 +11,6 @@ Your referrers leave because information did not move, not because of the search
 A call nobody returned, a closing that slipped, a number that moved.
 
 ---
-
 @table
 # Four leaks, and where each one hides
 
@@ -23,20 +22,17 @@ A call nobody returned, a closing that slipped, a number that moved.
 | The file that went quiet | Days waiting on a CCO or a payoff letter, with no word |
 
 ---
-
 @section
 Leak 1
 The call nobody returned
 Your best referrers leave quietly when nobody answers.
 
 ---
-
 @quote
 "I sent the order Monday. I have no commitment and no one has called me back."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @split
 # Your system sends milestones, but the attorney is not on the list
 left: What your system does
@@ -45,7 +41,6 @@ right: Where it stops
 The attorney is not on the distribution, and nobody watches the shared inbox.
 
 ---
-
 @steps
 # Answer in minutes and copy the attorney
 1. Message within minutes of every order. Name the processor and copy the attorney.
@@ -54,27 +49,23 @@ The attorney is not on the distribution, and nobody watches the shared inbox.
 4. Count open files per processor. Overload is why the phone goes unanswered.
 
 ---
-
 @number
 40%
 of title companies got at least one email a month trying to change wire or payoff instructions.
 source: ALTA 2025 survey of 360 participants, sponsored by CertifID. Self-selected sample.
 
 ---
-
 @section
 Leak 2
 The closing that slipped
 It is usually the lender's package, not the notary.
 
 ---
-
 @quote
 "We were set for ten and the lender's package came at nine."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @split
 # Your software holds the dates but cannot know the package is late
 left: What your system does
@@ -83,7 +74,6 @@ right: Where it stops
 Nobody logs the lender's package, and a moved closing date may overwrite the original.
 
 ---
-
 @steps
 # Watch the next seven business days every morning
 1. Keep every milestone date in the system, plus the original closing date as its own field.
@@ -93,20 +83,17 @@ Nobody logs the lender's package, and a moved closing date may overwrite the ori
 5. On closing morning, confirm the seller's CD is ready before anyone sits down.
 
 ---
-
 @section
 Leak 3
 The figure that moved
 A number that moves after you quoted it costs you the next file.
 
 ---
-
 @quote
 "Your title fees are over the estimate and I have to cure it."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @split
 # Your software holds both documents but never compares them
 left: What your system does
@@ -115,7 +102,6 @@ right: Where it stops
 Neither compares them line by line unless you build a report and give it an owner.
 
 ---
-
 @steps
 # Explain every moved line before the statement goes out
 1. Give lenders and attorneys a plain list of what can move, such as payoffs and tax proration.
@@ -124,20 +110,17 @@ Neither compares them line by line unless you build a report and give it an owne
 4. Tell the lender and attorney the day a number changes.
 
 ---
-
 @section
 Leak 4
 The file that went quiet
 A file that goes quiet makes the attorney call you.
 
 ---
-
 @quote
 "I call every day to find out where we are."
 Composites written to show the pattern, not real reviews.
 
 ---
-
 @split
 # Your software shows status but cannot tell a manager a file sat for days
 left: What your system does
@@ -146,7 +129,6 @@ right: Where it stops
 It will not write a plain sentence for the attorney or flag a stale file.
 
 ---
-
 @steps
 # Tell the attorney before they have to ask
 1. Write a two-line note per common stall: what clears it, and who does it by when.
@@ -155,7 +137,6 @@ It will not write a plain sentence for the attorney or flag a stale file.
 4. Track discharge and recording as a number, not a hope.
 
 ---
-
 @table
 # Score your agency before you spend a dollar
 
@@ -173,7 +154,6 @@ It will not write a plain sentence for the attorney or flag a stale file.
 The full 15-question scorecard is in the playbook.
 
 ---
-
 @table
 # Price your worst leak in your own numbers
 
@@ -187,13 +167,11 @@ The full 15-question scorecard is in the playbook.
 | Share that start late or get rescheduled | Original closing date field | ____ |
 
 ---
-
 @statement
 Invented example: 4 referral sources x 6 files x $1,900 net fee = $45,600 a quarter at risk.
 Made up to show the arithmetic. Not a real client, and not an average.
 
 ---
-
 @steps
 # Your first 30 days
 1. Weeks 1 and 2: measure. Name one owner per leak and change nothing yet.
@@ -203,7 +181,6 @@ Made up to show the arithmetic. Not a real client, and not an average.
 5. If 60 percent of an office's complaints are one leak, start there.
 
 ---
-
 @points
 # Check four things before you automate anything
 - Orders and dates live in one system, not a side sheet per office.
@@ -212,13 +189,6 @@ Made up to show the arithmetic. Not a real client, and not an average.
 - Two weeks of baseline numbers before you change anything.
 
 ---
-
-@note
-# How we handle your data
-An NDA before any access, and read-only exports only. Client data goes only to Anthropic's Claude under its commercial terms, which by default do not train models, and is deleted at the end on request. We also sign your vendor terms. [ALTA Pillar 3]
-
----
-
 @steps
 # What you get from the free 20-minute call
 1. Before the call, send your office list and systems. Nothing else.

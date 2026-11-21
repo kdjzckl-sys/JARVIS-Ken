@@ -302,12 +302,6 @@ If three or more are false, fix them first.
 
 <!-- pagebreak -->
 
-## How we handle your data
-
-> **Rule of thumb.** An NDA comes before any access. We work from read-only exports, never from logins we keep. Client data is processed only with Anthropic's Claude under its Commercial Terms, which say Anthropic may not train models on Customer Content from its services (effective June 17, 2025; read the current text at anthropic.com/legal/commercial-terms). We delete your data at the end of the engagement if you ask. If customer payment or financing data is involved, we agree handling terms in writing first. Call recordings stay within the consent your callers were given.
-
-<!-- pagebreak -->
-
 ## What a diagnostic looks like for a home services company
 
 **What we read.** Call metrics, dispatch and arrival data, installs with original and final paperwork, open estimates, the membership list and Google reviews by branch, from reports you already run.
