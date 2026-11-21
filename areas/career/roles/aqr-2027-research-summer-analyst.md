@@ -2,7 +2,7 @@
 employer: AQR Capital Management
 role: "2027 Research Summer Analyst"
 lane: fit-other
-status: watch
+status: closed
 term: "Summer 2027 (10-week summer program)"
 class_years: '"December 2027 or Spring 2028 graduate in a quantitative field (e.g. Finance, Economics, Computer Science, Math, Engineering, etc.)"; "Pursuing either a Bachelor''s or Master''s degree"'
 eligible: no
@@ -57,3 +57,4 @@ None. Not built while seat is ask and pay is unverified.
 ## Log
 
 - 2026-11-08 - hunter verification. Greenhouse API job 7895583 retrieved (title "2027 Research Summer Analyst", location "Greenwich, CT", updated_at 2026-09-21): eligibility text above; "Our 10-week summer program"; compensation not specified; housing not specified; application_deadline null. careers.aqr.com page itself rendered only the title to the fetcher; the API is AQR's own Greenhouse board. Opens date 2026-09-21 is the posting's updated_at, so `date_confidence: estimated`. Gate: ask (Greenwich CT needs Kenneth's ruling; pay unverified; quant research is not S&T so the S&T-anywhere amendment does not apply). Filed at watch.
+- 2026-11-21 - hunter first-party re-verify: Greenhouse API boards/aqr/jobs/7895583 returns 404, and careers.aqr.com/jobs?gh_jid=7895583 returns 404. The req is absent from AQR's full Greenhouse board (40 postings listed; the only 2027 program seats left are 2027 PhD Summer Associate, Machine Learning Research 8224708, 2027 Business Development Analyst - US Wealth 8144359, and 2027 Portfolio Finance Analyst 8161734). Posting removed: status watch -> closed. Gate: kill (no live posting). Junior Trading Analyst 8156709 and Electronic Trader Analyst 8164315 (both Greenwich, CT) are on the board but were not read or filed this pass; leads only, Greenwich is an ASK seat.

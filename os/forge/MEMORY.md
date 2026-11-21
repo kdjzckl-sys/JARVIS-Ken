@@ -462,4 +462,14 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - stark's findings: (1) the CDP debugging port is unauthenticated on loopback, so any lionelke process can drive the sender's Gmail during a send; the fix is `--remote-debugging-pipe`, which needs an ultron ruling. (2) run._PinnedImportFence imports inside find_spec, the same recursion stark hit, so the import gets hoisted post-regate-7 (relayed to the regate-7 ultron).
   - Apply the patch with `git -c core.autocrlf=false apply`. The kit's ultron gate waits until regate 7's fixes land, so the patch rebases once.
 - 2026-11-20: Keel carousel and reel are DONE (worker): os/forge/ventures/keel/marketing/carousel-2026-11-20/. 8 slides at 1080x1350, plus a 23.6 s silent 1080x1920 reel; real e2e screens (2026-11-07 run, test inbox, invented people); claims ledger in copy.md. ANVIL reviewed the contact sheet and caption. Open for Kenneth: the CTA "DM to ask about a seat", though STRATEGY.md:391 says seats come only after a passed founder test (0/10, kill check 11-28); screens are upscaled 1.3x (a 2x re-capture would sharpen them).
+- 2026-11-21: Regate 7 = SHIP on 59f29c63 (0/2/1/4). The arm is still blocked:
+  - RG7-P1-1, the text guard: 42/65 new rows passed. Ultron ruled NO MORE text-guard rounds: gate the arm on Track B.
+  - RG7-P1-2, the send interpreter: shell writers (Set-Content/tee/sed w/mkdir/>|/--output) reach gate dirs. The venv's base is AppData/ROAMING/uv/python (a junction to cpython-3.11.15), not AppData/Local/Python. websockets imports before venv_problems, and the venv ROOT `.pth` runs under -I.
+  - Regate 8, guard side (ANVIL): the venv and uv base are fenced against ANY mention; gate dirs may be named only by a run/read command; Write fence on the uv base, `~/.gitconfig`, `~/.config/git`, `.git/config|hooks`; GIT_CONFIG_*/GIT_EDITOR/etc. env and `--upload-pack` denied; `git config --global` writes denied; `--attr-source` parsed.
+  - r7 result: 65 rows -> 20 open, all I/D text residue. 144/144, r6 and r6b unchanged. probe.ps1 gained missing-bypass and a denial-text check.
+  - Regate 8, Python side: forked (run.py fence hoist, pre-import venv check, writethrough exact-path mark_sent, pin python dll/version).
+- 2026-11-21: Verifier audit (os/forge/audits/2026-11-20-auctus-verifier-chatwoot.md):
+  - ZeroBounce = SHIP conditional (Verify+ off, it emails the prospect; DPA signed; dedicated key; caps). MillionVerifier/Hunter/NeverBounce = NO.
+  - Chatwoot = per-client CE image only. NO on this box, NO multi-tenant.
+  - The send gate treats "address printed on a page" as verified (144/153 sidecar). ZB runner os/forge/verifier/zb_run.py is ANVIL's after Kenneth signs up. Send-gate change is TORQUE's.
 - 2026-11-20: MEMORY.md is 440+ live lines. The archive pass to ~150 is still owed (first noted 11-15).
