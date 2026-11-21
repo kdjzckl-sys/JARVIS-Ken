@@ -145,7 +145,7 @@ Method: the program's own site first (application page, FAQ, terms). Aggregators
 
 phase('Sweep')
 const swept = await par(LANES.map(([lane, t]) => () =>
-  agent(finder(lane, t), { ...H, model: 'sonnet', effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: PROGS })))
+  agent(finder(lane, t), { ...H, model: 'haiku', effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: PROGS })))
 let results = swept.filter(Boolean)
 if (results.length < LANES.length) log(`${LANES.length - results.length} sweep lane(s) returned nothing`)
 
@@ -158,7 +158,7 @@ const gaps = ((crit && crit.gaps) || []).slice(0, 3)
 if (gaps.length) {
   phase('Gap sweep')
   const g = await par(gaps.map(x => () =>
-    agent(finder(`Gap: ${x.lane} (${x.reason})`, x.targets), { ...H, model: 'sonnet', effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: PROGS })))
+    agent(finder(`Gap: ${x.lane} (${x.reason})`, x.targets), { ...H, model: 'haiku', effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: PROGS })))
   results = results.concat(g.filter(Boolean))
 }
 

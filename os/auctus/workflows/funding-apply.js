@@ -159,7 +159,7 @@ ${FACTS}
 Already filed or drafted, report only if status or deadline changed: ${FILED}.
 Method: the program's own site first (apply page, FAQ, terms); aggregators are leads only (first_party false). Eligibility verbatim, including any line on services or agency businesses. Deadline as YYYY-MM-DD, rolling or unknown. Terms = equity %, $, prize, fees, or in-kind. Skip closed programs. Return programs only, write nothing, terse fields. 6 real programs beat 15 thin ones.`
   const swept = await par(LANES.map(([lane, t]) => () =>
-    agent(finder(lane, t), { agentType: 'scout', model: 'sonnet', effort: 'medium', label: `sweep:${lane.split(' ')[0]}`, phase: 'Sweep', schema: PROGS })))
+    agent(finder(lane, t), { agentType: 'scout', model: 'haiku', effort: 'medium', label: `sweep:${lane.split(' ')[0]}`, phase: 'Sweep', schema: PROGS })))
   if (swept.some(x => !x)) log(`${swept.filter(x => !x).length} sweep lane(s) returned nothing`)
   cands = cands.concat(swept.filter(Boolean).flatMap(r => r.programs))
 }

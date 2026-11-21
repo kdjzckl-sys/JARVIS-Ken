@@ -20,7 +20,7 @@ const G = A.gold || {}
 if (!TODAY || !G.finder || !G.verify || !G.review || !G.build) throw new Error('pass args.today and args.gold {finder, verify, review, build}')
 const MODELS = A.models || ['haiku', 'sonnet', 'opus', 'fable']
 const ORDER = ['haiku', 'sonnet', 'opus', 'fable'] // cheapest first: the tie-break when quality is within margin
-const CURRENT = { finder: 'sonnet', verify: 'opus', review: 'opus', build: 'sonnet' }
+const CURRENT = { finder: 'haiku', verify: 'opus', review: 'opus', build: 'sonnet' } // finder ratified sonnet -> haiku 2026-11-21 (kill check 12-06)
 const MARGIN = { finder: 5, verify: 0, review: 0, build: 5 }
 const OUT = `os/forge/wfloop/bakeoff/${TODAY}`
 const MAXP = A.max_parallel || 1
