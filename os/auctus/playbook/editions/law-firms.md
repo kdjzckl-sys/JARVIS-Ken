@@ -116,7 +116,7 @@ A missed deadline is a different event from an adjourned one. It goes to your ge
 
 ### The fix, in order
 
-1. One acknowledgement step: every new docket entry is confirmed by the responsible attorney, or it appears on a daily exception list.
+1. One acknowledgement step: every new docket entry is confirmed by the responsible attorney, or it goes on a daily exception list.
 2. An alert on any docket change, to the responsible attorney and to whoever owns the client relationship.
 3. A same-day rule for adjournments: a short email from the attorney, with the new date and the reason (template 2).
 4. A list of client-controlled dates on each transactional matter, with the name of the person who chases each one.

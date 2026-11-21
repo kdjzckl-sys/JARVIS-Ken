@@ -30,7 +30,7 @@ reviewed: ""
 sourced: 2026-11-08
 applied: ""
 revisit: 2026-11-22
-last_verified: 2026-11-08
+last_verified: 2026-11-21
 program: insight
 track_class: buy-side
 ---
