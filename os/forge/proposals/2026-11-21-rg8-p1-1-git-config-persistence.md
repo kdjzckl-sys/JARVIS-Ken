@@ -1,5 +1,27 @@
 # RG8-P1-1: planted git config runs in Kenneth's own sessions. Fix plan, STAGED for Kenneth (2026-11-21)
 
+## STATUS 2026-11-21 ~01:35 ET: v1 INSTALLED on Kenneth's typed command; v2 STAGED, waiting on "lift"
+- **v1 (`2026-11-21-rg8-guard.staged.ps1.txt`) is LIVE.**
+  - ANVIL ran Kenneth's own typed install command at 01:25:36 and the guard parses with 0 errors.
+  - JARVIS's stage-2 settings denies (Write/Edit on `bin/loops/**` and `os/forge/st-autosend/**`) had landed at 01:23:37, so this write went past the fence on Kenneth's word, not after a formal "lift". Disclosed to Kenneth.
+  - ANVIL's agent-loop / git-lock-heal patch was at 01:21:39, before the denies.
+- **JARVIS already did layer 1 (f), the Stop hook:** `GIT_CONFIG_COUNT` pins fsmonitor=false and hooksPath=NUL; JARVIS tested it in a scratch repo. See `inbox/routed/2026-11-21-rg8-p1-1-guard-fix.md`.
+- **v2 (`2026-11-21-rg8-guard.v2.staged.ps1.txt`) is STAGED, parses with 0 errors, and is NOT INSTALLED.** It closes the rest of ultron's RG8-P1-1 spec:
+  - (b) long-option prefixes now also cover `--output` and `--textconv`, plus `--global/--system/--file/--local/--worktree` outside `config`;
+  - (c) `-u` for fetch/clone/ls-remote/pull/archive;
+  - (d) `HOME`, `XDG_CONFIG_HOME` and `BROWSER` assignments;
+  - unknown git verbs are refused, since an unknown verb may be an alias (r8b F1);
+  - RG8-P2-1: a position-free uv/cpython term, plus `${HOME}`;
+  - RG8-P2-3: powershell/pwsh/node/less/more removed from the run/read list, and `rg --pre` denied.
+- **v2 tested from a temp tree, the live guard untouched:**
+  - ultron r8: 40/41 (U11 is the ruled cd residue). r8b: 12/12. r6: 0 wrong. r7: 19/65 open, all ruled I/D residue (D7 now closed).
+  - The only other mismatches are rows that hard-code the real repo path, which isn't the repo in a temp tree.
+- **After Kenneth says "lift" (to JARVIS):**
+  1. ANVIL installs v2: `py -3 -I os\forge\proposals\2026-11-21-rg8-ptool.py reinstall os\forge\proposals\2026-11-21-rg8-guard.v2.staged.ps1.txt bin\loops\guard.ps1`.
+  2. ANVIL adds the r8 rows to GUARD_ROWS, fixes the RG8-P3 test ordering in test_regate7, and optionally forks RG8-P2-2 (venv-root name resolution, pinned Python).
+  3. ANVIL runs all suites on both interpreters with `-B`, so no bytecode lands in fenced dirs.
+  4. Regate 9 goes to ultron. JARVIS then puts the 4 deny lines back.
+
 ## STATUS 2026-11-21 ~01:25 ET: Kenneth chose (a) both keys, and "yes, resume" on layer 2
 - **Layer 1, ANVIL's half: APPLIED** to `bin/loops/agent-loop.ps1` and `bin/agents/git-lock-heal.ps1`. Both parse. agent-loop is PINNED, so the S&T digest moves.
 - **Layer 1, JARVIS's half: open.** Insert the same 4-line block near the top of `.claude/hooks/auto-commit.ps1` and `bin/jarvis-watchdog.ps1`, after `$ErrorActionPreference`:

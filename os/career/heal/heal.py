@@ -249,13 +249,32 @@ def F(key, title, kind="report", fix=None, detail="", owner="", auto_ok=True, ll
 # Each returns (status, findings). status: "ok" | "skipped: <why>" | "error: <why>".
 # "skipped" keeps the healer's open tickets as they are (no resolve on a scan that couldn't look).
 
+def _born_lf(ctx, r):
+    """True if the file's first committed version had no CRLF (so CRLF now is a flip, not its native form).
+    A file git has never seen counts as LF-born: this OS writes memory LF."""
+    try:
+        add = _git(ctx, "log", "--diff-filter=A", "--format=%H", "--", r).stdout.decode().split()
+        if not add:
+            return True
+        return b"\r\n" not in _git(ctx, "show", "%s:%s" % (add[-1], r)).stdout
+    except Exception:
+        return True
+
+
 def h_memory_lf(ctx):
-    """MEMORY files must stay LF (11-20: a Python write_text turned os/career/MEMORY.md CRLF)."""
+    """MEMORY files must stay the way they were born (11-20: a Python write_text flipped os/career/MEMORY.md to
+    CRLF). Flags a file that has mixed endings, or CRLF now when its first commit was LF. Files that were
+    always CRLF are left alone: converting them is churn, not a repair."""
     out = []
     for f in sorted(ctx.p("os/career").rglob("MEMORY*.md")):
-        if b"\r\n" in f.read_bytes():
-            r = rel(f, ctx.repo)
-            out.append(F(r, "%s has CRLF line endings" % r, "lf", {"path": r}))
+        b = f.read_bytes()
+        if b"\r\n" not in b:
+            continue
+        r = rel(f, ctx.repo)
+        mixed = b.count(b"\n") != b.count(b"\r\n")
+        if mixed or _born_lf(ctx, r):
+            out.append(F(r, "%s has %s line endings" % (r, "mixed" if mixed else "CRLF (it was committed LF)"),
+                         "lf", {"path": r}))
     return "ok", out
 
 
@@ -417,8 +436,11 @@ def h_resume_drift(ctx):
     return "ok (%d PDFs checked, GPA %s)" % (looked, facts["gpa"]), out
 
 
+# Lines that talk ABOUT a GPA scale rather than state Kenneth's: posting cutoffs, form dropdown bands, ranges.
+# (2026-11-21 first live scan: all three hits were form bands like "3.7-4.0" / "3.7-3.9".)
 CUTOFF_RE = re.compile(r"(?i)minimum|\bmin\b\.?|at least|or higher|or above|or better|\d\.\d\s*\+|required|"
-                       r"requirement|cut-?off|threshold|prefer")
+                       r"requirement|cut-?off|threshold|prefer|\bbands?\b|\brange\b|"
+                       r"\d\.\d{1,2}\s*(?:-|–|—|to)\s*\d\.\d")
 HISTORY_RE = re.compile(r"^\s*(?:[-*>]\s*)?\**\s*(?:20\d\d-\d\d-\d\d|\[20\d\d-\d\d-\d\d)")
 
 
@@ -702,9 +724,13 @@ def h_tests(ctx):
         if not f.exists():
             continue
         ran += 1
+        src = read_text(f)
+        # bin/career and bin/network suites are plain scripts ("exit 1 on any failure"), not pytest modules.
+        argv = ([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", suite]
+                if re.search(r"(?m)^\s*import (unittest|pytest)\b|^from (unittest|pytest)\b", src)
+                else [sys.executable, suite])
         try:
-            r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", suite],
-                               capture_output=True, text=True, timeout=int(ctx.policy.get("test_timeout_s", 300)),
+            r = subprocess.run(argv, capture_output=True, text=True, timeout=int(ctx.policy.get("test_timeout_s", 300)),
                                cwd=str(ctx.repo), env=env)
             rc, tail = r.returncode, (r.stdout + r.stderr).strip().splitlines()[-25:]
         except subprocess.TimeoutExpired:
