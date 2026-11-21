@@ -1,0 +1,37 @@
+{
+ "slug": "accounting-firms",
+ "seat": "C",
+ "persona": "Senior tax partner at a 40-person CPA firm who hates tech pitches, reading this the week of Thanksgiving with busy season six weeks out.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 5, "clarity": 6, "length": 7, "design_structure": 6, "pull_to_call": 3},
+ "overall": 6,
+ "book_call": "no",
+ "why": "Whoever wrote this knows what an 8879, an NJ-630 and a WIP write-down are, which is more than most tech people who email me, and I'll hand the extension note and the weekly unsigned-8879 list to my managers. But it's a founder with no clients asking for my firm's realization number with season six weeks out, and the deck already told me how to fix it myself, so I don't need the call.",
+ "what_would_make_it_yes": "A partner I know at another firm, or our IT provider, telling me these people already wired the extension note and unsigned-8879 chase into the same CCH and SafeSend setup we run, before season, with nothing leaving our system and nothing breaking. Without that, I'm not giving a stranger my realization number in December.",
+ "wrong_for_my_industry": [
+  "\"off season, May to December\" -> a tax practice has a second season. September 15 and October 15 extension deadlines make August to mid-October as bad as March, and December is year-end planning and organizer push. Off season is May to July and early November.",
+  "\"Fees are the top reason clients switch CPA firms\" -> the 35 percent communication stat is from an audit-client survey. My tax clients leave over fees, sure, but also when the business sells, the parent dies or the kid takes over. Don't generalize audit switching data to the whole firm.",
+  "Leak 2 and Leak 4 costs at $65 an hour -> the status call is taken by 'the one person who knows where a return is', which is a senior or reviewer. In March that hour is billable at $150 to $250, and the real cost is the return that didn't get reviewed. You understated it.",
+  "Leak 1 cost uses a one-year fee, Leak 2 and Leak 4 use an 8-year lifetime -> pick one method. Mixed math on an 'invented' example reads as sloppy to anyone who signs off on numbers for a living.",
+  "\"Your Section 7216 consent is settled against what the tool receives\" -> disclosure to a provider helping prepare the return generally doesn't need client consent under the regs; consent is the issue for other uses and anything offshore. Close enough to be prudent, loose enough that my partner who reads the regs will notice.",
+  "\"Nobody acts on an unsigned letter after a week\" -> I can't tell if that means nobody chases it or nobody should start work. In my firm the actual problem is staff rolling the prior-year file before the letter is back.",
+  "Precall asks for firm realization percent -> that is a managing partner number. A tax partner doesn't send it to a vendor, and almost no firm keeps a count of 'fixed-fee jobs that ran over the letter'."
+ ],
+ "missing": [
+  "Any firm like mine that has done this with them: no reference, no peer, no society or IT-provider tie.",
+  "Auctus's own data statement: what it touches, where it sits, that nothing trains on it, its own WISP, and that it signs a Safeguards-compliant contract. The deck tells me to run tools through my WISP but never says how they pass it.",
+  "What a build actually is: weeks, price range, how many hours of my staff it eats in November and December.",
+  "Why I can't just have my Karbon or CCH rep, or my IT provider, turn these automations on for free.",
+  "IRS and state notice handling, which is where a lot of my 'nobody called first' bills come from.",
+  "Staff capacity. The chase slips in March because there is nobody free to make the third call, not because nobody wrote the rule down."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing slide (The 20 minutes)", "fix": "Replace 'we have no client list or results to show, so the call is the offer' with something a partner can check: a named peer or society contact who has seen the work, or a fixed-scope, fixed-price setup of the extension note and 8879 escalation inside the firm's existing system before January 15, paid only if it works.", "why": "I shortlist through peers. A free call from a founder with no clients is the thing I delete in November."},
+  {"rank": 2, "where": "Precall line (frontmatter)", "fix": "Drop realization percent and write-down dollars. Ask for one number a tax partner knows from memory, like how many returns went on extension last season and how many 8879s were still unsigned a week before October 15.", "why": "Firm financials go to a vendor only with the managing partner's sign-off, and I'm not asking him for that to take a sales call."},
+  {"rank": 3, "where": "Before you automate anything", "fix": "Add one slide or four lines on Auctus itself: what data it touches, where it is stored, no model training on client data, its WISP, and that it signs a Safeguards-compliant contract and handles 7216 before any return data moves.", "why": "Data security is the first thing I ask any tool. You told me to vet you and then gave me nothing to vet."},
+  {"rank": 4, "where": "Closing slide and Your first 30 days", "fix": "Change 'off season, May to December' to 'May to July and November to mid-December; nothing goes live January 15 to April 15 or September 1 to October 15.'", "why": "Knowing about extension season is the cheapest proof that you understand a tax practice. Missing it tells me you don't."},
+  {"rank": 5, "where": "The two 'invented firm' statement slides after Leak 3", "fix": "Collapse into one table, one row per leak, one total, and use the same client-value method for every leak. Move it after Leak 4, not before I've read Leak 4.", "why": "Two walls of numbers in prose, mixed one-year and lifetime math, and a Leak 4 cost before Leak 4 exists. That is where I stopped reading."}
+ ],
+ "best_part": "Leak 2: the weekly unsigned-8879 list with a name on each, the extension note that says what is still due, the NJ-630 80 percent rule and the reminder that interest runs during an extension. That is my world and I can use it Monday.",
+ "cut": "The composite quote slides. Invented quotes from invented clients add nothing a partner believes, and the disclaimer under them makes the point for me.",
+ "stopped_reading_at": "Same invented firm, the other leaks (the second cost statement slide)"
+}

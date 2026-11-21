@@ -1,0 +1,34 @@
+{
+ "slug": "distribution",
+ "seat": "A",
+ "persona": "Owner and GM of a $35M industrial supply distributor in NJ, running Epicor Prophet 21.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows a distribution floor: ship-tos not linked to the contract, vendor increases never loaded so cost-plus bills off a stale cost, SPA claims never filed. I could hand the price fix list to my pricing manager Monday without paying anybody. But I've never heard of Auctus, there's no distributor you've done this for and nothing on how you touch my P21 data, and the call ask is about quote speed when my real fight is passing through vendor increases. So I'd forward the deck before I'd book.",
+ "what_would_make_it_yes": "One real before-and-after from a distributor on Prophet 21 about my size, unnamed is fine, showing what you found in their export and what it was worth a month. Show me you've done it once on an Epicor shop and I'll give you 20 minutes this week.",
+ "wrong_for_my_industry": [
+  "\"'Where is my order' is the call a service rep takes most\" -> no source given, and in industrial supply my inside reps take more price-and-availability calls than status calls.",
+  "\"900 unapproved overrides at $30\" -> this counts every override as lost margin. Plenty of overrides are deliberate matches that win the order. The leak is below-floor lines with no reason or approver, not every override.",
+  "Precall \"three numbers: quotes a month, share sent late, win rate\" -> nobody in my shop tracks share sent late. Your own split slide says the hour the RFQ arrived sits in a rep's inbox, not the ERP, so I can't bring that number.",
+  "\"In their words\" table -> three of the four lines are composites. They're labeled, but a table of invented quotes isn't my customers' words, and it's the second slide I see."
+ ],
+ "missing": [
+  "Tariffs, surcharges and replacement cost: the 2026 pass-through problem in the words I use for it.",
+  "Any proof: one distributor you've done this for and the number you found.",
+  "What 'we build the systems in this deck' means on P21: read-only off the database or an add-on? New Epicor seats? Epicor middleware or API licensing on my bill?",
+  "How my customer prices, contracts and rebates are handled once they leave my building, beyond masking names and SKUs.",
+  "Inventory: dead stock, min/max nobody reviews, branch transfers. For an industrial house that's the other big margin drain.",
+  "Even a rough range on what a build costs. 'Quoted on the call' tells me nothing about whether this is a $5k or a $50k decision."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Opening @statement and the leak order", "fix": "Lead with the price leak. Open on the Baird-MDM pricing share of growth, retitle Leak 3 as 'Vendor increases you never passed through' using replacement cost and surcharges, and make it Leak 1. Quote chasing moves to second.", "why": "Passing through vendor and tariff increases is the fight I have every day. Opening on quote speed reads like a deck written for someone else."},
+  {"rank": 2, "where": "The free 20-minute call, what you get", "fix": "Add one real result from a real distributor on P21 or Eclipse, anonymized if needed: what the export showed and the monthly dollars. Say who has actually built this before.", "why": "Invented examples and composite quotes are honest, but they aren't proof. I don't give 20 minutes to a name I don't know without one."},
+  {"rank": 3, "where": "New slide before 'Software reads the acknowledgments. A person decides what to do.'", "fix": "State the data terms plainly: read-only on my P21 data, no new Epicor seats or add-on module, and my contract prices and rebates are never visible to anyone else or in anyone else's quote.", "why": "Sending a pricing export to an outside firm is the thing that stops me. Masked SKUs don't hide my margins."},
+  {"rank": 4, "where": "Precall line on the closing slide", "fix": "Ask for numbers I actually have: override lines last month, contracts expiring in the next 60 days, and the date the last vendor increase was loaded. Or ask for the override report instead of the quote export.", "why": "I can pull those in ten minutes from P21. 'Share sent late' I would have to guess, and that kills the ask."},
+  {"rank": 5, "where": "Your customers do not review you. They move the next order.", "fix": "Replace the three composites with real verbatims or drop the table, and cut the unsourced claim that order status is the call a rep takes most.", "why": "The second slide is where I decide whether to trust the rest. Made-up quotes there cost you the credibility the fix lists earn later."}
+ ],
+ "best_part": "The price fix list: a weekly override report with a reason and approver on each line, contracts ending in 60 days, open quotes and orders priced below a new vendor cost, and SPA and rebate claims filed checked against qualifying sales. I'd hand that to my pricing manager as is.",
+ "cut": "The counsel slide on UCC 2-205 and TCPA. It's accurate, but it's a detour in a 10-minute deck. Put an expiry and an escalation clause on quotes in the quote fix steps instead.",
+ "stopped_reading_at": "What the quote leak costs you (by the second cost calculator I was skimming)"
+}

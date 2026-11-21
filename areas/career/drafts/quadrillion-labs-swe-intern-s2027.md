@@ -80,7 +80,7 @@ checked against the pypdf text of the attached AI FOUNDER PDF. Read this version
 
 ### The one-liner to lead with
 
-> I built a Fed reaction-function model in dependency-free Python and published where it lost to the futures market, and I ship multi-agent systems on Next.js and Node. Mathematical Finance sophomore at Seton Hall.
+> I built a Fed reaction-function model in dependency-free Python and published where it lost to the futures market, and I shipped a multi-agent outbound pipeline on Next.js, Node and Postgres. Mathematical Finance sophomore at Seton Hall.
 
 ### Resume bullets — use as-is
 
@@ -93,11 +93,14 @@ checked against the pypdf text of the attached AI FOUNDER PDF. Read this version
 - **FOMC Reaction-Function Engine** — ordered-logit model of Federal Reserve decisions in
   **dependency-free Python**, scored walk-forward across **233 scheduled meetings**: 84.6%
   directional accuracy against a 68.7% always-hold baseline. Benchmarked against the fed funds
-  futures strip and **published the loss** (the market prices moves 18.5 points better).
-- **Trading Floor** — two-sided limit order book simulator in TypeScript, **calibrated against
-  1.2 million messages of real NASDAQ data**, which falsified 5 parameters before the corrected
-  model reached 59 of 60 stylized-fact checks.
-- **Shipped 8 working systems since January 2026** on Node, Python and Postgres backends,
+  futures strip and **published the loss** (the market prices moves 18.5 points better at equal
+  false-alarm cost).
+- **Trading Floor** — two-sided limit order book simulator in TypeScript. Its first real tape
+  (a single AAPL trading day) **falsified 5 parameters and exposed a missing mechanism**; calibrated
+  across three names (**1.2 million NASDAQ messages**), the corrected model reaches 59 of 60
+  stylized-fact checks.
+- **Shipped 8 systems since January 2026** across Auctus, Alt. Ego and my own tooling, on Node,
+  Python and Postgres backends,
   including an agent-orchestration layer with hybrid keyword and embedding retrieval; the
   Alt. Ego LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a
   user's weekly plan.
@@ -106,29 +109,29 @@ checked against the pypdf text of the attached AI FOUNDER PDF. Read this version
 
 ### Cover note — paste (Ashby gives a free-text field; use it, most applicants won't)
 
-> I built a model of the Federal Reserve's reaction function in dependency-free Python, scored it walk-forward across 233 meetings, then benchmarked it against the fed funds futures strip and published the result: the market priced moves 18.5 points better than I did. I'm a Mathematical Finance sophomore at Seton Hall, and building an experiment, then testing it against something that can beat you, is the work Qualia runs for researchers.
+> I built a model of the Federal Reserve's reaction function in dependency-free Python, scored it walk-forward across 233 meetings, then benchmarked it against the fed funds futures strip and published the result: the market priced moves 18.5 points better than my model at equal false-alarm cost. I'm a Mathematical Finance sophomore at Seton Hall, and building an experiment, then testing it against something that can beat you, is the work Qualia runs for researchers.
 >
-> The same habit runs through my production work. At Auctus Systems & Ops I architected and shipped an outbound pipeline on Next.js and Node with Postgres underneath: agents source and extract, a deterministic evidence gate decides what can be contacted, and an intent layer ranks what survives. It has produced 970+ verified targets and moved 210+ into active outreach. The gate exists because agent output looks right whether or not it is.
+> The same habit runs through my production work. At Auctus Systems & Ops I architected and shipped an outbound pipeline on Next.js and Node with Postgres underneath: agents source and verify leads, a deterministic evidence gate decides what can be contacted, and an intent layer ranks what survives. It has produced 970+ verified targets and moved 210+ into active outreach. The gate exists because agent output looks right whether or not it is.
 >
-> Your agents run experiments against real data, so plausible-but-wrong output is the expensive failure, and I've spent this year working on that problem at a smaller scale. My Trading Floor simulator is the other example: calibrating it against 1.2 million real NASDAQ messages falsified five of my parameters before the model passed 59 of 60 checks. That is why I'd pick Agent Engineering. Python is in the FOMC engine and across the backends of the eight systems I've shipped; my web work is React and TypeScript.
+> Your agents run experiments against real data, so plausible-but-wrong output is the expensive failure, and I've spent this year working on that problem at a smaller scale. My Trading Floor simulator is the other example: its first real tape, a single AAPL trading day, falsified five of my parameters, and after calibrating across three names and 1.2 million messages the model passes 59 of 60 checks. That is why I'd pick Agent Engineering. Python runs the FOMC engine and is one of the backends, next to Node and Postgres, behind the eight systems I've shipped; my web work is React and TypeScript.
 >
-> I haven't run sandboxed compute at your scale or worked inside a large team's codebase, and I'd rather say so now. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for reading. I'm at lionelke@shu.edu or 917-703-1115.
+> I haven't built sandboxed agent environments or worked inside a large team's codebase, and I'd rather say so now. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for reading. I'm at lionelke@shu.edu or 917-703-1115.
 >
 > Kenneth Lionel
 
 ### Short answers — paste
 
 **Tell us about something you built.**
-> The outbound system behind my consulting company, Auctus. It sources companies, verifies decision-makers and routes each lead to a channel, on Next.js, Node and Postgres, with agents doing the sourcing and extraction. The piece I'd defend is the deterministic evidence gate in front of it: nothing is contacted unless a specific, checkable piece of evidence exists for it. I built it because agent output is plausible whether or not it's correct, and plausible output is the kind you stop checking. An intent layer then ranks what passes on observed buying signals. It has produced 970+ verified targets and moved 210+ into active outreach. For the Python side, ask me about the FOMC engine: dependency-free Python, scored walk-forward across 233 meetings, and published with the benchmark that beat it.
+> The outbound system behind my consulting company, Auctus. It is a multi-agent sourcing, verification and routing pipeline on Next.js, Node and Postgres. The piece I'd defend is the deterministic evidence gate in front of it: it scores and filters every lead before it can be contacted. I built it because agent output is plausible whether or not it's correct, and plausible output is the kind you stop checking. An intent layer then ranks what passes on observed buying signals. It has produced 970+ verified targets and moved 210+ into active outreach. For the Python side, ask me about the FOMC engine: dependency-free Python, scored walk-forward across 233 meetings, and published with the benchmark that beat it.
 
 **Why Quadrillion?**
-> Qualia is pitched as Jupyter or VS Code with agents that do the research, and the two projects I'm proudest of are research loops I ran myself. In the FOMC engine, closing three leaks (point-in-time data vintages, walk-forward refitting, baselines fixed before the result) was most of the work. In Trading Floor, real NASDAQ data falsified five of my parameters before the model held up. Both were repeated experiments against ground truth, which is what your agents are built to run. And a team that comes from HRT, Citadel and Jane Street will judge the output the way I'd want mine judged.
+> Qualia is pitched as Jupyter or VS Code with agents that do the research, and the two projects I'm proudest of are research loops I ran myself. In the FOMC engine I closed three leaks: point-in-time data vintages, walk-forward refitting, and baselines fixed before the result. In Trading Floor, real NASDAQ data falsified five of my parameters before the model held up. Both were repeated experiments against ground truth, which is what your agents are built to run. And a team that comes from HRT, Citadel and Jane Street will judge the output the way I'd want mine judged.
 
 **Why should we hire a sophomore?**
-> What you give up is formal CS coursework, since I'm a Mathematical Finance major. What you get is someone who has shipped eight working systems since January 2026 and has tested his own models against things that could embarrass them: a futures strip and 1.2 million real exchange messages. Ask me about either in the interview, including where they broke.
+> What you give up is formal CS coursework, since I'm a Mathematical Finance major. What you get is someone who has shipped eight systems since January 2026 and has tested his own models against things that could embarrass them: a futures strip and 1.2 million real exchange messages. Ask me about either in the interview, including where they broke.
 
 **What are you weakest at?**
-> Large codebases I didn't design, and scale. Most of what I've shipped I architected myself, and none of it has run sandboxed compute at the scale you describe. You listed comfort in unfamiliar codebases as a requirement, so I'd rather you test it than take my word. Give me a real file from your repo in the interview and I'll talk through it.
+> Large codebases I didn't design, and scale. Most of what I've shipped I architected myself, and I haven't built sandboxed agent environments, let alone at the scale you describe. You listed comfort in unfamiliar codebases as a requirement, so I'd rather you test it than take my word. Give me a real file from your repo in the interview and I'll talk through it.
 
 **Agent Engineering or Product?**
 > Agent Engineering. I've built a smaller version of its pieces: an agent-orchestration layer with hybrid keyword and embedding retrieval, a tool-calling layer behind the Alt. Ego mentor, and walk-forward scoring of a model against a baseline fixed in advance. Product is a real second choice, since React and TypeScript are my web stack, but I haven't shipped a desktop app.

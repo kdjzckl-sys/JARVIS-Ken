@@ -1,0 +1,37 @@
+{
+ "slug": "accounting-firms",
+ "seat": "A",
+ "persona": "Managing partner of a 55-person NJ accounting firm (tax, audit, advisory), about 8 weeks out from busy season",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 6, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "no",
+ "why": "This is the first vendor deck I've seen that knows what an 8879, an NJ-630, SQMS No. 1 and a WIP write-down are, and the Leak 3 slides describe my realization problem better than some of my partners do. But the call promises what the deck already handed me, the firm has no clients and says nothing about what it would touch on my side, and nothing can go live before April 15 anyway, so I'd give the scorecard to my COO and look again in May.",
+ "what_would_make_it_yes": "Tie the call to the decision I'm making right now. My 2026 engagement letters and fee increases go out in December. If the 20 minutes promised that I'd leave with the list of my fixed-fee engagements that ran over the letter last season, plus the scope language to put in this year's letters, worked from a names-stripped export, I'd book it this week, because that's money I set before January 15, not after.",
+ "wrong_for_my_industry": [
+  "\"SQMS No. 1 ... firm policy and Circular 230 for tax work\" -> Circular 230 doesn't set an acceptance step. For tax work, acceptance is firm policy plus conflicts under 10.29 and the SSTS. Citing it as the acceptance rule reads like it was looked up.",
+  "\"Nobody acts on an unsigned letter after a week\" -> I can't tell what this means. In practice we start rollover 1040 work before the letter comes back every season. The real rule is no hours on new clients or attest work before the letter is signed.",
+  "\"Fees are the top reason clients switch CPA firms\" -> the source is a survey of audit clients. My 1040 and small-business clients leave when their preparer leaves or nobody calls back, so the opening line overgeneralizes.",
+  "Cost slide: Leak 1 counts one year of fee, while Leaks 2 and 4 count 8 years x margin for a lost client -> the leaks can't be compared, and Leak 1 looks smaller than it is.",
+  "Leak 1 as the first leak -> a 55-person NJ firm is short on capacity. My problem is saying no well, not missed inquiries. The deck admits this in step 3, but it still leads with it.",
+  "Advisory is barely there -> my CAS and outsourced-CFO engagements are where fixed-fee scope creep is worst, and the deck only talks about tax and audit."
+ ],
+ "missing": [
+  "What Auctus actually builds and in which system: one concrete example, like an 80 percent budget alert in Karbon that creates a call task for the partner, or a status email sent off a CCH Axcess Workstream stage change.",
+  "Auctus's own answers to the security questions it tells me to ask: what client data it touches during a build, where that data is stored, whether any AI or LLM sees it, the 7216 position, and insurance.",
+  "Who is behind it beyond a name and Hoboken. Any accounting or practice-management background? Is there a team?",
+  "A rough fee or engagement shape, so I can tell whether this is a $5k or a $50k decision.",
+  "The staff-capacity angle. My binding constraint is people, and chasing hours are reviewer hours I don't have.",
+  "The full 14-question scorecard, or a link to the playbook. The 30-day plan tells me to score 14 questions, but the deck shows 8.",
+  "A timing hook for November and December: engagement letters and fee increases are being set right now."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The 20 minutes (closing)", "fix": "Make the call produce something this week. Before the December engagement-letter and fee round, we mark which fixed-fee engagements ran over last season and hand back the scope and fee language for this year's letters.", "why": "As written, the call repeats the deck's own cost table, and nothing goes live before April 15, so I have no reason to book now instead of in May."},
+  {"rank": 2, "where": "Before you automate anything", "fix": "Add a second half on the vendor's side: what data you touch, where it's stored, that nothing trains on it, whether an LLM ever sees client data, your own WISP, and your insurance.", "why": "The deck makes me check my WISP and 7216 consent but is silent about the vendor. Security is the first question my partners will ask, and an unknown firm with no clients has to answer it first."},
+  {"rank": 3, "where": "Statement slide with the Leak 1, 2 and 4 costs", "fix": "Replace the wall of numbers with one table, a row per leak, the same lifetime-value method for every lost client, and a total. Place it after Leak 4.", "why": "Right now Leak 4's cost shows up before Leak 4 is introduced, Leak 1 uses a different method, and I can't read that slide in the 10 seconds a slide gets."},
+  {"rank": 4, "where": "The 20 minutes (closing)", "fix": "Replace 'we build the follow-up and status systems' with one named build inside CCH Axcess, Karbon or TaxDome, and give a rough price range.", "why": "That line is too vague for me to tell whether my IT provider or my firm administrator could do it with what we already pay for, and that's the straight answer the call promises."},
+  {"rank": 5, "where": "Leak 1", "fix": "Cut Leak 1 to one slide and move it after Leaks 2 and 3. Fix the Circular 230 line and the 'unsigned letter after a week' sentence.", "why": "Leak 1 is my smallest leak, yet it sits right after the intro, and that is where I almost stopped. The two shaky lines are the only places the deck sounds unsure of my rules."}
+ ],
+ "best_part": "Leak 3: 'A hallway yes never changes the engagement letter', the write-down review coded by reason (scope, error, estimate, client delay) and the profit table. That is my realization problem, and I could start coding write-downs Monday.",
+ "cut": "The Leak 1 quote slide and the split slide. Fold Leak 1 into a single slide.",
+ "stopped_reading_at": "finished, but skimmed the Leak 1 split slide and the combined-cost statement slide"
+}

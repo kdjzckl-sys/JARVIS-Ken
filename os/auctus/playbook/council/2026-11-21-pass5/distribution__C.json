@@ -1,0 +1,37 @@
+{
+ "slug": "distribution",
+ "seat": "C",
+ "persona": "CFO and controller of a $50M wholesale distributor who judges everything by gross margin dollars and cash.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 8, "length": 6, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first AI-consulting deck I've seen that talks about override lines, unloaded contracts and unfiled SPA claims instead of 'transformation', and my pricing analyst can run the price-leak worksheet on Monday. But it shows no proof you've recovered a dollar for a distributor and gives no fee range. The call also asks for my quote export when your own math says price is the bigger leak, so I'd run the worksheet myself first and only call if the number embarrasses me.",
+ "wrong_for_my_industry": [
+  "\"SPA cost-down claims and vendor growth rebates you earned and never filed\" -> SPA claims are filed by us, but growth and volume rebates are mostly calculated and paid by the vendor from its own purchase data. The leak there is not reconciling our accrual against what the vendor paid, not a missing filing. SPA claims also have submission windows, so a monthly compare catches some only after they've expired.",
+  "\"'Where is my order' is the call a service rep takes most\" -> on my inside-sales desk the top call is price and availability. Order status is common, but calling it the most frequent is an unsourced claim stated as fact.",
+  "\"Monthly upper bound, multiply the four\" (quote leak) -> this counts every late quote as a guaranteed loss. Late quotes still win, just at a lower rate. The leak is late quotes x (prompt hit rate minus late hit rate) x margin per won order. As written, the $56,000 overstates it.",
+  "Precall \"a 90-day quote export... or share sent late\" vs the slide \"The hour the RFQ arrived sits in an inbox, not in the ERP\" -> the export you ask for can't measure lateness. It shows quote aging and conversion, not response time.",
+  "\"Four places the price slips\" -> no mention of credit memos and rebills, which is where a controller actually sees pricing errors land, along with the invoice disputes that stretch DSO."
+ ],
+ "missing": [
+  "Credit memo and rebill volume as the measured symptom of the price leak, and its drag on DSO.",
+  "A cash view, not only margin: SPA claims receivable and their deadlines, unbilled freight as collectible dollars, customer short-pays and deductions, and special orders that become returns or dead stock when a date slips.",
+  "Proof: one real distributor engagement, with dollars recovered in 90 days set against the fee.",
+  "A fee range or pricing model (fixed, retainer, share of recovery). 'Quoted on the call' reads as a sales call.",
+  "Data handling: read-only access, where my contract prices and rebate terms go, and whether any model sees them.",
+  "Confirmation that it runs on my existing Prophet 21, Eclipse or NetSuite with no new seats or add-on modules.",
+  "Replacement-cost language: selling against replacement cost versus average cost when vendor costs move.",
+  "What the 'systems' you build actually are: a report, an alert, an integration, or a person."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call, what you get", "fix": "Add one real distributor result (gross margin or claim dollars recovered in 90 days, against what it cost them) and a fee range or pricing model.", "why": "I don't give 20 minutes to a firm with no track record whose price is 'quoted on the call'. Without proof it's a pitch, and I already have plenty of those."},
+  {"rank": 2, "where": "Frontmatter precall / closing slide", "fix": "Let me send a masked 90-day override and credit-memo export, or three price numbers (unapproved overrides a month, lines billed off ended contracts, claims filed vs qualifying sales), instead of the quote export.", "why": "Your own math makes price the bigger leak ($374,400 vs $179,200 a year), and your quote slide admits the ERP export can't show when the RFQ arrived. As it stands, you'd spend the call on the smaller leak with data that can't measure it."},
+  {"rank": 3, "where": "What the quote leak costs you", "fix": "Replace 'multiply the four' with late quotes x (prompt hit rate minus late hit rate) x margin per won order, and add a row for the late hit rate.", "why": "A late quote still wins sometimes. When one formula is visibly inflated, I discount the whole worksheet, including the good price math."},
+  {"rank": 4, "where": "Four places the price slips / price-leak cost table", "fix": "Add credit memos and rebills as where price errors show up, SPA claim submission windows, and unbilled freight as dollars collectible, with a cash line next to the margin line.", "why": "That's where I see the leak on my books and in DSO. It turns the deck from a margin story into a cash story, which is what gets my owner's attention."},
+  {"rank": 5, "where": "New slide before the closing steps", "fix": "Add one data-handling slide: read-only, runs on my P21, Eclipse or NetSuite with no new seats, and my customer prices and rebate terms never leave my control or reach anything serving another customer.", "why": "The first question my owner and my vendors will ask is who can see contract prices and rebates. If you don't answer it up front, I won't send even a masked file."}
+ ],
+ "what_would_make_it_yes": "One real before-and-after from a distributor my size on Prophet 21 or Eclipse: margin and claim dollars recovered in 90 days set against the fee they paid. Plus permission to bring my override and credit-memo numbers instead of quote data, so the 20 minutes is spent costing my price leak.",
+ "best_part": "The price-leak cost slide plus its worked example: overrides with no approver, lines billed off ended contracts and unfiled claims, costed in gross margin dollars. The numbers tie out ($27,000 + $2,700 + $1,500 = $31,200 a month, $374,400 a year, 3.4% of $11M), and it labels the example as invented. That honesty is why I kept reading.",
+ "cut": "The 'Your customers do not review you' table. Three of the four quotes are admitted composites, so the first content slide tells me the voice of the customer is made up. Keep the Baird-MDM line and fold it into the opener. Collapse the four section-divider slides too.",
+ "stopped_reading_at": "Finished, but I skimmed Leak 2 and Leak 4 (ops territory) and only fully re-engaged at the cost tables."
+}

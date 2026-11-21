@@ -1,0 +1,68 @@
+{
+  "slug": "distribution",
+  "seat": "B",
+  "persona": "VP of operations and inside sales manager at a $35M NJ industrial distributor who owns quotes, order status and backorders",
+  "scores": {
+    "relevance": 8,
+    "accuracy": 8,
+    "usefulness": 8,
+    "credibility": 6,
+    "clarity": 8,
+    "length": 7,
+    "design_structure": 7,
+    "pull_to_call": 6
+  },
+  "overall": 7,
+  "book_call": "maybe",
+  "why": "This is the first outside deck that knows a vendor acknowledgment with a later date sits in a buyer's inbox while my rep has already promised Thursday, and I can run the 20-RFQ timestamp sample and the open-PO-no-ack list myself this week. It stays a maybe because nothing shows you have ever built this on a Prophet 21 or Eclipse shop like ours, or what access you would need to our pricing, and I am not walking a stranger's tool past my owner on a deck alone.",
+  "what_would_make_it_yes": "One slide showing the acknowledgment-vs-promise checker already running read-only on a distributor like mine (P21 or Eclipse, $20-60M, NJ/NY): what it connected to, what access it needed, no new seats or Epicor consultant, and how many late lines it flagged in the first week.",
+  "wrong_for_my_industry": [
+    "'Monthly upper bound, multiply the four' and '700 sent a day late, 20 percent win rate... At most $56,000 a month' -> it treats every late quote as a lost quote. Late quotes still win at some rate, so the number my owner will accept is late quotes x (prompt hit rate minus late hit rate) x margin. As written he knocks the whole figure down in a minute.",
+    "'A buyer works a daily list of open POs with no acknowledgment' -> at a $35M house the buyers report to purchasing, not to me. The fix is right, but the deck never says who owns the promise date when purchasing and inside sales disagree, which is where it actually breaks.",
+    "'Two rules to check with counsel' (UCC 2-205) -> not wrong, but almost all our quotes are unsigned 'valid 30 days, subject to change' boilerplate, so firm-offer risk is rare in industrial and does not earn a slide."
+  ],
+  "missing": [
+    "Any proof: one distributor where Auctus built the quote queue or the ack checker, and what changed.",
+    "What access you need to our ERP: read-only or not, who installs it, whether it needs new P21 seats or an add-on module.",
+    "Data handling: our customer prices, contract pricing and SPA costs never leave our control or show up anywhere else.",
+    "Backorder allocation: when the PO lands, which backordered customer gets the stock first. That is half my backorder day and the deck skips it.",
+    "Whether the ack reader handles PDF acknowledgments emailed to a buyer, not just EDI 855s. Most of my vendors still email PDFs.",
+    "Who makes the second touch on an open quote, inside or outside sales. That fight is why the second touch never happens.",
+    "A real customer-side line in place of the composites (the contractor who sent an RFQ to three supply houses and one never answered would land harder than an invented quote)."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "The free 20-minute call, what you get",
+      "fix": "Add one proof line before the steps: a described distributor (for example 'a $40M NJ electrical house on Prophet 21') where the ack checker or open-quote queue ran, and what it flagged in week one.",
+      "why": "Every AI vendor in my inbox says they build it. 'We build the systems in this deck' with no example reads like every other pitch."
+    },
+    {
+      "rank": 2,
+      "where": "New slide before 'Software reads the acknowledgments. A person decides what to do.'",
+      "fix": "State the access and data rules: read-only, works on your P21, Eclipse or NetSuite data, no new seats or module, customer prices and SPA costs never leave your control.",
+      "why": "It is my owner's first question and IT's veto. Without it I cannot even forward the deck upstairs."
+    },
+    {
+      "rank": 3,
+      "where": "What the quote leak costs you, in gross margin dollars",
+      "fix": "Ask for the hit rate on prompt quotes and on late quotes, and compute late quotes x (prompt rate minus late rate) x margin. Rework the $56,000 example the same way.",
+      "why": "The current upper bound assumes every late quote is lost. It is labeled 'at most', but the inflated number makes me doubt the other two cost tables."
+    },
+    {
+      "rank": 4,
+      "where": "Cost tables after Leak 4",
+      "fix": "Put each cost table right after its leak, or at least order them quote, date, price to match the leaks. Give the date and status table a worked example like the other two.",
+      "why": "Price math comes first even though the quote was Leak 1, and the date table is the one I own but it is the only one without an example."
+    },
+    {
+      "rank": 5,
+      "where": "The free 20-minute call, what you get, step 5",
+      "fix": "Say plainly what 'the fee' is for: is the call free and the build priced after, or is there a paid assessment between them?",
+      "why": "'The fee is quoted on the call and credited to the build' makes me wonder if the free call turns into a paid diagnostic pitch."
+    }
+  ],
+  "best_part": "Leak 2: 'The vendor's acknowledgment lands with a later date and sits in an inbox,' the 'Fix the date leak in this order' steps, and the split 'Software reads the acknowledgments. A person decides what to do.' That is my actual day, and keeping the expedite, split-ship or re-source call with a person is the right line.",
+  "cut": "The 'Two rules to check with counsel' slide. Make it a footnote on the quote slide.",
+  "stopped_reading_at": "The third cost table, 'What the date and status leaks cost you'. I skimmed from there to the call slide."
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "accounting-firms",
+  "seat": "B",
+  "persona": "COO and director of operations at a 55-person NJ CPA firm; runs the client portal, the tax-season workflow and billing.",
+  "scores": {
+    "relevance": 8,
+    "accuracy": 7,
+    "usefulness": 7,
+    "credibility": 6,
+    "clarity": 7,
+    "length": 7,
+    "design_structure": 6,
+    "pull_to_call": 4
+  },
+  "overall": 6,
+  "book_call": "maybe",
+  "why": "It knows my world: unsigned 8879s, the NJ-630 80 percent rule, WIP and billing review, write-down reason codes. It's honest about composites and vendor claims, so I'll put the Leak 2 and Leak 3 steps into our season prep this week. But it's late November and the deck itself says nothing goes live from Jan 15 to Apr 15. There's no client, no peer who has used you, and not one line on how you handle our data, so I'd park the call until May, not book it this week.",
+  "what_would_make_it_yes": "Make the call a pre-season deliverable I can load before January 15. In 20 minutes on a screen-share, with no login to our systems and no client data, you hand me our document-chase cadence, the extension payment note and an unsigned-8879 tracker, all mapped to our own Karbon and SafeSend stages. Put a one-page note next to it on what you see, where it is stored and that nothing trains a model.",
+  "wrong_for_my_industry": [
+    "Opening slide, 'Fees are the top reason clients switch CPA firms' -> the source behind it is a survey of audit clients switching auditors. Our tax and advisory clients mostly leave over a retiring partner, a staff change on their account or a merger, so the first sentence overstates.",
+    "Leak 1 split, 'Circular 230 for tax work' as the acceptance step -> Circular 230 covers practice before the IRS, conflicts and due diligence. It isn't a client-acceptance framework the way SQMS No. 1 is, and here it reads like padding.",
+    "Leak 1 split, 'Nobody acts on an unsigned letter after a week' -> unclear whether this is a rule, an observation or a fix. Nobody on my team would know what to do with it.",
+    "'Same invented firm, the other leaks' slide -> Leak 1 uses a 35 percent margin on one year's fee. Leak 2 and Leak 4 use 30 percent over an 8-year lifetime, for the same firm. Anyone who runs billing catches that in a second and discounts the whole page.",
+    "Leak 4 fix step 1, 'by portal and email, not text' -> no reason given. Plenty of firms already text status updates through TaxDome or Liscio with client consent.",
+    "Closing slide, 'off season, May to December' -> the September 15 and October 15 extension deadlines, plus benefit-plan audits, make August to October our second season. May to December isn't all off season for a firm my size.",
+    "Leak 2 is built almost entirely around individual returns (8879, NJ-630, IT-370). Our document crunch starts with the March 15 1065 and 1120-S deadlines and the K-1s that feed the individual returns, and that chain gets one bullet."
+  ],
+  "missing": [
+    "What Auctus would actually touch: which systems, whether you need a login, where any data sits, that nothing trains a model, and your own WISP. Security is my first question and the deck puts the burden back on me.",
+    "What a build is: scope, weeks and a price range or at least the shape of one.",
+    "Collections. Realization is billed AND collected. Write-offs at collection and AR over 90 days are the half of realization I own, and Leak 3 stops at the billing write-down.",
+    "Staff capacity. The chase and status leaks exist because the same few people prepare, review and answer the phone, and turnover makes it worse. Not mentioned.",
+    "The portals and document tools a 55-person firm actually runs: ShareFile, SmartVault, Liscio, Practice CS, CS Professional Suite.",
+    "What to do in the weeks before January 15. The 30-day plan has one line ('If busy season is six weeks out, start with Leak 2'), and for a November reader that's the whole question.",
+    "Any proof: a pilot, a reference, or a peer or state-society connection to stand in for the client list you say you don't have."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "Closing statement slide (The 20 minutes)",
+      "fix": "Add three lines on data handling: what you would see (stage names, counts, totals, no client files), where it is stored and for how long, that nothing trains a model, whether you need a login at all, and that your written security plan is available before the call.",
+      "why": "Data security decides whether I take any AI vendor call. The 'Before you automate anything' slide lists my obligations but says nothing about yours."
+    },
+    {
+      "rank": 2,
+      "where": "Closing statement slide / Your first 30 days",
+      "fix": "Give a November reader a reason to call now: 'Book before December 15 and leave with your Leak 2 chase cadence, extension payment note and 8879 tracker mapped to your Karbon, SafeSend or TaxDome stages, ready to load before January 15, with no access to client data.'",
+      "why": "The deck says builds happen May to December and nothing ships in season. Read in late November, the logical move is to call in May."
+    },
+    {
+      "rank": 3,
+      "where": "'Same invented firm, the other leaks' statement slide",
+      "fix": "Turn it into a table with one row per leak, one margin and one client-lifetime assumption for the whole firm, plus a total. Move it after Leak 4, since right now it shows Leak 4's cost before Leak 4 is introduced.",
+      "why": "Mismatched margins and horizons are the first thing a billing person checks. It's also the densest slide in the deck and the one I skimmed."
+    },
+    {
+      "rank": 4,
+      "where": "Leak 3 (fix steps and the cost table)",
+      "fix": "Extend Leak 3 to collection: reason-code write-offs as well as write-downs, track AR over 90 days by partner, and add a row to the cost table for fees billed but never collected.",
+      "why": "Realization is billed and collected. Leaving out collection skips the half of realization the COO is measured on."
+    },
+    {
+      "rank": 5,
+      "where": "Opening @statement slide",
+      "fix": "Either cite the first line as audit clients (Inflo 2025) or open with the 65.2 percent 'getting documents from clients' figure, and keep fees as the second line.",
+      "why": "The first sentence I read rests on a survey of audit-client switching applied to the whole firm. That makes me question the rest before I reach the parts that are right."
+    }
+  ],
+  "best_part": "The Leak 2 fix steps: chase by client on a set rhythm with a person on the third reminder, an extension note on what is still due, unsigned 8879s reviewed weekly and then daily with a name against each, plus the NJ-630 80 percent rule. It's specific to a New Jersey firm and I can use it this season.",
+  "cut": "The 'Same invented firm, the other leaks' number slide in its current form. Rebuild it as a table or cut it, and keep the Leak 3 worked example, which is clean.",
+  "stopped_reading_at": "finished; skimmed past the 'Same invented firm, the other leaks' slide and picked back up at the Leak 4 section"
+}
