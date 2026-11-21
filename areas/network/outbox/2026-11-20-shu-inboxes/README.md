@@ -1,6 +1,8 @@
 # 2026-11-20 SHU inboxes (3 manual sends)
 
-Drafted by extro on Kenneth's word in the OUTCRY seat ("yes just draft them"). Nothing sent. Open `SEND.html`, press Send in SHU Outlook (kenneth.lionel@student.shu.edu) yourself.
+Drafted by extro on Kenneth's word in the OUTCRY seat ("yes just draft them"). Nothing sent.
+
+**SHU Outlook Drafts owns these now** (Kenneth, 2026-11-20: "draft the emails"). OUTCRY loaded all three into the Drafts folder of kenneth.lionel@student.shu.edu through desktop Outlook COM at 23:30 ET. They end "Best, / Kenneth Lionel". Recipients were re-added and resolved, then synced, and the M365 read-back shows each server draft with its address. Open Drafts and press Send yourself. `SEND.html` is retired (`SEND.RETIRED-2026-11-20.html`) so no email has two owners.
 
 | id | to | subject |
 |---|---|---|

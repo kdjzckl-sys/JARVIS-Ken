@@ -43,6 +43,7 @@ Seat is a student org leader, so this is an applicant question to an organizer, 
 
 ## Touchpoints
 - 2026-11-20 — drafted 2026-11-20, unsent, outbox/2026-11-20-shu-inboxes (manual send from SHU Outlook; network student-org is not carried by the s-and-t auto-sender)
+- 2026-11-20 — loaded into SHU Outlook Drafts (kenneth.lionel@student.shu.edu) by OUTCRY, 23:30 ET, recipient resolved; unsent
 
 ## Notes
 - Second name at this org (e.g. Annie Yao, Jack Nicks, Co-Heads of External) would be blocked_by: bryan-li.

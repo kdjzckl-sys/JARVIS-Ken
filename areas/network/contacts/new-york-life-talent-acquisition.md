@@ -50,6 +50,7 @@ Role file: `areas/career/roles/new-york-life-business-strategy-operations-2027.m
 
 ## Touchpoints
 - 2026-11-20 — drafted 2026-11-20, unsent, outbox/2026-11-20-shu-inboxes
+- 2026-11-20 — loaded into SHU Outlook Drafts (kenneth.lionel@student.shu.edu) by OUTCRY, 23:30 ET, recipient resolved; unsent
 
 ## Notes
 - Manual send from SHU Outlook. Log with `py -3 bin/network/mark_sent.py new-york-life-talent-acquisition --mailbox outlook` after sending.

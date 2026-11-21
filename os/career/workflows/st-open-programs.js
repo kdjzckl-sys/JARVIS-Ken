@@ -12,8 +12,16 @@ export const meta = {
   ],
 }
 
-// args: { today: 'YYYY-MM-DD', horizon: 'YYYY-MM-DD' (packet window end), max_packets?: 4 }
+// args: { today: 'YYYY-MM-DD', horizon: 'YYYY-MM-DD' (packet window end), max_packets?: 4, max_parallel?: 3 }
 const A = args || {}
+const MAXP = A.max_parallel || 3 // hunter agents are heavy and the box runs near its memory floor
+async function par(thunks) {
+  const out = new Array(thunks.length).fill(null)
+  let next = 0
+  const worker = async () => { while (next < thunks.length) { const k = next++; try { out[k] = await thunks[k]() } catch (e) { out[k] = null } } }
+  await Promise.all(Array.from({ length: Math.min(MAXP, thunks.length) }, worker))
+  return out
+}
 const TODAY = A.today
 const HORIZON = A.horizon
 const MAX_PACKETS = A.max_packets == null ? 4 : A.max_packets
@@ -101,7 +109,7 @@ ${RULES}
 Return candidates only, write nothing. Skip anything already closed. Put firms checked with nothing open in checked_no_open. Terse fields.`
 
 phase('Sweep')
-const swept = await parallel(LANES.map(([lane, firms]) => () =>
+const swept = await par(LANES.map(([lane, firms]) => () =>
   agent(finder(lane, firms), { ...H, model: 'sonnet', effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: CAND })))
 let results = swept.filter(Boolean)
 if (results.length < LANES.length) log(`${LANES.length - results.length} sweep lane(s) returned nothing (agent died or was skipped)`)
@@ -114,7 +122,7 @@ Name up to 4 gap groups: firms or program types with a real chance of an open or
 const gaps = ((crit && crit.gaps) || []).slice(0, 4)
 if (gaps.length) {
   phase('Gap sweep')
-  const g = await parallel(gaps.map(x => () =>
+  const g = await par(gaps.map(x => () =>
     agent(finder(`Gap: ${x.lane} (${x.reason})`, x.firms), { ...H, model: 'sonnet', effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: CAND })))
   results = results.concat(g.filter(Boolean))
 }
@@ -138,14 +146,14 @@ const batches = []
 for (let i = 0; i < cands.length; i += 5) batches.push(cands.slice(i, i + 5))
 
 phase('Verify')
-const verified = await parallel(batches.map((b, i) => () =>
+const verified = await par(batches.map((b, i) => () =>
   agent(`Verify these ${b.length} candidate programs first-party, then file them.
 For each: open the first-party page or ATS; confirm open (or the stated open date), deadline, verbatim eligibility text, location, pay. Set gate pass, kill or ask (ask = Kenneth's call) with a reason.
 Then write or update its role file per areas/career/ROLE-SPEC.md. Match an existing slug first (\`ls areas/career/roles | grep -i <employer>\`) and update it with a dated log line instead of duplicating. A killed item gets a file only if one already exists.
 Do NOT edit apply-queue.md, any apply board or any shared index: C: is near full and a rewrite of a big file can truncate it.
 ${RULES}
 Candidates: ${JSON.stringify(b)}`,
-    { ...H, model: 'sonnet', effort: 'high', label: `verify:${i + 1}/${batches.length}`, phase: 'Verify', schema: ROWS })))
+    { ...H, model: 'opus', effort: 'high', label: `verify:${i + 1}/${batches.length}`, phase: 'Verify', schema: ROWS }))) // routing law: verify on opus
 const rows = verified.filter(Boolean).flatMap(v => v.rows)
 if (verified.some(v => !v)) log(`${verified.filter(v => !v).length} verify batch(es) failed; their candidates are not on the board`)
 
@@ -166,12 +174,11 @@ Rows: ${JSON.stringify(rows)}`,
   { ...H, model: 'sonnet', effort: 'medium', label: 'board', phase: 'Board' })
 
 phase('Packets')
-const packets = await pipeline(packetSet,
-  t => agent(`Build a complete, ready-to-submit packet for role file areas/career/roles/${t.slug}.md per areas/career/ROLE-SPEC.md: resume variant, tailored bullets, short-answer bank, cover letter if the program asks.
+const packets = await par(packetSet.map(t => async () => { const p = await agent(`Build a complete, ready-to-submit packet for role file areas/career/roles/${t.slug}.md per areas/career/ROLE-SPEC.md: resume variant, tailored bullets, short-answer bank, cover letter if the program asks.
 Every claim about Kenneth must appear in the TEXT of the resume PDF you attach (read it with pypdf; variants drop entries). Never round a number or scope past it. Kenneth submits; you never touch the portal.`,
-    { ...H, model: 'sonnet', effort: 'high', label: `packet:${t.slug}`, phase: 'Packets', schema: PACKET }),
-  (p, t) => p && agent(`Adversarial claims review of the packet at ${p.packet_path} (role ${t.slug}). Extract every claim about Kenneth, trace each to the text of ${p.resume_pdf} (pypdf). Any claim not literally supported: fix it in place (cut it or restate it in the PDF's words) and list it. Packets have rounded claims past the resume on six sweeps running; assume this one does until shown otherwise. Verdict hold if a fix needs Kenneth's input.`,
-    { ...H, model: 'opus', effort: 'high', label: `review:${t.slug}`, phase: 'Packets', schema: REVIEW }))
+    { ...H, model: 'sonnet', effort: 'high', label: `packet:${t.slug}`, phase: 'Packets', schema: PACKET })
+  return p && agent(`Adversarial claims review of the packet at ${p.packet_path} (role ${t.slug}). Extract every claim about Kenneth, trace each to the text of ${p.resume_pdf} (pypdf). Any claim not literally supported: fix it in place (cut it or restate it in the PDF's words) and list it. Packets have rounded claims past the resume on six sweeps running; assume this one does until shown otherwise. Verdict hold if a fix needs Kenneth's input.`,
+    { ...H, model: 'opus', effort: 'high', label: `review:${t.slug}`, phase: 'Packets', schema: REVIEW }) }))
 
 return {
   board: BOARD,

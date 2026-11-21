@@ -51,6 +51,7 @@ Role file: `areas/career/roles/thrive-capital-summer-fellowship.md`. The address
 
 ## Touchpoints
 - 2026-11-20 — drafted 2026-11-20, unsent, outbox/2026-11-20-shu-inboxes
+- 2026-11-20 — loaded into SHU Outlook Drafts (kenneth.lionel@student.shu.edu) by OUTCRY, 23:30 ET, recipient resolved; unsent
 
 ## Notes
 - Manual send from SHU Outlook. Log with `py -3 bin/network/mark_sent.py thrive-capital-summer-fellows --mailbox outlook` after sending.
