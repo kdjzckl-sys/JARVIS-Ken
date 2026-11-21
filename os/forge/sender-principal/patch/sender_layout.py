@@ -32,6 +32,7 @@ whole decision and is unit-tested with temp dirs (os/forge/sender-principal/test
 """
 from __future__ import annotations
 
+import importlib.machinery  # before any fence exists: an import INSIDE find_spec would re-enter it
 import json
 import os
 import re
@@ -224,10 +225,20 @@ class DataImportFence:
 
     def __init__(self, root):
         self.root = _nc(root)
+        self._busy = False
 
     def find_spec(self, fullname, path=None, target=None):
-        import importlib.machinery
-        spec = importlib.machinery.PathFinder.find_spec(fullname, path)
+        # importlib.machinery is imported at module top. An import statement here would go
+        # back through sys.meta_path into this method (measured: RecursionError in the
+        # write-through child, where nothing else had loaded importlib.machinery yet).
+        # A re-entry is refused, not waved through.
+        if self._busy:
+            raise ImportError(f"st-autosend: re-entrant import of {fullname!r} during the data-fence check")
+        self._busy = True
+        try:
+            spec = importlib.machinery.PathFinder.find_spec(fullname, path)
+        finally:
+            self._busy = False
         if spec is None:
             return None
         locs = []

@@ -451,4 +451,10 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - A `-match` per character in a parsing loop is the other big cost. Use `[char]::IsWhiteSpace` and `String.IndexOf` instead.
   - ConvertFrom-Json's first call costs ~0.4-1 s (assembly load, in the old guard too).
   - The guard went from 2.4-4.0 s in-script to 0.75-1.5 s. Wall-clock timings while subagents share the box are noise: a noop powershell moved from 1.1 s to 1.5 s.
+- 2026-11-20: TORQUE brief os/auctus/routed/2026-11-20-anvil-desk-task-ultron-keel-carousel.md (Kenneth pointed ANVIL at it directly):
+  - Registered JARVIS-Auctus-Desk (weekdays 07:00) and JARVIS-Auctus-ReviewMine (Mon 06:30). Both first fire 11-23.
+  - Did NOT run morning.ps1's "dry run": it writes os/auctus/outreach/desk|followups (TORQUE's walls) and creates real SHU drafts. A script writing behind your own wall is still a wall breach.
+  - Verifier and Chatwoot audit dispatched to a second ultron. Keel carousel and reel dispatched to a worker (brief os/forge/routed/2026-11-20-worker-keel-carousel-reel.md).
+  - Report: os/forge/routed/2026-11-20-torque-desk-reviewmine-installed.md. TORQUE was open but not a peer, so Kenneth pastes it.
+- 2026-11-20: 0x800710E0 "refused" on a task is usually a COHORT, not one task. 15 Interactive tasks were stamped at once at 12:25:38, 5 min after a 12:20:05 reboot (LastBootUpTime), the same signature as 08-17. The catch-up shepherd replays it as a launch failure, and both "refused" tasks ran 0x0 that evening. Check `(Get-CimInstance Win32_OperatingSystem).LastBootUpTime` and runtime/loop-health.json for the shared stamp first. The TaskScheduler/Operational log is disabled; enabling it needs admin.
 - 2026-11-20: MEMORY.md is 440+ live lines. The archive pass to ~150 is still owed (first noted 11-15).

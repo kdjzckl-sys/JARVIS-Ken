@@ -489,6 +489,20 @@ class Layout(Tmp):
             sys.path.remove(str(plant))
             sys.meta_path.remove(fence)
 
+    def test_data_fence_in_a_fresh_interpreter(self):
+        """Regression (E2E, 2026-11-20): with the fence installed before anything had imported
+        importlib.machinery, the first by-name import recursed until RecursionError."""
+        data = make_data_repo(self.tmp / "u")
+        code = ("import importlib.util, sys\n"
+                f"s = importlib.util.spec_from_file_location('sender_layout', r'{HERE / 'patch' / 'sender_layout.py'}')\n"
+                "m = importlib.util.module_from_spec(s); s.loader.exec_module(m)\n"
+                f"sys.meta_path.insert(0, m.DataImportFence(r'{data}'))\n"
+                "import fractions, statistics, json\n"
+                "print('imports ok')\n")
+        r = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", code], capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("imports ok", r.stdout)
+
     def test_write_receipt(self):
         root = make_send_root(self.tmp)
         data = make_data_repo(self.tmp / "u")
