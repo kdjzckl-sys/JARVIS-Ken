@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 88
 closes: 2026-12-31
-days_left: 41
+days_left: 40
 apply_url: https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Capital-Markets--Global-Markets-Sales---Trading-Analyst_R-0000191757-1
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.md
-generated: 2026-11-20
+generated: 2026-11-21
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -148,7 +148,7 @@ a markets form is worse than none. If the form asks, use the Merck thesis with t
 
 ### What's missing (you supply)
 - ~~Regenerate the S&T PDF~~ DONE: S&T.pdf (11-12 14:23) prints "GPA: 3.9 / 4.0" (pypdf, 2026-11-20), matching the letter and form.
-- ~~Re-run the ATS gate on the regenerated PDF~~ DONE 2026-11-20: PASS, 5 of 5 hard checks, 46.7% coverage against the first-party posting text (areas/career/postings/rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst.txt).
+- ~~Re-run the ATS gate on the regenerated PDF~~ DONE 2026-11-20: PASS, 46.7% coverage (see the 11-20 log line).
 - **Cover-letter PDF built 11-12:** `Downloads
 esume-2026-08ionel, kenneth cover letter - rbc.pdf` (one page, preview checked). rebuild only if the letter changes.
 - **One RBC-specific line for the letter's P3 and Why RBC**, only if a real one exists. Both currently fail the swap test.

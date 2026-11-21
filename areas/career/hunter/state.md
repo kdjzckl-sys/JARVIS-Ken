@@ -323,3 +323,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-18 22:57 | sourced 0 / packets 2 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 2 -->
   [daily] Nothing moved: queue Berkeley 18d / Thrive 23d / RBC 2028 43d / NYL 43d / Fox 53d, all re-read first-party, unchanged. Broadridge 9d (52, outside cap). DTCC MRM (46) + FRG (44) packeted, closing the 11-17 under-delivery; close 12-04 ~4 PM ET (16d), FINANCE attach (MRM diverges from MASTER, cv_note). Sweep 0 net-new, drift 11 all known. No web sourcing (31 drafts pending / 0 approved). Gates 0/0/2. No open >=70 role without a packet. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-18-hunter-daily.md
+
+- 2026-11-21 00:44 | sourced 1 / packets 0 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 0 -->
+  [daily] 11-20 pass, ran past midnight. Nothing moved: Berkeley 15d / Thrive 20d / RBC 2028 40d (429, 11-18 read stands) / NYL 40d / Fox 50d. Broadridge 6d (Thanksgiving on the last evening), DTCC MRM/FRG 13d. Sweep 1 net-new (Databricks PhD, killed); Akuna EOI 404 is real (replaced by 8011500/8011610). 18 revisits actioned, 7 still owed. UNDER-DELIVERED: Bessemer SA 2028 (86, 11-30, 9d), Cboe 86, Dalio FO 83, Capstone 81 open with no packet, all sourced by a concurrent session at 00:24-00:37. Gates 0/0/2. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-20-hunter-daily.md
