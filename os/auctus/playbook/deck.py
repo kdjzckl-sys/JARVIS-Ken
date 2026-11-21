@@ -175,6 +175,16 @@ def title_of(body: list[str]) -> tuple[str, list[str]]:
     return "", body
 
 
+def precall_line(meta: dict) -> str:
+    """What we read before the call, per industry (frontmatter `precall:`). Council 2026-11-21: Google reviews say
+    nothing about a GC, an RIA or a law firm; readers want their own export read. Reviews stay the default only where
+    customers review the business (home services, the multi-location generalist)."""
+    pre = (meta.get("precall") or "").strip().rstrip(".")
+    if pre:
+        return f"Before it, send us {pre}. We read it before we talk."
+    return "Before it, we read your public reviews and sort them into the four leaks."
+
+
 def lower_first(s: str) -> str:
     """'Managing partners of ...' -> 'managing partners of ...' after 'For'; leaves acronyms ('COOs', 'CEOs') alone."""
     return s[0].lower() + s[1:] if len(s) > 1 and s[0].isupper() and s[1].islower() else s
@@ -277,9 +287,8 @@ def build(path: Path, final: bool) -> Path:
     url = R.BOOKING.format(slug=slug + "-deck")
     back = ((f'<img class="logo" src="{logo}" alt="Auctus Systems &amp; Ops">' if logo else "")
             + '<div class="t">Bring the scorecard. We\'ll tell you which leak to fix first.</div>'
-            + "<p>Book the free 20-minute call. Before it, we read your public reviews and sort them into the four "
-              "leaks. You leave with your biggest leak, what it costs on your numbers, and a straight answer on whether "
-              "to fix it yourself.</p>"
+            + f"<p>Book the free 20-minute call. {R.inline(precall_line(meta))} You leave with your biggest leak, what "
+              "it costs on your numbers, and a straight answer on whether to fix it yourself.</p>"
             + f'<div class="link"><a href="{url}">Book the free 20-minute call</a> &nbsp;·&nbsp; auctussystemsops.com</div>')
     out.append(wrap(back, "back", True))
     for pg in sources_slides(slug):

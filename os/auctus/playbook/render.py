@@ -542,12 +542,15 @@ def toc_html(body_html: str) -> str:
     return '<div class="toc"><h2>Contents</h2><ol>%s</ol></div>' % "".join(f"<li>{H.escape(H.unescape(i))}</li>" for i in items)
 
 
-def back_html(slug: str) -> str:
+def back_html(slug: str, meta: dict | None = None) -> str:
     url = BOOKING.format(slug=slug or "core")
     logo = f'<img class="logo" src="{logo_uri()}" alt="Auctus Systems &amp; Ops">' if logo_uri() else ""
+    pre = ((meta or {}).get("precall") or "").strip().rstrip(".")
+    before = (f"Before it, send us {inline(pre)}; we read it before we talk. " if pre else
+              "Before it, we read your public reviews and sort them into the four leaks. ")
     return (f'<div class="backpage">{logo}<div class="big">Want a second set of eyes on your numbers?</div>'
-            "<p>Book the free 20-minute call. Bring your scorecard and the worksheet, even half filled in. We'll go "
-            "through them with you and tell you which leak to fix first, and whether it's a job for your own team.</p>"
+            f"<p>Book the free 20-minute call. {before}Bring your scorecard and the worksheet, even half filled in. "
+            "We'll tell you which leak to fix first, and whether it's a job for your own team.</p>"
             f'<a class="btn" href="{url}">Book the free 20-minute call</a>'
             f'<p class="small">{url}</p><p class="small">Auctus Systems &amp; Ops · auctussystemsops.com</p></div>')
 
@@ -560,7 +563,7 @@ def to_html(md: str, title: str, final: bool, meta: dict | None = None, company:
     h1 = H.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else title
     if m:
         body = body[m.end():]
-    page = cover_html(meta, h1, final, company) + toc_html(body) + body + back_html(meta.get("slug", ""))
+    page = cover_html(meta, h1, final, company) + toc_html(body) + body + back_html(meta.get("slug", ""), meta)
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>{H.escape(title)}</title>"
             f"<style>{CSS}</style></head><body>{page}</body></html>")
 
