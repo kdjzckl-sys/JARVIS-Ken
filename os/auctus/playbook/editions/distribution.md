@@ -142,7 +142,7 @@ Composites, not real quotes.
 
 **Cost moved.** A vendor cost increase, a mill increase or a tariff lands between quote and ship. The sell price stays and the margin shrinks, unseen until the month-end report. Freight works the same way: not on the quote, so it first shows on the invoice. The quieter version is a vendor increase that was never loaded. Cost-plus contracts then bill off a stale cost, and the margin report looks fine while you under-bill.
 
-**The claim was never filed.** A special pricing agreement (SPA), a vendor rebate or a ship-and-debit claim you did not file is margin you earned and did not collect. A late or wrongly costed claim may not pay back at all. In many distributors this is among the larger dollar leaks on price.
+**The claim was never filed.** A special pricing agreement (SPA), a vendor rebate or a ship-and-debit claim you did not file is margin you earned and did not collect. A late or wrongly costed claim may not pay back at all. I found no published figure for how large this is, so count yours.
 
 **The mismatch costs cash too.** An invoice that does not match the quote becomes a short-pay, a deduction or a credit memo, and adds days before you collect.
 

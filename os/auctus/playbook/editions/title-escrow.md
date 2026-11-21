@@ -239,7 +239,7 @@ I will not hand you an industry average. I found no source I trust. Title orders
 
 **The prize is the gap.** Ask what your other offices would recover at your best office's rate.
 
-> **Invented example.** Made up to show the arithmetic. Not a client, an average or a benchmark. One agency, 25 staff, two offices. Last quarter four referral sources sent fewer files than the quarter before (A = 4). Each used to send 6 files a quarter (F = 6). Net fee per order is $1,900 (J). A x F x J = 4 x 6 x $1,900 = $45,600 a quarter at risk. Say a third of that is tied to slow replies, about $15,200. At a 35 percent contribution margin (K), that is about $5,300 of contribution a quarter. Run the figures yourself, because every input here is an assumption.
+> **Invented example.** Made up to show the arithmetic. Not a client, an average or a benchmark. One agency, 25 staff, two offices. Last quarter four referral sources sent fewer files than the quarter before (A = 4). Each used to send 6 files a quarter (F = 6). Net fee per order is $1,900 (J). A x F x J = 4 x 6 x $1,900 = $45,600 a quarter at risk. Say a third of that is tied to slow replies, about $15,200. At a 35 percent contribution margin (K), that is about $5,300 of contribution a quarter. On the full $45,600 the margin gives about $16,000. For timing, say 40 closings a month (N), 10 percent moved (S) and $300 per move (R): 40 x 0.10 x $300 = $1,200 a month. Run the figures yourself, because every input here is an assumption.
 
 <!-- pagebreak -->
 
@@ -263,10 +263,10 @@ Software speeds up a process. It multiplies one that exists in six versions. Che
 
 1. **One source of truth.** Orders, dates and contacts live in SoftPro, Qualia, RamQuest or ResWare, or in systems that sync. If each office keeps its own side sheet, reminders go out at the wrong time.
 2. **A named owner per leak.** One person, not a committee.
-4. **Vendor questions, in writing.** Where is customer information stored? Does the model provider keep it or train on it? Is it encrypted? Is there a SOC 2 report or equivalent? Who are the subprocessors? What cyber and errors-and-omissions coverage does the vendor carry? Your underwriter and ALTA Pillar 3 expect an assessment of service providers. Ask Auctus the same questions. Our answers are under "How we handle your data."
-5. **Consent and opt-out for texts.** Automated texts fall under the Telephone Consumer Protection Act, 47 U.S.C. 227. Confirm your setup before it goes live. Every text carries opt-out language.
-6. **Wire changes stay with a person.** No tool changes, confirms or answers a wire instruction. Confirm every change by calling a number you already hold, never a number in the email.
-8. **A baseline.** Two weeks of the numbers in this playbook, before you change anything.
+3. **Vendor questions, in writing.** Where is customer information stored? Does the model provider keep it or train on it? Is it encrypted? Is there a SOC 2 report or equivalent? Who are the subprocessors? What cyber and errors-and-omissions coverage does the vendor carry? Your underwriter and ALTA Pillar 3 expect an assessment of service providers. Ask Auctus the same questions. Any tool that reads your order inbox or sends file updates belongs inside your written information security program.
+4. **Consent and opt-out for texts.** Automated texts fall under the Telephone Consumer Protection Act, 47 U.S.C. 227. Confirm your setup before it goes live. Every text carries opt-out language.
+5. **Wire changes stay with a person.** No tool changes, confirms or answers a wire instruction. Call back on every wire instruction you receive or that changes, payoffs and seller proceeds included, at a number you already had, never a number in the email.
+6. **A baseline.** Two weeks of the numbers in this playbook, before you change anything.
 
 If three or more of these are false, fix them first. That is the real work.
 
@@ -330,4 +330,4 @@ All accessed 2026-11-21.
 8. 47 U.S.C. 227, Telephone Consumer Protection Act. https://www.law.cornell.edu/uscode/text/47/227
 9. Anthropic, data use for commercial products. https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
 
-**Legal note.** General information for US title and escrow firms, not legal advice. Rules on settlement disclosures, referral fees, customer information and wire handling differ by state, underwriter and lender. Ask your counsel and underwriter before you change a process.
+**Legal note.** General information for US title and escrow firms, not legal advice. Rules on settlemen

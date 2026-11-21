@@ -155,7 +155,7 @@ Then put the approved estimate beside the final invoice on every work order, and
 
 > **Quick win this week.** Take the last ten repairs that went over an owner's limit. Check whether a timestamped approval exists for each. For any that lack one, write down who approved and how.
 
-> **Watch out.** New Jersey's security deposit rules bite on the deposit-deduction complaint. The Department of Community Affairs says the landlord must return the deposit plus interest, or send an itemized list of deductions, within 30 days of the end of the tenancy, by personal delivery or registered or certified mail. A tenant who disputes the withholding may sue for double the amount wrongly withheld, plus costs and fees (N.J.S.A. 46:8-21.1). The bulletin is older, so confirm current text with counsel. I did not verify other states, municipal rent rules or New York, so I am not stating them.
+> **Watch out.** The deposit-deduction complaint is a resident charge, not an owner bill, but it lands here because the charge posts with no notice. New Jersey's security deposit rules bite. The Department of Community Affairs says the landlord must return the deposit plus interest, together with an itemized list of deductions, within 30 days of the end of the tenancy, by personal delivery or registered or certified mail. A tenant who disputes the withholding may sue for double the amount wrongly withheld, plus costs and fees (N.J.S.A. 46:8-21.1). The bulletin is older, so confirm current text with counsel. I did not verify other states, municipal rent rules or New York, so I am not stating them.
 
 <!-- pagebreak -->
 
@@ -189,7 +189,7 @@ Both are software vendor surveys of stated intent, and correlations. AppFolio su
 1. When a work order closes, send a short plain note: what was done, by whom, what it cost and why.
 2. Put two or three sentences at the top of every owner statement: what changed this month and what happens next.
 3. Tell the owner at move-out and at re-lease milestones, in a message that is not the statement.
-4. Tell the board in the same plain way.
+4. Send the board a variance note and an update between meetings, in the same plain way.
 
 > **Where AI helps, where a person decides.** AI drafts the completion note from the tech's notes and photos, summarizes the month for the statement, and spots a work order stuck in one status past your limit. A person reads the note before it goes, decides what to say when the news is bad, and calls the upset owner.
 
@@ -206,7 +206,7 @@ Score each question 0, 1 or 2. Zero means no. One means sometimes, or in some po
 | Question | Leak | Score (0-2) |
 |---|---|---|
 | Does every request and leasing inquiry get an acknowledgment within minutes, day and night? | 1 | |
-| Does every request type have a named owner and a backup? | 1 | |
+| Does every request type have a named lead and a backup? | 1 | |
 | Is the emergency list written, and does your answering service work from it? | 1 | |
 | Do you know, by portfolio manager, how long the first human response takes? | 1 | |
 | Is every visit confirmed to the resident in writing before the day? | 2 | |
@@ -252,7 +252,7 @@ I could not find a sourced industry average, so fill in your own numbers, one po
 | X | Second trip charge, concession and staff hours per missed visit | Invoices and coordinators | ____ |
 | V | Repairs over estimate with no prior approval, per month | Approval records and invoices | ____ |
 | D | Average dollars absorbed or credited on each | Credits and write-offs | ____ |
-| O | Owner doors lost in the last 12 months | Termination log | ____ |
+| O | Owner doors lost to service in the last 12 months (not sales) | Termination log, with reasons | ____ |
 | F | Management fee per door per month | Billing records | ____ |
 
 **The arithmetic.**
@@ -378,4 +378,4 @@ Accessed 2026-11-20 unless noted.
 
 **Book a free 20-minute call.** Bring your office list, or nothing at all. We will have read your reviews.
 
-*This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits, rent and charges 
+*This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits, rent and charges differ by state and sometimes by city. Check the rules where you operate with a licensed attorney before you change your leases, n
