@@ -73,7 +73,7 @@ https://job-boards.greenhouse.io/tudorgroup/jobs/8103095
 | What location are you applying for? (multi-select) | **New York, NY only.** Leave Stamford, London and Singapore unchecked (NY-only seat gate, Kenneth 10-16) |
 | What is your graduation year? | **2029** |
 | What is your GPA? (3.4 or below / 3.5-4.0 / 4.0 or above) | Pick from your **transcript's cumulative** GPA. The PDF prints "GPA: 3.9 / 4.0", which would be "3.5-4.0". **The posting's floor is "A minimum cumulative GPA of 3.5". If the transcript is below 3.5, don't apply.** |
-| Will you now or in the future require sponsorship? | **No** (`profile.yml`) |
+| Will you now or in the future require sponsorship? | **No** (`profile.yml`). This is a legal attestation; it is yours to confirm, not Hunter's. |
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
 The posting says *"There is a minimum commitment of 10 weeks during summer"* and prints no dates. Last line of the cover letter: *"I'm available full time and in person in New York for the 10-week minimum in Summer 2027."*
@@ -83,54 +83,59 @@ The posting says *"There is a minimum commitment of 10 weeks during summer"* and
 
 ### Tailored resume bullets (all printed on the BUYSIDE-SELLSIDE PDF, in the order a macro fund reads)
 - Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings. It reached 84.6% directional accuracy against a 68.7% always-hold baseline, on point-in-time ALFRED vintages filtered by publication date.
-- Benchmarked that model against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
+- Benchmarked that model against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better than the model at equal false-alarm cost.
 - Built a two-sided limit order book in TypeScript, with a market-making seat and an execution seat on one price-time-priority book and execution scored against Almgren-Chriss implementation-shortfall benchmarks. Calibrated it against 1.2 million messages of NASDAQ order-book data. The tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.
-- Hall Street Fund, Co-Vice President: produce industrials equity research and authored the thesis behind the fund's 200-share Merck & Co. allocation.
+- Hall Street Fund, Co-Vice President: cover industrials for the fund and pitch to its investment committee; authored the thesis behind a 200-share allocation to Merck & Co. in the fund's portfolio.
 - Point72 Equity Research Case Study: built a three-statement model, DCF and comparable company analysis on Li Auto in a four-person team, and delivered a Buy-rated pitch with sensitivity and an explicit risk/reward case.
 
-### Cover letter: paste into the optional Cover Letter box (257 words incl. salutation and sign-off; rebuilt 2026-11-11, claims-traced 2026-11-21 to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter: paste into the optional Cover Letter box (rebuilt 2026-11-21 after the fresh-context reviewer pass; claims traced to the BUYSIDE-SELLSIDE PDF text; `os/career/cover-letters/PLAYBOOK.md`)
 
 > Dear Tudor Recruiting Team,
 >
-> Both of my independent projects this fall test a model against real market data. I'm a Mathematical Finance sophomore at Seton Hall, applying for a Revenue role in Tudor's Summer 2027 internship in New York.
+> My Fed model lost to the fed funds futures strip by 18.5 points, and I published the result. I'm a Mathematical Finance sophomore at Seton Hall, applying for a Revenue role in Tudor's Summer 2027 internship in New York. By June 2027 I'll have completed two years of undergraduate study.
 >
-> The first is an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions with point-in-time ALFRED vintages and scored walk-forward across 233 meetings. It gets 84.6% of directional calls right, against 68.7% for always predicting a hold. Then I benchmarked it against the fed funds futures strip and published that the market prices moves 18.5 points better at equal false-alarm cost.
+> The model is an ordered-logit read of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions with point-in-time ALFRED vintages and scored walk-forward across 233 meetings. It gets 84.6% of directional calls right, against 68.7% for always predicting a hold. That baseline was one it could beat, so I benchmarked it against the futures strip instead: the market prices moves 18.5 points better than my model at equal false-alarm cost.
 >
-> The second is a two-sided limit order book in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and exposed one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names. On the equity side, I authored the thesis behind a 200-share allocation to Merck & Co. in the Hall Street Fund's portfolio.
+> The second project is a two-sided limit order book in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and exposed one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names. On the equity side, I authored the thesis behind a 200-share allocation to Merck & Co. in the Hall Street Fund's portfolio, and I built a Li Auto model and Buy-rated pitch in a four-person team. I work in Python and Excel.
 >
-> Tudor runs discretionary and quantitative global macro next to equity strategies. My Fed model asks the question a macro desk asks every meeting. The market answered it better. I want to learn how a macro firm decides what the market knows that a model doesn't, and when the model is the one that's right.
+> Your posting lists discretionary global macro and quantitative global macro as separate strategies, and I've only built the quantitative side of one macro question. I'd like to see how a group that runs both decides which read to trust.
 >
-> I'm available full time and in person in New York for the 10-week minimum in Summer 2027. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+> I'm available full time and in person in New York for the 10-week minimum in Summer 2027. I can be reached at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
 
 ### Short-answer bank: the form has no essays, so this is for the first phone screen
 **Why Tudor?**
-> Tudor trades fixed income, currencies, commodities and equities through both discretionary and quantitative global macro. My Fed project sits on both sides of that line. It's a quantitative model of Fed decisions, and when I benchmarked it against the fed funds futures strip, the market priced moves 18.5 points better at equal false-alarm cost. A firm that runs both approaches side by side is where I'd learn what the discretionary side sees that the model doesn't.
+> The posting lists discretionary global macro and quantitative global macro as separate strategies at one firm. I've built a quantitative model of one macro variable, the Fed's decision, and the market's own read of that variable beat it by 18.5 points at equal false-alarm cost. I'd like to learn how a group that runs both approaches decides which read to trust.
 
 **Revenue or Infrastructure?**
 > Revenue. The posting requires a technical or quantitative major for Revenue roles, and mine is Mathematical Finance. The work I've done is investment questions: a Fed reaction function, an order book, a single-name thesis.
 
 **Walk me through the Fed model.**
-> It's an ordered-logit model of FOMC decisions, written in Python with no dependencies and fitted on 36 years of decisions. It's scored walk-forward across 233 scheduled meetings using point-in-time ALFRED data filtered by publication date, so it only sees what was published before each meeting. It gets 84.6% of directional calls right against a 68.7% always-hold baseline. Against the fed funds futures strip it loses by 18.5 points at equal false-alarm cost, and I published that.
+> It's an ordered-logit model of FOMC decisions, written in Python with no dependencies and fitted on 36 years of decisions. It's scored walk-forward across 233 scheduled meetings using point-in-time ALFRED data filtered by publication date, so it only sees what was published before each meeting. It gets 84.6% of directional calls right against a 68.7% always-hold baseline. The always-hold baseline is one it can beat, so I also benchmarked it against the fed funds futures strip. The market prices moves 18.5 points better than the model at equal false-alarm cost, and I published that.
 
 **Why does it lose to the strip?**
-> I don't know yet, and I'd rather say that than guess. The strip prices everything the market knows between meetings, and my model sees only published data. Finding out what's in that gap is the first thing I'd want to learn from someone who trades it.
+> I haven't decomposed the gap yet. What I can say is what the two see: the strip prices everything the market knows between meetings, and my model sees only published data. Splitting the gap into those pieces is the next thing I'd do with it.
 
 **Tell me about a time you were wrong.**
-> I calibrated my order book simulator against 1.2 million messages of real NASDAQ data instead of my own assumptions. The tape falsified five of my parameters and showed a mechanism I'd left out. The corrected model passes 59 of 60 stylized-fact checks across six names.
+> I read 84.6% directional accuracy as a good result for the Fed model, but the always-hold baseline it beat is one the model could beat. The futures strip was the honest comparison, so I ran it, the model lost, and I published the loss instead of leaving it out. What I took from it is to score a model against what the market already prices, not against a baseline it can beat.
 
 **Programming?**
-> Python: the Fed model is dependency-free Python. TypeScript: the order book. Of the languages the posting lists (C++, Python, R, Java, MATLAB), Python is the one I use. *(Don't claim the others.)*
+> Python: the Fed model is dependency-free Python. TypeScript: the order book. Excel is on the resume's skills line, and the posting asks for it. Of the languages the posting lists (C++, Python, R, Java, MATLAB), Python is the one I use. *(Don't claim the others.)*
 
-**Pitch me a stock.** *(see "What's missing")*
+**Pitch me a stock.**
+> Not drafted. Kenneth prepares this with belfort, from numbers pulled the day of the call. A pitch written now would be stale by then.
 
 ### Referral path
 None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/` for "tudor" on 2026-11-08 returned 0 matches. Nothing for extro.
 
 ### What's missing: Kenneth must supply
+- **Resume line, Hall Street Fund (your decision; `bin/resume/content.py`, not edited here).** The PDF prints "Hall Street Fund (Student-Managed Investment Fund) | South Orange, NJ Aug 2025 – Present" over the single title "Co-Vice President". You have held the Co-VP seat since 2026-09-01, so the dates read as about 15 months in the seat. Decide whether to show the earlier role or the Co-VP start date.
+- **Resume line, Auctus (your decision; same file).** The PDF prints "building custom software, automations, and agent systems for operators across M&A, real estate, capital markets, and consumer products, sold on a build fee plus a monthly retainer." Auctus has projects and 0 paying clients, and "sold" and "for operators" read as closed paying engagements. A screener may ask. Decide whether the line stays.
+- **Define "18.5 points".** The PDF says only "the market prices moves 18.5 points better at equal false-alarm cost". The packet uses that wording and no unit. Be ready to say what the points measure.
+- **Confirm the Fed-gap answer.** "I haven't decomposed the gap yet" is only true if you haven't. If you have, say what you found. The "time you were wrong" answer is also yours to confirm as how you actually read that result.
 - **Transcript cumulative GPA.** It sets the GPA bucket, and it's a hard floor at 3.5.
 - **"How did you hear about this job?"** Your answer.
-- **A live stock pitch.** The Merck thesis you wrote for the Hall Street Fund is the obvious one. Hunter doesn't have its contents and won't invent them. If you want a drill, belfort runs trade-pitch reps.
-- **Summer conflicts.** Confirm nothing else holds the 10-week block before you submit.
+- **A live stock pitch.** Not drafted. The Merck thesis you wrote for the Hall Street Fund is the obvious one. Hunter doesn't have its contents and won't invent them, and a pitch needs numbers pulled the day of the call. Prepare it with belfort.
+- **Summer conflicts and the availability line.** "Available full time and in person in New York for the 10-week minimum" is your commitment; confirm nothing else holds the block before you submit.
 - Then click submit. Hunter never does.

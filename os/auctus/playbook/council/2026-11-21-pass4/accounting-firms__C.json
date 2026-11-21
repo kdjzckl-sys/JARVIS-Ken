@@ -1,0 +1,39 @@
+{
+ "slug": "accounting-firms",
+ "seat": "C",
+ "persona": "Senior tax partner at a 40-person CPA firm who hates tech pitches, especially during busy season",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 6, "credibility": 6, "clarity": 6, "length": 7, "design_structure": 7, "pull_to_call": 3},
+ "overall": 5,
+ "book_call": "no",
+ "why": "It knows an 8879 from an extension and it knows Section 7216 exists, which is more than most vendors who email me, so I read further than I expected. But it's a cold deck from an AI shop with no CPA firm I can call, every number and quote in it is labeled invented, it prices my status-call problem at $3,510, and it wants my partners' realization before I've met anyone, the week before year-end planning, so that's a no.",
+ "wrong_for_my_industry": [
+  "\"What Karbon, Canopy, TaxDome, Ignition and Anchor do\" -> that's the small, cloud-first firm stack. A 40-person firm like mine is far more likely on CCH Axcess or ProSystem fx, UltraTax with Practice CS, XCM, or Lacerte, with SurePrep and a NetClient CS or ShareFile portal. Naming only the Karbon crowd says you've read vendor blogs, not sat inside a firm our size.",
+  "\"Share that went past the letter with no approved change order\" -> change order is construction language. We say out-of-scope work, a scope change, or an engagement letter addendum.",
+  "\"SQMS No. 1 for audit and attest, firm policy for tax work\" -> SQMS No. 1 covers the whole A&A practice, SSARS reviews and compilations included, not just audit and attest. And tax acceptance isn't only firm policy: Circular 230, the SSTS and our E&O carrier's requirements all sit there.",
+  "\"Nobody owns telling a client on extension what they owe by April\" / \"File every extension with a client note\" -> almost every firm I know already sends the extension letter with the 4868 and an estimated payment voucher. The real gap is the client whose estimate was wrong because the K-1s came in August, and the deck doesn't touch that.",
+  "\"New Jersey: a payment with an NJ extension goes in on the NJ-630\" -> correct, but plenty of tri-state firms have mostly NY clients. There's no IT-370, no NYC, nothing on multistate filers.",
+  "\"On audit, give the client a request list they can see\" -> that's a PBC list. Any auditor would call it that, and leaving the term out reads like an outsider.",
+  "\"Leak 4: 270 status contacts, 12 minutes, $65 an hour, $3,510\" -> what it costs when a client has to chase you is attrition, not 54 hours of admin time. Pricing it as phone minutes contradicts your own first slide, that clients leave over a silence.",
+  "Leak 1 math assumes I want more inquiries converted faster. In 2026 most mid-size firms are capacity-constrained and turning work away, so a slow reply to a $9,000 prospect isn't where I bleed."
+ ],
+ "missing": [
+  "Any proof at all: one CPA firm you've done this for, a partner I can call, one before-and-after number. Every quote is a composite and every example is invented.",
+  "Capacity and staffing. My real problem is that I can't hire enough seniors and the client's preparer changes every year. That turnover is a top reason clients leave, and it isn't in here.",
+  "What you would actually build, on which of my systems, how long it takes, and a price range.",
+  "Timing that respects the calendar: when the work happens (May to September), and how many hours it asks of my partners and managers between January 15 and April 15, and again before October 15.",
+  "A cost for Leak 2. It's the leak I'd believe most, and it has no number.",
+  "Lifetime value. A lost CPA client is ten-plus years of fees, not one first-year fee at 35 percent margin.",
+  "Data handling for the pre-call file: where it goes, who sees it, and written confirmation it's deleted."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing statement (\"The 20 minutes\")", "fix": "Add one piece of real CPA-firm proof: a named firm or a reference partner, the system you built on their practice software, and one measured before-and-after (unsigned 8879s on April 10, write-downs coded and recovered, inbound status calls).", "why": "Every number in the deck is invented and every quote is a composite. Without a reference you're another vendor, and I don't take vendor calls."},
+  {"rank": 2, "where": "Frontmatter precall line", "fix": "Drop the realization-by-partner-letter ask. Ask for the three firm-level numbers or nothing at all, and offer to work them out on the call.", "why": "In a firm with five or six partners, A, B and C aren't anonymous, and partner realization is comp data. I won't send that to a stranger off a cold deck, NDA or not."},
+  {"rank": 3, "where": "Leak 1 split (\"Your system sends the letter\") and Leak 4 split", "fix": "Name the stacks mid-size firms run (CCH Axcess or ProSystem fx, UltraTax with Practice CS, XCM, Lacerte, SurePrep, NetClient CS or ShareFile) and say plainly that you build on top of what's there, with no migration.", "why": "Karbon, Canopy and TaxDome read small-firm. The first thing I need to know is that you won't make us switch systems before season."},
+  {"rank": 4, "where": "Invented-example statement slide after the Leak 3 cost table", "fix": "Split it into one slide per leak. Reprice Leaks 1 and 4 on retention and lifetime value instead of admin minutes and first-year fees, and add a Leak 2 number.", "why": "Three examples crammed onto one slide lost me, and $3,510 tells me Leak 4 isn't worth 20 minutes of my time."},
+  {"rank": 5, "where": "Your first 30 days", "fix": "Say when the build happens (off-season), what it costs my people in partner and manager hours during season, and that nothing new goes live between January 15 and April 15. \"Tag six months of departures\" in December isn't happening.", "why": "I hate tech pitches most when they land near busy season. A plan that respects the calendar is the only kind I'd put on mine."}
+ ],
+ "best_part": "\"Before you automate anything\": the WISP under the FTC Safeguards Rule, Section 7216 consent checked against what the tool actually receives, and a person reading anything that interprets a tax result. It's the first AI pitch I've seen that knows 7216 exists. Keep it, and keep the 8879 review rhythm.",
+ "cut": "The three composite-quote slides. Once they're labeled as invented, a tax partner gets nothing from them. Cut to one or none.",
+ "stopped_reading_at": "The invented-example statement slide after the Leak 3 cost table. I skimmed Leak 4 and came back for 'Before you automate anything'.",
+ "what_would_make_it_yes": "A managing partner at a firm our size, on CCH or UltraTax, who'll take my call and tell me you built this off-season without touching their tax software, and that their unsigned 8879s and out-of-scope write-downs went down. Give me that name and drop the data homework, and I'd book a slot this week for a call in late spring."
+}

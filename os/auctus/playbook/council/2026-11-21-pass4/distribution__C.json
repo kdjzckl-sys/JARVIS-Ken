@@ -1,0 +1,36 @@
+{
+ "slug": "distribution",
+ "seat": "C",
+ "persona": "CFO and controller of a $50M wholesale distributor who judges everything by gross margin dollars and cash",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 8, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first AI-ops pitch I have read that knows ship-and-debit, cost-plus contracts billing off a stale cost and the override report, and the monthly rebate-claim reconciliation alone is worth a Monday morning. But it wants my customer-level margin report before I know who you are or how you handle it, both examples are invented and sized for a $10M house, and there is not one word on cash: short pays, deductions, credit memos.",
+ "wrong_for_my_industry": [
+  "'Share sent more than one business day after the request | Entered and sent dates' -> your own split slide says the RFQ arrival time sits in an inbox, not the ERP. Entered date is when the rep keys the quote, often the same day it goes out, so the ERP hides the lateness and this input undercounts it.",
+  "Precall line asks for a 'follow-up date' in the quote export -> in a lot of distribution ERPs that field is either not standard or empty. Follow-up lives in a CRM or nowhere, so many of us cannot send what you ask for.",
+  "'Override and below-floor lines per month x average margin dollars given up per line' -> this counts every override as a leak. Many overrides are approved competitive concessions. Without splitting approved from unapproved, my sales VP throws the number out in the first meeting.",
+  "'pay 20 percent commission on margin and 5 percent for freight and handling' -> freight runs as a share of sales, not margin. At 22-25% gross margin, 3% of sales in freight is 12-14% of margin dollars, so 5% understates it and the $42,000 is high. Whether freight already sits in COGS changes the math again.",
+  "Invented example of '95 override lines at $30' -> at $50M we ship tens of thousands of lines a month and overrides run into the thousands. The example is not wrong, but it is unscaled, and the prize looks too small to bother with."
+ ],
+ "missing": [
+  "The cash side of the price leak: invoices that don't match the quote turn into short pays, deductions, credit memos and rebills, and that stretches DSO. Credit memo volume is the easiest signal of this leak and it is not on the scorecard.",
+  "Freight and fee leakage: outbound freight not billed, small-order and minimum-order fees waived. On most distributor P&Ls this leaks as much as overrides.",
+  "One real number: a sourced benchmark for price leakage as a percent of sales, or one anonymized result from a distributor of comparable size.",
+  "How you handle my data: an NDA, a redacted-export option, who sees it, and how long you keep it.",
+  "The examples restated as a percent of gross margin on a stated revenue size, so I can tell whether this is worth my team's week.",
+  "Who you are: no firm name, no people, no clients, no track record anywhere in the deck.",
+  "Any range for the fee. 'Set by size' is fine, but I want to know whether this is $10k or $150k before I spend 20 minutes."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call, what you get (and the precall line)", "fix": "Put an NDA up front and accept a redacted export: customer names and SKUs stripped, margin dollars and dates kept. Or give me a template to run in my ERP so I send you only the totals.", "why": "The price-override report is customer-level margin, the most sensitive report I own. No CFO sends it to an unknown firm before the first call, so as written the call ask is a deal-breaker."},
+  {"rank": 2, "where": "What the price leak costs you, in gross margin dollars", "fix": "Split overrides into approved and unapproved. Add a cash line: credit memos and rebills caused by pricing errors, plus short-pay deductions, per month.", "why": "I judge on GM dollars and cash, and the cash half is missing. An override count with no split is the first number my sales VP will throw out."},
+  {"rank": 3, "where": "The two 'Invented example' statement slides", "fix": "Scale both examples to a stated revenue size (for example $50M at 22% gross margin) and show the result as a percent of gross margin. Add one sourced benchmark or one anonymized real result.", "why": "$63,000 on an invented business of unknown size proves nothing. I need to see whether the prize justifies pulling my buyers and inside sales off their week."},
+  {"rank": 4, "where": "What the quote leak costs you, in gross margin dollars", "fix": "Say how to get the real request time: sample the RFQ inbox timestamps for two weeks, or start logging the arrival hour. Restate freight and handling as a percent of sales converted to margin, not a flat 5% of margin.", "why": "As written, the lateness input can't be computed from ERP data, and the freight assumption overstates the $42,000. A controller checks those two things first."},
+  {"rank": 5, "where": "Leak 3, Four places the price slips", "fix": "Add freight and fees as a fifth slip, with a fix step: a monthly report of orders where freight was not billed or minimum-order fees were waived, read by a named person.", "why": "Freight recovery is one of the largest gross margin leaks a distributor has. Leaving it out makes me wonder what else the four-leak frame misses."}
+ ],
+ "best_part": "'Each month, compare rebate and special-pricing claims filed with the sales that qualify.' Unfiled rebate and ship-and-debit claims are cash I already earned. It is the one line I would hand my AP lead on Monday.",
+ "cut": "The 'Two rules to check with counsel' slide. UCC 2-205 and TCPA don't move my decision; make them a footnote on the relevant fix slides.",
+ "stopped_reading_at": "finished, but I skimmed Leak 4 (order visibility), which is customer service, not my P&L",
+ "what_would_make_it_yes": "On the call slide, offer an NDA and let me send a redacted override report with no customer names, so I am sharing totals and not customer-level margin. Then the 20 minutes cost me nothing I can't take back, and a dollar figure for my biggest leak is worth that."
+}

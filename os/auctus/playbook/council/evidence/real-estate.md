@@ -2,11 +2,11 @@
 
 **Answer first.** When brokers talk about these problems, they don't say "leads". They say they can't see whether agents use what the brokerage pays for. A Florida owner of a 450-agent firm: "Right now, our tech is a hindrance to our business." T3 Sixty's verdict is "Adoption is the product." The lead leak itself is measured by outside tests, not described in broker posts: 68% of web inquiries to 21 large brands got no response within 24 hours. A call gets taken for usage visibility, a fit with existing workflows, and pricing tied to transactions instead of seats. Evidence on peer referrals, free audits and NJ/NY-specific talk is **thin**: no source found.
 
-Method note: Reddit is not indexed by the search tool and can't be fetched. Capterra, G2, Software Advice and Placester returned 403, and per the brief I did not retry. Review lines marked *(excerpt)* come from search-index excerpts of those pages, not from a page I read myself.
+Method note: Reddit can't be searched or fetched. Capterra, G2, Software Advice and Placester returned 403 and were not retried. Lines marked *(excerpt)* come from search-index excerpts, not pages I read.
 
 ## 1. The four leaks in their words
 
-**Follow-up (the lead nobody called).** Pied Piper sent 2,198 phone and web inquiries to 21 brands in June and July 2026. 73% got no follow-up within 24 hours. 18% of web inquiries reached an agent, 10% within an hour, and about 1 in 10 web forms didn't work. Pied Piper's own line: "Too often, our study found calls unanswered or follow-up delayed." ([Real Estate News](https://www.realestatenews.com/2026/10/06/brokerages-drop-the-ball-on-most-consumer-phone-web-inquiries)) DelPrete's 2024 test found roughly 47% of inquiries unanswered, with a median of 39 minutes and a mean of 8h17m among replies ([HousingWire](https://www.housingwire.com/articles/almost-half-of-listing-inquiries-dont-receive-a-response-from-an-agent-delprete/)). On the CRM side, one review complains of "not getting notifications when they are enabled" ([Capterra, FUB](https://www.capterra.com/p/130020/Follow-Up-Boss/reviews/) *(excerpt)*).
+**Follow-up (the lead nobody called).** Pied Piper sent 2,198 phone and web inquiries to 21 brands in June and July 2026. 73% got no follow-up within 24 hours. 18% of web inquiries reached an agent, 10% within an hour, and about 1 in 10 web forms didn't work. Pied Piper's own line: "Too often, our study found calls unanswered or follow-up delayed." ([Real Estate News](https://www.realestatenews.com/2026/10/06/brokerages-drop-the-ball-on-most-consumer-phone-web-inquiries)) DelPrete's 2024 test found about 47% of inquiries unanswered, with a median reply of 39 minutes ([HousingWire](https://www.housingwire.com/articles/almost-half-of-listing-inquiries-dont-receive-a-response-from-an-agent-delprete/)). On the CRM side, one review complains of "not getting notifications when they are enabled" ([Capterra, FUB](https://www.capterra.com/p/130020/Follow-Up-Boss/reviews/) *(excerpt)*).
 
 **Timing and seller updates.** This is **thin** in broker voice. The consumer side: 80% of sellers rated "responsive" highly important in 2024 ([Zillow CHTR 2024](https://www.zillow.com/research/sellers-housing-trends-report-2024/)), and 59% hire the first agent they speak with ([HousingWire](https://www.housingwire.com/articles/why-most-buyers-hire-the-first-agent-they-talk-to/)).
 
@@ -33,15 +33,14 @@ Method note: Reddit is not indexed by the search tool and can't be fetched. Capt
 
 - **Follow Up Boss:** notifications fail. Team tagging "sometimes... simply wouldn't work at all". The price climbs as users are added, and Zillow integration and reporting need support tickets ([Capterra](https://www.capterra.com/p/130020/Follow-Up-Boss/reviews/), [G2](https://www.g2.com/products/follow-up-boss/reviews?qs=pros-and-cons) *(excerpts)*).
 - **BoldTrail/kvCORE:** complexity, slow support, annual contracts. It rates 4.4 from about 565 reviews ([Capterra](https://www.capterra.com/p/176447/BoldTrail/reviews/) *(excerpt)*).
-- **Lofty:** 3.9 from 125 reviews. Reviewers say add-ons are expensive, the dialer is buggy, and texting never worked properly. One says they were put on a one-year term after being told six months (a single account) ([Capterra](https://www.capterra.com/p/157457/Lofty/reviews/) *(excerpt)*).
-- **Brokerage-provided tech generally:** 15–20% adoption, against 40–50% for the strongest CRMs ([T3 Sixty via Real Estate News](https://www.realestatenews.com/2026/10/05/what-do-brokers-really-want-from-tech-one-simple-interface)).
+- **Lofty:** 3.9 from 125 reviews. Reviewers report expensive add-ons, a buggy dialer and texting that never worked properly. One says they got a one-year term after being told six months (a single account) ([Capterra](https://www.capterra.com/p/157457/Lofty/reviews/) *(excerpt)*).
 
 ## 5. Numbers they cite (sourced)
 
 - 68% of web inquiries got no response in 24h; 73% got no follow-up of any kind; n=2,198 across 21 brands (Pied Piper 2026).
 - 47% of inquiries unanswered; median reply 39 minutes (DelPrete 2024).
 - About 80% of brokers are unhappy with how they monitor agent usage (WAV Group).
-- Brokerage-tech adoption is 15–20% (T3 Sixty).
+- Agents adopt 15–20% of brokerage-provided tech, against 40–50% for the strongest CRMs (T3 Sixty).
 - Sellers expected $26,883 in costs and paid $81,918; 69% would have decided differently (Clever 2026, n=1,000).
 
 ## 6. Five rules for the playbook and deck
@@ -50,4 +49,4 @@ Method note: Reddit is not indexed by the search tool and can't be fetched. Capt
 2. **No new login, named CRM in line one.** Say "inside your Follow Up Boss / BoldTrail / Lofty". Never show agents a new dashboard; the dashboard is for the broker.
 3. **Price per office or per transaction, never per seat.** Say in the first touch that there is no annual lock-in.
 4. **Answer the agent-data objection in the deck.** Company leads only; the agent's sphere stays the agent's. Keep "re-route company leads only" and say why.
-5. **Label the thin leaks.** Leaks 2 and 4 have no broker-voice evidence. Keep the quote slides marked as composites, and anchor Leak 3 on Clever's $26,883-vs-$81,918 gap rather than invented seller lines.
+5. **Label the thin leaks.** Leaks 2 and 4 have no broker-voice evidence, so keep those quote slides marked as composites. Anchor Leak 3 on Clever's $26,883-vs-$81,918 gap.

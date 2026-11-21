@@ -7,6 +7,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-27 | 6 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
+| 2026-11-30 | 9 | Bessemer Venture Partners - Summer Analyst 2028 | yes | 86 | AI FOUNDER | pending | no | [bessemer-summer-analyst-2028](bessemer-summer-analyst-2028.md) |
 | 2026-12-04 | 13 | The Depository Trust & Clearing Corporation (DTCC) - Model Risk Management Intern [2027 Internship Program] | no | 46 | FINANCE | pending | no | [dtcc-model-risk-management-intern-2027](dtcc-model-risk-management-intern-2027.md) |
 | 2026-12-04 | 13 | DTCC (The Depository Trust & Clearing Corporation) - Financial Risk & Governance Intern [2027 Internship Program] | no | 44 | FINANCE | pending | no | [dtcc-financial-risk-governance-intern-2027](dtcc-financial-risk-governance-intern-2027.md) |
 | 2026-12-06 | 15 | Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027) | yes | 76 | S&T | pending | no | [traders-at-berkeley-berkeley-trading-competition-2027](traders-at-berkeley-berkeley-trading-competition-2027.md) |
@@ -37,6 +38,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | BBVA - 2027 Structured Trade Finance Solutions Summer Internship | yes | 70 | FINANCE | pending | no | [bbva-2027-structured-trade-finance-summer-internship-ny](bbva-2027-structured-trade-finance-summer-internship-ny.md) |
 | none | none stated | Bristol Myers Squibb - Data Science Intern (Undergrad)-Summer 2027 | yes | 70 | AI FOUNDER | pending | no | [bristol-myers-squibb-data-science-intern-undergrad-summer-2027](bristol-myers-squibb-data-science-intern-undergrad-summer-2027.md) |
 | none | none stated | Trillium Trading - Summer 2027 Equity Trader Internship | no | 53 | S&T | pending | no | [trillium-summer-2027-equity-trader-internship-nyc](trillium-summer-2027-equity-trader-internship-nyc.md) |
+| none | none stated | BlackRock - 2027 Summer Internship Program - AMERS | no | 52 | BUYSIDE-SELLSIDE | pending | no | [blackrock-2027-summer-internship-program-amers](blackrock-2027-summer-internship-program-amers.md) |
 | none | none stated | IMC Trading - Research Analyst Intern - Summer 2027 | no | 49 | S&T | pending | no | [imc-research-analyst-intern-s2027](imc-research-analyst-intern-s2027.md) |
 | none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | S&T | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
 | none | none stated | Waterfall Asset Management, LLC - Summer Analyst (Undergraduate) | no | 43 | BUYSIDE-SELLSIDE | pending | no | [waterfall-summer-analyst-undergraduate-2027](waterfall-summer-analyst-undergraduate-2027.md) |
@@ -54,7 +56,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
-- Bessemer Venture Partners - Summer Analyst 2028 (score 86, eligible yes, closes 2026-11-30) - `areas/career/roles/bessemer-summer-analyst-2028.md`
 - Cboe Global Markets - Enterprise Strategy & Corporate Development Intern (score 86, eligible yes, closes none) - `areas/career/roles/cboe-enterprise-strategy-corp-dev-intern-2027.md`
 - Coinbase - Forward Deployed Engineer Intern (HR Technology) (score 76, eligible yes, closes rolling) - `areas/career/roles/coinbase-forward-deployed-engineer-intern-hr-technology-summer-2027.md`
 - Decagon - Sales Development Representative (SDR) (score 76, eligible yes, closes rolling) - `areas/career/roles/decagon-sales-development-representative-nyc.md`
@@ -73,7 +74,6 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - PeakSpan Capital - 2027 Summer Analyst Program (score 64, eligible unclear, closes none) - `areas/career/roles/peakspan-capital-summer-analyst-2027.md`
 - Lorikeet - Business Development Representative (score 54, eligible no, closes rolling) - `areas/career/roles/lorikeet-business-development-representative.md`
 - Seton Hall University - Student Intern Worker - Finance Office - 2026/27 (score 54, eligible yes, closes none) - `areas/career/roles/seton-hall-student-intern-worker-finance-office-2026-27.md`
-- BlackRock - 2027 Summer Internship Program - AMERS (score 52, eligible no, closes none) - `areas/career/roles/blackrock-2027-summer-internship-program-amers.md`
 - Five Rings LLC - Summer Intern 2027 - Quantitative Trader (score 50, eligible no, closes none) - `areas/career/roles/five-rings-quant-trader-intern-s2027.md`
 - PIMCO - 2027 Summer Intern - Global Wealth Management, Growth Market (score 50, eligible no, closes none) - `areas/career/roles/pimco-gwm-growth-markets-analyst-summer-2027.md`
 - Rogo - GTM Associate (score 48, eligible no, closes rolling) - `areas/career/roles/rogo-gtm-associate.md`

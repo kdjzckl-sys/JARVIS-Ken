@@ -1,0 +1,35 @@
+{
+ "slug": "distribution",
+ "seat": "B",
+ "persona": "VP of operations and inside sales manager at a $35M NJ industrial distributor; owns quotes, order status and backorders.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first AI pitch I've seen that talks about open quotes, vendor acks, ship-to contract links and ship-and-debit like someone who has sat in inside sales, and I could hand the scorecard to my team Monday. But I'm not emailing my price-override report, which is my customers' net pricing, to a firm that doesn't say who it is or offer an NDA, and the backorder and order-status leaks I own get a checklist, not a number.",
+ "wrong_for_my_industry": [
+  "'Override and below-floor lines per month' / 'Average margin dollars given up per line' -> counts every override as a leak. A lot of my overrides are approved, deliberate pricing to hold an account. Only no-reason or unapproved below-floor lines are leak; count them all and my sales manager throws the number out.",
+  "'It records each quote with a date entered, a sent date and a status' and the precall ask for 'sent date, follow-up date' -> plenty of distributor ERPs stamp an entered date but no sent date, and follow-up only exists if reps log a CRM task. The export you ask for may not exist in the form you describe.",
+  "Leak 1 says 'answered and never chased is quieter and usually bigger', then 'What the quote leak costs you' only prices quotes sent a day late -> the calculator measures the smaller leak and ignores the follow-up date you asked me to send.",
+  "'pay 20 percent commission on margin and 5 percent for freight and handling' -> commission on GP is right, but freight and handling run per shipment or as a percent of sales, not a percent of margin. On thin-margin lines 5 percent of margin understates it.",
+  "'Send order confirmation, shipping notice with tracking and delivery notice automatically' -> a big share of our deliveries go out on our own trucks or will-call, not parcel. There is no tracking number, and a delivery notice needs proof of delivery from the driver."
+ ],
+ "missing": [
+  "A cost table for the date leak and the visibility leak: expedited freight, lines cancelled after a missed date, status calls per day times minutes times loaded rep cost. Those are the two I own.",
+  "Which ERPs you actually know (P21, Eclipse, SX.e/CSD, Acumatica, NetSuite) and what the software reads: vendor ack emails and PDFs, EDI 855.",
+  "Who you are and one distributor you have done this for, even unnamed with a range.",
+  "How my files are handled: NDA, read-only, masking customer names and SKUs, where they are stored, whether a model vendor sees my pricing.",
+  "Unbilled freight and small-order charges, the margin leak I'd have expected in the price section.",
+  "Counter and will-call, where a lot of our 'where is my order' calls actually come from."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call, what you get (and the precall line)", "fix": "Offer an NDA up front, accept a masked export (customer names and SKUs removed), say who reads the files and where they sit, and let me book the call first and send the override report after.", "why": "The override report is my customers' net pricing. Pulling it takes the owner's sign-off and my ERP admin's time, and I won't send it cold to an unnamed firm."},
+  {"rank": 2, "where": "Leak 2 / Leak 4", "fix": "Add a cost slide for dates and status: expedited freight per month, lines cancelled after a missed date times margin, status calls per day times minutes times loaded inside-rep cost.", "why": "Backorders and order status are the two leaks I own. Pricing only the quote and price leaks makes the deck read as written for the sales side, not ops."},
+  {"rank": 3, "where": "Software reads the acknowledgments. A person decides what to do.", "fix": "Name the ERPs you work in and say exactly how acks arrive and get read (vendor emails, PDFs, EDI 855), and whether anything writes back into the PO line or just flags it.", "why": "The pile of vendor acks in a buyer's inbox is the real pain. One slide that proves you know how acks actually arrive would earn the call more than any statistic."},
+  {"rank": 4, "where": "What the quote leak costs you, in gross margin dollars", "fix": "Add the never-chased leg: open quotes past their second-touch day with no follow-up, times the hit rate on chased quotes, times margin per order. Use the follow-up date you already ask for.", "why": "The section says never-chased is the bigger leak, then prices only late quotes. I noticed, and it makes me trust the rest of the math less."},
+  {"rank": 5, "where": "What the price leak costs you, in gross margin dollars", "fix": "Split overrides into approved-with-reason and no-reason or below-floor, and count only the second as leak. Add a row for unbilled freight.", "why": "Counting deliberate overrides inflates the number, and the first person who sees it in my building will argue it down."}
+ ],
+ "best_part": "The quote and date fix steps: 'Dana will send your price by 3 p.m. tomorrow', a 'waiting on manufacturer' status, and no firm date on a special-order line until the vendor acknowledges it. Plus the 8-question scorecard. I would use those this week without you.",
+ "cut": "The 'Two rules to check with counsel' slide. UCC firm offers and TCPA belong in the playbook, not a 10-minute ops deck; it is the one slide where I stopped thinking about my floor.",
+ "stopped_reading_at": "Dipped at 'Two rules to check with counsel before you change anything', picked back up at the scorecard, finished.",
+ "what_would_make_it_yes": "Let me book the call without sending pricing first: an NDA, a masked export accepted, and the quote export alone is enough to start, with the override report only after we've talked. Then I'd book it this week."
+}

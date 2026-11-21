@@ -1,0 +1,36 @@
+{
+ "slug": "distribution",
+ "seat": "A",
+ "persona": "Owner and GM of a $35M industrial supply distributor in NJ, running Epicor.",
+ "scores": {"relevance": 7, "accuracy": 8, "usefulness": 8, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "Whoever wrote this has been inside a distributor. Override reports, contracts that ended but never got loaded, open POs with no acknowledgment, unfiled rebate claims: those are my problems, and my ops manager can run the price checklist Monday without calling anybody. But they want my quote history and my price overrides before I've spoken to them, and I don't know who they are or which distributor they've done this for, so I'm not booking this week.",
+ "what_would_make_it_yes": "One line on the call slide: I can bring the two reports up on screen during the call, or send them under your NDA with customer names swapped for account numbers. My pricing does not go to a stranger by email before we have talked.",
+ "wrong_for_my_industry": [
+  "\"Dana will send your price by 3 p.m. tomorrow\" -> For stock MRO items, next-day afternoon is already a lost quote. Same-day is the norm for stock. Next-day or longer only fits special-order lines that need manufacturer pricing, and the deck doesn't split the two.",
+  "\"The crew stood around Thursday\" -> That's an electrical or plumbing contractor talking. My customers are plants, and the call I dread is a line down or a shutdown waiting on a bearing or a seal.",
+  "\"your price-override report\" (precall ask) -> On my Epicor setup that isn't necessarily a report I can click and run. My admin may have to build it from the price-source and override fields on the order lines. The ask assumes it exists.",
+  "\"Texting customers from an automated system... [47 U.S.C. 227(b)]\" -> My order and backorder notices go by email and EDI to purchasing departments. A TCPA texting warning reads like it was written for a consumer business.",
+  "\"ship-and-debit claims\" -> That's an electrical and electronics term. In industrial supply, the money I leave on the table is in SPA cost-down claims and vendor growth-rebate tiers. Close, but not my words."
+ ],
+ "missing": [
+  "Any mention of Epicor (P21, Eclipse) by name, or the actual reports and screens where lost-sale reasons and order-line price source live",
+  "Who Auctus is, and one real distributor result, even an anonymized one",
+  "How my data is handled: NDA, redaction, where it's stored, whether it goes into an AI tool",
+  "Inventory: dead and slow stock, min/max and replenishment settings nobody has touched, branch transfers. For an owner my size that's the biggest cash leak, and it isn't here",
+  "Freight: unbilled freight, free-freight thresholds, small-order minimums",
+  "A cost for the date and visibility leaks. Only the quote and price leaks get a calculator",
+  "What 'with help' actually looks like (scope, how long, who touches my ERP) and a rough fee range"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call, what you get", "fix": "Give me three ways to share the data. Walk through the reports live on screen, send them under a mutual NDA, or send them with customer names replaced by account IDs. Say plainly that you never write to my ERP.", "why": "Pricing and the customer list are the crown jewels of a distributor. Asking for them by email before a first conversation is the main reason I won't book."},
+  {"rank": 2, "where": "The ERP keeps the quote / What your system does slides", "fix": "Name Epicor P21 and Eclipse, plus the other common distribution ERPs. Point to where each data point lives: the lost-sale reason, the price source on the order line, the quote expiration date.", "why": "'Your ERP' reads like a template. One correct screen name proves you've worked in my system, and that does more than any claim."},
+  {"rank": 3, "where": "New slide before 'Your first 30 days'", "fix": "Add one slide on who you are and one real distribution result: what the leak was, the dollars, how long it took. Keep it anonymized if you have to.", "why": "The content is credible. The messenger is unknown. Right now I'd hand this to my ops manager and never call."},
+  {"rank": 4, "where": "Invented example statements (price and quote)", "fix": "Show the leak as a percent of gross margin and give a range for a $20-50M house. A shop my size runs hundreds of overrides a month, not 95.", "why": "$63k a year on a $35M business is under 1% of gross margin. It reads as a rounding error, not a reason to bring in outsiders."},
+  {"rank": 5, "where": "Fix the quote leak in this order", "fix": "Split the response-time promise. Stock items get a same-day price. Special orders get a named time once the manufacturer has quoted. Use line-down language for industrial accounts.", "why": "Next-day 3 p.m. for a stock item tells me the writer knows wholesale in general but not MRO, where speed is the whole game."}
+ ],
+ "best_part": "The price leak section. A weekly override and below-floor report with a named reader, contracts ending in 60 days, open quotes priced under a new vendor cost, and rebate claims checked against qualifying sales. That's a checklist I can hand off Monday.",
+ "cut": "The 'Two rules to check with counsel' slide. Drop the TCPA texting line, and move UCC 2-205 into the price leak as one line about firm quotes that are still open when a vendor raises cost. Also cut the duplicate call slide, since the closing slide repeats it.",
+ "stopped_reading_at": "Finished, but skimmed from 'Two rules to check with counsel' through 'Four things that have to be true before you automate'"
+}

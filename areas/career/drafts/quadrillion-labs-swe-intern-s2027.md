@@ -66,140 +66,79 @@ https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05/a
 **CV to attach: `Lionel, Kenneth Resume - AI FOUNDER.pdf`.**
 **ATS: PASS (2026-08-31)** — hard checks green.
 
-**Reviewed 2026-08-31, and the review rewrote the strategy, not just the wording.** The first
-draft made seven unsupported claims and — worse — **argued the wrong door.** Both are fixed
-below. **Read this version only.**
+**Reviewed 2026-11-21 (fresh-context reviewer, assembled by OUTCRY).** Every claim below was
+checked against the pypdf text of the attached AI FOUNDER PDF. Read this version only.
 
-> ## ⭐ THE STRATEGIC FIX: THE POSTING SAYS **"PYTHON OR REACT."** REACT IS ALREADY ON HIS RESUME.
-> Verbatim: *"a strong intern with significant engineering chops in **either Python or React**."*
->
-> The first draft spent its best paragraph **apologising for not being a Python primary** and
-> **never used the word "React" once** — not in the one-liner, not in six bullets, not in the
-> cover note, not in five short answers. **React is the first line of his skills section.** He
-> walked to the locked door, apologised, and never tried the open one.
->
-> It also **declined the Product group** — the React-shaped one of the two — while being
-> React-native. That is corrected below: **apply to both, lead with React.**
-
-> ## ⚠ AND THE PYTHON QUESTION IS NOW SETTLED — IT IS TRUE, AND THE RESUME IS WRONG
-> The ATS report flagged `python` MISSING against a posting whose first requirement names it.
-> **The resolution is not to soften the sentence. It is that Python is a verified fact that his
-> own resume omits.** Checked in the repo this pass:
-> - **`bin/loops/gates/boutique-filter.py`** — that *is* the deterministic evidence gate.
-> - **`bin/intent/score.py`, `reweight.py`, `collect_*.py`** — that *is* the intent layer.
-> - **114 commits touching `.py` authored by Kenneth Lionel.**
->
-> **The two systems this packet leads with are written in Python.** The skills line
-> (*"Next.js, React, TypeScript, Node, Postgres/Supabase..."*) does not say so.
->
-> **Your call, one line, 60 seconds:** add Python to `SKILLS_BUILD` in `bin/resume/content.py`
-> and run `bin/resume/make_all.py`. **Never hand-edit the .docx** (`bin/resume/README.md`).
-> **This is not keyword-stuffing** — ROLE-SPEC bars inserting a term you haven't earned, and
-> this one is sitting in your own commit history. **It applies to every role in the `ai` lane,
-> not just this one.**
+> **The posting says "Python or React," and the PDF backs Python in exactly two places.**
+> Verbatim: *"a strong intern with significant engineering chops in either Python or React."*
+> What the AI FOUNDER PDF supports for Python: the **FOMC engine** (dependency-free Python,
+> walk-forward over 233 meetings) and "**Node, Python, and Postgres backends**" across the 8
+> systems. It names **no language** for the evidence gate or the intent layer, and the outbound
+> system is "Next.js, Node, and Postgres." So this packet leads Python with the FOMC engine and
+> never claims Python for the gate or the intent layer. React appears once on the resume
+> (skills line), so the packet says "React" plainly and does not lean on it.
 
 ### The one-liner to lead with
 
-> I've shipped a multi-agent pipeline and the deterministic gate that keeps it honest — React
-> and TypeScript on the front, Python underneath — and I'm a Math Finance student who does the
-> research work your users do.
+> I built a Fed reaction-function model in dependency-free Python and published where it lost to the futures market, and I ship multi-agent systems on Next.js and Node. Mathematical Finance sophomore at Seton Hall.
 
 ### Resume bullets — use as-is
 
-- **Founder, Auctus Systems & Ops** — **architected and shipped a multi-agent sourcing,
-  verification and routing pipeline** on Next.js, Node and Postgres; it has produced **970+
+- **Founder, Auctus Systems & Ops** — architected and shipped a multi-agent sourcing,
+  verification and routing pipeline on Next.js, Node and Postgres; it has produced **970+
   verified targets and moved 210+ into active outreach.**
 - **Built a deterministic evidence gate** that scores and filters every lead before it can be
-  contacted, plus an **intent layer that ranks the pipeline on observed buying signals rather
-  than static firmographics.** *(Both are Python. Say so.)*
-- **Two companies from zero since January 2026** — Auctus (eight shipped systems and a 970+ target pipeline built entirely in-house) and Alt. Ego (consumer platform on Next.js and Postgres with
-  an LLM-driven personalization layer, targeting a 2026 beta).
-- **Business Development Intern — Outbound, WOW Brand** — grew the verified pool of NY
-  small-business owners **from 61 to 1,100+**, each record carrying a named owner, a direct line
-  and a sourced hook; wrote 1,100+ individually researched outreach packets.
-  *(This is the zero-to-one evidence. The first draft omitted it entirely.)*
-- **Co-Vice President, Hall Street Fund** — Produce industrials equity
-  research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to
-  Merck & Co.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.9 / 4.0**, expected May 2029 —
-  **currently a sophomore at a US university**, and **based in Hoboken, one PATH stop from
-  Midtown.**
+  contacted, plus an **intent layer** that ranks the pipeline on observed buying signals rather
+  than static firmographics.
+- **FOMC Reaction-Function Engine** — ordered-logit model of Federal Reserve decisions in
+  **dependency-free Python**, scored walk-forward across **233 scheduled meetings**: 84.6%
+  directional accuracy against a 68.7% always-hold baseline. Benchmarked against the fed funds
+  futures strip and **published the loss** (the market prices moves 18.5 points better).
+- **Trading Floor** — two-sided limit order book simulator in TypeScript, **calibrated against
+  1.2 million messages of real NASDAQ data**, which falsified 5 parameters before the corrected
+  model reached 59 of 60 stylized-fact checks.
+- **Shipped 8 working systems since January 2026** on Node, Python and Postgres backends,
+  including an agent-orchestration layer with hybrid keyword and embedding retrieval; the
+  Alt. Ego LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a
+  user's weekly plan.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9 / 4.0**, expected May 2029,
+  based in Hoboken, NJ.
 
 ### Cover note — paste (Ashby gives a free-text field; use it, most applicants won't)
 
-> You asked for significant chops in either Python or React. I'd point at both, and at the
-> thing I built with them.
+> I built a model of the Federal Reserve's reaction function in dependency-free Python, scored it walk-forward across 233 meetings, then benchmarked it against the fed funds futures strip and published the result: the market priced moves 18.5 points better than I did. I'm a Mathematical Finance sophomore at Seton Hall, and building an experiment, then testing it against something that can beat you, is the work Qualia runs for researchers.
 >
-> The outbound engine behind my AI consulting practice is a multi-agent sourcing, verification
-> and routing pipeline — React and TypeScript on the front, Node and Postgres behind it, and
-> the two pieces I'd actually want to talk about written in Python: a deterministic evidence
-> gate that scores and filters every lead before anything can contact it, and an intent layer
-> that ranks the pipeline on signals I observed rather than attributes I assumed. 970+ verified
-> targets, 169 in active outreach. I architected and shipped it end to end.
+> The same habit runs through my production work. At Auctus Systems & Ops I architected and shipped an outbound pipeline on Next.js and Node with Postgres underneath: agents source and extract, a deterministic evidence gate decides what can be contacted, and an intent layer ranks what survives. It has produced 970+ verified targets and moved 210+ into active outreach. The gate exists because agent output looks right whether or not it is.
 >
-> On zero-to-one: I've started two companies since January and taken one of them to a paying
-> client out of a pipeline I built myself. At WOW Brand I took a verified owner list from 61 to
-> over 1,100. I'm not describing a disposition here — that's what the last eight months were.
+> Your agents run experiments against real data, so plausible-but-wrong output is the expensive failure, and I've spent this year working on that problem at a smaller scale. My Trading Floor simulator is the other example: calibrating it against 1.2 million real NASDAQ messages falsified five of my parameters before the model passed 59 of 60 checks. That is why I'd pick Agent Engineering. Python is in the FOMC engine and across the backends of the eight systems I've shipped; my web work is React and TypeScript.
 >
-> On your users: I'm a Mathematical Finance sophomore, I cover industrials on our
-> student-managed fund and wrote the thesis behind our Merck position, and I worked a
-> three-statement model, DCF and comps set in a four-person team for a Point72 case study. I'm not a quant researcher
-> and I won't claim to be one. But the specific twenty minutes I lose every week is re-deriving
-> a comp set I already built and can't find, in a spreadsheet nobody else can audit — and I'd
-> guess that's a smaller version of the problem Qualia is pointed at.
+> I haven't run sandboxed compute at your scale or worked inside a large team's codebase, and I'd rather say so now. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for reading. I'm at lionelke@shu.edu or 917-703-1115.
 >
-> I'm in Hoboken, one PATH stop from Midtown, so five days in the office is a non-issue.
-> I'd want Agent Engineering, but I'm React-native, so Product works too.
+> Kenneth Lionel
 
 ### Short answers — paste
 
 **Tell us about something you built.**
-> The outbound system behind Auctus. It sources companies, verifies decision-makers, and routes
-> each lead to the right channel — Next.js and Node, Postgres underneath, agents doing the
-> sourcing and extraction. The piece I'd defend is the deterministic evidence gate in front of
-> it: nothing gets contacted unless a specific, checkable piece of evidence exists for it. I
-> built it because agent output is plausible whether or not it's correct, and plausible output
-> is exactly the kind you stop checking. Then I added an intent layer that ranks the pipeline on
-> observed buying signals rather than static firmographics. Both are Python. It has produced
-> 970-plus verified targets and moved 210+ into active outreach.
+> The outbound system behind my consulting company, Auctus. It sources companies, verifies decision-makers and routes each lead to a channel, on Next.js, Node and Postgres, with agents doing the sourcing and extraction. The piece I'd defend is the deterministic evidence gate in front of it: nothing is contacted unless a specific, checkable piece of evidence exists for it. I built it because agent output is plausible whether or not it's correct, and plausible output is the kind you stop checking. An intent layer then ranks what passes on observed buying signals. It has produced 970+ verified targets and moved 210+ into active outreach. For the Python side, ask me about the FOMC engine: dependency-free Python, scored walk-forward across 233 meetings, and published with the benchmark that beat it.
 
 **Why Quadrillion?**
-> Because you're building for a workflow I'm actually inside, at a smaller scale. I do equity
-> research on a student-managed fund, so "agentic research platform" isn't an abstraction — I
-> know what it costs to reconstruct work you already did because it lives in a spreadsheet with
-> no memory. And I'd rather learn to build agents at twelve people than to maintain them at a
-> thousand: at your size I'd have to read code I didn't write and ship against it, which is the
-> gap in my experience I most want closed.
+> Qualia is pitched as Jupyter or VS Code with agents that do the research, and the two projects I'm proudest of are research loops I ran myself. In the FOMC engine, closing three leaks (point-in-time data vintages, walk-forward refitting, baselines fixed before the result) was most of the work. In Trading Floor, real NASDAQ data falsified five of my parameters before the model held up. Both were repeated experiments against ground truth, which is what your agents are built to run. And a team that comes from HRT, Citadel and Jane Street will judge the output the way I'd want mine judged.
 
 **Why should we hire a sophomore?**
-> You said you prefer sophomores and juniors, so I'll answer the real question, which is
-> whether being earlier costs you anything. By next summer I'll have eighteen months of
-> shipping systems other people depend on — not coursework, things that break in front of me
-> and that I have to fix the same day. That's the part that transfers. The part that doesn't is
-> formal CS coursework, and I'd rather you weigh the commit history than the transcript.
+> What you give up is formal CS coursework, since I'm a Mathematical Finance major. What you get is someone who has shipped eight working systems since January 2026 and has tested his own models against things that could embarrass them: a futures strip and 1.2 million real exchange messages. Ask me about either in the interview, including where they broke.
 
 **What are you weakest at?**
-> Reading large codebases I didn't design, fast. Most of what I've shipped I architected myself,
-> so I've had less practice holding someone else's system in my head than someone who's done two
-> big-company internships. I've said it plainly because you listed comfort in unfamiliar
-> codebases as a requirement and I'd rather you test for it than take my word — give me a real
-> file from your repo in the interview and let me talk through it.
+> Large codebases I didn't design, and scale. Most of what I've shipped I architected myself, and none of it has run sandboxed compute at the scale you describe. You listed comfort in unfamiliar codebases as a requirement, so I'd rather you test it than take my word. Give me a real file from your repo in the interview and I'll talk through it.
 
 **Agent Engineering or Product?**
-> Agent Engineering, and specifically evaluation — that's the part I've already had to solve
-> once at my own scale, badly, and I have opinions about it that cost me something. But React
-> and TypeScript are my strongest languages, so Product is a real option rather than a polite
-> one. At twelve people I don't expect the line to hold anyway.
+> Agent Engineering. I've built a smaller version of its pieces: an agent-orchestration layer with hybrid keyword and embedding retrieval, a tool-calling layer behind the Alt. Ego mentor, and walk-forward scoring of a model against a baseline fixed in advance. Product is a real second choice, since React and TypeScript are my web stack, but I haven't shipped a desktop app.
 
-### What's missing — you must supply
+### What's missing — you must supply (and resume-level calls that are yours)
 
-1. **The Python line in `content.py`.** See the box at the top. **Sixty seconds, verified true,
-   applies to the whole `ai` lane.**
-2. **A public repo or live link.** This posting is engineering-gated, your entire thesis is
-   "I built this," and **860/169 are unverifiable assertions to a stranger.** Even a stripped
-   repo showing `boutique-filter.py` and `score.py` would carry more weight than any sentence in
-   this packet. **This is the third role file to record the same gap and it is now costing you
-   in the lane where your edge is strongest.**
+1. **A public repo or live link.** The reviewer flagged it: the resume has no GitHub, and the posting is engineering-gated. Even a stripped repo of the FOMC engine would back every Python claim here. This is a resume call (`bin/resume/content.py`), not made in this packet.
+2. **Resume-level gap, your call:** the AI FOUNDER PDF names no language for the evidence gate or intent layer, and "Python" shows up only on the FOMC engine and the "Node, Python, and Postgres backends" line. If you want the gate listed as Python, say so on the resume first; the packet will not claim it until the PDF does.
+3. **Posting asks this packet cannot answer truthfully:** sandboxed agent environments at "tens of thousands of concurrent deployments", fixing customer bugs, and the Mac/Windows desktop app. The PDF has nothing on any of them, so the packet states the scale gap plainly in the cover note and the weakness answer instead of padding.
+4. **The availability line is in the cover note.** Confirm it is still true for next summer.
 
 ### Why "no deadline" argues for moving NOW
 
