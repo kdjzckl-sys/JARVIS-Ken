@@ -10,5 +10,6 @@ Owned by ANVIL (forge). Written by stark only, under the close ritual in its age
 - 2026-11-20: Windows CPython honours python3XY._pth in a full (non-embeddable) layout: no_site=1 even without -S, sys.path is exactly the listed dirs, a planted site-packages .pth does not run (measured on a copy of uv 3.11.15).
 - 2026-11-20: Global git core.autocrlf=true here, so `git apply` writes CRLF. Use `git -c core.autocrlf=false apply` for pinned files.
 - 2026-11-20: A @dataclass in a module loaded via spec_from_file_location crashes (AttributeError in dataclasses._is_type) unless the module is put in sys.modules first. Use NamedTuple for exact-path modules.
+- 2026-11-20: A sys.meta_path finder must not `import` inside find_spec: if the module isn't loaded yet, the import re-enters the finder until RecursionError (hit in the st-autosend write-through child). Import at module top, guard re-entry fail-closed.
 - 2026-11-20: run.py manifest's digest restated in PowerShell (ordinal-sorted keys, json.dumps ', '/': ' separators, ensure_ascii escapes) matches Python byte for byte (sender-kit.ps1 Get-KitManifestDigest).
 

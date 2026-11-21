@@ -281,10 +281,10 @@ index 41b18f5..fefcf3d 100644
          print(f"refused: {exc}")
 diff --git a/os/forge/st-autosend/sender_layout.py b/os/forge/st-autosend/sender_layout.py
 new file mode 100644
-index 0000000..615c308
+index 0000000..d7a1c12
 --- /dev/null
 +++ b/os/forge/st-autosend/sender_layout.py
-@@ -0,0 +1,380 @@
+@@ -0,0 +1,391 @@
 +#!/usr/bin/env python3
 +"""Where the S&T send lane's code, data, pin, ledger and Chrome profile live.
 +
@@ -319,6 +319,7 @@ index 0000000..615c308
 +"""
 +from __future__ import annotations
 +
++import importlib.machinery  # before any fence exists: an import INSIDE find_spec would re-enter it
 +import json
 +import os
 +import re
@@ -511,10 +512,20 @@ index 0000000..615c308
 +
 +    def __init__(self, root):
 +        self.root = _nc(root)
++        self._busy = False
 +
 +    def find_spec(self, fullname, path=None, target=None):
-+        import importlib.machinery
-+        spec = importlib.machinery.PathFinder.find_spec(fullname, path)
++        # importlib.machinery is imported at module top. An import statement here would go
++        # back through sys.meta_path into this method (measured: RecursionError in the
++        # write-through child, where nothing else had loaded importlib.machinery yet).
++        # A re-entry is refused, not waved through.
++        if self._busy:
++            raise ImportError(f"st-autosend: re-entrant import of {fullname!r} during the data-fence check")
++        self._busy = True
++        try:
++            spec = importlib.machinery.PathFinder.find_spec(fullname, path)
++        finally:
++            self._busy = False
 +        if spec is None:
 +            return None
 +        locs = []

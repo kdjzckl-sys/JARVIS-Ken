@@ -162,6 +162,7 @@ Later promotions repeat step 8 only, plus ultron's re-pin. A change to the kit i
 1. After regate 7 lands, compare the five base hashes in the patch header with the live files. If they match, run `git -c core.autocrlf=false apply os/forge/sender-principal/st-autosend-code-data-split.patch`. This account's global `core.autocrlf=true` would otherwise write CRLF into pinned files (measured).
 2. If they don't match, rebuild: `python os/forge/sender-principal/patch/make_patch.py --base os/forge/st-autosend --out <scratch>/split`. A moved anchor stops the build and names the edit. Fix that one anchor, then copy the six files in.
 3. Run `test_st_autosend.py`, `test_regate6_origin.py` and `SENDER_E2E=1 test_sender_principal.py`. The digest moves, so ultron re-pins.
+4. A latent dependency, found by this kit's E2E. A meta_path finder that runs `import importlib.machinery` inside `find_spec` re-enters itself until RecursionError if nothing has loaded that module yet. It happened in the write-through child, and `sender_layout` now imports it at module top and refuses re-entry. regate 7's `run._PinnedImportFence.find_spec` uses the same pattern. It is safe today only because run.py's top-level imports (asyncio and friends) happen to load `importlib.machinery` before `install_import_fence()` runs (measured on 3.11.15 `-I -S`). Hoist that import to module top.
 
 ## Rollback
 
