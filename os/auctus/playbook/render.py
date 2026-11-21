@@ -390,7 +390,69 @@ table.work td { padding: 7px 6px; }
 .backpage p { font-size: 11.5pt; max-width: 5.4in; }
 .backpage .btn { display: inline-block; margin: 16px 0 8px; padding: 10px 18px; background: var(--accent); color: #fff; font-weight: 600; border-radius: 4px; text-decoration: none; word-break: normal; }
 .backpage .small { font-size: 9pt; color: var(--muted); }
+/* ---- Auctus theme (2026-11-20, Kenneth: "make the playbook Auctus theme or branded").
+   Palette, type and logo are the live site's (Auctus Website New: index + logo.svg): ink #0d0d0b, paper #ece7da,
+   signal #16b36a, ledger #0d6f3f; Fraunces / Instrument Sans / JetBrains Mono. Cover and back page are full-bleed
+   ink like the site; inside pages stay light so they print and read cleanly. */
+:root { --ink:#0d0d0b; --paper:#ece7da; --signal:#16b36a; --ledger:#0d6f3f; --muted:#5f5b50; --rule:#dcd6c6;
+        --accent:#0d6f3f; --soft:#f4f1e8;
+        --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+        --sans:'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+        --mono:'JetBrains Mono', Consolas, ui-monospace, monospace; }
+@page cover { margin: 0; }
+@page back { margin: 0; }
+body { font-family: var(--sans); color: var(--ink); font-size: 10.3pt; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); letter-spacing: -.005em; }
+h2 { font-size: 16pt; border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin-top: 24px; }
+h2::before { content: ""; display: inline-block; width: 9px; height: 9px; background: var(--signal); margin: 0 9px 2px 0; }
+h3 { font-size: 11.5pt; }
+strong { color: var(--ink); } a { color: var(--ledger); }
+th { background: var(--ink); color: var(--paper); font-family: var(--mono); font-weight: 500; font-size: 8pt; letter-spacing: .04em; text-transform: uppercase; }
+tbody tr:nth-child(even) td { background: var(--soft); }
+.coverpage { page: cover; width: 8.5in; height: 11in; margin: 0; border: 0; padding: 0.85in 0.8in 0.75in; box-sizing: border-box;
+             background: var(--ink); color: var(--paper); }
+.coverpage .logo { height: 54px; width: auto; display: block; }
+.coverpage .top { font-family: var(--mono); color: #8a8778; font-size: 8.5pt; letter-spacing: .16em; margin-top: 26px; }
+.coverpage .big { font-family: var(--serif); font-weight: 500; color: var(--paper); font-size: 40pt; line-height: 1.04; letter-spacing: -.015em; }
+.coverpage .big::after { content: ""; display: block; width: 64px; height: 4px; background: var(--signal); margin-top: 22px; }
+.coverpage .sub { color: #b4b09f; font-size: 13.5pt; margin-top: 18px; }
+.coverpage .who { color: #8a8778; font-family: var(--mono); font-size: 8.5pt; letter-spacing: .04em; }
+.coverpage .prep { color: var(--signal); font-family: var(--mono); font-size: 10pt; font-weight: 500; }
+.coverpage .mark { font-family: var(--mono); color: #8a8778; font-size: 8.5pt; letter-spacing: .06em; }
+.coverpage .mark b { color: var(--paper); font-family: var(--serif); font-weight: 500; font-size: 11pt; letter-spacing: 0; }
+.coverpage .conf { color: #e8a27a; border-color: #e8a27a; font-family: var(--mono); }
+.toc h2 { font-size: 22pt; border: 0; }
+.toc h2::before { display: none; }
+.toc li { font-family: var(--sans); border-bottom: 1px solid var(--rule); }
+.toc li::before { font-family: var(--mono); color: var(--ledger); }
+.callout { border-radius: 2px; border: 0; border-left: 4px solid var(--ink); background: var(--soft); }
+.callout .lab { font-family: var(--mono); font-weight: 500; letter-spacing: .14em; }
+.c-win { border-left-color: var(--signal); background: #eef7f1; } .c-win .lab { color: var(--ledger); }
+.c-num { border-left-color: var(--ink); background: var(--soft); } .c-num .lab { color: var(--ink); }
+.c-ai { border-left-color: var(--ledger); background: #f1f4ef; } .c-ai .lab { color: var(--ledger); }
+.c-warn { border-left-color: #a3361c; background: #fbf1ec; } .c-warn .lab { color: #a3361c; }
+.c-eg { border-left-color: #b08a2e; background: #faf5e8; } .c-eg .lab { color: #7d611c; }
+.stat { border-top: 0; background: var(--ink); color: var(--paper); padding: 10px 12px; }
+.stat .n { font-family: var(--serif); font-weight: 500; color: var(--signal); font-size: 24pt; }
+.stat .t { color: var(--paper); } .stat .s { color: #8a8778; font-family: var(--mono); font-size: 7pt; }
+table.score td.box span { border-color: var(--ink); font-family: var(--mono); color: var(--muted); }
+.blank { border-bottom-color: var(--ink); }
+.backpage { page: back; width: 8.5in; height: 11in; border: 0; padding: 0.85in 0.8in; box-sizing: border-box; background: var(--ink); color: var(--paper); }
+.backpage .big { font-family: var(--serif); font-weight: 500; color: var(--paper); font-size: 30pt; }
+.backpage p { color: #b4b09f; }
+.backpage .btn { background: var(--signal); color: var(--ink); font-family: var(--mono); font-weight: 500; border-radius: 2px; }
+.backpage .small { color: #8a8778; font-family: var(--mono); }
+.backpage .logo { height: 44px; width: auto; display: block; margin-bottom: 40px; }
 """
+
+FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400;500;600"
+         "&family=JetBrains+Mono:wght@400;500&display=swap")
+
+
+def logo_uri() -> str:
+    import base64
+    p = HERE / "brand" / "logo.svg"
+    return "data:image/svg+xml;base64," + base64.b64encode(p.read_bytes()).decode() if p.exists() else ""
 
 
 def cover_html(meta: dict, title: str, final: bool, company: str = "") -> str:
@@ -400,7 +462,8 @@ def cover_html(meta: dict, title: str, final: bool, company: str = "") -> str:
     badge = "" if final else '<div class="conf">Draft · not yet published</div>'
     who = meta.get("audience", "")
     prep = f'<div class="prep">Prepared for {H.escape(company)}</div>' if company else ""
-    return (f'<div class="coverpage"><div>{badge}<div class="top">{H.escape(meta.get("kicker") or "Auctus Systems & Ops · Free playbook")}</div></div>'
+    logo = f'<img class="logo" src="{logo_uri()}" alt="Auctus Systems &amp; Ops">' if logo_uri() else ""
+    return (f'<div class="coverpage"><div>{badge}{logo}<div class="top">{H.escape(meta.get("kicker") or "Auctus Systems & Ops · Free playbook")}</div></div>'
             f'<div><div class="big">{inline(big)}</div><div class="sub">{inline(sub)}</div>'
             f'{"<div class=who>For " + inline(who) + "</div>" if who else ""}{prep}</div>'
             f'<div class="mark"><b>Auctus Systems &amp; Ops</b><br>auctussystemsops.com</div></div>')
@@ -416,7 +479,8 @@ def toc_html(body_html: str) -> str:
 
 def back_html(slug: str) -> str:
     url = BOOKING.format(slug=slug or "core")
-    return ('<div class="backpage"><div class="big">Want a second set of eyes on your numbers?</div>'
+    logo = f'<img class="logo" src="{logo_uri()}" alt="Auctus Systems &amp; Ops">' if logo_uri() else ""
+    return (f'<div class="backpage">{logo}<div class="big">Want a second set of eyes on your numbers?</div>'
             "<p>Book the free 20-minute call. Bring your scorecard and the worksheet, even half filled in. We'll go "
             "through them with you and tell you which leak to fix first, and whether it's a job for your own team.</p>"
             f'<a class="btn" href="{url}">Book the free 20-minute call</a>'
@@ -432,8 +496,8 @@ def to_html(md: str, title: str, final: bool, meta: dict | None = None, company:
     if m:
         body = body[m.end():]
     page = cover_html(meta, h1, final, company) + toc_html(body) + body + back_html(meta.get("slug", ""))
-    return (f"<!doctype html><html><head><meta charset='utf-8'><title>{H.escape(title)}</title><style>{CSS}</style>"
-            f"</head><body>{page}</body></html>")
+    return (f"<!doctype html><html><head><meta charset='utf-8'><title>{H.escape(title)}</title>"
+            f"<link rel='stylesheet' href='{FONTS}'><style>{CSS}</style></head><body>{page}</body></html>")
 
 
 def edge() -> str:
@@ -451,7 +515,7 @@ def render(md: str, name: str, final: bool, meta: dict | None = None, company: s
     page = tmp / "playbook.html"
     page.write_text(to_html(md, title, final, meta, company), encoding="utf-8")
     pdf = OUTDIR / (re.sub(r'[<>:"/\\|?*]+', "-", name) + ("" if final else " (draft)") + ".pdf")
-    subprocess.run([edge(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+    subprocess.run([edge(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=10000",
                     f"--user-data-dir={tmp / 'edge'}", f"--print-to-pdf={pdf}", page.as_uri()],
                    capture_output=True, timeout=120)
     if not pdf.exists() or pdf.stat().st_size < 5000:
