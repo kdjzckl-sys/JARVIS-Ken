@@ -1,0 +1,34 @@
+{
+ "slug": "distribution",
+ "seat": "A",
+ "persona": "Owner and GM of a $35M industrial supply distributor in NJ, running Epicor (Prophet 21).",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "The fix lists are things my purchasing manager and inside sales lead could start Monday, and the price math is labeled and conservative enough that I'd believe a number built on my own data. I'd book only if I can send the override report with customer names masked under an NDA, and if someone tells me where a 'sent date' and 'follow-up date' live in P21, because I'm not sure mine has them.",
+ "wrong_for_my_industry": [
+  "'It records each quote with a date entered, a sent date and a status.' (The ERP keeps the quote) -> In my system a quote has a created date and an expiration date. There is no dependable sent date unless the quote is emailed out of the ERP, and most of my reps send from Outlook or rebuild it in Excel.",
+  "Frontmatter precall: 'quote date, sent date, follow-up date, won or lost' -> Follow-up date is not a quote field in my ERP. If it exists anywhere it's in the CRM or a rep's calendar, so the ask reads like it was written without opening one.",
+  "'Share sent more than one business day after the request | Entered and sent dates' -> The deck says itself, four slides earlier, that the RFQ arrival time sits in an inbox and not the ERP. Measuring from entered date leaves out the lag before anyone keys the quote, so it understates the leak.",
+  "'Rebate, special pricing and ship-and-debit claims' -> Ship-and-debit is electrical and electronics language. In industrial supply it's SPAs and vendor rebate programs. Not wrong, but it tells me which kind of distributor the writer had in mind."
+ ],
+ "missing": [
+  "Any mention of Epicor, Prophet 21, Eclipse or SX.e, or what the open-quote, lost-sales and override reports are called in them.",
+  "A freight leak: freight not billed on drop-ships, expedites and small orders. That's a real margin leak in industrial supply, and the deck only mentions it once, in passing.",
+  "Credit holds sitting on orders past the promised date, which belong under the date leak.",
+  "Confidentiality for the data ask: an NDA, masking customer names, who reads the file and when it's deleted.",
+  "What a scorecard total means. Out of 16, what is bad, and where do I start?",
+  "Even a rough cost for the date and visibility leaks, like expedite freight I paid or rep hours spent on status calls.",
+  "Who you are, and one distributor you've done this for, even unnamed."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call, what you get", "fix": "Say plainly that the quote export and override report can go with customer names and part numbers masked, offer an NDA before anything is sent, and say who reads it and when it's deleted.", "why": "My override report is my customer pricing. I'm not emailing that to a firm I've never met, so as written the data ask is the reason I don't book."},
+  {"rank": 2, "where": "The ERP keeps the quote. The question is who works the open ones. (and the precall line)", "fix": "Stop claiming every ERP stores a sent date and a follow-up date. Ask for what exists (created date, expiry, won or lost, lost-sale reason), add 'if you don't track sent or follow-up, send what you have', and name the report in P21, Eclipse and SX.e.", "why": "If half the fields you ask for don't exist in my system, I stop trusting that you know my system."},
+  {"rank": 3, "where": "What the quote leak costs you, in gross margin dollars", "fix": "Measure from RFQ arrival, using a sample of 50 inbox timestamps, not from entered date. Add a line for open quotes that never got a second touch, since Leak 1 says that's the bigger leak.", "why": "Right now the math measures the smaller leak and skips the one the deck told me matters most."},
+  {"rank": 4, "where": "Score yourself, 0 to 2", "fix": "Add a key under the table, for example under 8 of 16 means start with your lowest-scoring leak, and tie it straight into week 2 of the 30-day plan.", "why": "A score that means nothing is a quiz. A score that tells me where to start is a decision."},
+  {"rank": 5, "where": "Two rules to check with counsel before you change anything", "fix": "Cut the standalone slide. Put UCC 2-205 on price-leak step 3, where an open quote that promised to hold its price sits below a new vendor cost, and put the TCPA line on the visibility steps where texted notices come up.", "why": "A legal slide between the leaks and the scorecard breaks the flow. Attached to the step it affects, it's useful."}
+ ],
+ "best_part": "The price-leak fixes: a weekly override and below-floor report read by a named person, contracts ending in 60 days, and a list of open quotes priced below a new vendor cost. That's money I can find this month with people I already pay.",
+ "cut": "The deck's own last slide, 'The free 20-minute call, what you get', repeats the rendered closing slide almost word for word. Cut it, or fold its one new line ('There is no price here, the fee is quoted on the call') into the closing slide.",
+ "stopped_reading_at": "finished"
+}

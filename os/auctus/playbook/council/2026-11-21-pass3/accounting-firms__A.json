@@ -1,0 +1,37 @@
+{
+ "slug": "accounting-firms",
+ "seat": "A",
+ "persona": "Managing partner of a 55-person NJ CPA firm (tax, audit, advisory), reading this in late November with busy season about eight weeks out.",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "It reads like someone who has sat in a WIP review: the 8879 chase, the NJ-630 80 percent rule, the hallway yes on the rental property and the $90,000 realization point all landed, and I would hand Leak 3 to my billing partner on Monday. I would probably take the call, but I won't send partner-level realization and a list of client engagements to a firm the deck never names, one slide after it reminded me about 7216 and my WISP.",
+ "wrong_for_my_industry": [
+  "'What Karbon, Canopy, TaxDome, Ignition and Anchor do' -> Ignition and Anchor are right for proposals, but a 55-person firm with an audit practice usually runs CCH Axcess or Practice CS/UltraTax, CaseWare for audit, and a PBC portal like Suralink. That list reads like it was written for a 10-person tax shop.",
+  "'Engagement letter signed before hours are booked' / 'No budget opens until it is signed' -> right for audit (we agree terms before fieldwork), but on rollover 1040 clients in February, blocking time entry just pushes hours off the books. Flag WIP sitting on an unsigned letter instead of blocking the time.",
+  "'Alert the partner and manager at 80 percent. The partner calls the client within a week.' -> a partner call on a $1,500 fixed-fee individual return costs more than it saves. It needs a fee threshold, with the manager making the call below it.",
+  "'Contribution margin (the work is already done)' at 80 percent -> if the work is already done, the incremental margin on billing it is close to 100 percent. The label and the number disagree. It's conservative, but my CFO will stop on it.",
+  "'The Rosenberg and AICPA PCPS MAP surveys publish realization each year' -> as far as I know the PCPS/TSCPA MAP survey runs every other year. Rosenberg is the annual one.",
+  "'Send us last season's realization and WIP report by partner, plus the fixed-fee engagements that ran over' -> sending client-identifying fee data to an outside vendor before there is any engagement cuts against the deck's own WISP and Section 7216 slide. Say names stripped, NDA first.",
+  "'give the client a request list they can see' -> on audit we call that the PBC list. Using the term would tell me you have worked with audit teams."
+ ],
+ "missing": [
+  "Advisory and CAS. The deck is tax first, audit second, and advisory gets half a line, but a third of my practice is advisory.",
+  "Capacity. The silences happen because my seniors are at 65 hours in March. Nothing says who does the extra calls, notes and two-week updates in season.",
+  "A dollar figure for Leaks 1, 2 and 4. Only the fee leak has a cost. Nothing on what a lost client is worth over its life, or what penalty and interest exposure our extended clients carry.",
+  "A source for the opening claim that clients leave over silence, not the work. I believe it from experience, but it is the thesis and it is unsourced.",
+  "Annual fee increases. Most firms are raising fees 8 to 15 percent this year, and an increase nobody explained is the most common 'fee that moved' I see.",
+  "Who you are and one example of a firm like mine you have done this for.",
+  "How my data is handled before the call: NDA, anonymized export, who sees it."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Make the pre-call ask safe and smaller: realization percent by partner with partner names replaced by letters, plus a count and dollar total of fixed-fee overruns with no client names, under an NDA you offer first. Then drop this slide, because the renderer already adds a 'Book the free 20-minute call' closing slide and the two would run back to back.", "why": "You just told me 7216 and the WISP govern any new tool. Asking for partner comp-adjacent data and a client list from a firm I don't know is the one step that stops me booking."},
+  {"rank": 2, "where": "Leak 1", "fix": "Retitle it around what the quotes actually show, the slow reply that loses a referred prospect, for example 'The referral who signed elsewhere while the proposal sat in a partner's inbox.' Cut SQMS acceptance down to one step instead of making it the headline.", "why": "The title is about acceptance risk, the quotes are about response speed, and the split slide is about software. It is the first leak and the muddiest one, right where I decide whether to keep going."},
+  {"rank": 3, "where": "Leak 1, Leak 2 and Leak 4", "fix": "Give each one a single cost line on my numbers, the way Leak 3 has one. Leak 1: referred inquiries lost x average first-year fee. Leak 2: extended clients with a balance due x expected penalty and interest. Leak 4: clients lost x average annual fee x years retained.", "why": "I rank problems by dollars. One priced leak and three unpriced ones tells me to fix Leak 3 and ignore the rest, which is probably not your point."},
+  {"rank": 4, "where": "Fix Leak 3 in this order / Fix Leak 4 in this order", "fix": "Put thresholds and owners on every step that adds a person: partner calls only above a set fee, the manager below it, and admin sends the two-week fieldwork update from the senior's notes. Add one line on what software takes off the staff's plate to pay for the new work.", "why": "Every fix adds a call or a note in the exact weeks my people have no hours left. Unless the deck shows the capacity math, my partners will say it won't survive February."},
+  {"rank": 5, "where": "Your system sends the letter. It does not decide who you take.", "fix": "Name the stack a 20 to 150 person firm with audit actually runs: CCH Axcess or Practice CS, UltraTax or ProSystem fx, CaseWare, Suralink, SafeSend. Keep Ignition and Anchor. Use PBC, budget-to-actual and WIP the way my managers say them.", "why": "Whether you name my systems is how I tell if you know firms my size. Karbon, Canopy and TaxDome up front suggests a smaller firm than mine."}
+ ],
+ "best_part": "Leak 3: 'A hallway yes never changes the engagement letter,' the write-down coded by reason (scope, error, estimate, client delay), and the cost table that ends on one point of realization on $9 million being about $90,000. That is the language my partners argue about at billing review, and the math checks.",
+ "cut": "The three composite quote slides. They are labeled honestly as invented, which I respect, but that makes them filler. One line inviting me to pull my own client complaints would do more.",
+ "stopped_reading_at": "Leak 4's composite quote slide. By the third leak the section, quote, split, steps pattern was predictable and I skimmed to the scorecard and the call slide."
+}

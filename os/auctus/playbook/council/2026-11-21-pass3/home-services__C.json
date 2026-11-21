@@ -1,0 +1,32 @@
+{
+ "slug": "home-services",
+ "seat": "C",
+ "persona": "PE operating partner who has rolled up six residential HVAC and plumbing shops and has heard every software pitch",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This reads like someone has sat in a call center and a dispatch room, and it is the first deck in a while that tells me to check what my platform already sends before I buy anything. I would hand the scorecard to a newly acquired GM tomorrow, but I am not sending 90 days of branch data to a firm that never says who it is, what it has done, or what happens to my numbers.",
+ "wrong_for_my_industry": [
+  "Leak 4 step 5: 'Check in two weeks after an install and ask for the review then' -> in my shops the review ask happens at job completion, with the customer standing in a warm house. Two weeks later the response rate falls off. The two-week call is for the comfort check, the referral and the membership.",
+  "Leak 3: 'The price that moves on the job is where the exposure sits' -> the exposure I see on installs is margin, not the customer's surprise: extra work the crew does and never bills, or eats to avoid a fight, and job-cost variance by install lead. The deck treats it as a paperwork and consent problem and only touches the money in the last step ('Compare write-offs by install lead').",
+  "$36,000 slide: '800 bookable calls, a 10-point gap, a $450 ticket' -> the arithmetic is right, but no operator values a booked no-heat call at the service ticket. That call is the lead for a $9,000-plus replacement and a membership sale, so the number understates Leak 1."
+ ],
+ "missing": [
+  "The downstream value of a booked call: replacement-lead rate times install ticket, plus membership attach. That is how I value a call center.",
+  "The KPIs I actually run a roll-up on: tech close rate on service calls, tech-generated lead rate, membership share of the customer base, recall/callback rate, gross margin by job type.",
+  "A definition of 'bookable' and who classifies the calls. Booking rate is the most gamed number in a call center, and across six acquired shops it meant six different things on different platform setups.",
+  "How to compare branches that are on different field-service platforms after an acquisition. 'One source of truth' is one bullet, and that is where most of the integration work sits.",
+  "The cooling-off note cites New Jersey only. A multi-state platform needs at least a line saying each state has its own home-solicitation rules.",
+  "Who is on the call, what Auctus has done before, and how my data is handled (NDA, who reads it, deleted after)."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Lower the price of entry and say what happens to the data: offer an NDA, name who reads the reports, say they are deleted after, and accept a one-line booking rate per branch as the minimum to book. Cut this slide, because the rendered closing slide says the same thing again.", "why": "I do not send 90 days of call and estimate data by branch to a stranger, and none of my portfolio company GMs will without my sign-off. The ask is heavier than a free 20 minutes."},
+  {"rank": 2, "where": "$36,000", "fix": "Add one line for the value of a booked call beyond the ticket: replacement-lead rate times average replacement ticket, plus membership attach, still labeled invented. Show the formula so I can plug in my own rates.", "why": "At roll-up scale a $450 ticket makes Leak 1 look like a rounding error. The real money in a booked no-heat call is the install and the member it turns into."},
+  {"rank": 3, "where": "Leak 3 / The leak is on installs, not service calls", "fix": "Lead with the margin: extra work done and never billed, extra work eaten to avoid a fight, and job-cost variance by install lead. Put a cost-table input for unbilled add-on dollars, not just a count of changed installs.", "why": "The customer complaint is the symptom. What I lose is margin on jobs I already sold, and that is the number that gets my attention."},
+  {"rank": 4, "where": "The four composite quote slides", "fix": "Cut all four, or keep one and replace the others with a real, anonymized branch pattern or a single operator number.", "why": "Invented quotes, honestly labeled, still add nothing. I have read thousands of real reviews and these slow the deck down without making me believe anything new."},
+  {"rank": 5, "where": "Fix the call before you buy anything", "fix": "Add a step that defines 'bookable' once for every branch and has someone other than the CSR manager being graded classify the unbooked calls. Note how to compare when branches run different platforms.", "why": "Ranking CSRs by booking rate is only worth doing if the denominator means the same thing everywhere. After acquisitions it never does."}
+ ],
+ "best_part": "The cost table built on 'best branch and each other' for booking rate and replacement close rate. Finding money by closing the gap to your own best branch is exactly how I work a platform, and it needs no outside benchmark.",
+ "cut": "The four composite quote slides. They are honest about being invented, which is exactly why they carry no weight.",
+ "stopped_reading_at": "finished, but skimmed every composite quote slide after Leak 1"
+}

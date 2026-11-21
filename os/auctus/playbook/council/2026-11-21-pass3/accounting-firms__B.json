@@ -1,0 +1,37 @@
+{
+ "slug": "accounting-firms",
+ "seat": "B",
+ "persona": "COO and director of operations at a 55-person NJ CPA firm; I run the client portal, the tax-season workflow and billing.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This was written for a CPA firm: 8879s, NJ-630, WIP and write-downs at billing review. Leak 3 is exactly where my realization goes, so I'd forward that section to my managing partner. I'd only book if I could send a de-identified export, because partner-by-partner realization and a WIP list with client names don't leave this building before an NDA, and that report only shows one of the four leaks anyway.",
+ "wrong_for_my_industry": [
+  "Leak 1 steps: 'Write down the acceptance step for your SQMS No. 1 file' -> SQMS No. 1 covers the A&A practice. A tax-only new client isn't in its scope, so calling every new inquiry an SQMS step overstates it. For tax-only work this is firm policy, not the standard.",
+  "Leak 3: 'The Rosenberg and AICPA PCPS MAP surveys publish realization each year' -> as far as I know the PCPS/TSCPA National MAP Survey runs every other year. Rosenberg is the annual one.",
+  "Leak 2: 'the NJ-630 extension holds only if 80 percent of the NJ tax is paid' -> the 80 percent test is right, but NJ also honors the federal extension without an NJ-630. The wording implies we have to file the NJ-630 itself.",
+  "Leak 3 table: 'Contribution margin (the work is already done)' at 80 percent -> if the hours are already sunk, a recovered fee goes almost entirely to the bottom line. Saying the work is done and then taking 80 percent margin muddles the logic my partners will check.",
+  "Leak 3 example: '$4,500 of extra scope each' across 400 fixed-fee engagements -> that's high when the fixed-fee book is mostly 1040s and small-business returns. My managing partner will discount the $180,000 on sight.",
+  "Leak 1/2/4 tool slides: 'Karbon, Canopy, TaxDome, Ignition and Anchor' -> that's the cloud small-firm stack. A 55-person NJ firm is as likely to run CCH Axcess or UltraTax/Practice CS, with SafeSend and a CCH or NetClient portal. None of those are named, so 'what your tools already do' doesn't describe my system.",
+  "Precall: 'realization and WIP report by partner' -> partner-level realization is comp-sensitive, and WIP detail carries client names. Sending it to an outside firm before an NDA cuts against AICPA confidentiality and against the deck's own 7216/WISP slide."
+ ],
+ "missing": [
+  "My actual stack named: CCH Axcess (Workstream, Practice, Portal), UltraTax/Practice CS/NetClient CS, ProSystem fx. That's where my WIP, realization and stage changes live.",
+  "The business-return side of Leak 2: March 15 1065/1120S, chasing late K-1s, and the January 15 Q4 estimate for extended clients.",
+  "The December-January rollout of renewal engagement letters and organizers to existing clients. That's what I'm setting up right now, and Leak 1 only covers new inquiries.",
+  "Collection realization and WIP/AR lockup. Billing realization is half my number, and the deck only covers write-downs.",
+  "One real, sourced number behind the core claim that clients leave over silence rather than the work. The composite quotes are honest, but they're invented.",
+  "How the precall data is handled: NDA, which fields, de-identified, who sees it, when it's deleted.",
+  "Who makes the 80 percent budget call and the third document chase in March, when partners are buried. The fixes assume capacity we don't have in season."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call (and the frontmatter precall line)", "fix": "Ask for a de-identified export: write-downs by engagement type with client names stripped, realization at firm level or by partner code (A, B, C) rather than by name. Offer an NDA up front and say in one line how the file is stored and deleted. Merge this slide with the renderer's closing slide so the ask appears once.", "why": "As written, this ask is why I don't book. I can't send named partner realization and a client-named WIP list to an outside firm, and two slides earlier the deck itself tells me to watch 7216 and my WISP."},
+  {"rank": 2, "where": "The free 20-minute call, steps 2-3", "fix": "Say plainly that a realization/WIP export shows Leak 3. For Leaks 1, 2 and 4, ask for something that does show them, or say the call covers them by questions: the inquiry log with ages, the extended clients who owed a balance, and a count of 'where is my return' calls and emails in March-April.", "why": "'You leave with your biggest leak' isn't believable when the data requested can only see one of the four. I noticed, and my managing partner will too."},
+  {"rank": 3, "where": "Leak 1 split slide and Leak 2/4 tool bullets", "fix": "Name CCH Axcess (Workstream, Practice, Portal) and UltraTax/Practice CS/NetClient CS next to Karbon, Canopy and TaxDome. Say what each actually does with stage changes, budget alerts and client reminders.", "why": "At 55 people I'm probably on the Thomson Reuters or Wolters Kluwer stack. If my system isn't on the slide, 'what your tools already do' reads like it was written for a 10-person firm."},
+  {"rank": 4, "where": "Opening statement and the three composite quote slides", "fix": "Put one sourced number on the opening claim (a client-retention or client-experience survey for accounting firms). Replace two of the three composite quote slides with it.", "why": "The whole deck rests on 'they leave over a silence', and right now nothing proves it. I believe it from my own inbox, but my managing partner wants a source."},
+  {"rank": 5, "where": "What Leak 3 costs, on your numbers (table and invented example)", "fix": "Use an average overrun closer to fixed-fee reality ($1,500 to $2,500), or show a low/high range. Explain the margin line: a recovered fee on sunk hours is close to 100 percent, so say why you use 80. Add a collection-realization line next to billing realization.", "why": "A conservative number that survives a partner's read is worth more than a big one he discounts in five seconds. Billing realization without collection realization is half my picture."}
+ ],
+ "best_part": "Leak 3: 'A hallway yes never changes the engagement letter', the 80 percent budget alert followed by a partner call, and coding write-downs monthly by reason (scope, error, estimate, client delay). That's exactly where my realization leaks, and I could set the reason codes up in our practice system this week.",
+ "cut": "The three composite quote slides. They're labeled as invented, so they add no proof. Keep at most one, or swap them for a real number.",
+ "stopped_reading_at": "finished"
+}

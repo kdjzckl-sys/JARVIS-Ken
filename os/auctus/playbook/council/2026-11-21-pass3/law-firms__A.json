@@ -1,0 +1,35 @@
+{
+ "slug": "law-firms",
+ "seat": "A",
+ "persona": "Managing partner of a 60-lawyer New Jersey firm; reads vendor decks between partner meetings and answers to an executive committee and a malpractice carrier.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 8, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows how a matter actually opens at a firm like mine, and I could have the docket acknowledgment list and the weekly late-entry review running by Monday. But it's written for a New York firm, the only dollar figure works out to $64,800 a year, which is a rounding error at our size, and I don't know who 'us' is or why I'd send matter data to them before we've met.",
+ "wrong_for_my_industry": [
+  "Leak 1 steps: 'Draft the engagement letter from the form once the search clears. New York requires one.' -> I practice in New Jersey, where the rule is RPC 1.5(b): the fee basis goes in writing for a client we haven't regularly represented. Contingent fees (R. 1:21-7) and family matters (R. 5:3-5) need a written agreement. Even New York's Part 1215 has a $3,000 threshold and exceptions, so 'requires one' overstates it.",
+  "Note slide: 'That is New York's text, so check your own state's rule. [NY Rule 1.18]' -> Rule 1.18 sets the duties owed to a prospective client and the disqualification test. It contains no holding-message script. Calling the advice 'New York's text' claims more than the rule says, and New Jersey has its own RPC 1.18 you could have cited.",
+  "Closing / precall: 'the dates the request came in ... the engagement letter was signed' -> At a firm our size neither date is in the intake or conflicts system. Your own Leak 1 step 1 tells me to start a request log, so the pre-call ask is for data the deck has just told me I don't capture.",
+  "Before you automate: 'ABA Opinion 512 requires informed consent' -> ABA formal opinions are advisory. What binds us is our own RPC 1.6, and the New Jersey Supreme Court put out its own preliminary AI guidelines in 2024. Cite those for a New Jersey reader.",
+  "Where your system stops: 'Intapp, Elite, Aderant and Clio' -> Intapp intake and conflicts is mostly a large-firm product. A 60-lawyer firm is more likely on Aderant, ProLaw, Juris, PCLaw or the conflicts module built into its practice management system. This one is minor."
+ ],
+ "missing": [
+  "Anything New Jersey: RPC 1.5(b), RPC 1.4, eCourts notices landing in the attorney of record's inbox, and the 2024 New Jersey AI guidelines. There are three New York cites and none for my state.",
+  "The malpractice angle on Leak 2. A mis-docketed date is a claim, not just an unhappy client, and our carrier asks about docket control at every renewal.",
+  "The cost of matters lost at intake to a faster firm. The subtitle promises 'new matters slip away', but the cost model only counts write-offs on matters we did open.",
+  "Realization dollars on Leak 3 (rejected invoices, write-downs). That's where the real money is at our size, and the deck never puts a number on it.",
+  "Who 'we' are and one real result with a law firm, or a plain statement that there isn't one yet.",
+  "A 'where your system stops' slide for Leak 4, like the other three leaks have (client portals, CRM, the PMS status fields).",
+  "A practice-mix caveat. Contingency PI work has no budget or e-billing leak, while insurance defense lives and dies on carrier guidelines."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What time worked before a matter opens costs you / invented example", "fix": "Add a second cost line for Leak 3 realization (standard value times the realization gap on rejected or written-down invoices) and one for requests that never became matters (lost requests times average matter fee). Run the example at 60-lawyer scale so the total is a number a partner meeting would act on.", "why": "Fixing half the pre-open write-off is worth $64,800 a year here, and that won't move my partners. A point or two of realization will."},
+  {"rank": 2, "where": "Leak 1 steps, the 1.18 note, Leak 4 steps", "fix": "Cite New Jersey next to New York at each rule reference: RPC 1.5(b) for the written fee basis, RPC 1.18 for prospective clients, RPC 1.4 for keeping clients informed. Add eCourts notice routing to Leak 2.", "why": "Three New York cites and none for my state tells me this was written for a firm across the river, and I start doubting the rest."},
+  {"rank": 3, "where": "The free 20-minute call / precall line", "fix": "Give a fallback for firms that don't log the request date (send the date the intake form opened instead). Say the export is four date columns with no client or matter names, and offer to sign an NDA before anything is sent.", "why": "My GC won't send matter-level data to an unnamed vendor, and I can't send a date we don't capture."},
+  {"rank": 4, "where": "The free 20-minute call (last deck slide)", "fix": "Cut this slide, which repeats the rendered closing slide almost word for word. Use the slot for who you are and one law-firm result, or say honestly that you don't have one yet.", "why": "I read the same pitch twice and still don't know who is behind it."},
+  {"rank": 5, "where": "Leak 2: A deadline that moved is a conversation, not a notice", "fix": "Add one line framing a missed or mis-entered docket date as malpractice exposure and naming two-person docket control as the check carriers ask about. Then the acknowledgment step reads as risk control rather than client service.", "why": "Client service gets a nod at the partners' meeting. Malpractice exposure gets a vote."}
+ ],
+ "best_part": "The 'Where your system stops' slides, especially 'A partner sits on a hit for four days. Audit who acts on each alert. Do not buy a new alert.' It's the first vendor line I've read that tells me not to buy software, and it's exactly where our intake actually stalls.",
+ "cut": "The four composite-quote slides. They're honestly labeled as invented, but they add four slides that say what the section titles already say. Keep one, or fold one quote into each section slide.",
+ "stopped_reading_at": "finished"
+}

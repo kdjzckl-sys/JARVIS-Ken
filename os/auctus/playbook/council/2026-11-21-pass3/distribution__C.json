@@ -1,0 +1,36 @@
+{
+ "slug": "distribution",
+ "seat": "C",
+ "persona": "CFO and controller of a $50M wholesale distributor who judges everything by gross margin dollars and cash.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 8, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that prices the leak in gross margin dollars, nets out commission, and names ship-and-debit and unloaded vendor costs, so I'd forward the price section to my pricing manager on Monday. I won't email a stranger 90 days of customer quotes and line-level margin before a free call unless I hear about an NDA and masked customer names, and the deck says nothing about either. The override math also counts every competitive meet as lost margin, and that makes me check every other number twice.",
+ "wrong_for_my_industry": [
+  "'Override and below-floor lines per month' x 'Average margin dollars given up per line' -> not every override is a leak. Many are approved competitive meets that won the order. Only the unapproved overrides, or the ones that went below floor when they didn't have to, are lost margin. As written, the input overstates the cost.",
+  "'Share sent more than one business day after the request' sourced from 'Entered and sent dates' -> the deck's own split slide says the hour the RFQ arrived sits in an inbox, not the ERP. Entered date is not request date, so this measure misses the entry lag, which is exactly the leak.",
+  "'Hit rate on quotes sent promptly' multiplied straight through -> this assumes late quotes win zero. The honest input is the prompt hit rate minus the late hit rate, and both are in the same quote-to-order history. Calling it an 'upper bound' is fair, but the better number is right there.",
+  "'5 percent for freight and handling' taken off recovered margin -> freight is a cost per shipment or a percent of sales, not a percent of gross margin. State the base or I can't tie it to my freight GL.",
+  "Precall line asks for 'follow-up date' and 'won or lost' -> many distributor ERPs carry no quote follow-up date, and lost quotes just expire with no status. The deck itself says lost-sale reasons often aren't required. Ask for what the export actually holds."
+ ],
+ "missing": [
+  "Cash. Price mismatches come back as credit memos, rebills and customer short-pays, and they show up in DSO. The deck tracks the invoice-vs-quote complaint but never sends me to the credit memo register or the deductions aging, which is where I'd measure it.",
+  "Rebates as a receivable: unfiled ship-and-debit and SPA claims are vendor cash I'm not collecting. So are claims filed late and paid late.",
+  "Freight recovery: prepaid-and-add not added, small-order charges waived, freight terms missing on quotes. It gets one clause in a fix step but no line in the cost table.",
+  "A cost for the date leak (expedite freight, split-ship freight, cancelled lines, returns and restocking) and for the visibility leak (service rep hours). Two of the four leaks are never priced.",
+  "Data handling for the pre-call ask: NDA, masked customer names, what happens to the file after the call.",
+  "Score bands for the 8-question scorecard (what does 9 out of 16 mean), and how to get the full 14-question version.",
+  "Any named ERP (Prophet 21, SX.e, Eclipse, NetSuite, Dynamics, Acumatica) so I know they've seen the report screens I'm being asked to run.",
+  "A fee range, or what a typical engagement looks like. 'Quoted on the call' is the line I trust least."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call, what you get", "fix": "Add one line: customer names can be masked, an NDA is signed on request, and the files are deleted after the call. Offer a fallback: we can do the call from your scorecard alone if you'd rather not send data yet.", "why": "The ask is 90 days of customer pricing and line-level margin, which is my most competitively sensitive data. Without this line I don't send it, and then I don't book."},
+  {"rank": 2, "where": "What the price leak costs you, in gross margin dollars", "fix": "Change the override input to 'overrides below floor with no approval or reason code' and add a row for 'overrides that won the order vs lost anyway' from the same report. Rework the $5,250 example to match.", "why": "Counting every competitive meet as lost margin is the one place a controller catches the math overstating, and that costs the whole calculator its credibility."},
+  {"rank": 3, "where": "Leak 3 / Four places the price slips", "fix": "Add the cash side: count credit memos and rebills for price errors and customer short-pays from the AR deductions aging. Put a row in the price calculator for credit memo dollars per month and days added to DSO.", "why": "I judge on cash as well as margin. Price errors are already measured in my credit memo register, and that's the number I'd trust first."},
+  {"rank": 4, "where": "What the quote leak costs you, in gross margin dollars", "fix": "Use prompt hit rate minus late hit rate instead of the prompt hit rate. Source the request time from the inbox timestamp or a logged received date, not the entered date. State freight as a percent of sales or a cost per order, not a percent of margin.", "why": "The inputs as cited can't be pulled from the sources named, and the freight base won't tie to my GL."},
+  {"rank": 5, "where": "Leak 2 / Fix the date leak in this order", "fix": "Add one cost slide for the date leak: expedite and split-ship freight from the freight GL, plus cancelled special-order lines and restocking, with an invented worked example like the other two.", "why": "Expedite freight is a real line I can pull today. Leaving the date and visibility leaks unpriced makes them read as soft service issues when they're margin."}
+ ],
+ "best_part": "The price leak section: an unloaded vendor increase billing cost-plus contracts off a stale cost, unfiled ship-and-debit and special-pricing claims, and a calculator that ties out ($2,850 + $900 + $1,500 = $5,250 a month, $63,000 a year). Each input is a report I already run.",
+ "cut": "The deck's own final slide, 'The free 20-minute call, what you get'. The renderer closes with the same call slide, so I read the pitch twice in a row. Fold the 'no price here' line into one slide and drop the other.",
+ "stopped_reading_at": "finished; attention dipped at Leak 4 (The order nobody could see) and the counsel note, and came back at the calculators"
+}

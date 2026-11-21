@@ -1,0 +1,35 @@
+{
+ "slug": "construction",
+ "seat": "A",
+ "persona": "Owner of a $60M commercial and residential general contractor in New Jersey, running Procore with an accounting system behind it.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first outside deck that talks like my controller does: fade, underbilling, change events with no PCO, a sub CO with no prime CO behind it, the NJ 20-day clock. I'd hand the Leak 3 and Leak 4 slides to my PMs on Monday. But Leak 1 gets wrong how a GC gets invited to bid, half my book is residential and it isn't in here, and I'm not sending my WIP to people the deck never introduces without an NDA, so it's a maybe.",
+ "wrong_for_my_industry": [
+  "Leak 1 split: 'Procore and BuildingConnected log invitations and responses.' -> For a GC, those are the tools I use to send ITBs to my subs. Owner and developer invitations reach me by email, Dodge or ConstructConnect, and public bid portals. Neither tool logs the invitation sitting in my estimator's inbox, so the 'where it stops' point is aimed at the wrong system.",
+  "Leak 3 quote: 'Composites written to show the pattern, not real reviews.' -> Nobody in my business reads reviews. It looks like it was copied from a consumer-business template, and it makes me wonder what else was.",
+  "Leak 3 quote: 'The crew does the work.' -> On most of my jobs a sub does the extra work because the super said so, and the leak is the sub's CO I end up eating with no prime CO to the owner. The steps slide gets this right. The quote doesn't.",
+  "Leak 4 split: 'Retainage sits in Sage 300 CRE, Vista or Foundation.' -> Only partly true. If we bill through Procore invoicing, retainage held and released is tracked on the prime and commitment invoices in Procore too.",
+  "Leak 2 steps: 'The scheduler owns the baseline.' -> At $60M I don't have a dedicated scheduler. The PM owns the baseline. Minor, but it tells me who the deck pictured."
+ ],
+ "missing": [
+  "The residential side of my book: allowance and selection overages as a change-order source, homeowner change orders, and the fact that on home-improvement work the 'signed change order before the work' rule comes back instead of flipping the way it does under A201.",
+  "Buyout: the gap between my bid number and my committed sub costs. It sits right between the bid and the last retainage check, and it's where a lot of my margin is won or lost.",
+  "Sub coverage on bid day: subs who never answered my ITB, and plugged numbers that bust at buyout. For a GC, that is the 'bid nobody answered.'",
+  "A Procore tie for Leak 2. My daily log already has a delays section. Nobody turns those entries into a notice of delay inside the contract window.",
+  "A key for the 0-2 scorecard (what a 0, 1 and 2 mean) and the score where I should worry.",
+  "The math behind the invented $70M example. It gives four precise numbers and none of the inputs.",
+  "Who 'we' are, one line of proof that they've done this with a GC, and what happens to my WIP and change order log once I send them."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Say who reads the files and that it's under NDA. Offer a lighter way in: a pending change order log with owner names stripped, or just pending CO count, value and age by job. Make the WIP optional.", "why": "My bank and my surety see my WIP report. A stranger doesn't get it on a first call. This ask is what keeps me at maybe."},
+  {"rank": 2, "where": "Leak 1 / Your tools track bids. They do not make anyone decide.", "fix": "Rewrite it for a GC. Either say where owner invitations really land (email, Dodge or ConstructConnect, public portals) and what tracks them, or turn Leak 1 into sub coverage: ITBs my subs never answered, plugged numbers on bid day, busts at buyout.", "why": "Leak 1 is the first leak I read and the weakest. It's where I decide whether these people understand how a GC works."},
+  {"rank": 3, "where": "Leak 4 / 20 days", "fix": "Give the NJ Prompt Payment fact its own step: date-stamp when every pay app is received, put day 20 on the calendar, chase any withholding that comes without a written statement, and track the day it's due.", "why": "It's the best NJ-specific fact in the deck, and right now no step uses it. I could start doing it this week."},
+  {"rank": 4, "where": "Invented example, a $70M firm", "fix": "Show the arithmetic for at least Leak 3, for example changed work a year times the share never recovered. Also say why Leak 4 is only $24,000 when it carries RFIs, owner updates and retainage.", "why": "Precise numbers without inputs read as made up, and I can't redo them on my own book. Leak 4 looking like a rounding error also undercuts the four slides spent on it."},
+  {"rank": 5, "where": "Leak 3 / On commercial work, \"no change order, no changed work\" is the wrong rule", "fix": "Add a line or a slide for residential: allowances and selections as the main change-order source, and the signed-change-order-first rule on home-improvement jobs. Also retitle the steps slide 'No work without a signed directive, not necessarily a signed change order' so it doesn't look like it contradicts the note right after it.", "why": "Half my book is residential and the deck reads as commercial-only. On a skim, the steps and the note look like they disagree."}
+ ],
+ "best_part": "The Leak 3 Procore split: 'Nothing flags a change event with no PCO after seven days, or a sub CO with no matching prime CO. Unpriced work shows up on the WIP as fade and underbilling.' That is my exact problem, in my system, in my controller's words.",
+ "cut": "Before you automate anything: it points at 'eight prerequisites' the deck never shows, and it's the one slide that sounds like a consultant warming up the pitch. Move 'set a rate sheet and a cost code for change work' into the Leak 3 steps and drop the rest.",
+ "stopped_reading_at": "Before you automate anything. I skimmed the in-deck call slide after it because the closing slide says the same thing again."
+}

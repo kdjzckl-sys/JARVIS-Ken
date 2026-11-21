@@ -1,0 +1,35 @@
+{
+ "slug": "home-services",
+ "seat": "B",
+ "persona": "General manager who runs the call center, dispatch and the install schedule at a 4-branch NJ HVAC/plumbing/electrical company.",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 8, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "Whoever wrote this has spent time in a call center. Bookable calls, booking rate by CSR, counting no-capacity calls separately, the flue liner on a changeout: all of it is right, and I'd forward the cooling-off slide to my owner as is. I'd still only maybe book, because I'm not sending 90 days of unsold estimates with customer names to a firm the deck never introduces, and the install schedule I own gets one line.",
+ "wrong_for_my_industry": [
+  "@note title 'A replacement sold on a service call has a three-day cancel right' -> too narrow. The right covers any replacement or membership sold in the home, including a comfort-advisor sales visit the customer booked. Only the repair they asked for is excluded. My advisors will read this title as 'sales visits are outside it'. The scorecard line ('sold at the home') is right; the title is not.",
+  "Leak 2 step 3 'Keep install dates, with permit and inspection, on the install coordinator's schedule' -> install scheduling is its own problem, not part of the arrival window. Crew capacity, equipment lead time, municipal permit and inspection timing in NJ towns, and failed inspections drive the install date. Filing it as one line under 'the window the tech missed' undersells it.",
+  "Cost table row 'Installs a year with changed work before signature' -> reads backwards. It sounds like the changed work got signed. It should say installs where the work changed and the change wasn't signed before the crew did it.",
+  "No other terms wrong that I caught. Booking rate on bookable calls, unsold estimates, comfort advisor, tech-generated leads, price book, memberships, drain and sewer price changes once the camera goes in, and the 16 CFR 429 and N.J.A.C. 13:45A-16.2 points all match how we run."
+ ],
+ "missing": [
+  "Recalls, second truck rolls and return trips for parts. That's the biggest dispatch leak in my building and no slide mentions it.",
+  "The sold-not-installed backlog: equipment availability, permit pull and inspection fails, financing approval, deposit. That's the gap between Leak 3 and Leak 4, and it's the one I'm judged on.",
+  "A link between the three-day cancel right and next-day installs. A changeout sold Monday and installed Tuesday is still inside the cancel window, and a no-heat emergency changeout needs the handwritten waiver before the crew rolls.",
+  "Running four branches as one: shared CSRs or one call center, moving techs across branches in a surge, membership priority when the board is full.",
+  "The report names on my platform. Every slide says 'your platform', but I need to know which report in ServiceTitan or whatever I run has booking rate by CSR and which one has unsold estimates by advisor.",
+  "What 0, 1 and 2 mean on the scorecard.",
+  "A dollar figure for anything but the call leak. The open-estimate leak is bigger money for me than a $450 service ticket.",
+  "Who is behind the deck, whether they've worked a home services shop before, and what happens to my customer data if I send it."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call (and the precall line)", "fix": "Say a summary export by branch and CSR is enough, and that customer names, phones and addresses can be stripped from the unsold-estimates list. Name the exact reports to pull. Say who reads them and that the data gets deleted after the call. Merge this slide with the closing call slide the renderer adds, so the ask shows up once.", "why": "Ninety days of estimates with customer names, sent to an outside firm before a free call, needs my owner's sign-off. Right now that ask is the main thing stopping me from booking."},
+  {"rank": 2, "where": "Leak 2: Tell the customer the hour dispatch knows", "fix": "Add one slide on the install schedule (sold-not-installed backlog, equipment, permit and inspection, failed inspections, by branch) and one line on recalls and return trips for parts, measured by tech.", "why": "Dispatch and installs are half my job, and the deck gives them less space than the composite quotes."},
+  {"rank": 3, "where": "@note: three-day cancel right", "fix": "Retitle it to 'Any replacement or membership sold in the home has a three-day cancel right'. Add one line: schedule installs past the third business day unless the customer signs the handwritten emergency waiver.", "why": "The current title invites my comfort advisors to skip the notice on sales visits. The install-date line is something I'd use the same day."},
+  {"rank": 4, "where": "$36,000 slide and 'What the leaks cost, on your own numbers'", "fix": "Put the worked example before the input table. Add a second worked line for estimates: open estimates over 7 days × the close-rate gap × the average replacement ticket.", "why": "The only leak with a dollar figure is the cheapest one per job. Replacement follow-up is where my branches differ by real money."},
+  {"rank": 5, "where": "Your first 30 days", "fix": "Name 'the four numbers' in Week 1, or match them to the eight inputs in the cost table. Show what 0, 1 and 2 mean on the scorecard.", "why": "If I tried to run Week 1 on Monday, I wouldn't know which four numbers to pull or how to score."}
+ ],
+ "best_part": "The cooling-off note: the $25 at-home threshold, the extra-sale carve-out on a repair visit, the handwritten emergency waiver, and the NJ $500 written-contract rule, all with citations. Together with 'signature before work starts' on install add-ons, it's the slide I'd forward to the owner today.",
+ "cut": "The four composite-quote slides. Cut them to one, or put one line on each section slide. I read real reviews every week, and invented ones labeled as invented take four slides and add nothing.",
+ "stopped_reading_at": "finished; skimmed past every composite-quote slide"
+}

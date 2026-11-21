@@ -48,16 +48,39 @@ if ($File) {
   }
 }
 if ($FixAsks) {
-  $ASK = '(?s)Do you have 20 minutes.*?(?:open time is here:\s*(?:<a [^>]*>.*?</a>|https?://\S+))'
-  $NEW = "I'd love to get on the phone sometime and hear how you handle it."
+  # Works on the plain text (the asks come in ~30 phrasings), then rebuilds the HTML in the same Calibri style.
+  # Every sentence with a booking link or a "20 minutes" ask goes; a paragraph left empty becomes Kenneth's Oct 20
+  # line; a paragraph that still holds another question keeps it as the ask. Pitch clauses are cut, the observation stays.
+  $NEW = "I'd love to get on the phone sometime and hear how it's going."
+  $ASKRX = '(?i)calendly|https?://|\b20[- ]minutes?\b|pick a time|open time|any time here|works on my end|I.m free \w+day'
+  # pitch: "<observation>, and we set up AI that ..." keeps the observation; a sentence that is only a pitch goes
+  $CLAUSE = '(?i),\s*and\s+(?:we set (?:up )?AI|that.s (?:the kind of work|exactly what)|a lot of that is work AI|in 20 minutes I can)[^.]*\.'
+  $PITCH = '(?i)\bI can show you\b|it.s a good time to look at|is the next place AI|^We set up AI|AI can already take'
+  $shown = 0
   foreach ($f in @($drafts.Folders | Where-Object { $_.Name -like 'Auctus send*' })) {
     foreach ($it in @($f.Items | Where-Object { $_.Class -eq 43 -and -not $_.Sent })) {
-      $h = [string]$it.HTMLBody
-      if (-not [regex]::IsMatch($h, $ASK)) { continue }
-      if ($Apply) { $it.HTMLBody = [regex]::Replace($h, $ASK, $NEW); $it.Save() }
+      $body = ([string]$it.Body) -replace "`r", ''
+      $sig = ''
+      $cut = $body.IndexOf("`n--`n")
+      if ($cut -ge 0) { $sig = $body.Substring($cut + 1); $body = $body.Substring(0, $cut) }
+      $body = $body -replace ",?\s*and that.s exactly what we set AI up to do\.", '.'
+      $body = $body -replace ",\s*and in 20 minutes I can point out the two or three that AI can take over first\.", '.'
+      $paras = @($body.Trim() -split "`n\s*`n")
+      $out = New-Object System.Collections.Generic.List[string]
+      $added = $false; $touched = $false
+      foreach ($p in $paras) {
+        $sents = [regex]::Split($p.Trim(), '(?<=[.?!])\s+(?=[A-Z])')
+        $keep = @($sents | Where-Object { $_ -notmatch $ASKRX })
+        if ($keep.Count -ne $sents.Count) { $touched = $true }
+        if ($keep.Count -eq 0) {
+          if (-not $added) { $out.Add($NEW); $added = $true }
+        } else { $out.Add(($keep -join ' ')) }
+      }
+      $newText = ($out -join "`n`n")
+      if (-not $touched -and $newText -eq $body.Trim()) { continue }
       $changed++
-      Write-Output ("{0}  [{1}]  {2}" -f ($(if ($Apply) { 'fixed ask' } else { 'would fix ask' })), $f.Name, $it.Subject)
-    }
-  }
-}
-Write-Output ("done: {0} draft(s) {1} (nothing sent)" -f $changed, $(if ($Apply) { 'changed' } else { 'to change' }))
+      if ($shown -lt 3) {
+        Write-Output "----- [$($f.Name)] $($it.Subject)"
+        Write-Output $newText
+        $shown++
+      } 

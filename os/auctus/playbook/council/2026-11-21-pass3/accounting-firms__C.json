@@ -1,0 +1,35 @@
+{
+ "slug": "accounting-firms",
+ "seat": "C",
+ "persona": "Senior tax partner at a 40-person CPA firm who hates tech pitches, especially in busy season.",
+ "scores": {"relevance": 8, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 6, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is written about my practice: unsigned 8879s, NJ-630, extensions where the client never heard what was due, fixed fees that drift and get written down at WIP review. It never pretends a tool fixes any of that, and that is the only reason I finished it. But one slide after warning me about 7216 and my WISP, it asks me to send a named WIP report and realization by partner to people I have never heard of. I would take the call in May with a client-stripped export, not this one.",
+ "wrong_for_my_industry": [
+  "Leak 1 split and step 3, 'Acceptance and continuance under SQMS No. 1' / 'Write down the acceptance step for your SQMS No. 1 file' -> SQMS No. 1 covers the firm's accounting and auditing practice. A 1040 or business-return inquiry does not fall under it. Tax acceptance runs on firm policy, a conflicts check, Circular 230 due diligence and the engagement letter. Applying SQMS to every inquiry reads like someone from the audit side or from outside the firm.",
+  "Leak 3 points, 'The Rosenberg and AICPA PCPS MAP surveys publish realization each year' -> Rosenberg is annual. The PCPS MAP survey, as I know it, runs every other year.",
+  "Leak 3 cost table, 'Contribution margin (the work is already done)' and the 80 percent margin in the example -> if the work is already done, billing it is close to 100 percent incremental. The 80 percent contradicts its own parenthetical, and it is on the one money slide.",
+  "Leak 2 number slide, '0.5% a month ... capped at 25%' -> the penalty figure is right, but interest is left out, and interest runs alongside the penalty and is the bigger part of what I explain to clients. So is the rule that an extended client who paid 90 percent by the original due date generally avoids the failure-to-pay penalty during the extension. The extension conversation is penalty plus interest, not penalty alone.",
+  "Frontmatter precall and the 'free 20-minute call' slide, 'realization and WIP report by partner' -> a WIP export carries client names and fees. That is confidential client information, and arguably 7216 tax return information, which this same deck tells me to protect. Realization by partner is also partner-comp data that no partner at a 40-person firm hands to an outside vendor."
+ ],
+ "missing": [
+  "Who you are and whether anyone on your side has worked inside a CPA firm. There is no name, no client type and no line of proof anywhere.",
+  "Capacity. Every fix adds a human touch (the partner call at 80 percent, an update every two weeks, the third chase made by a person) in exactly the weeks we have no hours. The deck never says who makes those calls or what it costs in staff time in March.",
+  "A tax calendar: build in May through November, run it in season. The 30-day plan treats every month as equal.",
+  "New York. NJ-630 is named but the NY extension (IT-370) is not, and the deck is aimed at NJ/NY firms.",
+  "The other 6 scorecard questions. Week 1 tells me to score 14 questions, but the deck shows 8.",
+  "How my precall data is handled: an NDA, where it is stored, and when it is deleted.",
+  "Client organizers. The document chase in Leak 2 starts with the January organizer return rate, and the deck skips it."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call (and the frontmatter precall line)", "fix": "Ask for a firm-level realization figure and a list of fixed-fee overruns with client names replaced by an ID or an engagement type. Say up front that there is an NDA and that you delete the file after the call. Then merge this slide with the rendered closing slide so the ask appears once, not twice back to back.", "why": "One slide earlier you told me about 7216 and my WISP. Asking for named WIP and partner realization tells me you would fail my own WISP review, and partner realization is comp data I am not allowed to send."},
+  {"rank": 2, "where": "Leak 1: Your system sends the letter / Fix Leak 1 in this order", "fix": "Limit SQMS No. 1 to A&A and attest engagements. For tax-only clients, name the actual acceptance step: firm policy, the conflicts check, Circular 230 due diligence, and a signed engagement letter.", "why": "This is the first factual slide a tax partner checks. As written, it puts my tax practice under a standard that does not govern it, and I stop trusting the rest."},
+  {"rank": 3, "where": "Your first 30 days, plus the human steps in Leaks 2, 3 and 4", "fix": "Put the plan on the tax calendar: build May to November, run January to April. For each added human touch, name the role that owns it (manager, admin, client service) and estimate the hours it adds per week in season.", "why": "Every fix adds work in the weeks I have the least time. Without the capacity math I file the whole thing under 'after April 15' and never look at it again."},
+  {"rank": 4, "where": "What Leak 3 costs, on your numbers / the invented-example statement", "fix": "Drop the 80 percent margin, or explain it (collection loss, not cost). Frame the result as realization recovered. Use an overrun closer to what tax engagements actually run, or show a low and a high case next to the $4,500.", "why": "This is the money slide. A partner who reads realization reports will notice that 'the work is already done' and '80 percent margin' contradict each other, and then discount the $180,000."},
+  {"rank": 5, "where": "Leak 2: the 0.5% a month slide and Where it hides", "fix": "Add interest next to the failure-to-pay penalty, and add the 90-percent-paid rule for extended returns. Put NY IT-370 beside NJ-630.", "why": "I explain the extension bill to clients 200 times a season, and it is always penalty plus interest. A slide that shows only the penalty looks half done to the person you are trying to convince."}
+ ],
+ "best_part": "The 'Before you automate anything' slide. It puts the WISP, 7216 consent, counsel reading the contract and a person reviewing anything that interprets a tax result ahead of any tool. That is what tells a partner who hates tech pitches that this is not a pitch for a bot.",
+ "cut": "The three invented-quote slides (Leaks 1, 3 and 4). Labeling them as composites is honest, but I know what my clients say, and three slides of made-up quotes are filler. Keep one at most, or replace them with a single sourced number.",
+ "stopped_reading_at": "Leak 4 (I skimmed from there, then read 'Before you automate anything' and the call ask)"
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "distribution",
+ "seat": "B",
+ "persona": "VP of operations and inside sales manager at a $35M NJ industrial distributor; I own quotes, order status and backorders.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 7, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 6},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is my actual week: the open quote list, POs with no vendor ack, a contractor finding out at the dock, and it talks like someone who has sat in an inside sales room rather than a marketer. I'd run the no-ack list Monday on my own, but I'm not sending an override report full of customer pricing to a firm I've never heard of without an NDA and one distributor they've done this for, and the backorder leak I actually own is the one with no dollar figure.",
+ "wrong_for_my_industry": [
+  "precall line: 'quote date, sent date, follow-up date, won or lost' -> most distributor ERPs have no quote follow-up date. My reps chase from Outlook, so that column comes back blank and the export you asked for doesn't exist as described.",
+  "'It records each quote with a date entered, a sent date and a status' -> sent date only exists if the quote is emailed out of the ERP. Half my reps print to PDF and send from Outlook, so sent date is unreliable or equals entered date.",
+  "Quote cost table, 'Share sent more than one business day after the request / Where it lives: Entered and sent dates' -> your own split slide says the RFQ arrival time sits in an inbox, not the ERP. Entered-to-sent measures from when the rep keyed it, not when the customer asked, so a quote entered the day it ships shows zero delay and the late share is understated.",
+  "Price cost table, 'Override and below-floor lines per month x average margin given up' -> a good share of my overrides are approved matches to hold an account. Counting every override as leaked margin overstates it, and the first thing my owner will say is 'half of those were on purpose.'",
+  "'pay 20 percent commission on margin and 5 percent for freight and handling' -> freight and handling run as a percent of sales or per shipment, not as a percent of margin dollars. It reads like a made-up haircut.",
+  "'Software reads the acknowledgments' -> doesn't say which ones. Some of my vendors send EDI 855s, a lot send PDF acks to a shared inbox, and some never acknowledge at all. The claim needs to say which of those it handles."
+ ],
+ "missing": [
+  "A cost for the date/backorder leak: expedited freight, credits and concessions, cancelled lines, CSR hours on backorder calls. That's the leak I own, and it's the one without a number.",
+  "A cost for the visibility leak: status calls per day x minutes x loaded CSR cost.",
+  "A way to measure the unchased quote. The section says it's 'quieter and usually bigger', but the math only measures late-sent.",
+  "ERP names and where each report lives (P21, Eclipse, SX.e, Acumatica, NetSuite). 'Your ERP' is generic.",
+  "Fill rate / lines shipped complete / on-time-in-full. It's the backorder KPI I report on, and it isn't mentioned.",
+  "What the scorecard total means: bands, and which leak to start on for each band.",
+  "How my data is handled before the call: NDA, masking customer names, deletion after.",
+  "Who you are, and one distributor you've done this for. Or say plainly that you haven't yet."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What the quote leak costs you, in gross margin dollars", "fix": "Add a row for quotes sent and never touched again before expiry (count x hit rate x margin), since the section says that's the bigger leak. Replace 'Entered and sent dates' with a one-week inbox sample of request time vs sent time, and say entered date isn't request date.", "why": "As written, the math measures the leak you called smaller, using a data source your own earlier slide says doesn't hold the request time. I'd catch that in the meeting and stop trusting the rest of the numbers."},
+  {"rank": 2, "where": "The free 20-minute call, what you get (and the precall line)", "fix": "Mark follow-up date and sent date as 'if you track it', and say what to send if you don't. Say 'read-only' means an export file, not system access. Add one line: under NDA, customer names can be masked, deleted after the call.", "why": "My export won't have those fields, and I won't send customer-specific pricing to an outside firm without that line. Right now the ask is the thing most likely to stop me booking."},
+  {"rank": 3, "where": "Leak 2: The date nobody confirmed", "fix": "Add a cost table like the price one: expedited freight per month, credits and concessions for missed dates, cancelled lines, CSR hours on backorder calls, from AP freight, credit memos and order cancellations.", "why": "I own backorders. It's the leak my GM yells about, and it's the only one where you hand me fixes but no number to take upstairs."},
+  {"rank": 4, "where": "What the price leak costs you, in gross margin dollars", "fix": "Change the first row to 'unapproved overrides and below-floor lines' and tell the reader to exclude approved competitive matches. Put a line on the invented example saying it's net of approved matches.", "why": "Without that, the $63,000 looks inflated to anyone who signs off on overrides, and the whole calculator gets waved off."},
+  {"rank": 5, "where": "The free 20-minute call, what you get", "fix": "Add one line on who you are and one distributor result, even a small one. If you don't have one yet, say so plainly.", "why": "The content is credible, but nothing tells me you've done this at a distributor rather than read about it. That's the gap between 'maybe' and booking."}
+ ],
+ "best_part": "Fix the date leak in this order: the daily list of open POs with no acknowledgment or a later date, and no firm date on a special-order line until the vendor acks it. I can run that this week with the buyers I already have.",
+ "cut": "The last @steps slide, 'The free 20-minute call, what you get', repeats the closing slide that renders right after it. Fold 'no price here, quoted on the call' into the closing slide and cut the rest.",
+ "stopped_reading_at": "finished (attention dipped at 'Two rules to check with counsel before you change anything' and came back at the scorecard)"
+}
