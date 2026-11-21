@@ -1,0 +1,40 @@
+{
+ "slug": "at-scale",
+ "seat": "B",
+ "persona": "COO of a 14-clinic outpatient physical therapy group, about $60M revenue, who owns the front desks and scheduling.",
+ "scores": {"relevance": 5, "accuracy": 5, "usefulness": 6, "credibility": 5, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 3},
+ "overall": 5,
+ "book_call": "no",
+ "why": "The missed-call and scheduling slides land on my front desks, and measuring first, then piloting against control clinics with the go or no-go number set in advance, is how I'd want anyone to run this. But it is a home-services deck with clinic footnotes, no healthcare proof and no BAA, and its worksheet would overstate my no-show cost, so I would not give it 20 minutes this week.",
+ "what_would_make_it_yes": "One slide that runs the math the way a PT group runs it: referral or call to first visit, cancels and no-shows priced per visit, and plan-of-care dropout. Next to it, a line saying they sign a BAA and have done this for at least one outpatient clinic group I could call.",
+ "wrong_for_my_industry": [
+  "'Leak 2 is N x S x J' with J defined as revenue 'per new-patient plan of care' -> a no-show or late cancel costs one visit's reimbursement, not a whole plan of care. For a clinic this overstates Leak 2 several times over, and my CFO would throw out the whole worksheet because of it.",
+  "'For memberships and service plans, this follow-up is where renewals are won' -> PT has no renewals. The follow-up leak in a clinic is patients who drop off the plan of care after visit two or three.",
+  "'Text the caller automatically, inside a minute, with a booking link' -> a new PT patient usually needs insurance verified, and sometimes a referral or prescription, before the first visit is scheduled. A self-serve link either can't book them or books visits that aren't verified.",
+  "'NDA if you want one' -> in healthcare the document I need is a BAA. Any system that texts my patients touches PHI.",
+  "'Tools such as ServiceTitan, RingCentral or Podium' -> none of these is a clinic system. My stack is the EMR and practice-management system (WebPT, Raintree, Net Health, Prompt) plus a patient-messaging or phone vendor.",
+  "'The FTC Cooling-Off Rule can apply' -> the slide itself says it doesn't cover a clinic visit. That's a whole slide I skip.",
+  "Scorecard questions 'Is every quote approved in writing' and 'invoice beats the approved quote' -> these don't map to a clinic. The clinic version is whether patient responsibility is verified and estimated before visit one, and how many visits get denied for a missing authorization or a visit-limit overrun.",
+  "'Remind the day before and the morning of' -> correct, but every PT EMR already does this. Reminders aren't where my cancel rate comes from."
+ ],
+ "missing": [
+  "Plan-of-care completion and arrival rate, by clinic and by therapist. This is the biggest revenue leak in outpatient PT, and the deck never names it.",
+  "The referral intake queue: faxed and e-referrals received but never scheduled, days from referral to first visit, and the loop back to the referring physician. It gets one bullet and no fix.",
+  "Authorization and visit-limit tracking, and visits denied or written off because an auth lapsed.",
+  "Front-desk load: calls per front-desk FTE during check-in and check-out peaks, and the real economics of central scheduling against answering at the clinic for a 14-site group.",
+  "A statement on a BAA and on which data stays in the EMR.",
+  "Any proof point in outpatient healthcare, even one pilot or a reference I could call.",
+  "An example sized like my group (14 clinics, priced per visit) instead of 40 locations at $850 a job.",
+  "What working together looks like after the free call: scope, timeline and rough cost range."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Fill this in once per location, then add it up", "fix": "For clinics, split J into revenue per visit and revenue per plan of care. Price Leak 2 as appointments x cancel/no-show share x revenue per visit, plus patients who drop off the plan x visits they had left x revenue per visit.", "why": "As written, the no-show line multiplies one missed visit by a full plan of care. The first finance person who checks it throws out every number on the page."},
+  {"rank": 2, "where": "Send a plain summary after every job (Leak 4)", "fix": "Replace the memberships and renewals line with a clinic line: track plan-of-care completion and reach patients who miss two visits in a row, or stop booking before discharge, within 48 hours.", "why": "Plan-of-care dropout is the leak a PT COO already worries about. Naming it would prove the authors know my business."},
+  {"rank": 3, "where": "Kenneth Lionel runs the call, and will say if you do not need us", "fix": "Say plainly that you sign a BAA before touching any patient-facing system, and that the pre-call data is counts only with no PHI. Change 'NDA if you want one' to 'NDA or BAA'.", "why": "Without a BAA, my compliance officer ends this before I do, and 'NDA' tells me you haven't sold into healthcare before."},
+  {"rank": 4, "where": "Your tools already do part of this", "fix": "Name the clinic tools (WebPT, Raintree, Net Health, Prompt, plus the phone or patient-messaging vendor) and say exactly where they stop. Reminders are on, but nobody owns the unscheduled-referral queue or the callback clock.", "why": "Naming my stack correctly is the fastest way to earn the call. Naming ServiceTitan tells me I'm a footnote."},
+  {"rank": 5, "where": "Fix the missed call with a fast text and one named owner (Leak 1)", "fix": "For clinics, replace the booking link with a callback-time text and a timed new-patient intake queue: insurance verified, then a first visit offered within a set number of days. Report referrals received against scheduled for each clinic every week.", "why": "That's how new patients actually get booked in PT, and referrals that never get scheduled are a number I can pull this week."}
+ ],
+ "best_part": "The 'Pull these numbers before you fix anything' slide and the 90-day plan: baseline each clinic, pilot at the worst sites against similar sites that wait, and set the go or no-go number before the pilot starts.",
+ "cut": "The FTC Cooling-Off Rule slide. It says itself that it doesn't apply to a clinic.",
+ "stopped_reading_at": "Leak 3, The price changed. Once it turned to quotes and change orders, I skimmed ahead to the worksheet."
+}

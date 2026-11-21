@@ -1,0 +1,68 @@
+{
+  "slug": "property-management",
+  "seat": "A",
+  "persona": "Owner of a NJ property management firm running 2,400 residential doors plus 30 HOAs on AppFolio",
+  "scores": {
+    "relevance": 7,
+    "accuracy": 7,
+    "usefulness": 7,
+    "credibility": 6,
+    "clarity": 6,
+    "length": 8,
+    "design_structure": 7,
+    "pull_to_call": 5
+  },
+  "overall": 6,
+  "book_call": "maybe",
+  "why": "This is written by someone who has seen a work-order queue: the after-hours 'water stain' logged routine, the no-access visit closed as done, the $400 estimate that became $900 on a phone yes, and it is honest about what AppFolio already does. But the cost slide is in a code I can't read, the example math is off, and nothing tells me what you build on top of AppFolio that my AppFolio rep and Property Meld don't already sell me, so I'd probably sit on it rather than book this week.",
+  "wrong_for_my_industry": [
+    "Invented example: 'At a 35% margin, leaks 2 and 3 leave about $15,750 a year' -> wasted truck rolls and overages I absorb are direct cost and come straight off profit. Multiplying them by margin understates them. On your own numbers that is about $45,000 a year, not $15,750.",
+    "Precall line 'Strip the names and unit numbers first, we only need the dates' vs call slide 'We read what you send... by portfolio manager and by leak' -> you can't split by PM or leak from dates alone. The AppFolio work-order export has to keep the assigned PM, category and vendor or in-house columns.",
+    "Leak 2: 'Outside vendors never open your portal' -> overstated. Plenty of my vendors do use AppFolio's vendor portal. The problem is the ones who don't, and 'never' makes me doubt the rest.",
+    "Leak 3 has no diagnosis slide (Leaks 1, 2 and 4 each get one), so it jumps straight to fixes. Small, but it reads less like my operation than the others."
+  ],
+  "missing": [
+    "HOA leaks that are not rental leaks: board emails nobody answered, violation and ARC requests sitting open, assessment delinquencies, budget variance. With 30 associations, one split slide reads like boards were an afterthought.",
+    "NJ lead-safe certification at tenant turnover for pre-1978 units, which is a real cause of late turns and vacancy days in Leak 2.",
+    "Any data on why owners leave a management firm. Both stats are about renters, but owner churn (Leak 4) is the money that is mine.",
+    "A legend for the worksheet letters (E, L, P, G, W, X, N, T, V, D, O, F) on the cost slide.",
+    "One real before-and-after from a firm on AppFolio, even anonymized, with door count.",
+    "A plain sentence on what Auctus actually builds, and a price range or at least the shape of the fee."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "What the leaks cost, and whose money it is",
+      "fix": "Replace the worksheet letters with plain words on the slide, e.g. 'doors lost to service x monthly fee per door x 12' and 'wasted trips a month x cost per trip'. Or add a one-line legend under the table.",
+      "why": "'E x L x P / 30' means nothing without the worksheet. This is the slide that is supposed to make me pull my numbers, and it reads like code."
+    },
+    {
+      "rank": 2,
+      "where": "Invented example, 2,400 doors",
+      "fix": "Drop the 35% margin step: absorbed overages and wasted trips are already profit dollars. Put every line in annual dollars and show one total at the bottom.",
+      "why": "I think in margin every day and caught this in five seconds. Once the example math is wrong, I stop trusting the formulas behind it."
+    },
+    {
+      "rank": 3,
+      "where": "The free 20-minute call",
+      "fix": "Name what you build on top of AppFolio in one line per leak (the 9 a.m. re-read queue for after-hours 'routine', the invoice-over-estimate flag, the close-out note the coordinator checks) and add one proof point. Merge this slide with the rendered closing slide so the call isn't pitched twice.",
+      "why": "Your own table says AppFolio covers part of every leak and the rest is 'a person'. If the answer is still my coordinators, I need to know what I'm paying you for."
+    },
+    {
+      "rank": 4,
+      "where": "A board needs the four leaks handled its own way",
+      "fix": "Turn this into an association slide with its own leaks: unanswered board email, open violations and ARC requests, delinquency follow-up, and the variance note before the meeting, each with a fix.",
+      "why": "30 HOAs bring a third of my complaints and all of my contract-renewal risk. Two sentences in a split box don't speak to that side of my business."
+    },
+    {
+      "rank": 5,
+      "where": "Frontmatter precall line",
+      "fix": "Say exactly which AppFolio work-order report to run and which columns to keep (created, scheduled, completed, category, assigned PM, vendor vs in-house). Strip only resident names and unit numbers.",
+      "why": "Otherwise my ops lead sends dates only, you can't cut it by PM or leak, and the 20 minutes is spent on what the data can't show."
+    }
+  ],
+  "best_part": "The table 'Your system covers part of each leak. Ask your rep what is switched on.' It names AppFolio and Property Meld, admits what they already do, and points to the gap a person still owns. It is the first vendor slide I've seen that doesn't pretend my software does nothing.",
+  "cut": "The deck's own 'The free 20-minute call' slide, which repeats the rendered closing slide. Fold the founder line and the 'software drafts, a person sends' line into that one slide.",
+  "stopped_reading_at": "What the leaks cost, and whose money it is",
+  "what_would_make_it_yes": "Show me one real firm on AppFolio at 1,000+ doors, even unnamed, with its before and after numbers (time to acknowledge a work order, wasted trips, owners lost) and one line on what you built on top of AppFolio to move them. Then I'd send the export and take the 20 minutes this week."
+}

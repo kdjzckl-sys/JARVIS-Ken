@@ -1,0 +1,34 @@
+{
+ "slug": "real-estate",
+ "seat": "C",
+ "persona": "Managing broker of a 40-agent office who has seen every proptech pitch since 2015 and trusts none of them.",
+ "scores": {"relevance": 7, "accuracy": 8, "usefulness": 7, "credibility": 5, "clarity": 6, "length": 6, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "First proptech deck in years that admits my CRM already alerts and doesn't try to sell me a texting bot, and the Jersey details are right: attorney review, the CIS, the seller-side fee over $1M, the smoke/CO cert. But every number is invented, nobody who has hired them is on the page, the example works out to maybe $25k a year at my size, and it wants homework from me before a free call where the fee is 'quoted on the call'.",
+ "what_would_make_it_yes": "One managing broker at a real Jersey office, name and cell number, who ran this with them and will tell me what they found in his Follow Up Boss and whether it was worth the time. Not a logo, a broker I can call.",
+ "wrong_for_my_industry": [
+  "Leaks 2 to 4: 'Seller, X = 1 a month x J of $3,500 = $42,000' -> the biggest number on the page rests on the weakest assumption. It assumes every listing that walked would have closed, and walked because of silence and not price. A Jersey exclusive right to sell doesn't just 'leave' either: the seller waits out the term or asks for a release, and the cancellation note usually says price.",
+  "Leak 4, '3 business days... new terms are a new deal' -> when an attorney sends modifications during review, that's a disapproval with a counter. The deal goes back into negotiation, it isn't a new deal. Close, but my attorneys would wince.",
+  "Fill in your numbers: 'Lead-to-closed rate, prompt (C) and late (Cl)... CRM, 12 months' -> Follow Up Boss and BoldTrail don't give me close rate split by response time out of the box. That's an export and a spreadsheet, not a number I have.",
+  "Your first 30 days, 'Leave two similar offices alone' -> no control group exists in a one-office, 40-agent shop. The deck is built for 50 to 500 agents across several offices."
+ ],
+ "missing": [
+  "Any proof: one real brokerage, one before-and-after, one reference. 'Invented inputs, no client or benchmark' is honest, but it also tells me nobody has done this with you yet.",
+  "Agent pushback. My agents are independent contractors, teams own their own leads, and my top producers text from their personal cells. How do I roll out a 'list of untouched leads' and 'brokerage-visible messages only' without losing a top producer to the shop down the street?",
+  "A version at my size: 40 agents, one office, maybe one admin and no ISA.",
+  "Sphere business. Most of my GCI is agent-generated, not company leads, and the deck only prices the company-lead leak.",
+  "A price range or what a build typically costs. 'Fee quoted on the call' is what every vendor says right before the upsell.",
+  "Who touches my data, where it's stored, and who signs the NDA. 'We delete it after the call' is one line."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Who is behind this, and what the 20 minutes are", "fix": "Add one real result or one broker I can call. If you have none yet, say so plainly, and say what you'll do for free to earn the first one.", "why": "Every proptech vendor since 2015 had a logo slide. You have none, plus an invented example, so I assume nobody has hired you. The admission has to come with something I can check."},
+  {"rank": 2, "where": "Fill in your numbers / the precall ask", "fix": "Drop the homework. Say you'll work out prompt versus late close rates from the masked export yourselves. Make the no-export path three numbers I actually know: company leads a month, company dollar per deal, listings cancelled or expired last year.", "why": "I don't have close rate split by response time. If a free call needs me to build a spreadsheet first, I won't book it."},
+  {"rank": 3, "where": "Leaks 2 to 4, same invented brokerage", "fix": "Show the attribution on the $42,000 seller leak: what share of cancelled listings cite communication, and what share would have closed. Or price it off cancellation reasons and not 'listings that left'.", "why": "The largest line is the least defensible. Once I don't buy it, I discount the whole $98,000."},
+  {"rank": 4, "where": "The invented example, one line per source + Leaks 2 to 4", "fix": "Collapse the three math slides into one table with one J definition. Drop '$1,771.50'. Rewrite 'my threshold: 5 minutes in hours, next morning after' into a plain sentence. Add a line showing the same math at 40 agents.", "why": "J changes from $2,800 to $1,900 to $3,500 across slides and I lost the thread. I'm also 40 agents, not 160, and I want to see my size."},
+  {"rank": 5, "where": "Audit the rule first / Your first 30 days", "fix": "Add one slide on rolling this out to independent contractors: teams that own their leads, agents who text from personal cells, the 100% split agent. Say what you tell them and what you don't mandate.", "why": "My real risk isn't the leak, it's a top producer leaving because the brokerage started watching her. A deck that ignores that hasn't sat in a sales meeting."}
+ ],
+ "best_part": "The split slides: 'Your CRM already alerts, and nobody checks that anyone acted' and 'Count only messages the brokerage can see... Personal-cell texts are invisible.' They're the first pitch that doesn't try to sell me another system, and the personal-cell line is a real blind spot in my office.",
+ "cut": "Shorten the three math slides (fill-in, invented example by source, leaks 2 to 4) to one table and the total.",
+ "stopped_reading_at": "The invented example, one line per source (I skimmed the math to the $98,000 statement)"
+}

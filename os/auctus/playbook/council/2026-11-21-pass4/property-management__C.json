@@ -1,0 +1,34 @@
+{
+ "slug": "property-management",
+ "seat": "C",
+ "persona": "Seasoned regional property manager, several thousand doors across rentals and associations, who thinks most 'AI for property management' is a chatbot that annoys residents.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This reads like someone who has sat on an after-hours callback list: the 'water stain' logged as routine, the not-to-exceed at dispatch and the board variance note are my actual week, and 'no bot talks to your residents on its own' is the first AI-vendor line I've believed. But nothing shows me what you build that my AppFolio or Yardi rep can't switch on for free, the example math doesn't hold up, and there's no firm like mine behind it, so I'd run the scorecard myself before I'd hand a stranger a work-order export.",
+ "what_would_make_it_yes": "Show me the actual one-page readout I'd walk away with, built from a real anonymized work-order export: requests aging past their tier, no-access visits closed as done, invoices over estimate, and the dollar figure. If I can see that the 20 minutes produces something my software rep won't hand me, and that it works off a Yardi export and not only AppFolio, I'd book it.",
+ "wrong_for_my_industry": [
+  "Invented example: 'At a 35% margin, leaks 2 and 3 leave about $15,750 a year' -> trip costs and overages I absorb come straight off my bottom line dollar for dollar ($45,000 a year in your own numbers). Running absorbed costs through a margin understates them, and anyone who reads a P&L will stop trusting the rest of the math.",
+  "Invented example: 'F $160' per door a month -> plausible for a rental at 8 to 10 percent of rent, but the deck puts association boards in scope, and association doors bill a fraction of that. A blended 2,400-door book doesn't average $160.",
+  "'Your system covers part of each leak' table names only AppFolio and Property Meld -> at several hundred to several thousand doors, a lot of us run Yardi, RealPage, Entrata or Rent Manager, and associations run on Vantaca or CINC. Not wrong, but it reads like it was written for one platform.",
+  "'New Jersey deposit rules apply at move-out' -> correct for NJ, but a regional book usually crosses into NY, where the itemized statement is due in 14 days, not 30. Put only the NJ rule on the slide and someone on my team applies 30 days across the river."
+ ],
+ "missing": [
+  "What Auctus actually builds. The fixes are mostly process plus settings in software I already pay for. I never see the thing you'd install.",
+  "Any proof: one property management firm, before-and-after numbers, or a reference I could call. The honest 'invented example' label is good, but it leaves zero evidence.",
+  "Definitions for the worksheet letters (E, L, P, G, W, X, N, T, V, D, O, F) on the cost slide. Without the playbook I can't compute my own number.",
+  "A total in the invented example, even though the cost table has a Total row.",
+  "Coordinator and tech labor as a cost. Rescheduling, callbacks and chasing approvals eat payroll hours, and labor is my biggest line.",
+  "Any price range or engagement shape. 'The fee is quoted on the call' makes me assume it's expensive."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "New slide before 'The free 20-minute call'", "fix": "Show a sample of the post-call readout from an anonymized work-order export: aging by tier, no-access closes, recalls, invoices over estimate, each with a dollar figure on the example numbers.", "why": "That's the only thing that tells me the call gives me something my software rep won't, and it proves you can actually read my data."},
+  {"rank": 2, "where": "What the leaks cost, and whose money it is", "fix": "Replace the letters with plain words inline (for example 'doors lost to service x monthly fee per door x 12'), or define every letter on the slide.", "why": "As written, I can't fill in 'Your number' from the deck, so the slide that should hook me is the one I skip."},
+  {"rank": 3, "where": "Invented example, 2,400 doors", "fix": "Count absorbed trip and overage costs dollar for dollar instead of applying a margin to them, give one annual total that matches the table's Total row, and use a blended per-door fee that fits a mixed rental and association book.", "why": "A PM who reads P&Ls will catch the margin logic in seconds and discount everything else you say."},
+  {"rank": 4, "where": "Your system covers part of each leak. Ask your rep what is switched on.", "fix": "Add a column or a line for Yardi, RealPage/Entrata, Rent Manager and the association platforms, or state plainly that you work off any standard work-order export.", "why": "Half the firms my size aren't on AppFolio and will assume this isn't for them."},
+  {"rank": 5, "where": "The free 20-minute call", "fix": "Name the two or three things you build that aren't a setting in my software (the not-to-exceed check at dispatch, the invoice-over-estimate flag, the after-hours re-read queue), and give a price range or engagement length.", "why": "Right now the deck sends me to my rep instead of to you, and 'fee quoted on the call' reads like a sales trap."}
+ ],
+ "best_part": "The Saturday 9:40 p.m. 'water stain' logged routine by the answering service, with the fix of re-reading every after-hours routine by 9 a.m. That one line tells me the author knows how ceilings actually come down.",
+ "cut": "The invented-example slide as written. Either fix the math and give one total, or cut it. It's the weakest slide and it sits right where I'm deciding whether to call.",
+ "stopped_reading_at": "What the leaks cost, and whose money it is (skimmed the example, picked back up at 'Before you automate anything')"
+}

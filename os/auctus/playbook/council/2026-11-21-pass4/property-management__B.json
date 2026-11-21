@@ -1,0 +1,34 @@
+{
+ "slug": "property-management",
+ "seat": "B",
+ "persona": "VP of Operations at a 2,400-door NJ property management firm (rentals plus some associations); owns maintenance dispatch, the vendor bench and the after-hours answering service.",
+ "scores": {"relevance": 8, "accuracy": 6, "usefulness": 7, "credibility": 6, "clarity": 6, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've seen that knows my answering service logs a Saturday-night water stain as routine, and it admits AppFolio and Meld already cover half of each leak. I'll steal the 9 a.m. re-read and the never-close-a-no-access rule this week. But the money slide is a row of letters I can't decode, the margin math doesn't hold up, nothing shows you've done this for a firm like mine, and 'fee quoted on the call' tells me it's a sales call. So I'd maybe send three numbers, not my export.",
+ "what_would_make_it_yes": "Show me one real readout from a 90-day work-order export at a firm my size, anonymized is fine. I mean the actual output you'd hand me: median created-to-scheduled time by priority, how many no-access visits were closed as complete, the recall rate, the dollars over estimate, and what that came to per year. If that one page is real and specific, I'd pull the export myself and book the call.",
+ "wrong_for_my_industry": [
+  "\"At a 35% margin, leaks 2 and 3 leave about $15,750 a year\" -> An overage I absorbed or a wasted trip I paid for comes straight off profit, dollar for dollar. Taking 35% of $45,000 of absorbed cost understates it, or the slide means something it doesn't say. Either way my CFO would stop reading here.",
+  "\"E x L x P / 30 ... W x X ... N x (T + vacancy days x P / 30) ... O x F x 12\" -> These are worksheet letters, and the worksheet isn't in the deck. Nobody on my team could fill in 'Your number' from this slide.",
+  "\"When a work order closes ... The owner or board gets who, what it cost and why\" -> At 2,400 doors, a note to the owner on every closed ticket is noise, and an association board definitely doesn't want one per work order. Owners want anything over their limit right away and the rest rolled up on the statement.",
+  "\"O x F x 12, doors lost to service, not sales\" -> 'Sales' is ambiguous. It could mean an owner selling the property or a leasing/sales loss. Say 'not property sales.'"
+ ],
+ "missing": [
+  "Vendor management, which is half my day: vendors who decline or sit on a job, acceptance and arrival SLAs, a vendor scorecard by recall rate, COI and insurance compliance, finding an emergency vendor at 2 a.m.",
+  "NJ turnover drivers behind the vacancy days: lead-safe certification on pre-1978 units at tenant turnover, and municipal re-occupancy or rental CO inspections. Leaving these out makes the 'make-ready booked late' bullet read generic.",
+  "After-hours line economics: answering-service cost per call, misroute rate, and on-call rotation load and burnout.",
+  "Any real result from any property management firm. The only example is invented.",
+  "What Auctus actually builds and where it sits, whether that's a layer on AppFolio, Yardi, Buildium or Property Meld, or something else; who maintains it; and a fee range or starting price.",
+  "The operating metrics I'd actually track: work-order aging by priority, first-time fix rate, recall rate, created-to-scheduled time."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What the leaks cost, and whose money it is / Invented example, 2,400 doors", "fix": "Replace the letters with words in the table, or define each one on the slide, e.g. 'W = wasted trips a month, X = cost per trip'. Then fix the example: count absorbed overages and paid wasted trips at full dollars, apply margin only to lost billable revenue, and end with one total a year.", "why": "This is the slide I'd forward to my CEO. Right now I can't fill it in, and the math makes me doubt how you'd read my numbers on the call."},
+  {"rank": 2, "where": "The free 20-minute call", "fix": "Add one real, anonymized readout from a work-order export, with the five or six numbers found and the dollar figure, so I can see exactly what I walk away with.", "why": "'Your biggest leak on your numbers' is a promise. A sample readout is proof, and it's the only thing that gets my export out the door."},
+  {"rank": 3, "where": "The free 20-minute call", "fix": "Say in one line what you build and on what: 'a follow-up and status layer on top of AppFolio or Meld; we don't replace your PMS'. Add who maintains it and a starting fee or range.", "why": "I get pitched every week by people who want to replace my software. If the price only comes out on the call, I treat it as a sales call and send it to my calendar's 'later'."},
+  {"rank": 4, "where": "Leak 2 / Leak 3", "fix": "Add a vendor slide covering job acceptance within X hours, an arrival window and an 'on my way' text from vendors who won't use the portal, a scorecard by recall and over-estimate rate, and a COI check before dispatch.", "why": "Most of my missed windows and changed bills come from outside vendors, not my techs. A deck that skips the vendor bench misses where I bleed."},
+  {"rank": 5, "where": "Visits fail in four places before the tech arrives", "fix": "Name the NJ turnover gates in the make-ready bullet: lead-safe certification on pre-1978 units and the town's re-occupancy or CO inspection, booked late, as the vacancy-day driver.", "why": "Getting that one NJ detail right would tell me you've actually sat with a NJ ops team. It also makes the vacancy math believable."}
+ ],
+ "best_part": "The after-hours run. The Saturday 9:40 p.m. 'water stain' logged as routine, the triage questions for the service (is water dripping now, is the ceiling soft), gas sent to the utility or 911 first, and someone re-reading every overnight 'routine' by 9 a.m. That's my weekend problem, and I can put it in the answering-service script Monday.",
+ "cut": "The in-deck 'free 20-minute call' steps slide repeats the closing slide the renderer adds, so the deck asks for the call twice in a row. Fold the useful lines (Hoboken, 'software drafts, a person sends') into one closing slide.",
+ "stopped_reading_at": "What the leaks cost, and whose money it is"
+}

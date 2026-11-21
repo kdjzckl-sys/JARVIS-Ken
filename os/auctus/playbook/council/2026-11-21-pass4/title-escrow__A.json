@@ -1,0 +1,35 @@
+{
+ "slug": "title-escrow",
+ "seat": "A",
+ "persona": "President and owner of a 25-person NJ title agency, 3 offices, on SoftPro; attorney- and lender-referred book, pitched by vendors every week.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is my world, with CCOs, water and sewer readings, payoff letters and the attorney who calls every day, and the scorecard and the 'dial a number you already had' rule are things I can hand my closing managers Monday. But nothing here says you have ever worked inside a title shop or on SoftPro, and your own example math says my four leaks cost about four grand a month, so it's a maybe: I'd send the three numbers if someone I trust vouched for you.",
+ "what_would_make_it_yes": "One reference I can actually call: a NJ title agency on SoftPro where you built the source-drop report and the quiet-file alert, with their before-and-after order count from the attorneys who were drifting.",
+ "wrong_for_my_industry": [
+  "'Daily board ... each open lender condition with its owner' -> lender conditions belong to the lender. What my processors control is the open commitment requirements on Schedule B-I: payoffs, discharges, judgment and lien clearance, the CCO. The board should lead with those.",
+  "'Cost per moved closing | Rework hours, rush fees, cures' -> tolerance cures are mostly the lender's money, not mine. My cost on a moved closing is the rescheduled closer, the rework and the attorney's patience.",
+  "'Leak 3: 10 files x 1 hour x $35 = $350 a month' -> in title the figure that moves is not an hour of staff time. It is a diverted wire or a payoff shortage that comes out of my escrow account, and the 40% slide right next to it says so. Pricing it at $350 tells me to skip it.",
+  "'Leak 4: 120 calls x 6 minutes x $35 an hour' -> the attorney calling every day is not a phone-time cost. He is deciding where the next order goes, so this is the same referrer-loss math as Leak 1.",
+  "'The borrower must have the CD three business days before closing' -> that is the lender's TRID clock, and it uses a different business-day count than mine. My lever is balancing with the lender in time, which the slide only hints at."
+ ],
+ "missing": [
+  "Any proof you have done this for a title or settlement agency, even anonymized.",
+  "SoftPro by name: which custom field holds the original closing date, which report shows the no-activity files, whether the attorney can be a milestone recipient, and confirmation you never touch escrow or ProTrust.",
+  "North vs South Jersey practice. Attorney closings and settlement-agent closings don't run the same, and with three offices I have both.",
+  "Purchase vs refi split. A lender-sourced refi book drifts for different reasons than attorney purchases.",
+  "What 'with help' actually is: what you build, how long, and roughly what it costs, so I know whether the call is worth my time.",
+  "How this ties to my underwriter's ALTA Best Practices review, which is where I'd get credit for the complaint log and wire procedure."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What happens in the 20 minutes", "fix": "Add one line of proof before the call ask: a title or settlement client (anonymized is fine, e.g. 'a 3-office NJ agency on SoftPro') and one before/after number.", "why": "I don't book calls with people who have never sat in a title shop, and nothing in the deck tells me you have."},
+  {"rank": 2, "where": "Invented numbers, to show the arithmetic only", "fix": "Make Leak 1 a realistic single-attorney loss (e.g. 40 files last year, 25 this year = 15 x $1,900 = $28,500 net fee), and price Leak 3 as wire or payoff exposure, not staff hours.", "why": "The example math totals about $4,000 a month and talks me out of the call. The leak that actually scares me is a diverted wire."},
+  {"rank": 3, "where": "Your system can copy the attorney, but most setups do not (and the other three split slides)", "fix": "Name SoftPro and say the exact field, report and notification rule, then merge the four 'Where it usually stops' splits into one slide.", "why": "'Your software' reads like a template. If you know SoftPro, show it once, and you save three slides."},
+  {"rank": 4, "where": "Watch the next seven business days every morning", "fix": "Put the open Schedule B-I requirements (payoff, discharge, CCO, judgments) on the daily board ahead of lender conditions.", "why": "That is what my processors can actually clear. Lender conditions sit with the lender."},
+  {"rank": 5, "where": "Score your agency before you spend a dollar", "fix": "Add a column per office and split the scoring line into three plain rows (small gaps / pattern / fix first), and drop 'fix first after two weeks of baseline', which reads backwards.", "why": "It says score each office, but the table has one column, and the threshold sentence takes two reads."}
+ ],
+ "best_part": "'Files lost per source, less your whole-book change' in the pricing table. It's the first pitch I've read that admits the market is down and doesn't blame my staff for it, and the order-by-source drop is the number I'd actually want to see.",
+ "cut": "The four 'What your system can do / Where it usually stops' split slides. They say the same thing four times; merge them into one SoftPro-specific slide.",
+ "stopped_reading_at": "finished; attention dipped at 'Invented numbers, to show the arithmetic only' because the totals were too small to matter"
+}

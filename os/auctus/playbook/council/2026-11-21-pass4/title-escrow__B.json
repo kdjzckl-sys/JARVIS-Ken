@@ -1,0 +1,36 @@
+{
+ "slug": "title-escrow",
+ "seat": "B",
+ "persona": "Closing and escrow operations manager at a 25-person NJ title agency who schedules closings and chases lender conditions all day.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 8, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote this has been near a Jersey closing: CCO, water and sewer readings, discharge, the 9 a.m. package for a 10 a.m. closing. But the fixes mostly say log it, which I already do, the example numbers are too small for an agency my size, and the call wants a 90-day order export my owner would have to sign off on. So I'd forward it to him before I'd book it myself.",
+ "wrong_for_my_industry": [
+  "Leak 3, 'The figure that moved' -> it lumps fee variance in with wire-fraud callbacks. A diverted wire is an underwriter, E&O and claim event, not a referral-service leak, and putting it next to a $350-a-month line item undersells it.",
+  "'Before the CD is issued, compare your title lines to the lender's Loan Estimate' -> in NJ the lender issues the CD and owns the tolerance cure. Our job is getting the fee sheet to the lender before CD prep and balancing our ALTA settlement statement to their CD. That is how my closers would say it.",
+  "'A payoff or tax figure that changed after you quoted' -> we don't quote a payoff, and per diem moves on its own. When an attorney says 'the number moved', it is usually the lender's cash to close or an open item that turned up at the final rundown.",
+  "Invented example 'Leak 2: 40 closings x 10% moved' -> a 25-person NJ agency closes several times that a month. At that scale the leak looks too small to spend 20 minutes on.",
+  "'It is usually the lender's package, not the closing table' -> true, but logging receipt doesn't make the lender send it sooner. The real cause is open conditions and a late CTC, and the steps never say to chase them."
+ ],
+ "missing": [
+  "Chasing lender conditions: open conditions by processor, a 72-hour CTC check, and who calls the lender. That is half my day.",
+  "Our actual software named (SoftPro, Qualia, ResWare, RamQuest) and what each one already does without a custom build.",
+  "Title clearing items that actually stall NJ files: open mortgages and discharges, judgment and child-support searches, the smoke/CO certificate, final readings.",
+  "Scheduling: closer and notary availability, attorney calendars, reschedules. The deck owns 'the closing that slipped' but not the person rebooking it.",
+  "One real before-and-after from a title or escrow shop. Every quote is labeled a composite, and the only number is an industry survey.",
+  "What the help looks like if I don't fix it myself: scope, timeline, rough cost.",
+  "A pre-call option for an ops manager who can't export order data without the owner's approval."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Watch the next seven business days every morning", "fix": "Add a lender-condition step: at 72 hours out, list every open condition with the lender processor's name and the date it was asked for. Any file with no CTC at three business days gets a call to the lender that morning.", "why": "Open conditions are why the package lands at 9 for a 10 o'clock closing. Logging the package after the fact fixes nothing."},
+  {"rank": 2, "where": "The four 'What your system can do' split slides", "fix": "Name SoftPro, Qualia, ResWare and RamQuest, and say which of them already has the original-date field, the inactivity flag and attorney copy on milestone emails.", "why": "'Your software' reads like a vendor who doesn't know my stack. Naming mine tells me they've actually been inside one."},
+  {"rank": 3, "where": "Invented numbers, to show the arithmetic only", "fix": "Scale the example to a 20-to-30-person agency (around 150 closings a month), or show small, mid and large, so the monthly figure is worth a call.", "why": "$1,200 a month for moved closings and $350 for figures makes me think this isn't worth my owner's time."},
+  {"rank": 4, "where": "Leak 3: The figure that moved", "fix": "Pull wire-instruction callbacks into their own line under the 'Check four things' slide. Reframe the variance step as 'fee sheet to the lender before CD prep, then balance the ALTA settlement statement to the lender's CD'.", "why": "It uses the words my closers use, and it stops treating a six-figure wire loss as a service annoyance."},
+  {"rank": 5, "where": "What happens in the 20 minutes", "fix": "Add one real result from a title or escrow agency, ideally in NJ, with a before-and-after number. Also offer a lighter pre-call: bring this week's closing board, or the three numbers, instead of a 90-day export.", "why": "Right now there is no proof anyone has done this for an agency like mine, and the export needs owner sign-off I won't get this week."}
+ ],
+ "best_part": "The daily board of closings inside seven business days, with the original closing date kept as its own field and each open lender condition given an owner. Next to it, the two-line stall note per file (CCO, water and sewer, tax search, payoff letter: who clears it, by when).",
+ "cut": "The three composite quote slides. Once the deck itself says 'not real reviews', they're three slides of nothing. Use one real attorney line or drop them.",
+ "stopped_reading_at": "Price your worst leak in your own numbers (I don't have contribution margin per file. That is the owner's sheet, not mine).",
+ "what_would_make_it_yes": "One real before-and-after from an NJ title agency on SoftPro or Qualia: fewer moved closings, or fewer packages arriving the morning of, with the numbers. And let me bring my seven-day closing board to the call instead of an order export I'd need my owner to approve."
+}

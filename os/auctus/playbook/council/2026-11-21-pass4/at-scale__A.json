@@ -1,0 +1,37 @@
+{
+ "slug": "at-scale",
+ "seat": "A",
+ "persona": "CEO of a 30-location residential HVAC and plumbing platform, ~$120M revenue, PE-backed, NJ/NY/PA, running ServiceTitan with a central contact center and acquired brands still being integrated.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 6, "credibility": 5, "clarity": 8, "length": 8, "design_structure": 7, "pull_to_call": 4},
+ "overall": 5,
+ "book_call": "no",
+ "why": "The 40-location math in sponsor-multiple terms and 'start with acquired ones' tell me someone understands a rollup, but half the steps are written for clinics and the rest describe things my ServiceTitan instance already does at most of my locations. With no case studies and no home-services reference, I'm not spending 20 minutes of my week on it; at best I forward it to my VP of the contact center and let him decide.",
+ "what_would_make_it_yes": "One home-services operator with 10+ locations I could call, who ran your missed-call pilot against control locations and saw booking rate move, plus the leak math split so a missed replacement lead isn't priced like a missed tune-up.",
+ "wrong_for_my_industry": [
+  "'Clinics: referrals received against scheduled', 'In a clinic...', 'Clinics add HIPAA' on nearly every steps slide -> I run HVAC and plumbing; every clinic line tells me this deck was written for someone else.",
+  "'Your tools already do part of this... Where they stop: the rule is off' -> in a PE-backed ServiceTitan shop, on-my-way texts, estimate sign-off on the tablet and one pricebook are already standard at the core locations; the real gap is the acquired brands not yet migrated, and the deck only says that once in passing.",
+  "'Average job $850' and 'Leak 1 costs M x C x J' -> a blended ticket hides that a missed replacement lead is worth $10k-$15k and a missed maintenance call is worth $150; the math has to be split by call type or my CFO throws it out.",
+  "'Quoted $4,200, invoiced $5,800' -> in flat-rate residential HVAC the surprise is usually the in-home upsell or add-ons after a cheap diagnostic, not invoice drift on an approved quote.",
+  "'Many states also require written change orders, so check each one' -> I operate in exactly three states; tell me NJ, NY and PA (Pennsylvania's home improvement act, New Jersey's home improvement rules, New York's county licensing).",
+  "'At scale, choose a central contact center, location answering, or overflow' -> at 30 locations that choice was made years ago; the question for me is overflow and peak staffing, not which model."
+ ],
+ "missing": [
+  "Any proof at all: a home-services client, a pilot result, a booking-rate delta. The reviews are composites and the example is invented, so the deck contains zero real data.",
+  "Lead-type weighting: service vs maintenance vs replacement/install, and plumbing emergencies vs scheduled work.",
+  "Seasonality: the first heat wave and the first freeze are when calls get dropped; the deck says 'worst week' but never names the surge.",
+  "The metrics my team already lives on: CSR booking rate, tech close rate, membership conversion, call-tracking source (CallRail/Invoca).",
+  "How the build actually plugs into ServiceTitan at 30 locations: which settings, which reports, who does the work and how big that team is.",
+  "Any sense of scope or cost after the free call, so I know whether this is a $20k project or a $500k program before I hand it to my sponsor.",
+  "An EBITDA-bridge framing my operating partner can drop into the quarterly board deck."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Kenneth Lionel runs the call, and will say if you do not need us", "fix": "Add one home-services proof point: a named multi-location operator, a pilot result with booking rate against control, or at minimum a reference I can call. If none exists, offer to design the 90-day pilot and its go/no-go number on the call so I leave with something my team can run.", "why": "A $120M PE-backed CEO does not take a cold call from a firm that says it has no case studies; honesty earns trust, not a slot on my calendar."},
+  {"rank": 2, "where": "Fill this in once per location, then add it up", "fix": "Split J and M by call type (service, maintenance, replacement/install, plumbing emergency) and compute Leak 1 per type, then sum.", "why": "That is how my P&L and my CFO see revenue; one blended $850 ticket makes the whole worksheet look naive."},
+  {"rank": 3, "where": "Every @steps slide (Leaks 1-4) and the 90-day plan", "fix": "Ship a home-services-only edition: cut every clinic line and replace it with an HVAC/plumbing specific (membership renewals, replacement quotes, after-hours plumbing dispatch, heat-wave overflow).", "why": "Every clinic reference tells me I'm reading a template, and I stop believing the rest is about me."},
+  {"rank": 4, "where": "Your tools already do part of this", "fix": "Name the exact ServiceTitan features and reports (on-my-way notifications, estimate sign-off, pricebook sync, call booking rate by CSR) and say plainly that the gap is the acquired brands and the inconsistent configuration across locations.", "why": "Otherwise my VP of ops reads it and says 'we already have that,' and the deck dies in his inbox."},
+  {"rank": 5, "where": "The FTC Cooling-Off Rule can apply", "fix": "Replace 'many states... check each one' with one line each for NJ, NY and PA on written contracts, change orders and cancellation rights.", "why": "You're in Hoboken and I'm in your footprint; local specifics are the cheapest credibility you can buy."}
+ ],
+ "best_part": "The 40-location worked example that turns the missed-call gap into revenue, then profit at margin, then enterprise value at the sponsor's multiple, with the caveat to apply the multiple only after a pilot proves the lift. That is how my board thinks.",
+ "cut": "The three composite-review quote slides. They are invented, I know what my reviews say, and they push the worksheet further back; cut to one or replace with a real review-mining stat.",
+ "stopped_reading_at": "Leak 2 (Nobody showed up on time): skimmed the quote and steps slides, attention came back at the scorecard and the 40-location example"
+}
