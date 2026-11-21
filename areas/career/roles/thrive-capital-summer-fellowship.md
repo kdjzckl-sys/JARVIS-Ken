@@ -26,7 +26,7 @@ ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
 sourced: 2026-08-09
 applied: ""
-revisit: 2026-11-19
+revisit: "2026-12-01"
 last_verified: 2026-11-12
 ---
 
@@ -177,3 +177,4 @@ Name · `lionelke@shu.edu` · 917-703-1115 · Seton Hall University · Mathemati
 3. **A3 is your thesis, not mine.** Rewrite it if you'd back something else. A generic idea is the fastest way to lose this application.
 4. **Check the actual form prompts** before pasting. The bank above is anticipated, not quoted.
 5. **"Summer in New York"** in A4 assumes you're available June–August 2027. Confirm that before you submit.
+- 2026-11-21 - hunter daily (11-20 pass): Overdue revisit actioned. fellows.thrivecap.com 200: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027'. 20 days from 11-21.

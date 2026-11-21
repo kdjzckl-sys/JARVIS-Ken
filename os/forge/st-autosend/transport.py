@@ -51,11 +51,18 @@ import importlib.util
 # websockets file against venv-pin.json) before that. A changed websockets file used to execute at
 # `import transport`, before the check that would catch it. Dry runs and tests never import it.
 websockets = None
+try:
+    # FOUND once, at this module's import: find_spec locates the package without executing any of
+    # it. Done here, not per call, so the answer never depends on later state (a test that mocks
+    # sys.flags breaks importlib's finder).
+    _WEBSOCKETS_FOUND = importlib.util.find_spec("websockets") is not None
+except Exception:  # noqa: BLE001  unknown = not available: preflight then refuses a live send
+    _WEBSOCKETS_FOUND = False
 
 
 def websockets_available() -> bool:
-    """Is websockets installed? FINDS the package without executing it."""
-    return importlib.util.find_spec("websockets") is not None
+    """Is websockets installed? Found, never imported, at this module's import."""
+    return _WEBSOCKETS_FOUND
 
 
 def _load_websockets():

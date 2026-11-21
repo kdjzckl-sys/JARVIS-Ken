@@ -519,7 +519,7 @@ def render(md: str, name: str, final: bool, meta: dict | None = None, company: s
     pdf = OUTDIR / (re.sub(r'[<>:"/\\|?*]+', "-", name) + ("" if final else " (draft)") + ".pdf")
     subprocess.run([edge(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=10000",
                     f"--user-data-dir={tmp / 'edge'}", f"--print-to-pdf={pdf}", page.as_uri()],
-                   capture_output=True, timeout=120)
+                   capture_output=True, timeout=300)
     if not pdf.exists() or pdf.stat().st_size < 5000:
         raise SystemExit(f"PDF not written: {pdf}")
     return pdf

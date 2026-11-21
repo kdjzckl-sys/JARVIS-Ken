@@ -31,7 +31,7 @@ ats: "pass (2026-11-08) — hard checks pass (5,704 chars); 40.0% keyword covera
 reviewed: ""
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-11-17
+revisit: ""
 ---
 
 # Citi — Markets - Sales and Trading, Summer Analyst, New York City - US, 2027
@@ -195,3 +195,4 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - 2026-11-14 13:10 ET (hunter daily): STILL TAKING APPLICATIONS past its anticipated close. Workday CXS HTTP 200, canApply True, 'Posted 8 Days Ago', body still reads 'Anticipated Posting Close Date: Nov 13, 2026'. Can come down any hour. Eligibility unchanged, verbatim: 'graduating in Fall 2027 or Spring 2028'. Score 46, outside the cap.
 - 2026-11-15 19:35 ET (hunter daily): Workday CXS still reads canApply: true, posted 9 days ago, "Anticipated Posting Close Date: Nov 13, 2026". Two days past its own date, it can come down any hour. Outside the cap (46). Revisit 11-17.
 - 2026-11-17 hunter-daily: CLOSED, not submitted. jobs.citi.com re-read 11-17: 'no longer open, but there are many other opportunities waiting for you at Citi'. Workday CXS returns 403. Anticipated close was 11-13.
+- 2026-11-21 - hunter daily (11-20 pass): Revisit cleared: closed 11-17 (jobs.citi.com 'no longer open').

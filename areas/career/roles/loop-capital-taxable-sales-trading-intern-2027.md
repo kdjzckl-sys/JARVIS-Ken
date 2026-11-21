@@ -9,6 +9,7 @@ eligible: yes
 location: New York, NY (posting body "Location: New York, NY"; header lists Chicago, IL and New York, NY)
 seat: nyc
 seat_note: "posting body: 'Location: New York, NY'"
+work_mode: in-person
 pay: "$22.00-$30.00/hr (stated)"
 opens: ""
 closes: ""
@@ -159,3 +160,4 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-08 hunter: Paycor Job Id 415 re-read first-party. Page still shows 'Apply for this Position', no closing date, location 'New York, NY' (header Chicago, IL and New York, NY), pay '$22.00 - $30.00 per hour'. Eligibility verbatim: 'Enrollment as a rising college Junior or Senior in Summer of 2027 with a record of high academic achievement'. CORRECTION to the 11-08 candidate note ('rising junior is not him, eligible: no'): Kenneth finishes sophomore year in spring 2027, so he IS a rising junior in Summer 2027. eligible stays yes. Unchanged, open, packet drafted.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
+- 2026-11-21 hunter verify pass: Paycor Job Id 415 re-read first-party (WebFetch). Still "Taxable Sales & Trading 2027 Summer Intern", "Apply for this Position" shown, no closing date, "Location: New York, NY", "$22.00 - $30.00 per hour", "June 7, 2027 through August 13, 2027", eligibility verbatim "Enrollment as a rising college Junior or Senior in Summer of 2027 with a record of high academic achievement". The relayed candidate note said eligible: no again. That is wrong: he finishes sophomore year in spring 2027 and is a rising junior that summer, so eligible stays yes (third correction, after 11-08). Added work_mode: in-person (the posting names an office and says nothing about remote). Gate PASS: paid >= $20/hr, NYC, S&T desk seat. drafts/ shows review: pending, submitted: blank. Still open, still not submitted.

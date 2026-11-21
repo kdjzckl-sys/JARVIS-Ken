@@ -9,7 +9,8 @@ eligible: yes
 location: New York, NY or Rowayton, CT (in person, Mon-Fri; candidate states a preference)
 seat: nyc
 seat_note: "posting: 'indicate their preferred office location (Rowayton, CT or New York, NY)': select New York. Graham assigns the office"
-pay: "$40-55/hr (stated)"
+pay: paid
+pay_note: "The anticipated hourly rate for this position ranges from $40/hr to $55/hr. (Greenhouse 4721074005, read 2026-11-21)"
 opens: 2026-09-14
 closes: ""
 date_confidence: stated
@@ -175,3 +176,4 @@ and the non-investment departments.
 - 2026-11-06 - Re-verified first-party (Greenhouse API, updated 2026-09-24): live, 'must have completed at least two (2) years of undergraduate studies', 'A minimum cumulative GPA of 3.5'. Rolling, no close stated. Deferred above the cap; next submit after the 11-15/16 closes.
 - 2026-11-08 - Re-verified first-party (Greenhouse API job 4721074005, updated_at 2026-09-24, first_published 2026-09-14): still live, application_deadline null (rolling). Posting text unchanged: 'must have completed at least two (2) years of undergraduate studies', 'A minimum cumulative GPA of 3.5', 'Bachelors, Masters, or PhD candidate'; locations New York, NY and Norwalk, CT; pay '$40/hr to $55/hr'; in-person Mon-Fri. Gate pass, eligible yes, status open unchanged. opens stays 2026-09-14 (the 09-24 date is the posting's last edit, not an open date).
 - 2026-11-17 hunter-daily: status open -> applied. areas/career/drafts/graham-capital-summer-internship-2027.md carries Kenneth's own marks 'review: approved' and 'submitted: yes / submitted_on: 2026-11-11'; the role file was never moved, so queue_query kept counting it as an open undated qualifier.
+- 2026-11-21 - hunter verify pass: Greenhouse boards API 4721074005 HTTP 200, live, updated_at 2026-09-24, first_published 2026-09-14, locations New York NY and Norwalk CT. Text unchanged: 'must have completed at least two (2) years of undergraduate studies', 'A minimum cumulative GPA of 3.5', '$40/hr to $55/hr', in person Mon-Fri. No deadline (rolling). Status stays applied (submitted 2026-11-11), gate pass, nothing owed. Frontmatter pay normalized from a free-text rate to 'pay: paid' plus pay_note, per ROLE-SPEC.

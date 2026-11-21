@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-17"
+revisit: "2026-12-01"
 program: "not-insight"
 pay: "$130,000 OTE ($65,000 base + $65,000 commission, uncapped) (stated)"
 work_mode: "remote"
@@ -48,3 +48,4 @@ None (status watch).
 
 ## Log
 - 2026-10-20 — Sourced (lane 3) and verified first-party (Ashby). Watch 46.
+- 2026-11-21 - hunter daily (11-20 pass): Overdue revisit actioned: Ashby board API 200, 'Outbound Account Executive' dd235cab still listed (published 2026-04-13, Remote - United States). Stays watch 46.

@@ -184,3 +184,4 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-08-27
 2026-11-18 | RETARGET middle-market | playbook + offer-post rewritten in place | slug: os/auctus/playbook/2026-11-17
 2026-11-18 | sector editions + size/scope pricing | 6 sector files + core markers + offer posts | slug: os/auctus/playbook/
 2026-11-18 | 40 CFR 112 SPCC threshold counting (buried vs vaulted, 55-gal floor, motive power, permanently closed) | LinkedIn | asymmetric-pair hook + same-1500-gallons run twice | gate PASS 85/82 | slug: areas/content/auctus/drafts/post.md (CTA keyword VAULT)
+2026-11-21 | wealth-advisory playbook second draft (RIA-first) | playbook edition | rewrite in place | slug: editions/wealth-advisory

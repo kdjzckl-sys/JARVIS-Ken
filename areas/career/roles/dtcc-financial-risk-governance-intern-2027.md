@@ -30,7 +30,7 @@ reviewed: ""
 sourced: 2026-11-08
 applied: ""
 revisit: ""
-last_verified: 2026-11-18
+last_verified: 2026-11-21
 resume_as_of: 2026-11-12
 ---
 
@@ -122,3 +122,5 @@ Kenneth Lionel
 
 - 2026-11-08 - hunter verify (DTCC Oracle HCM recruitingCEJobRequisitionDetails API, first-party backend of the CX_1 candidate site): open, posted 2026-08-25, end 2026-12-04, Jersey City, hybrid. Pay from the requisition flex field "Salary Range: Intern-$27-$40/hour". Eligibility quoted verbatim. Filed as open, eligible: no (class year only), score 44, no packet.
 - 2026-11-18 - hunter daily: re-read Oracle REST first-party (HTTP 200): ExternalPostedEndDate unchanged, 2026-12-04 ~4:07 PM ET, 16 days. Packet built under the class-year rule (owed since 11-17). Referral: none. cv_variant FINANCE. resume_as_of 2026-11-12. Not in the queue (score <70); the draft lands in drafts/ for review.
+- 2026-11-21 - hunter verify: Oracle REST re-read first-party (WebFetch, HTTP 200): ExternalPostedEndDate unchanged, 2026-12-04T21:07Z (~4:07 PM ET), **13 days**. Pay "Intern-$27-$40/hour", Jersey City, "Expected graduation date: Spring2028", GPA 3.2, no sponsorship all unchanged. Gate: PASS (paid, Jersey City counts as NYC, risk seat not IB/M&A). eligible: no (class year), stays open, score 44. Packet drafted 11-18 still has ats and reviewed blank: inside 14 days, so those two steps are what stand between it and a submit.
+- 2026-11-21 - hunter daily (11-20 pass): Oracle REST re-read 11-20 ~23:50 ET: ExternalPostedEndDate 2026-12-04T21:07Z (4:07 PM ET), unchanged. **13 days** from 11-21.

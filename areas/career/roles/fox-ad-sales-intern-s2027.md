@@ -150,3 +150,4 @@ talent" as a top-candidate trait. Answer from what you actually watch.
 - 2026-11-15 19:35 ET (hunter daily): foxcareers.com R50034000 HTTP 200, re-read verbatim: "General Application Deadline: Sunday, January 10, 2027". 56 days. Packeted, deferred above the cap by close date. Revisit 12-15.
 - 2026-11-17 hunter-daily: re-read foxcareers.com R50034000 (HTTP 200): 'Deadline: January 10, 2027'. 54 days. Queue slot 5.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
+- 2026-11-21 - hunter daily (11-20 pass): foxcareers re-read 200: 'General Application Deadline: Sunday, January 10, 2027'. 50 days from 11-21.

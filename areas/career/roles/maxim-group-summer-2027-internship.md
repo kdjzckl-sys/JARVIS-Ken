@@ -29,7 +29,7 @@ ats: "pass (2026-10-15) - S&T page, hard checks pass; 13.3% coverage vs a progra
 reviewed: ""
 sourced: 2026-10-15
 applied: ""
-revisit: 2026-11-19
+revisit: 2026-11-28
 ---
 
 # Maxim Group — Summer 2027 Internship (Not Open)
@@ -78,3 +78,4 @@ are available to attend." Cohort dates are TBD, so the cohort line is his to fil
 - 2026-10-22: Revisit was due today; not re-read this pass (apply URL slug still reads 'not-open'). Pushed to 10-29.
 - 2026-10-30 (hunter daily): overdue revisit actioned. Maxim careers API HTTP 200: id 19 'Summer 2027 Internship (Not Open)'. Not open; held watch. Revisit 11-12.
 - 2026-11-12 — KEEP watch 64, revisit 11-12 -> 11-19. Maxim careers API HTTP 200: id 19 still titled "Summer 2027 Internship (Not Open)", status active, updatedAt 2026-10-06 (no change in five weeks); cohort dates still "TBD to TBD"; no application link in the body. Verbatim: "Applications are being accepted through December and interviews will be conducted in early 2027." Weekly check, since a December close leaves little room once it flips to open. https://api.maximhub.com/careers/getAllMaximCareers?limit=100
+- 2026-11-21 hunter verify pass (overdue 11-19 revisit actioned). Maxim careers API (api.maximhub.com/careers/getAllMaximCareers?limit=100) HTTP 200: id 19 still "Summer 2027 Internship (Not Open)", status "active", payRange "Hourly" (no amount), experience "Undergraduate Juniors/Seniors", updatedAt 2026-10-06T15:11:23Z (unchanged in 6+ weeks), cohort dates TBD, no application URL in the entry. Verbatim: "Applications are being accepted through December and interviews will be conducted in early 2027." "Students entering their Junior year in the fall may be considered but priority will be given to Seniors." Gate ASK: the program is framed as "the world of Investment Banking" and only its Capital Markets department fits the no-IB/M&A rule, and the hourly amount is unstated, so >= $20/hr is unconfirmed. Stays watch 64, no packet. Revisit 11-19 -> 11-28; a December close leaves about a month once it flips open.

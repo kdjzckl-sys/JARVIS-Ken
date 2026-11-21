@@ -28,7 +28,7 @@ lead_urls:
   - "LinkedIn saved 4487556576 (os/career/2026-11-10-linkedin-saved-p1.md)"
 crm_link: "areas/network/contacts/bill-cody.md"
 packet: "none"
-cv_variant: ""
+cv_variant: "S&T"
 ats: ""
 reviewed: ""
 sourced: "2026-11-21"

@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-07
 applied: ""
-revisit: "2026-11-17"
+revisit: "2026-12-01"
 program: insight
 track_class: unconfirmed
 ---
@@ -95,3 +95,4 @@ future pass reads it as current.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
 - 2026-10-20 — re-checked by search: only the 2025 Sophomore Explorers iCIMS req (5081) and expired 2026 bridge programs surface; no 2026-27 edition posted. Re-dated 11-03.
 - 2026-11-04 hunter-daily: Overdue revisit: no first-party URL on file, none surfaced this pass. Stays watch 52. Re-dated 11-17.
+- 2026-11-21 - hunter daily (11-20 pass): Overdue revisit actioned. The Sophomore Explorers newsletter page returns 406 to a script, and stifel.com/careers/internships (200) carries no 'Sophomore' or 'Explorer' text. No first-party date. Stays watch 52.

@@ -1,23 +1,14 @@
-Title: Customer Experience Associate
-Location (ATS): New York, NY (HQ)
-Secondary locations (ATS): Remote (US), Denver, CO, Miami, FL
-Workplace type (ATS): Remote
-Employment type (ATS): FullTime
-Compensation (ATS): $60K – $70K • Offers Equity • This role will be paid hourly with a minimum hourly expectation.
-Published (ATS): 2026-08-26T21:23:31.708+00:00
-Posting URL: https://jobs.ashbyhq.com/ramp/d64609dd-c391-45a2-bfdb-c1bb34e8f93c
-Apply URL: https://jobs.ashbyhq.com/ramp/d64609dd-c391-45a2-bfdb-c1bb34e8f93c/application
-Verified live: 2026-10-20
+University Grad | Customer Experience Associate
 
 ABOUT RAMP
 
-Ramp is building the smart infrastructure for finance teams, embedded in the transaction flow of every dollar a business spends. We automate how over $200B in annualized spend flows in and out of 70,000+ companies: authorizing payments, flagging risk, categorizing spend, and closing books.
+Ramp is building the smart infrastructure for finance teams, embedded in the transaction flow of every dollar a business spends. We automate how over $275B in annualized spend flows in and out of 85,000+ companies: authorizing payments, flagging risk, categorizing spend, and closing books.
 
 The problems are high-stakes, data-dense, and unforgiving.
 
 We hire people with high agency and high urgency. We look for slope over intercept. We care less about where you trained and more about what you’ve built. At Ramp, everyone is a builder who owns problems end to end and makes consequential decisions that shape the outcome.
 
-The median Ramp customer saves 5% and grows revenue 16% in their first year – far in excess of businesses operating without Ramp. We believe every ambitious company deserves the same.
+The median Ramp customer saves 7.5% and grows revenue 16% in their first year – far in excess of businesses operating without Ramp. We believe every ambitious company deserves the same.
 
 If you want to build systems that directly shape how companies move and manage billions, Ramp is the place to do it.
 
@@ -32,7 +23,7 @@ In this role, you will be the person who spots where customers are getting stuck
 
 You will thrive in this role if you are a systems thinker and deeply customer obsessed. Support is the baseline. How you think about improving processes, tools, and outcomes is what sets you apart.
 
-
+ 
 
 
 WHAT YOU’LL DO
@@ -102,17 +93,13 @@ READ MORE ABOUT HOW RAMP THINKS ABOUT AI AND CX:
 
 WHAT TO KNOW BEFORE YOU APPLY
 
- - Schedule & Shift Bidding - Please Read Carefully: CX Associates work a set 40-hour/week schedule assigned through a schedule-bid process. Working hours span 7:00 AM–11:00 PM local time (EST/ CST/ PST), and your shift will likely include a weekend day (either Sun–Thu or Tue–Sat). Associates also cover 2–3 company holidays per year on a rotating basis. Ramp's customers operate on financial deadlines that don't pause.
+ - Schedule & Shift Bidding - Please Read Carefully: CX Associates work a set 40-hour/week schedule assigned through a schedule-bid process. Working hours span 7:00 AM–11:00 PM ET, and your shift will likely include a weekend day (either Sun–Thu or Tue–Sat). Associates also cover 2–3 company holidays per year on a rotating basis. Ramp's customers operate on financial deadlines that don't pause.
 
  - The product changes frequently. If you need a stable, predictable environment, this isn't it. If you like learning new things every week, it is.
 
  - This role is a launchpad for your career at one of the fastest-growing companies in fintech.
 
-
-
-For candidates located in NYC or SF, the pay range for this role is $60,000-$70,000. For candidates located in all other locations, the pay range for this role is $60,000-$65,000.
-
-
+For candidates located in NYC or SF, the pay range for this role is $65,000-$70,000. For candidates located in all other locations, the pay range for this role is $60,000-$65,000.
 
 
 

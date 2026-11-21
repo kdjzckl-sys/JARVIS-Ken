@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-17"
+revisit: "2026-12-01"
 program: "not-insight"
 pay: "$75K-$95K, equity, commission (stated, ATS)"
 work_mode: "remote"
@@ -48,3 +48,4 @@ None (status watch).
 
 ## Log
 - 2026-10-20 — Sourced (lane 3) and verified first-party (Ashby). Watch 44.
+- 2026-11-21 - hunter daily (11-20 pass): Overdue revisit actioned: Ashby board API 200, 'Enterprise Business Development Representative' d913dd28 still listed (published 2026-10-14, North America). Stays watch 44.

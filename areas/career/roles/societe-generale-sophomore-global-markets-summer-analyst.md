@@ -2,14 +2,14 @@
 employer: "Societe Generale (Americas)"
 role: "2027 Sophomore Global Markets Summer Analyst Program – New York"
 lane: "s-and-t"
-status: "watch"
-term: "Summer 2027 edition (closed); Summer 2028 edition expected"
-class_years: "First-party SocGen Americas summer-analyst page states no eligibility. Aggregator/snippet only (not a source): 'graduation date between December 2027 and June 2028… current sophomores are eligible to apply' = class of 2028."
-eligible: "no"
+status: "unverified"
+term: "Summer 2027 (start June 7, 2027 per lead); Summer 2028 GM SA edition expected"
+class_years: "First-party SocGen Americas summer-analyst page states no eligibility. Lead only (Handshake 10605474 + SHRM mirror, 2026-11-21): 'Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029.' (= class of 2029). The earlier Dec 2027-Jun 2028 line belonged to the separate non-sophomore program (ref 25000QJ1)."
+eligible: "unclear"
 location: "New York, NY"
 work_mode: unverified
 pay: unverified
-pay_note: "stated: none on first-party page; ~$100,000 is a third-party figure from a 2027 listing, not used"
+pay_note: "stated: none on first-party page; Handshake lead: 'Salary: $100,000' / '$100,000 base salary (pro-rated for the 10-week internship)', not a source"
 seat: nyc
 seat_note: "New York, NY"
 opens: ""
@@ -22,6 +22,7 @@ source_urls:
   - https://americas.societegenerale.com/en/careers/summer-analyst-program/
 lead_urls:
   - https://hirevets.shrm.org/jobs/6954bc99b6e0e51dae25f936
+  - https://app.joinhandshake.com/jobs/10605474/share_preview
 crm_link: "areas/network/contacts/mayank-saxena.md"
 packet: none
 cv_variant: "S&T"
@@ -59,3 +60,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
   grads), estimated to post around 12-28 (last cycle opened 2025-12-28). The revisit of 12-15 stands; the target is that req.
 
 - 2026-11-08 hunter (verify batch): no Summer 2028 posting exists to verify. americas.societegenerale.com/en/careers/summer-analyst-program/ HTTP 200: describes "Global Markets Internship: 10-week Rotational Program experience within various desks" and states no eligibility, no open date, no deadline, no 2028 edition. careers.societegenerale.com/en/sg_careers_offers_entity/88566 and 88564 HTTP 404. The "estimated 2026-12-late open / 2027-02 close" in the batch candidate comes from an Oct 2026 third-party guide, not a posting: kept as date_confidence estimated, opens/closes left blank. Gate: PASS on location (NYC); pay unverified first-party; nothing to apply to; unchanged watch, revisit 2026-12-15 stands. Not promoted.
+- 2026-11-21 — Verify pass. First-party: americas.societegenerale.com/en/careers/summer-analyst-program/ (200) still states no eligibility, no dates, no edition. Offer pages 85927, 86248, 86280, 85932, 79893, 88566 all 404. Lead (not a source): Handshake share_preview 10605474 (200) reads "2027 Sophomore Global Markets Summer Analyst Program - New York", "Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029", "Salary: $100,000", "Start Date: June 7, 2027", "Reference: 25000QJ0", "Publication Date: 2025/12/29". That matches the 10-27 SHRM mirror: the edition is class of 2029 (him), posted 2025-12-29. A May 2029 grad is inside the window, so the stale frontmatter (Dec 2027-Jun 2028, eligible no) is corrected to eligible unclear: eligible on the mirror text, not confirmed first-party. Whether it still takes applications is unknown: the Handshake preview stays up after expiry, and SG's own reqs are gone. Gate: ASK (Kenneth opens Handshake logged in: a live Apply button means status open and a packet; none means closed, and the 12-15 revisit for the Summer 2028 GM SA stands). Status watch -> unverified, no packet.

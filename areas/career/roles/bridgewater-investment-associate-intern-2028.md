@@ -30,7 +30,7 @@ reviewed: 2026-11-12
 sourced: 2026-11-08
 applied: ""
 revisit: 2026-11-22
-last_verified: 2026-11-12
+last_verified: 2026-11-21
 resume_as_of: 2026-11-20
 ---
 
@@ -164,3 +164,4 @@ CRM: `areas/network/contacts/ankur-patel.md`, Founder & CEO of Multimodal, **ex-
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
 - 2026-11-20 — OUTCRY workflow: Hall Street Fund coverage lines now say Industrials (Kenneth 11-20: "Industrials is current"); the Merck thesis is described as written.
+- 2026-11-21 (hunter re-verify): Greenhouse board API HTTP 200, title "2028 Investment Associate Intern", location "New York City", first_published 2026-09-02, updated_at 2026-11-06, application_deadline null. The job page HTTP 200 with the application form rendered ("Apply for this job"). Comp text unchanged: "$71,000 for the 8-week internship ... including a sign on bonus. In addition, our compensation package includes housing." Req still silent on class year. eligible: yes (sibling req: "designed for students graduating in 2029"). Gate: pass. Packet and 11-12 review stand.

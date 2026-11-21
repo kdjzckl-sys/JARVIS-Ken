@@ -30,7 +30,7 @@ reviewed: ""
 sourced: 2026-11-08
 applied: ""
 revisit: ""
-last_verified: 2026-11-18
+last_verified: 2026-11-21
 resume_as_of: 2026-11-12
 cv_note: "Diverges from the fit-other MASTER default: the FOMC model-validation project, the only direct evidence for this seat, is printed on FINANCE, not MASTER (MASTER text layer re-read 2026-11-18)."
 ---
@@ -108,3 +108,5 @@ Kenneth Lionel
 - 2026-11-08 - Sourced from a batch of 5 candidates. Verified first-party via DTCC's Oracle HCM candidate-experience page (HTTP 200, SPA) and its requisition REST endpoint (HTTP 200): ExternalPostedStartDate 2026-08-25, ExternalPostedEndDate 2026-12-04, primary location Jersey City NJ, hybrid '3 days in office and 2 days remote', salary-range field 'Intern-$27-$40/hour'. Posting is open now. Gate: pass. Filed open, packet none, score 46. The rendered SPA page was not read in a browser; the data came from the same backend the page loads, so Kenneth should confirm on the page before submitting.
 - 2026-11-18 - hunter daily: re-read Oracle REST first-party (HTTP 200): ExternalPostedEndDate unchanged, 2026-12-04 ~4:07 PM ET, 16 days. Packet built under the class-year rule (owed since 11-17). Referral: none. cv_variant FINANCE. resume_as_of 2026-11-12. Not in the queue (score <70); the draft lands in drafts/ for review.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
+- 2026-11-21 - hunter verify: Oracle REST 214401 HTTP 200, first-party. ExternalPostedEndDate 2026-12-04T21:08Z (4:08 PM ET), unchanged: **13 days left**. Verbatim "Expected graduation date: Spring2028 Minimum GPA: 3.2", "Hybrid work model: 3 days in office and 2 days remote", Salary Range "Intern-$27-$40/hour", Jersey City. Gate: pass (paid above $20/hr, Jersey City counts as NYC, not an IB or M&A seat; quant risk, not S&T). eligible stays no on class year; grad date not altered. Still blocked from the queue: `ats:` and `reviewed:` are blank, so the ATS gate and reviewer pass are owed before 12-04.
+- 2026-11-21 - hunter daily (11-20 pass): Oracle REST re-read 11-20 ~23:50 ET: ExternalPostedEndDate 2026-12-04T21:08Z (4:08 PM ET), unchanged. **13 days** from 11-21.

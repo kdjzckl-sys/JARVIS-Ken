@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-05
 applied: ""
-revisit: "2026-11-17"
+revisit: "2026-12-01"
 program: insight
 track_class: unconfirmed
 ---
@@ -51,3 +51,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).
 - 2026-10-20 — Barclays' live sophomore event this fall is the Fall Insights Day (new role file barclays-fall-insights-day-2026.md, open, packet drafted). No 2026 US Discovery Program posting found. Re-dated 11-03.
 - 2026-11-04 hunter-daily: Overdue revisit: no first-party application URL on file and none found this pass; stays watch 45 (track unconfirmed). Re-dated 11-17.
+- 2026-11-21 - hunter daily (11-20 pass): Overdue revisit actioned: search.jobs.barclays/discovery 200, a 'Register your interest' form, no dates. Stays watch 45.

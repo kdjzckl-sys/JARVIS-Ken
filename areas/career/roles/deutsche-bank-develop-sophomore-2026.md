@@ -31,7 +31,7 @@ ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
 sourced: 2026-10-27
 applied: ""
-revisit: 2026-11-17
+revisit: ""
 program: insight
 track_class: markets-scoped
 st_track: "Investment Bank division: Fixed Income & Currencies (sales, trading & structuring)"
@@ -136,3 +136,4 @@ Deutsche Bank's Investment Bank is built to answer it: Fixed Income & Currencies
 - 2026-10-28 - **status open -> watch, revisit 11-17 (JARVIS, /outcry session).** Kenneth approved a Chrome pre-fill. Before filling, the application link was checked first-party and doesn't exist. beesite graduatesearch API: 61 programmes, 7 US, no Develop. events.xml: Develop IB = event 8817 "IB RSVP" ("Please complete this form to RSVP", shown_on_career_page No, no deadline or eligibility line), so it's a post-selection form. The only open Develop application is Infra (8769/8800), for juniors and seniors, Group Audit/CRO, closing 11-01. The program page's "Apply now" goes to Search Programmes, which lists none. Don't fill the RSVP. Route: DB US Early Careers info session 11-17 4-5 PM ET (event 8567) to ask how sophomores apply; the realistic target is the Spring (March) edition. Packet kept as-is for that.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-12 — **status watch -> closed: application window ended 2026-11-04, not extended.** Re-read first-party https://careers.db.com/students-graduates/your-application/ (HTTP 200), deadline-table row verbatim 'Develop with Deutsche Bank Investment Bank, Chief Risk Office 5 October – 4 Novemer 2026 IB: Students in the fall of sophomore year, Class of 2029' (DB's typo 'Novemer' kept). No extension anywhere first-party: the program page https://careers.db.com/students-graduates/insight-programmes/us/develop states no new date ('One-day virtual program that takes place in Fall (November) and One-day program that takes place in Spring (March)'); the events feed https://project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml carries only post-selection IB items: 8847 '2026 Develop with Deutsche Bank - IB RSVP' ('Please complete this form to RSVP', no signup link) and 8817 now renamed '2026 Develop with DB – IB RSVP - DO NOT USE'; the Audit/CRO resume books 8839/8840 state 'Application Deadline: November 1st at 11:59 PM ET'. Packet kept as history. revisit 2026-11-17 kept for the Spring (March) edition route: DB US Early Careers info session 11-17 4-5 PM (event 8567), verbatim 'Registration Deadline: 11:59pm EST, November 16th, 2026'.
+- 2026-11-21 - hunter daily (11-20 pass): Revisit cleared: closed since the 11-04 close passed.

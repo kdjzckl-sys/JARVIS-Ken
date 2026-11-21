@@ -29,7 +29,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-11-08
 applied: ""
-revisit: "2026-11-20"
+revisit: "2026-12-01"
 ---
 
 # DTCC — Counterparty Credit Risk Intern [2027 Internship Program]
@@ -74,3 +74,5 @@ automation). Unknown whether DTCC allows two applications per candidate.
 
 - 2026-11-08 - hunter verify (DTCC Oracle HCM requisition API, first-party backend): open, posted 2026-08-25, end 2026-12-04, Jersey City, hybrid, "Intern-$27-$40/hour". Eligibility quoted verbatim. Filed `watch` with gate `ask` (lane call for Kenneth), not killed for class year.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
+- 2026-11-21 - hunter verify: Oracle REST 214369 HTTP 200, first-party. ExternalPostedEndDate 2026-12-04T21:06Z (4:06 PM ET), unchanged: **13 days left**. Verbatim "Expected graduation date: Spring 2028 Minimum GPA: 3.2", hybrid 3 in office / 2 remote, Salary Range "Intern-$27-$40/hour", Jersey City. Gate stays ask: every binding rule passes (paid, NYC metro, not IB/M&A), so nothing kills it; the open question is still Kenneth's lane call on an off-S&T credit seat. The 11-20 revisit passed without a ruling. If he says yes, the packet has to be built, ATS-checked and reviewed before 12-04.
+- 2026-11-21 - hunter daily (11-20 pass): Due revisit actioned. Oracle REST re-read: ExternalPostedEndDate 2026-12-04T21:06Z (4:06 PM ET), unchanged, 13 days. Held at watch on the gate-ask note (not class year); revisit 12-01, before the close.

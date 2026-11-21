@@ -118,3 +118,4 @@ Attach `Lionel, Kenneth Resume - S&T.pdf` (cv_route: expect=S&T, has=S&T, OK). *
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-17 hunter-daily: re-read https://traders.studentorg.berkeley.edu/competition/ (HTTP 200): 'Apply by December 6, 2026 at 11:59 PM PST'. 19 days. Queue slot 1.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
+- 2026-11-21 - hunter daily (11-20 pass): Competition page re-read 200: 'Apply by December 6, 2026 at 11:59 PM PST'. 15 days from 11-21.
