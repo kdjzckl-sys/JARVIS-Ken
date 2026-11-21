@@ -1250,7 +1250,7 @@
    "day": 5,
    "overdue": 2,
    "what": "Reply in the same thread: two or three lines, one new fact about them or one concrete first step, a day and time.",
-   "followups": "REPLY IN THREAD: run followups.py, then touch2_drafts.ps1 -Create"
+   "followups": "REPLY IN THREAD to the email sent 2026-11-17 from SHU (not on the follow-up board): two lines, a day and time"
   },
   {
    "id": "corner-property-management",
@@ -1275,7 +1275,7 @@
    "day": 5,
    "overdue": 2,
    "what": "Reply in the same thread: two or three lines, one new fact about them or one concrete first step, a day and time.",
-   "followups": "REPLY IN THREAD: run followups.py, then touch2_drafts.ps1 -Create"
+   "followups": "REPLY IN THREAD to the email sent 2026-11-17 from SHU (not on the follow-up board): two lines, a day and time"
   },
   {
    "id": "gold-coast-property-maintenance",
@@ -1300,7 +1300,7 @@
    "day": 6,
    "overdue": 2,
    "what": "Reply in the same thread: two or three lines, one new fact about them or one concrete first step, a day and time.",
-   "followups": "REPLY IN THREAD: run followups.py, then touch2_drafts.ps1 -Create"
+   "followups": "REPLY IN THREAD to the email sent 2026-11-15 from SHU (not on the follow-up board): two lines, a day and time"
   },
   {
    "id": "the-chen-agency-port-imperial-real-estate-studio",
@@ -1325,7 +1325,7 @@
    "day": 4,
    "overdue": 1,
    "what": "Reply in the same thread: two or three lines, one new fact about them or one concrete first step, a day and time.",
-   "followups": "REPLY IN THREAD: run followups.py, then touch2_drafts.ps1 -Create"
+   "followups": "REPLY IN THREAD to the email sent 2026-11-17 from SHU (not on the follow-up board): two lines, a day and time"
   },
   {
    "id": "md-squared-property-group",
@@ -1350,7 +1350,7 @@
    "day": 4,
    "overdue": 1,
    "what": "Reply in the same thread: two or three lines, one new fact about them or one concrete first step, a day and time.",
-   "followups": "REPLY IN THREAD: run followups.py, then touch2_drafts.ps1 -Create"
+   "followups": "REPLY IN THREAD to the email sent 2026-11-17 from SHU (not on the follow-up board): two lines, a day and time"
   },
   {
    "id": "petra-best-realty-llc",
@@ -1375,7 +1375,7 @@
    "day": 4,
    "overdue": 1,
    "what": "Reply in the same thread: two or three lines, one new fact about them or one concrete first step, a day and time.",
-   "followups": "REPLY IN THREAD: run followups.py, then touch2_drafts.ps1 -Create"
+   "followups": "REPLY IN THREAD to the email sent 2026-11-17 from SHU (not on the follow-up board): two lines, a day and time"
   }
  ],
  "emails_over_cap": 16,
@@ -1887,6 +1887,7 @@
   "investment-title",
   "peckar-abramson"
  ],
+ "shu_index_built": "2026-11-20T20:27",
  "signal_check_queue": [
   {
    "id": "bond-new-york",

@@ -528,3 +528,20 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-20 readout: W47 qualified calls = 0 (no meeting-or-later transitions 11-16..11-20; EFK has sat at meeting since 11-13). Task Scheduler: JARVIS-Agent-Lambo and JARVIS-Auctus-Open-Today were refused at 11-20 12:25 (rc 0x800710E0), so open-today.json is stale since 11-18 22:00. RevEngine-Nightly has been DISABLED since 09-29. bmw hit max_turns on 11-15 and 11-20. rolls' last brief was 11-08. The aston content loop HOLDs daily (287 unposted reels > cap 35). JARVIS-Auctus-ReviewMine is NOT registered (Kenneth runs os/auctus/reviewmine/install-task.ps1); the miner is also stuck behind Google's sign-in wall since 11-18 (exit 3); don't work around it.
 - 2026-11-20: STAGED, not routed (RAM 2.4 GB with OUTCRY open): Ultron audit of the mailbox-verifier vendors (ZeroBounce / NeverBounce / MillionVerifier / Hunter) + Chatwoot, at os/auctus/routed/2026-11-20-ultron-verifier-chatwoot.md. The verifier sends lead emails to a third party (Class A), so it needs Kenneth's yes first. The cold-email KILLSWITCH stands until it exists.
 - 2026-11-20: MEMORY.md is ~530 live lines, far past the ~150 archive line. Moving superseded bullets to MEMORY-archive.md is OWED (not done this session).
+- 2026-11-20: KENNETH: "create a system of outreach for Auctus". BUILT os/auctus/outreach/ (Class C, no send path):
+  - desk.py builds desk/<date>.md|json (calls / emails / LinkedIn, capped at about 3 h) and `score` (the week vs 15 qualified calls). `log <id> call|email|li-invite|li-dm|reply|booked` appends one log.csv row (LF, csv-quoted; sourced -> contacted on a first touch).
+  - cadence.json holds every number: call d0/2/6/10, email d0/3/8, LinkedIn d0/5. Rest 40 business days. Caps: new 15, calls 40 (10 reserved for new leads), email 15, LinkedIn 20.
+  - shu_drafts_index.ps1 is a read-only COM index of SHU Drafts + Sent Items -> shu-drafts.json.
+  - test_desk.py: 35 checks pass. The README is the one-page system.
+- 2026-11-20 desk gotchas: BMW analyst notes share Kenneth's "m/d:" note prefix (e.g. "07/10: Founder/owner ..."), so is_kenneth_note() drops anything over 160 chars or carrying analyst markers. Without it there were 25 false callbacks; with it, 2 real ones. A dial, a voicemail or a gatekeeper is not a "conversation" (is_conversation). The garbled Soundcore note "Not a conversation in interested having" = lost (LOST allows 4 words between "not" and "interested").
+- 2026-11-20: Auto signal check in desk.signal_of. A BMW signal that is dated, rated 4+, under 18 months old and names Kenneth's 11-12 category (m&a, leadership, new-location, ops-hiring, new-practice) counts as STRONG, tagged "[cat]". "platform" is NOT an M&A word (Qualia false hit). Strong supply went from 60 to 172 (11.5 days at 15/day); 127 dated leads are still unchecked and queued in the desk JSON.
+- 2026-11-20 FOUND by the SHU index:
+  - The 61 signal-backed 11-12 emails in Drafts > Auctus send 1-4 were NEVER sent.
+  - 181 drafts sit in "Auctus hold - no signal" (retired "Quick call about X" shape; the desk marks them REWRITE).
+  - Sent Items holds SHU sends the follow-up board never saw (6 leads in W47, e.g. CHEMED, Corner, Gold Coast, Chen; 12 email touches in W46).
+  - 115 leads have drafts to UNVERIFIED addresses, held until the mailbox verifier exists.
+- 2026-11-20: First desk = Monday 11-23: 40 calls (2 callbacks: GenNx360, Wealthspring), 15 emails, 20 LinkedIn, 15 new. 62 sequences running; 24 calls over the cap roll forward. W47 score: 42 calls (22 voicemail, 2 gatekeeper, 2 callback asked, 14 other), 6 SHU emails, 0 LinkedIn, 0 replies / booked / held.
+- 2026-11-20: Open for the outreach system:
+  - /outreach (.claude/commands) still describes the dead Gmail send-gate flow; repointing it is JARVIS's or Kenneth's edit.
+  - A 07:00 desk task needs ANVIL on Kenneth's go.
+  - followups.py doesn't read the SHU Sent index yet, so its board misses SHU-only sends.

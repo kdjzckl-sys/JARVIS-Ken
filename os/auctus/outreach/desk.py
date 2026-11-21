@@ -612,8 +612,9 @@ def render(p: dict) -> str:
     if p["calls_over_cap"]:
         L.append(f"\n{p['calls_over_cap']} more calls are due but over today's cap of {caps['calls']}; they lead tomorrow.")
     L += ["", "## 3. Emails", "",
-          "Touch 1 is drafted into SHU Outlook Drafts (folder `Auctus desk`) in the signal-first shape; touch 2/3 are "
-          "replies in the same thread (the follow-up board drafts them). Read, edit, send. Log: `desk.py log <id> email`.", "",
+          "WRITTEN and DRAFTED rows are already in SHU Outlook Drafts: read, edit, send. REWRITE and NEEDS DRAFTING "
+          "rows need the email written first (tell TORQUE \"draft today's desk emails\"; it saves them to Drafts, never "
+          "sends). Touch 2/3 are replies inside the original thread. SHU sends are picked up from Sent Items.", "",
           "| # | Lead | To | Step | Status / why them |", "|---|---|---|---|---|"]
     for i, r in enumerate(p["emails"], 1):
         status = r.get("followups") or r.get("draft") or ("NEEDS DRAFTING · " + cell(r["signal"])[:90])
