@@ -355,9 +355,9 @@ Accessed 2026-11-21 unless noted.
 12. Anthropic Commercial Terms. https://www.anthropic.com/legal/commercial-terms . "Anthropic may not train models on Customer Content from Services." Check the current wording before relying on it.
 13. Karbon, tax practice page (vendor claims). https://karbonhq.com/solution/tax/ . Auto-reminders, sent/seen/signed tracking, Time & Budgets.
 14. Canopy (vendor claims). https://www.getcanopy.com/ . Engagement letters, assistant-suggested request lists, nudges, time into invoices.
-15. Rosenberg MAP Survey and AICPA PCPS / state society MAP surveys. Named by practitioners as publishing realization each year. I did not open either survey and give no figure from them. Check the current edition.
-16. New Jersey Division of Taxation, form NJ-630 instructions (80 percent of the tax paid by the original due date). Stated by practitioners, not read by me. Confirm in the current instructions before you quote it.
+15. AICPA, "The MAP survey" https://www.aicpa-cima.com/resources/article/national-map-survey (PCPS survey every two years) and CPA Trendlines, Rosenberg MAP Survey https://cpatrendlines.com/shop/map-survey (annual). I did not open either survey and give no figure from them.
+16. New Jersey Division of Taxation, form NJ-630 instructions (80 percent of the tax paid by the original due date). Confirmed in the NJ Division of Taxation form page https://www.nj.gov/treasury/taxation/pdf/current/630.pdf (search listing; payment with an extension uses the NJ-630). Confirm in the current instructions before you quote it.
 
 ---
 
-**Legal disclaimer.** This p
+**Legal disclaimer.** This playbook is general information for accounting firms anywhere in the United States. It is not legal, tax or professional-standards advice. Rules on tax-return information, confidentiality, independence, quality management and fee disclosure differ by engagement type and by state. Check the rules that govern you, including your state board of accountancy, and talk to your counsel before you change engagement letters, client messaging or the tools that touch client data. Every client line here is a composite written to show a pattern, not a quote from a real person.
