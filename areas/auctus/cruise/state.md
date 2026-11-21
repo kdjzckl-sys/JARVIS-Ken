@@ -37,3 +37,4 @@ agent: | slug: context-from-jarviswikirawagentsdynorouting-2026
 - 2026-11-20 12:50 | [Context from JARVIS/wiki/raw/agents/dyno/routing-2026-11-17-1755.md]
 ---
 agent: | slug: context-from-jarviswikirawagentsdynorouting-2026
+- 2026-11-21 14:48 | Confirm DMARC + gate status and fire the 185-message email batch. Gate should be | slug: confirm-dmarc-gate-status-and-fire-the-185-messa

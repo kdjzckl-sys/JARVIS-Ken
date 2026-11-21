@@ -457,3 +457,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-21T14:46:53] [P1] chairman escalation — jarvis: Fleet 76% failure rate — disk-full root cause same since October, needs actual disk reclaim not another escalation  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
 [2026-11-21T14:46:53] [P1] chairman escalation — career: Extro Rizzo + España drafts ready — first-ever network sends, go Mon 11-23  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
 [2026-11-21T14:46:53] [P1] chairman escalation — auctus: BMW kill check tripped (5 api_max_turns since 10-28) — confirm reset or retire the lane  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
+[2026-11-21 14:47] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md (turns=32, cost=$1.5703)
