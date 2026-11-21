@@ -444,3 +444,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-20 20:23] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-20T20-20-36.log) (turns=12, cost=$0.7122)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-20)
+- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-20): git cannot index `areas/career/drafts/bridgewater-investment-associate-intern-2028.md` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
