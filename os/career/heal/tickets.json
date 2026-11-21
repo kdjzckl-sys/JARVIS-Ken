@@ -271,13 +271,13 @@
   "key": "standing/MARKETS (Bank of China)",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
+  "note": "applied by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes' (retry after Word-settle fix): ok boc_mkd 9.25pt  Lionel, Kenneth Resume - MARKETS (Bank of China).docx   bottom slack 0.46\" | PDF: C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - MARKETS (Bank of China).pdf",
   "opened": "2026-11-21 12:25",
   "owner": "",
   "seen": "2026-11-21 12:47",
-  "status": "deferred",
+  "status": "resolved",
   "title": "standing resume 'MARKETS (Bank of China)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:47"
+  "updated": "2026-11-21 13:01"
  },
  "rd-6a8738": {
   "auto_ok": true,
@@ -306,13 +306,13 @@
   "key": "standing/STRATEGY",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
+  "note": "applied by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes' (retry after Word-settle fix): ok strategy 10.25pt  Lionel, Kenneth Resume - STRATEGY.docx   bottom slack 0.58\" | PDF: C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - STRATEGY.pdf",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:47",
-  "status": "deferred",
+  "seen": "2026-11-21 13:01",
+  "status": "resolved",
   "title": "standing resume 'STRATEGY': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:47"
+  "updated": "2026-11-21 13:02"
  },
  "rd-723d27": {
   "auto_ok": true,
@@ -341,13 +341,13 @@
   "key": "ats/Scotiabank IB",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
+  "note": "applied by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes' (retry after Word-settle fix): ok scotia   9.75pt  slack 0.64\"  Lionel, Kenneth Resume - Scotiabank IB.pdf",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:47",
-  "status": "deferred",
+  "seen": "2026-11-21 13:01",
+  "status": "resolved",
   "title": "ats resume 'Scotiabank IB': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:47"
+  "updated": "2026-11-21 13:03"
  },
  "rd-a23862": {
   "auto_ok": true,
@@ -376,13 +376,13 @@
   "key": "standing/S&T (Evercore ISI)",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
+  "note": "applied by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes' (retry after Word-settle fix): ok evercore_isi 9.75pt  Lionel, Kenneth Resume - S&T (Evercore ISI).docx   bottom slack 0.62\" | PDF: C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T (Evercore ISI).pdf",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:47",
-  "status": "deferred",
+  "seen": "2026-11-21 13:01",
+  "status": "resolved",
   "title": "standing resume 'S&T (Evercore ISI)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:47"
+  "updated": "2026-11-21 13:04"
  },
  "rd-dcd358": {
   "auto_ok": true,
@@ -411,13 +411,13 @@
   "key": "standing/IB (Scotiabank)",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
+  "note": "applied by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes' (retry after Word-settle fix): ok scotia_ib 9.75pt  Lionel, Kenneth Resume - IB (Scotiabank).docx   bottom slack 0.49\" | PDF: C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - IB (Scotiabank).pdf",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:47",
-  "status": "deferred",
+  "seen": "2026-11-21 13:01",
+  "status": "resolved",
   "title": "standing resume 'IB (Scotiabank)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:47"
+  "updated": "2026-11-21 13:05"
  },
  "rd-fa9239": {
   "auto_ok": true,

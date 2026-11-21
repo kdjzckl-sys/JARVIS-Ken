@@ -6,8 +6,9 @@ kicker: A free playbook for law firms
 audience: Managing partners, COOs and firm administrators of 20 to 200 lawyer firms, NJ and NY first
 match: law firm|attorney|legal|law office|law group|esq|llp|counsel
 title_suffix: for Law Firms
+precall: a 90-day anonymized export of new-matter requests from your intake or conflicts system, with the dates the request came in, conflicts cleared, the engagement letter was signed and the matter opened, and no client names
 icp: Law firms with 20 to 200 lawyers, NJ and NY first, usually with a COO or firm administrator and no in-house IT team. The buyer is the managing partner or COO. The new business intake lead, the docketing lead and the billing director each own one fix.
-cta: Book the free 20-minute call. Send nothing but your office list, and we will find your top leak together.
+cta: Book the free 20-minute call. Send an anonymized 90-day export of new-matter requests, and we will read it before we talk.
 ---
 
 Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
@@ -24,7 +25,7 @@ Clients rarely leave a law firm over the law. They leave over a request that sat
 
 At 20 to 200 lawyers the same four leaks show up in the same places, here in a law firm's words.
 
-- **The matter that takes too long to open.** It hides between the client's first request, the intake form, the conflicts search, the engagement letter and the matter number. Associates often start work before the number exists.
+- **The matter that takes too long to open.** It hides between the client's first request, the intake form, the conflicts search, the engagement letter and the matter number. Associates often start work before the number exists, and some of that time is never billed.
 - **The date nobody explained.** It hides between the docketing system and the responsible attorney, and in the client who learns a date moved from the other side.
 - **The bill that did not match the budget.** It hides in time entered late, scope that grew on a call, and invoices an outside counsel guideline rejects.
 - **The matter the client cannot see into.** It hides in the weeks between big events, when the only update is the one the client has to ask for.
@@ -63,9 +64,9 @@ At a firm of 20 to 200 lawyers the chain is usually:
 Larger firms run steps 2 and 3 on Intapp Intake and Conflicts or a billing system's intake module, with documents in iManage or NetDocuments. Intapp describes its products as questionnaires, risk scoring, approval routing and engagement letter collection. That is the vendor's description, not a measured result. Smaller firms often use Clio or PracticePanther.
 
 - **The form is incomplete.** A search cannot run until the form names the adverse parties, related entities and the corporate family. The form goes back and forth.
-- **The hit is not cleared.** A search returns hits. A responsible partner has to review each one, and a waiver or consent may be needed. That partner is in court or travelling.
+- **The hit is not cleared.** A conflicts analyst usually runs the search and triages it. A responsible partner reviews each real hit, and a waiver, consent or ethical screen may be needed. That partner is in court or travelling.
 - **The letter is late.** In New York, 22 NYCRR 1215.1 requires a written letter of engagement before the representation begins, or within a reasonable time after. It must explain the scope, the fees, expenses and billing practices and, where applicable, the right to fee arbitration under Part 137. Section 1215.2 exempts fees expected under $3,000 and services of the same general kind the client already paid for.
-- **The work starts anyway.** An associate begins on the general counsel's email. The time is entered, moved, then written off.
+- **The work starts anyway.** An associate begins on the general counsel's email. Most firms park that time on a pending number and transfer it once the matter opens. It is lost when the matter is declined or conflicted out, when the client never authorized pre-engagement work, or when it posts too late for the client's e-billing window. Work done before the search clears is also an ethics exposure, not only a fee one.
 
 A prospective client is covered by Rule 1.18. New York's text: a person who consults a lawyer "about the possibility of forming a client-lawyer relationship with respect to a matter is a prospective client," and the lawyer "shall not use or reveal" what was learned. Rule 1.18(d)(2) asks for "reasonable measures to avoid exposure to more disqualifying information than was reasonably necessary." In plain terms: do not invite confidential documents before the preliminary search clears.
 
@@ -75,7 +76,7 @@ A prospective client is covered by Rule 1.18. New York's text: a person who cons
 
 1. A request log with an age on each request, owned by one person, not one partner's inbox.
 2. An intake form that cannot be submitted without adverse parties, related entities and the client's corporate family.
-3. A rule for a hit that sits uncleared: it moves to a second reviewing partner after a time you set.
+3. A rule for a hit that sits uncleared: it moves to conflicts counsel, your general counsel or the new business intake committee after a time you set. A waiver or consent letter is its own tracked step.
 4. The engagement letter drafted from the intake form the moment the search clears, not after a call.
 5. A holding message to the client the same day, which says what you need and what you do not want yet (template 1).
 
@@ -104,8 +105,9 @@ Composites, not real quotes.
 
 ### Where it hides in your workflow
 
-A firm of this size usually has a rules-based docketing system run by a docketing department. CompuLaw and CourtAlert are two names. Dates also live in the practice system and in partners' calendars. The gap is three handoffs.
+A firm of this size usually has a rules-based docketing system run by a docketing department. CompuLaw and CourtAlert are two names. Dates also live in the practice system and in partners' calendars. The gap is four handoffs.
 
+- **The court or the other side to docketing.** A court notice, an e-filing notification or opposing counsel's email lands in one attorney's inbox and never reaches the docketing department. The rule-based calculation then runs on a date that was never entered, and nobody else checks the entry.
 - **Docketing to the attorney.** Nobody confirms the responsible attorney saw the entry, or that the date was recomputed after an order.
 - **The attorney to the client.** An adjourned date reaches the client when the attorney next has a minute.
 - **The client's own dates.** A signature, a document or a payment the client controls sits in an email thread.
@@ -116,14 +118,14 @@ A missed deadline is a different event from an adjourned one. It goes to your ge
 
 ### The fix, in order
 
-1. One acknowledgement step: every new docket entry is confirmed by the responsible attorney, or it goes on a daily exception list.
+1. One intake point for every court notice, e-filing notification and opposing counsel date email, so each reaches docketing, with a second person checking each entry. Then one acknowledgement step: every new docket entry is confirmed by the responsible attorney, or it goes on a daily exception list.
 2. An alert on any docket change, to the responsible attorney and to whoever owns the client relationship.
 3. A same-day rule for adjournments: a short email from the attorney, with the new date and the reason (template 2).
 4. A list of client-controlled dates on each transactional matter, with the name of the person who chases each one.
 
 ### What your system already does, and where it stops
 
-Docketing systems compute dates from rules and remind. They stop at the handoff: whether the attorney read it and whether the client heard.
+CompuLaw and CourtAlert compute dates from rules and remind. They stop at the handoff: whether the notice was entered at all, whether the attorney read it and whether the client heard. Audit which notices reach docketing and which sit in an inbox.
 
 > **Where AI helps, where a person decides.** Software can list unacknowledged entries, draft an adjournment note and remind the owner of a client date. A person decides the new date, what to tell the client and whether a missed date goes to general counsel.
 
@@ -222,7 +224,7 @@ Score each question 0, 1 or 2. Zero means never, one means sometimes, two means 
 |---|---|---|
 | Does every new request get a log entry with an owner and an age, the same business day? | Matter opening | |
 | Is the intake form blocked until adverse parties, related entities and the client's corporate family are filled in? | Matter opening | |
-| Does a hit sit uncleared past your limit without moving to a second partner? (Score 2 if it moves.) | Matter opening | |
+| Does a hit that sits uncleared past your limit move to conflicts counsel or the intake committee? (Score 2 if it moves.) | Matter opening | |
 | Is the engagement letter drafted from the intake form as soon as the search clears? | Matter opening | |
 | Do you know how many hours were worked before the matter number existed, last quarter? | Matter opening | |
 | Does every docket entry get acknowledged by the responsible attorney? | Dates | |
@@ -252,7 +254,7 @@ The free 20-minute call at the end covers how we would read your firm.
 
 I will not hand you an industry average. I found no verified published figure for any of these leaks at law firms. Fill this in once per practice group.
 
-**Leak 1: time worked before the matter opens.**
+**Leak 1: time worked before the matter opens and never billed.** Pre-open time is often parked and transferred, so only the share written off or never entered counts as lost.
 
 | Input | Where it lives | Your number |
 |---|---|---|
@@ -260,15 +262,16 @@ I will not hand you an industry average. I found no verified published figure fo
 | Share with time entered before the open date (B) | Timekeeping, before open date | ____ |
 | Average hours worked before the open (C) | Same | ____ |
 | Average realized rate (D) | Realization report | ____ |
-| Monthly fees at risk: A x B x C x D | | ____ |
+| Share of that time written off or never entered (E) | Write-off and transfer reports | ____ |
+| Monthly fees lost: A x B x C x D x E | | ____ |
 
 **Leak 3: bills reduced or rejected.**
 
 | Input | Where it lives | Your number |
 |---|---|---|
-| Invoices reduced, rejected or written down per month (E) | Billing, e-billing rejection log | ____ |
-| Average dollars lost each time (F) | Same | ____ |
-| Monthly fees at risk: E x F | | ____ |
+| Invoices reduced, rejected or written down per month (M) | Billing, e-billing rejection log | ____ |
+| Average dollars lost each time (N) | Same | ____ |
+| Monthly fees at risk: M x N | | ____ |
 
 **Leak 4: status contacts.**
 
@@ -290,7 +293,7 @@ Leak 2 is a count first: dates moved or missed per month, and which clients they
 | Profit per month: L x J | ____ |
 | Per equity partner per year: L x J x 12 / K | ____ |
 
-> **Invented example.** Not a client, an average or a benchmark. A firm opens 30 matters a month. 40 percent have time worked before the open, averaging 6 hours, at a $450 realized rate. Fees at risk: 30 x 0.40 x 6 x $450 = $32,400 a month. Suppose it fixes half: $16,200. Assume 90 percent reaches profit, also invented: $14,580 a month, $174,960 a year. With 20 equity partners, $8,748 each a year. Some pre-open time may not be billable at all, so your records give the real inputs.
+> **Invented example.** Not a client, an average or a benchmark. A 60-lawyer firm opens 80 matters a month. 30 percent have time worked before the open, averaging 5 hours, at a $400 realized rate. That is 80 x 0.30 x 5 x $400 = $48,000 of pre-open time a month. Most of it is transferred to the matter. Suppose 25 percent is written off or never entered: $12,000 a month, $144,000 a year of fees lost. Fix half and assume 90 percent reaches profit, also invented: $5,400 a month, $64,800 a year for the firm. Your records give the real inputs, and the risk of work done before a conflict clears is on top of the fee number.
 
 <!-- pagebreak -->
 
@@ -349,11 +352,11 @@ Edit them and send from the responsible attorney. These go by email, not text.
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** Optional: your office list and the systems you run. Nothing else. No files, no logins.
+**What to send before the call.** A 90-day anonymized export of new-matter requests from your intake or conflicts system, with the dates the request came in, conflicts cleared, the engagement letter was signed and the matter opened, and no client names. Pull it read-only from the system you already use. No client names, no matter content, no logins.
 
-**What we do before it.** We read your public Google reviews and sort them into the four leaks.
+**What we do before it.** We read it before we talk. We work out the median days for each stage of the chain and which stage holds the most days.
 
-**What you leave with.** Your top leak, its rough monthly cost on your numbers, and a straight answer on whether to fix it yourself or with help. No price on the page: the fee is fixed by size, quoted on the call, and credited to the build.
+**What you leave with.** Your biggest leak, what it costs on your numbers, and a straight answer on whether to fix it yourself or with help. No price on the page: the fee is fixed by size, quoted on the call, and credited to the build.
 
 <!-- pagebreak -->
 
