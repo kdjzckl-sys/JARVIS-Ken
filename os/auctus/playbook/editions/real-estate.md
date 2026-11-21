@@ -194,7 +194,7 @@ The agent thinks the hard part is done. The client thinks it just began. In your
 2. A status message at each milestone: what happened, what is next, what the client does by when.
 3. A weekly check-in when nothing has changed. Never guess at an appraisal, a lender decision or what a finding means.
 4. With each inspection report, send the inspector's own summary and tell the client to call the inspector. Do not write the interpretation. That is your E&O carrier's line.
-5. A named owner for every file, and a dashboard of files with no client message in seven days.
+5. A named owner for every file, the coordinator where you have one, and a dashboard of files with no client message in seven days. Count only messages in CRM texting, the transaction portal or a coordinator copy. Personal-cell texts are invisible.
 
 > **Where AI helps, where a person decides.** AI can draft each milestone message from the dates, remind agents to key in lender dates, and flag quiet files. A person reads it before it goes and takes any call that starts with "I'm worried."
 
@@ -362,4 +362,4 @@ All accessed 2026-11-21 unless noted.
 
 I found no study of reminders for showings, and no current figure for how fast brokerages answer leads.
 
-This playbook is general information, not legal advice. Federal rules apply in every state. S
+This playbook is general information, not legal advice. Federal rules apply in every state. State licensing, advertising, agreement and disclosure rules differ. Talk to your counsel before you change your templates or messaging.

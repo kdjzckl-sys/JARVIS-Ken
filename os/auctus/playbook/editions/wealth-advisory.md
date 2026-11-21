@@ -7,6 +7,7 @@ audience: Founders, COOs and chief compliance officers of SEC-registered investm
 match: wealth|RIA|registered investment advis|investment advis|financial advis|asset management|family office|broker-dealer|broker dealer|boutique investment bank|investment bank|private equity|venture|fund manager|capital partners|advisors|advisers
 title_suffix: for Wealth and Advisory Firms
 icp: RIAs (including PE- and VC-backed platforms) and SEC-registered investment advisers with roughly $10M to $250M revenue or 50 to 500 staff, Tri-State and California; buyer is the CEO, managing partner or COO, with the CCO in the room before anything client-facing changes. Dual registrants, broker-dealers and boutique investment banks are served in a sidebar.
+precall: three numbers from your own records: the median reply time to a client request, your first-pass NIGO rate, and the transfers open more than 10 business days
 ---
 
 **General operations guidance, not legal or compliance advice. Have your firm's chief compliance officer review any client-facing template in this playbook before you use it.**
@@ -75,7 +76,7 @@ At most RIAs your size, new households come from CPA and attorney introductions,
 
 > **Quick win this week.** Take the last 30 introductions and inquiries. Note when each arrived and when a named person first replied. Write down the longest gap.
 
-> **Watch out.** Every automated message is a firm record. An adviser must keep written communications sent and received that relate to advice, recommendations, the movement of funds or securities, and orders (17 CFR 275.204-2(a)(7)). Send only from a channel your firm archives. A form reply that goes to more than one prospect and offers your services can be an "advertisement" under 206(4)-1(e)(1)(i), which covers a communication to more than one person that offers advisory services to prospects. A personal reply is different. Ask compliance how each template is classified, and keep advertisement copies under 204-2(a)(11).
+> **Watch out.** Every automated message is a firm record. An adviser must keep written communications sent and received that relate to advice, recommendations, the movement of funds or securities, and orders (17 CFR 275.204-2(a)(7)). Send only from a channel your firm archives. A form reply that goes to more than one prospect and offers your services can be an "advertisement" under 206(4)-1(e)(1)(i), which covers a communication to more than one person that offers advisory services to prospects. A personal reply is different. Ask compliance how each template is classified, and keep advertisement copies under 204-2(a)(11). Texting and WhatsApp from an adviser's personal phone are not an archived channel. Ask one more question before you route a CPA introduction: is the CPA paid, or do you send referrals back? Either can make it a compensated endorsement under 206(4)-1(b), with disclosures, a written agreement above a small threshold and an oversight file. Have compliance confirm before routing.
 
 <!-- pagebreak -->
 

@@ -64,7 +64,7 @@ The quote is built in the ERP, or retyped from a spreadsheet, or emailed as a PD
 
 The other seam is outside to inside. The outside rep promises a price or date in the field. Inside builds the quote the next day. Neither records the promise.
 
-> **The number to pull.** Three, from the open quote report and RFQ log. One: median and slowest 10 percent of time from RFQ received to quote sent, by rep and by stock versus non-stock. Two: quotes that expired with no second touch, and their gross margin dollars. Three: hit rate by rep. A target I suggest: every stock quote gets a named reply the same business day, and every quote over your own dollar line gets a second touch before it expires.
+> **The number to pull.** Three, from the open quote report and RFQ log. One: median and slowest 10 percent of time from quote entered to quote sent, by rep and by stock versus non-stock, from the ERP. For the last 20 RFQs, also time from received to sent, from the inbox. Count the RFQs that came by phone or text and never got entered. Two: quotes that expired with no second touch, and their gross margin dollars. Three: hit rate by rep. A target I suggest: every stock quote gets a named reply the same business day, and every quote over your own dollar line gets a second touch before it expires.
 
 ### The fix, in order
 
@@ -75,7 +75,7 @@ The other seam is outside to inside. The outside rep promises a price or date in
 5. A lost-sale reason on every quote that closes without an order: not in stock, price, lead time, went elsewhere. Review it monthly.
 6. An expiry date and what is included, written on every quote.
 
-> **Rule of thumb.** What your system already does, and where it stops. Epicor says Prophet 21 applies contract pricing in quote and order entry (vendor brochure), so the question is not whether the ERP can quote. It is whether anyone works the open quote report, whether the lost-sale reason is required or optional, and whether the manufacturer wait is a status or a sticky note. Eclipse, Infor, NetSuite and Sage each have their own quote screens. Ask your admin what is on and who reads it.
+> **Rule of thumb.** What your system already does, and where it stops. Prophet 21, Eclipse, Infor, NetSuite and Sage each keep a quote record with a date entered, a sent date and a status, and each can list open quotes by age. So the question is not whether the ERP can quote. It is whether anyone works the open quote report by age and dollar value, whether the lost-sale reason is required or optional, and whether the manufacturer wait is a status or a sticky note. The hour an RFQ arrived is in the inbox, not the ERP. Ask your admin what is on and who reads it.
 
 > **Where AI helps, where a person decides.** Software can read the RFQ, find the item and customer, draft the quote from your price record, send the acknowledgment, flag quotes with no second touch and draft the follow-up. A person prices anything off-matrix, chases the manufacturer and speaks to a large account. Nothing that commits a price goes out unread.
 
@@ -98,7 +98,7 @@ Composites, not real quotes.
 
 ### Where it hides in your workflow
 
-The promise is made at order entry, before the warehouse or the vendor confirms. A special-order line carries a vendor lead time that was a guess. The vendor's PO acknowledgment arrives with a different date and sits in the buyer's inbox. A backorder updates the ERP and the customer is not told. A partial shipment goes out and the customer sees two invoices they did not expect.
+The promise is made at order entry, before the warehouse or the vendor confirms. A special-order line carries a vendor lead time that was a guess, often from an item or vendor record nobody has updated in a year. The vendor's PO acknowledgment arrives with a different date and sits in the buyer's inbox. A backorder updates the ERP and the customer is not told. A partial shipment goes out and the customer sees two invoices they did not expect.
 
 Delivery windows and will-call are their own seam. The route is built the night before. A customer who asked for a morning window learns at 2 p.m. that it is afternoon. A will-call order shows "ready" and the counter does not know the customer was told 10 a.m.
 
@@ -357,4 +357,4 @@ I did not verify how Prophet 21, Eclipse, Infor, NetSuite or Sage configure quot
 
 ---
 
-**Disclaimer.** This playbook is general information for distributors anywhere in the United States. It is not legal advice. Rules on quotes, contract formation, texting and customer data differ by state. Talk to your counsel before you change quote terms, pricing practices or customer messaging. Every customer line here is a composite written to show a pattern, not a quote from a real person.
+**Disclaimer.** This playbook is general information for distributors anywhere in the United States. It is not legal advice. Rules on quotes, contract formation, texting and customer data differ by state. Talk to your counsel before you change quote terms, pricing practices or customer messaging. Every customer line here is a com
