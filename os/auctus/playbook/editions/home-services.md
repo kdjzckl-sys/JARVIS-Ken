@@ -13,7 +13,7 @@ Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctu
 
 ## The short version
 
-Your trucks are not the problem. The money leaks in the handoffs: the call to the CSR, the CSR to the dispatch board, the tech to the comfort advisor, the install to the invoice, the sale to the renewal. With several branches, nobody sees all five at once.
+Your trucks are not the problem. The money leaks in the handoffs: call to CSR, CSR to dispatch board, tech to comfort advisor, install to invoice, sale to renewal. With several branches, nobody sees all five at once.
 
 The four leaks, in your words:
 
@@ -28,7 +28,7 @@ After 90 minutes you will have scored all four, priced each from your own number
 
 ## How to use this
 
-For the owner, GM, call-center manager or dispatch manager. Set aside 90 minutes. Score first, then run the worksheet.
+For the owner, GM, call-center manager or dispatch manager. Set aside 90 minutes. Score first, then the worksheet.
 
 Pull these first:
 
@@ -74,7 +74,7 @@ The queue you staffed for April does not survive the first heat wave or cold sna
 
 **What your system already does, and where it stops.** Your platform logs calls and books jobs. It does not decide who owns the abandoned-call list on Monday or whether the bottom CSR gets coaching. ServiceTitan's Speed to Lead texts new web and lead-service leads and can book on the dispatch board, but only for Max and Virtual Agent customers. Its claim that a lead waiting five minutes is less likely to convert comes with no data. Measure your own.
 
-> **Where AI helps, where a person decides.** AI can answer overflow and after-hours calls, collect the address and the problem, offer real slots from the board, and score every call for booking behavior. A person decides what is a true emergency, who gets bumped for it, and how to coach a CSR.
+> **Where AI helps, where a person decides.** AI can answer overflow and after-hours calls, collect the address and problem, offer real slots from the board and score calls for booking behavior. A person decides what a true emergency is and how to coach a CSR.
 
 > **Quick win this week.** Pull last Saturday's abandoned calls. Call back every one that left a number. Count how many still needed a tech.
 
@@ -84,7 +84,7 @@ The queue you staffed for April does not survive the first heat wave or cold sna
 
 ## Leak 2: The window the tech missed costs you the review and the repeat call
 
-The customer took the morning. The window was 8 to 12. At 12:15 nobody had called.
+The window was 8 to 12. At 12:15 nobody had called.
 
 ### What it sounds like
 
@@ -109,7 +109,7 @@ The board shows a plan. The first job runs long and the 11:00 slips to 1:30. The
 
 **What your system already does, and where it stops.** ServiceTitan's help says it texts or emails that a tech is on the way when the first tech is dispatched, with an optional tracking link that needs native GPS on each device and a default SMS number. Its reminders send one per appointment. Housecall Pro's help says job notifications, including On my way, are on by default once you are approved for texting. FieldEdge's pages list ETA alerts and reminders, but they are marketing pages and I could not confirm the settings. None of them decides who moves the window when a job runs long. That is a dispatch rule.
 
-> **Where AI helps, where a person decides.** AI can draft the running-late message from the board, warn dispatch when a job's elapsed time will push the next window, and rebuild the day's route after a surge. A person decides whose job gets bumped and what a twice-rescheduled customer is owed.
+> **Where AI helps, where a person decides.** AI can draft the running-late message, warn dispatch when a job will push the next window and rebuild the route after a surge. A person decides whose job gets bumped.
 
 > **Quick win this week.** Open the three worst-reviewed visits from last month. Find the first slip on each. Was the customer told before the window closed?
 
@@ -148,7 +148,7 @@ I found no verified figure on how often installs change price. This leak runs on
 
 **What your system already does, and where it stops.** Your platform holds an estimate, a signature and an invoice. It will not stop a crew from starting before the add-on is signed. That is a rule, and someone has to own it.
 
-> **Where AI helps, where a person decides.** AI can draft the add-on from the install lead's photos and notes, price it from your price book and chase the signature. A person decides whether to absorb a small cost to protect a customer and handles a dispute.
+> **Where AI helps, where a person decides.** AI can draft the add-on from the install lead's photos, price it from your price book and chase the signature. A person decides whether to absorb a small cost and handles a dispute.
 
 > **Quick win this week.** List open installs where changed work started with no signed add-on. Get them signed before the crew leaves.
 
@@ -183,7 +183,7 @@ A tech flags a failing system. A comfort advisor leaves good, better and best op
 
 **What your system already does, and where it stops.** Your platform stores the estimate, the agreement and the reminder, and FieldEdge's pages list automated service reminders. It does not decide that the day-14 close-out is the advisor's job.
 
-> **Where AI helps, where a person decides.** AI can draft each follow-up from the proposal, schedule tune-ups in route order, and flag the estimates most likely to still be open. A person makes the pricing and financing call and handles the customer who says the quote was too high.
+> **Where AI helps, where a person decides.** AI can draft each follow-up from the proposal and schedule tune-ups in route order. A person makes the pricing and financing call.
 
 > **Quick win this week.** Sort open estimates by age. Call the five oldest, with the advisor's name on the message.
 
@@ -264,9 +264,9 @@ Split everything by job type. A $450 service call, a $240 membership and a $12,0
 >
 > Leak 1: 800 x 0.10 x $450 = $36,000 a month per branch, so $108,000 across three, or $1,296,000 a year as an upper bound. At a 35% contribution margin (G, invented) that is $453,600. At a 5x multiple, also invented, that is about $2.27 million of value.
 >
-> Leak 4, estimates: 60 replacement presentations a month per branch (P). The best branch closes 40%, the other three 37%. Average replacement $12,000 (R). 60 x 0.03 x $12,000 = $21,600 a month per branch, so $64,800 across three, or $777,600 a year. Membership: 2,000 members per branch, best renewal 82% against 76%, $240 a year. 2,000 x 0.06 x $240 = $28,800 a year per branch, so $86,400 across three.
+> Leak 4, estimates: 60 replacement presentations a month per branch (P). The best branch closes 40%, the other three 37%. Average replacement $12,000 (R). 60 x 0.03 x $12,000 = $21,600 a month per branch, so $64,800 across three, or $777,600 a year. Membership: 2,000 members per branch, renewal 82% best against 76%, $240 a year, so 2,000 x 0.06 x $240 = $28,800 a year per branch.
 >
-> Leak 3: 240 installs a year per branch. The best branch has changed work started before signature on 6 of them, the others on 18. Written off per instance $900. The three branches lose 54 x $900 = $48,600 a year. At the best rate they would lose $16,200, a gap of $32,400.
+> Leak 3: 240 installs a year per branch. Changed work starts before signature on 6 at the best branch and 18 at each other branch, $900 written off each time. The three lose 54 x $900 = $48,600 a year, against $16,200 at the best rate.
 
 <!-- pagebreak -->
 
@@ -280,7 +280,7 @@ Split everything by job type. A $450 service call, a $240 membership and a $12,0
 
 **Week 4: review.** Owner: GM. Pull the same numbers by branch. Keep what moved, drop what did not.
 
-Timing matters. Do not start in the middle of January or the first heat wave. Measure in a shoulder season, when the queue is quiet enough to change the process.
+Do not start in January or the first heat wave. Measure in a shoulder season.
 
 Put one leak number on each branch manager's scorecard. What nobody is reviewed on gets switched off the first busy week.
 
@@ -293,33 +293,32 @@ Automation speeds up a process. It does not create one.
 1. **One source of truth.** Calls, jobs, estimates and agreements live in your field platform or in systems that sync.
 2. **A named owner for each leak.** One person, not "the branches."
 3. **Settings already checked.** Confirm what your platform sends before you buy another tool.
-4. **Someone answers the replies.** A fast text promises a fast answer.
-5. **Consent.** Permission to text, with opt-out language on every message.
-6. **A price book.** Add-ons need a standard price to approve.
-7. **Contracts that match the process.** Have counsel read them, including the cooling-off notice.
-8. **A 30-day baseline.**
+4. **Consent.** Permission to text, with opt-out language on every message.
+5. **A price book.** Add-ons need a standard price to approve.
+6. **Contracts that match the process.** Have counsel read them, including the cooling-off notice.
+7. **A 30-day baseline.**
 
-If four or more are false, fix them first. It is cheaper.
+If three or more are false, fix them first.
 
 <!-- pagebreak -->
 
 ## How we handle your data
 
-> **Rule of thumb.** Anything that reaches us comes under an NDA first. We work from read-only exports, never from logins we keep. Client data is processed only with Anthropic's Claude under Anthropic's Commercial Terms, which say Anthropic may not train models on Customer Content from its services (Section B, effective June 17, 2025; read the current text at anthropic.com/legal/commercial-terms before you rely on this). We delete your data at the end of the engagement if you ask. If a project involves customer payment or financing data, we agree handling terms in writing before any access. Call recordings stay within the consent your callers were given.
+> **Rule of thumb.** An NDA comes before any access. We work from read-only exports, never from logins we keep. Client data is processed only with Anthropic's Claude under its Commercial Terms, which say Anthropic may not train models on Customer Content from its services (effective June 17, 2025; read the current text at anthropic.com/legal/commercial-terms). We delete your data at the end of the engagement if you ask. If customer payment or financing data is involved, we agree handling terms in writing first. Call recordings stay within the consent your callers were given.
 
 <!-- pagebreak -->
 
 ## What a diagnostic looks like for a home services company
 
-**What we read.** Call metrics and the unbooked and abandoned list, dispatch and arrival data, installs with original and final paperwork, open estimates, the membership list and Google reviews by branch. We work from the reports you already run.
+**What we read.** Call metrics, dispatch and arrival data, installs with original and final paperwork, open estimates, the membership list and Google reviews by branch, from reports you already run.
 
 **What you get.** The four leaks ranked by cost, branch by branch. A scorecard per branch. A fix order and a written plan for the first fix. An honest answer if your own team should do it.
 
-**How long.** About a week for up to ten branches. Two to three weeks for a larger group.
+**How long.** About a week for up to ten branches.
 
 **What it costs.** The fee is fixed by size, quoted on the call and credited to the build.
 
-I will not promise a result. Auctus has no client results to quote, and I will not guess in writing.
+I will not promise a result or quote one I do not have.
 
 <!-- pagebreak -->
 

@@ -15,7 +15,7 @@ Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctu
 
 ## The short version
 
-Clients judge your brokerage on four things between your agents and them: whether anyone called back, whether the seller heard anything, whether the numbers stayed the numbers, and whether anyone said a word between accepted offer and closing. None is a skill problem. Each is a gap in how information moves, and at your size nobody sees all of it.
+Clients judge your brokerage on four things between your agents and them: whether anyone called back, whether the seller heard anything, whether the numbers stayed the numbers, and whether anyone said a word between accepted offer and closing. None is a skill problem. Each is a gap in how information moves.
 
 Your CRM already alerts. Your showing tool already confirms. The leak is usually not a missing tool. It is an alert nobody acts on and nobody checks.
 
@@ -68,8 +68,7 @@ The leak is on the first group. Count it before you size anything.
 1. A buyer inquires on your site at 8:40 on a Saturday night.
 2. The CRM creates the record and alerts the assigned agent, who is at an open house.
 3. The claim window passes, or nobody set one. The lead stays put or drifts into a pond nobody works.
-4. The agent sees it Monday, or never. The buyer already inquired on three other listings.
-5. Nobody can see it sat, because "assigned" looks the same as "handled."
+4. The agent sees it Monday, or never. Nobody can tell, because "assigned" looks like "handled."
 
 **What your system already does, and where it stops.** Follow Up Boss, kvCORE and Lofty each offer alerts, claim windows or ponds, and reassignment rules in some form. I did not test every current plan, so your admin confirms yours. They cannot make an agent act on the alert or a manager read the report. So the first job is an audit: is the rule on, what are the minutes, who reads the exceptions?
 
@@ -81,7 +80,7 @@ The leak is on the first group. Count it before you size anything.
 2. Set the re-route rule on company leads only, and put it in your agent policy. For agent-owned leads, report to the agent and team lead.
 3. Name one queue owner per office. If you run an ISA team, the ISA owns it.
 4. Publish a weekly list of leads untouched past the timer, by agent. Managing brokers read it Monday. An agent on it three weeks running has a conversation.
-5. Ask your texting vendor whether your number needs carrier registration before it sends. Unregistered business texts can get filtered. I have not verified the current carrier rules.
+5. Ask your texting vendor if your number needs carrier registration first. I have not verified the current rules.
 
 > **Where AI helps, where a person decides.** AI can send the first text, answer "is it still available," collect a timeline and log it. A person decides who gets the lead, takes the call, and handles price, offers and fair housing. A bot that asks about budget may start the New Jersey disclosure clock below.
 
@@ -104,10 +103,9 @@ A listing pays for the signs. Showing requests arrive by text, portal and tool, 
 **Where it hides in your workflow.**
 
 1. A showing request lands by portal link or text to the agent.
-2. The showing tool confirms with the listing side. The agent's calendar may not carry it.
+2. The showing tool confirms. The agent's calendar may not carry it.
 3. Showings stack across town. The second cannot start on time and the buyer finds out by waiting.
-4. Feedback comes in or does not. Nobody sends the seller a summary.
-5. Days on market climb and the price talk happens by phone, late, with no activity data.
+4. Feedback comes in or does not. Nobody sends the seller a summary, and the price talk happens late, by phone, with no activity data.
 
 Lateness is forgivable. Silence gets written down. A seller who hears nothing for three weeks lists with the next brokerage.
 
@@ -121,11 +119,8 @@ Lateness is forgivable. Silence gets written down. A seller who hears nothing fo
 2. A dashboard of listings with no seller message in seven days, by office.
 3. Offer the agent tools, do not mandate them: a saved running-late reply, calendar sync, an on-my-way text. Contractors adopt what is easier than what they do now, and top producers adopt what wins listings.
 4. At open houses, a posted office number to call. Two-person staffing is a safety option you offer.
-5. For commercial, the same for site tours and tenant meetings.
 
 > **Where AI helps, where a person decides.** AI can assemble the seller report, draft reminder and running-late texts, and flag quiet listings. A person decides pricing advice, whether to move a showing, and every word about value.
-
-> **Quick win this week.** List your 20 oldest active listings. Write the date of the last seller update on each. Anything over seven days gets a call today.
 
 > **Watch out.** Fair Housing applies to showing and listing messages. 42 U.S.C. 3604(c) bars a notice or advertisement for a dwelling that indicates a preference or limitation based on race, color, religion, sex, handicap, familial status or national origin. Keep automated text to time, place and logistics. Source: https://www.law.cornell.edu/uscode/text/42/3604
 
@@ -143,8 +138,7 @@ Lateness is forgivable. Silence gets written down. A seller who hears nothing fo
 
 1. An agent gives a seller a net-proceeds figure by text before the attorneys have negotiated anything.
 2. An agent tells a buyer what closing will cost. The lender's Loan Estimate and Closing Disclosure say something else. A text is not the document of record.
-3. A concession, credit or commission cut gets agreed to save the deal. In New Jersey, inspection credits are usually negotiated in writing by the attorneys. The leak is the verbal net sheet against the result, and nobody explaining the gap.
-4. The agent takes a commission haircut at the table to hold the deal. You see it on the closing statement.
+3. A concession, credit or commission cut gets agreed to save the deal, and you see it only on the closing statement. In New Jersey, inspection credits are usually negotiated in writing by the attorneys. The leak is the verbal net sheet against the result, and nobody explaining the gap.
 
 Anchor on the federal documents. The CFPB says lenders deliver the Loan Estimate "within three business days of receiving your application" and the Closing Disclosure "three business days before your scheduled closing." Sources: https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-estimate-en-1995/ and https://www.consumerfinance.gov/owning-a-home/closing-disclosure/
 
@@ -164,12 +158,9 @@ I found no published figure on how often terms move between estimate and close. 
 1. Every estimate is a dated, written document with assumptions, pointing to the lender's Loan Estimate for buyer costs.
 2. Every estimate carries a standard "what could move this number" note.
 3. Every change in terms goes out as a written change the client confirms.
-4. One counsel-approved buyer-agreement explainer, used word for word.
-5. A monthly count by office of commission cuts and concessions at the table.
+4. One counsel-approved buyer-agreement explainer, used word for word. Count commission cuts and concessions monthly by office.
 
 > **Where AI helps, where a person decides.** AI can draft the estimate, add the note and send changes for confirmation. A person decides every number, credit and word about compensation. Do not let software explain commission.
-
-> **Quick win this week.** Have counsel approve one "what could move this number" paragraph and add it to every estimate template.
 
 > **Watch out.** RESPA Section 8, 12 U.S.C. 2607, bars giving or accepting a fee for referring settlement-service business. Payment for services actually performed is excepted, and so is a disclosed affiliated business arrangement, if the client is not required to use the provider and the only return is on ownership. Marketing agreements with lenders or title companies are where brokerages get caught, so counsel reads each one. Source: https://www.law.cornell.edu/uscode/text/12/2607. I did not verify California rules or New York agreement rules, so I do not cite them.
 
@@ -197,7 +188,6 @@ The agent thinks the hard part is done. The client thinks it just began. In your
 2. Review ends, or an attorney disapproves and negotiation starts. The agent hears second-hand.
 3. Inspection contingency. The client gets a long report and a deadline.
 4. Commitment and appraisal run on the lender's clock. Agents rarely key those dates in.
-5. The agent is busy with new leads. Right for the agent, wrong for the client.
 
 **What your system already does, and where it stops.** Your transaction system holds documents and the dates agents enter. It does not know the attorney finished or the lender cleared. So decide who tells the client at each step and who keys the date in. In New Jersey and New York the attorney carries much of the traffic. The agent says what happened, what is next and who has the ball.
 
@@ -207,15 +197,13 @@ The agent thinks the hard part is done. The client thinks it just began. In your
 
 1. A milestone list for attorney states: accepted offer, attorney review start and end, inspection, mortgage commitment, title, clear to close. Name who talks to the client at each: agent, coordinator or attorney.
 2. A status message at each milestone: what happened, what is next, what the client does by when.
-3. A weekly check-in when nothing has changed.
+3. A weekly check-in when nothing has changed. Never guess at an appraisal, a lender decision or what a finding means.
 4. With each inspection report, send the inspector's own summary and tell the client to call the inspector. Do not write the interpretation. That is your E&O carrier's line.
 5. A named owner for every file, and a dashboard of files with no client message in seven days.
 
 > **Where AI helps, where a person decides.** AI can draft each milestone message from the dates, remind agents to key in lender dates, and flag quiet files. A person reads it before it goes and takes any call that starts with "I'm worried."
 
 > **Quick win this week.** Pick 10 open files. Write the date of the last client message on each. Anything over seven days gets a check-in today. Template D is the text.
-
-> **Watch out.** Keep messages to dates and next steps. Do not guess at an appraisal outcome, a lender decision or what an inspection finding means. The consent and Fair Housing notes apply to every text.
 
 <!-- pagebreak -->
 
@@ -276,7 +264,7 @@ I found no industry average I trust. Fill in each office and add them up. Do not
 
 **To the bottom line.** Recovered fee income is not profit. Multiply it by (J - V) / J to get contribution to profit. If you value the brokerage on earnings, one more line: contribution x your EBITDA multiple is the rough value of closing the gap. Use your multiple, not mine.
 
-**The prize is the gap.** Take your best office on a leak and ask what the others recover at its rate. That beats any benchmark, because it is your own business at its best.
+**The prize is the gap.** Ask what your other offices recover at your best office's rate. That beats any benchmark.
 
 > **Invented example.** Not a client, an average or a benchmark. A 12-office brokerage, two routed sources per office per month. Own site: 60 leads, $2,800 company dollar per closed deal, 1.2% lead-to-closed. Paid portal: 60 leads, $1,900 after a referral fee, 0.8%. A worst-four office answers 30 leads per source late or never. A best-eight office, 8 on the site and 7 on the portal. Worst: 30 x 0.012 x $2,800 = $1,008, plus 30 x 0.008 x $1,900 = $456, so $1,464 a month. Best: 8 x 0.012 x $2,800 = $268.80, plus 7 x 0.008 x $1,900 = $106.40, so $375.20. Gap per worst office: $1,088.80 a month. Four offices: $4,355.20 a month, $52,262 a year. At an assumed 40% contribution margin, $20,905 a year to profit. At an assumed 6x earnings multiple, about $125,000 of value. Every input is invented. Put yours in the table.
 
@@ -298,10 +286,10 @@ If 60 percent of one office's complaints are one leak, start there. Clients have
 
 Automation speeds up a process. It does not fix one that does not exist, and it multiplies one that exists in 12 versions.
 
-1. **Data.** Leads, showings and transactions each live in one system, or systems that sync, and lender dates get keyed in.
-2. **Access.** The tool can read your CRM, showing tool and transaction system, and you know who holds the logins.
+1. **Data.** Leads, showings and transactions each live in one system, or systems that sync.
+2. **Access.** The tool can read them, and you know who holds the logins.
 3. **Consent.** You know how each lead agreed to be texted and the record is stored. No record, no text.
-4. **Compliance.** Counsel approved the templates, including the Consumer Information Statement flow and anything on compensation.
+4. **Compliance.** Counsel approved the templates and anything on compensation.
 5. **Agent agreement.** Check what your agreements say about brokerage-sent messages to agents' clients, and what happens if a top producer refuses.
 6. **An owner.** One person per leak, not a committee.
 7. **Someone answers the replies.** Build the queue, escalation and after-hours rule first.
@@ -313,11 +301,9 @@ If three or more are false, fix those first.
 
 ## What a diagnostic looks like for a brokerage
 
-You can do all of this yourself, or have an analyst do it. It gets harder when the fixes must connect your CRM, showing tool, phone system and transaction system across offices.
+You can do all of this yourself. It gets harder when the fixes must connect your CRM, showing tool, phone system and transaction system across offices.
 
 **What we read.** CRM timestamps by source and office, call and text logs, showing and seller-report records, milestone dates, closing statements and your complaint log. We compare your Google reviews to those records. Zillow and Realtor.com reviews usually sit on agent profiles, so we start with the brokerage's Google listing.
-
-**Who we interview.** The principal or CEO, the COO, two or three managing brokers, the transaction coordinator, and a few agents.
 
 **What you get.** A ranked list of leaks by office, each cost on your numbers down to contribution margin, a per-office scorecard, an owner map, and a written plan for the first fix. If the fix is a setting you already pay for, we say so.
 
