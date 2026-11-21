@@ -26,6 +26,7 @@ sourced: 2026-08-09
 applied: ""
 revisit: ""
 cv_variant: AI FOUNDER
+reviewed: "2026-11-21"
 ---
 
 # Quadrillion Labs — Software Engineering Intern (Summer 2027)
@@ -65,9 +66,9 @@ Three more things stack on top:
 **The honest caveats**, because the score should not be read as a sure thing:
 
 - The stated technical bar is *"Strong full-stack or backend engineering experience,
-  **especially with Python**."* His Python is real (services behind Alt. Ego, Auctus client
-  systems) but TypeScript is his primary language. That is a stretch, not a lie, and the
-  packet handles it by leading with shipped systems rather than claiming Python primacy.
+  **especially with Python**."* His resume backs Python in the FOMC engine and as one backend
+  across the 8 shipped systems; TypeScript is his primary language. That is a stretch, not a lie,
+  and the packet leads Python with the FOMC engine rather than claiming primacy.
 - ~12 people and $18.3M raised. A seat here is high-variance. That is a feature at his stage,
   not a bug, but it should be named.
 - Rolling with **no stated deadline**, and posted 2026-07-24. Summer 2027 seats at
@@ -164,7 +165,7 @@ checked against the pypdf text of the attached AI FOUNDER PDF. Read this version
 
 > I built a model of the Federal Reserve's reaction function in dependency-free Python, scored it walk-forward across 233 meetings, then benchmarked it against the fed funds futures strip and published the result: the market priced moves 18.5 points better than I did. I'm a Mathematical Finance sophomore at Seton Hall, and building an experiment, then testing it against something that can beat you, is the work Qualia runs for researchers.
 >
-> The same habit runs through my production work. At Auctus Systems & Ops I architected and shipped an outbound pipeline on Next.js, Node and Postgres: agents source and extract, a deterministic evidence gate decides what can be contacted, and an intent layer ranks what survives. It has produced 970+ verified targets and moved 210+ into active outreach. The gate exists because agent output looks right whether or not it is.
+> The same habit runs through my production work. At Auctus Systems & Ops I architected and shipped an outbound pipeline on Next.js and Node with Postgres underneath: agents source and extract, a deterministic evidence gate decides what can be contacted, and an intent layer ranks what survives. It has produced 970+ verified targets and moved 210+ into active outreach. The gate exists because agent output looks right whether or not it is.
 >
 > Your agents run experiments against real data, so plausible-but-wrong output is the expensive failure, and I've spent this year working on that problem at a smaller scale. My Trading Floor simulator is the other example: calibrating it against 1.2 million real NASDAQ messages falsified five of my parameters before the model passed 59 of 60 checks. That is why I'd pick Agent Engineering. Python is in the FOMC engine and across the backends of the eight systems I've shipped; my web work is React and TypeScript.
 >
@@ -306,3 +307,4 @@ nobody tells you.** Live since **2026-07-24 — 38 days.**
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-20 — OUTCRY workflow: Hall Street Fund coverage lines now say Industrials (Kenneth 11-20: "Industrials is current"); the Merck thesis is described as written.
+- 2026-11-21 reviewer (fresh-context general-purpose pass, assembled by OUTCRY): revised once. Blocking fixes: cut "paying client" (Auctus has projects, 0 paying clients); cut "169 in active outreach" (resume says 210+, now used throughout); cut the Point72 case-study line (not on the AI FOUNDER PDF); cut every Python claim for the evidence gate and intent layer (PDF names no language; Python now leads with the FOMC engine and the "Node, Python, and Postgres backends" line); cut "last eight months", "eighteen months of shipping systems other people depend on" and "weigh the commit history"; "1,100+ packets written" gone with the WOW bullet; "Next.js/Postgres personalization layer" replaced by the resume's Node/Postgres tool-calling mentor; "React-native" now plain "React"; cut the invented "twenty minutes re-deriving a comp set" and both "one PATH stop" lines (now "Hoboken, NJ" only). Opening and generic lines replaced with FOMC/Trading Floor material; Hall Street Fund bullet swapped for FOMC and Trading Floor bullets; cover note states the sandbox-scale and large-codebase gaps. Slop: cover note 0.0 clean, one-liner 0.0 clean. Left for Kenneth: public repo/GitHub link, whether to list the gate as Python on the resume, and the sandbox-at-scale, customer-bugs and desktop-app asks the PDF cannot answer.

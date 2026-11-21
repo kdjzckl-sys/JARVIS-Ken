@@ -1,0 +1,69 @@
+{
+  "slug": "home-services",
+  "seat": "B",
+  "persona": "GM over the call center, dispatch board and install schedule at a 4-branch NJ HVAC/plumbing/electrical company, reading this in the middle of heating season",
+  "scores": {
+    "relevance": 8,
+    "accuracy": 7,
+    "usefulness": 8,
+    "credibility": 6,
+    "clarity": 8,
+    "length": 8,
+    "design_structure": 7,
+    "pull_to_call": 5
+  },
+  "overall": 7,
+  "book_call": "maybe",
+  "why": "This is my week. Bookable-call booking rate by CSR, the Saturday-night after-hours test, the flue liner nobody signed for, the Monday unsold-estimates list, and the cooling-off note my comfort advisors half-know. I'd hand the scorecard to my call center lead tomorrow. But the deck already gives me the 30-day plan, and the only thing I know about the people selling it is a name and a town. Nothing says they've ever sat behind a dispatch board, so I'd do the work myself before I sent them a single number.",
+  "what_would_make_it_yes": "Show me one real shop like mine, multi-branch trades, even unnamed, where you moved booking rate or unsold-estimate close in 30 days. Then tell me in one line what you'd build inside ServiceTitan without me handing you admin keys. With that I'd send the three numbers this week.",
+  "wrong_for_my_industry": [
+    "Opening slide, 'Most days your trucks are not the problem' -> In a January cold snap or a July heat wave in NJ the board is full and capacity IS the problem. A lot of 'didn't book' is no truck, not a CSR miss. The deck does say to count no-capacity calls separately, but that's buried in step 4 of Leak 1 while the opener waves capacity away. Anyone who runs dispatch will read the opener as naive.",
+    "Leak 2 steps, step 3 (install dates, permit, inspection, cancel window) -> That isn't the arrival-window leak. Service windows are dispatch's board, and install dates are the install coordinator's schedule plus the cooling-off rule. Mixing them on one slide muddles who owns what.",
+    "Frontmatter audience includes roofing -> Nothing in the deck is about roofing, and plumbing and electrical only get a passing mention (water heater, panel). It's an HVAC deck with other trades in the label.",
+    "Cooling-off note -> The federal rule is stated correctly. But there's nothing on whether the NJ home improvement rules (N.J.A.C. 13:45A-16, the Contractors' Registration Act 3-day notice) apply to licensed HVACR, master plumber and electrical contractors. That's the first question my owner will ask, and 'ask an attorney' leaves it to me."
+  ],
+  "missing": [
+    "Platform names and report names (ServiceTitan, Housecall Pro, FieldEdge, Successware). 'Your platform' and 'call report' make me wonder if they know where the number actually lives.",
+    "Any real result from a home-services client, even anonymized. Both dollar slides are labeled invented.",
+    "What Auctus actually builds, on what system, and what access it needs to our FSM and phone system.",
+    "Membership lapse from failed autopay or expired cards, plus CSRs offering the membership on every call. That's where my renewal rate actually leaks.",
+    "Answer rate and speed to answer by branch as their own KPI, separate from booking rate.",
+    "Trade-specific install leaks beyond HVAC: generator installs and utility coordination with PSE&G/JCP&L, sewer line excavation change orders.",
+    "How to separate a CSR miss from a no-capacity call on the dispatch board in peak season."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "Before you automate anything (Who we are)",
+      "fix": "Replace the one-line bio with one real before/after from a multi-branch trade shop, a sentence on what you build, and which platforms you work in, including the access you need.",
+      "why": "I get pitched weekly by answering services, AI CSR vendors and ST consultants. Without proof you've done this for someone like me, I don't share numbers, even stripped ones."
+    },
+    {
+      "rank": 2,
+      "where": "Leak 1 / What the leaks cost, on your own numbers",
+      "fix": "Name the platforms and the actual reports: the ServiceTitan calls and booking-rate views, the unsold estimates report, and the Housecall Pro and FieldEdge equivalents.",
+      "why": "Naming the screen tells me you've seen it. 'Call report' tells me you haven't."
+    },
+    {
+      "rank": 3,
+      "where": "Opening statement and 'The call leaks four ways'",
+      "fix": "Make 'no truck available' its own fifth way the call leaks, up front, with a one-line rule for counting it apart from CSR misses. Soften 'trucks are not the problem.'",
+      "why": "In peak season my booking rate drops because the board is full. If you don't separate capacity from CSR performance up front, you'll rank my CSRs on something they don't control."
+    },
+    {
+      "rank": 4,
+      "where": "Tell the customer the hour dispatch knows",
+      "fix": "Move step 3 (install dates, permit, inspection, cancel window) to Leak 3 or the cooling-off note. Replace it with a service-side rule, such as what triggers a window update (job running 30+ minutes long, tech still on a prior call).",
+      "why": "One idea per slide. Arrival windows belong to dispatch and install dates belong to the install coordinator. I run both and still had to reread it."
+    },
+    {
+      "rank": 5,
+      "where": "The proposal sits and the member lapses",
+      "fix": "Add failed-autopay and expired-card lapses, and the CSR membership offer on every booked call, as named leaks with a step each.",
+      "why": "Most of my lapsed members never said no. Their card died. That's the cheapest renewal I'll ever win back, and the deck skips it."
+    }
+  ],
+  "best_part": "Leak 3 plus the cooling-off note: photo to the office, approval link, signature before the crew starts, a standard photo in the price book, and the reminder that an add-on sold on a repair call isn't excluded. My install leads get exactly this wrong.",
+  "cut": "Merge the two invented dollar slides ($36,000 and $21,600) into one slide with both lines. Two full-slide numbers stamped 'invented' weaken the deck instead of selling it.",
+  "stopped_reading_at": "finished"
+}

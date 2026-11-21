@@ -1,0 +1,34 @@
+{
+ "slug": "law-firms",
+ "seat": "A",
+ "persona": "Managing partner of a 60-lawyer New Jersey firm, still carrying a book, with a firm administrator, a part-time GC role and a malpractice renewal every year.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows where a firm leaks: a partner sitting on a conflicts hit for four days, the docket entry nobody acknowledged, the guideline that lives in a PDF. But the call offers to name my slowest stage from the four dates I'd already have pulled, from a shop that says it has never built this for a law firm, so this goes to my firm administrator and not onto my calendar.",
+ "wrong_for_my_industry": [
+  "\"NYC Bar 2024-5 is the closer New York guidance\" -> I'm in New Jersey. The closer guidance for me is the NJ Supreme Court's 2024 Preliminary Guidelines on lawyers' use of AI, and the deck never mentions it.",
+  "\"[NY Rule 1.18]\" and \"New York Rule 1.4 requires you to keep clients informed\" -> NJ has its own RPC 1.18 and RPC 1.4. For an NJ firm the deck reads New York first, and NJ only shows up in the RPC 1.5(b) cite.",
+  "\"Intapp, Elite, Aderant and the conflicts module in your practice system\" -> Intapp and Elite 3E are AmLaw-scale. A 60-lawyer NJ firm is more often on ProLaw, Aderant, PCLaw, Clio, Tabs3/PracticeMaster or Juris. \"Practice system\" only half covers it.",
+  "\"Block the intake form until adverse parties and related entities are named\" -> estate, corporate formation and many real estate matters have no adverse party at intake. Require an explicit \"none identified\", or the form blocks forever and people work around it.",
+  "\"Leak 3 is usually bigger\" -> this is unsourced. E-billing rejections are concentrated in insurance-defense and institutional panel work. For a general NJ mid-size firm the bigger billing leak is the billing partner's write-down at pre-bill, and that isn't in the deck."
+ ],
+ "missing": [
+  "NJ-specific written fee rules beyond RPC 1.5(b): the R. 1:21-7 contingent fee agreement and the R. 5:3-5 family-part retainer agreement. A firm my size likely runs both practices.",
+  "Pre-bill write-downs by the billing partner, realization and AR over 90 days. That is where a mid-size firm actually loses money between the time entry and the cash.",
+  "What Auctus would actually build after the call, and a rough scope or price range. \"We build the follow-up and status systems\" doesn't tell me what lands in my office.",
+  "Any proof point next to \"we have not built this for a law firm yet\": a reference or one adjacent professional-services result.",
+  "A Leak 4 \"where your system stops\" slide. Leak 4 is the only leak without one, and client portals or matter-status features in the practice system are the obvious question."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing statement (Kenneth Lionel / the 20 minutes)", "fix": "Promise a deliverable I cannot produce from my own four dates. For example: conflicts-hit aging by reviewing partner, plus the pre-open write-off dollars from our own transfer report, handed back on the call. Then say in one line what you would build afterward and roughly what that costs.", "why": "\"Name your slowest stage\" is arithmetic my firm administrator can do on the export you ask us to pull, so the call adds nothing I can see."},
+  {"rank": 2, "where": "Before you automate anything; A holding message can imply you took the matter; Updates before the client asks", "fix": "Lead with the NJ authorities: the NJ Supreme Court 2024 Preliminary Guidelines on AI, RPC 1.18 and RPC 1.4. Keep the NY cites alongside them for firms that practice in both states.", "why": "An NJ managing partner who sees NYC Bar opinions and no NJ guidance concludes the deck was written for someone else."},
+  {"rank": 3, "where": "Closing statement (\"We have not built this for a law firm yet\")", "fix": "Keep the admission, but put one concrete proof next to it: a reference I can call, or one result at an adjacent professional-services or title firm, with the number.", "why": "Honesty earns the read, but without any track record my firm is your test case, and I don't volunteer for that."},
+  {"rank": 4, "where": "Leak 3 (Where a bill goes wrong / Catching the bill before it goes out)", "fix": "Add the billing partner's write-down at pre-bill and AR aging as steps, and add a realization line to the cost table. Frame e-billing rejections as the insurance-defense and panel-client version of the same leak.", "why": "That is the number I watch every month, and right now the billing leak is written for a firm whose clients all e-bill."},
+  {"rank": 5, "where": "The two invented-example statement slides", "fix": "Merge them into one table that keeps the A-E letters from the cost slide (the new M, N, L and J letters are random). Drop \"Leak 3 is usually bigger\" or source it.", "why": "Two dense paragraphs of made-up numbers is where my attention drops, and an unsourced \"usually\" undercuts the care the rest of the deck took."}
+ ],
+ "best_part": "\"A partner sits on a hit for four days. Audit who acts on each alert. Do not buy a new alert.\" It's true, I've seen it in my own firm, and it's the opposite of a vendor pitch. The \"route a missed date to your general counsel and carrier first\" note is a close second.",
+ "cut": "Collapse the two invented-example slides into one. Split step 4 of \"Speeding up the intake chain\": it packs the no-work rule, letter drafting and two state citations into one bullet.",
+ "stopped_reading_at": "the two invented-example statement slides (finished, but skimmed from there)",
+ "what_would_make_it_yes": "Make the call give me something my own export can't. Say you'll take the de-identified four-date pull and come back with our conflicts-hit aging by reviewing partner and what pre-open time we wrote off last quarter, and confirm in writing the data never goes into an AI tool. Then I'd have my administrator pull it and put 20 minutes on my calendar this week."
+}

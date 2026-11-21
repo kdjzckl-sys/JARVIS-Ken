@@ -1,0 +1,37 @@
+{
+ "slug": "construction",
+ "seat": "C",
+ "persona": "Controller of a $70M commercial and residential contractor who judges everything by margin and cash.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "Leak 3 and Leak 4 are my month-end: unpriced change work turning into fade and underbilling, pay apps sitting past day 20, retainage nobody owns, and you used the right terms and the right systems. But I don't know who you are, I can't trace half the numbers in your example, and nothing shows you have done this for a contractor, so I would run my own pending CO aging before I gave you 20 minutes.",
+ "what_would_make_it_yes": "Show me one real GC near our size where you aged their pending change orders and they billed a stated dollar amount more within 60 days. And tell me in one line that the system reads from Procore and Sage 300 CRE (or Vista or Foundation) without my PMs entering anything twice.",
+ "wrong_for_my_industry": [
+  "\"A late start rarely ends in a cancellation\" -> jobs don't cancel over a late start. That's a service-business frame. Our problem is slipping against the baseline and the LD exposure that comes with it.",
+  "\"Code every slip as owner-caused or your own. Only the first can be recovered.\" -> this is too binary. It skips excusable non-compensable delay (weather gets you time but no money), sub-caused delay you backcharge, and concurrent delay. Those are the categories that decide LD exposure.",
+  "\"Name one owner per leak\" / \"Someone owns each one\" / \"Put an owner and a date on the punch list\" -> on a contractor deck, 'owner' means the client. Using the same word for the person accountable inside the company makes the steps ambiguous.",
+  "Leak 4 \"The owner nobody updated\" -> retainage release mostly waits on closeout documents (as-builts, O&Ms, warranties, final lien waivers, consent of surety) and on punch, not on owner updates. The leak's name doesn't match where the cash is stuck.",
+  "Invented example: \"plus $67,200 carry saved\" counted inside \"Realized ... 8.9% of gross profit\" -> carrying cost is financing, not gross margin. Folding it into a GP percentage overstates the margin figure.",
+  "Steps title \"No work without a signed written directive\" right before the note \"'no change order, no changed work' is the wrong rule\" -> they reconcile once you separate a directive from a CO, but read fast they look like a contradiction, and emergency work happens before any paper."
+ ],
+ "missing": [
+  "Any proof you have done this for a contractor: one job, one firm, one before-and-after pending CO number.",
+  "What Auctus actually builds, and how it connects to Procore plus Sage 300 CRE, Vista or Foundation. Does it replace anything, and who has access to my data?",
+  "The link a controller feels most: unpriced COs drive underbillings, the surety and the bank read my WIP schedule, and bonding capacity and covenants tighten.",
+  "How $169,920 (Leak 2), $67,200 (carry) and $180,000 (Leak 1) were derived. Only the Leak 3 and Leak 4 math is shown.",
+  "New York prompt payment (GBL 756-a) and public-work rules next to the New Jersey 20-day rule. We work both sides of the river.",
+  "Sub backcharges, and closeout documents as the real hold on retainage.",
+  "The residential side beyond one line: allowance and selection overruns, and how to get those billed."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Invented example statement slide ($70M firm at 10% GM)", "fix": "Turn it into a table with one row per leak: inputs, math, result. Show the slip count times cost per slip behind $169,920, the balance, days and rate behind the $67,200 carry, and the job math behind the $180,000 opportunity. Report margin recovered and cash carry as separate lines, not one 'realized' total.", "why": "A controller checks the math before reading the claim. Two numbers I can't trace are enough to make me doubt the other three."},
+  {"rank": 2, "where": "Closing founder slide (Kenneth Lionel, Auctus Systems & Ops)", "fix": "Add one real or anonymized contractor result (pending CO value and age before and after, dollars billed) and one plain line on what you build: it reads from Procore and the accounting system, flags the stuck items, and replaces nothing.", "why": "The deck earns my attention, but I won't put a stranger on my calendar without one sign you have done this for a contractor, and without knowing what touches my ERP."},
+  {"rank": 3, "where": "Procore tracks change events. Your WIP shows what it misses.", "fix": "Carry the WIP point one step further. Unpriced change work becomes fade and underbillings, the surety and the bank read the WIP schedule, and that tightens bonding capacity and line covenants. Put one number on it.", "why": "That is how a controller and CFO actually feel this leak. It turns a PM discipline problem into a balance-sheet problem."},
+  {"rank": 4, "where": "Tell the owner the day you know (Leak 2 steps)", "fix": "Replace step 5 with four delay codes: owner-caused (time and money), excusable non-compensable (time only), sub-caused (backcharge), and our own. Note concurrent delay. Cut the 'late start rarely ends in a cancellation' line.", "why": "Any PM or claims person will catch the binary rule as wrong, and that error costs the deck its credibility on the slides that are right."},
+  {"rank": 5, "where": "Leak 4: The owner nobody updated", "fix": "Rename it to the closeout and retainage leak. List the closeout documents that actually hold up release (as-builts, O&Ms, warranties, final lien waivers, consent of surety). Add the New York prompt payment rule next to New Jersey's. Use 'person accountable' for internal ownership throughout the deck.", "why": "Retainage is cash I can count, and naming the real holdup makes the leak obvious. A NJ/NY contractor needs both states, and 'owner' should mean only the client."}
+ ],
+ "best_part": "The Leak 3 Procore split: a change event with no PCO after seven days, and a sub CO with no matching prime CO, both showing up on the WIP as fade and underbilling. That is exactly the exception report I don't have.",
+ "cut": "Leak 1 (bid coverage) is estimating's problem and opportunity margin, not realized margin or cash. Shrink it to one slide.",
+ "stopped_reading_at": "finished; attention dipped through Leak 1 and on the invented-example math slide"
+}

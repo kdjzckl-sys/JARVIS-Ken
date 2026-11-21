@@ -1,0 +1,36 @@
+{
+ "slug": "law-firms",
+ "seat": "B",
+ "persona": "COO of a 110-lawyer NYC firm who doubts any consultant understands law-firm intake and conflicts",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 6, "credibility": 6, "clarity": 6, "length": 8, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "no",
+ "why": "This is more literate than most vendor decks I get. It gets waivers and screens, Rule 1.18, 22 NYCRR 1215 and the carrier-first rule on a missed date right, and the docket acknowledgment exception list is going to my docketing manager. But the last slide says you have never built this for a law firm, and the call offers to name my slowest stage, which I already know from Intapp: it is partners sitting on hits. So twenty minutes buys me nothing I can't pull myself, from a vendor my GC would have to clear.",
+ "what_would_make_it_yes": "Put someone on the call who has actually run intake or conflicts at a firm my size, a former conflicts manager or intake director as a named adviser, and tell me in one line what you would build on top of Intapp and 3E (not instead of them) and where our data would sit. Then it's a conversation with someone who has done the job, not me teaching you law-firm intake for free.",
+ "wrong_for_my_industry": [
+  "Leak 1 cost table and the $64,800 example -> pre-open time written off at transfer is a rounding error at a firm our size. The real cost of slow clearance is the matter that goes to the firm that cleared conflicts in a day, and the deck never models it.",
+  "'Block the intake form until adverse parties and related entities are named' -> a hard block breaks on pre-suit, transactional, bankruptcy and many-creditor matters where adverse parties are legitimately unknown or 'none'. You need a 'none known, attested by the partner' path plus a re-run when parties are added, not a block.",
+  "'Email the client the same day with the new date and the reason' -> most docket changes are computed internal reminder dates the client never needs to see, and whether and how to tell the client about an adjournment is the responsible attorney's call. A blanket same-day email would get vetoed by our litigation partners.",
+  "'The chain from request to matter number', step 6 -> that is a warning, not a step. Calling it step 6 tells me the author is listing, not mapping a process.",
+  "'Route every court notice... to docketing, with a second check' -> at 110 lawyers, NYSCEF and ECF notices already go to a central docketing mailbox with dual entry. The real gap is the attorney acknowledgment, which you have as the next step. Don't sell me the part I already run."
+ ],
+ "missing": [
+  "Lateral-hire conflicts, which are a big share of the conflicts team's load at our size",
+  "New matters for existing clients (the majority of our intake) vs. new-client acceptance, and conflicts that appear mid-matter when new parties join",
+  "Client acceptance beyond conflicts: credit checks, KYC/AML, sanctions screening, business conflicts the partners object to",
+  "What you would actually build, and how it connects to Intapp Intake/Conflicts and Elite 3E without a new system of record",
+  "Data handling: where our intake data would sit, security posture, and who at your shop touches it",
+  "Any law-firm proof at all: a reference, a former practitioner, or even one real intake cycle-time range instead of only invented examples",
+  "Which Intapp or 3E report produces the four precall timestamps, so my intake manager can pull them in fifteen minutes"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing slide (Kenneth Lionel, founder...)", "fix": "Keep 'we have not built this for a law firm yet', but pair it with a named adviser who has run intake or conflicts at a firm and will be on the call, plus one line on what you build on top of Intapp/3E and where client data goes.", "why": "My doubt is whether you understand intake. Your honesty confirms the doubt unless someone on your side has done the job."},
+  {"rank": 2, "where": "What time worked before a matter opens costs you / invented example slides", "fix": "Lead with the cost of matters lost or delayed while conflicts sit: requests withdrawn or declined in 90 days x average first-year fees, plus days-to-clear by partner. Demote the pre-open write-off to a footnote.", "why": "$64,800 a year doesn't register at a firm with nine-figure revenue. A lost matter does, and so does a partner who sat on a hit for a week."},
+  {"rank": 3, "where": "Leak 3 is usually bigger (statement slide)", "fix": "Put M, N, L and J in a small input table like the Leak 1 one, or drop the letters and write the sentence in plain words.", "why": "L and J show up with no definition. A COO reading on a phone between meetings stops there."},
+  {"rank": 4, "where": "Leak 1: The chain from request to matter number / Speeding up the intake chain", "fix": "Add lateral conflicts, new matters for existing clients and mid-matter new parties. Replace the hard block on adverse parties with a 'none known, attested by the partner' option and an automatic re-search when parties are added. Move step 6 into a note.", "why": "That is how intake actually works at a 100-plus lawyer firm, and it's the test of whether you understand conflicts or only read about them."},
+  {"rank": 5, "where": "Leak 2: Closing the date gaps", "fix": "Change step 4 to 'the responsible attorney decides and logs client notice for court-ordered or client-affecting date changes within one business day', and say computed reminder dates don't go to the client.", "why": "A blanket same-day client email fails our litigation partners' first read and makes the rest of the leak look naive."}
+ ],
+ "best_part": "'Where your system stops': a partner sits on a hit for four days, so audit who acts on each alert and don't buy a new alert. That and the Rule 1.18 holding-message note are the two slides that made me think the author had talked to someone who runs intake.",
+ "cut": "Merge the two invented-example statement slides into one table (or drop the $64,800 one) and take step 6 out of the intake chain.",
+ "stopped_reading_at": "finished (attention dipped at the two invented-example cost slides)"
+}

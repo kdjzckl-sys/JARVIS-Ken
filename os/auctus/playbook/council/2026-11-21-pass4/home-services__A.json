@@ -1,0 +1,69 @@
+{
+  "slug": "home-services",
+  "seat": "A",
+  "persona": "Owner of a $45M residential HVAC, plumbing and electrical company with 4 branches in NJ, on ServiceTitan.",
+  "scores": {
+    "relevance": 7,
+    "accuracy": 8,
+    "usefulness": 6,
+    "credibility": 6,
+    "clarity": 8,
+    "length": 8,
+    "design_structure": 7,
+    "pull_to_call": 4
+  },
+  "overall": 6,
+  "book_call": "maybe",
+  "why": "Whoever wrote this knows what a comfort advisor, a bookable call and a flue liner are, and the cooling-off slide is the one thing in here my coaching group never flagged across four branches. But it never says ServiceTitan, shows zero real results, and the call promises a number I can already pull from my own dashboards, so I'd forward the scorecard to my call center manager and ops director before I gave it 20 minutes myself.",
+  "what_would_make_it_yes": "One real multi-branch ServiceTitan shop where you moved booking rate or unsold-estimate close rate, with the before and after numbers and an owner I can call, plus a plain line that what you build runs on top of ServiceTitan without me buying another seat or switching anything.",
+  "wrong_for_my_industry": [
+    "Leak 1 and the cost slides ('Booking rate... by CSR and branch', '800 bookable calls a month per branch') -> at 4 branches and $45M my calls land in one centralized call center. Booking rate is cut by CSR and call type, not by branch, so the branch framing reads like it was written for a 1-shop operator who grew.",
+    "'Your platform sends the text. Someone has to own the slip.' and 'Classify every unbooked and abandoned call, every week' -> my platform is ServiceTitan, and it already tags call reasons and unbooked calls and has an Unsold Estimates report and follow-up campaigns. The deck treats classification and the estimate list as manual chores and never says which ServiceTitan report or setting to check, so it sounds like the author hasn't sat in one.",
+    "'New Jersey requires contracts above $500, and changes to them, in writing. Ask an attorney. [N.J.A.C. 13:45A-16.2]' -> it doesn't say whether my licensed HVACR, plumbing and electrical work falls under NJ's home improvement rules and their own 3-day cancel notice, or how. That's the first question my counsel would ask, and the deck leaves it open.",
+    "Audience line includes roofing -> roofing runs on storm and insurance-claim work, a different leak set. Plumbing and electrical get one line each (water heater, panel). This is an HVAC deck with the other trades named on the cover."
+  ],
+  "missing": [
+    "Any proof: one client, one before and after, one reference. Every number in the deck is labeled invented.",
+    "What Auctus actually builds, roughly what it costs, and whether it plugs into ServiceTitan or adds another tool my CSRs have to learn.",
+    "What good looks like: a target booking rate, replacement close rate and membership renewal rate, so I can tell whether my gap is 3 points or 15.",
+    "Callbacks and recalls, the return trip on a job that didn't get fixed the first time. In a multi-trade shop that's a margin leak as big as the unsigned add-on.",
+    "Plumbing and electrical leaks of their own: sewer and drain replacement estimates, panel upgrades and generator quotes that sit unsold.",
+    "Cross-trade lead handoff: my HVAC tech sees a bad panel or an old water heater, and the lead never reaches the electrical or plumbing side. It gets one bullet.",
+    "The field workflow for a genuine next-day no-heat changeout: the waiver, who writes it, and when it doesn't hold."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "Before you automate anything / closing",
+      "fix": "Add one real multi-branch result (booking rate or estimate close rate, before and after, with a reference) or say plainly that you have none yet and what the call costs me besides 20 minutes.",
+      "why": "I get AI-CSR and follow-up vendors in my inbox every week. Invented numbers plus no track record means this goes to my ops director, not my calendar."
+    },
+    {
+      "rank": 2,
+      "where": "Your platform sends the text. Someone has to own the slip. (and the Leak 1 and Leak 4 steps)",
+      "fix": "Name ServiceTitan and its reports and settings: call booking and call reason tagging, Unsold Estimates, Memberships, technician-on-the-way notifications, follow-up campaigns. Say what to switch on and what ServiceTitan doesn't do.",
+      "why": "'Your platform' reads generic. If you name my system and its gaps correctly, I believe the rest."
+    },
+    {
+      "rank": 3,
+      "where": "Any replacement or membership sold in the home has a three-day cancel right",
+      "fix": "Turn the note into a field procedure: what a valid emergency waiver looks like, who writes it, when a next-day install is legitimately allowed, and whether NJ's home improvement rules and their 3-day notice apply to licensed HVACR, plumbing and electrical work.",
+      "why": "This is the one slide that told me something new, and it's real exposure across four branches. Right now it's a warning I can't act on without paying my lawyer first."
+    },
+    {
+      "rank": 4,
+      "where": "Leak 1 / What the leaks cost, on your own numbers",
+      "fix": "Cut the call leak by CSR, call type and hour (after-hours, overflow) inside a centralized call center, and keep branch for dispatch, installs and memberships.",
+      "why": "My CSRs don't belong to a branch. Asking me to rank them by branch tells me the deck wasn't built for a shop my size."
+    },
+    {
+      "rank": 5,
+      "where": "The leak is on installs, not service calls",
+      "fix": "Rewrite it so the first bullet doesn't argue with the title: either the leak is on installs or it's on any job that changes scope. Then add the cross-trade case (an HVAC call that finds a panel or water heater issue).",
+      "why": "I reread this slide twice. It's the margin leak I care most about and it's the least clear slide in the deck."
+    }
+  ],
+  "best_part": "The cooling-off note: a three-day cancel right on replacements and memberships sold in the home, the handwritten emergency waiver, and 'do not install inside the cancel window'. That's a real compliance hole across four branches doing next-day changeouts, and nobody else has put it in front of me.",
+  "cut": "Merge the two back-to-back invented-number slides ($36,000 and $21,600) into one, or replace them with published benchmark ranges. Two made-up figures in a row is where I started skimming.",
+  "stopped_reading_at": "The $21,600 invented-number slide; skimmed the 30-day plan and the last slide."
+}

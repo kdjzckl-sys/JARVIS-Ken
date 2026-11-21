@@ -1,0 +1,35 @@
+{
+ "slug": "law-firms",
+ "seat": "C",
+ "persona": "General counsel and risk-management partner at a 75-lawyer NJ/NY firm who reads anything touching client confidentiality, engagement letters and AI use for ethics problems.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 6, "credibility": 7, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that gets the engagement-letter rules, the Rule 1.18 holding-message trap and ABA 512 right, and it labels its own examples as invented, so it passes my ethics screen. But it tells me to supervise outside vendors and never says what Auctus itself would see, where client data would go, or why I should trust a shop that has not built this for a law firm, so I'd clear our COO to take the call with median times only rather than book it myself.",
+ "what_would_make_it_yes": "A one-page data-handling statement in the deck or attached to the invite: exactly what firm and client data any system you build would touch, which AI vendor runs it, a commitment that our data is never used for training, your retention and deletion terms, and a willingness to sign our vendor confidentiality agreement. With that, the call is a no-risk 20-minute look at our conflicts cycle time, and I'd book it.",
+ "wrong_for_my_industry": [
+  "The chain from request to matter number, step 4: 'A hit may need a waiver, consent or ethical screen' -> in New York a screen generally does not cure a lateral's imputed conflict (NY Rule 1.10 has no lateral-screening cure; NJ RPC 1.10(c) allows one in limited cases). Listing the screen as a generic fix will mislead a NY intake team.",
+  "Before you automate anything: cites ABA 512 and NYC Bar 2024-5 but no New Jersey guidance -> an NJ/NY firm needs the NJ Supreme Court's 2024 Preliminary Guidelines on lawyers' use of AI cited alongside them.",
+  "A missed date is a malpractice exposure: 'Route a missed date to your general counsel and carrier first' -> right as a first step, but the slide never says the client then has to be told about a material error (ABA Formal Op. 481, Rule 1.4). 'First' can be read as 'instead'.",
+  "Leak 1 section: 'Five things happen in order' -> the next slide lists six, and the sixth is a warning, not a step.",
+  "Invented Leak 3 example: 'Leak 3 is usually bigger' -> an unsourced claim right after a slide that is careful about sourcing, and the letters L and J are never defined."
+ ],
+ "missing": [
+  "How Auctus handles our data: which systems it would access, which AI models or vendors, whether anything trains on our data, retention, subprocessors, security posture, and whether it would sign our vendor confidentiality agreement. That is the Rule 1.6(c) and 5.3 diligence the deck itself tells me to do.",
+  "The declined-matter path: a non-engagement letter when a conflict can't be cleared or we pass on a matter. Our carrier asks about this, and it is the other half of the intake chain.",
+  "New Jersey cites next to the New York ones on AI, Rule 1.4 and Rule 1.18.",
+  "What 'automate' means concretely: which leak gets an AI or workflow tool, what data it reads, and where a lawyer signs off.",
+  "Any reference or comparable regulated professional-services work to offset 'We have not built this for a law firm yet.'",
+  "Lateral-hire conflicts as a source of intake delay."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Before you automate anything / closing statement", "fix": "Add one slide on what Auctus touches: the systems, the data fields, the AI vendor, no training on firm or client data, retention and deletion terms, and that you'll sign the firm's vendor confidentiality terms and work under our supervision.", "why": "The deck tells the GC to supervise any outside vendor and then gives me nothing to supervise Auctus with. That's the first thing I'd ask before letting anyone take the call."},
+  {"rank": 2, "where": "Before you automate anything", "fix": "Cite the NJ Supreme Court's 2024 Preliminary Guidelines on AI use by NJ lawyers next to ABA 512 and NYC Bar 2024-5.", "why": "The deck is written for NJ/NY firms, and leaving out NJ guidance makes the ethics slide look half-checked to the person whose job is to check it."},
+  {"rank": 3, "where": "Speeding up the intake chain", "fix": "Add the declined path: when a search can't clear or the firm passes, a non-engagement letter goes out the same day, owned by one person. Also change 'Five things' to match the steps.", "why": "Declined and stalled prospects are where the Rule 1.18 exposure actually lands, and carriers ask about non-engagement letters."},
+  {"rank": 4, "where": "The chain from request to matter number, step 4", "fix": "Qualify the screen: in New York a screen rarely cures a lateral conflict, while NJ RPC 1.10(c) allows one in narrow cases. Conflicts counsel decides which cure applies.", "why": "An intake team that reads 'ethical screen' as a standard fix in NY ends up in a disqualification motion."},
+  {"rank": 5, "where": "A missed date is a malpractice exposure", "fix": "After 'general counsel and carrier first', add that the client is then told about the material error under Rule 1.4 and ABA Formal Op. 481, and that the GC drafts that message, not a template.", "why": "As written, a risk reader can see it as advice to delay disclosure, which undercuts the most careful slide in the deck."}
+ ],
+ "best_part": "The holding-message note: telling the prospect you don't represent them yet and asking them not to send confidential documents, presented honestly as practice advice drawn from Rule 1.18 and not the rule's text. It shows the author knows where speed creates ethics exposure.",
+ "cut": "Fold the two invented-example cost slides into one, drop the undefined letters (M, N, L, J), and remove 'Leak 3 is usually bigger' unless it can be sourced.",
+ "stopped_reading_at": "finished (skimmed the two invented-example cost slides)"
+}

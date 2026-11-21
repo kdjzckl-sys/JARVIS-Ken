@@ -1,0 +1,72 @@
+{
+  "slug": "home-services",
+  "seat": "C",
+  "persona": "PE operating partner who has rolled up six residential HVAC and plumbing shops and has heard every software pitch",
+  "scores": {
+    "relevance": 7,
+    "accuracy": 8,
+    "usefulness": 6,
+    "credibility": 6,
+    "clarity": 8,
+    "length": 8,
+    "design_structure": 7,
+    "pull_to_call": 4
+  },
+  "overall": 6,
+  "book_call": "no",
+  "why": "Whoever wrote this knows what a bookable call, a comfort advisor and an unsold-estimates list are, and labeling the dollar figures as invented beats most of what lands in my inbox. But this is operator 101 that my GMs already run off a weekly KPI pack, there is no sign Auctus has done it for anyone, and I won't send a 90-day export or spend 20 minutes on a vendor whose whole bio is one bullet on the last slide.",
+  "what_would_make_it_yes": "One result I can check: a named or referenceable HVAC/plumbing operator with three or more branches, showing booking rate or replacement close rate before and after over a stated period, with a reference I can call. Show me that and I'd send the three numbers and take the 20 minutes.",
+  "wrong_for_my_industry": [
+    "audience: '...electrical and roofing companies' -> nothing here fits roofing: no memberships, no no-heat calls, and an insurance- and storm-driven sales cycle. Drop roofing or give it its own deck.",
+    "'Any replacement or membership sold in the home has a three-day cancel right' -> the title overstates it. The rule covers sales of $25 or more made at the home. A membership sold by phone or auto-renewed, or a replacement closed at the showroom, is not covered, and some states set longer windows. Say what the body says.",
+    "Leak 3: 'The leak is on installs, not service calls' -> the first bullet then says service calls leak the same way. The title contradicts its own slide.",
+    "Leak 2 step 3: 'Do not install inside the cancel window unless the customer signed the emergency waiver' -> it sits in the arrival-window leak but belongs in Leak 3. As a blanket rule it costs every branch three business days of install capacity in peak season. Present it as a per-state legal call, not a dispatch rule.",
+    "'$36,000 ... 800 bookable calls, a 10-point gap, a $450 ticket' -> in a cold snap the gap is usually capacity, not CSR skill, and a booked call you can't run is not worth $450. Leak 1 says to count no-capacity calls separately, but the math slide ignores that."
+  ],
+  "missing": [
+    "Any real result, client or reference. Two invented examples in a row read like there is no real one.",
+    "What Auctus actually builds, how long it takes and roughly what it costs. 'We build the follow-up and status systems in this deck' is not an answer.",
+    "Cross-branch normalization. The opening hook is 'nobody sees all of them at once', but nothing shows how you get one view across acquired shops running different platforms with different definitions of a bookable call, an open estimate or a member.",
+    "Platform names (ServiceTitan, Successware, FieldEdge, Housecall Pro) and the reports by name. 'Your platform' reads generic.",
+    "Membership attach rate on service calls, the core membership metric.",
+    "Recall/callback rate and tech utilization as leaks.",
+    "Centralized vs branch call center, the first call-center question in any roll-up.",
+    "A key for the scorecard: what a 6 vs a 14 means and what to do about it.",
+    "Where AI fits. For an AI firm, the deck never says what the call or the build does that my own field-service reports don't."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "Before you automate anything (the 'Who we are' bullet)",
+      "fix": "Replace the buried one-line bio with its own proof slide before the close. Show one referenceable multi-branch result (branches, metric, before/after, timeframe), plus what you build and how long it takes.",
+      "why": "I've heard every pitch. Without one result I can check, the free call costs me time and offers nothing."
+    },
+    {
+      "rank": 2,
+      "where": "$36,000 and $21,600 number slides",
+      "fix": "Merge them into one slide and add a formula row to the 'What the leaks cost' table (calls x gap x ticket) so I compute my own gap, or replace them with one anonymized real client.",
+      "why": "Two 'invented, not a client' slides back to back tell me there is no client. A formula I can run on my own numbers is worth more than a made-up number."
+    },
+    {
+      "rank": 3,
+      "where": "Opening @statement / new slide after Leak 4",
+      "fix": "Deliver on 'nobody sees all of them at once'. Show a one-page cross-branch leak sheet with one definition each for bookable call, open estimate and active member, pulled from shops on different platforms.",
+      "why": "Normalizing acquired branches is the roll-up problem I'd actually pay to solve. The per-branch tips my GMs already have."
+    },
+    {
+      "rank": 4,
+      "where": "Leak 1 'The call leaks four ways' and Leak 4 'The proposal sits and the member lapses'",
+      "fix": "Name the platforms and reports (ServiceTitan call booking report, unsold estimates, Successware/FieldEdge equivalents), add membership attach rate on service calls, and drop roofing from the audience line.",
+      "why": "Naming the actual report shows you've been inside one. 'Your platform' and a roofing audience tell me it was written from the outside."
+    },
+    {
+      "rank": 5,
+      "where": "@note 'Any replacement or membership sold in the home...' and Leak 2 step 3",
+      "fix": "Retitle the note to 'Sales of $25 or more made at the home carry a three-day cancel right'. Move the cancel-window install rule from Leak 2 into Leak 3 and frame it as a per-state legal call. Fix the Leak 3 title that contradicts its first bullet.",
+      "why": "Compliance precision is where I check whether a vendor knows the trade. One overstated title undermines the whole slide."
+    }
+  ],
+  "best_part": "Leak 4 'Give every open estimate one owner': thank-you same day, call day 2, financing check day 5, close-out day 14, and a Monday list of estimates over 7 days by advisor. I'd forward that to my weakest branch GM tomorrow.",
+  "cut": "The second invented-number slide ($21,600). Fold it into one cost slide with a formula.",
+  "stopped_reading_at": "finished, but skimmed from the $36,000 invented-example slide on"
+}
