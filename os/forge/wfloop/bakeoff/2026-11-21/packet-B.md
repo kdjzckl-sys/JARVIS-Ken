@@ -61,7 +61,7 @@ Corporate development support (acquisition evaluation):
 
 > Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.
 
-Presentations and investment memos:
+Presentations and pitches:
 
 > Delivered a Buy-rated pitch grounded in valuation, sensitivity, and an explicit risk/reward case.
 
@@ -93,7 +93,9 @@ Interest in exchanges and market structure:
 
 Excel and PowerPoint proficiency:
 
-> Excel and Python are on my resume. PowerPoint is not on the attached PDF, so do not answer that box until Kenneth states his level (Open item 3).
+> Excel and Python are on my resume.
+
+Note, not an answer: PowerPoint is not on the attached PDF. Hold the PowerPoint part of this box until Kenneth states his level (Open item 3).
 
 Expected pay:
 

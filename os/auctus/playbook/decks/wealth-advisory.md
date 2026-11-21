@@ -4,6 +4,7 @@ title: The Four Leaks in an Advisory Firm
 subtitle: Where clients slip away between the CRM, the custodian and the billing run
 audience: Founders, COOs and chief compliance officers of SEC-registered investment advisers
 source: os/auctus/playbook/editions/wealth-advisory.md
+precall: three numbers from your own records: the median reply time to a client request, your first-pass NIGO rate, and the transfers open more than 10 business days
 ---
 
 @statement
@@ -25,14 +26,8 @@ A CPA's introduction waits two days
 It sits in the shared inbox and a CRM task nobody watches.
 
 ---
-@quote
-"My accountant introduced me to you. Nobody has called."
-"I filled out the form and never heard from anyone."
-Composites written to show the pattern, not real reviews.
-
----
 @split
-# Your CRM already makes tasks. Who watches the overdue list?
+# Redtail, Wealthbox and Salesforce make tasks. Who watches the overdue list?
 left: What your system does
 Makes tasks and alerts. Puts a due date on every step.
 right: Where it stops
@@ -43,9 +38,9 @@ A person has to act on the overdue list. AI drafts the acknowledgment, a person 
 # Fix the introduction first
 1. Name an owner for every request, and a backup.
 2. Send an acknowledgment within minutes that names the owner and a time.
-3. Put every request in one queue with a clock on it.
+3. Put every request in one queue with a clock, and run a morning list of anything past target.
 4. Route a CPA introduction to the lead adviser with a same-day alert.
-5. Run a morning list of anything past target.
+5. If the CPA is paid or sends referrals back, compliance reviews it as an endorsement first.
 
 ---
 @section
@@ -54,26 +49,28 @@ Requests come back not in good order
 The custodian bounces the paperwork and nobody tells the client.
 
 ---
-@quote
-"My transfer has been pending for weeks and no one told me why."
-"The meeting was rescheduled twice with no notice."
-Composites written to show the pattern, not real reviews.
-
----
 @split
 # Three kinds of transfer, three different clocks
 left: ACATS in good order
-Should finish on the FINRA Rule 11870 clock. A much longer wait means trouble.
+Validated in one business day, then done within three. FINRA Rule 11870 binds your custodian, not you.
 right: Rejects and non-ACATS
 Rejects need a fixed form. Annuities and 401(k) rollovers wait on another institution.
 
 ---
+@points
+# The queue is more than transfers
+- Distributions, wires and standing letters of authorization come back not in good order too.
+- RMDs and address changes sit in the same queue.
+- A wire needs a callback, so an automatic note never repeats account details.
+- New-account paperwork gets returned too. Time to funded belongs on the list.
+
+---
 @steps
 # Tell the client before they ask
-1. Pull every transfer open more than 10 days and sort it into the three kinds.
-2. Read the custodian's daily file for returns and near-misses.
+1. Pull every transfer open more than 10 business days and sort it into the three kinds.
+2. Each morning, read the NIGO and pending-transfer report from Schwab, Fidelity or Pershing.
 3. Open a task for the operations owner with a due date.
-4. Draft a one-sentence status for the adviser to send from an archived channel.
+4. AI drafts a one-sentence status. The adviser confirms the reason and sends it from an archived channel.
 
 ---
 @section
@@ -89,19 +86,20 @@ source: SEC Division of Examinations, risk alert, Nov 10, 2021
 
 ---
 @split
-# The platform calculates the fee. Nobody compares it.
+# Orion, Black Diamond, Tamarac and Addepar calculate the fee. Nobody checks it.
 left: What your system does
-The accounting platform runs the billing and produces the invoice.
+Runs the billing and produces the invoice.
 right: Where it stops
-It does not check the fee against what the client was told, the agreement or Form ADV Item 5.
+It does not test the invoice against the fee schedule in the agreement. Item 5 only describes that schedule.
 
 ---
 @steps
 # Close the gap between what was told and what was billed
 1. Quote the agreement and Item 5. Do not write a second fee explanation.
-2. Flag any invoice outside the client's expected range.
-3. Confirm every fee change in writing and update billing the same day.
-4. Keep a dated list of clients moved to a new fee schedule.
+2. Each quarter, sample invoices by team against the fee schedule in the agreement.
+3. Test four errors: breakpoints, householding, excluded or cash assets, valuation date.
+4. Confirm every fee change in writing, update billing the same day, and keep a dated list.
+5. AI flags the variance and drafts the note. A person decides to adjust, refund or hold.
 
 ---
 @section
@@ -110,24 +108,32 @@ A client in the dark assumes the worst
 The adviser knows what happened. The client sees a silence.
 
 ---
-@quote
-"I do not understand my statement."
-"No one told me why my portfolio changed."
-Composites written to show the pattern, not real reviews.
+@split
+# The statement is the custodian's. The summary goes on yours.
+left: The custodian's statement
+It belongs to the custodian. You cannot add a paragraph to it.
+right: Your performance report
+Put the plain summary here. Ask your CCO whether it needs a legend telling clients to compare the two.
 
 ---
 @steps
 # Break the silence on a set rhythm
 1. Message every open transfer and request on a set rhythm, even with no change.
-2. Put a plain summary on each report: what changed, why, what next.
+2. Put a plain summary on top of each report: what changed, why, what next.
 3. Send a short note for a material allocation or strategy change.
-4. Have compliance review each template once, then reuse it.
+4. Compliance approves the fixed template once, then samples the AI-drafted text on a set rhythm.
+5. AI drafts from the custodian's status and the adviser's notes. The adviser checks it and sends it.
 
 ---
 @note
 # Every one of these messages is a firm record
-Have your chief compliance officer review every client-facing template before use. Send only from a channel your firm archives [17 CFR 275.204-2(a)(7)].
-A reply sent to many prospects can be an advertisement, and a client's statement about their experience is a testimonial [Marketing Rule, 17 CFR 275.206(4)-1(e)(17)].
+Send only from a channel your firm archives, never texting or WhatsApp on a personal phone [17 CFR 275.204-2(a)(7)].
+A reply sent to many prospects that offers your services can be an advertisement, kept under [17 CFR 275.204-2(a)(11)] and defined in [17 CFR 275.206(4)-1(e)(1)].
+
+---
+@note
+# Three more rules that bite
+A client's statement about their experience, a solicitation or a referral is a testimonial [Marketing Rule, 17 CFR 275.206(4)-1(e)(17)]. A paid CPA referral is an endorsement under paragraph (b).
 Service providers need oversight before client data leaves the firm [Reg S-P, 17 CFR 248.30(a)(5)]. Fee notes must match Form ADV Part 2A, Item 5 and Form CRS. General operations guidance, not legal or compliance advice.
 
 ---
@@ -137,31 +143,37 @@ Service providers need oversight before client data leaves the firm [Reg S-P, 17
 |---|---|---|
 | Does every client request get a named owner and a reply time? | 1 | |
 | Does every CPA or client introduction get a same-day reply from the lead adviser? | 1 | |
-| Do you track first-pass NIGO rate by form type and custodian? | 2 | |
-| Is the client told before a review meeting or report date slips? | 2 | |
-| Does billing review compare invoices with the agreement and Form ADV Item 5? | 3 | |
+| Do you track first-pass NIGO rate on openings, transfers and money movement? | 2 | |
+| Are open transfers split into ACATS in good order, rejected and non-ACATS? | 2 | |
+| Does billing review sample invoices against the agreement's fee schedule? | 3 | |
 | Is every fee change confirmed in writing and updated the same day? | 3 | |
+| Is the client told before a review meeting or report date slips? | 4 | |
 | Does every report carry a plain summary of what changed and why? | 4 | |
-| Does every open transfer get a status message at a set rhythm? | 4 | |
 
-The full 15-question scorecard is in the playbook.
+The full 15-question scorecard is in the playbook. Of 16: 13 to 16 small gaps, 7 to 12 a pattern, 0 to 6 a systems gap.
 
 ---
 @table
 # What the leaks cost you, from your own records
 | Input | Where it lives | Your number |
 |---|---|---|
-| Average annual revenue per household | Billing platform | ____ |
-| Households lost last year citing service | Attrition report | ____ |
-| Introductions and inquiries per month | CRM | ____ |
-| Share answered past one business day | Timestamps | ____ |
-| Hours a week chasing custodian status | Log one week | ____ |
-| Loaded hourly cost of that time | Payroll | ____ |
+| R. Average annual revenue per household | Billing platform | ____ |
+| L. Households lost last year citing service | Attrition report | ____ |
+| P. Introductions and inquiries per month | CRM | ____ |
+| W. Share answered past one business day | Timestamps | ____ |
+| T. Hours a week chasing custodian status | Log one week | ____ |
+| C. Loaded hourly cost of that time | Payroll | ____ |
+
+Lost clients: L x R. Chasing status: T x C x 52. Both come straight from your own records.
 
 ---
-@statement
-Invented example: six teams, 1,800 households, $9,000 each. Fixing the two worst teams keeps 12 households and $108,000 a year.
-Not a client, an average or a benchmark. Every figure is an assumption.
+@steps
+# Invented example: what fixing the two worst teams keeps
+1. Six teams of 300 households, at $9,000 of revenue each. Every figure is an assumption.
+2. The two worst teams lose 9 of 300 a year citing service. The other four lose 3.
+3. Each worst team at the best rate keeps 6. Two teams keep 12 households.
+4. 12 x $9,000 is $108,000 a year.
+5. At a 40% margin and an 8x multiple, that is about $345,600 of firm value.
 
 ---
 @steps
@@ -182,7 +194,7 @@ Not a client, an average or a benchmark. Every figure is an assumption.
 ---
 @steps
 # The free 20-minute call
-1. Optional beforehand: send your office list. No client data, on or off the call.
-2. We read your public reviews and your website as a prospect would.
-3. You leave with your top leak and its rough monthly cost.
+1. Before the call, send us your median reply time, first-pass NIGO rate and transfers open past 10 business days.
+2. We pull your Form ADV Part 2A and Form CRS ourselves and read both with your numbers.
+3. You leave with your biggest leak and what it costs on your numbers.
 4. You get a straight answer on fixing it yourself or with help.

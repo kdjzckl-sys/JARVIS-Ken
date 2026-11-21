@@ -3,6 +3,7 @@ name: construction
 title: The Four Leaks for Contractors
 subtitle: Find where margin and cash leak between the bid and the last retainage check, and what each leak costs you
 kicker: A free playbook for contractors
+precall: your pending change order log and last month's WIP report, from Procore or your accounting system, plus retainage held by job
 audience: Owners, presidents, CFOs and controllers of general contractors, remodelers, design-build firms and specialty and light-commercial contractors doing roughly $10M to $100M a year
 match: construction|general contractor|general building|general engineering|builder|homebuilder|remodel|paving|excavat|mechanical contractor|design-build|cslb|contractor
 title_suffix: for Contractors
@@ -17,7 +18,7 @@ Contractors rarely lose money on the work itself. They lose it in the gaps: betw
 
 The four leaks, in contractor words:
 
-- **The bid nobody answered.** An invitation or a homeowner's request sits in an inbox while a crew with open weeks waits for work.
+- **The bid nobody answered.** An invitation sits in an inbox until the bid date is close, or gone, while you have the people and bonding room to build it.
 - **The slip nobody announced.** The date moves in the field. The owner hears when they ask. You pay in idle crews, remobilization and extended general conditions.
 - **The changed work nobody priced.** The field did it. The change order was priced three weeks later, or never. That is margin you ate and cash you carried.
 - **The owner nobody updated.** RFIs age, the closeout drags and retainage waits on a punch list nobody owns.
@@ -37,7 +38,7 @@ Pull these first:
 - The change order log: field directive date, approval date, the pay app that billed it
 - The bid log: invitation date, decision date, result
 - AR aging and retainage held, by job
-- For residential and light-commercial work: the lead inbox and Google reviews
+- Pay app cutoff dates, and the lien waivers and sub insurance certificates each one needs
 
 Start with what you have.
 
@@ -45,58 +46,58 @@ Start with what you have.
 
 ## Leak 1: A bid that waits a week is margin you never got to price
 
-An unanswered bid costs money only when a crew had room to build it. So start with capacity.
+An unanswered bid costs money only when you had room to build it. So start with capacity: PM and superintendent bandwidth, and bonding capacity.
 
 ### Where it hides in your workflow
 
-Commercial invitations arrive by email, BuildingConnected or an owner portal and sit beside forty others. Bid or no-bid gets decided late, or by default. Residential and light-commercial requests arrive by phone, form or referral and ping one estimator who is on a roof.
+Invitations arrive by email, BuildingConnected or an owner portal and sit beside forty others. The bid date is two to four weeks out, so nothing feels urgent. Bid or no-bid gets decided late, or by default.
 
-Commercial customers do not post reviews, so this leak shows up in your own bid log: invitations received, bids submitted, hit ratio, and how many you passed on by default instead of by choice.
+Commercial owners do not post reviews, so this leak shows up in your own bid log: invitations received, bids submitted, hit ratio, and how many you passed on by default instead of by choice.
 
-> **The number to pull.** For 12 months: invitations received, bids submitted, jobs won, and the hours from invitation to a bid or no-bid decision. For residential requests, the minutes to first human contact. Then lay it over your crew schedule: which weeks in the next two quarters are under-booked? Targets I suggest, not industry facts: a decision inside two working days, first contact inside 15 minutes in business hours.
+> **The number to pull.** For 12 months: invitations received, bids submitted, jobs won, and the days from invitation to a bid or no-bid decision. Then lay it over your capacity: which months in the next two quarters have PM and superintendent room and bonding capacity you are not using? A target I suggest, not an industry fact: a logged decision inside two working days.
 
 ### The fix, in order
 
-1. Every request gets an instant acknowledgment that names a time: "Got it. [Name] will call you by 10 am."
-2. Requests go to a queue, not a person. An untouched request moves to the next estimator after 15 minutes.
-3. Every invitation goes in a log with an owner, a due date and a bid or no-bid decision with a reason.
+1. Every invitation gets an acknowledgment that names the day you will decide.
+2. The chief estimator makes bid or no-bid within two working days, against backlog, bonding capacity, PM availability and whether you know the owner.
+3. Every invitation goes in a log with an owner, a due date, the decision and the no-bid reason.
 4. Review hit ratio by estimator and project type, against capacity.
 
-> **Where AI helps, where a person decides.** AI can acknowledge requests in seconds, pull invitation details into the log and flag past-due bids. A person decides what to bid and at what margin.
+> **Where AI helps, where a person decides.** AI can acknowledge invitations, pull invitation details into the log and flag past-due decisions. A person decides what to bid and at what margin.
 
 > **Quick win this week.** List every invitation from the last 30 days with no recorded decision. Decide each one today.
 
-> **Watch out.** Automated texts fall under the Telephone Consumer Protection Act. Confirm consent and opt-out first. Source: https://www.law.cornell.edu/uscode/text/47/227
+> **Watch out.** A no-bid you did not choose is a bid you lost to the inbox. Log the reason either way, so you can see whether capacity or attention made the call.
 
-**What your system already does, and where it stops.** Procore and BuildingConnected track invitations and responses. They do not make anyone decide. JobNimbus, Buildertrend and JobTread hold the lead and can auto-reply. None will tell you a request sat untouched unless someone builds that report. Audit: who reads the bid log every morning?
+**What your system already does, and where it stops.** Procore and BuildingConnected track invitations and responses. They do not make anyone decide, and neither will tell you an invitation sat untouched unless someone builds that report. Audit: who reads the bid log every morning?
 
 <!-- pagebreak -->
 
 ## Leak 2: A slip nobody announced costs crew hours, not cancellations
 
-On project work a late start rarely ends in a cancellation. It ends in idle crews, remobilization, extended general conditions and, on some contracts, liquidated damages.
+On project work a late start rarely ends in a cancellation. It ends in idle crews, remobilization, extended general conditions and, on some contracts, liquidated damages. If you miss the contract's notice window, it can also cost you the time extension.
 
 ### Where it hides in your workflow
 
-The contract says one date, the schedule in Procore or Buildertrend says another and the superintendent's phone says a third. A late delivery, an inspection nobody scheduled, a trade that did not clear the area or a crew pulled to a bigger job moves the real date. The owner's rep or homeowner learns of it by asking.
+The contract says one date, the schedule in Procore, P6 or MS Project says another and the superintendent's phone says a third. A late delivery, an inspection nobody scheduled, a trade that did not clear the area or a crew pulled to a bigger job moves the real date. The owner's rep learns of it by asking.
 
 > **The number to pull.** For 60 days, scheduled start against actual start by superintendent. Count starts more than one working day late and, for each, whether the owner was told before it happened. Then price each slip: idle crew hours at the loaded rate, remobilization and the daily extended general conditions rate. It lives in daily reports, the schedule and job cost. A target I suggest: every slip told the same day you know.
 
 ### The fix, in order
 
-1. One schedule that the office and the field both edit.
-2. A reminder the day before a start and a confirmation that morning.
-3. A change notice the moment a date moves, with the reason, the new date and the effect on the owner's path.
+1. The scheduler or PM owns the baseline schedule. The field owns the three-week look-ahead that feeds it. Letting everyone edit the baseline wrecks the record you need for a delay claim.
+2. Written notice of delay the moment a date moves, with the reason, the new date and the effect on the owner's path, and a reservation of your claim for time.
+3. Check the notice window in your contract, and put it on the same calendar as the 21-day claim clock in Leak 3.
 4. A Friday three-week look-ahead on permits, inspections, deliveries and crews.
 5. Code the reason for every slip: weather, material, inspection or your own staffing.
 
-> **Where AI helps, where a person decides.** AI can build the look-ahead, send reminders and draft the notice from the superintendent's note. A person decides to move a crew and what to tell an owner whose date slipped twice.
+> **Where AI helps, where a person decides.** AI can build the look-ahead, flag a date that moved and draft the notice from the superintendent's note. A person decides to move a crew and what to tell an owner whose date slipped twice.
 
 > **Quick win this week.** Take your two worst-slipping jobs. Find the first date that moved. Was the owner told that day, in writing?
 
-> **Watch out.** A date in a signed contract is a written promise, and some contracts set notice and delay terms. Read the clause before you send a notice that admits a delay.
+> **Watch out.** A date in a signed contract is a written promise, and some contracts set notice and delay terms that decide whether you get time or owe liquidated damages. Read the clause before you send a notice that admits a delay.
 
-**What your system already does, and where it stops.** Procore's schedule and daily log and Buildertrend's calendar can notify people when a date changes. They only know if someone edits the schedule, and on small jobs the foreman's phone is still the real schedule. Audit: when the real date differs from the system date, who fixes it, and how fast?
+**What your system already does, and where it stops.** Procore's schedule and daily log can notify people when a date changes. They only know if someone edits the schedule, and the foreman's phone is often still the real one. Audit: when the real date differs from the system date, who fixes it, and how fast?
 
 <!-- pagebreak -->
 
@@ -116,25 +117,24 @@ On commercial work there is a second squeeze: you approve a sub's change order b
 
 ### The fix, in order
 
-1. The rule is **no work without a signed written directive**: a change order, a construction change directive (CCD) or a signed daily T&M ticket.
+1. The rule is **no work without a signed written directive**: a change order, a construction change directive (CCD) or a daily T&M ticket signed by the owner's authorized rep. A T&M ticket is backup unless that rep signs it and the contract treats it as a directive.
 2. On commercial work, "no change order, no changed work" is the wrong rule. In the A201-2017 text I reviewed, § 7.3.6 says that on receipt of a CCD the contractor shall promptly proceed and state whether it agrees with the pricing method, and § 7.3.9 lets you bill CCD work in applications for payment pending final cost. Refusing can put you in default. Many contracts are modified, so read yours.
 3. Every field directive opens a pending CO the same day, with a cost code, a photo and the name of who directed it.
 4. Daily T&M tickets are signed by the owner's or GC's rep before the crew leaves.
 5. A weekly pending-CO report by job, aged in days. The project executive and the controller both read it.
 6. Track each pass-through sub CO against your own submittal to the owner, so you can see the gap you are financing.
 7. Bill on the next pay app after approval, or after a CCD where the contract allows.
+8. Unpriced changed work is cost with no revenue. It shows up on the WIP as fade and underbilling, so read the WIP and the pending-CO report together.
 
 > **Where AI helps, where a person decides.** AI can draft a CO or T&M summary from a voice note and photos, price it from your rate sheet, chase the signature and flag any pending CO past 30 days. A person sets the price, decides whether to eat a small cost and handles a dispute or a claim notice.
 
 > **Quick win this week.** List every open job with changed work in the field and no signed directive. Get each signed or priced before the next pay app cutoff.
 
-> **Watch out.** Residential: the FTC Cooling-Off Rule (16 CFR Part 429) covers a sale of $25 or more made at the buyer's home, with cancellation until midnight of the third business day and a written notice from you. Source: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429 . New Jersey requires home improvement contracts above $500, and changes, to be in writing (N.J.A.C. 13:45A-16.2). Source: https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf . Commercial notice and claim deadlines come from your contract. I am not an attorney. Ask one before you change contract language.
+> **Watch out.** Commercial notice and claim deadlines come from your contract. For residential remodel work, the FTC Cooling-Off Rule (16 CFR Part 429) covers a sale of $25 or more made at the buyer's home. Source: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429 . New Jersey requires home improvement contracts above $500, and changes, to be in writing (N.J.A.C. 13:45A-16.2). Source: https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf . I am not an attorney. Ask one before you change contract language.
 
 **What your system already does, and where it stops.**
 
-- **Procore.** Change orders start from change events and potential change orders, grouped into prime and commitment change orders, with tiers you set. A "Pending - billable" status (vendor release note, November 2025) lets you put unapproved change orders on an invoice, single-tier only. It does not set who may direct work or report how old your pending value is unless you run it.
-- **Buildertrend.** The client approves by email link or portal, and it can invoice on approval (vendor documentation). It starts after someone creates the change order, so it misses work done before anyone wrote one.
-- **JobTread.** Customers approve through a secure link, and manual approvals are recorded with an explanation (vendor claim). Same limit.
+- **Procore.** Change orders start from change events and potential change orders, grouped into prime and commitment change orders, with tiers you set. A "Pending - billable" status (vendor release note, November 2025) lets you put unapproved change orders on an invoice, single-tier only. It does not set who may direct work or report how old your pending value is unless you run it. Build one flag for a change event with no PCO after seven days, and one for a sub CO approved with no matching prime CO.
 - **Foundation.** Job cost reports change orders by status, and shows pending, internal and estimated separately (vendor claim). I found no client-facing approval step in its public pages.
 - **Sage 300 CRE.** It holds job cost and approved changes. I could not confirm a native over and under billing schedule from Sage's public pages, so ask your controller which report builds your WIP.
 
@@ -144,29 +144,30 @@ Audit, everywhere: how many days pass between the field directive and the CO rec
 
 ## Leak 4: An owner who is not updated assumes the worst, and your retainage waits on the closeout
 
-The owner's rep hears about a delay from the next trade. The homeowner sees a truck three days out of five. Both start building a case.
+The owner's rep hears about a delay from the next trade. Then they start building a case.
 
 ### Where it hides in your workflow
 
-RFIs sit with the architect or in your own inbox past the day the answer was needed, and submittals loop. RFIs are a delivery problem here, not a lead problem. Then the job ends: the punch list lingers, closeout documents are incomplete and retainage stays on the pay app because nobody owns the last 5%.
+RFIs sit with the architect or in your own inbox past the day the answer was needed, and submittals loop. Procore already gives them a ball-in-court and a due date, so the leak is a PM who ignores the overdue list, or an answer that changes scope and never becomes a change event. Then the job ends: the punch list lingers, closeout documents are incomplete and retainage stays on the pay app because nobody owns the last 5%.
 
-> **The number to pull.** Open RFIs and submittals by age and by who holds them. The share of open jobs where the owner got a written update in the last 7 days. For jobs at substantial completion: days to a complete closeout package, and retainage held by job, aged. Targets I suggest: a weekly written update on every open job, closeout inside 30 days of substantial completion.
+> **The number to pull.** Open RFIs and submittals by age and by who holds them, and which answers changed scope. The share of open jobs where the owner got a written update on the cadence the contract sets. For jobs at substantial completion: days to a complete closeout package, retainage receivable as a share of AR, and days from substantial completion to release. Targets I suggest: an update every week on the owner's cadence, closeout inside 30 days of substantial completion.
 
 ### The fix, in order
 
-1. A weekly update on every open job: done, next, what changed and why, open RFIs, two photos.
-2. RFI and submittal logs with an owner, a due date and an age alert.
+1. An update to every owner on the cadence the contract sets, in OAC meeting minutes or a short report: done, next, what changed and why, open RFIs.
+2. A weekly review of aged RFIs and submittals. Ask which answer changed scope and has no change event yet.
 3. A punch list with an owner and a date from the day it is issued.
 4. A plain-words closeout package: what was built, every change order, warranty terms, contacts.
 5. Retainage tracked by job with a release date and the conditions that free it. Someone owns each one.
+6. Hit every pay app cutoff with lien waivers and sub insurance certificates in hand. A missed cutoff pushes the cash out a month.
 
-> **Where AI helps, where a person decides.** AI can turn daily reports and photos into the weekly update, summarize open RFIs by age and holder and draft the closeout package from the CO log. A person reads it first and handles an angry owner.
+> **Where AI helps, where a person decides.** AI can turn daily reports and photos into the owner update, summarize open RFIs by age and holder and draft the closeout package from the CO log. A person reads it first and handles an angry owner.
 
 > **Quick win this week.** List retainage held by job. Take the three oldest. What stands between each and a release?
 
-> **Watch out.** Payment timing is law. New Jersey's Prompt Payment Act sets payment within 30 calendar days after billing for approved work, deems a bill approved 20 days after receipt unless the owner sends a written statement of what is withheld and why, and gives a prime 10 days to pay a sub after receiving payment (N.J.S.A. 2A:30A-2). California caps private-works retention at 5% for contracts entered into on or after January 1, 2026 (Civil Code § 8811). Ask an attorney how they apply to your contracts.
+> **Watch out.** Payment timing is law. New Jersey's Prompt Payment Act sets payment within 30 calendar days after billing for approved work, deems a bill approved 20 days after receipt unless the owner sends a written statement of what is withheld and why, and gives a prime 10 days to pay a sub after receiving payment (N.J.S.A. 2A:30A-2). Retainage limits differ by state and by public or private work. Ask an attorney how the rules apply to your contracts.
 
-**What your system already does, and where it stops.** Procore holds RFI, submittal, punch and closeout tools, which work when people and the owner use them. Buildertrend and JobTread have client portals. They do not stop a PM from skipping a week. Foundation and Sage 300 CRE hold retainage in the books and AR aging shows it, but neither tells a PM that a release waits on a missing document. Audit: who reviews retainage by job each month?
+**What your system already does, and where it stops.** Procore holds RFI, submittal, punch and closeout tools, which work when people and the owner use them. They do not stop a PM from ignoring an overdue RFI or skipping a week. Foundation, Vista and Sage 300 CRE hold retainage in the books and AR aging shows it, but none tells a PM that a release waits on a missing document. Audit: who reviews retainage by job each month?
 
 <!-- pagebreak -->
 
@@ -174,7 +175,7 @@ RFIs sit with the architect or in your own inbox past the day the answer was nee
 
 **Commercial lane.** Your customers are owners, GCs and developers. Under A201-style contracts, work proceeds on a directive and price follows. Your protection is paper: a signed CO, CCD or T&M ticket, notice inside the contract's window, and a pending-CO log your controller reads weekly. Leak 3 matters most. Leaks 1 and 2 show up in your bid log and schedule, not in reviews.
 
-**Residential remodel lane.** Your customer is a homeowner. A signed change order before the work, with a price and a day count, is the right rule, and in many states the law requires it. Reviews exist and are specific, so Leaks 1, 2 and 4 show up on Google, and Leak 3 shows up as a disputed final bill.
+**Residential remodel lane.** If you also do remodels, your customer is a homeowner. A signed change order before the work, with a price and a day count, is the right rule, and in many states the law requires it. Reviews exist and are specific, so the leaks show up on Google, and Leak 3 shows up as a disputed final bill. The rest of this playbook is written for the commercial lane.
 
 If you run both, split every number by lane. A blended average hides both.
 
@@ -187,19 +188,19 @@ Score each 0 (no), 1 (sometimes) or 2 (yes, every time, every job). Add them up.
 | Question | Leak | Score (0-2) |
 |---|---|---|
 | Does every bid invitation get a logged bid or no-bid decision within two working days? | 1 | |
-| Does every residential request get a reply within 15 minutes in business hours? | 1 | |
-| Does an untouched request move to another estimator automatically? | 1 | |
+| Is every bid decision checked against PM and superintendent bandwidth and bonding capacity? | 1 | |
+| Does an invitation with no decision after two working days go to the chief estimator automatically? | 1 | |
 | Do you review hit ratio by estimator and project type, against crew capacity? | 1 | |
-| Do the office and the field edit one schedule? | 2 | |
+| Does the scheduler own the baseline, with the field feeding a three-week look-ahead? | 2 | |
 | Does the owner hear about a slip the same day you know? | 2 | |
 | Do you run a weekly three-week look-ahead on permits, inspections and deliveries? | 2 | |
 | Do you code the reason for every slip? | 2 | |
-| Does all changed work have a signed CO, CCD or T&M ticket by the day it is done? | 3 | |
+| Does all changed work have a signed CO, CCD or owner-signed T&M ticket by the day it is done? | 3 | |
 | Do you see pending CO value by job, aged in days, every week? | 3 | |
 | Is CO cost captured on its own cost code from day one? | 3 | |
 | Do you track days from field directive to approved CO to billed pay app? | 3 | |
-| Does every open job get a written update at least weekly? | 4 | |
-| Are RFIs and submittals logged with an owner, a due date and an age alert? | 4 | |
+| Does every owner get a written update on the cadence the contract sets? | 4 | |
+| Do you review aged RFIs weekly for answers that changed scope? | 4 | |
 | Is retainage tracked by job with a named owner for each release? | 4 | |
 | Does one named person own each of the four leaks? | All | |
 

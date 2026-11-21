@@ -141,14 +141,9 @@ The matter may be going well. The client cannot tell, so they call.
 Composites written to show the pattern, not real reviews.
 
 ---
-@note
-# The client should not have to ask
-New York says a lawyer shall keep the client reasonably informed about the status of the matter. Agree a rhythm early. [NY Rule 1.4(a)(3)]
-
----
 @steps
 # Updates before the client asks
-1. Agree a status rhythm in the engagement letter or first call, plus the client's channel.
+1. Agree a status rhythm and the client's channel at the start. New York asks you to keep clients informed.
 2. A short written update from the responsible attorney at each stage.
 3. Budget line in every update, for clients who watch budgets.
 4. One named person the client can reach, with a reply time.

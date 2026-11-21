@@ -7,7 +7,8 @@ audience: Owners, GMs and VPs of operations of wholesale and industrial distribu
 match: wholesale|distribution|distributor|supply|industrial|fabricat|manufactur
 title_suffix: for Distributors
 icp: Wholesale and industrial distributors, and light fabricators and manufacturers that sell through inside and outside sales, with roughly $10M to $100M revenue and 20 to 250 employees, near Hoboken first then the rest of NJ/NY. Usually on Epicor, Infor, NetSuite or Sage with no in-house developer. The buyer is the owner, GM or VP of operations. The inside sales manager and the customer service lead own the fix.
-cta: Book the free 20-minute call. Send your branch or warehouse list and we will bring your top leak, with a rough monthly cost.
+cta: Book the free 20-minute call. Send a 90-day quote export and your price-override report, and we will bring your top leak, with a rough monthly cost.
+precall: a 90-day quote export from your ERP (quote date, sent date, follow-up date, won or lost) and your price-override report for the same 90 days
 ---
 
 # The Four Leaks for Distributors
@@ -36,8 +37,8 @@ After 90 minutes you will have a scorecard, a gross margin figure for your bigge
 **Who reads it.** The owner, GM or VP of operations. Hand the pulls to your inside sales manager, customer service lead and controller.
 
 **Pull before you start.**
-- From your ERP (Epicor Prophet 21 or Eclipse, Infor, NetSuite, Sage): the open quote report, quote-to-order history, promise date against ship date, and invoice lines with price overrides.
-- From email: the shared sales inbox and the last 20 RFQs.
+- From your ERP (Epicor Prophet 21 or Eclipse, Infor, NetSuite, Sage): the open quote report by age, quote-to-order history with lost-sale codes, promise date against ship date, the price-override report, and open POs with no vendor acknowledgment.
+- From email: the shared sales inbox and the last 20 RFQs. Your ERP knows a quote once someone enters it. When the RFQ arrived lives in the inbox, so take that time from there.
 - Credit memos, price corrections and lost-sale notes from six months.
 
 I found no published figure for RFQ response time, quote hit rate or price-error rates in industrial distribution. So this runs on your records, and every target is one I suggest, not an industry fact.

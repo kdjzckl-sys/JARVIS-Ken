@@ -145,10 +145,10 @@ Nothing between the February upload and the April return. On audit, the manageme
 ---
 @steps
 # Fix Leak 4 in this order
-1. Software: send a status at each stage by portal and email, not text, off the stage change in your practice system: received, in prep, in review, ready, filed.
-2. Staff: put a plain-language summary with every deliverable: what we found, what it means, what we need.
-3. Staff: on audit and advisory, send an update every two weeks during fieldwork.
-4. Staff: name one person the client can reach, and the time they will reply.
+1. Software sends a status at each stage by portal and email, not text, off the stage change in your practice system: received, in prep, in review, ready, filed.
+2. A person puts a plain-language summary with every deliverable: what we found, what it means, what we need.
+3. On audit and advisory, a person sends an update every two weeks during fieldwork.
+4. One named person the client can reach, with the time they will reply.
 
 ---
 @table
