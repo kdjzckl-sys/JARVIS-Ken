@@ -1,11 +1,11 @@
 {
-  "digest": "8c58eb43bc1b227692d7784d4f7e1ab2282bb44c609870d3f3dabed3161282f5",
+  "digest": "59f29c63bd98fb41da21ea70c3e14703aa9376bdd22cffb91db95041f5cfaad8",
   "files": {
-    "os/forge/st-autosend/policy.py": "01ddf9707d94ae3ccb2262a1315c8a2c9ee92f21893ec6b0a4462c84816a292c",
+    "os/forge/st-autosend/policy.py": "c485303df268a86c05cc9ba48d6519ef220e633bbec368ba0382c83c5b21a7eb",
     "os/forge/st-autosend/ledger.py": "cb254e0762090c8a62a2773496ccfce03515ff6ac5e59a637f9a5914956d8909",
-    "os/forge/st-autosend/transport.py": "21d6cc11d40776341f6b27dbe108f88ce06416dc4871d4c04e20d6f37a13e4c0",
-    "os/forge/st-autosend/run.py": "2f6e105d08202bf1926d94b0b0aabd83eddfcada92804fbb99c66b9860f535d9",
-    "os/forge/st-autosend/writethrough.py": "473a3d31ec781e939c86a51e8fa8a8f10c68ec2642ddb98041187bd962898423",
+    "os/forge/st-autosend/transport.py": "7440ed4c59432653c38712c3d2c842ede5d84415e273ffc77a1a6d4a5a1d6d90",
+    "os/forge/st-autosend/run.py": "e0a788216b8beb3cf1878c336da431182a7e966f176885b6772584671e7c24aa",
+    "os/forge/st-autosend/writethrough.py": "036c4d891acb14dd613a141fe687d096d428b287d1d524ba158e59a001c4f53e",
     "bin/outbound/human_voice.py": "c30d4048241cba0d5795d6202a109878b5c109818e036cc6fc06b60ae8882324",
     "os/career/outreach/gate.py": "b5f0418db15c96a10fb584baf51125fb46c4aed6d2794606e4d99b105bfd8081",
     "os/career/outreach/score.py": "ac68fcacf524673c7ece91034a47803453c0d623d880a4deffc787b4d6b5851d",
@@ -17,7 +17,8 @@
     "bin/career/send_day.py": "52aed7b0b889db44c6cac345ae22ab62103bbded4cc54af84ae4a4ce37322df6",
     "os/career/outreach/confirmed-claims.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "bin/network/mark_sent.py": "74687d91a1a13ec51b6fcbe8766eb548208022acdb781911141e3b6f8e3aa473",
-    "bin/loops/guard.ps1": "6e515755d40fe76f65b4849c1156f09125707fad32340d22f209669e05824323",
-    "bin/loops/agent-loop.ps1": "3a2c0bd23d6eadd2c477f7462d8272d012b43000f72934b21d2276e9fefa4c6f"
+    "bin/loops/guard.ps1": "b3554dcd3e38e19b6eed44ccf8e210e7249f8000f377f2bf3db15bf24d09c68e",
+    "bin/loops/agent-loop.ps1": "96fdda2791f98e56013b5e52b444c50b8e036ad841a41c27fcd7ffd93bc25459",
+    "os/forge/st-autosend/venv-pin.json": "be8876c0ef3ac95cea8f4a6b263ef42d32d843a37873d054d6b7935d84d1fc07"
   }
 }

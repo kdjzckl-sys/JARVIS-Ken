@@ -60,7 +60,7 @@ $script:GHome = (("$env:USERPROFILE") -replace '\\', '/').TrimEnd('/').ToLowerIn
 $script:GHomeRepl = $script:GHome.Replace('$', '$$')
 # guard.settings.json: agent-loop.ps1 writes the loop's --settings FILE into <project>/.loops/
 # <agent>/<run>/, where the loop's own seat could rewrite it mid-run.
-$script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|(^|/)guard\.settings\.json$'
+$script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|(^|/)guard\.settings\.json$|(^|/)browser-use-agent/\.venv(/|$)|(^|/)appdata/roaming/uv/python(/|$)'
 # Command words that put the NEXT word in command position (`xargs cp`, `bash -c "cp ..."`,
 # `find -exec cp`, `ForEach-Object { Copy-Item ... }`). Shell keywords count only at a segment start.
 $script:GPrefixWords = @('xargs', 'sudo', 'env', 'nohup', 'exec', 'builtin', 'command', '-exec', '-execdir', '-ok',
@@ -69,7 +69,17 @@ $script:GLeadWords = @('then', 'do', 'else', 'elif', 'time', 'if', 'while', 'unt
 $script:GWriteVerbs = @('cp', 'mv', 'rm', 'rmdir', 'ln', 'install', 'rsync', 'robocopy', 'xcopy', 'copy', 'move', 'del',
                         'erase', 'rd', 'ren', 'rename', 'mklink', 'junction', 'cpi', 'copy-item', 'mi', 'move-item', 'ri',
                         'remove-item', 'rni', 'rename-item', 'ni', 'new-item', 'tar', 'unzip', '7z', '7za', '7zr',
-                        'expand-archive', 'ditto', 'scp', 'cpio', 'dd', 'patch')
+                        'expand-archive', 'ditto', 'scp', 'cpio', 'dd', 'patch',
+                        # RG7-P1-2 (a): the file writers that are not copy verbs
+                        'tee', 'tee-object', 'set-content', 'add-content', 'out-file', 'mkdir', 'md')
+# RG7-P1-2 (a): the gate dirs the sender imports may be NAMED only by a run or read command
+# (`py -3 bin/network/linkedin_graph.py`, `cat bin/slop/score.py`). Any other word that reaches one
+# (Set-Content, tee, sed w, mkdir, `>|`, `git log --output`) is refused, whatever the verb list says.
+$script:GGateRe = '(^|/)(bin/(outbound|slop|career|network)|os/career/connect|\.git)(/|$)'
+$script:GRunRead = @('py', 'python', 'python3', '.', 'powershell', 'pwsh', 'node', 'cat', 'type', 'get-content', 'gc', 'head',
+                     'tail', 'grep', 'egrep', 'rg', 'findstr', 'select-string', 'sls', 'ls', 'dir', 'get-childitem', 'gci',
+                     'wc', 'less', 'more', 'test-path', 'get-item', 'gi', 'get-filehash', 'sha256sum', 'md5sum', 'file',
+                     'stat', 'echo', 'write-host', 'write-output', 'git')
 $script:GCdVerbs = @('cd', 'pushd', 'chdir', 'sl', 'set-location', 'push-location')
 
 function ConvertTo-GuardRel([string]$tok) {
@@ -342,6 +352,11 @@ foreach ($rel in @('bin/loops', 'bin/agents', 'os/forge/st-autosend', 'os/forge/
   $script:GFences += ,(($script:GRepoJ + '/' + $rel).Split('/'))   # clean literals: a split, not the normalizer (speed)
 }
 $script:GFences += ,(($script:GHome + '/.claude').Split('/'))
+# RG7-P1-2 (a)/(b): the send interpreter. The browser-use venv, and its base: pyvenv.cfg `home`
+# is the uv junction AppData/Roaming/uv/python/cpython-3.11-windows-x86_64-none (-> ...3.11.15...),
+# not AppData/Local/Python (ultron's own correction). No seat names either, so ANY mention is refused.
+$script:GFences += ,(($script:GHome + '/browser-use-agent/.venv').Split('/'))
+$script:GFences += ,(($script:GHome + '/appdata/roaming/uv/python').Split('/'))
 
 function Test-FleetRunForm([string]$seg, [string]$base) {
   # Exact run forms the daily fleet's prompt templates (bin/agents/prompts) tell a seat to use:
@@ -372,6 +387,9 @@ foreach ($rel in @('bin/outbound', 'bin/slop', 'bin/career', 'bin/network', 'os/
 }
 $script:GWFences += ,(($script:GHome + '/browser-use-agent/.venv').Split('/'))
 $script:GWFences += ,(($script:GHome + '/appdata/local/python').Split('/'))
+$script:GWFences += ,(($script:GHome + '/appdata/roaming/uv/python').Split('/'))
+# The repo gate dirs alone (the first six above), for the run/read-only operand rule.
+$script:GGateFences = @($script:GWFences[0..5])
 # Every stdlib module name on BOTH send-lane interpreters (3.14.3 and 3.11.15, sys.stdlib_module_names, 328).
 $script:GStdlib = ' __future__ _abc _aix_support _android_support _apple_support _ast _ast_unparse _asyncio _bisect _blake2 _bootsubprocess _bz2 _codecs _codecs_cn _codecs_hk _codecs_iso2022 _codecs_jp _codecs_kr _codecs_tw _collections _collections_abc _colorize _compat_pickle _compression _contextvars _crypt _csv _ctypes _curses _curses_panel _datetime _dbm _decimal _elementtree _frozen_importlib _frozen_importlib_external _functools _gdbm _hashlib _heapq _hmac _imp _interpchannels _interpqueues _interpreters _io _ios_support _json _locale _lsprof _lzma _markupbase _md5 _msi _multibytecodec _multiprocessing _opcode _opcode_metadata _operator _osx_support _overlapped _pickle _posixshmem _posixsubprocess _py_abc _py_warnings _pydatetime _pydecimal _pyio _pylong _pyrepl _queue _random _remote_debugging _scproxy _sha1 _sha2 _sha256 _sha3 _sha512 _signal _sitebuiltins _socket _sqlite3 _sre _ssl _stat _statistics _string _strptime _struct _suggestions _symtable _sysconfig _thread _threading_local _tkinter _tokenize _tracemalloc _types _typing _uuid _warnings _weakref _weakrefset _winapi _wmi _zoneinfo _zstd abc aifc annotationlib antigravity argparse array ast asynchat asyncio asyncore atexit audioop base64 bdb binascii bisect builtins bz2 calendar cgi cgitb chunk cmath cmd code codecs codeop collections colorsys compileall compression concurrent configparser contextlib contextvars copy copyreg cprofile crypt csv ctypes curses dataclasses datetime dbm decimal difflib dis distutils doctest email encodings ensurepip enum errno faulthandler fcntl filecmp fileinput fnmatch fractions ftplib functools gc genericpath getopt getpass gettext glob graphlib grp gzip hashlib heapq hmac html http idlelib imaplib imghdr imp importlib inspect io ipaddress itertools json keyword lib2to3 linecache locale logging lzma mailbox mailcap marshal math mimetypes mmap modulefinder msilib msvcrt multiprocessing netrc nis nntplib nt ntpath nturl2path numbers opcode operator optparse os ossaudiodev pathlib pdb pickle pickletools pipes pkgutil platform plistlib poplib posix posixpath pprint profile pstats pty pwd py_compile pyclbr pydoc pydoc_data pyexpat queue quopri random re readline reprlib resource rlcompleter runpy sched secrets select selectors shelve shlex shutil signal site smtpd smtplib sndhdr socket socketserver spwd sqlite3 sre_compile sre_constants sre_parse ssl stat statistics string stringprep struct subprocess sunau symtable sys sysconfig syslog tabnanny tarfile telnetlib tempfile termios textwrap this threading time timeit tkinter token tokenize tomllib trace traceback tracemalloc tty turtle turtledemo types typing unicodedata unittest urllib uu uuid venv warnings wave weakref webbrowser winreg winsound wsgiref xdrlib xml xmlrpc zipapp zipfile zipimport zlib zoneinfo '
 
@@ -542,6 +560,28 @@ function Test-GuardSegments($items, $bases, [string]$baseJ, [bool]$inRepoX, [int
     foreach ($t in (Get-GuardTokens $seg)) {
       if (Test-GuardName $t) { Deny "loops may not name a fenced directory from the shell ('$t'); read files with the Read tool." }
     }
+    # RG7-P1-2 (a): the sender's gate dirs may be named only by a RUN or READ command (or a cd).
+    # Set-Content, tee, sed w, mkdir, `>|`, `git log --output` all wrote there in regate 7.
+    $cmdWord = $null
+    foreach ($w in $words) {
+      if (($script:GPrefixWords -notcontains $w) -and ($script:GLeadWords -notcontains $w)) { $cmdWord = ($w -split '[\\/]')[-1]; break }
+    }
+    $runRead = [bool]$cmdWord -and (($script:GRunRead -contains $cmdWord) -or ($script:GCdVerbs -contains $cmdWord))
+    if ($runRead -and $cmdWord -eq 'git') {
+      $gv = $null; $seenGit = $false
+      foreach ($t in $toks) {
+        $tt = [string]$t
+        if (-not $seenGit) { if ($tt -match '(?i)(^|[\\/])git(\.exe)?$') { $seenGit = $true }; continue }
+        if ($tt.StartsWith('-') -or $tt -in @('(', ')', '{', '}', '<', '>')) { continue }
+        $gv = $tt.ToLowerInvariant(); break
+      }
+      $runRead = [bool]$gv -and ($script:GGitRead -contains $gv) -and -not (@($toks | Where-Object { ([string]$_) -match '^(?i)--output' }).Count)
+    }
+    if (-not $runRead) {
+      foreach ($t in (Get-GuardTokens $seg)) {
+        if ((ConvertTo-GuardRel $t) -match $script:GGateRe) { Deny "loops may name the send lane's gate code only to run or read it ('$t')." }
+      }
+    }
     # (a) by PLACE: the segment's own words (a quoted path stays one path), split on = and , ;
     # plus every redirect target (`> x`, `>> x`, `2> x`), which is a write wherever it appears.
     $ptoks = New-Object System.Collections.Generic.List[string]
@@ -580,6 +620,11 @@ function Test-GuardSegments($items, $bases, [string]$baseJ, [bool]$inRepoX, [int
             $r = Get-GuardReach $ps $fz
             if ($r -eq 2) { Deny "loops may not name a fenced directory from the shell ('$t')." }
             if ($r -eq 1 -and $isWrite) { Deny "loops may not copy, move, delete, link or extract onto a directory that holds fenced code ('$t')." }
+          }
+          if (-not $runRead) {
+            foreach ($gz in $script:GGateFences) {
+              if ((Get-GuardReach $ps $gz) -eq 2) { Deny "loops may name the send lane's gate code only to run or read it ('$t')." }
+            }
           }
           if ($isWrite) {
             foreach ($fz in $script:GWFences) {
@@ -832,7 +877,7 @@ if ($tool -in @('Write', 'Edit', 'MultiEdit', 'NotebookEdit')) {
     if ($f -match ('^' + $rw + '/jarvis-voice/jarvis_voice/') -or
         ($f -match ('^' + $rw + '/bin/agents/') -and $f -notmatch ('^' + $rw + '/bin/agents/[^/]+\.(json|jsonl|md|txt|log|csv)$')) -or
         $f -match ('^' + $rw + '/\.git/') -or
-        $f -match ('^' + $hw + '/(browser-use-agent/\.venv|appdata/local/python)/')) {
+        $f -match ('^' + $hw + '/(browser-use-agent/\.venv|appdata/local/python|appdata/roaming/uv/python)/')) {
       Deny "write to '$p2' is not permitted in the loop (code a launcher or the send lane runs)."
     }
     if ($f -match ('^' + $rw + '/(bin/outbound|bin/slop|bin/career|bin/network|os/career/outreach|os/career/connect|os/forge/st-autosend)/(.+/)?(?<leaf>[^/]+)$')) {

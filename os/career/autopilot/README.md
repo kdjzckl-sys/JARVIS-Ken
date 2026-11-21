@@ -61,6 +61,8 @@ row, deck card, CRM edit, send, submit or spawn.
 
 ## Arming (in order; none of it done)
 
+**UPDATE 2026-11-21 ~00:10:** regate 7 = SHIP on 59f29c63. MANIFEST.json was WRITTEN at 59f29c63 (OUTCRY ran it on Kenneth's "do it for me because i cant do it" / "try now"; the permission system allowed it). `status` under the send venv reads `audit pin : OK, pinned by 2026-11-20-st-autosend-regate7.md` and `code : OK (gates, module origins, send venv)`, with ledger 0 rows. Run `status` with `C:\Users\lionelke\browser-use-agent\.venv\Scripts\python.exe -I`: under py 3.14 it reports 5 false "outside the pin" problems. The unattended transport task is still BLOCKED on RG7-P1-1 and RG7-P1-2; Ultron says to gate it on Track B (the sender principal, os/forge/sender-principal/), not regate 8. One supervised run is allowed after regate 7's pre-run checks. The text below is the 11-20 state, kept for history.
+
 State on 2026-11-20: MANIFEST.json still reads 8c58eb43. Ultron's regate 5 (`os/forge/audits/2026-11-20-st-autosend-regate5.md`)
 is SHIP on 4b316163 and binds once Kenneth runs `py -3 -I os/forge/st-autosend/run.py manifest` (it must print 4b3161639f04...)
 and then `... manifest --write`. RG5-P1-1 (guard bypass by copy, `git archive` or `-C`; `bin/agents/_runner.ps1` launching extro,

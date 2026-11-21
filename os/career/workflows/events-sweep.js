@@ -38,7 +38,9 @@ async function par(thunks) {
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 const slug = s => norm(s).split(' ').slice(0, 6).join('-')
 
-const WHO = `Kenneth: Seton Hall sophomore (South Orange NJ, no car assumed: NJ Transit Morris & Essex to Penn Station / Hoboken, PATH), BS Mathematical Finance, targeting S&T (Summer 2028 SA). Founder of Alt. Ego (consumer identity app) and Auctus (AI-operations consulting for small and mid-market firms). Interests: chess (2x HS champion), basketball, lacrosse, sprinting and lifting, Tamil community, Indian film and music, philosophy and psychology. Window: ${TODAY} to ${TO}. Region: Manhattan, Brooklyn, Jersey City, Hoboken, Newark, South Orange, Princeton. In-person only.`
+const WHO = `Kenneth: Seton Hall sophomore (South Orange NJ, no car assumed: NJ Transit Morris & Essex to Penn Station / Hoboken, PATH), BS Mathematical Finance, targeting S&T (Summer 2028 SA). Founder of Alt. Ego (consumer identity app) and Auctus (AI-operations consulting for small and mid-market firms). Interests: chess (2x HS champion), basketball, lacrosse, sprinting and lifting, Tamil community, Indian film and music, philosophy and psychology. Window: ${TODAY} to ${TO}. Region: Manhattan, Brooklyn, Jersey City, Hoboken, Newark, South Orange, Princeton. In person, except S&T lanes, where live online events also count.`
+// Kenneth 2026-11-20: "only in person and virtual is allowed" - live online counts for S&T lanes only
+const VIRTUAL_OK = new Set(['st-desks', 'st-campus', 'st-talks'])
 // Kenneth 2026-11-20: "for events it should be free". Paid events never reach verify, prep or the go list.
 const FREE = 'Free events only: he goes only when a $0 ticket exists for him (free, a $0 tier, or free with approval). Skip anything paid, donation-required or with a mandatory fee.'
 const paid = e => /\$\s*[1-9]/.test(String(e.price || '')) && !/free|\$\s*0(?![.\d])|no cost|complimentary/i.test(String(e.price || ''))
@@ -63,6 +65,7 @@ const FOUND = {
       title: { type: 'string' }, organizer: { type: 'string' }, date: { type: 'string', description: 'YYYY-MM-DD' }, time: { type: 'string' },
       venue: { type: 'string' }, url: { type: 'string' }, platform: { type: 'string' }, price: { type: 'string' },
       audience: { type: 'string', description: 'who attends, as the page says' }, why: { type: 'string' },
+      format: { type: 'string', enum: ['in_person', 'online', 'hybrid'] },
     }, required: ['title', 'date', 'url', 'platform', 'price', 'why'] } },
     checked_none: { type: 'array', items: { type: 'string' } },
   },
@@ -101,7 +104,7 @@ const swept = await par(RUN.map(([id, lane, targets]) => () =>
   agent(`Find in-person events Kenneth can attend to meet people. Lane: ${lane}. Look at: ${targets}.
 ${PLATFORMS} ${SKIP}
 ${WHO}
-Keep events in the window and region that a student can attend. ${FREE} Price as listed; "unknown" when the page does not say. audience = who the page says attends. why = who he could meet there, one line. Skip online-only, sold-out and cancelled events. Return events only, write nothing, terse fields. 10 good rooms beat 30 thin ones.`,
+Keep events in the window and region that a student can attend. ${FREE} Price as listed; "unknown" when the page does not say. audience = who the page says attends. why = who he could meet there, one line. ${VIRTUAL_OK.has(id) ? 'Live online events count in this lane (a bank or firm info session, a markets talk with Q&A); skip recorded webinars. Set format.' : 'In person only: skip online-only events.'} Skip sold-out and cancelled events. Return events only, write nothing, terse fields. 10 good rooms beat 30 thin ones.`,
     { agentType: 'scout', model: 'sonnet', effort: 'medium', label: `sweep:${id}`, phase: 'Sweep', schema: FOUND })
     .then(r => r ? { ...r, events: r.events.map(e => ({ ...e, lane: id, os: LANES.find(l => l[0] === id)[3] })) } : null)))
 if (swept.some(x => !x)) log(`${swept.filter(x => !x).length} sweep lane(s) returned nothing`)
@@ -121,7 +124,8 @@ if (!evs.length) return { board: null, note: 'no events found in the window' }
 phase('Rank')
 const ranked = await agent(`Rank these events for Kenneth by networking value. ${WHO}
 Value = the chance he leaves with a real conversation that moves an S&T seat, a venture, or a friendship, per hour spent. ${FREE} Drop any event the list shows as paid. Weigh: who attends, size (smaller rooms convert), whether he can talk to speakers, travel time, a school tie or shared interest. Return the best ${MAX_VERIFY} by index i with a 0-100 score and one-line why. Cover at least two lanes. S&T is the career goal: when st-* lanes have candidates, at least a third of the picks come from them. Write nothing.
-Events: ${JSON.stringify(evs.map((e, i) => ({ i, t: e.title, d: e.date, v: e.venue, p: e.price, a: e.audience, w: e.why, lane: e.lane })))}`,
+Online events stand only in st-* lanes.
+Events: ${JSON.stringify(evs.map((e, i) => ({ i, t: e.title, d: e.date, v: e.venue, p: e.price, a: e.audience, w: e.why, lane: e.lane, f: e.format || 'in_person' })))}`,
   { model: 'sonnet', effort: 'low', label: 'rank', phase: 'Rank', schema: RANK })
 const picks = ((ranked && ranked.picks) || []).filter(p => evs[p.i]).sort((a, b) => b.score - a.score).slice(0, MAX_VERIFY)
 if (evs.length > picks.length) log(`${evs.length - picks.length} lower-ranked event(s) not verified; listed on the board as unverified leads`)
@@ -159,9 +163,9 @@ Public sources only; never invent a person or a fact. Never register or RSVP for
 
 phase('Board')
 await agent(`Write the events board to ${BOARD} (new file). Open with three lines: the next event worth going to, how many are open this week, how many of the picks need approval. Every event is free: rows with free = yes go in sections 1-3; free = unknown go in a "Price not stated (confirm $0 before registering)" section after section 4; free = no are left off.
-Sections: (1) This week, (2) Next two weeks, (3) Later in the window; per row: date, time, event, lane, owner OS (career = OUTCRY, altego = PRISM, auctus = TORQUE, forge = ANVIL), price, registration status, conflict, prep card link, register link. (4) Blocked by a conflict or not student-eligible, one line each. (5) Unverified leads (ranked below the cut), one line each. (6) New common-ground rooms worth adding to os/career/common-ground/events.md (list them; do not edit that file).
+Sections: (1) This week, (2) Next two weeks, (3) Later in the window; per row: date, time, event, lane, owner OS (career = OUTCRY, altego = PRISM, auctus = TORQUE, forge = ANVIL), format (in person / online), price, registration status, conflict, prep card link, register link. (4) Blocked by a conflict or not student-eligible, one line each. (5) Unverified leads (ranked below the cut), one line each. (6) New common-ground rooms worth adding to os/career/common-ground/events.md (list them; do not edit that file).
 Close with: Kenneth registers for every event himself; tell OUTCRY which ones so the follow-ups get drafted the next morning.
-Verified: ${JSON.stringify(vrows.map(r => { const e = byI.get(r.i) || {}; return { ...r, lane: e.lane, os: e.os, score: e.score, why: e.rank_why } }))}
+Verified: ${JSON.stringify(vrows.map(r => { const e = byI.get(r.i) || {}; return { ...r, lane: e.lane, os: e.os, format: e.format || 'in_person', score: e.score, why: e.rank_why } }))}
 Prep: ${JSON.stringify(preps.filter(Boolean))}
 Unverified: ${JSON.stringify(evs.filter((e, i) => !byI.has(i)).map(e => ({ t: e.title, d: e.date, u: e.url, lane: e.lane, p: e.price })))}
 Terse tables, no narration.`,

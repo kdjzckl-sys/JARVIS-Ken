@@ -175,8 +175,8 @@ def find_lead(q: str) -> dict | None:
 
 # Most specific first: a title company that also does closings for brokers is title-escrow, a property
 # manager owned by a brokerage is property-management, a "Capital Realty" is real estate, not wealth.
-PRECEDENCE = ["title-escrow", "property-management", "construction", "real-estate", "wealth-advisory",
-              "professional-services-distribution"]
+PRECEDENCE = ["title-escrow", "property-management", "home-services", "construction", "real-estate", "wealth-advisory",
+              "law-firms", "accounting-firms", "distribution", "professional-services-distribution"]
 
 
 def _patterns(match: str) -> list[re.Pattern]:

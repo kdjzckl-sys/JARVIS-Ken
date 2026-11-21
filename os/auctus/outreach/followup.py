@@ -112,8 +112,13 @@ def sector_for(row: dict, seq: dict, deal: dict | None) -> str:
         R = _load("render", REPO / "os" / "auctus" / "playbook" / "render.py")
         lead = R.find_lead(row["id"]) or R.find_lead(row.get("company", "")) or {}
         s = R.match_sector(lead) if lead else None
-        if s and s["slug"] in seq["sectors"]:
-            return s["slug"]
+        # the 11-20 second draft split two editions; their email copy stays on the parent industry's wording
+        alias = {"home-services": "construction", "law-firms": "professional-services-distribution",
+                 "accounting-firms": "professional-services-distribution",
+                 "distribution": "professional-services-distribution"}
+        slug = alias.get(s["slug"], s["slug"]) if s else ""
+        if slug in seq["sectors"]:
+            return slug
     except Exception:
         pass
     return "default"
