@@ -714,6 +714,17 @@ def latest_regate(ctx):
     return "%s: %s" % (files[-1].name, fm.get("verdict", "?")[:240])
 
 
+def suite_argv(ctx, suite):
+    """bin/career and bin/network suites are plain scripts ("exit 1 on any failure"); the rest are pytest."""
+    try:
+        src = read_text(ctx.p(suite))
+    except Exception:
+        src = ""
+    if re.search(r"(?m)^\s*(?:import|from) (?:unittest|pytest)\b", src):
+        return [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", suite]
+    return [sys.executable, suite]
+
+
 def h_tests(ctx):
     """OUTCRY's own test suites. A red suite is a code fault: report-only here; the optional model tier
     (heal-agent.ps1) may draft a fix for approval."""
@@ -724,11 +735,7 @@ def h_tests(ctx):
         if not f.exists():
             continue
         ran += 1
-        src = read_text(f)
-        # bin/career and bin/network suites are plain scripts ("exit 1 on any failure"), not pytest modules.
-        argv = ([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", suite]
-                if re.search(r"(?m)^\s*import (unittest|pytest)\b|^from (unittest|pytest)\b", src)
-                else [sys.executable, suite])
+        argv = suite_argv(ctx, suite)
         try:
             r = subprocess.run(argv, capture_output=True, text=True, timeout=int(ctx.policy.get("test_timeout_s", 300)),
                                cwd=str(ctx.repo), env=env)
@@ -953,7 +960,7 @@ def apply_edits(ctx, t, runner=None):
     if suite:
         run = runner or (lambda a, to: subprocess.run(a, capture_output=True, text=True, timeout=to, cwd=str(ctx.repo),
                                                       env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1")))
-        r = run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", suite], 300)
+        r = run(suite_argv(ctx, suite), 300)
         if r.returncode != 0:
             for p, b in saved.items():
                 p.write_bytes(b)

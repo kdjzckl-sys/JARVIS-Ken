@@ -40,7 +40,9 @@ try {
         if ($t.id -notmatch '^[a-z]{1,3}-[0-9a-f]{6}$') { Note "REFUSED: odd ticket id"; continue }
         if ($t.key -notmatch '^[A-Za-z0-9_./-]+\.py$') { Note "REFUSED: ticket $($t.id) has no plain suite path"; continue }
         $suite = $t.key
-        $pytest = "py -3 -m pytest -q -p no:cacheprovider $suite"
+        # Same rule as heal.py suite_argv: bin/career + bin/network suites are plain scripts, the rest pytest.
+        $isPytest = Select-String -Path (Join-Path $Repo $suite) -Pattern '^\s*(import|from) (unittest|pytest)\b' -Quiet
+        $pytest = $(if ($isPytest) { "py -3 -m pytest -q -p no:cacheprovider $suite" } else { "py -3 $suite" })
         $patch = "os/career/heal/patches/$($t.id).json"
         $allow = "Read,Grep,Glob,Write($patch),Bash($pytest)"
         $deny = @('Edit', 'NotebookEdit', 'WebFetch', 'WebSearch', 'Agent', 'Write(os/career/outreach/**)', 'Write(os/career/heal/*.py)', 'Write(os/career/heal/*.json)', 'Write(os/career/heal/*.ps1)')

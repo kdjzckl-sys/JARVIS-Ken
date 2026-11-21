@@ -151,6 +151,20 @@ class Healers(Base):
                                 "Hook: I produce industrials equity research for the Hall Street Fund.",
                                 "Letter: I study Mathematical Finance at Seton Hall with a 3.9 GPA."])
 
+    def test_packet_facts_skip_bands_and_ranges(self):
+        # The first live scan (2026-11-21) flagged three form-band rows; none is a claim about Kenneth.
+        self.w("areas/career/roles/bw.md", "---\nstatus: open\n---\n"
+               "| GPA band | **3.7-4.0**. The page prints \"GPA: 3.9 / 4.0\". |\n"
+               "| GPA | **3.7-3.9** | The form's bands are 4.0 and above / 3.7-3.9 / 3.0-3.6. |\n"
+               "Select GPA range 3.8 to 4.0\n")
+        self.assertEqual(H.h_packet_facts(self.ctx())[1], [])
+
+    def test_suite_argv(self):
+        self.w("bin/career/test_a.py", "FAILS = []\nimport sys\n")
+        self.w("os/career/x/test_b.py", "import unittest\n")
+        self.assertEqual(H.suite_argv(self.ctx(), "bin/career/test_a.py")[1:], ["bin/career/test_a.py"])
+        self.assertIn("pytest", H.suite_argv(self.ctx(), "os/career/x/test_b.py"))
+
     def test_packet_fix_applies_and_verifies(self):
         self.w("areas/career/roles/acme.md", "---\nstatus: watch\n---\nForm answer: GPA: 3.8 / 4.0\n")
         self.ratify_all_auto()
