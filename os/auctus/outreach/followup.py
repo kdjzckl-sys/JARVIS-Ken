@@ -4,10 +4,13 @@ Kenneth, 2026-11-20: "the system i meant is for the outreach to have multiple em
 get them to work with Auctus". Each follow-up has one job (sequence.json):
 
   2  day 2   the bump        one question about where their customers wait, a day and a time
-  3  day 5   the value       offer the Four Leaks playbook for their sector (offered, never attached)
-  4  day 7   the offer       what working together looks like: a fixed-fee diagnostic, credited to the build
-  5  day 10  the close-out   stop, and leave a one-word way back ("leaks")
-  (business days; the whole email run is two weeks, Kenneth 2026-11-20. Days live in cadence.json.)
+  3  day 3   who owns this   if it sits with someone else, ask for the name
+  4  day 5   the value       offer the Four Leaks playbook for their industry (offered, never attached)
+  5  day 7   the math        three numbers that size the leak, the worksheet offered
+  6  day 8   the offer       what working together looks like: a fixed-fee diagnostic, credited to the build
+  7  day 10  the close-out   stop, and leave a one-word way back ("leaks")
+  (business days. Kenneth 2026-11-20: "7 calls, 7 emails until i give up", emails inside two weeks.
+   Days live in cadence.json, copy in sequence.json.)
 
 Class C: no model, no network, no send path. Reads the day's desk (desk/<date>.json, built by desk.py), so the
 cadence, the caps and every stop rule (reply, bounce, opt-out, not interested) are applied once, in desk.py.
@@ -198,11 +201,12 @@ def build(day: dt.date, only: set[str] | None = None) -> dict:
     desk = json.loads(desk_path.read_text(encoding="utf-8"))
     deals = {d["id"]: d for d in D.load_json(D.DEALS, {"deals": []})["deals"]}
     out_path = OUTDIR / f"{day.isoformat()}.json"   # a rebuild of the same day is not its own history
-    hist_by_step = {n: history_bodies(n, day, seq.get("history_days", 30), exclude=out_path) for n in (2, 3, 4, 5)}
+    steps = [int(k) for k in seq["steps"] if k.isdigit()]
+    hist_by_step = {n: history_bodies(n, day, seq.get("history_days", 30), exclude=out_path) for n in steps}
     drafts, refused, skipped = [], [], []
     for row in desk.get("emails", []):
         m = re.fullmatch(r"email-(\d)", row.get("step", ""))
-        if not m or int(m.group(1)) < 2:
+        if not m or int(m.group(1)) < 2 or m.group(1) not in seq["steps"]:
             continue
         if only and row["id"] not in only:
             continue

@@ -1,5 +1,5 @@
 {
-  "_what": "The copy for follow-ups 2-5, the emails that come after the first one. followup.py fills these in per lead and saves them as replies inside the original SHU Outlook thread (Drafts only; Kenneth sends). Each follow-up has one job: 2 = the bump (one question about where their customers wait), 3 = the value (offer the Four Leaks playbook), 4 = the offer (what working together looks like), 5 = the close-out (stop, leave a one-word way back).",
+  "_what": "The copy for emails 2-7, the follow-ups after the first one (Kenneth 2026-11-20: '7 calls, 7 emails until i give up'). followup.py fills these in per lead and saves them as replies inside the original SHU Outlook thread (Drafts only; Kenneth sends). One job each: 2 the bump, 3 who owns this, 4 the value (playbook offer), 5 the math (three numbers that size the leak), 6 the offer (the diagnostic, no price), 7 the close-out.",
   "_written": "2026-11-20 by TORQUE, on Kenneth's 'the system i meant is for the outreach to have multiple emails after the first email to get them to work with Auctus'.",
   "_rules": [
     "Kenneth's shape (Oct 20, 11-12): short, plain, his own words, a day-and-time ask. No 'Quick call about', no stacked hooks, no paraphrasing their posts.",
@@ -34,6 +34,7 @@
   ],
   "history_days": 30,
   "steps": {
+    "_how": "",
     "2": {
       "job": "the bump",
       "layouts": [
@@ -60,6 +61,29 @@
       }
     },
     "3": {
+      "job": "who owns this",
+      "layouts": [
+        "{open} {ask_who}\n\n{close}"
+      ],
+      "parts": {
+        "open": [
+          "One more short note.",
+          "A short one this time.",
+          "Small question for you."
+        ],
+        "ask_who": [
+          "If {owner_area} sits with someone else on your team, who should I be talking to?",
+          "Is {owner_area} yours, or does someone else own it? Happy to reach out to them instead.",
+          "Who on your team owns {owner_area}? If it's not you, I'll go to them directly."
+        ],
+        "close": [
+          "Either way, thanks for reading.",
+          "A name is all I need.",
+          "Thanks either way."
+        ]
+      }
+    },
+    "4": {
       "job": "the value",
       "layouts": [
         "{frame}\n\n{offer}"
@@ -82,7 +106,30 @@
         ]
       }
     },
-    "4": {
+    "5": {
+      "job": "the math",
+      "layouts": [
+        "{intro} {method}\n\n{offer}"
+      ],
+      "parts": {
+        "intro": [
+          "Here's a way to put a number on it.",
+          "One way to size this without anyone's help:",
+          "If it helps to see the size of it:"
+        ],
+        "method": [
+          "Take {unit_month} a month, the share that waited more than a day for a reply, and {value_unit}. Multiply the three and you have what slow replies cost you each month.",
+          "Three numbers do it: {unit_month} a month, how many waited more than a day, and {value_unit}. Their product is roughly what slow follow-up costs each month.",
+          "Count {unit_month} last month, mark the ones nobody answered within a day, and multiply by {value_unit}. That's the monthly cost of the leak."
+        ],
+        "offer": [
+          "The playbook has a one-page worksheet for it. Want it?",
+          "I can send the one-page worksheet if you want to run it.",
+          "There's a worksheet for this in the playbook. Happy to send it."
+        ]
+      }
+    },
+    "6": {
       "job": "the offer",
       "layouts": [
         "{intro} {method} {fee}\n\n{ask} {fallback}"
@@ -114,7 +161,7 @@
         ]
       }
     },
-    "5": {
+    "7": {
       "job": "the close-out",
       "layouts": [
         "{stop} {back}"
@@ -149,7 +196,10 @@
         "When someone fills out the contact form on your site after hours, who sees it first, and when?",
         "When a seller asks how their listing is doing, how long does it take your team to pull an answer together?"
       ],
-      "leak3_noun": "numbers that changed"
+      "leak3_noun": "numbers that changed",
+      "owner_area": "lead follow-up and the CRM",
+      "unit_month": "the leads you got",
+      "value_unit": "your average commission times your close rate"
     },
     "property-management": {
       "match": "property maint|\\bHOA\\b|homeowners association|association manag|landlord",
@@ -166,7 +216,10 @@
         "When an owner asks for the month's numbers, how many people touch that report before it goes out?",
         "When a work order is waiting on a vendor, how does the tenant hear what's happening?"
       ],
-      "leak3_noun": "bills that changed"
+      "leak3_noun": "bills that changed",
+      "owner_area": "maintenance dispatch and the after-hours line",
+      "unit_month": "the leasing inquiries and owner calls you got",
+      "value_unit": "what a lost lease or door is worth to you"
     },
     "construction": {
       "noun": "contractor",
@@ -182,7 +235,10 @@
         "When a lead comes in through your site on a weekend, how long until someone calls them?",
         "When the schedule slips a day, how does the homeowner hear about it?"
       ],
-      "leak3_noun": "quotes that changed"
+      "leak3_noun": "quotes that changed",
+      "owner_area": "the call center and dispatch",
+      "unit_month": "the quote requests you got",
+      "value_unit": "your average job value times your close rate"
     },
     "title-escrow": {
       "noun": "title company",
@@ -199,7 +255,10 @@
         "When a lender sends a condition late in the week, how fast does it reach the person who can clear it?",
         "How many emails does a typical file take between contract and closing just to answer where things stand?"
       ],
-      "leak3_noun": "fees that changed"
+      "leak3_noun": "fees that changed",
+      "owner_area": "closing scheduling and file status updates",
+      "unit_month": "the new orders you opened",
+      "value_unit": "what an order is worth to you"
     },
     "wealth-advisory": {
       "noun": "advisory firm",
@@ -215,7 +274,10 @@
         "When a prospect books an intro call, how many emails does it take to get it on the calendar?",
         "When a client asks for a document, how long does it usually take to get it to them?"
       ],
-      "leak3_noun": "fees they didn't expect"
+      "leak3_noun": "fees they didn't expect",
+      "owner_area": "client service and onboarding",
+      "unit_month": "the prospect inquiries you got",
+      "value_unit": "the annual fee on a typical household"
     },
     "professional-services-distribution": {
       "noun": "firm",
@@ -231,7 +293,10 @@
         "When a client calls while their contact is out, who picks it up, and how fast?",
         "When a quote or engagement letter goes out, who follows up if nobody answers?"
       ],
-      "leak3_noun": "bills that changed"
+      "leak3_noun": "bills that changed",
+      "owner_area": "client intake",
+      "unit_month": "the new client inquiries you got",
+      "value_unit": "the first-year fees of a typical client"
     },
     "healthcare": {
       "match": "health|medical|clinic|dental|physician|patient|pediatric|urgent care|FQHC",
@@ -248,7 +313,10 @@
         "When a referral comes in by fax or email, how long until the patient gets a call to book?",
         "How many of the calls that hit voicemail at lunch get a call back the same day?"
       ],
-      "leak3_noun": "bills they didn't expect"
+      "leak3_noun": "bills they didn't expect",
+      "owner_area": "the front desk and scheduling",
+      "unit_month": "the patient calls you got",
+      "value_unit": "what a booked visit is worth"
     },
     "private-equity": {
       "match": "private equity|capital partners|portfolio compan|PE-backed|growth equity|buyout",
@@ -265,7 +333,10 @@
         "When you look at a new platform, how do you see how fast it answers a customer today?",
         "Which portfolio company would you most want to see a missed-call count for?"
       ],
-      "leak3_noun": "quotes that changed"
+      "leak3_noun": "quotes that changed",
+      "owner_area": "operations at your portfolio companies",
+      "unit_month": "the inbound inquiries at one portfolio company",
+      "value_unit": "the gross margin on a typical job"
     },
     "default": {
       "noun": "business",
@@ -281,7 +352,10 @@
         "When a quote goes out and nobody answers, who follows up, and when?",
         "How many of the calls that hit voicemail get a call back the same day?"
       ],
-      "leak3_noun": "quotes that changed"
+      "leak3_noun": "quotes that changed",
+      "owner_area": "customer follow-up",
+      "unit_month": "the new inquiries you got",
+      "value_unit": "what a typical customer is worth to you"
     }
   }
 }
