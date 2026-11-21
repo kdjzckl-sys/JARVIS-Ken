@@ -449,3 +449,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-21 13:52] bmw FAILED — API max_turns: max_turns
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-21)
+[2026-11-21T14:46:52] [P1] chairman escalation — self: Gym 28d+ unconfirmed — train today (optional pump + live 5v5 is on the note)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
+[2026-11-21T14:46:53] [P1] chairman escalation — auctus: 185 emails unblocked since Oct 19 — fire the batch transport today  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
+[2026-11-21T14:46:53] [P1] chairman escalation — auctus: Conroy: 3d past kill check — name + spec + deposit or close-lost today  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
+[2026-11-21T14:46:53] [P1] chairman escalation — career: Bessemer SA 2028 (fit 86) closes 11-30 — 9 days, no packet (hunter dispatched)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
+[2026-11-21T14:46:53] [P1] chairman escalation — alt-ego: Option A kill check fired 11-15 (0 posts, 0 starts) — restart manually or formally park  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
+[2026-11-21T14:46:53] [P1] chairman escalation — jarvis: Fleet 76% failure rate — disk-full root cause same since October, needs actual disk reclaim not another escalation  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
+[2026-11-21T14:46:53] [P1] chairman escalation — career: Extro Rizzo + España drafts ready — first-ever network sends, go Mon 11-23  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
+[2026-11-21T14:46:53] [P1] chairman escalation — auctus: BMW kill check tripped (5 api_max_turns since 10-28) — confirm reset or retire the lane  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-21-executive-brief.md
