@@ -1,0 +1,36 @@
+{
+ "slug": "at-scale",
+ "seat": "A",
+ "persona": "CEO of a 30-location residential HVAC and plumbing company, about $120M revenue, PE-backed, NJ/NY/PA.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 6, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It's honest, and the roll-up point is right: the texting and reminder rules exist in our field-service software but are on at a few branches and off at the rest, and we still run more than one price book from acquisitions. But HIPAA, clinics and an invented 40-location example tell me this was written for every industry at once, and nothing in it speaks EBITDA to my sponsor, so I'd forward the free review sort to my VP of customer experience before I'd take the call myself.",
+ "wrong_for_my_industry": [
+  "\"Check the Telephone Consumer Protection Act and HIPAA with counsel\" -> HIPAA has nothing to do with HVAC or plumbing. TCPA is right for texting, but the HIPAA mention tells me this is a generic multi-industry deck.",
+  "\"Clinics start with scheduling\" (30-day plan) -> clinic language in a deck aimed at me; it reads as copy-paste.",
+  "\"Pilot missed calls at the worst ten locations, best as control\" -> your best branches are not a control for your worst ones; different markets, managers and demand. My operating partner would throw out any result. Use matched branches or a staggered rollout.",
+  "\"21x higher odds of qualifying a lead called in 5 minutes, not 30\" -> this is a B2B web-lead number. A homeowner with no heat or a burst pipe doesn't wait 5 or 30 minutes to be 'qualified'; they call the next company on Google in 2. The measures that matter in my business are abandon rate and booking rate, and they spike on peak weather days.",
+  "\"Draft it from the tech's notes and photos, and have the office check it\" -> at 30 branches we close thousands of jobs a week. Office review of every summary is a headcount line, not a fix; it needs exception-based review.",
+  "\"Leak 1 costs M x C x J\" with J as average revenue per job -> one blended ticket mixes a few-hundred-dollar service call with a five-figure system replacement. Missed calls skew to demand service, so the math needs the service ticket plus the downstream replacement conversion, or it misstates the leak either way."
+ ],
+ "missing": [
+  "My actual systems by name: a field-service platform like ServiceTitan, a central call center or answering service, the review tool we already pay for.",
+  "Seasonality. The missed-call leak in HVAC is concentrated in the first heat wave and the first cold snap; a monthly average hides it.",
+  "EBITDA and exit-multiple translation. Recovered profit times the multiple is the number my board and sponsor act on.",
+  "NJ, NY and PA home-improvement contract rules named specifically (written contracts, written change orders, cancellation rights, contractor registration on the paperwork) instead of 'many states, check each one.'",
+  "Maintenance agreements / memberships, which is where the post-job follow-up actually pays off in my business.",
+  "Callbacks and first-time fix rate. Some of my worst reviews ARE about the work, and the deck waves that away on slide one.",
+  "Any real proof: one home-services client, even anonymized with real numbers, or who is behind the deck and why I should trust them."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Fix the missed call with a fast text and one named owner (and every 'where your industry allows' hedge)", "fix": "Cut HIPAA and the clinic lines and write a home-services version: name the field-service platform, call center, booking rate, abandon rate, price book, change orders and peak days.", "why": "The HIPAA line is where I stopped believing this was written about my business."},
+  {"rank": 2, "where": "Invented example statement slide ($1,224,000 / $428,400)", "fix": "Define 'its better rate' (answer rate? booking rate?) and redo the example at my scale in EBITDA, then times a typical sponsor exit multiple. Better yet, swap in one real anonymized client.", "why": "An invented number with an undefined rate doesn't move me, and EBITDA at exit is the only thing my operating partner reads."},
+  {"rank": 3, "where": "Leak 1 / the 21x number slide", "fix": "Replace the 2007 B2B stat with abandon rate and booking rate by branch, broken out for peak-weather days.", "why": "My emergency callers are gone in minutes, not 30. The number I lose sleep over is abandon rate on the first 95-degree day, and I can pull it this week."},
+  {"rank": 4, "where": "Spend the first 30 days measuring and naming owners", "fix": "Change 'best as control' to matched branches (similar size, market and season) or a staggered rollout, and define what 'the review sheet' is.", "why": "A pilot that compares the worst branches to the best can't attribute anything, and my sponsor's operating team would kill it on sight."},
+  {"rank": 5, "where": "The free 20-minute call gives you a first view", "fix": "Add one line on who runs the call and one real home-services proof point, and say what happens after the 20 minutes.", "why": "I get pitched by AI and call-center vendors every week. The free review sort is a good hook, but with no proof I hand it down instead of booking it."}
+ ],
+ "best_part": "The roll-up insight: 'Your tools already do part of this... the rule is off, or set at one location' together with 'Automation multiplies a process that exists in 40 versions' and 'one price book and one approval rule across locations.' That is exactly what acquired branches look like, and it's the line I'd forward to my COO.",
+ "cut": "The three composite quote slides. They're labeled 'not real reviews,' so they prove nothing; cut them, or replace them with my own Google reviews, which is what the call promises anyway.",
+ "stopped_reading_at": "Leak 4: Nobody explained (skimmed the third composite quote slide, picked back up at the scorecard and finished)"
+}

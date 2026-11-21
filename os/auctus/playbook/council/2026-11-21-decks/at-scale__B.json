@@ -1,0 +1,39 @@
+{
+ "slug": "at-scale",
+ "seat": "B",
+ "persona": "COO of a 14-clinic outpatient physical therapy group, about $60M revenue, who owns the front desks and scheduling.",
+ "scores": {"relevance": 4, "accuracy": 5, "usefulness": 6, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 5,
+ "book_call": "maybe",
+ "why": "The multi-site bones are right: missed calls counted by location, rules set at one site and not the others, alerts going to whoever is out, one named owner per leak. That is exactly how my 14 front desks drift apart. But nearly every example comes from a plumber's truck (arrival windows, quotes, change orders), while my real leaks are no-shows, referral faxes nobody works and surprise patient balances. I'd take the free review read, but nothing here shows me you know a PT clinic.",
+ "wrong_for_my_industry": [
+  "Leak 2 'Nobody showed up on time' / 'Window was 8 to 12. Nobody came.' / 'on my way text with an ETA' / 'two-tap running late for techs' -> patients come to us. In outpatient PT, Leak 2 is the patient who no-shows or cancels late, plus a therapist running 15 minutes behind in the waiting room. A tech missing an arrival window isn't our problem.",
+  "Leak 3 'Quoted $4,200, invoiced $5,800' / 'Hold the work until the new price is approved' / 'one price book' -> nobody at my front desk quotes a price and then changes it mid-job. The payer sets our price surprise: deductible, coinsurance, a visit cap, a denied or expired authorization. The fix is to verify benefits and give a patient-responsibility estimate before visit 1. A change order doesn't fit.",
+  "'The FTC Cooling-Off Rule can apply' -> the slide itself admits it doesn't reach a clinic visit. The rule that does apply to us is the No Surprises Act Good Faith Estimate for uninsured and self-pay patients, and it isn't mentioned.",
+  "Leak 4 step 2 'Draft it from the tech's notes and photos, and have the office check it' -> our notes are clinical documentation and PHI in the EMR. The therapist signs off on a visit summary, not the office, and it has to go out over a HIPAA-safe channel. And for us, 'what is next' means the home exercise program and the next visit in the plan of care.",
+  "Worksheet 'Average revenue per job or visit (J)' used in M x C x J -> a missed new-patient call loses a whole plan of care, which is several visits, not one. If I enter per-visit revenue, I undercount Leak 1 badly and show my CEO a number that is far too small.",
+  "Scorecard 'Is every quote approved in writing before the work starts?' and 'invoice beats the approved quote' -> neither applies to a PT clinic, so two of my eight answers are meaningless. The clinic version is: are benefits and auth verified, and is the patient's share explained, before the first visit?",
+  "Vocabulary throughout ('customer and job records', 'techs', 'dispatch', 'price book') -> we say patients, visits, plan of care, front desk, EMR and practice management. The language tells me the deck was written for someone else."
+ ],
+ "missing": [
+  "No-show and late-cancel rate by clinic and what it costs (empty slots x revenue per visit). For outpatient PT this is the biggest dollar leak, and the worksheet has no line for it.",
+  "Physician referral intake: faxed and e-faxed referrals sitting unworked in an inbox. That is our version of 'the form sat in a queue'.",
+  "Benefits verification, prior authorization and patient-responsibility estimates as the clinic version of Leak 3.",
+  "Plan-of-care drop-off: patients who quit after visit three or four because nobody explained why the rest matter. That is the PT form of 'Nobody explained'.",
+  "Named systems. 'Your tools already do part of this' never says which tools: the phone platform, or the EMR/PM scheduler with built-in reminders and waitlists.",
+  "Any proof of who 'we' are: a name, a team, or one real result, even anonymized.",
+  "The arithmetic behind the invented $1,224,000, and what 'its better rate' actually means.",
+  "A HIPAA stance for working with a clinic group: whether a BAA is in place before any PHI changes hands.",
+  "A clinic path through the deck. 'Clinics start with scheduling' is the only line written for me."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 2 / Nobody showed up on time", "fix": "Add the clinic version: patient no-shows and late cancels. Remind with confirm and reschedule, run a same-day waitlist by clinic, and add a no-show cost line to the worksheet. Cut the tech-ETA steps down to one line for field services.", "why": "For a PT group, empty slots are the biggest leak. A deck that frames Leak 2 as the provider being late reads as written for someone else."},
+  {"rank": 2, "where": "Leak 3 / The price changed (and the FTC note)", "fix": "Pair the quote example with the healthcare version: benefits and auth verified, plus a patient-responsibility estimate before visit 1, and a Good Faith Estimate for self-pay. Drop the Cooling-Off slide when the reader is a clinic.", "why": "Surprise patient balances drive our one-star reviews and our write-offs, but nobody in my building writes a quote."},
+  {"rank": 3, "where": "Fill this in once per location, then add it up", "fix": "For clinics, define J as the value of a new-patient episode (visits per plan of care x revenue per visit). Add a no-show line next to Leak 1 and Leak 3.", "why": "I can fill this in by Friday, but as written it gives me a number too small to bring to my CEO."},
+  {"rank": 4, "where": "The free 20-minute call gives you a first view", "fix": "Say who is on the call and give one anonymized result. State that the review read uses public data only, and that a BAA comes before any PHI.", "why": "I won't send my location list to an unnamed 'we' with no track record, and Compliance will ask about PHI first."},
+  {"rank": 5, "where": "Invented example statement (40-location group, $1,224,000)", "fix": "Show the arithmetic per location and define 'better rate': answer rate, booking rate, or both. Add a second example sized like a 14-location clinic group.", "why": "An unexplained seven-figure number on an invented margin reads like a pitch, and I can't map it onto my business."}
+ ],
+ "best_part": "The 'Your tools already do part of this' split. 'The rule is off, or set at one location. Alerts go to someone who is out. Replies sit in a queue with no clock.' That is exactly how a 14-site front desk operation fails, and it sent me to check our phone settings clinic by clinic.",
+ "cut": "The FTC Cooling-Off Rule note. By its own wording it doesn't apply to a clinic visit, and it costs a full slide.",
+ "stopped_reading_at": "Leak 3 (The price changed). The '$4,200 quote' told me this was written for home services, and I skimmed from there to the scorecard."
+}
