@@ -1,9 +1,9 @@
 export const meta = {
   name: 'outcry-events',
-  description: 'Find in-person events in NYC / North Jersey where Kenneth can meet people (Eventbrite, Luma, Meetup, Partiful, garysguide, org calendars) across markets, founders/VC, AI builders, campus, Auctus-buyer rooms and his own interests; rank cheap, verify only the shortlist first-party, check class and calendar conflicts, write prep cards for the best, board',
+  description: 'Find free in-person events in NYC / North Jersey where Kenneth can meet people (Eventbrite, Luma, Meetup, Partiful, garysguide, org calendars) across S&T desks, S&T campus rooms, markets talks, founders/VC, AI builders, campus, Auctus-buyer rooms and his own interests; rank cheap, verify only the shortlist first-party, check class and calendar conflicts, write prep cards for the best, board',
   whenToUse: 'OUTCRY seat, weekly (Kenneth 2026-11-20: "look for events I can attend in the city on eventbrite, luma etc to connect & network with people"). Founder and Auctus-buyer rooms are tagged for PRISM / TORQUE on the board. Kenneth registers for every event himself',
   phases: [
-    { title: 'Sweep', detail: '6 lanes across the event platforms (sonnet)' },
+    { title: 'Sweep', detail: '8 lanes (3 S&T) across the event platforms (sonnet)' },
     { title: 'Rank', detail: 'dedupe in code, one cheap ranking pass picks the shortlist (sonnet, low)' },
     { title: 'Verify', detail: 'first-party date, venue, price, registration, conflicts (opus)' },
     { title: 'Prep', detail: 'who to meet, the opener, the ask, getting there (extro, sonnet)' },
@@ -11,7 +11,8 @@ export const meta = {
   ],
 }
 
-// args: { today: 'YYYY-MM-DD', to?: 'YYYY-MM-DD' (default today+30), max_verify?: 24, max_prep?: 8, max_parallel?: 3 }
+// args: { today: 'YYYY-MM-DD', to?: 'YYYY-MM-DD' (default today+30), max_verify?: 24, max_prep?: 8, max_parallel?: 3,
+//         lanes?: [lane ids] (default all), skip_board?: path of an earlier board whose events finders skip, tag?: suffix for a second same-day board }
 // Token plan (docs/token-optimization.md): sonnet finders, one low-effort ranking call, opus verify ONLY on the
 // shortlist (never on events he will not attend), prep cards only for the top picks.
 const A = args || {}
@@ -23,8 +24,10 @@ const TO = A.to || ymd(day(TODAY) + 30)
 const MAX_VERIFY = A.max_verify || 24
 const MAX_PREP = A.max_prep == null ? 8 : A.max_prep
 const MAXP = A.max_parallel || 3 // the box runs near its memory floor
-const DIR = `os/career/events/${TODAY}`
-const BOARD = `os/career/events/${TODAY}-events-board.md`
+const TAG = A.tag ? `-${String(A.tag).replace(/[^a-z0-9-]/gi, '')}` : ''
+const DIR = `os/career/events/${TODAY}${TAG}`
+const BOARD = `os/career/events/${TODAY}-events-board${TAG}.md`
+const SKIP = A.skip_board ? `Read ${A.skip_board} first and skip every event already on it; report only new rooms.` : ''
 async function par(thunks) {
   const out = new Array(thunks.length).fill(null)
   let next = 0
@@ -42,7 +45,10 @@ const paid = e => /\$\s*[1-9]/.test(String(e.price || '')) && !/free|\$\s*0(?![.
 const PLATFORMS = 'Search Eventbrite, Luma (luma.com/nyc and community calendars), Meetup, public Partiful pages, garysguide.com (NYC tech events), and the organizers\' own calendars.'
 
 const LANES = [
-  ['markets', 'Markets and finance (S&T, asset management, fintech, quant)', 'CFA Society New York, NYSSA, Fintech NYC / NY Fintech Week meetups, quant and trading meetups, exchange and data-vendor public events (Nasdaq, NYSE, Bloomberg, ICE), women / diversity-in-finance open events, Princeton Club and alumni finance nights, Seton Hall Stillman and Hall Street Fund events', 'career'],
+  // S&T is the career OS north star, so it gets three lanes (11-20 first run: one markets lane found nothing attendable)
+  ['st-desks', 'S&T desks and market-structure rooms', 'bank-hosted public or campus-recruiting events open to underclassmen (Goldman Sachs, Morgan Stanley, JPMorgan, Citi, BofA, Barclays, Jefferies, Mizuho, BNP, Wells Fargo event and diversity pages), Security Traders Association of New York (STANY), FIA and Women in Listed Derivatives NYC, SIFMA public events, Nasdaq / NYSE / Cboe / ICE public talks and open houses, prop and market-making firm campus nights (Jane Street, SIG, Optiver, Hudson River Trading, Citadel Securities)', 'career'],
+  ['st-campus', 'Finance clubs and student markets events open to outside students', 'NYU Stern, Columbia, Baruch (Weissman / Zicklin, Wasserman trading floor), Fordham Gabelli, Rutgers Business School, Stevens Hanlon Lab, Princeton Bendheim and NJIT finance club speaker nights and trading or stock-pitch competitions open to visitors; Seton Hall Stillman and Hall Street Fund; SEO, MLT, Girls Who Invest and other open pipeline-program info sessions held in person', 'career'],
+  ['st-talks', 'Markets talks and public finance rooms', 'Museum of American Finance, Economic Club of New York student tickets, Federal Reserve Bank of New York public events, CFA Society New York and NYSSA student events, Bloomberg / 92NY / NYPL markets talks, quant and trading meetups, Fintech NYC and NY Fintech Week meetups, Princeton Club and alumni finance nights', 'career'],
   ['founders', 'Founders, VC and startup', 'NYC founder meetups and pitch nights on Luma, Tech:NYC, Startup Grind NYC, 1 Million Cups Newark, TechUnited:NJ, Newark Venture Partners, VC office hours and demo days, consumer-startup and creator meetups', 'altego'],
   ['ai', 'AI builders and tech', 'AI Tinkerers NYC, AI Engineer and LLM meetups, Anthropic / OpenAI / LangChain community events, NYC hackathons, Cerebral Valley NYC, product and growth meetups', 'forge'],
   ['campus', 'Campus and student (outside students allowed)', 'Seton Hall (Stillman, CIE, E-Club, HSF), open events at Columbia, NYU Stern, Baruch, Fordham Gabelli, Princeton, Rutgers, Stevens, NJIT: speaker series, career fairs, case and stock-pitch competitions open to visitors', 'career'],
@@ -89,9 +95,11 @@ const PREP = {
 }
 
 phase('Sweep')
-const swept = await par(LANES.map(([id, lane, targets]) => () =>
+const RUN = A.lanes ? LANES.filter(l => A.lanes.includes(l[0])) : LANES
+if (!RUN.length) throw new Error(`no lanes match ${JSON.stringify(A.lanes)}; ids: ${LANES.map(l => l[0]).join(', ')}`)
+const swept = await par(RUN.map(([id, lane, targets]) => () =>
   agent(`Find in-person events Kenneth can attend to meet people. Lane: ${lane}. Look at: ${targets}.
-${PLATFORMS}
+${PLATFORMS} ${SKIP}
 ${WHO}
 Keep events in the window and region that a student can attend. ${FREE} Price as listed; "unknown" when the page does not say. audience = who the page says attends. why = who he could meet there, one line. Skip online-only, sold-out and cancelled events. Return events only, write nothing, terse fields. 10 good rooms beat 30 thin ones.`,
     { agentType: 'scout', model: 'sonnet', effort: 'medium', label: `sweep:${id}`, phase: 'Sweep', schema: FOUND })
@@ -112,7 +120,7 @@ if (!evs.length) return { board: null, note: 'no events found in the window' }
 
 phase('Rank')
 const ranked = await agent(`Rank these events for Kenneth by networking value. ${WHO}
-Value = the chance he leaves with a real conversation that moves an S&T seat, a venture, or a friendship, per hour spent. ${FREE} Drop any event the list shows as paid. Weigh: who attends, size (smaller rooms convert), whether he can talk to speakers, travel time, a school tie or shared interest. Return the best ${MAX_VERIFY} by index i with a 0-100 score and one-line why. Cover at least two lanes. Write nothing.
+Value = the chance he leaves with a real conversation that moves an S&T seat, a venture, or a friendship, per hour spent. ${FREE} Drop any event the list shows as paid. Weigh: who attends, size (smaller rooms convert), whether he can talk to speakers, travel time, a school tie or shared interest. Return the best ${MAX_VERIFY} by index i with a 0-100 score and one-line why. Cover at least two lanes. S&T is the career goal: when st-* lanes have candidates, at least a third of the picks come from them. Write nothing.
 Events: ${JSON.stringify(evs.map((e, i) => ({ i, t: e.title, d: e.date, v: e.venue, p: e.price, a: e.audience, w: e.why, lane: e.lane })))}`,
   { model: 'sonnet', effort: 'low', label: 'rank', phase: 'Rank', schema: RANK })
 const picks = ((ranked && ranked.picks) || []).filter(p => evs[p.i]).sort((a, b) => b.score - a.score).slice(0, MAX_VERIFY)
