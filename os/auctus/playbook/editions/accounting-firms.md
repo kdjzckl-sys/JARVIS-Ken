@@ -6,9 +6,9 @@ kicker: A free playbook for managing partners and COOs of accounting and CPA fir
 audience: Managing partners, COOs and firm administrators of 20 to 150 person accounting and CPA firms (tax, audit, advisory, client accounting services), NJ and NY first
 match: accounting|cpa|cpas|tax|bookkeep|audit firm|advisory firm llp
 title_suffix: for Accounting Firms
-precall: last season's realization by partner letter (A, B, C) plus a count and dollar total of fixed-fee jobs that ran over, no client names. Strip the names first, NDA if you want one, we delete it after the call. No file? Bring three numbers, firm realization percent, fixed-fee jobs over the letter, write-down dollars
+precall: three numbers, firm realization percent, write-down dollars and how many fixed-fee jobs ran over the letter. Say them on the call or send them, no client names, NDA if you want one, we delete it after the call. A summary export works too, strip the names first
 icp: Accounting and CPA firms with 20 to 150 people, near Hoboken first then the rest of NJ/NY, running tax, audit, advisory and client accounting services, usually with no full-time IT staff. The buyer is the managing partner or COO. The firm administrator or tax and audit leaders own the fix.
-cta: Book the free 20-minute call. Send last season's realization by partner letter and the fixed-fee jobs that ran over with no client names, or just bring three numbers, and we will bring your top leak and its cost.
+cta: Book the free 20-minute call. Bring three numbers, firm realization percent, write-down dollars and fixed-fee jobs over the letter, no client names, and we will bring your top leak and its cost.
 ---
 
 # The Four Leaks in an Accounting Firm
@@ -19,7 +19,7 @@ cta: Book the free 20-minute call. Send last season's realization by partner let
 
 ## The short version: clients leave a CPA firm on the days nobody tells them anything
 
-Clients rarely leave a CPA firm over the work. They leave over a silence. The inquiry that sat for three days. The documents the firm needed in February and nobody chased. The fee that came in above the engagement letter. The return nobody could explain. By the time a partner hears a reason, the engagement is gone.
+Fees are the top reason clients switch CPA firms, and silence is why a fee increase does not stick. The inquiry that sat for three days. The documents the firm needed in February and nobody chased. The fee that came in above the engagement letter. The return nobody could explain. By the time a partner hears a reason, the engagement is gone.
 
 There are four leaks. Each one lives in a handoff between people, and the handoffs run on email and memory.
 
@@ -59,11 +59,11 @@ Composites I wrote to show the pattern, not quotes from real clients.
 
 An inquiry arrives by web form, a phone call or a referral email. It lands in a shared inbox or with one partner. Someone decides whether the firm wants the work, a proposal goes out, an engagement letter follows and the client is set up in the practice system.
 
-Three gaps sit in that chain: the shared inbox with no owner, the acceptance decision, and the engagement letter that goes out after the work has started. Acceptance and continuance is a formal step for audit and attest work. SQMS No. 1, the AICPA's quality management standard for a firm's accounting and auditing practice, lists it among its components. For tax-only clients it is firm policy: a conflicts check, Circular 230 due diligence and a signed engagement letter.
+Three gaps sit in that chain: the shared inbox with no owner, the acceptance decision, and the engagement letter that goes out after the work has started. Acceptance and continuance is a formal step across the accounting and auditing practice. SQMS No. 1, the AICPA's quality management standard for a firm's accounting and auditing practice, lists it among its components. For tax-only clients it is firm policy: a conflicts check, Circular 230 due diligence and a signed engagement letter.
 
 !! Dec 15, 2025 | The date by which a CPA firm's system of quality management under AICPA SQMS No. 1 had to be designed and implemented. Acceptance and continuance of client relationships is one of its components | AICPA SQMS No. 1
 
-**What your system already does, and where it stops.** Karbon, Canopy and TaxDome all describe proposals and engagement letters inside the platform, and Canopy says a signed engagement letter can start the workflow (vendor claims). None of them decides whether you accept a client. Firms this size often add Ignition or Anchor for proposals and letters, and run CCH Axcess or Practice CS for workflow (I did not verify what each one ships). Acceptance and continuance is your firm's step (SQMS No. 1 for audit and attest, firm policy for tax work), with the independence check for attest clients. A tool that sends the letter does not run that step. Audit what is configured, then check who acts on an unsigned letter after a week.
+**What your system already does, and where it stops.** Karbon, Canopy and TaxDome all describe proposals and engagement letters inside the platform, and Canopy says a signed engagement letter can start the workflow (vendor claims). None of them decides whether you accept a client. Firms this size often add Ignition or Anchor for proposals and letters, and run CCH Axcess or Practice CS for workflow (I did not verify what each one ships). Acceptance and continuance is your firm's step (SQMS No. 1 across your accounting and auditing practice, firm policy and Circular 230 for tax work), with the independence check for attest clients. A tool that sends the letter does not run that step. Audit what is configured, then check who acts on an unsigned letter after a week.
 
 > **The number to pull.** Two numbers. First, the days from inquiry received to first human reply, from your inbox timestamp against the first logged call or email. Second, the days from verbal yes to a signed engagement letter, and how many clients had hours booked before the letter was signed. A target I suggest, not an industry fact: a named reply the same business day, and no hours booked before a signed letter.
 
@@ -71,7 +71,7 @@ Three gaps sit in that chain: the shared inbox with no owner, the acceptance dec
 
 1. One queue for new inquiries, with an age on each, not one inbox per partner.
 2. A reply with a name and a time: "Priya will send your proposal by Thursday at noon."
-3. An acceptance step that is written down. For audit and attest clients it sits in your SQMS No. 1 file and includes the independence check. For tax clients it is your policy, a conflicts check and Circular 230 due diligence. Every new client gets a partner sign-off before the letter goes out. Continuance gets the same step each year.
+3. An acceptance step that is written down. For accounting and auditing clients it sits in your SQMS No. 1 file and includes the independence check. For tax clients it is your policy, a conflicts check and Circular 230 due diligence. Every new client gets a partner sign-off before the letter goes out. Continuance gets the same step each year.
 4. The engagement letter goes out the same week as the yes, and the practice system will not open a budget until it is signed.
 5. A rule for busy season. From February to April you turn work away or defer it on purpose. A named reply that says "not this season, here is who can help, call us in May" counts as a good reply. That is capacity triage, not a leak. Count it separately from the inquiries that got no answer.
 
@@ -83,9 +83,9 @@ Three gaps sit in that chain: the shared inbox with no owner, the acceptance dec
 
 <!-- pagebreak -->
 
-## The extension is not the leak. The client who never knew what it did is
+## Getting documents out of clients is the leak. The extension is where it shows
 
-Leak 2. Most CPA firms rarely miss a statutory deadline. They extend, and many calculate the payment and send a voucher. The leak is the client who was never told the number, who sent the figures too late for the firm to work it out, or who never sent the documents the firm needed.
+Leak 2. Firm owners rank getting information and documents from clients as their top problem: 65.2% of 367 owners in Financial Cents' 2023 data, first again in its 2024 survey of 816 (read through a search excerpt, not the report). The return goes on extension, and many firms calculate the payment and send a voucher. The leak is the client who never sent the documents, who sent the figures too late to work out the payment, or who was never told the number.
 
 ### What it sounds like
 
@@ -101,16 +101,16 @@ An organizer goes out in January or February. Documents come in by portal, email
 
 !! 0.5% a month | The IRS failure-to-pay penalty on unpaid tax, capped at 25%. An extension of time to file does not give you more time to pay, and interest runs alongside | IRS
 
-**What your system already does, and where it stops.** Karbon says it can "auto-chase clients until requests are completed" and shows what has been sent, seen and signed. Canopy says its assistant can suggest request lists and nudge stalled tasks. TaxDome is described as sending request lists and reminders (vendor claims; I could not open TaxDome's own pages, so check them). On audit, Suralink is a common request-list tool. CCH Axcess and UltraTax are preparation engines, and I did not verify what chase tools your version ships. The tools can send a reminder. They do not decide who calls the client who has ignored three reminders, or who tells a client on extension what they owe by April.
+**What your system already does, and where it stops.** Karbon says it can "auto-chase clients until requests are completed" and shows what has been sent, seen and signed. Canopy says its assistant can suggest request lists and nudge stalled tasks. TaxDome is described as sending request lists and reminders (vendor claims; I could not open TaxDome's own pages, so check them). On audit, Suralink is a common PBC-list tool. CCH Axcess and UltraTax are preparation engines, and I did not verify what chase tools your version ships. The tools can send a reminder. They do not decide who calls the client who has ignored three reminders, or who tells a client on extension what they owe by April.
 
 > **The number to pull.** Three counts. Returns on extension, and of those how many clients were told in writing what to pay and by when. Returns waiting on a client document for more than 14 days, from your practice system. Unsigned 8879s at the end of each week during season. A target I suggest, not an industry fact: every extension carries a written note naming the payment due, sent before the extension is filed.
 
 ### The fix, in order
 
-1. Every extension is filed with a client note: what the extension does, what is still due and when, and who to call. For New Jersey clients the note covers the NJ-630 rule: a payment with an NJ extension goes in on the NJ-630, and it holds only if 80 percent of the NJ tax is paid by the original due date (check the current instructions before you quote it). New York has its own extension form, IT-370 (I did not verify its terms).
-2. A chase rhythm for missing documents, set by the firm, with a named person for the last step. The first reminder is software. The third is a person.
+1. Missing documents are chased first, by client, on a rhythm the firm sets, with a named person for the last step. The first reminder is software. The third is a person.
+2. Every extension is filed with a client note: what the extension does, what is still due and when, and who to call. For New Jersey clients the note covers the NJ-630 rule: a payment with an NJ extension goes in on the NJ-630, and it holds only if 80 percent of the NJ tax is paid by the original due date (check the current instructions before you quote it). New York has its own extension form, IT-370 (I did not verify its terms).
 3. An 8879 list reviewed weekly in season, and daily in the last two weeks before each deadline, with a name against each unsigned form. Remote signatures can stall at the identity check, so ask what your delivery tool does there.
-4. For audit, a request list the client can see, and a message to the client the same day fieldwork moves.
+4. For audit, the PBC list in Suralink or the CaseWare portal only helps if the dates hold. Message the client the same day fieldwork moves.
 
 > **Where AI helps, where a person decides.** Software can list who is on extension, draft the client note, send reminders and flag a request gone quiet. A person decides whether to extend, what the estimated payment is and what to say to an angry client.
 
@@ -136,7 +136,7 @@ Composites, not real quotes.
 
 The engagement letter sets scope and fee. Staff book time every day. A partner agrees on a call to look at a rental property or a new entity, and the letter does not change. The budget in the practice system either exists or it does not. The write-down is decided at monthly WIP and billing review, long after anyone can ask the client.
 
-The number that shows this is realization: what you collected against what the time was worth at standard rates. The Rosenberg MAP Survey is annual and the AICPA PCPS MAP survey runs every two years (AICPA and CPA Trendlines pages). Both publish realization (I did not open either, so look up the range for your size). Your own spread between partners is more useful than any average, and the worked example further down starts here.
+The number that shows this is realization: what you collected against what the time was worth at standard rates. The AICPA 2025 MAP survey puts realization at 96.0, 92.7 and 87.5 percent in the three largest fee bands (executive summary, read through a search excerpt). Your own spread between partners is more useful than any average, and the worked example further down starts here.
 
 **What your system already does, and where it stops.** Karbon describes Time & Budgets for estimating and tracking time against profitability (vendor claim), and Canopy says logged time flows into invoices and its assistant reports on unbilled time (vendor claim). Those tools can show a budget at 80 percent, and your practice system likely does too. They do not make a partner write a change order, and they do not know a hallway yes happened. Audit whether every engagement has a budget in the system, who sees the alert and what that person is required to do.
 
@@ -146,7 +146,7 @@ The number that shows this is realization: what you collected against what the t
 
 1. A budget in the practice system for every engagement, set when the letter is signed.
 2. An alert at a set share of budget, say 80 percent, that goes to the partner and the manager. Above a fee you set, the partner calls the client within a week. Below it, the manager does.
-3. A one-paragraph change order for any added scope, approved by email reply before the work, even if the fee does not move.
+3. A one-paragraph scope change for out-of-scope work, approved by email reply before it starts, even if the fee does not move. Have the fee talk at letter time, not at billing: 35 percent of clients say responsive communication decides whether they accept a fee increase, and high fees were the top reason U.S. audit clients gave for switching, 44 percent (Inflo, June 2025).
 4. A monthly list of write-downs with the reason coded: scope, error, estimate, client delay.
 
 > **Where AI helps, where a person decides.** Software can compare hours to budget, list engagements over the line and draft the change order. A person decides whether to bill the extra, discount it or take the loss, and whether the client has agreed to the new scope.
@@ -181,7 +181,7 @@ The firm tracks the stage of the work. The client does not see it. A return sits
 
 1. Software job: a status message at each stage, sent off the stage change in your practice system: received, in preparation, in review, ready to sign, filed. Send it by portal and email, not by text. Return status is private, and a portal notification is the channel the client already uses with you.
 2. Staff job: a plain-language summary with each deliverable: what we found, what it means, what we need from you.
-3. Staff job: for audit and advisory, a standing update every two weeks during fieldwork and at each milestone.
+3. Staff job: for audit and advisory, a short weekly status during fieldwork, plus a note the day a date slips.
 4. Staff job: a named person the client can reach, and a time they will reply.
 
 > **Where AI helps, where a person decides.** Software can read the stage in your practice system, draft the notification and send the portal message. A person reads any update that interprets a finding, an opinion or a tax result before it goes out.
@@ -232,16 +232,16 @@ No number here is an average or a benchmark. Every blank comes from your records
 | Input | Your number |
 |---|---|
 | Fixed-fee engagements per year (F) | ____ |
-| Share that went past the letter with no approved change order (G) | ____ |
+| Share that went past the letter with no approved scope change (G) | ____ |
 | Average fee value of the extra scope (H) | ____ |
-| Share you could have billed with a change order (I) | ____ |
+| Share you could have billed with a scope change in writing (I) | ____ |
 | Recovered revenue: F x G x H x I | ____ |
 | Share of the recovered fee that reaches profit (J). Near 100 percent if the hours are spent; use less if you expect collection loss | ____ |
 | Profit: recovered revenue x J | ____ |
 
 Two cross-checks. Realization by partner: collected divided by standard value of time, for each partner. And the write-downs coded by reason: scope, error, estimate, client delay. Only the "scope" ones belong in this worksheet.
 
-**Leak 1: inquiries answered late or never.** A short aside at a firm this size, but it is a real line.
+**Leak 1: inquiries answered late or never.** If you turn work away in season, this line is small for you. It still counts the inquiry that got no answer.
 
 | Input | Your number |
 |---|---|
@@ -253,14 +253,16 @@ Two cross-checks. Realization by partner: collected divided by standard value of
 | Contribution margin on new work, after staff and direct cost (E) | ____ |
 | Profit: recovered revenue x E | ____ |
 
-**Leak 4: status contacts.**
+**Leak 4: status contacts.** The staff time is the small part. The client who walks is the cost.
 
 | Input | Your number |
 |---|---|
 | Status contacts in season (K) | ____ |
 | Average minutes per contact (L) | ____ |
 | Loaded hourly cost of the person who takes it (M) | ____ |
-| Cost: K x L / 60 x M | ____ |
+| Staff cost: K x L / 60 x M | ____ |
+| Clients lost over silence (R) x annual fee x years kept x margin (S) | ____ |
+| Cost: staff cost + R x S | ____ |
 
 **Leak 2: chasing and penalties.** Start with two counts: returns on extension with no written payment note, and documents outstanding past 14 days.
 
@@ -269,20 +271,20 @@ Two cross-checks. Realization by partner: collected divided by standard value of
 | Staff hours chasing documents and signatures in season (N) | ____ |
 | Loaded hourly cost (M) | ____ |
 | Penalties or interest you reimbursed (O) | ____ |
-| Clients lost over a penalty notice, times their annual fee (Q) | ____ |
+| Clients lost over a penalty notice or missing documents, times annual fee x years kept x margin (Q) | ____ |
 | Cost: N x M + O + Q | ____ |
 
 Freed hours reach profit only if you redeploy or bill them.
 
 If you think in firm value, as a firm with outside investors does: profit recovered x your multiple. The multiple is whatever your deal or valuation uses, not mine.
 
-> **Invented example.** Not a client, an average or a benchmark. A firm with $9 million of revenue has 400 fixed-fee engagements. 25 percent go past the letter, so 100 engagements, with $2,000 of extra scope each. It could have billed half with a change order: 100 x $2,000 x 0.5 = $100,000 of revenue. If 90 percent of it reaches profit, that is $90,000, about one point of realization on $9 million. Next, the firm gets 60 inquiries a year, and 15 are answered after a competitor. 30 percent of promptly answered inquiries become clients, at a $9,000 first-year fee. Upper bound: 15 x 0.30 x $9,000 = $40,500 of revenue, or $14,175 of profit at a 35 percent margin. Last, 900 returns draw 270 status contacts in season, 12 minutes each, at $65 an hour: 270 x 12 / 60 x $65 = $3,510. At an invented 8x multiple the first two profit lines, $104,175, would be $833,400 of firm value. Your records give the real inputs.
+> **Invented example.** Not a client, an average or a benchmark. A firm with $9 million of revenue has 400 fixed-fee engagements. 25 percent go past the letter, so 100 engagements, with $2,000 of extra scope each. It could have billed half with a change order: 100 x $2,000 x 0.5 = $100,000 of revenue. If 90 percent of it reaches profit, that is $90,000, about one point of realization on $9 million. Next, the firm gets 60 inquiries a year, and 15 are answered after a competitor. 30 percent of promptly answered inquiries become clients, at a $9,000 first-year fee. Upper bound: 15 x 0.30 x $9,000 = $40,500 of revenue, or $14,175 of profit at a 35 percent margin. Leak 2: 300 chasing hours at $65 is $19,500, plus $1,500 of penalties reimbursed, plus 2 lost clients. One lost client is $6,000 a year x 8 years x 30 percent margin = $14,400 of profit, so $28,800 for two and $49,800 in all. Last, 900 returns draw 270 status contacts in season, 12 minutes each, at $65 an hour: 270 x 12 / 60 x $65 = $3,510, plus 3 clients lost over silence at $14,400 each, $43,200, so $46,710. At an invented 8x multiple the first two profit lines, $104,175, would be $833,400 of firm value. Your records give the real inputs.
 
 <!-- pagebreak -->
 
 ## Your first 30 days: measure, fix the biggest leak, fix the second, review
 
-**Week 1: measure.** Owner: the COO or firm administrator, with the billing manager. Pull the numbers in the chapters. Score the 14 questions with the managing partner. Tag six months of client departures, write-downs and complaints to the four leaks.
+**Week 1: measure.** Owner: the COO or firm administrator, with the billing manager. Pull the numbers in the chapters. Score the 14 questions with the managing partner. Tag client departures, write-downs and complaints to the four leaks, as far back as your records go.
 
 **Week 2: fix the biggest leak.** Owner: the tax, audit or advisory leader for that area. Do the first two steps of the fix and nothing else.
 
@@ -305,17 +307,17 @@ If you think in firm value, as a firm with outside investors does: profit recove
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** Last season's realization by partner letter (A, B, C, not names), plus a count and dollar total of your fixed-fee engagements that ran over, with no client names. Strip the names first. NDA if you want one. We delete it after the call. No file at all? Bring three numbers: firm realization percent, fixed-fee jobs over the letter and write-down dollars.
+**What to bring to the call.** Three numbers: firm realization percent, write-down dollars and how many fixed-fee jobs ran over the letter. Say them on the call or send them, no client names. NDA if you want one. We delete anything you send after the call. A summary export works too, with names stripped.
 
-**What we do before it.** We read it and tag what we can to the four leaks. Leaks 1, 2 and 4 are not in a realization report, so we ask about them on the call: how long inquiries wait, how many extended clients owed a balance, and how many where-is-my-return calls you get in March and April.
+**What we do before it.** We tag what we can to the four leaks. Leaks 1, 2 and 4 are not in a realization report, so we ask about them on the call: how long inquiries wait, how many extended clients owed a balance, and how many where-is-my-return calls you get in March and April.
 
-**The 20 minutes.** We go through your biggest leak and what it costs, using the worksheets here. Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We have no client list or results to show. The diagnostic is the offer.
+**The 20 minutes.** We go through your biggest leak and what it costs, using the worksheets here. Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We have no client list or results to show. The diagnostic is the offer. We build inside the system you already pay for, off season, May to December, and nothing goes live between January 15 and April 15. If you want a call before season, December works.
 
 **What you leave with.** Your biggest leak, its cost on your numbers, and a straight answer on whether to fix it yourself or with help.
 
 There is no price in this playbook. If you want help after the call, the fee is fixed by firm size and quoted on the call, and it is credited to the build.
 
-**What a diagnostic looks like if you go further.** I read six months of your records tagged to the four leaks and interview three to ten people. You get ranked leaks with your numbers, a partner-by-partner comparison, a written plan for the first fix and an honest note on whether you need me. It takes about a week under 50 people and two to four weeks above. It is not a promise of a result.
+**What a diagnostic looks like if you go further.** I read six months of your records tagged to the four leaks and interview three to ten people. You get ranked leaks with your numbers, a partner-by-partner comparison if your managing partner chooses to share it, a written plan for the first fix and an honest note on whether you need me. It takes about a week under 50 people and two to four weeks above. It is not a promise of a result.
 
 <!-- pagebreak -->
 
@@ -356,7 +358,10 @@ Accessed 2026-11-21 unless noted.
 13. Karbon, tax practice page (vendor claims). https://karbonhq.com/solution/tax/ . Auto-reminders, sent/seen/signed tracking, Time & Budgets.
 14. Canopy (vendor claims). https://www.getcanopy.com/ . Engagement letters, assistant-suggested request lists, nudges, time into invoices.
 15. AICPA, "The MAP survey" https://www.aicpa-cima.com/resources/article/national-map-survey (PCPS survey every two years) and CPA Trendlines, Rosenberg MAP Survey https://cpatrendlines.com/shop/map-survey (annual). I did not open either survey and give no figure from them.
-16. New Jersey Division of Taxation, form NJ-630 instructions (80 percent of the tax paid by the original due date). Confirmed in the NJ Division of Taxation form page https://www.nj.gov/treasury/taxation/pdf/current/630.pdf (search listing; payment with an extension uses the NJ-630). Confirm in the current instructions before you quote it.
+16. Financial Cents, State of Accounting Workflow Automation, 2023 and 2024 data, via search excerpt. https://landingpage.financial-cents.com/hubfs/2024%20Report%20-%20State%20of%20Accounting%20Workflow%20Automation.pdf . Documents from clients ranked first.
+17. Inflo survey, Accounting Today, June 2025. https://www.accountingtoday.com/news/two-thirds-of-clients-ready-to-change-auditors . High fees 44% top reason to switch; 35% say responsive communication shapes accepting a fee increase.
+18. AICPA 2025 National MAP Survey executive summary. https://www.tx.cpa/docs/default-source/about-tscpa-documents/2025-national-map-survey-executive-summary.pdf . Realization 96.0, 92.7, 87.5 percent in the three largest fee bands; search excerpt.
+19. New Jersey Division of Taxation, form NJ-630 instructions (80 percent of the tax paid by the original due date). Confirmed in the NJ Division of Taxation form page https://www.nj.gov/treasury/taxation/pdf/current/630.pdf (search listing; payment with an extension uses the NJ-630). Confirm in the current instructions before you quote it.
 
 ---
 

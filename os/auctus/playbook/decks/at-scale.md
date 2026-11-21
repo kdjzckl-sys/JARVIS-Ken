@@ -4,7 +4,7 @@ title: The Four Leaks at Scale
 subtitle: Find the locations where customers are leaving, and what it costs you
 audience: CEOs, COOs and operating partners of multi-location middle-market operators
 source: os/auctus/playbook/editions/at-scale.md
-precall: your location list and last month's missed-call and booking counts by location. Strip the customer names first, we only need dates and counts. NDA if you want one. We delete it after the call. Or just bring three numbers to the call
+precall: your location list and last month's inbound and missed-call counts by location. Counts only, no customer names and no patient information. NDA or BAA if you want one. We delete it after the call. Or just bring three numbers to the call
 ---
 
 @statement
@@ -28,30 +28,28 @@ The call went to voicemail and the form sat in a queue.
 ---
 @points
 # Pull these numbers before you fix anything
-- Minutes from missed call to first human contact, by location and by hour.
-- Calls abandoned, and the share of answered leads that book.
-- Your worst week of last year. A monthly average hides the peak.
+- Missed-call rate by location, missed over inbound, not raw counts.
+- Minutes to first human contact, and booking rate by call type.
+- Your worst week: the first heat wave, the first freeze, a flu surge.
 - Clinics: referrals received against scheduled, and days to first visit.
 
 ---
 @split
 # Your tools already do part of this
 left: What they already do
-Tools such as ServiceTitan, RingCentral or Podium can text a missed caller.
-A clinic's EMR or scheduler can remind and keep a waitlist.
+ServiceTitan can text a missed caller and send on-my-way alerts. A clinic's EMR can remind and keep a waitlist.
 right: Where they stop
-The rule is off, or set at one location.
-Alerts go to someone who is out.
-Replies sit in a queue with no clock.
+Acquired brands run their own setup, or the rule is off at one site.
+Nobody owns the unscheduled referral or the callback clock.
 
 ---
 @steps
 # Fix the missed call with a fast text and one named owner
-1. Text the caller automatically, inside a minute, with a booking link or a callback time.
+1. Text the caller automatically, inside a minute, with a callback time. Clinics verify insurance first.
 2. Send every reply to one queue with a named owner and a backup.
 3. Send after-hours emergencies to on-call dispatch. Answer other leads that night.
-4. At scale, choose a central contact center, location answering, or overflow between them.
-5. Check the Telephone Consumer Protection Act with counsel first. Clinics add HIPAA.
+4. Plan overflow for the peak: first heat wave, first freeze, Monday referral rush.
+5. Check the Telephone Consumer Protection Act with counsel first. Clinics add HIPAA and a BAA.
 
 ---
 @section
@@ -73,7 +71,7 @@ Composites written to show the pattern, not real reviews.
 2. Send an "on my way" text with an ETA where someone travels to the customer.
 3. Give techs a two-tap "running late" message that also tells dispatch.
 4. Where slots go empty, keep a same-day waitlist that fills cancelled ones.
-5. In a clinic, aim the same reminders and waitlist at no-shows and late cancels.
+5. In a clinic, price a no-show at one visit, and watch who drops off the plan of care.
 
 ---
 @section
@@ -83,7 +81,7 @@ The number at the end was not the number at the start.
 
 ---
 @quote
-"Quoted $4,200, invoiced $5,800."
+"Quoted $79 for the diagnostic, then a $9,000 system."
 "They added work I never agreed to."
 "Told insurance would cover it, then got a bill for $380."
 Composites written to show the pattern, not real reviews.
@@ -95,7 +93,7 @@ Composites written to show the pattern, not real reviews.
 2. Text the new scope and price, and hold the work until it is approved.
 3. Keep one price book and one approval rule across locations.
 4. Report every invoice above the approved quote.
-5. In a clinic, the surprise is the patient's share: estimate it before visit one.
+5. In a clinic, verify coverage and estimate the patient's share before visit one.
 
 ---
 @note
@@ -122,7 +120,7 @@ Composites written to show the pattern, not real reviews.
 2. Draft it from the tech's notes and photos. The office checks a sample and every exception.
 3. Follow up a few days later and ask if everything works.
 4. Ask every customer for a review, not just the happy ones, where your rules allow.
-5. For memberships and service plans, this follow-up is where renewals are won.
+5. For memberships, this is where renewals are won. In a clinic, call anyone who misses two visits.
 
 ---
 @table
@@ -192,4 +190,4 @@ All inputs invented. An upper bound on one leak, since not every missed lead wou
 - Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ.
 - We build the follow-up and status systems in this deck.
 - We have no case studies to show you, and we promise no result.
-- The twenty minutes is your top leak, worked on your numbers.
+- The twenty minutes is your top leak, worke

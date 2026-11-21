@@ -8,7 +8,7 @@ precall: three numbers from your own records: the median reply time to a client 
 ---
 
 @statement
-Among clients who leave for reasons a firm controls, the week they did not hear back is a common one. Deaths and heirs are a different problem.
+Clients leave for many reasons: an adviser departure, heirs, performance. This deck is about the ones that need no one to leave, only a request that sat. That is our premise, not a measured rate.
 None of this is a skill problem. It is a gap in how information moves between adviser, operations and custodian.
 
 ---
@@ -67,11 +67,11 @@ Rejects need a fixed form. Annuities and 401(k) rollovers wait on another instit
 ---
 @steps
 # Tell the client before they ask
-0. Before submitting, check the paperwork against the custodian's requirements and e-sign templates. Track first-pass NIGO weekly.
-1. Pull every transfer open more than 10 business days and sort it into the three kinds.
-2. Each morning, read the NIGO and pending-transfer report from Schwab, Fidelity or Pershing.
-3. Open a task for the operations owner with a due date.
-4. AI drafts a one-sentence status. The service associate or operations owner confirms the reason and sends it from an archived channel. The adviser is copied on exceptions and anything touching advice.
+1. Before submitting, check the paperwork against the custodian's requirements and e-sign templates. Track first-pass NIGO weekly.
+2. Pull every transfer open more than 10 business days and sort it into the three kinds.
+3. Each morning, read the NIGO and pending-transfer report from Schwab, Fidelity or Pershing.
+4. Open a task for the operations owner with a due date.
+5. AI drafts a one-sentence status. The service associate or operations owner confirms the reason and sends it from an archived channel. The adviser is copied on exceptions and anything touching advice.
 
 ---
 @section
@@ -201,4 +201,4 @@ Lost clients: L x R. Late introductions: P x W x 12 x M x D x A, the gap, not th
 # Who is asking, and what the 20 minutes are
 Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
 We read your Form ADV Part 2A and Form CRS ourselves, then go through your numbers with you. You leave with your biggest leak, what it costs on your numbers, and a straight answer on fixing it yourself or with help.
-Strip the client names first, we only need the numbers. NDA if you want one. We delete it after the call.
+Strip the client names first, we only need the numbers. NDA if you want one. We delete it after the call. We have no RIA case study to show you, so the 20 minutes on your numbers is the proof.

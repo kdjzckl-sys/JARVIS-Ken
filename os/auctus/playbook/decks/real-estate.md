@@ -3,7 +3,7 @@ slug: real-estate
 title: The Four Leaks for Brokerages
 subtitle: Where leads, listings, numbers and closings slip between your agents and your clients
 audience: CEOs, brokers of record and COOs of brokerages with 50 to 500 agents across several offices
-precall: a masked export of company leads with created time, first-contact time, source and an agent ID. Strip consumer names, phones and emails first, we only need the times. NDA if you want one. We delete it after the call. No export? Bring three numbers instead: late company leads a month, close rate prompt against late, company dollar per deal
+precall: a masked export of company leads with created time, first-contact time, source and an agent ID. Strip consumer names, phones and emails first, we only need the times. NDA if you want one. We delete it after the call. No export? Bring three numbers you already know: company leads a month, company dollar per deal, listings that expired or were withdrawn last year. We work out prompt against late close rates ourselves. Not sure where first-contact time lives? It is usually the speed-to-lead or response-time report in your CRM, and we can read it off a screen share in the call
 source: os/auctus/playbook/editions/real-estate.md
 ---
 @statement
@@ -32,20 +32,20 @@ Composites written to show the pattern, not real reviews.
 # Your CRM already alerts, and nobody checks that anyone acted
 left: What your system does
 Follow Up Boss, BoldTrail (formerly kvCORE) and Lofty offer alerts and claim windows, and can reassign a lead.
-Your admin confirms what your plan has. Portal leads carry the portal's own response rules.
+Your admin confirms what your plan has. Portal leads carry the portal's own routing and referral-fee terms, so read that contract before any reassignment rule.
 right: Where it stops
 It cannot make an agent act on the alert, or a manager read the report.
 ---
 @steps
 # Audit the rule first, then name who reads the exceptions
 1. Audit the alert, the claim timer, the reassignment rule and the after-hours text. Write down what is on.
-2. Set the claim window in minutes, with its own after-hours rule. Re-route company leads only, in your agent policy.
+2. Set the claim window in minutes, with its own after-hours rule. Re-route company leads only, in your agent policy. Company leads go to agents whose client messages the CRM can see. Agents keep their own sphere on their own phones.
 3. Name one queue owner per office. An ISA team owns it if you have one.
 4. Tell agents the list exists. The queue owner gets a same-day list of untouched leads, and each agent and manager sees their own line weekly.
 ---
 @note
 # Two rules a text bot can trip, and they are separate
-Texts to cell phones need consent, and marketing texts from a bot are usually held to written consent. Courts have split on it. New Jersey wants the Consumer Information Statement handed over before any talk of a buyer's motivation or ability to buy. Counsel sets the flow per state. [47 U.S.C. 227; N.J.A.C. 11:5-6.9]
+Texts to cell phones need consent, and marketing texts from a bot are usually held to written consent. Courts have split on it. Scrub numbers against the federal and state no-call lists too. New Jersey wants the Consumer Information Statement handed over before any talk of a buyer's motivation or ability to buy. Counsel sets the flow per state. [47 U.S.C. 227; 47 C.F.R. 64.1200(c); N.J.A.C. 11:5-6.9]
 ---
 @section
 Leak 2
@@ -75,7 +75,7 @@ A net sheet said one thing on the phone. The lender said another.
 @points
 # On a North Jersey net sheet, the lines that move are not the price
 - Realty transfer fee, tax prorations, the town's resale certificate and smoke, CO and extinguisher inspection.
-- Over $1M, the seller pays a 1% to 3.5% fee on contracts since July 10, 2025.
+- Over $1M, the seller pays a 1% to 3.5% fee on transfers on or after July 10, 2025.
 - Put each on every seller estimate as its own dated line.
 - Ask your attorneys which lines they see change most. Do not guess at local fees.
 ---
@@ -97,7 +97,7 @@ The agent thinks the hard part is done. The client thinks it just began.
 ---
 @number
 3
-business days of attorney review on paper. A disapproval stops the contract becoming final, and new terms are a new deal.
+business days of attorney review on paper. A disapproval stops the contract becoming final and sends it back to negotiation.
 source: N.J.A.C. 11:5-6.2(g)
 ---
 @split
@@ -110,7 +110,7 @@ It does not know the attorneys finished or the lender cleared. Someone has to ke
 @steps
 # Silence after accepted offer reads as trouble
 1. List each milestone, accepted offer to clear to close. Make out of attorney review the first one.
-2. Say who updates the client at each: agent, coordinator or attorney. Name the coordinator as file owner.
+2. Say who updates the client at each: agent, coordinator or attorney. Name the coordinator as file owner. Where an office closes with no seller attorney, name who owns that step.
 3. Send a status message at each milestone: what happened, what is next, what the client does.
 4. Check in weekly when nothing changed. Never guess at an appraisal or a lender decision.
 5. Send the inspector's own summary with the report. Do not write the interpretation.
@@ -131,44 +131,37 @@ It does not know the attorneys finished or the lender cleared. Someone has to ke
 The full 16-question scorecard is in the playbook.
 ---
 @table
-# Fill in your numbers. Leak 1 is M x (C minus Cl) x J, and the others are counts x J
+# What a late lead costs you: one worksheet
+Leak 1 is late leads x the close-rate gap x company dollar. The other three are counts x dollars.
 | Input | Where it lives | Your number |
 |---|---|---|
-| Company leads answered late or never a month (M), my threshold: 5 minutes in hours, next morning after | CRM timestamps | ____ |
-| Lead-to-closed rate, prompt (C) and late (Cl), same source | CRM, 12 months | ____ |
+| Company leads answered late or never a month (M). Late is over 5 minutes in business hours, or no contact by next morning after hours | CRM speed-to-lead report | ____ |
+| Lead-to-closed rate, prompt (C) and late (Cl), same source. We work this out from the export | CRM, 12 months | ____ |
 | Company dollar per closed deal, after split and portal fee (J) | Accounting | ____ |
-| Listings a month that left with no seller update (X) | CRM, listing log | ____ |
+| Listings a year that expired or were withdrawn, then relisted with another brokerage within 90 days (X). A soft line, the reason is a guess | MLS | ____ |
 | Cuts or concessions at the table a month (Q), and dollars each (D) | Closing statements | ____ |
-| Files a year lost where the complaint was no updates (F) | Transaction system | ____ |
+| Files a year cancelled after attorney review (F). A soft line, the reason lives in the coordinator's notes | Transaction system | ____ |
 ---
 @table
-# The invented example, one line per source
-| Source | Late leads a month | Close rate, prompt minus late | Company dollar |
-|---|---|---|---|
-| Own site (use your own company dollar, it may be higher) | 60 | 1.2% minus 0.4% | $2,800 |
-| Paid portal | 45 | 0.8% minus 0.3% | $1,900 |
-| Own site, a month | 60 x 0.8% x $2,800 | | $1,344 |
-| Paid portal, a month | 45 x 0.5% x $1,900 | | $428 |
----
-@table
-# Leaks 2 to 4, same invented brokerage, with J as the company dollar
+# The invented example: one row per leak, same invented brokerage
 | Leak | Invented input | A year |
 |---|---|---|
-| Seller | X = 1 a month x J of $3,500 listing side | $42,000 |
+| Lead, own site | 60 late leads a month x 0.8% gap (1.2% minus 0.4%) x $4,200 | $24,192 |
+| Lead, paid portal | 45 x 0.5% gap (0.8% minus 0.3%) x $2,900 | $7,830 |
+| Seller | X = 6 a year x J of $4,200 listing side | $25,200 |
 | Numbers | Q = 4 a month x D of $500 | $24,000 |
-| Quiet | F = 4 files a year x J of $2,800 | $11,200 |
-| Lead (from above) | $1,771.50 a month | $21,258 |
+| Quiet | F = 4 files a year x J of $4,200 | $16,800 |
 ---
 @statement
-In an invented example, a 5-office, 160-agent brokerage leaves about $98,000 a year in fee income across the four leaks.
-Invented inputs, no client or benchmark. About $39,000 reaches profit at an assumed 40% margin. A small number is a finding too.
+In an invented example, a 5-office, 160-agent brokerage leaves about $98,000 a year in company dollar across the four leaks.
+Invented inputs, no client or benchmark. About $39,000 reaches profit at an assumed 40% margin. Agent sphere business is not priced here. A small number is a finding too.
 ---
 @steps
 # Your first 30 days
 1. Week 1: measure. The COO and office managers pull reports, audit settings, then score each office. Change nothing.
-2. Week 2: fix the biggest leak in the two or three worst offices. Leave two similar offices alone.
+2. Week 2: fix the biggest leak in the two or three worst offices. The rest follow in week 4, a staggered rollout.
 3. Week 3: fix the second leak. The broker of record owns the numbers.
-4. Week 4: the CEO compares median first response, seller updates sent and files messaged in seven days. One office compares teams or weeks.
+4. Week 4: the CEO compares median first response, seller updates sent and files messaged in seven days, started offices against not-yet-started ones. One office compares teams or weeks.
 ---
 @points
 # Automation multiplies a process that exists in 12 versions
@@ -180,6 +173,7 @@ Invented inputs, no client or benchmark. About $39,000 reaches profit at an assu
 @points
 # Who is behind this, and what the 20 minutes are
 - Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
-- We read what you send first, then count your late and untouched leads.
-- You leave with your biggest leak, its cost on your numbers, and a straight answer on fixing it yourself.
+- We read what you send first, then count your late and untouched leads and work out the close-rate gap ourselves.
+- You leave with your biggest leak, its cost on your numbers, a one-page written leak report you keep, and a straight answer on fixing it yourself.
+- I have no brokerage result to show you, and I will not make one up. The call runs on your numbers, so it is the proof.
 - If you want help, the fee is quoted on the call and credited to the build.

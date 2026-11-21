@@ -16,7 +16,7 @@ Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We bu
 
 ## The short version
 
-Among clients who leave for reasons a firm controls, the week they did not hear back is a common one. That is my premise, not a measured rate, and your exit notes test it. Deaths and heirs are a different problem. Four leaks, in RIA words:
+Clients leave for many reasons: an adviser departure, heirs, performance. This playbook covers the ones that need no one to leave, only a request that sat. That is my premise, not a measured rate, and your exit notes test it. Four leaks, in RIA words:
 
 1. **The introduction nobody answered.** A client email, a CPA's introduction or a prospect's inquiry waits for an adviser in a meeting. It hides in the shared inbox and a CRM task nobody watches.
 2. **The request that came back not in good order.** An account opening or transfer is bounced by the custodian and nobody tells the client. It hides in the operations queue.
@@ -65,7 +65,7 @@ At most RIAs your size, new households come from CPA and attorney introductions,
 
 **The fix, in order.**
 1. Name an owner for every request, and a backup.
-2. Send an acknowledgment within minutes that names the owner and a time for the real answer.
+2. For a CPA or web inquiry, send an acknowledgment within minutes naming the owner and a time. For a client, a named person replies the same day; at seven-figure households an instant machine reply can read as a bot.
 3. Put every request in one queue with a clock on it.
 4. Route a referral introduction to the lead adviser with a same-day alert. A CPA gets a personal reply, not a booking link. A cold web inquiry can get the link.
 5. Run a morning list of anything past target.
@@ -76,7 +76,7 @@ At most RIAs your size, new households come from CPA and attorney introductions,
 
 > **Quick win this week.** Take the last 30 introductions and inquiries. Note when each arrived and when a named person first replied. Write down the longest gap.
 
-> **Watch out.** Every automated message is a firm record. An adviser must keep written communications sent and received that relate to advice, recommendations, the movement of funds or securities, and orders (17 CFR 275.204-2(a)(7)). Send only from a channel your firm archives. A form reply that goes to more than one prospect and offers your services can be an "advertisement" under 206(4)-1(e)(1)(i), which covers a communication to more than one person that offers advisory services to prospects. A personal reply is different. Ask compliance how each template is classified, and keep advertisement copies under 204-2(a)(11). Texting and WhatsApp from an adviser's personal phone are not an archived channel. Ask one more question before you route a CPA introduction: is the CPA paid, or do you send referrals back? A CPA's referral is an endorsement under 206(4)-1(e)(5) either way. Paying the CPA, or sending referrals back, is compensation, which triggers the paragraph (b) conditions: disclosures, a written agreement above $1,000 a year and an oversight file. Set that up with compliance once, before the first introduction, not per reply.
+> **Watch out.** Every automated message is a firm record. An adviser must keep written communications sent and received that relate to advice, recommendations, the movement of funds or securities, and orders (17 CFR 275.204-2(a)(7)). Send only from a channel your firm archives. A form reply that goes to more than one prospect and offers your services can be an "advertisement" under 206(4)-1(e)(1)(i), which covers a communication to more than one person that offers advisory services to prospects. A personal reply is different. Ask compliance how each template is classified, and keep advertisement copies under 204-2(a)(11). Texting and WhatsApp from an adviser's personal phone are not an archived channel. Ask one more question before you route a CPA introduction: is the CPA paid, or do you send referrals back? A CPA's referral is an endorsement under 206(4)-1(e)(5) either way. CPAs also have their own state board and AICPA referral-fee rules. Paying the CPA, or sending referrals back, is compensation, which triggers the paragraph (b) conditions: disclosures, a written agreement when compensation tops $1,000 in the preceding twelve months and an oversight file. Set it up with compliance before the first introduction; the oversight and disclosures continue with every endorsement.
 
 <!-- pagebreak -->
 
@@ -88,9 +88,9 @@ At most RIAs your size, new households come from CPA and attorney introductions,
 
 **Where it hides in your workflow.** The paperwork is signed. Operations submits it, the custodian reviews it and finds a title that does not match or a missing signature. The custodian returns it not in good order, which ops calls NIGO. The client is not told.
 
-The queue is more than transfers. Distributions, wires, standing letters of authorization, RMDs and address changes can all come back not in good order, and new-account paperwork gets returned too, so time to funded belongs on the same list. A wire needs a callback to a number you already hold, so an automatic acknowledgment should never repeat account details.
+The queue is more than transfers. Distributions, wires, standing letters of authorization and RMDs can all come back not in good order, and new-account paperwork gets returned too, so time to funded belongs on the same list. A wire needs a callback to a number you already hold, so an automatic acknowledgment should never repeat account details.
 
-Transfers come in three kinds, and one threshold hides the difference. FINRA Rule 11870 sets the ACATS clock for your custodian and the firm the client is leaving: validate or take exception within one business day, then complete within three business days of validation. The rule binds those member firms, not you. It lets a firm reject for a Social Security or tax ID mismatch, an account title or type mismatch, missing documentation or authorization, or an invalid account number.
+Transfers come in three kinds, and one threshold hides the difference. FINRA Rule 11870 sets the ACATS clock for your custodian and the firm the client is leaving: validate or take exception within one business day, then complete within three business days of validation. The rule binds those member firms. A pure RIA is not bound; a dual registrant or hybrid with an affiliated broker-dealer is. It lets a firm reject for a Social Security or tax ID mismatch, an account title or type mismatch, missing documentation or authorization, or an invalid account number.
 
 - **ACATS in good order** should finish on that clock. A much longer wait is a signal.
 - **ACATS rejects** are paperwork problems that need a fixed form and a resubmission.
@@ -107,6 +107,10 @@ Transfers come in three kinds, and one threshold hides the difference. FINRA Rul
 | Pershing | Not on the Redtail page I read | Not on Wealthbox's integration page | No first-party source found |
 
 None of those pages says one open transfer's status lands as a task in your CRM. Assume that part is re-keyed until your vendor shows otherwise. Where no feed carries status, the fallback is a scheduled report your own staff downloads from the portal into a folder. We read the file. We never log in.
+
+An address change, especially one followed by a distribution or wire request, is an identity-theft red flag under Regulation S-ID. It goes to your red-flag process, with confirmation to the old address, not into a status queue. Keep SLOA automation inside the conditions that avoid custody.
+
+Before submission, the lever on first-pass NIGO is the custodian's own e-forms and e-sign templates plus a required-field and signature check. Measure first-pass NIGO weekly; status messaging only handles what bounces anyway.
 
 A worked example: the daily file shows a transfer returned for a title mismatch. A task opens for the operations owner with a due date. A one-sentence status draft goes to the adviser, who sends it from an archived channel. The client hears before they ask.
 
@@ -134,7 +138,7 @@ The fee is often right. The surprise is the problem, and sometimes the fee is wr
 
 That is the SEC's count, not an industry rate, and a risk alert is staff guidance, not a rule.
 
-> **The number to pull.** Told vs agreement vs ADV vs billed. For a sample of invoices per team: the fee the client was told, the fee in the advisory agreement, the fee Form ADV Item 5 and Form CRS describe, and the fee billed. Count invoices where any column differs, and changes with no written confirmation. Your CCO may already sample invoices in the annual review under Rule 206(4)-7. Run this beside that test and let the CCO sponsor it.
+> **The number to pull.** Told vs agreement vs ADV vs billed. For a sample of invoices per team: the fee the client was told, the fee in the advisory agreement, the fee Form ADV Item 5 and Form CRS describe, and the fee billed. Count invoices where any column differs, and changes with no written confirmation. Your CCO may already sample invoices in the annual review under Rule 206(4)-7, often with an outside consultant. The question is whether the sample size and frequency are enough. Run this beside that test and let the CCO sponsor it.
 
 **The fix, in order.**
 1. Do not write a second fee explanation that can drift from the ADV. Quote the agreement and Item 5.
@@ -240,7 +244,7 @@ I am not giving you an industry average. I could not find a source I trust for o
 | P = referral introductions and inquiries per month | CRM | ____ |
 | W = share answered late (past one business day) | Timestamps | ____ |
 | M = share of those that become a meeting | CRM | ____ |
-| G = share of meetings that become a signed household | CRM | ____ |
+| D = signing rate when answered on time minus signing rate when late, in points | CRM | ____ |
 | A = average first-year revenue of a new household | Billing platform | ____ |
 | T = hours a week your team spends chasing custodian status | Log one week | ____ |
 | C = loaded hourly cost of that time | Payroll | ____ |
@@ -248,7 +252,7 @@ I am not giving you an industry average. I could not find a source I trust for o
 
 **Clients:** L x R = recurring revenue lost a year to service exits.
 
-**Prospects:** P x W x M x G x A x 12 = annual revenue from introductions answered late. An upper bound.
+**Prospects:** P x W x M x D x A x 12 = annual revenue lost to the gap between on-time and late replies. A late reply lowers conversion, it does not zero it.
 
 **Capacity:** T x C x 52 = the yearly cost of chasing status. For many firms this is the bigger number.
 
@@ -264,11 +268,11 @@ I am not giving you an industry average. I could not find a source I trust for o
 >
 > The prize: each worst team at the best rate keeps 9 minus 3 = 6 households. 2 x 6 = 12 households x $9,000 = $108,000.
 >
-> Prospects: 12 introductions a month, 25% answered late, so 3. At 60% to a meeting and 40% signing, 3 x 0.6 x 0.4 = 0.72 households a month. 0.72 x $9,000 x 12 = $77,760.
+> Prospects: 12 introductions a month, 25% answered late, so 3. At 60% to a meeting and signing 10 points lower when late, 3 x 0.6 x 0.10 = 0.18 households a month. 0.18 x $9,000 x 12 = $19,440.
 >
 > Capacity: 20 hours a week at $55. 20 x $55 x 52 = $57,200 a year.
 >
-> To profit: $108,000 + $77,760 = $185,760 of recovered revenue. At a 40% contribution margin, $74,304. At an 8x multiple, $74,304 x 8 = $594,432 of enterprise value. The $57,200 counts only if you redeploy the hours. Fee refunds: 40 invoices over-billed by $150 a quarter for 4 quarters is $24,000 plus interest, a cost counted on its own. Every figure is an assumption, and this counts one year of revenue only.
+> To profit: $108,000 + $19,440 = $127,440 of recovered revenue. At a 40% contribution margin, $50,976. At an 8x multiple, $50,976 x 8 = $407,808 of enterprise value, if the revenue recurs. The $57,200 counts only if you redeploy the hours. Fee refunds: 40 invoices over-billed by $150 a quarter for 4 quarters is $24,000 plus interest, a cost counted on its own. Every figure is an assumption, and this counts one year of revenue only.
 
 <!-- pagebreak -->
 
@@ -276,9 +280,9 @@ I am not giving you an industry average. I could not find a source I trust for o
 
 **Week 1: measure.** The COO pulls the records and fills in the worksheet. The CCO tags the complaint log to the four leaks. Record a baseline by team before you change anything.
 
-**Week 2: fix the biggest leak.** If you cannot tell which, start with Leak 1. Name the owner. Send the acknowledgment template to the CCO.
+**Weeks 2 and 3: pilot the biggest fix on one team.** If you cannot tell which, start with Leak 1. Name the owner. The CCO signs off the template before it goes out, then adviser buy-in, team by team.
 
-**Week 3: fix the second.** Usually the status message for open transfers, since one message serves Leaks 2 and 4.
+**Week 3: draft the second.** Usually the status message for open transfers, since one message serves Leaks 2 and 4.
 
 **Week 4: review.** Compare reply time and transfer status to the baseline by team. Fees and retention need a quarter or a year to read. Keep what moved. Put one leak metric on each team lead's scorecard.
 
@@ -335,7 +339,7 @@ I am naming rules so you know where to look, not telling you what they permit. T
 
 ## The free 20-minute call: what you get
 
-**Before the call, send us** three numbers from your own records: the median reply time to a client request (your CRM's ticket timestamps), your first-pass NIGO rate (the operations queue or the custodian's NIGO report), and the count of transfers open more than 10 business days (the custodian's pending-transfer report). Read-only. A rough number is fine, and so is no file at all: bring three numbers to the call. Strip the client names first, we only need the numbers. NDA if you want one. We delete it after the call. I do not want account numbers, on paper or on the call.
+**Before the call, send us** three numbers from your own records: the median reply time to a client request (your CRM's ticket timestamps), your first-pass NIGO rate (the operations queue or the custodian's NIGO report), and the count of transfers open more than 10 business days (the custodian's pending-transfer report). Read-only. A rough number is fine, and so is no file at all: bring three numbers to the call. Strip the client names first, we only need the numbers. NDA if you want one. We delete it after the call. Any AI drafting runs on Anthropic's Claude under its commercial terms (sources 18 and 19); settle Reg S-P oversight with your CCO before any record leaves the firm. We have no RIA case study to show you, so the 20 minutes on your numbers is the proof. I do not want account numbers, on paper or on the call.
 
 **What we do before it.** We read your Form ADV Part 2A and Form CRS, both public, and your website as a prospect would, then read them next to your three numbers. Most RIAs have few public reviews and avoid them for good reason, so we do not go looking.
 

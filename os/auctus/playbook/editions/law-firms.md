@@ -6,7 +6,7 @@ kicker: A free playbook for law firms
 audience: Managing partners, COOs and firm administrators of 20 to 200 lawyer firms, NJ and NY first
 match: law firm|attorney|legal|law office|law group|esq|llp|counsel
 title_suffix: for Law Firms
-precall: four dates per new matter over 90 days (form opened, conflicts cleared, letter signed, matter opened), one row each with no names or matter details, or just bring your four median stage times. Mutual NDA if you want one, and we delete it after the call
+precall: four dates per new matter over 90 days (form opened, conflicts cleared, letter signed, matter opened), one row each, no names or matter details, plus the reviewing partner's initials if you have them, or just bring your four median stage times. The file never goes into an AI tool, mutual NDA if you want one, and we delete it after the call
 icp: Law firms with 20 to 200 lawyers, NJ and NY first, usually with a COO or firm administrator and no in-house IT team. The buyer is the managing partner or COO. The new business intake lead, the docketing lead and the billing director each own one fix.
 cta: Book the free 20-minute call. Send four dates per matter with no names, or bring four median stage times, and we will read them before we talk.
 ---
@@ -64,7 +64,7 @@ At a firm of 20 to 200 lawyers the chain is usually:
 Larger firms run steps 2 and 3 on Intapp Intake and Conflicts or a billing system's intake module, with documents in iManage or NetDocuments. Intapp describes its products as questionnaires, risk scoring, approval routing and engagement letter collection. That is the vendor's description, not a measured result. Mid-size firms often run the conflicts module in their practice or billing system. Clio is a small-firm tool and its conflict check is a name search, not a routed review.
 
 - **The form is incomplete.** A search cannot run until the form names the adverse parties, related entities and the corporate family. The form goes back and forth.
-- **The hit is not cleared.** A conflicts analyst usually runs the search and triages it. A responsible partner reviews each real hit, and a waiver, consent or ethical screen may be needed. That partner is in court or travelling.
+- **The hit is not cleared.** A conflicts analyst usually runs the search and triages it. A responsible partner reviews each real hit, and a waiver, consent or ethical screen may be needed. A screen does not cure every lateral conflict: New York's Rule 1.10 has no general lateral-screening cure, and New Jersey's RPC 1.10(c) allows one in limited cases. Conflicts counsel decides which applies. That partner is in court or travelling.
 - **The letter is late.** In New York, 22 NYCRR 1215.1 requires a written letter of engagement before the representation begins, or within a reasonable time after, for most new clients. It must explain the scope, the fees, expenses and billing practices and, where applicable, the right to fee arbitration under Part 137. Section 1215.2 exempts fees expected under $3,000 and services of the same general kind the client already paid for. New Jersey has no general letter rule that I read. Its RPC 1.5(b) requires the fee basis in writing, covered under Watch out. A firm in both states needs both.
 - **The waiver is the real delay.** A hit that needs a waiver, informed consent confirmed in writing from the other client, or an ethical screen can hold a matter for a week. Track it as its own step. A lateral hire's former clients feed the same queue.
 - **The work starts anyway.** An associate begins on the general counsel's email. Most firms park that time on a pending number and transfer it once the matter opens. It is lost when the matter is declined or conflicted out, when the client never authorized pre-engagement work, or when it posts too late for the client's e-billing window. Work done before the search clears is a conflicts and relationship-by-conduct risk first and a fee problem second, so the first fix is to stop it, not to bill it better. It also contradicts a holding note that says you do not represent them.
@@ -76,14 +76,14 @@ A prospective client is covered by Rule 1.18. New York's rule, read in the NYSBA
 ### The fix, in order
 
 1. A request log with an age on each request, owned by one person, not one partner's inbox.
-2. An intake form that cannot be submitted without adverse parties, related entities and the client's corporate family.
+2. An intake form held until adverse parties, related entities and the client's corporate family are named, or the partner attests "none identified" (estate, formation and some real estate matters have no adverse party). Re-run the search when a party is added, and run the same chain for new matters for an existing client and for a lateral's former clients.
 3. A rule for a hit that sits uncleared: it moves to conflicts counsel, your general counsel or the new business intake committee after a time you set. A waiver or consent letter is its own tracked step.
-4. The engagement letter drafted from the intake form the moment the search clears, not after a call.
+4. The engagement letter drafted from the intake form the moment the search clears, not after a call. If the search cannot clear or you pass, a non-engagement letter goes out the same day, owned by one person.
 5. A holding message to the client the same day, which says what you need and what you do not want yet (template 1).
 
 ### What your system already does, and where it stops
 
-Intapp, Elite, Aderant and a practice system's conflicts module can route an intake form and flag a hit. They stop at the human steps: a partner sitting on a hit for four days, or a form stuck with a lateral's former client. Audit what is configured and who acts on each alert. Do not buy a new alert.
+Intapp, Elite, Aderant, ProLaw, Tabs3, Clio and a practice system's conflicts module can route an intake form and flag a hit. They stop at the human steps: a partner sitting on a hit for four days, or a form stuck with a lateral's former client. Audit what is configured and who acts on each alert. Do not buy a new alert.
 
 > **Where AI helps, where a person decides.** Software can send the holding note, check the form for missing fields and draft the letter from the form. A person decides whether you take the matter, whether a hit clears and what the letter says.
 
@@ -110,10 +110,10 @@ A firm of this size usually has a rules-based docketing system run by a docketin
 
 - **The court or the other side to docketing.** A court notice, an e-filing notification or opposing counsel's email lands in one attorney's inbox and never reaches the docketing department. The rule-based calculation then runs on a date that was never entered, and nobody else checks the entry.
 - **Docketing to the attorney.** Nobody confirms the responsible attorney saw the entry, or that the date was recomputed after an order.
-- **The attorney to the client.** An adjourned date reaches the client when the attorney next has a minute.
+- **The attorney to the client.** An adjourned date reaches the client when the attorney next has a minute. Many changes are computed internal reminder dates the client never needs to see.
 - **The client's own dates.** A signature, a document or a payment the client controls sits in an email thread.
 
-A missed deadline is a different event from an adjourned one. It goes to your general counsel and your carrier, not into a templated client notice. It is also a malpractice exposure, not only a service problem, so ask your carrier what docket controls it wants to see at renewal. In New York, court notices go to the attorney of record through NYSCEF, which is why they land in one inbox.
+A missed deadline is a different event from an adjourned one. It goes to your general counsel and your carrier, not into a templated client notice. The client then has to be told about the material error (Rule 1.4, ABA Formal Opinion 481), in words your general counsel writes. It is also a malpractice exposure, not only a service problem, so ask your carrier what docket controls it wants to see at renewal. In New York, court notices go to the attorney of record through NYSCEF, which is why they land in one inbox.
 
 > **The number to pull.** Dates adjourned or moved per 100 matters, and for each one, the hours between the change and the client being told, in writing. Where it lives: the docketing system's change log against the sent mail. Also pull the exceptions: dates where the responsible attorney never acknowledged the entry. A target I suggest, not an industry fact: the client hears about a moved date from the responsible attorney the same business day, with the new date and the reason.
 
@@ -121,7 +121,7 @@ A missed deadline is a different event from an adjourned one. It goes to your ge
 
 1. One intake point for every court notice, e-filing notification and opposing counsel date email, so each reaches docketing, with a second person checking each entry. Then one acknowledgement step: every new docket entry is confirmed by the responsible attorney, or it goes on a daily exception list.
 2. An alert on any docket change, to the responsible attorney and to whoever owns the client relationship.
-3. A same-day rule for adjournments: a short email from the attorney, with the new date and the reason (template 2).
+3. A rule for adjournments: the responsible attorney decides whether and how to tell the client, and for a court-ordered or client-affecting change the notice is logged within one business day (template 2).
 4. A list of client-controlled dates on each transactional matter, with the name of the person who chases each one.
 
 ### What your system already does, and where it stops
@@ -163,11 +163,12 @@ A billing surprise can end in fee arbitration, which New York's Part 137 provide
 2. A written approval of any scope change before the extra work, even one email reply, and an updated letter where the change is significant.
 3. A late-entry list each week, by timekeeper, before the invoice is built.
 4. A pre-bill check for the client's guideline rules: rates, staffing, task codes, block billing.
-5. A review of every e-billing rejection, tagged to a cause.
+5. A weekly look at the billing partner's write-downs at pre-bill, by client.
+6. A review of every e-billing rejection, tagged to a cause. Rejections are the insurance-defense and panel-client version of the same leak.
 
 ### What your system already does, and where it stops
 
-Elite 3E and Aderant can warn on a budget and hold a bill. They stop at the guideline, which usually lives in a PDF. Audit which clients' rules are configured as checks and which live in someone's head.
+Elite 3E, Aderant, Tabs3 and similar systems can warn on a budget and hold a bill. They stop at the guideline, which usually lives in a PDF. Audit which clients' rules are configured as checks and which live in someone's head.
 
 > **Where AI helps, where a person decides.** Software can compare time to budget, list late entries and check a draft invoice against a guideline you give it. A person decides whether to bill, discount or write off.
 
@@ -190,11 +191,11 @@ Composites, not real quotes.
 
 ### Where it hides in your workflow
 
-The status lives in an associate's head and in the document system, and reaches the client when something big happens. Rule 1.4(a)(3) in New York requires it: a lawyer shall "keep the client reasonably informed about the status of the matter." Rule 1.4(a)(4) says "promptly comply with a client's reasonable requests for information."
+The status lives in an associate's head and in the document system, and reaches the client when something big happens. Rule 1.4(a)(3) in New York requires it, and New Jersey's RPC 1.4 covers the same ground: a lawyer shall "keep the client reasonably informed about the status of the matter." Rule 1.4(a)(4) says "promptly comply with a client's reasonable requests for information."
 
 Status goes by email from the responsible attorney, or a portal if the client asked for one. Do not text matter status.
 
-AI changes this chapter most. ABA Formal Opinion 512 is advisory, and it concludes that "informed consent is required prior to inputting information relating to the representation" into a self-learning tool, and that "merely adding general, boiler-plate provisions to engagement letters" is not enough. It says a client may require disclosure under "the client's outside counsel guidelines." NYC Bar Formal Opinion 2024-5 says lawyers "may wish to obtain advance client consent," and that it must be knowing. New York Rule 1.6(c) requires "reasonable efforts to prevent the inadvertent or unauthorized disclosure."
+AI changes this chapter most. ABA Formal Opinion 512 is advisory, and it concludes that "informed consent is required prior to inputting information relating to the representation" into a self-learning tool, and that "merely adding general, boiler-plate provisions to engagement letters" is not enough. It says a client may require disclosure under "the client's outside counsel guidelines." The New Jersey Supreme Court issued Preliminary Guidelines on lawyers' use of AI on January 24, 2024. They say the existing Rules of Professional Conduct are unchanged by AI. I could not read the full text, only the notice and secondary coverage. NYC Bar Formal Opinion 2024-5 says lawyers "may wish to obtain advance client consent," and that it must be knowing. New York Rule 1.6(c) requires "reasonable efforts to prevent the inadvertent or unauthorized disclosure."
 
 > **The number to pull.** Status contacts per 100 matters: calls and emails from a client asking where things stand, from the phone log and inbox. Then the age of the last substantive update on each of your active matters over a set size. A target I suggest, not an industry fact: every matter over a size you choose has a written update at a rhythm the client agreed to, so they never have to ask.
 
@@ -265,6 +266,7 @@ I will not hand you an industry average. I found no verified published figure fo
 | Average realized rate (D) | Realization report | ____ |
 | Share of that time written off at transfer (E) | Write-off and transfer reports | ____ |
 | Monthly fees lost: A x B x C x D x E | | ____ |
+| Not in the sum: requests withdrawn or declined while a search sat, last 90 days (count them, then price them at your average first-year fees) | Request log | ____ |
 
 **Leak 3: bills reduced or rejected.**
 
@@ -296,7 +298,7 @@ Leak 2 is a count first: dates moved or missed per month, and which clients they
 
 > **Invented example.** Not a client, an average or a benchmark. A 60-lawyer firm opens 80 matters a month. 30 percent have time worked before the open, averaging 5 hours, at a $400 realized rate. That is 80 x 0.30 x 5 x $400 = $48,000 of pre-open time a month. Most of it is transferred to the matter. Suppose 25 percent is written off or never entered: $12,000 a month, $144,000 a year of fees lost. Fix half and assume 90 percent reaches profit, also invented: $5,400 a month, $64,800 a year for the firm. Time that was never entered is in no report, so this is a floor. Your records give the real inputs, and the risk of work done before a conflict clears is on top of the fee number.
 
-> **Invented example.** Leak 3 now. Also not a client or a benchmark. Suppose 40 invoices a month are reduced, rejected or written down (M), losing $900 each time (N): M x N = $36,000 a month, $432,000 a year. Recover half (L = $18,000 a month), and assume 90 percent reaches profit (J), also invented: $16,200 a month, $194,400 a year for the firm. Realization is usually the larger number at this size. I did not size matters lost at intake to a faster firm, because no worksheet input measures them. Contingency work has no budget or e-billing leak, and insurance defense depends on carrier guidelines, so score each practice group on its own.
+> **Invented example.** Leak 3 now. Also not a client or a benchmark. Suppose 40 invoices a month are reduced, rejected or written down (M), losing $900 each time (N): M x N = $36,000 a month, $432,000 a year. Recover half (L = $18,000 a month), and assume 90 percent reaches profit (J), also invented: $16,200 a month, $194,400 a year for the firm. Realization is a second number to watch: pull billed over standard, and the write-downs the billing partner takes at pre-bill. I did not size matters lost at intake to a faster firm, because no worksheet input measures them. Contingency work has no budget or e-billing leak, and insurance defense depends on carrier guidelines, so score each practice group on its own.
 
 <!-- pagebreak -->
 
@@ -355,13 +357,13 @@ Edit them and send from the responsible attorney. These go by email, not text.
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** One row per new matter over 90 days with four dates: form opened, conflicts cleared, engagement letter signed, matter opened. A row number, no client, adverse party, matter description or attorney names, no logins. Your general counsel can read it first. We sign a mutual NDA if you want one, the file does not go into any AI tool, and we delete it after the call. If your system does not log the request date, send the form date. Or skip the file and bring your four median stage times, or three numbers you trust.
+**What to send before the call.** One row per new matter over 90 days with four dates: form opened, conflicts cleared, engagement letter signed, matter opened. If you have it, add the initials of the reviewing partner on the hit, so we can show hit aging by partner. A row number, no client, adverse party, matter description or attorney names, no logins. Your general counsel can read it first. We sign a mutual NDA if you want one, the file does not go into any AI tool, and we delete it after the call. If your system does not log the request date, send the form date. Or skip the file and bring your four median stage times, or three numbers you trust.
 
 **What happens in the 20 minutes.** We read the dates before we talk and work out the median days for each stage. On the call we show you which stage holds the most days, what that costs using the worksheet above, and ask you what sits behind it.
 
 **What you leave with.** Your biggest leak, what it costs on your numbers, and a straight answer on whether to fix it yourself or with help. No price on the page: the fee is fixed by size, quoted on the call, and credited to the build.
 
-**Who is behind it.** Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook. We have not built this for a law firm yet.
+**Who is behind it.** Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook, on top of the systems you own, not instead of them. We have not built this for a law firm yet.
 
 <!-- pagebreak -->
 
@@ -377,7 +379,8 @@ Accessed 2026-11-20 and 2026-11-21.
 6. New Jersey Supreme Court, notice on the Professional Responsibility Rules Committee report, March 2025. https://www.njcourts.gov/notices/notice-and-order-supreme-court-action-report-of-professional-responsibility-rules-committee . RPC 1.5(b) amended effective April 1, 2025. I read the notice, not the amended rule. I could not read NJ RPC 1.18 at the source.
 7. Intapp, Intake product page. https://www.intapp.com/legal/intake/ . Vendor description of features. No performance figure given.
 8. LEDES Oversight Committee. https://ledes.org/ . Lists the e-billing and budgeting formats.
-9. Anthropic privacy center, Is my data used for model training. https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training . Commercial products excluded from training by default.
+9. New Jersey Courts, notice, Preliminary Guidelines on New Jersey Lawyers' Use of Artificial Intelligence, January 24, 2024. https://www.njcourts.gov/notices/notice-legal-practice-preliminary-guidelines-use-of-artificial-intelligence-new-jersey . Read the notice, not the full guidelines.
+10. Anthropic privacy center, Is my data used for model training. https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training . Commercial products excluded from training by default.
 
 **Not verified.** I did not read the ABA Model Rules 1.4, 1.5, 1.6 and 1.18 at the ABA, the NY Rules at nycourts.gov, NJ RPC 1.18, or the full text of NYC Bar 2024-5. I found no verified law-firm figure for intake speed, date slips, budget overruns or status calls, so none is quoted.
 

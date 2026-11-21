@@ -7,8 +7,8 @@ audience: Owners, GMs and VPs of operations of wholesale and industrial distribu
 match: wholesale|distribution|distributor|supply|industrial|fabricat|manufactur
 title_suffix: for Distributors
 icp: Wholesale and industrial distributors, and light fabricators and manufacturers that sell through inside and outside sales, with roughly $10M to $100M revenue and 20 to 250 employees, near Hoboken first then the rest of NJ/NY. Usually on Epicor, Infor, NetSuite or Sage with no in-house developer. The buyer is the owner, GM or VP of operations. The inside sales manager and the customer service lead own the fix.
-cta: Book the free 20-minute call. Send a 90-day quote export and your price-override report, and we will bring your top leak, with a rough monthly cost.
-precall: a 90-day quote export from your ERP (quote date, sent date, follow-up date, won or lost) and your price-override report for the same 90 days
+cta: Book the free 20-minute call. Send a masked 90-day quote export, or just three numbers, and we will bring your top leak, with a rough monthly cost.
+precall: a 90-day quote export with customer names and SKUs masked (NDA if you want one, we delete it after the call), or just three numbers: quotes a month, share sent late, win rate
 ---
 
 # The Four Leaks for Distributors
@@ -69,13 +69,13 @@ The other seam is outside to inside. The outside rep promises a price or date in
 ### The fix, in order
 
 1. One RFQ queue with an age on each, not one inbox per rep.
-2. An acknowledgment with a name and a time: "Dana will send your price by 3 p.m. tomorrow."
+2. An acknowledgment with a name and a time. Stock items get a same-day price. Special orders get a named time once the manufacturer has quoted.
 3. A "waiting on manufacturer" status, so the vendor delay is chased and the customer is told.
 4. A second-touch rule for open quotes: a set day after sending, and again before expiry.
 5. A lost-sale reason on every quote that closes without an order: not in stock, price, lead time, went elsewhere. Review it monthly.
 6. An expiry date and what is included, written on every quote.
 
-> **Rule of thumb.** What your system already does, and where it stops. Prophet 21, Eclipse, Infor, NetSuite and Sage each keep a quote record with a date entered, a sent date and a status, and each can list open quotes by age. So the question is not whether the ERP can quote. It is whether anyone works the open quote report by age and dollar value, whether the lost-sale reason is required or optional, and whether the manufacturer wait is a status or a sticky note. The hour an RFQ arrived is in the inbox, not the ERP. Ask your admin what is on and who reads it.
+> **Rule of thumb.** What your system already does, and where it stops. Prophet 21, Eclipse, Infor, NetSuite and Sage each keep a quote record with a date entered and a status (a sent date and a follow-up date only if your setup or CRM stamps them), and each can list open quotes by age. So the question is not whether the ERP can quote. It is whether anyone works the open quote report by age and dollar value, whether the lost-sale reason is required or optional, and whether the manufacturer wait is a status or a sticky note. The hour an RFQ arrived is in the inbox, not the ERP. Ask your admin what is on and who reads it.
 
 > **Where AI helps, where a person decides.** Software can read the RFQ, find the item and customer, draft the quote from your price record, send the acknowledgment, flag quotes with no second touch and draft the follow-up. A person prices anything off-matrix, chases the manufacturer and speaks to a large account. Nothing that commits a price goes out unread.
 
@@ -93,7 +93,7 @@ Leak 2. People forgive a slip they hear about early. They do not forgive finding
 
 Composites, not real quotes.
 
-- "You told us Thursday. The crew stood around Thursday."
+- "You told us Thursday. The line was down Thursday."
 - "Half the order showed up. Nobody said it was split."
 
 ### Where it hides in your workflow
@@ -129,7 +129,8 @@ Leak 3. Industrial distributors sell on customer price matrices and contract pri
 
 Composites, not real quotes.
 
-- "The invoice does not match the quote."
+- "Pricing and profitability is a daily fight." (Baird-MDM 2Q26 survey of distributors, source 6)
+- "The invoice does not match the quote." (composite)
 - "We have a contract price on that item. Why is this higher?"
 
 ### Where it hides in your workflow
@@ -140,13 +141,13 @@ Composites, not real quotes.
 
 **The quote expired.** An old quote is honored by accident, or refused after a rep said yes.
 
-**Cost moved.** A vendor cost increase, a mill increase or a tariff lands between quote and ship. The sell price stays and the margin shrinks, unseen until the month-end report. Freight works the same way: not on the quote, so it first shows on the invoice. The quieter version is a vendor increase that was never loaded. Cost-plus contracts then bill off a stale cost, and the margin report looks fine while you under-bill.
+**Cost moved.** A vendor cost increase, a mill increase or a tariff lands between quote and ship. The sell price stays and the margin shrinks, unseen until the month-end report. Freight works the same way: not on the quote, so it first shows on the invoice, or is never billed. Check unbilled freight, free-freight thresholds and waived small-order fees. The quieter version is a vendor increase that was never loaded. Cost-plus contracts then bill off a stale cost, and the margin report looks fine while you under-bill.
 
-**The claim was never filed.** A special pricing agreement (SPA), a vendor rebate or a ship-and-debit claim you did not file is margin you earned and did not collect. A late or wrongly costed claim may not pay back at all. I found no published figure for how large this is, so count yours.
+**The claim was never filed.** A special pricing agreement (SPA) cost-down claim, a vendor growth rebate or a ship-and-debit claim you did not file is margin you earned and did not collect. A late or wrongly costed claim may not pay back at all. I found no published figure for how large this is, so count yours.
 
 **The mismatch costs cash too.** An invoice that does not match the quote becomes a short-pay, a deduction or a credit memo, and adds days before you collect.
 
-> **The number to pull.** Invoice lines from the last 90 days where the price differs from matrix, contract or quote, from your override report or a quote-to-invoice comparison. Count them and add up the gross margin dollars given up. Add lines sold below a margin floor you set. Add the dollar value of rebate, SPA and ship-and-debit claims you were eligible for last quarter and did not file. A target I suggest: every override has a reason code and an approver, and the owner or GM sees the override report weekly.
+> **The number to pull.** Invoice lines from the last 90 days where the price differs from matrix, contract or quote, from your override report or a quote-to-invoice comparison. Count them and add up the gross margin dollars given up. Split overrides into approved with a reason, and no reason or below a floor you set. Count only the second as leak. Add credit memos and rebills caused by price errors. Add the dollar value of rebate, SPA and ship-and-debit claims you were eligible for last quarter and did not file. A target I suggest: every override has a reason code and an approver, and the owner or GM sees the override report weekly.
 
 ### The fix, in order
 
@@ -243,7 +244,7 @@ Start with the price leak. It is the one you can measure to the dollar from a re
 
 | Input | Where it lives | Your number |
 |---|---|---|
-| Override and below-floor lines per month (H) | Price-override report | ____ |
+| Override lines with no reason or approver, or below floor, per month (H). Your admin may need to build this from the price-source and override fields on the order lines. | Order-line override fields | ____ |
 | Average gross margin dollars given up per line (J) | Same report | ____ |
 | Lines billed off an ended or unloaded contract (N) | Contract audit | ____ |
 | Average dollars missed per contract line (O) | Contract audit | ____ |
@@ -255,7 +256,7 @@ Start with the price leak. It is the one you can measure to the dollar from a re
 | Input | Where it lives | Your number |
 |---|---|---|
 | Quotes entered per month (A). Add RFQs by phone or text that never got entered. | Open quote report | ____ |
-| Share sent more than one business day after the request (B) | Entered and sent dates | ____ |
+| Share sent more than one business day after the request (B). Sample 20 RFQ time stamps in the inbox for two weeks. | Inbox time stamps | ____ |
 | Hit rate on quotes sent promptly (C) | Quote-to-order history | ____ |
 | Gross margin dollars per won order (D) | Order history | ____ |
 | Monthly upper bound: A x B x C x D | | ____ |
@@ -281,11 +282,11 @@ You cannot see when a competitor answered, so this counts only the one-business-
 | Loaded hourly cost of the person who takes it (M) | ____ |
 | Monthly cost: K x L / 60 x M | ____ |
 
-Leak 2 also costs expedite freight and credits. Add them as a line if you track them.
+Leak 2 also costs expedite freight and lines cancelled after a missed date (lines x margin). Add expedite freight per month as a line.
 
 **From leak to contribution.** Recovered gross margin is not profit. Take your yearly total and the share you think you can recover. Subtract the commission your reps earn on gross profit and the added freight, picking and delivery cost. What remains adds to contribution. Card fees and bad debt come off too if they apply. Your fixed costs are already paid, so recovered margin lands more cleanly than new sales.
 
-> **Invented example.** Not a client, an average or a benchmark. Price leak: 95 override and below-floor lines a month at $30 of margin each is $2,850. 20 lines billed off an unloaded contract at $45 is $900. $1,500 of eligible claims not filed. The total is $5,250 a month, or $63,000 a year, before any fix. Quote leak: a distributor enters 600 quotes a month and sends 140 of them more than a business day after the request. 25 percent of promptly sent quotes become an order, at $400 gross margin. Upper bound: 140 x 0.25 x $400 = $14,000 a month, or $168,000 a year. Suppose it recovers one third: $56,000. Take away an invented 20 percent commission on gross profit ($11,200) and 5 percent of the margin for freight and handling ($2,800). $42,000 a year adds to contribution. Your records give the real inputs.
+> **Invented example.** Not a client, an average or a benchmark. A $50M house at 22 percent gross margin has $11M of gross margin a year. Price leak: 900 unapproved override lines a month at $30 of margin each is $27,000. 60 lines billed off an unloaded contract at $45 is $2,700. $1,500 of eligible claims not filed. The total is $31,200 a month, or $374,400 a year, 3.4 percent of gross margin, before any fix. Quote leak: 3,000 quotes a month, 700 sent more than a business day after the request. 20 percent of promptly sent quotes become an order, at $400 gross margin. Upper bound: 700 x 0.20 x $400 = $56,000 a month, or $672,000 a year. Suppose it recovers one third: $224,000. Take away an invented 20 percent commission on gross profit ($44,800): $179,200 a year, before freight and delivery cost, which run as a share of sales. Your records give the real inputs.
 
 <!-- pagebreak -->
 
@@ -342,9 +343,9 @@ Edit them and send from the person named. Texts go only to people who agreed to 
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** A 90-day quote export from your ERP (Prophet 21, Eclipse, Infor, NetSuite or Sage) with quote date, sent date, follow-up date and won or lost. And your price-override report for the same 90 days. Both are read-only exports. We sign an NDA first. If you also have a list of open POs with no vendor acknowledgment, send that too.
+**What to send before the call.** A 90-day quote export from your ERP (Prophet 21, Eclipse, Infor, NetSuite or Sage) with the dates you have and won or lost. Strip the customer names and SKUs first, we only need the dates and dollars. NDA if you want one. We delete it after the call. No file at all is fine: bring three numbers (quotes a month, share sent late, win rate). Your price-override report stays with you. Screen-share it on the call or skip it. We never write to your ERP.
 
-**What we do before it.** We read both before we talk. We count the quotes that went out and died, and the override lines and the gross margin dollars they gave up. Then we sort what we find into the four leaks.
+**What we do before it.** We read it before we talk. We count the quotes that went out and died, and sort what we find into the four leaks. On the call we walk the override numbers on your screen.
 
 **What you leave with.** Your biggest leak. Its cost on your numbers, in gross margin dollars. A straight answer on whether to fix it yourself or with help.
 
@@ -362,8 +363,10 @@ Accessed 2026-11-21 unless noted.
 4. Epicor, Prophet 21 for Industrial Distributors brochure (vendor marketing, not independent). https://cdn.base.parameter1.com/mindful/im/workspaces/default/uploads/2026/03/dist-prophet-21-industrial-distributors-industry-br-ens.7NQWqDY3WJ.pdf . Vendor claims: time-sensitive contract pricing, contract pricing in quote and order entry, quote conversion. I read this through a search summary, not the PDF text. Verify with your Epicor partner.
 5. Epicor, Eclipse API announcement, ACHR News, October 30, 2018. https://www.achrnews.com/articles/139996-epicor-releases-upgrades-to-fit-for-purpose-software-solutions-for-digital-distributors . Epicor names electrical, plumbing, HVAC and pipe, valve and fitting distributors as Eclipse's industries.
 
+6. Baird-MDM MarketPulse 2Q26, NAW. https://www.naw.org/wp-content/uploads/2026/07/NAW-2Q26-MarketPulse.pdf . Survey of about 300 mostly distributor respondents. Source of the quote "Pricing and profitability is a daily fight." Read through a search summary.
+
 I did not verify how Prophet 21, Eclipse, Infor, NetSuite or Sage configure quote expiry or lost-sale reason codes. Ask your admin or partner.
 
 ---
 
-**Disclaimer.** This playbook is general information for distributors anywhere in the United States. It is not legal advice. Rules on quotes, contract formation, texting and customer data differ by state. Talk to your counsel before you change quote terms, pricing practices or customer messaging. Every customer line here is a composite written to show a pattern, not a quote from a real person.
+**Disclaimer.** This playbook is general information for distributors anywhere in the United States. It is not legal advice. Rules on quo

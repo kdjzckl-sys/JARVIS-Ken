@@ -2,15 +2,15 @@
 name: home-services
 title: The Four Leaks for Home Services
 subtitle: Find where calls, arrival windows, replacement quotes and memberships leak money across your branches, and what each one costs you
-kicker: A free playbook for HVAC, plumbing, electrical and roofing companies
-audience: Owners, GMs and call-center managers of residential HVAC, plumbing, electrical and roofing shops doing roughly $10M to $100M across several branches
+kicker: A free playbook for HVAC companies and the plumbing and electrical sides of multi-trade shops
+audience: Owners, GMs and call-center managers of residential HVAC shops and the plumbing and electrical sides of multi-trade shops doing roughly $10M to $100M across several branches
 match: hvac|heating and cooling|air conditioning|plumb|electrician|electrical service|roofing|garage door|water heater|generator|home services|septic|drain
 title_suffix: for Home Services Companies
 precall: a summary export of your call and booking report and your unsold-estimates list for the last 90 days, by branch, with customer names stripped. Or just bring three numbers: booking rate, open estimates over 7 days, replacement close rate. Strip the client names first, we only need the dates and counts. NDA if you want one. We delete it after the call.
-icp: Residential HVAC, plumbing, electrical and roofing service-and-replacement companies with roughly $10M to $100M revenue and several branches in NJ/NY and California; buyer is the owner, GM or call-center manager, with the dispatch manager and sales manager owning the fix.
+icp: Residential HVAC, plumbing and electrical service-and-replacement companies with roughly $10M to $100M revenue and several branches in NJ/NY and California; buyer is the owner, GM or call-center manager, with the dispatch manager and sales manager owning the fix.
 ---
 
-Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook.
+Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this playbook. I have no result to show you, so the free call is the proof: it reads your own reports, and I ask for no logins and no new seat.
 
 ## The short version
 
@@ -18,7 +18,7 @@ Most days your trucks are not the problem. In a heat wave or a cold snap capacit
 
 The four leaks, in your words:
 
-- **The call that did not book.** It hides in abandoned calls, long holds, the after-hours handoff and a CSR booking rate that differs by person and by hour.
+- **The call that did not book.** It hides in abandoned calls, long holds, the after-hours handoff and a CSR booking rate that differs by person, call type and hour. ServiceTitan's own 2022 data from 3,000+ shops put the HVAC booking rate at 38%, and 24% for shops under five techs against 59% for 25 or more (vendor data, https://www.servicetitan.com/blog/data-call-booking-rates). Pull yours.
 - **The window the tech missed.** It hides in the dispatch board, where a run-long job pushes the next arrival window and nobody tells the customer.
 - **The price that moved on the job.** It hides in the flue liner, the gas line upsize or the panel the heat pump cannot live on, found after the customer said yes.
 - **The customer nobody followed up with.** It hides in the unsold replacement estimate, the lapsed membership and the install that never got a check-in.
@@ -57,7 +57,7 @@ Composites I wrote to show the pattern. They are not quotes from real reviews.
 
 ### Where it hides in your workflow
 
-The call goes to a CSR or a call center. The CSR should book it straight onto the dispatch board. It leaks four ways. The call is never answered or the caller hangs up on hold. A CSR answers but does not book a call that was bookable. After hours, the answering service takes a message and the on-call handoff slips. The web form or online booking page promises a slot the board cannot give.
+The call goes to a CSR or a call center. The CSR should book it straight onto the dispatch board. It leaks five ways. The fifth is no truck free, which is capacity, not a CSR miss: tag it apart before you rank CSRs. The call is never answered or the caller hangs up on hold. A CSR answers but does not book a call that was bookable. After hours, the answering service takes a message and the on-call handoff slips. The web form or online booking page promises a slot the board cannot give.
 
 The queue you staffed for April does not survive the first heat wave or cold snap.
 
@@ -68,7 +68,7 @@ The queue you staffed for April does not survive the first heat wave or cold sna
 ### The fix, in order
 
 1. Classify every unbooked and abandoned call weekly. ServiceTitan's help says a manager should open abandoned calls and classify them.
-2. Define bookable once for every branch, and have someone other than the CSR manager classify the unbooked calls. Rank CSRs by booking rate on it. Listen to the top and the bottom. The gap is a training script, not a software purchase.
+2. Define bookable once for every branch, and have someone other than the CSR manager classify the unbooked calls. Rank CSRs by booking rate on it, by call type and hour, inside the call center. Keep branch for dispatch, installs and memberships. Listen to the top and the bottom. The gap is a training script, not a software purchase.
 3. Test the after-hours path on a Saturday night: who answers, and how a real emergency reaches the on-call tech.
 4. Set overflow rules and a callback queue before the first cold snap or heat wave.
 5. Make online booking offer only slots dispatch can run.
@@ -104,9 +104,9 @@ The board shows a plan. The first job runs long and the 11:00 slips to 1:30. The
 
 1. Check the notifications are on at every branch. Do not rebuild them.
 2. Have dispatch, not the tech, move the window and send the message. A tech texting while driving is a fleet liability, and New Jersey bars drivers from using a hand-held wireless phone or electronic communication device (N.J.S.A. 39:4-97.3).
-3. Keep install dates, with the permit and inspection date and an owner, on the install coordinator's schedule. They do not belong to the service window.
-4. Write a surge rule: who is bumped, who calls them, what they are offered.
-5. Review late arrivals and untold slips by tech weekly.
+3. Write a surge rule: who is bumped, who calls them, what they are offered.
+4. Review late arrivals and untold slips by tech weekly.
+5. Keep install dates, with the permit and inspection date and an owner, on the install coordinator's schedule, not the service window. The cancel window is in Leak 3.
 
 **What your system already does, and where it stops.** ServiceTitan's help says it texts or emails that a tech is on the way when the first tech is dispatched, with an optional tracking link that needs native GPS on each device and a default SMS number. Its reminders send one per appointment. Housecall Pro's help says job notifications, including On my way, are on by default once you are approved for texting. FieldEdge's pages list ETA alerts and reminders, but they are marketing pages and I could not confirm the settings. None of them decides who moves the window when a job runs long. That is a dispatch rule.
 
@@ -153,7 +153,7 @@ The cost is margin as much as surprise: extra work the crew does and never bills
 
 > **Quick win this week.** List open installs where changed work started with no signed add-on. Get them signed before the crew leaves.
 
-> **Watch out.** Federal: the FTC Cooling-Off Rule, 16 CFR Part 429, covers a sale of $25 or more at the buyer's home. The buyer can cancel until midnight of the third business day and you must say so in writing. Two exclusions matter. A bona fide immediate personal emergency is excluded if the buyer signs a dated, handwritten waiver. A repair or maintenance visit the customer specifically asked for is excluded, but anything additional you sell on that visit, other than replacement parts needed to finish the repair, is not. So the replacement system or membership sold during a service call, or on a sales visit the customer booked, is where the rule applies. A changeout sold Monday and installed Tuesday is inside the three-day window, so schedule it later unless the customer signs the handwritten emergency waiver. New Jersey: contracts above $500, and changes to their terms, must be in writing (N.J.A.C. 13:45A-16.2), and those practice rules apply to sellers and contractors "whether or not they are exempt" from contractor registration (N.J.A.C. 13:45A-16.1). Licensed plumbers, electrical contractors and HVACR contractors are generally exempt from registration, and a law firm's note says the practice rules still reach them. Whether a given service call is a "home improvement" turns on N.J.A.C. 13:45A-16.1A. For California, the licensing board and Business and Professions Code section 7159 set contract rules, and I have not verified how they treat service and repair contracts. Ask an attorney. I am not one.
+> **Watch out.** Federal: the FTC Cooling-Off Rule, 16 CFR Part 429, covers a sale of $25 or more at the buyer's home. The buyer can cancel until midnight of the third business day and you must say so in writing. Two exclusions matter. A bona fide immediate personal emergency is excluded if the buyer signs a dated, handwritten waiver. A repair or maintenance visit the customer specifically asked for is excluded, but anything additional you sell on that visit, other than replacement parts needed to finish the repair, is not. So the replacement system or membership sold during a service call, or on a sales visit the customer booked, is where the rule applies. A changeout sold at the home Monday and installed Tuesday is inside the three-day window unless the customer signs the handwritten emergency waiver. Whether a given no-heat job qualifies is a per-state legal call, not a dispatch rule. A sale made by phone or at your showroom is not at the buyer's home, so the rule does not cover it. New Jersey: contracts above $500, and changes to their terms, must be in writing (N.J.A.C. 13:45A-16.2), and those practice rules apply to sellers and contractors "whether or not they are exempt" from contractor registration (N.J.A.C. 13:45A-16.1). Licensed plumbers, electrical contractors and HVACR contractors are generally exempt from registration, and a law firm's note says the practice rules still reach them. Whether a given service call is a "home improvement" turns on N.J.A.C. 13:45A-16.1A. I did not verify whether the Contractors' Registration Act 3-day notice applies to licensed HVACR, plumbing or electrical work. For California, the licensing board and Business and Professions Code section 7159 set contract rules, and I have not verified how they treat service and repair contracts. Ask an attorney. I am not one.
 
 <!-- pagebreak -->
 
@@ -170,7 +170,7 @@ Composites I wrote, not real quotes.
 
 ### Where it hides in your workflow
 
-A tech flags a failing system. A comfort advisor leaves good, better and best options. If the customer says "let us think," the proposal sits open, nobody owns the next touch, and on day 30 the customer buys from whoever called. Memberships leak the same way: the spring tune-up is never booked, the renewal lapses, and the customer calls whoever is first on Google when the system fails. After an install, nobody checks in. Many replacement estimates start as a tech-generated lead on a service call. If the tech does not hand it to a comfort advisor, there is no estimate to follow up. A booked tune-up also fills a shoulder-season truck.
+A tech flags a failing system. A comfort advisor leaves good, better and best options. If the customer says "let us think," the proposal sits open, nobody owns the next touch, and on day 30 the customer buys from whoever called. Memberships leak the same way: the spring tune-up is never booked, autopay fails or a card expires, the renewal lapses, the CSR never offers the membership on a booked call, and the customer calls whoever is first on Google when the system fails. After an install, nobody checks in. Many replacement estimates start as a tech-generated lead on a service call. If the tech does not hand it to a comfort advisor, there is no estimate to follow up. The same happens across trades: an HVAC tech sees a bad panel or an old water heater and the lead never reaches the electrical or plumbing side. A callback on a job not fixed the first time is a margin leak of its own, so count recalls by tech. A booked tune-up also fills a shoulder-season truck.
 
 > **The number to pull.** Open replacement estimates by comfort advisor, aged in days, with close rate by advisor and by lead source. Then members, renewal rate by branch, and the count of visits owed and not yet scheduled. Both live in your estimates and agreements modules. If you do not track them, count 20 open estimates and 20 memberships by hand. A target I suggest: every open estimate has an owner and a next touch date, and every membership visit is booked before it is due.
 

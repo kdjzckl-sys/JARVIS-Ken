@@ -3,7 +3,7 @@ slug: distribution
 title: Where distributor margin leaks
 subtitle: The quote nobody chased, the date nobody confirmed, the price that moved, the order nobody could see
 audience: Owners, GMs and VPs of operations of wholesale and industrial distributors, NJ and NY first
-precall: a 90-day quote export from your ERP (quote date, sent date, follow-up date, won or lost) and your price-override report for the same 90 days
+precall: a 90-day quote export with customer names and SKUs masked (NDA if you want one, we delete it after the call), or just three numbers: quotes a month, share sent late, win rate
 source: os/auctus/playbook/editions/distribution.md
 ---
 
@@ -18,11 +18,11 @@ Your ERP already holds the answers. The leaks sit between the system and the per
 | Leak | In their words |
 |---|---|
 | The quote | "I sent the RFQ Monday. Your competitor had a price Tuesday morning." |
-| The date | "You told us Thursday. The crew stood around Thursday." |
-| The price | "The invoice does not match the quote." |
+| The date | "You told us Thursday. The line was down Thursday." |
+| The price | "Pricing and profitability is a daily fight." Baird-MDM survey, 2Q26 |
 | The order | "Can you tell me if my order shipped?" |
 
-Composites written to show the pattern, not real quotes.
+The price line is from the Baird-MDM 2Q26 survey of distributors. The others are composites, not real quotes.
 
 ---
 @section
@@ -34,7 +34,7 @@ Answered late is bad. Answered and never chased is quieter and usually bigger.
 @split
 # The ERP keeps the quote. The question is who works the open ones.
 left: What your system does
-It records each quote with a date entered, a sent date and a status.
+Prophet 21, Eclipse and NetSuite each keep a quote with a date entered and a status.
 Your open quote report lists every quote still waiting, by age and dollar value.
 right: Where it stops
 The hour the RFQ arrived sits in an inbox, not in the ERP.
@@ -44,7 +44,7 @@ Whether anyone works the open quote list, and whether a lost-sale reason is requ
 @steps
 # Fix the quote leak in this order
 1. One RFQ queue with an age on each, not one inbox per rep.
-2. Acknowledge with a name and a time: "Dana will send your price by 3 p.m. tomorrow."
+2. Stock items get a same-day price. Special orders get a named time once the manufacturer quotes.
 3. Add a "waiting on manufacturer" status so the vendor delay gets chased.
 4. Second touch on open quotes, a set day after sending and again before expiry.
 5. A lost-sale reason on every quote that closes without an order, reviewed monthly.
@@ -85,21 +85,21 @@ Nothing that commits a price or a date goes out unread.
 ---
 @section
 Leak 3
-The price that moved
-Distributors sell on matrices and contracts, not list. A price that was the customer's and was not applied, or a rebate you never claimed, comes straight out of gross margin.
+The price that moved, or never passed through
+Distributors sell on matrices and contracts, not list. A price not applied, a cost not passed on or a rebate never claimed comes straight out of gross margin.
 
 ---
 @points
 # Four places the price slips
 - A renewed contract never loaded, or a ship-to is not linked to it.
-- A quote retyped from a spreadsheet changes in the retype.
+- A quote retyped from a spreadsheet changes in the retype. Freight goes unbilled.
 - A vendor increase never loaded, so cost-plus contracts bill off a stale cost.
-- Rebate, special pricing and ship-and-debit claims you earned and never filed.
+- SPA cost-down claims and vendor growth rebates you earned and never filed.
 
 ---
 @steps
 # Fix the price leak in this order
-1. A weekly override and below-floor report, read by a named person.
+1. A weekly override report, with a reason and approver on each, read by a named person.
 2. Audit contracts ending in 60 days, and ended ones never renewed in the system.
 3. When a vendor cost rises, load it and list open quotes and orders priced below it.
 4. Each month, compare rebate and special-pricing claims filed with the sales that qualify.
@@ -131,7 +131,7 @@ The portal shows stale data, or nobody reads a failed EDI transmission.
 ---
 @note
 # Two rules to check with counsel before you change anything
-A merchant's signed quote that promises to stay open can be irrevocable for the time stated, never more than three months [UCC 2-205]. Texting customers from an automated system needs prior express consent, at $500 per violation [47 U.S.C. 227(b)]. Whether either applies to you is a question for counsel.
+A merchant's signed quote that promises to stay open can be irrevocable for the time stated, never more than three months [UCC 2-205]. If you text customers from an automated system, you need prior express consent, at $500 per violation [47 U.S.C. 227(b)]. Whether either applies to you is a question for counsel.
 
 ---
 @table
@@ -154,17 +154,17 @@ A merchant's signed quote that promises to stay open can be irrevocable for the 
 # What the price leak costs you, in gross margin dollars
 | Input | Where it lives | Your number |
 |---|---|---|
-| Override and below-floor lines per month | Price-override report | ____ |
-| Average margin dollars given up per line | Same report | ____ |
+| Override lines with no reason or approver, per month | Override fields on order lines | ____ |
+| Average margin dollars given up per line | Same lines | ____ |
 | Lines billed off an ended or unloaded contract | Contract audit | ____ |
 | Average dollars missed per contract line | Contract audit | ____ |
-| Qualifying rebate and special-pricing claims not filed, per month | Claims against sales | ____ |
+| Qualifying SPA and rebate claims not filed, per month | Claims against sales | ____ |
 | Monthly cost: lines x dollars, plus lines x dollars, plus claims | | ____ |
 
 ---
 @statement
-Invented example. 95 override lines at $30, 20 contract misses at $45 and $1,500 of unfiled claims a month.
-That is $5,250 a month, or $63,000 a year, before you fix any of it.
+Invented: a $50M house at 22 percent margin. 900 unapproved overrides at $30, 60 contract misses at $45, $1,500 unfiled claims a month.
+That is $31,200 a month, $374,400 a year, 3.4 percent of the $11M gross margin, before any fix.
 
 ---
 @table
@@ -172,15 +172,26 @@ That is $5,250 a month, or $63,000 a year, before you fix any of it.
 | Input | Where it lives | Your number |
 |---|---|---|
 | Quotes entered per month | Open quote report | ____ |
-| Share sent more than one business day after the request | Entered and sent dates | ____ |
+| Share sent more than one business day after the request | Inbox time stamps, 20 RFQs | ____ |
 | Hit rate on quotes sent promptly | Quote-to-order history | ____ |
 | Gross margin dollars per won order | Order history | ____ |
 | Monthly upper bound, multiply the four | | ____ |
 
 ---
 @statement
-Invented example. 600 quotes, 140 sent a day late, 25 percent win rate, $400 margin: $14,000 a month at most.
-Recover a third, pay 20 percent commission on margin and 5 percent for freight and handling, and $42,000 a year adds to contribution.
+Invented: 3,000 quotes, 700 sent a day late, 20 percent win rate, $400 margin. At most $56,000 a month.
+Recover a third, pay 20 percent commission on margin, and $179,200 a year adds before freight and handling.
+
+---
+@table
+# What the date and status leaks cost you
+| Input | Where it lives | Your number |
+|---|---|---|
+| Status and date-slip contacts per month | Phone log, shared inbox | ____ |
+| Average minutes per contact | A week of sampling | ____ |
+| Loaded hourly cost of the person who takes it | Payroll | ____ |
+| Expedite freight per month on slipped dates | Freight invoices | ____ |
+| Monthly cost: contacts x minutes / 60 x hourly cost, plus freight | | ____ |
 
 ---
 @steps
@@ -201,8 +212,8 @@ Recover a third, pay 20 percent commission on margin and 5 percent for freight a
 ---
 @steps
 # The free 20-minute call, what you get
-1. Send us a 90-day quote export and your price-override report, read-only, from your ERP.
-2. We read both before the call and sort what we find into the four leaks.
-3. You leave with your biggest leak and its cost in gross margin dollars, on your numbers.
-4. You also get a straight answer on whether to fix it yourself or with help.
-5. There is no price here. The fee is set by size and quoted on the call.
+1. Kenneth Lionel, founder of Auctus Systems & Ops, Hoboken NJ. We build the systems in this deck.
+2. Before the call, send only the masked quote export, or bring three numbers.
+3. Your override report stays yours. Screen-share it on the call or skip it.
+4. You leave with your biggest leak, costed on your numbers, and a straight answer on help.
+5. No price here. The fee is quoted on the call and credited to the build.
