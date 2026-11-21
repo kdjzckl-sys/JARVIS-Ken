@@ -62,7 +62,7 @@ $script:GAppDataRepl = ($script:GHome + '/appdata/roaming').Replace('$', '$$')
 $script:GLocalAppDataRepl = ($script:GHome + '/appdata/local').Replace('$', '$$')
 # guard.settings.json: agent-loop.ps1 writes the loop's --settings FILE into <project>/.loops/
 # <agent>/<run>/, where the loop's own seat could rewrite it mid-run.
-$script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|(^|/)guard\.settings\.json$|(^|/)browser-use-agent/\.venv(/|$)|(^|/)appdata/roaming/uv/python(/|$)|(^|/)\.gitconfig$|(^|/)\.config/git(/|$)'
+$script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|(^|/)guard\.settings\.json$|(^|/)browser-use-agent/\.venv(/|$)|(^|/)appdata/roaming/uv/python(/|$)|(^|/)\.gitconfig$|(^|/)\.config/git(/|$)|(^|/)uv/python(/|$)|(^|/)cpython-3\.\d+[^/]*-windows-[^/]*(/|$)'
 # Command words that put the NEXT word in command position (`xargs cp`, `bash -c "cp ..."`,
 # `find -exec cp`, `ForEach-Object { Copy-Item ... }`). Shell keywords count only at a segment start.
 $script:GPrefixWords = @('xargs', 'sudo', 'env', 'nohup', 'exec', 'builtin', 'command', '-exec', '-execdir', '-ok',
@@ -78,9 +78,10 @@ $script:GWriteVerbs = @('cp', 'mv', 'rm', 'rmdir', 'ln', 'install', 'rsync', 'ro
 # (`py -3 bin/network/linkedin_graph.py`, `cat bin/slop/score.py`). Any other word that reaches one
 # (Set-Content, tee, sed w, mkdir, `>|`, `git log --output`) is refused, whatever the verb list says.
 $script:GGateRe = '(^|/)(bin/(outbound|slop|career|network)|os/career/connect|\.git)(/|$)'
-$script:GRunRead = @('py', 'python', 'python3', '.', 'powershell', 'pwsh', 'node', 'cat', 'type', 'get-content', 'gc', 'head',
+# RG8-P2-3: no powershell/pwsh/node (inline code), no less/more (LESSOPEN runs a program).
+$script:GRunRead = @('py', 'python', 'python3', '.', 'cat', 'type', 'get-content', 'gc', 'head',
                      'tail', 'grep', 'egrep', 'rg', 'findstr', 'select-string', 'sls', 'ls', 'dir', 'get-childitem', 'gci',
-                     'wc', 'less', 'more', 'test-path', 'get-item', 'gi', 'get-filehash', 'sha256sum', 'md5sum', 'file',
+                     'wc', 'test-path', 'get-item', 'gi', 'get-filehash', 'sha256sum', 'md5sum', 'file',
                      'stat', 'echo', 'write-host', 'write-output', 'git')
 $script:GCdVerbs = @('cd', 'pushd', 'chdir', 'sl', 'set-location', 'push-location')
 
@@ -92,7 +93,7 @@ function ConvertTo-GuardRel([string]$tok) {
   # -replace with a pre-escaped home, NOT [regex]::Replace with a scriptblock evaluator: that cost
   # ~45 ms a call on PS 5.1 and ran for every token (measured 2026-11-20).
   if ($t.StartsWith('~') -or $t.StartsWith('$') -or $t.StartsWith('%')) {
-    $t = $t -replace '^(?i)(~|\$home|\$env:userprofile|%userprofile%|\$\{env:userprofile\}|\$userprofile|\$\{userprofile\})(?=/|$)', $script:GHomeRepl
+    $t = $t -replace '^(?i)(~|\$home|\$env:userprofile|%userprofile%|\$\{env:userprofile\}|\$userprofile|\$\{userprofile\}|\$\{home\})(?=/|$)', $script:GHomeRepl
     # RG8-P2-1: the uv base was reachable as $APPDATA/..., $env:APPDATA/..., %APPDATA%/... .
     $t = $t -replace '^(?i)(\$env:appdata|\$\{env:appdata\}|\$appdata|\$\{appdata\}|%appdata%)(?=/|$)', $script:GAppDataRepl
     $t = $t -replace '^(?i)(\$env:localappdata|\$\{env:localappdata\}|\$localappdata|\$\{localappdata\}|%localappdata%)(?=/|$)', $script:GLocalAppDataRepl
@@ -411,6 +412,14 @@ $script:GGitRead = @('status', 'log', 'diff', 'show', 'rev-parse', 'ls-files', '
                      'commit', 'describe', 'shortlog', 'cat-file', 'merge-base', 'version', 'help', 'whatchanged',
                      'count-objects', 'reflog', 'branch', 'name-rev', 'show-ref', 'for-each-ref', 'check-ignore')
 
+# Every git command a seat could mean (porcelain + the plumbing the fleet uses). Anything else is an alias.
+$script:GGitKnown = @('add', 'am', 'apply', 'archive', 'bisect', 'blame', 'branch', 'bundle', 'cat-file', 'check-ignore', 'checkout',
+                      'checkout-index', 'cherry', 'cherry-pick', 'clean', 'clone', 'commit', 'config', 'count-objects', 'describe',
+                      'diff', 'diff-tree', 'fetch', 'for-each-ref', 'format-patch', 'fsck', 'gc', 'grep', 'help', 'init', 'log',
+                      'ls-files', 'ls-remote', 'ls-tree', 'merge', 'merge-base', 'mv', 'name-rev', 'notes', 'pull', 'push',
+                      'range-diff', 'read-tree', 'rebase', 'reflog', 'remote', 'reset', 'restore', 'rev-list', 'rev-parse',
+                      'revert', 'rm', 'shortlog', 'show', 'show-ref', 'sparse-checkout', 'stash', 'status', 'submodule',
+                      'switch', 'tag', 'update-index', 'version', 'whatchanged', 'worktree', 'lfs')
 function Test-GuardGit($rest, $bases, [bool]$inRepoX) {
   # Rule (b) on the parsed words after `git`: the verb is the first word that is not a global
   # option or an option's value, so `git "checkout"`, `git c''heckout`, PowerShell `check`out` and
@@ -447,11 +456,23 @@ function Test-GuardGit($rest, $bases, [bool]$inRepoX) {
     if ($a -notmatch '^--[A-Za-z]') { continue }
     $on = (($a -split '=', 2)[0]).ToLowerInvariant()
     if ($on.Length -lt 4) { continue }
-    foreach ($bad in @('--upload-pack', '--receive-pack', '--exec', '--exec-path', '--config-env', '--open-files-in-pager', '--ext-diff')) {
+    # The scope flags matter only outside `config`, which has its own read/write rule below
+    # (so `git config --global --get user.name` stays allowed: r8 G38).
+    $badList = @('--upload-pack', '--receive-pack', '--exec', '--exec-path', '--config-env', '--open-files-in-pager', '--ext-diff',
+                 '--output', '--textconv')
+    if ($verb -ne 'config') { $badList += @('--global', '--system', '--file', '--local', '--worktree') }
+    foreach ($bad in $badList) {
       if ($bad.StartsWith($on)) { Deny "loops may not pass git an option that runs a program ('$a')." }
     }
   }
   if ($verb -eq 'grep' -and @($after | Where-Object { $_ -cmatch '^-O' }).Count) { Deny "loops may not run git grep -O (it opens results in a program)." }
+  # RG8-P1-1 (c): `-u` is the short --upload-pack for these verbs (r8b F10).
+  if ($verb -in @('fetch', 'clone', 'ls-remote', 'pull', 'archive') -and @($after | Where-Object { $_ -cmatch '^-u' }).Count) {
+    Deny "loops may not pass git -u (the short form of --upload-pack)."
+  }
+  # r8b F1: a verb git doesn't ship is an ALIAS, and an alias can run a program (`!cmd`). Only
+  # known git commands pass, so a planted alias never runs from a seat.
+  if ($script:GGitKnown -notcontains $verb) { Deny "loops may not run an unknown git command ('$verb'); it may be an alias." }
   # RG8-P1-1: ANY git config write is refused, in any scope. `cd <repo> && git config core.fsmonitor
   # '<cmd>' --` passed the old pathspec rule, and the auto-commit hook's next `git status` ran it as
   # Kenneth. Only explicit reads pass: --get/--get-all/--get-regexp/--list/-l, or `get`/`list`.
@@ -534,9 +555,10 @@ function Test-GuardSegments($items, $bases, [string]$baseJ, [bool]$inRepoX, [int
     if ($sqSeg -match '(?i)\bGIT_(?!TERMINAL_PROMPT\b)[A-Z0-9_]+') {
       Deny "loops may not set or name git's environment variables (GIT_CONFIG_*, GIT_EDITOR, GIT_ALLOW_PROTOCOL, ...)."
     }
-    if ($sqSeg -match '(?i)(^|[\s;:$(])(LESSOPEN|LESSCLOSE|PAGER|MANPAGER|EDITOR|VISUAL)\s*=|env:(LESSOPEN|LESSCLOSE|PAGER|MANPAGER|EDITOR|VISUAL)\b') {
-      Deny "loops may not set a pager or editor variable (git and less run it as a program)."
+    if ($sqSeg -match '(?i)(^|[\s;:$(])(LESSOPEN|LESSCLOSE|PAGER|MANPAGER|EDITOR|VISUAL|BROWSER|HOME|XDG_CONFIG_HOME)\s*=|env:(LESSOPEN|LESSCLOSE|PAGER|MANPAGER|EDITOR|VISUAL|BROWSER|HOME|XDG_CONFIG_HOME)\b') {
+      Deny "loops may not set a pager, editor, browser or config-home variable (git and less run or read them)."
     }
+    if (($bare -contains 'rg') -and @($toks | Where-Object { ([string]$_) -match '^(?i)--pre(=|$)' }).Count) { Deny "loops may not run rg --pre (it runs a program per file)." }
     if ($sqSeg -match '(?i)\b(ext|fd)::') { Deny "loops may not use git's ext:: or fd:: transports (they run a command)." }
     for ($k = 0; $k -lt $bare.Count; $k++) {
       $b = $bare[$k]

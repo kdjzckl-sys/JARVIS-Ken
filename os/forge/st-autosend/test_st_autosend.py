@@ -1596,6 +1596,42 @@ class Regate5Guard(unittest.TestCase):
         self.assertGreaterEqual(sum(1 for r in GUARD_ROWS if r[0].startswith("U") and r[1] == "deny"), 13)
 
 
+@unittest.skipUnless(sys.platform == "win32" and shutil.which("powershell.exe"), "guard.ps1 needs Windows PowerShell")
+class Regate8Probes(unittest.TestCase):
+    """ultron's own regate 7/8 probe scripts, copied verbatim to os/forge/probes/2026-11-21-regate8/,
+    run against the live guard. A row may stay open ONLY if ultron ruled it residue: RG7-P1-1's
+    inner-code / comment / unicode-quote / cd-tracking classes (no more text rounds; the arm is
+    gated on Track B). Every other row, the RG8-P1-1 git rows included, must behave as he wanted."""
+    PROBES = P.REPO / "os" / "forge" / "probes" / "2026-11-21-regate8"
+    RESIDUE = {
+        "guard_probe_r7.py": {"I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I10", "I11", "I12", "I13", "I14",
+                              "I15", "I16", "I17", "D2", "D4", "D8"},
+        "guard_probe_r8.py": {"U11"},
+        "guard_probe_r8b.py": set(),
+        "guard_probe_r8c.py": set(),
+    }
+
+    def _run(self, name):
+        import os
+        args = [sys.executable, "-I", "-B", str(self.PROBES / name), str(P.REPO)]
+        if name == "guard_probe_r8c.py":     # neutral cwd, the way _runner seats start
+            neu = Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir())) / "jarvis" / "score-cwd"
+            neu.mkdir(parents=True, exist_ok=True)
+            args.append(str(neu))
+        p = R.subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1500)
+        open_ids = {ln.split()[1] for ln in p.stdout.splitlines() if ln.startswith("XX ") and len(ln.split()) > 1}
+        scored = sum(1 for ln in p.stdout.splitlines() if ln.startswith(("ok ", "XX ")))
+        return name, open_ids, scored, p.returncode, p.stderr[-400:]
+
+    def test_only_ruled_residue_stays_open(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            res = list(ex.map(self._run, self.RESIDUE))
+        for name, open_ids, scored, rc, err in res:
+            self.assertGreater(scored, 0, f"{name} printed no rows (rc {rc}): {err}")
+            self.assertEqual(open_ids - self.RESIDUE[name], set(), f"{name}: rows open beyond the ruled residue")
+
+
 @unittest.skipUnless(sys.platform == "win32" and shutil.which("powershell.exe"), "launchers need Windows PowerShell")
 class Regate5Launchers(unittest.TestCase):
     """RG5-P1-1 step 2: the PowerShell launchers carry the guard, built by bin/loops/guard-settings.ps1."""
