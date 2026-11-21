@@ -455,3 +455,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-21 15:47] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-21-vc-council-funding-pulse-2.md (turns=31, cost=$4.4268)
 - [2026-11-21 15:50] feed-puller dropped 3 new clipping(s) into the triage queue
 [2026-11-21 15:55] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-21-hunter-daily.md (turns=30, cost=$3.0714)
+[2026-11-21 16:15] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-21-daily-networking-refire.md (turns=37, cost=$2.9482)
+[2026-11-21 16:15] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-21-daily-networking-refire.md at 6/20, retry skipped (cap=2 median=2.81) - weakest: actionability (The brief has zero draft messages: all four new people are held behind blocked_by and both past-cadence contacts are left undrafted, so Kenneth has nothing new he can send.)
+[2026-11-21 16:25] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-21-pirate-alumni-refire.md (turns=38, cost=$3.0135)

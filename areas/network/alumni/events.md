@@ -17,6 +17,28 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-11-21 (re-fire): THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb, then the spring calendar.** No dated event is short on asks, and no event was created or re-dated. This pass wrote the follow-ups the spring evenings were missing, so each live first touch now has its one second touch.
+
+```
+### Recent-grad Zoom — 2027-01-26 (Tue), 6pm ET   [UPDATED 2026-11-21]
+6:00pm Spina: DS Thu 12-10 → EA nudge Mon 12-28 (moved off Christmas Eve Thu 12-24). Quiet Fri 01-15
+6:45pm Ulrich: DT Fri 12-11 → EB nudge Mon 12-28. Quiet Fri 01-15
+at risk: (1) the send verb; (2) 2 analysts confirmed by Wed 12-09 (unchanged gate)
+
+### Recent-grad Zoom 2 — 2027-02-02 (Tue), 6pm ET   [UPDATED 2026-11-21]
+6:00pm DiMarco: DU Mon 12-14 → EC nudge Mon 12-28 (may slide to Wed 12-30). Quiet Fri 01-22
+6:45pm Grillo: DV Tue 12-15 → ED email follow-up Tue 12-29. Quiet Fri 01-22
+
+### Operator-to-investor Zoom — 2027-03-16 (Tue), 6pm ET   [UPDATED 2026-11-21]
+Ward via Advancement: DZ Tue 01-12 → EE follow-up Tue 01-26. Quiet Fri 02-19
+
+### Spring Zoom 5 (2-25), every other evening   [UNCHANGED; DP2/DQ2/DR2 deliberately unwritten while 2-25 is HELD]
+```
+
+Weekdays checked with Python datetime: Thu 12-24, Mon 12-28, Tue 12-29, Wed 12-30, Fri 2027-01-15, Fri 01-22, Tue 01-26, Tue 02-02, Fri 02-19, Tue 03-16.
+
 ## 2026-11-12: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb, then the spring calendar.** DF (Gaudenzi) is due **today, Thu 11-12**. No dated event is short on asks. This pass opened one new spring evening for the three new verified wealth rows, so they don't crowd Feb 4 / 11 / 18.

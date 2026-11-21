@@ -5616,3 +5616,8 @@ Part B: adam-moszczynski cold note (new); albert-savastano call-ask re-dated to 
 - Part B: 2 first touches (sierotko, 294 chars, send 11-30; azatian, send 12-01).
 - Outreach gate NOT RUN: the shell hook blocks the scoring script in loop mode. Score before sending.
 - Brief: JARVIS/wiki/raw/agents/extro/2026-11-21-extro-daily.md. Nothing sent, nothing automated.
+
+## 2026-11-21 16:14: extro-daily re-fire
+- contacts_total: 782 (re-derived now: .md files in contacts/ minus README). Start of pass: 778 (779 entries including README), plus 4 written = 782. The 751 in frontmatter is a 2026-11-18 figure. The +27 gap is from the 11-19 to 11-21 passes and is not itemised here (unreconciled, per les-00112).
+- Sourced 4: emily-filangieri, lucas-hudson, christina-flynn, mike-grekoski. Each is blocked_by an unsent door at Citi (joshua-becker) or BofA (pete-desantis). Drafted 0. Details: connect/drafts/2026-11-21.md, "Re-fire" section.
+- What unblocks it (Kenneth): (1) send or park the Citi door (joshua-becker) and the BofA doors (pete-desantis and derek-hafer, both due 11-23); four staged files open behind them. (2) Two lines on whether alexander-cohn's 03-05 call happened.
