@@ -28,12 +28,10 @@
   refuse to launch on a throw: no guard, no seat.
 #>
 
-$script:JarvisGuardLibDir = $PSScriptRoot
-$script:JarvisGuardMatcher = 'Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell'
-
 function Get-GuardScriptPath {
-    $dir = if ($script:JarvisGuardLibDir) { $script:JarvisGuardLibDir } else { $PSScriptRoot }
-    $p = Join-Path $dir 'guard.ps1'
+    # $PSScriptRoot inside a function is the folder of the file that DEFINES it (measured
+    # 2026-11-20, PS 5.1), so this is bin/loops wherever the helper is dot-sourced from.
+    $p = Join-Path $PSScriptRoot 'guard.ps1'
     if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { throw "guard.ps1 not found at $p" }
     $full = ([System.IO.Path]::GetFullPath($p)) -replace '\\', '/'
     if ($full -match '\s') { $full = '"' + $full + '"' }
@@ -49,7 +47,7 @@ function Get-GuardSettingsJson {
         if ($t -and -not $denyList.Contains($t)) { $denyList.Add($t) }
     }
     $hook = [ordered]@{ type = 'command'; command = "powershell -NoProfile -ExecutionPolicy Bypass -File $gp" }
-    $entry = [ordered]@{ matcher = $script:JarvisGuardMatcher; hooks = @($hook) }
+    $entry = [ordered]@{ matcher = 'Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell'; hooks = @($hook) }
     $obj = [ordered]@{
         permissions = [ordered]@{ deny = $denyList.ToArray() }
         hooks       = [ordered]@{ PreToolUse = @($entry) }

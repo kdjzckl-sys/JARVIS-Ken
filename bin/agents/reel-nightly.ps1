@@ -161,6 +161,10 @@ Do not render anything. Do not post anything. Output only a one-line confirmatio
         $ErrorActionPreference = "Continue"
         try {
             Push-Location $RepoRoot
+            # RG5-P1-1: the fallback carries the guard hook too; no hook = throw, nothing runs.
+            $rnGuard = @(); try { . (Join-Path (Split-Path -Parent $PSScriptRoot) 'loops\guard-settings.ps1'); $rnGuard = @(Get-GuardSettingsArgs -Deny @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*')) } catch { $rnGuard = @() }
+            if ($rnGuard.Count -ne 2) { throw 'refused: no guard hook (bin/loops/guard-settings.ps1)' }
+            $claudeArgs += $rnGuard
             $null = $prompt | & claude @claudeArgs 2>&1 | Out-String
         } finally {
             Pop-Location

@@ -138,7 +138,13 @@ $brief
     Push-Location $scoreCwd
     try {
         Set-Content -Path $tempFile -Value $scorePrompt -Encoding utf8
-        $raw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions --disallowedTools $scoreDeny 2>&1 | Out-String
+        # Guard hook (ultron RG5-P1-1): every skip-permissions launch carries bin/loops/guard.ps1.
+        # No guard = no scoring call (the score reads as failed, never as an unguarded run).
+        $scoreGuard = @()
+        try { . (Join-Path (Split-Path -Parent $PSScriptRoot) 'loops\guard-settings.ps1'); $scoreGuard = @(Get-GuardSettingsArgs -Deny ($scoreDeny -split ',')) } catch { $scoreGuard = @() }
+        if ($scoreGuard.Count -eq 2) {
+            $raw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions --disallowedTools $scoreDeny @scoreGuard 2>&1 | Out-String
+        } else { $raw = 'refused: no guard hook (bin/loops/guard-settings.ps1)' }
     } finally {
         Pop-Location
         Remove-Item $tempFile -Force -ErrorAction SilentlyContinue

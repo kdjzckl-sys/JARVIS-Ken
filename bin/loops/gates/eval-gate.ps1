@@ -228,8 +228,11 @@ if (Test-Path $ledgerLib) {
     [Console]::OutputEncoding = $utf8; [Console]::InputEncoding = $utf8
   } catch {}
   try {
+    # RG5-P1-1: the fallback carries the guard hook too; no hook = throw into the catch below.
+    $fbGuard = @(); try { . (Join-Path (Split-Path -Parent $PSScriptRoot) 'guard-settings.ps1'); $fbGuard = @(Get-GuardSettingsArgs -Deny ('mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*,mcp__vercel__vercel_promote,mcp__vercel__vercel_rollback,mcp__vercel__vercel_redeploy,mcp__vercel__vercel_set_env' -split ',')) } catch { $fbGuard = @() }
+    if ($fbGuard.Count -ne 2) { throw 'refused: no guard hook (bin/loops/guard-settings.ps1)' }
     $judgeOut = $prompt | & claude -p --output-format text `
-                  --permission-mode bypassPermissions --disallowedTools 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*,mcp__vercel__vercel_promote,mcp__vercel__vercel_rollback,mcp__vercel__vercel_redeploy,mcp__vercel__vercel_set_env' --max-turns 3 --model $Model 2>&1 | Out-String
+                  --permission-mode bypassPermissions --disallowedTools 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*,mcp__vercel__vercel_promote,mcp__vercel__vercel_rollback,mcp__vercel__vercel_redeploy,mcp__vercel__vercel_set_env' --max-turns 3 --model $Model @fbGuard 2>&1 | Out-String
   } catch {
     $ErrorActionPreference = $prev
     try { [Console]::OutputEncoding = $prevOut; [Console]::InputEncoding = $prevIn } catch {}

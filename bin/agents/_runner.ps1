@@ -571,6 +571,26 @@ $env:CLAUDE_CODE_DISABLE_BACKGROUND_TASKS = "1"
 # variadic, and a second occurrence is not worth betting the self-spawn deny on.
 $claudeArgs += @("--disallowedTools", (Get-FleetDenyArg -Also @("Agent($Agent)")))
 
+# Guard hook (ultron RG5-P1-1, 2026-11-20). Until today this launcher ran extro, hunter, pirate
+# and the rest of the daily fleet with --dangerously-skip-permissions and NO PreToolUse guard,
+# while spawn.py and the bus engine already passed one. bin/loops/guard.ps1 now rides inline via
+# --settings, built by bin/loops/guard-settings.ps1 (the same JSON as spawn.py, quoted so PS 5.1
+# delivers it to claude.exe intact). No guard, no run: the lock is released and the run refused.
+# The check is positive (is --settings in the arguments?), so no error path can skip it.
+$gmsg = $null
+try {
+    . (Join-Path (Split-Path -Parent $PSScriptRoot) 'loops\guard-settings.ps1')
+    $claudeArgs += @(Get-GuardSettingsArgs -Deny ((Get-FleetDenyArg -Also @("Agent($Agent)")) -split ','))
+} catch { $gmsg = ("$($_.Exception.Message)" -replace '[\r\n"]+', ' ').Trim() }
+if ($claudeArgs -notcontains '--settings') {
+    if (-not $gmsg) { $gmsg = 'guard arguments missing' }
+    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=no_guard cost_usd=0 detail=`"$gmsg`""
+    Add-LineSafe -Path $InboxPath -Value "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent REFUSED - no guard hook (bin/loops/guard-settings.ps1): $gmsg"
+    Write-Host "${Agent}: refusing an unguarded run: $gmsg"
+    Remove-Item $MyLock -Force -ErrorAction SilentlyContinue
+    exit 2
+}
+
 # Optional PER-RUN dollar ceiling (registry `MaxBudgetUsd`). --max-budget-usd is
 # print-mode-only and counts subagent spend toward the cap. This is the bound
 # --max-turns cannot provide: turns get monotonically more expensive as context

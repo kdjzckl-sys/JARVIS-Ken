@@ -140,7 +140,10 @@ function Invoke-ClaudeHeadless($prompt, $label) {
   $prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
   try {
     Push-Location $RepoRoot
-    $null = $prompt | & claude -p --max-turns $MaxTurns.ToString() --dangerously-skip-permissions --disallowedTools $(if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*' }) 2>&1 | Out-String
+    # RG5-P1-1: the fallback carries the guard hook too; no hook = throw, nothing runs.
+    $wnGuard = @(); try { . (Join-Path (Split-Path -Parent $PSScriptRoot) 'loops\guard-settings.ps1'); $wnGuard = @(Get-GuardSettingsArgs -Deny @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*')) } catch { $wnGuard = @() }
+    if ($wnGuard.Count -ne 2) { throw 'refused: no guard hook (bin/loops/guard-settings.ps1)' }
+    $null = $prompt | & claude -p --max-turns $MaxTurns.ToString() --dangerously-skip-permissions --disallowedTools $(if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*' }) @wnGuard 2>&1 | Out-String
   } finally { Pop-Location; $ErrorActionPreference = $prev }
 }
 

@@ -360,6 +360,29 @@ function Invoke-ClaudeLedgered {
     $denyArg = if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } `
                else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*,mcp__vercel__vercel_promote,mcp__vercel__vercel_rollback,mcp__vercel__vercel_redeploy,mcp__vercel__vercel_set_env' }
     $cliList.Add('--disallowedTools'); $cliList.Add($denyArg)
+    # Guard hook (ultron RG5-P1-1, 2026-11-20): every headless launch through this helper carries
+    # bin/loops/guard.ps1 as an inline PreToolUse hook (reflect, reflect-gt, eval-gate judges,
+    # optimize, reel-nightly, wow-nightly, clipping-watcher, the modellab/revolver judges). If the
+    # hook can't be built the call is refused and ledgered as no_guard, never run unguarded.
+    $guardErr = $null
+    try {
+        . (Join-Path (Split-Path -Parent $PSScriptRoot) 'loops\guard-settings.ps1')
+        foreach ($g in @(Get-GuardSettingsArgs -Deny ($denyArg -split ','))) { $cliList.Add($g) }
+    } catch { $guardErr = ("$($_.Exception.Message)" -replace '[\r\n"]+', ' ').Trim() }
+    if ($guardErr -or -not $cliList.Contains('--settings')) {
+        if (-not $guardErr) { $guardErr = 'guard arguments missing' }
+        $gmsg = "refused: no guard hook (bin/loops/guard-settings.ps1): $guardErr"
+        if (-not $DeferLedger) {
+            Write-AgentUsage -Agent $Agent -Lane $Lane -Status "error" -Reason "no_guard" -CostUsd 0 `
+                -DurationMs 0 -Extra $LedgerExtra -Detail (Format-LedgerDetail $gmsg) -RepoRoot $RepoRoot | Out-Null
+        }
+        return [pscustomobject]@{
+            Text = $gmsg; Cost = 0.0; Turns = 0; DurationMs = 0
+            IsError = $true; Envelope = $null; Raw = $gmsg
+            LedgerStatus = "error"; LedgerReason = "no_guard"
+            LedgerDetail = (Format-LedgerDetail $gmsg); Deferred = [bool]$DeferLedger
+        }
+    }
     foreach ($a in $ExtraArgs) { if ($a) { $cliList.Add($a) } }
     $cliArgs = $cliList.ToArray()
 
