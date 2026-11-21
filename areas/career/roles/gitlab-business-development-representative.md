@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-17"
+revisit: "2026-12-01"
 program: "not-insight"
 pay: "$59,000-$84,000 base (stated) plus incentive pay"
 work_mode: "remote"
@@ -50,3 +50,4 @@ None (status watch).
 ## Log
 - 2026-10-20 — Sourced (lane 3) and verified first-party (Greenhouse 8532272002). Watch 61.
 - 2026-11-04 hunter-daily: Overdue revisit: Greenhouse 8532272002 live (Remote, North America, updated 10-28). Watch 61 unchanged. Re-dated 11-17.
+- 2026-11-21 — hunter daily: Greenhouse API 200, updated_at 2026-11-06; still live. Revisit re-dated 12-01.

@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-11-15
 applied: ""
-revisit: 2026-11-18
+revisit: "2026-11-28"
 seat: unverified
 seat_note: "status unverified: city not read first-party yet"
 ---
@@ -46,3 +46,4 @@ None checked. The packet is not built until the posting is verified.
 
 ## Log
 - 2026-11-15 (hunter daily): sourced as a sales-lane lead. The NBCU program article was retrieved first-party (HTTP 200) and carries the 12-04 deadline. The role-level listing on nbcunicareers.com is JS-rendered and was not retrieved, and the Workday CXS probe found no NBCU tenant (422). UNVERIFIED, not queued. Kenneth: search "Advertising & Partnerships" on nbcunicareers.com. If a Summer 2027 NY sales intern posting is there, hunter packets it the same day (SALES resume).
+- 2026-11-21 — hunter daily: the program article URL (nbcuniversal.com/article/nbcuniversal-summer-2027-internship-program-application-process) now returns 404. The 12-04 program deadline rests on the earlier first-party read. Stays unverified, score 0. Revisit 11-28: find the moved page or the role posting.

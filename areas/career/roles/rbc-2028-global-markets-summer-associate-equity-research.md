@@ -66,7 +66,7 @@ Extro is saturated; no new ask generated.
 **RBC Capital Markets — 2028 Global Markets Summer Associate, Equity Research, New York · Req R-0000191769 · deadline
 2027-01-01, effectively 2026-12-31 at 11:59 PM ("Applications will be accepted until 11:59 PM on the day prior") · ~20
 minutes**: ~5 to build the cover-letter PDF, ~15 for the Workday form. The RBCEARLYTALENT1 account from the 11-02 Delaware
-application already exists. 40 days out, but apply early: banks review SA pools on a rolling basis.
+application already exists. closing 2026-12-31, but apply early: banks review SA pools on a rolling basis.
 
 **Apply at:** https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Global-Markets-Summer-Associate--Equity-Research_R-0000191769-1
 

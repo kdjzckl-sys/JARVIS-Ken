@@ -32,7 +32,7 @@ reviewed: "2026-10-14"
 sourced: 2026-10-05
 applied: 2026-10-26
 applied_note: "Kenneth reported 'I apply to TD' on 10-26 (inbox/routed/2026-10-26-kenneth-answers.md); exact submit date not stated. Recorded by OUTCRY. Watch kenneth.lionel73@gmail.com (the Workday account) for a decision; program is Jan 19-20, 2027."
-revisit: 2026-11-20
+revisit: "2026-12-01"
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets (Fixed Income / U.S. Equities)"
@@ -132,3 +132,4 @@ The program also ends in a guaranteed on-site interview for TD's 2028 Summer Ana
 - 2026-10-23 (OUTCRY, Kenneth chat override "override i want you to fill it out I'll look it over and submit it"): Workday application started by Kenneth under account kenneth.lionel73@gmail.com. Step 1 My Information already complete (his entries, untouched). Step 2: S&T resume already uploaded by him; OUTCRY uploaded the essay PDF (copied to os/career/applications/2026-10-23-td-invest-in-success/ because the uploader only takes session-readable folders). The tab then dropped out of the Chrome tab group (RAM 0.66 GB free) before Save and Continue, so the essay upload and step 2 may be unsaved. Work experience/education/languages/skills/LinkedIn NOT yet entered. Submit, EEO and attestation stay Kenneth's. Fill sheet: os/career/applications/2026-10-23-td-invest-in-success/FILL.html. applied: still empty.
 - 2026-10-26 — **APPLIED.** Kenneth reported "I apply to TD" (inbox/routed/2026-10-26-kenneth-answers.md). Exact submit time not stated; `applied: 2026-10-26` recorded. This is the first-ever career application submission from any lane. Account: kenneth.lionel73@gmail.com. Watch that inbox for a decision; program notifications by 2027-01-08 per the role file.
 - 2026-11-01 — Outcome status: **unknown.** Role closed 2026-10-28. No decision signal in any inbox as of hunter scan 2026-11-01. Next check: 2027-01-08 (program notification date). If selected: two days in TD Securities' NYC office January 19–20, 2027, plus guaranteed on-site interview for the 2028 U.S. Summer Analyst Program.
+- 2026-11-21 — hunter daily: applied; Workday returned 429 twice, not re-read. Revisit re-dated 12-01.

@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-17"
+revisit: "2026-12-01"
 program: "not-insight"
 track_class: "st"
 pay: "$300,000/year base, prorated (stated)"
@@ -51,3 +51,4 @@ None (status watch).
 - 2026-10-20 — Sourced and verified first-party (Greenhouse 7848371). Watch 62.
 - 2026-11-04 hunter-daily: Overdue revisit: Greenhouse jumptrading/7848371 live (Chicago; New York, updated 08-08). Watch 62 unchanged. Re-dated 11-17.
 - 2026-11-08 hunter: Greenhouse API 7848371 re-read. Live, updated_at 2026-08-08, Chicago + New York, application deadline field null (rolling). Eligibility text: 'the sharpest analytical minds from top undergraduate and graduate programs' (no class year; international students encouraged). Pay stated: 'The estimated base salary for this role is $300,000 per year' (prorated for an internship). Gate: pass (prop trading = S&T, select New York). Score 62 and watch unchanged. Companion req gh_jid=7982648 (Campus Quantitative Researcher UG/MS Intern, refreshed 11-06) is quant research, not trading: not tracked, out of scope per the track rule.
+- 2026-11-21 — hunter daily: Greenhouse API 200, updated_at 2026-08-08, deadline null; still live. Revisit re-dated 12-01.

@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: "2026-11-21 00:45 ET (hunter daily for 11-20, ran past midnight). Same five items, all closes unchanged (RBC 2028 not re-read: Workday 429, the 11-18 read stands; NYL deadline line read 11-18). Days recomputed from Sat 11-21. No queue packet edited; packet bodies are the 11-17 verbatim extractions."
+generated: "2026-11-21 ~16:30 ET (hunter daily). Slot 5 rebuilt: RBC 2028 Summer Associate ER (82, reviewed 11-21) in, New York Life (70) deferred. All closes re-read first-party 11-21 except RBC (Workday 429; 11-18 read stands)."
 method: every packet extracted VERBATIM from its role file's ## Packet by script, in close-date order (bin/career/queue_query.py). New York Life got its first fresh-context reviewer pass today and was revised once before extraction.
 cap: 5
 ---
@@ -15,7 +15,7 @@ bessemer-summer-analyst-2028
 traders-at-berkeley-berkeley-trading-competition-2027
 thrive-capital-summer-fellowship
 rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst
-new-york-life-business-strategy-operations-2027
+rbc-2028-global-markets-summer-associate-equity-research
 ```
 
 ---
@@ -25,7 +25,8 @@ Days are counted from **Saturday 11-21** (the 11-20 daily pass ran past midnight
 - **Berkeley** (traders.studentorg.berkeley.edu/competition, 200): *"Apply by December 6, 2026 at 11:59 PM PST"*.
 - **Thrive** (fellows.thrivecap.com, 200): *"Application Deadline December 11, 2026"*.
 - **RBC 2028**: Workday CXS returned **429 three times**, so it wasn't re-read. The 11-18 read stands: `canApply: true`, endDate 2027-01-01, *"accepted until 11:59 PM on the day prior to the application deadline date"*.
-- **New York Life** (200): the deadline sentence wasn't in the static HTML this time, so the 11-18 read stands: *"Internship applications will only be accepted through December 31st, 2026."*
+- **RBC 2028 Summer Associate ER**: same RBC Workday tenant, 429 on 11-20 and 11-21. Its close (2026-12-31) rests on the concurrent session's 11-21 read recorded in the role file.
+- **Bessemer** (Greenhouse, 200, re-read 11-21): *"APPLICATION DEADLINE Monday, November 30th, 2026"*, rolling review.
 - **Fox** (foxcareers.com R50034000, 200): *"General Application Deadline: Sunday, January 10, 2027"*.
 
 | # | Role | Close | Last safe evening | Days | Mode | Attach | Time |
@@ -34,23 +35,23 @@ Days are counted from **Saturday 11-21** (the 11-20 daily pass ran past midnight
 | 2 | Traders at Berkeley - Berkeley Trading Competition (BTC 2027) | 2026-12-06 11:59 PM PST (stated) | Sat 12-05 | **15** | in person at Berkeley, Feb 27-28, 2027 | S&T | ~15-20 min (Google Form not readable without sign-in; see packet) |
 | 3 | Thrive Capital - Thrive Capital Summer Fellowship | 2026-12-11 (stated) | Thu 12-10 | **20** | in person, New York or San Francisco | AI FOUNDER | ~35 min (A3 is your own investment view; read it and own it) |
 | 4 | RBC Capital Markets - 2028 Global Markets Sales & Trading Summer Analyst, New York | 2026-12-31 11:59 PM (stated) | Wed 12-30 | **40** | on-site, New York | S&T | ~25 min (RBCEARLYTALENT1 account should exist from the 11-02 Delaware application) |
-| 5 | New York Life - 2027 Business Strategy & Operations Summer Internship | 2026-12-31 (stated, rolling review) | Wed 12-30 | **40** | hybrid, 3 days in office | MASTER | ~25 min (new applicant account likely) |
+| 5 | RBC Capital Markets - 2028 Global Markets Summer Associate, Equity Research | 2026-12-31 (stated) | Wed 12-30 | **40** | on-site, New York | BUYSIDE-SELLSIDE | ~25 min (Workday; see packet header) |
 
-**If one thing gets done this weekend, make it #1, Bessemer (closes first, 9 days, score 86); #4, RBC 2028 (score 88) is the flagship-cycle S&T seat and has until 12-31.** It's the only item here on his real flagship cycle: class of 2029, Summer 2028 SA, eligible as stated. Banks review SA pools on a rolling basis, so 12-31 is a hard stop, not a target. Berkeley sits first by date only.
+**If one thing gets done this weekend, make it #1, Bessemer (closes first, 9 days, score 86); #4, RBC 2028 (score 88) is the flagship-cycle S&T seat and has until 12-31.** It and #5 are the only items here on his real flagship cycle: class of 2029, Summer 2028 SA, eligible as stated. Banks review SA pools on a rolling basis, so 12-31 is a hard stop, not a target. Berkeley sits first by date only.
 
 **Approval is still the conversion step.** All five items above read `review: pending`. The review folder holds 33 drafts with 0 approved since 11-11.
 
 **PINNED, 9 days: Bessemer Summer Analyst 2028 (score 86), closes Mon 2026-11-30, now item 1.** Packet complete and reviewed. Blocked only on what Kenneth must supply: transcript, Q3 peers, the 1-minute video, info-session and how-heard. **Fox (50 days, score 73) was deferred to make room**; it stays open in its role file and its draft is kept.
 
 **Outside the cap, inside 14 days (packeted, `review: pending`):**
-- **Broadridge Summer 2027 Business Internship** (score 52). Workday CXS re-read 11-20: `canApply: true`, endDate 2026-11-27, *"Application Deadline: November 27th."* **6 days.** 11-26 is Thanksgiving, so treat **Wed 11-25** as the last evening. Role file: `areas/career/roles/broadridge-business-internship-summer-2027.md`.
-- **DTCC x2** (class-year rule: both ask *"Expected graduation date: Spring2028"*; he is May 2029). Oracle REST re-read 11-20: ExternalPostedEndDate **2026-12-04, 4:07-4:08 PM ET**. **13 days.**
+- **Broadridge Summer 2027 Business Internship** (score 52). Workday CXS re-read 11-21: `canApply: true`, endDate 2026-11-27, *"Application Deadline: November 27th."* **6 days.** 11-26 is Thanksgiving, so treat **Wed 11-25** as the last evening. Role file: `areas/career/roles/broadridge-business-internship-summer-2027.md`.
+- **DTCC x2** (class-year rule: both ask *"Expected graduation date: Spring2028"*; he is May 2029). Oracle REST re-read 11-21: ExternalPostedEndDate **2026-12-04, 4:07-4:08 PM ET**. **13 days.**
   - Model Risk Management Intern, req 214401 (46): `areas/career/roles/dtcc-model-risk-management-intern-2027.md`. Attach FINANCE. Pick this one if you only do one.
   - Financial Risk & Governance Intern, req 214400 (44): `areas/career/roles/dtcc-financial-risk-governance-intern-2027.md`. Attach FINANCE.
 
-**Pending a rebuild.** queue_query now ranks RBC 2028 Global Markets Summer Associate, Equity Research (82, 12-31, packet drafted tonight by the concurrent session) into slot 5, which would defer NYL and Fox. It isn't swapped in until a pass has read that packet.
+**Rebuilt 11-21.** RBC 2028 Global Markets Summer Associate, Equity Research (82) took slot 5: packet drafted, ATS pass and claims review on 11-21 (31 claims checked, 5 fixed). **Deferred above the cap, both packeted and still open:** New York Life (70, 12-31) and Fox (73, 01-10). They are the lowest-scoring dated items, and neither closes inside 14 days.
 
-**Behind the cap.** 37 undated open qualifiers (Quadrillion 91, Loop Capital Taxable 87, Optiver FutureFocus 84, BNP Open Sophomore Summit 83 and others). Four of them have no packet yet: Cboe 86, Dalio FO 83, Capstone 81 (and Bessemer above, dated). `python bin/career/queue_query.py` lists them.
+**Behind the cap.** 37 undated open qualifiers (Quadrillion 91, Loop Capital Taxable 87, Optiver FutureFocus 84, BNP Open Sophomore Summit 83 and others). Cboe Enterprise Strategy & Corp Dev (86) was packeted 11-21. Dalio FO and Capstone now carry packets. Still unpacketed, all rolling: Coinbase FDE HR Tech 76, Decagon SDR 76, LangChain SDR 73, Coinbase Institutional Ops 72, Magic Founding BizOps 71, Dust BDR 70, Fireworks SDR 70, Rilla SDR 70. `python bin/career/queue_query.py` lists them.
 
 ---
 ## 1. Bessemer Venture Partners - Summer Analyst 2028
@@ -358,91 +359,105 @@ esume-2026-08ionel, kenneth cover letter - rbc.pdf` (one page, preview checked).
   2027 seat and this is 2028. Unverified whether RBC caps applications at all.
 
 ---
-## 5. New York Life - 2027 Business Strategy & Operations Summer Internship
+## 5. RBC Capital Markets - 2028 Global Markets Summer Associate, Equity Research
 
-**Closes 2026-12-31 (stated, re-read first-party 2026-11-17). Attach: MASTER. Apply: https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states** (packet below carried VERBATIM from the role file's ## Packet; where a packet's own day-count differs, the countdown above wins)
+**Closes 2026-12-31 (stated; RBC Workday 429 on 11-20 and 11-21). Attach: BUYSIDE-SELLSIDE. Apply: https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Global-Markets-Summer-Associate--Equity-Research_R-0000191769-1** (packet carried VERBATIM from the role file's ## Packet; claims review 2026-11-21; where a packet's own day-count differs, the countdown above wins)
 
-**New York Life — 2027 Business Strategy & Operations Summer Internship · Req 95079 · applications accepted through
-2026-12-31 (stated), reviewed on a rolling basis, interview invites by end of January · ~25 minutes**: a new account on New
-York Life's applicant site is likely (your click), then a standard form. No resume edit needed: the MASTER PDF already prints
-GPA 3.9.
+**RBC Capital Markets — 2028 Global Markets Summer Associate, Equity Research, New York · Req R-0000191769 · deadline
+2027-01-01, effectively 2026-12-31 at 11:59 PM ("Applications will be accepted until 11:59 PM on the day prior") · ~20
+minutes**: ~5 to build the cover-letter PDF, ~15 for the Workday form. The RBCEARLYTALENT1 account from the 11-02 Delaware
+application already exists. closing 2026-12-31, but apply early: banks review SA pools on a rolling basis.
 
-**Apply at:** https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states
-(the job's own page; its Apply button opens the application).
+**Apply at:** https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Global-Markets-Summer-Associate--Equity-Research_R-0000191769-1
 
-**CV to attach: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - MASTER.pdf`** (cv_variant set by
-`cv_route.py`, check ok). **ATS: PASS 2026-11-12, re-run 2026-11-17 against the live posting text (exit 0)**, exit 0: text layer 4,565 chars, name, email, phone and LinkedIn all parse,
-sections in order, prints "GPA: 3.9 / 4.0". Keyword coverage is low at 16.7% of the top 30 terms: the misses are "operations",
-"business processes", "data", "collaboration", "problem-solving" and NYL boilerplate. Nothing was added. The page shows the work
-but not the posting's nouns, and a person reading it will see the process work; the parser won't. A STRATEGY variant exists
-(11-04 build), but cv_route did not set it. Switching is Kenneth's call, not hunter's.
+**CV to attach: `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`** (built
+2026-11-20 22:33; prints "GPA: 3.9 / 4.0"). It leads with Investment Experience: the Hall Street Fund, then the Point72 Li
+Auto case, which is the order an ER reader wants. Use this page here, not the markets page that goes with the trading req.
+**ATS: PASS 2026-11-21**, exit 0: 5 of 5 hard checks, 5,469 chars, sections read in order. Keyword coverage 56.7% of the
+top 30 terms. Misses are RBC boilerplate ("rbc capital", "north america", "largest", "employment") plus "academic
+excellence". None was added.
 
-### Resume bullets that carry this application (already on the MASTER page, verbatim)
-- Systematized guest sourcing, growing the verified pool of NY small-business owners from 61 to 1,100+. *(Posting: "documenting
-  and refining business processes to create more efficient workflows".)*
-- Processed 70–100 vendor invoices per day in Unimarket and Banner Finance. Ran document control for the paperwork behind each
-  payment. *(Posting: "how a Fortune 100 company runs its core business processes".)*
-- Founded an AI consultancy building automations and agent systems for M&A, real estate, capital markets, and consumer firms;
-  shipped 8 systems, including deal origination, distress scoring, and a Stripe-billed portal. *(Posting: "improve efficiency,
-  strengthen operations".)*
-- Built 2 partnership decks for Fortune 100 and Fortune 500 companies; both partnerships closed. *(Posting: "developing
-  presentations and reports that communicate insights and recommendations to stakeholders".)*
-- Screened 300+ lower middle-market targets across industrials, automotive, and transportation via CIMs and financials.
-  *(Posting: "analyzing data to identify trends, pain points, and opportunities".)*
+### Resume bullets that carry this application (on the BUYSIDE-SELLSIDE page)
+- Produce industrials equity research and pitch investment ideas to the investment committee; authored the thesis behind a
+  200-share allocation to Merck & Co. in the fund's portfolio. *(Posting: "Proven interest in financial markets".)*
+- Built a three-statement model, DCF, and comparable company analysis on Li Auto Inc. in a four-person team; delivered a
+  Buy-rated pitch grounded in valuation, sensitivity, and an explicit risk/reward case. *(Posting: "Building and maintaining
+  complex financial models and equity valuation tools".)*
+- Produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion
+  enterprise value) as the club's oil & gas analyst. *(Posting: the Energy sector team; "financial analysis prowess".)*
+- Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working
+  through CIMs, P&Ls, and full financial statements. *(Posting: "related capital markets work experience".)*
+- Benchmarked the FOMC reaction-function model against the fed funds futures strip and published the loss: the market prices
+  moves 18.5 points better at equal false-alarm cost. *(Posting: "market knowledge". Weakest fit of the five: macro, not a
+  company.)*
 
-### Cover letter (attach if the form offers a slot; optional letters still beat none, PLAYBOOK §1)
+### Cover letter (save as PDF and attach in Workday's cover-letter slot, or "Additional documents")
 
-> Dear New York Life Recruiting Team,
+> Dear RBC Capital Markets Recruiting Team,
 >
-> As a freshman I processed 70 to 100 vendor invoices a day through Unimarket and Banner Finance in Seton Hall's accounts payable office, and ran document control for the paperwork behind each payment. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business with a 3.9 GPA, applying to the 2027 Business Strategy & Operations Summer Internship.
+> I wrote the thesis behind the 200-share Merck & Co. allocation in the Hall Street Fund's portfolio. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business with a 3.9 GPA, applying for the 2028 Equity Research Summer Associate program in New York.
 >
-> The rest of my experience points the same way. At WOW Brand I systematized guest sourcing and grew the verified pool of New York small-business owners from 61 to 1,100+. I also founded Auctus Systems & Ops, an AI consultancy, and have shipped 8 systems through it, among them a Stripe-billed portal. The closest I've come to a corporate stakeholder is as an executive assistant at Unity Brands Management, where I built two partnership decks for Fortune 100 and Fortune 500 companies. Both partnerships closed.
+> As Co-Vice President of the fund, a student-managed investment fund, I produce industrials equity research, pitch ideas to the investment committee and oversee its pitch process. On a four-person Point72 equity research case, we built a three-statement model, a DCF and comparable company analysis on Li Auto and delivered a Buy-rated pitch with an explicit risk/reward case. For the High Finance Club I produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources. At Acquisition Network I screened more than 300 lower middle-market targets, working through CIMs, P&Ls and full financial statements to assess business quality and earnings durability.
 >
-> Your pathway places interns on a team by business need, and its project list puts pilots to improve operations and customer experience next to process documentation and data analysis. My own work stops before that point. I've never seen a Fortune 100 company test a change on one team, measure what it did for customers, and present the result to the people who decide whether it spreads. That is the summer I'm applying for.
+> I hold my own models to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip and published that the market beat it. A research call is worth what it says consensus is missing, and I would rather learn early when mine doesn't.
 >
-> I'm available for all ten weeks of the program, from June 1 to August 5, 2027. I'd welcome the chance to walk through how the WOW Brand sourcing system worked. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.
+> Your program puts each summer associate on one research sector for the full ten weeks, working with an established analyst and that sector's team, and two of the sectors you list are ones my work has touched: Healthcare, through the Merck thesis, and Energy, through the Exxon-Pioneer analysis I did as the club's oil & gas analyst. That is the summer I want: one coverage universe, models I maintain, and research the team publishes.
+>
+> The summer is full time and in person. I'd welcome the chance to walk through the Merck thesis and what I'd change in it now. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.
 >
 > Kenneth Lionel
 
-**Build:** `python os/career/cover-letters/build_pdf.py new-york-life-business-strategy-operations-2027`, then look at the preview.
+**Build:** `python os/career/cover-letters/build_pdf.py rbc-2028-global-markets-summer-associate-equity-research`, then look at
+the PNG preview. **Name collision:** the trading-req letter already lives at `Lionel, Kenneth Cover Letter - RBC.pdf`. Check whether
+build_pdf archives it before running; if it does, rename that one first, or the 11-12 letter PDF gets moved.
 
-**PLAYBOOK §8 checklist:** 1. Firm name: "New York Life" only. PASS. 2. 240 words, under 320. PASS. 3. Hook in sentence 1 (70-100 invoices a day), identity in sentence 2. PASS. 4. Swap test: **weak.** P3 rests on the posting's own pathway description (team placement by business need, pilots next to process documentation). Another insurer's ops program could share it. No NYL-specific fact or contact is on file. 5. Numbers map to the MASTER page: 70-100, 61 to 1,100+, 8, 2 decks, Fortune 100/500, 3.9. Kenneth-stated, marked: "sophomore", "as a freshman" (AP ran Oct 2025 - Apr 2026, his freshman year as class of 2029), "available for all ten weeks". 6. Every other claim is on the MASTER page. PASS. 7. Slop: 0.0, clean, after cutting a date-comma tricolon. 8. Close: availability, thanks and contact. PASS. 9. PDF built 11-12 (`Lionel, Kenneth Cover Letter - New York Life.pdf`, 11.5pt, one page). Preview not eyeballed by hunter; look before attaching. 10. Reviewer pass RUN 2026-11-17 (fresh-context general-purpose; posting + profile + packet + ATS only). Every number it questioned was re-checked against the MASTER PDF text layer and prints there (pre-LOI 100+, both partnerships closed, 61 to 1,100+, 70-100, Unity Brands, Co-Vice President, GPA 3.9 / 4.0). Revised once: 'rebuild/rebuilt' cut to 'systematized' (the page says systematized), the process-answer placeholder removed, P3 re-anchored on the posting's operations-and-customer-experience pilots, the data and teamwork answers tightened. Swap test still weak: no NYL-specific fact or contact is on file.
+**PLAYBOOK §8 checklist:** 1. Firm name: "RBC" only, no other bank (Point72 appears as the case sponsor, not as a firm he's
+applying to). PASS. 2. 311 words after the 11-21 fixes, no stated cap, under 320. PASS. 3. Hook in sentence 1 (the Merck thesis), identity in
+sentence 2. PASS. 4. Swap test: **PARTIAL FAIL on P4.** The sector match rests on RBC's own posting list, but other banks run
+one-analyst, one-sector programs too. No RBC-specific conversation or event is on file, so none was invented. 5. Numbers all
+map to the BUYSIDE-SELLSIDE page: 200-share, four-person, $59.5 billion, 300+. "3.9" and "sophomore" are Kenneth-stated
+(content.py 11-12, class of 2029). PASS. 6. "Healthcare, through the Merck thesis": the page calls the coverage industrials
+and doesn't label Merck's sector, so the letter now says the sectors his work "has touched" (one Merck thesis, one Exxon-Pioneer
+analysis), not sectors he has "worked in" (2026-11-21 claims review).
+7. Slop: not run this pass. 8. Close: availability, thanks and contact. PASS.
 
-### Short-answer bank
+### Short-answer bank (standard RBC campus Workday set)
 | Question | Answer |
 |---|---|
 | Authorized to work in the US | Yes (profile.yml) |
-| Require employment-based sponsorship now or in the future | No |
-| Authorized under OPT or CPT | No |
-| School / degree / graduation | Seton Hall University, Stillman School of Business · BS Mathematical Finance · **May 2029** (inside "December 2027 and May 2030") |
+| Require sponsorship now or in the future | No |
+| Previously employed by RBC | No |
+| Previously applied to RBC | Yes: 2027 Global Markets Summer Analyst, Origination – Delaware (R-0000188791), submitted 2026-11-02; and the 2028 Global Markets Sales & Trading Summer Analyst (R-0000191757) if it's in by then |
+| School / degree / graduation | Seton Hall University, Stillman School of Business · BS Mathematical Finance · **May 2029** |
 | GPA | 3.9 / 4.0 |
-| Location preference | 1. New York, NY  2. Jersey City, NJ  3. White Plains, NY. Jersey City is the shortest commute from Hoboken; reorder if you'd rather. White Plains is the long one |
-| Available for the full 10 weeks (Jun 1 - Aug 5, 2027) | **Your confirmation.** The letter says yes |
-| Hybrid, 3 days in office (Mon/Fri remote) | Yes |
-| Excel / PowerPoint / Tableau | Excel: yes (on the resume). PowerPoint: **your answer**. Tableau: no, not on the page |
-| Previously worked for New York Life | No |
-| How did you hear | **Your choice of the true one** |
+| Sector preference (if asked to rank) | **Your call.** Evidence lines up as Healthcare (Merck) and Energy (Exxon-Pioneer), then Industrials (fund coverage, where Industrials isn't on RBC's printed list; it may sit under another team) |
+| How did you hear about this opportunity | **Your choice of the true one** (RBC careers site) |
+| Referral | Leave empty (nobody in the CRM has agreed to refer) |
 
-**Why New York Life / why this pathway? (~90 words)**
-> I've worked on operations at a small scale: invoices in a university finance office, a sourcing process at WOW Brand, systems for my own consultancy. I haven't seen how a Fortune 100 company does it. This pathway puts interns on a team by business need and lists pilots, process documentation and data analysis together, which is the full loop from finding a problem to proving the fix. I want to learn how that loop runs when the change has to work across departments, not just for one operator.
+**Why equity research? (~75 words)**
+> The part of the fund work I'd do for free is the research: taking a company apart from its filings and deciding what the market has wrong. I've done it on Merck for the Hall Street Fund, on Li Auto for a Point72 case, and on Exxon-Pioneer as an M&A analysis. A summer with one established analyst on one sector is the fastest way to learn what that work looks like when clients pay for it.
 
-**Tell us about a time you improved a process. (~70 words)**
-> At WOW Brand I systematized guest sourcing, turning it into a repeatable process for finding and verifying New York small-business owners. The verified pool grew from 61 to 1,100+.
+**Why RBC Capital Markets? (~60 words)**
+> Your program assigns each summer associate to one sector team for the full ten weeks, and two of the sectors you list, Healthcare and Energy, are the two my work has touched. I'd rather go deep on one coverage universe and maintain the models than rotate through several.
+*(Same swap-test gap as the letter. Add one RBC-specific line only if a real one exists.)*
 
-**Tell us about a time you used data to find an opportunity. (~70 words)**
-> At Acquisition Network I screened 300+ lower middle-market companies across industrials, automotive and transportation, working from CIMs and financials, and advanced 100+ to the pre-LOI stage against the mandate's criteria. Each one was read against the mandate's criteria before it moved forward.
-
-**Tell us about a presentation you built for stakeholders. (~50 words)**
-> As executive assistant at Unity Brands Management, I built two partnership decks for Fortune 100 and Fortune 500 companies. Both partnerships closed.
+**Tell us about a time you were wrong. (~60 words)**
+> I built a model of the Federal Reserve's reaction function and scored it walk-forward across 233 meetings at 84.6% directional accuracy. Then I benchmarked it against the fed funds futures strip instead of a baseline it could beat. The market priced moves 18.5 points better at equal false-alarm cost, and I published the loss. A view is only worth something against consensus.
 
 **Teamwork. (~50 words)**
-> As Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I share the running of it with the Presidents. I oversee pitches and general meetings, and we interview incoming analysts together, so who joins the fund is a joint call rather than one officer's.
+> For the Point72 equity research case I worked in a team of four on Li Auto. We built a three-statement model, a DCF and comparable company analysis, and delivered a Buy-rated pitch with an explicit risk/reward case. At the Hall Street Fund I interview incoming analysts alongside the Presidents.
+
+**Pitch a stock:** not drafted. Nothing on file has a price verified today. Use the Merck thesis with today's numbers, and
+route it to `belfort` the moment this converts.
 
 ### What's missing (you supply)
-- **Applicant account** on New York Life's site (your click).
-- **Full-10-weeks availability** (the letter asserts it; confirm nothing in summer 2027 clashes).
-- **PowerPoint** answer, **how-heard**, **EEO**, location order if you want Jersey City first.
-- Optional: one sentence in the process answer on how the WOW Brand sourcing actually worked, if you want it more concrete. The answer is complete without it.
-- Reviewer pass run 2026-11-17, one revision applied (checklist item 10).
+- **Claims review done 2026-11-21** (`reviewed:` set): every claim traced to the BUYSIDE-SELLSIDE PDF text; five fixed,
+  see Log. ATS passed.
+- **Cover-letter PDF**: build it (see the name-collision note above).
+- **One RBC-specific line** for P4 and Why RBC, only if a real one exists.
+- **Graduation date:** the page doesn't print one, so final-year eligibility rests on the form's May 2029.
+- **Application cap:** unverified whether RBC limits applications per cycle. This would be the second 2028 RBC application
+  (with the trading req R-0000191757). If the candidate home shows a cap, the trading req goes first.
+- **EEO, transcript if asked, the Workday sign-in and the submit click.**
 
 ---

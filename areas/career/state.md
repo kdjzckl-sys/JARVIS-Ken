@@ -13,6 +13,36 @@ sweep_status: "2026-11-20 20:11: 55 boards, 6245 postings, 1 net-new (Databricks
 
 # Career - opportunity board
 
+## Pass 2026-11-21 (hunter daily, ~16:00-16:40 ET)
+
+**(0) Sweep (15:20).** 55 boards, 6,243 postings, **0 net-new**. Drift 19: Workday 429s, the Citadel 403 bot wall, login-wall 401s and benign redirects. Broadridge went through on retry; RBC x2 stayed 429. Old Mission was unreachable again. CV routing: 0 MISSING.
+
+**(A) Deadlines, re-read first-party. Nothing moved.**
+- Bessemer *"APPLICATION DEADLINE Monday, November 30th, 2026"*: **9d**.
+- Broadridge endDate 2026-11-27, `canApply: true`: **6d**. Wed 11-25 is the real last evening.
+- DTCC MRM/FRG ExternalPostedEndDate 2026-12-04 4:08 and 4:07 PM ET: **13d**.
+- Berkeley 12-06 (15d), Thrive 12-11 (20d), Fox 01-10 (50d).
+- RBC 2028 S&T SA and SA-ER 12-31 (40d) were not re-read (Workday 429).
+
+Six overdue revisits were re-read and re-dated:
+- Coinbase BD Ops, GitLab BDR, Jump QT and IMC RA are live on Greenhouse. Revisit 12-01.
+- TD First Look got a 429. Revisit 12-01.
+- **NBCU's program article now 404s.** It stays unverified. Revisit 11-28.
+
+`queue_query --check`: PASS.
+
+**(B) Sourced: 0.** No web sourcing, on purpose: 48 drafts are pending, 0 approved.
+
+**(C) Packets: 1.** Cboe Enterprise Strategy & Corp Dev Intern (86), S&T, ATS pass. The reviewer was NOT run (RAM floor), so the review is still owed.
+
+**Queue.** RBC 2028 Global Markets Summer Associate ER (82, reviewed 11-21) took slot 5. New York Life (70) and Fox (73) are deferred above the cap. A decaying "40 days out" was cut from the RBC ER packet.
+
+**UNDER-DELIVERED.** 8 rolling open roles scoring 70+ have no packet: Coinbase FDE 76, Decagon SDR 76, LangChain SDR 73, Coinbase Inst Ops 72, Magic 71, Dust 70, Fireworks 70, Rilla SDR 70. Six of them are full-time on-site jobs that collide with the courseload logistics line; that's flagged to Kenneth, not rescored. The blocker is the turn budget plus the RAM floor.
+
+Gates: 0 MISSING / 0 claims / 2 prose (BBVA).
+
+Brief: `JARVIS/wiki/raw/agents/hunter/2026-11-21-hunter-daily.md`.
+
 ## Pass 2026-11-20 (hunter daily, ran 11-20 ~23:30 to 11-21 ~00:45 ET)
 
 Days are counted from **Saturday 11-21**, because the pass crossed midnight.

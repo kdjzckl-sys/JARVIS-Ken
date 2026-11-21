@@ -19,6 +19,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | 2027-01-10 | 50 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
+| none | none stated | Cboe Global Markets - Enterprise Strategy & Corporate Development Intern | yes | 86 | S&T | pending | no | [cboe-enterprise-strategy-corp-dev-intern-2027](cboe-enterprise-strategy-corp-dev-intern-2027.md) |
 | none | none stated | Optiver - FutureFocus: Quants (Trading & Research) 2027 | yes | 84 | S&T | pending | no | [optiver-futurefocus-quants-2027](optiver-futurefocus-quants-2027.md) |
 | none | none stated | BNP Paribas - Open Sophomore Opportunity Summit | yes | 83 | S&T | pending | no | [bnp-paribas-open-sophomore-opportunity-summit](bnp-paribas-open-sophomore-opportunity-summit.md) |
 | none | none stated | Dalio Family Office - 2027 Summer Intern, Investment Global Macro | yes | 83 | S&T | pending | no | [dalio-family-office-summer-2027-intern-investment-global-macro](dalio-family-office-summer-2027-intern-investment-global-macro.md) |
@@ -56,7 +57,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
-- Cboe Global Markets - Enterprise Strategy & Corporate Development Intern (score 86, eligible yes, closes none) - `areas/career/roles/cboe-enterprise-strategy-corp-dev-intern-2027.md`
 - Coinbase - Forward Deployed Engineer Intern (HR Technology) (score 76, eligible yes, closes rolling) - `areas/career/roles/coinbase-forward-deployed-engineer-intern-hr-technology-summer-2027.md`
 - Decagon - Sales Development Representative (SDR) (score 76, eligible yes, closes rolling) - `areas/career/roles/decagon-sales-development-representative-nyc.md`
 - LangChain - Sales Development Representative (NY) (score 73, eligible yes, closes rolling) - `areas/career/roles/langchain-sales-development-representative-ny.md`

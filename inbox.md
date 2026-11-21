@@ -453,3 +453,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-21 15:26] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-21-markets-preclose.md (turns=14, cost=$1.6498)
 [2026-11-21 15:44] lambo FAILED — API max_turns: max_turns
 [2026-11-21 15:47] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-21-vc-council-funding-pulse-2.md (turns=31, cost=$4.4268)
+- [2026-11-21 15:50] feed-puller dropped 3 new clipping(s) into the triage queue
+[2026-11-21 15:55] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-21-hunter-daily.md (turns=30, cost=$3.0714)
