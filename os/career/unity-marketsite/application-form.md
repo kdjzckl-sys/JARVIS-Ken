@@ -36,7 +36,9 @@ Kenneth: keep "why they want to go and what they're hoping to get out of it" as 
 - **3 responses existed before the delete.** Deleting a question erases its answers, so the full export was saved first: `Downloads/Nasdaq-Visit-Applications-backup-2026-11-13.xlsx` (static `formapi/DownloadExcelFile.ashx` download; 3 rows, every essay column filled). Score those 3 applicants from that file. The form keeps only Q14 for them. "Open results in Excel" was NOT used, because it creates a synced OneDrive workbook rather than a file.
 - Read-back: 11 questions, status Active, rowCount 3. Designer tab closed after the write.
 
-## Deadline change #4 (Kenneth 11-20, in JARVIS): END DATE + THANK-YOU LIVE, DESCRIPTION NOT CHANGED
+## Deadline change #4 (Kenneth 11-20, in JARVIS): LIVE, all three fields; verified on the respondent page 11-20 ~17:30 ET
+**Description fixed 11-20 (Kenneth: "continue"):** Style > Layouts was switched to the first (plain) layout, and the header turned into a real rich-text editor. A Range selection on the exact phrase plus typed text swapped "Friday, November 20" for "Wednesday, November 25" and "Monday, November 23" for "Friday, November 27". The editor text length moved 637 -> 640, which is +3 as expected. Then the layout went back to the sixth tile ("Centered Box with Minimal Text"); the Unity banner returned unchanged and the status read Saved. The respondent page (`/r/yhc58yDeh2`) shows the new close line, no "November 20/23" anywhere, and no closed notice. **How to edit the header text next time:** switch the layout to the plain one, edit, then switch back. In the Minimal Text layout the header textarea is a locked display.
+The earlier note below is history.
 Kenneth: "extend the application date to wednesday and the flyers for Nasdaq till next wednesday". Close is now **Wed Nov 25, 11:59 p.m. ET**, and decisions are by **Fri Nov 27**. JARVIS picked Nov 27 because Mon 11-23 falls before the close and Thu 11-26 is Thanksgiving. This matches the r13 flyers.
 - **Done 11-20 ~17:00 ET, through the designer UI, not the API:** the Settings end date went from 11/20/2026 to 11/25/2026 at 11:59 PM (date picker). The thank-you message now reads "Thanks for applying. We'll email everyone by Friday, November 27." Both still showed after the Settings panel was closed and reopened. There was no API read-back.
 - **NOT done: the description's last line** still says "Applications close Friday, November 20 at 11:59 p.m. We'll email everyone by Monday, November 23." In the "Centered Box with Minimal Text" header (which shows a "Text overflow" flag), the description textarea refuses every edit. Insert-text, key presses and the React value-setter were all tried, and even a same-length swap reverted.
@@ -69,7 +71,7 @@ Please note: there is a select number of seats for this visit. Submission of the
 
 There are no interviews, so your resume and answers are how we'll get to know you. Plan on about 5 minutes.
 
-Applications close Friday, November 20 at 11:59 p.m. We'll email everyone by Monday, November 23.
+Applications close Wednesday, November 25 at 11:59 p.m. We'll email everyone by Friday, November 27.
 
 ## Questions (R = required)
 

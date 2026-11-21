@@ -463,3 +463,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-20T17:46:28] [P1] chairman escalation — jarvis: Evercore ISI S&T SA closed 11-15 — confirm if submitted; hunter + extro to check re-open  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
 [2026-11-20 17:47] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md (turns=30, cost=$1.6047)
 [2026-11-20T18:21:37] [REMIND Kenneth] Message Clay Mason (LivX co-founder, Seton Hall MS alum) and Elliot Horowitz (CEO, H Equities, CRE lending) on LinkedIn. He skipped both on 11-20 and asked to be reminded. Drafts (#9, #10) are in areas/network/connect/drafts/2026-11-20-linkedin-connections.md. Both are Auctus-angle, relationship first. Kenneth sends them himself.
+- [2026-11-20 19:13] feed-puller dropped 5 new clipping(s) into the triage queue
