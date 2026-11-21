@@ -545,3 +545,23 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - /outreach (.claude/commands) still describes the dead Gmail send-gate flow; repointing it is JARVIS's or Kenneth's edit.
   - A 07:00 desk task needs ANVIL on Kenneth's go.
   - followups.py doesn't read the SHU Sent index yet, so its board misses SHU-only sends.
+- 2026-11-20 (later): Kenneth "move forward with these" (verifier, review miner, PE list, @sebastianhardy_). Results:
+  - verifier: his yes on egress given; Ultron audit + both task installs + Keel carousel in ONE ANVIL brief, os/auctus/routed/2026-11-20-anvil-desk-task-ultron-keel-carousel.md. ANVIL is open but NOT a registered peer: Kenneth pastes the path into its tab.
+  - PE list: bmw pass 2 = 0 shippable; all 8 firms already in deals.json (Garnett + Soundcore contacted). Named ops leads only at New State (Herdegen, Skevington + 7 operating partners) and Garnett (Kozina, Nihiser; 2024 releases). No NJ/NY/CT construction platform found. Brief JARVIS/wiki/raw/agents/bmw/2026-11-20-pe-operating-partners-pass2.md.
+  - @sebastianhardy_: NO thread exists (inbox, Requests, Hidden Requests all checked 11-20). His bot never DMed the repo links; nothing was opened or sent.
+- 2026-11-20: Keel is FORGE's since 10-29 (Kenneth: "a venture idea"). Keel content goes to ANVIL; TORQUE is walled out of os/forge/ventures/keel/. os/forge/os.json's console line saying keel -> TORQUE is stale.
+- 2026-11-20: Follow-up email system BUILT (Kenneth: "multiple emails after the first email to get them to work with Auctus"):
+  - Cadence emails d0/d3/d7/d12/d17 = first email, bump, value (playbook offer), offer (diagnostic, no price), close-out ("leaks"). min_gap_bdays email 3.
+  - Files: os/auctus/outreach/sequence.json (parts x per-industry questions), followup.py, followup_drafts.ps1 (reply-in-thread drafts, category "Auctus follow-up N", postal footer from gate.config.json), morning.ps1 + install-task.ps1 (JARVIS-Auctus-Desk 07:00 weekdays, ANVIL installs).
+  - followup.py picks the combination with the least 5-gram overlap vs the day's batch + 30 days (human_voice.batch_boilerplate <= 30%). Hash+salt variants failed (100% overlap between two brokerages).
+- 2026-11-20: The SHU index now reads the Inbox. It found 3 unlogged hard bounces: jason@rentaloptionsmgmt.com (DNS), tnardone@cp-management.com (550 5.4.1), michael@mdsquaredpropertygroup.com. All suppressed. The All Island touch-2 draft to the dead address is still in Drafts: Kenneth deletes it.
+- 2026-11-20: desk.py suppressed() never worked: suppression lines carry "# reason" comments, so no address ever matched. Fixed (split on '#').
+- 2026-11-20: Monday 11-23 drafts saved to SHU Drafts on Kenneth's "draft today's desk emails", none sent:
+  - follow-up 2 for CHEMED, Gold Coast, Chen Agency, Petra Best, New Venture Escrow;
+  - rewritten first emails for Berkshire Global, Ed Ryan, Patrick Parker. All three FAILED the 11-12 signal check, so they open on a sourced fact instead.
+- 2026-11-20: Playbooks restructured (Kenneth: "the playbooks information are the same regardless of industry... the one at scale should be a generalist playbook"):
+  - The core now renders as the generalist "At Scale" with no inserts.
+  - Six STANDALONE editions in os/auctus/playbook/editions/<slug>.md, written by aston to EDITION-SPEC.md (methods from public playbook research: answer first, action titles, scorecard, worksheet, AI-vs-person box, templates).
+  - render.py v2: cover page, contents, callouts, stat boxes, scorecard and worksheet tables, back-page CTA. sectors/*.md stay as evidence only. Editions are DRAFT until Kenneth approves.
+- 2026-11-20: Parallel subagents sharing one scratchpad collide: the real-estate writer ran the property-management writer's trim.py. Give every agent uniquely named scratch files.
+- 2026-11-20: Rendered to Downloads\Auctus Playbooks: The Four Leaks at Scale.pdf (generalist, final) + 6 industry editions (draft) + a per-lead Petra Best copy (--lead routes to the matching edition). The old insert-built PDFs moved to superseded-2026-11-20-insert-editions/. Copy checks are Kenneth's: ALTA Pillar 3 not citable (behind member login), ABA Rules 1.4/1.6 and Formal Op. 512 not citable (403), CA CSLB not citable (403/404); agents' own scorecard bands and the wealth diagnostic-length mapping are theirs, not ratified.

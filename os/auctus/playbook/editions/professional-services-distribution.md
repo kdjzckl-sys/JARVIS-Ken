@@ -59,12 +59,12 @@ Composites I wrote to show the pattern, not quotes from real clients.
 
 ### Where it hides in your workflow
 
-At a law firm: web form or call, then the intake inbox or front desk, then the intake form in Clio or PracticePanther, a conflict check, a consult, an engagement letter. The gaps are the handoffs. The form lands in an inbox nobody owns. The conflict check waits on someone in court. The engagement letter goes out three days after the consult.
+At a law firm: web form or call, then the intake inbox or front desk, then the intake form in Clio or PracticePanther, a conflict check, a consult, an engagement letter. The gaps are the handoffs. The form sits in an inbox nobody owns. The conflict check waits on someone in court. The engagement letter goes out three days after the consult.
 At a distributor: an emailed or phoned request, the sales inbox, an inside rep who looks up price and stock in NetSuite, Epicor or Sage, then a PDF quote. It waits on whoever owns pricing for that customer.
 
 !! 21x | Higher odds of qualifying a web lead called within 5 minutes instead of 30, in a 2007 study of six unnamed companies (qualify, not close; vendor research, not peer reviewed) | InsideSales/MIT 2007
 
-I cite it for where it comes from, not as a current benchmark. Your own callback log is a better number than any study.
+Your own callback log is a better number than any study.
 
 > **The number to pull.** Time from inquiry received to first human reply, by person and by practice group or sales team. Firms: the intake timestamp in Clio or PracticePanther against the first logged call or email. Distributors: RFQ received against first reply and quote sent. A target I suggest, not an industry fact: a named reply the same business day. Pull the median and the slowest 10 percent. That tail is where clients leave.
 
@@ -99,13 +99,13 @@ Composites, not real quotes.
 
 ### Where it hides in your workflow
 
-Firm deadlines live in three places: the practice system, a partner's own calendar and an assistant's spreadsheet. They drift apart. A date in Clio is visible to the team. A date in one calendar is visible to one person. At a CPA firm, due dates sit in Karbon or Canopy while the client documents that block them sit in an email thread. At an engineering firm, milestones sit in Deltek and the client-facing date sits in someone's last email.
+Firm deadlines live in the practice system, a partner's calendar and an assistant's spreadsheet. A date in Clio is visible to the team. A date in one calendar is visible to one person. At a CPA firm, due dates sit in Karbon or Canopy while the client documents that block them sit in an email thread. At an engineering firm, milestones sit in Deltek and the client-facing date sits in someone's last email.
 
 At a distributor the promise is made at order entry. The rep gives a date before the warehouse confirms stock. A backorder or vendor delay changes the date in the ERP and nothing tells the customer.
 
 !! 25% | Relative drop in no-shows (risk ratio 0.75, 15% vs 21% pooled) when patients got electronic reminders, across 16 healthcare trials. An analogy for meetings and appointment windows, not a measure of your clients | Robotham et al., BMJ Open 2016
 
-That is healthcare, so read it as a pattern. A separate Cochrane review of text reminders found attendance up by a relative 14 percent (risk ratio 1.14). That is attendance, a different measure, so I keep the two apart.
+That is healthcare, so read it as a pattern. A Cochrane review of text reminders found attendance up a relative 14 percent (risk ratio 1.14), a different measure I keep apart.
 
 > **The number to pull.** Dates promised against dates met. Firms: matters with a deadline, and how many had one moved or missed, from your practice system. Distributors: promise date against actual ship and delivery date, and on-time and in-full rate by customer, from the ERP. A target I suggest, not an industry fact: no date moves without the account owner telling the client or buyer before the date, in writing, with the reason and the new date.
 
@@ -141,7 +141,7 @@ Composites, not real quotes.
 ### Where it hides in your workflow
 
 Time is entered daily in Clio, PracticePanther, Karbon, Canopy or Deltek. Billing runs monthly. In between, nobody compares hours to estimate unless a person goes looking. A partner agrees to extra work on a call, and the engagement letter still says the old scope. The WIP report shows the overrun a month later. Now the choice is to bill it and anger the client or write it off and lose the money.
-At a distributor the quote is a PDF and the order is typed into NetSuite, Epicor or Sage by someone else. The order picks up current list price, not the quoted price. Freight appears at invoice. A vendor price change lands between quote and ship.
+At a distributor the quote is a PDF and the order is typed into NetSuite, Epicor or Sage by someone else. The order picks up current list price, not the quoted price. Freight appears at invoice. A vendor price change hits between quote and ship.
 
 I found no published figure for how often hours pass estimates or invoices differ from quotes in law, accounting, engineering or distribution. So this chapter runs on your records.
 
@@ -197,7 +197,7 @@ That is a regulator's report on lenders, not your industry. I show it because a 
 
 > **Where AI helps, where a person decides.** Software can pull status from Clio, Karbon, Deltek or the ERP, draft the update and send order notices on its own. A person reads any update that interprets a finding, a legal position or a tax result before it goes out.
 
-> **Quick win this week.** Pick your five largest clients or customers. Send each a three-line status today, without being asked. Count the thanks, and count the questions you could have answered earlier.
+> **Quick win this week.** Send your five largest clients or customers a three-line status today, unasked. Count the questions you could have answered earlier.
 
 > **Watch out.** Status messages carry confidential client information. Before you pipe matter or return data into an outside tool, confirm with counsel what your conduct rules require on confidentiality and consent. The ABA has issued an opinion on lawyers using generative AI tools, Formal Opinion 512. I could not read it at the source, so I do not describe it. Ask your ethics counsel for it by name.
 
@@ -226,9 +226,9 @@ Score each 0, 1 or 2. 0 means no. 1 means sometimes, or one person does it. 2 me
 
 **What the score says (28 is the top).**
 
-- **0 to 9.** The leaks are open. Start with your lowest leak and do its quick win before anything else.
-- **10 to 19.** You have pieces. The gaps are handoffs and the rule for who acts when something is late. Fix the lowest leak first and write the rule down.
-- **20 to 28.** Your process is sound on paper. Check that it happens every time, by person and by team, and look for the one group that does not follow it.
+- **0 to 9.** The leaks are open. Start with your lowest leak and do its quick win first.
+- **10 to 19.** You have pieces. The gaps are handoffs and who acts when something is late. Fix the lowest leak and write the rule down.
+- **20 to 28.** Sound on paper. Check it happens every time, by person and team, and find the group that does not follow it.
 
 <!-- pagebreak -->
 
@@ -266,7 +266,7 @@ No number here is an average or a benchmark. Every blank comes from your records
 
 Leak 2 is a count first: dates missed per month, and which clients they touched. Put dollars on it only for accounts you lost or discounted after a slip.
 
-> **Invented example.** Not a client, an average or a benchmark. A distributor gets 120 quote requests a month. 40 are answered after a competitor already replied. 20 percent of promptly answered requests become an order, at $3,500 gross margin. Upper bound: 40 x 0.20 x $3,500 = $28,000 a month, or $336,000 a year. One of three sales teams owns 24 of those 40. If it matched the other two, who each have 8, it recovers 16 x 0.20 x $3,500 = $11,200 a month, or $134,400 a year. A firm, also invented: 50 inquiries a month, 12 answered after the prospect booked elsewhere, 25 percent of prompt replies become an engagement, $8,000 first-year fee. 12 x 0.25 x $8,000 = $24,000 a month, an upper bound. Your log gives the real inputs.
+> **Invented example.** Not a client, an average or a benchmark. A distributor gets 120 quote requests a month. 40 are answered after a competitor already replied. 20 percent of promptly answered requests become an order, at $3,500 gross margin. Upper bound: 40 x 0.20 x $3,500 = $28,000 a month, or $336,000 a year. One of three sales teams owns 24 of those 40. If it matched the other two, who each have 8, it recovers 16 x 0.20 x $3,500 = $11,200 a month, or $134,400 a year. Your log gives the real inputs.
 
 <!-- pagebreak -->
 
@@ -276,7 +276,7 @@ Leak 2 is a count first: dates missed per month, and which clients they touched.
 
 **Week 2: fix the biggest leak.** Owner: the practice leader or sales manager for that team. Do the first two steps of its fix and nothing else.
 
-**Week 3: fix the second leak.** Same owner rule. Do not start a third. A firm that tries to fix four at once fixes none.
+**Week 3: fix the second leak.** Same owner rule. Do not start a third.
 
 **Week 4: review.** Rerun week 1. Keep what worked, drop what did not, and decide whether your team can do the rest with the tools you own.
 
@@ -301,7 +301,7 @@ You can do everything above yourself, and many firms do. It gets hard when the p
 
 **Who I interview.** The managing partner or owner, the COO or administrator, one or two practice or sales leads and whoever answers the phone. Three to ten people.
 
-**What you get.** A ranked list of leaks with your numbers, a group-by-group comparison, a written plan for the first fix and an honest note on whether you need me at all.
+**What you get.** Ranked leaks with your numbers, a group-by-group comparison, a written plan for the first fix and an honest note on whether you need me.
 
 **How long.** About a week for a firm under 50 people or one branch. Two to four weeks for a larger firm or several branches.
 

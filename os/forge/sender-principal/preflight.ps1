@@ -100,6 +100,12 @@ if ($users.Count -gt 0) {
 } else {
     Add-Result 'UNKNOWN' 'local users' 'Get-LocalUser returned nothing or failed'
 }
+$builtin = @('Administrator', 'Guest', 'DefaultAccount', 'WDAGUtilityAccount', $SenderUser)
+$others = @($users | Where-Object { $_.Enabled -and ($builtin -notcontains $_.Name) })
+if ($others.Count -gt 0) {
+    $o = ($others | ForEach-Object { $_.Name + ' (created ' + $(if ($_.PSObject.Properties['PasswordLastSet'] -and $_.PasswordLastSet) { $_.PasswordLastSet.ToString('yyyy-MM-dd') } else { '?' }) + ')' }) -join ', '
+    Add-Result 'GO' 'precedent: other local accounts' "$o exist and are enabled on this managed box, so policy has not removed locally created accounts so far. Evidence, not permission: it says nothing about alerting."
+}
 $existing = @($users | Where-Object { $_.Name -eq $SenderUser })
 if ($existing.Count -gt 0) {
     $sid = $existing[0].SID.Value
@@ -166,12 +172,20 @@ if ($urHit.Count -gt 0) {
 }
 $acc = Get-RegNames "$pm\Accounts"
 $sec = Get-RegNames "$pm\LocalPoliciesSecurityOptions"
-if ($acc.Count -gt 0 -or $sec.Count -gt 0) {
-    Add-Result 'UNKNOWN' 'MDM account / security options' ("Accounts: $($acc -join ','); LocalPoliciesSecurityOptions: $($sec -join ','). Read for anything that limits local accounts.")
+# Keys that cannot touch a local standard account: the inactivity lock and the CSP's own metadata.
+$benign = '^(InteractiveLogon_MachineInactivityLimit.*|.*_ProviderSet|.*_WinningProvider)$'
+$secHit = @($sec | Where-Object { $_ -notmatch $benign })
+$accHit = @($acc | Where-Object { $_ -notmatch $benign })
+if ($accHit.Count -gt 0 -or $secHit.Count -gt 0) {
+    Add-Result 'UNKNOWN' 'MDM account / security options' ("Accounts: $($accHit -join ','); LocalPoliciesSecurityOptions: $($secHit -join ','). Read for anything that limits local accounts.")
 } else {
-    Add-Result 'GO' 'MDM account / security options' 'none visible'
+    Add-Result 'GO' 'MDM account / security options' ("only settings that don't touch local accounts: $(($acc + $sec) -join ', ')")
 }
-$needsElevation.Add("Group Policy user rights (a domain GPO can own 'Log on as a batch job' and overwrite the local grant every 90 min): elevated, run  gpresult /scope computer /h `$env:TEMP\gp.html  and search the report for 'Log on as a batch job' and 'Deny log on as a batch job'.")
+if ($domainJoined -eq 'YES') {
+    $needsElevation.Add("Domain Group Policy user rights (a GPO can own 'Log on as a batch job' and overwrite the local grant every 90 min): elevated, run  gpresult /scope computer /h `$env:TEMP\gp.html  and search for 'Log on as a batch job'.")
+} else {
+    $needsElevation.Add("Policy-owned user rights: this box is not AD-domain-joined, so no domain GPO; Intune (UserRights CSP, checked above) and SCCM (co-managed: WMI_Bridge_SCCM_Server) are the managers. Elevated, run  secedit /export /areas USER_RIGHTS /cfg `$env:TEMP\ur.inf  before and a day after setup: if SeBatchLogonRight lost jarvis-sender, a manager rewrote it.")
+}
 
 # ---------------------------------------------------------------- 7. stored credentials for tasks
 $ddc = Get-RegValue 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' 'DisableDomainCreds'
@@ -223,8 +237,8 @@ else { Add-Result 'GO' 'Smart App Control' "state $(if ($null -eq $sac) { 'unset
 $alExe = $false
 try {
     $al = [xml](Get-AppLockerPolicy -Effective -Xml -ErrorAction Stop)
-    foreach ($rc in $al.AppLockerPolicy.RuleCollection) {
-        if ($rc.Type -eq 'Exe' -and $rc.EnforcementMode -eq 'Enabled') { $alExe = $true }
+    foreach ($rc in @($al.SelectNodes('//RuleCollection'))) {
+        if ($rc.GetAttribute('Type') -eq 'Exe' -and $rc.GetAttribute('EnforcementMode') -eq 'Enabled') { $alExe = $true }
     }
     $appid = (Get-Service AppIDSvc -ErrorAction SilentlyContinue).Status
     if ($alExe) { Add-Result 'UNKNOWN' 'AppLocker' "Exe rules ENFORCED (AppIDSvc $appid): default rules let standard users run only from Windows and Program Files, so python.exe under C:\ProgramData would be blocked for jarvis-sender. Needs an allow rule from SHU IT." }

@@ -8,7 +8,8 @@ Built by TORQUE 2026-11-20 on Kenneth's "create a system of outreach for Auctus"
 
 | When | What | Command / place |
 |---|---|---|
-| Morning, 10 min | Refresh the Outlook index, build the desk, read section 1 | `powershell -NoProfile -File os\auctus\outreach\shu_drafts_index.ps1` then `py -3 -I os/auctus/outreach/desk.py` -> `desk/<date>.md` |
+| 07:00, automatic | Outlook index (Drafts, Sent, Inbox replies and bounces), the desk, then follow-ups 2-5 saved as reply drafts in each thread | `morning.ps1` (task JARVIS-Auctus-Desk once ANVIL installs it; until then run it by hand) -> `desk/<date>.md`, `followups/<date>.md` |
+| Morning, 10 min | Read section 1 (replies) and the "Don't send these" list | `desk/<date>.md` |
 | First | **Replies.** Anything that came back goes to lambo before you dial | `/front-door` |
 | Call block (inside their hours; the desk shows each lead's window in ET) | Callbacks, then sequence calls, then 10 new leads | `/dial` or the desk table; log every call |
 | Email batch, ~20 min | Send what's written (Drafts > Auctus send N, touch-2 replies); the desk marks anything that still needs writing | SHU Outlook, by hand |
@@ -30,13 +31,17 @@ Emails sent from SHU Outlook are picked up from Sent Items by the index, so they
 |---|---|---|---|
 | 0 | call 1: ask for the decision-maker by name | email 1: signal-first, subject of 7 words or fewer | connection request, no pitch |
 | 2 | call 2: a different time of day | | |
-| 3 | | email 2: reply in the same thread, two or three lines | |
+| 3 | | follow-up 2, the bump: one question about where their customers wait, a day and time | |
 | 5 | | | DM if they accepted |
 | 6 | call 3: one 20-second voicemail naming the signal | | |
-| 8 | | email 3: close-out in the thread | |
+| 7 | | follow-up 3, the value: offer the Four Leaks playbook for their industry | |
 | 10 | call 4: last | | |
+| 12 | | follow-up 4, the offer: what working together looks like (fixed-fee diagnostic, credited to the build, no price in writing), a day and time, the booking link | |
+| 17 | | follow-up 5, the close-out: stop, and leave a one-word way back ("leaks") | |
 
-Then the lead rests 40 business days, and comes back only with a new dated signal.
+Emails in one thread never land closer than 3 business days apart. Then the lead rests 40 business days, and comes back only with a new dated signal.
+
+**The follow-up emails (Kenneth 2026-11-20: "multiple emails after the first email to get them to work with Auctus").** `followup.py` writes follow-ups 2-5 for every thread due that day from `sequence.json`: per-industry questions and wording (real estate, property management, construction, title/escrow, wealth, professional services, healthcare, private equity, default), every combination checked by `bin/outbound/human_voice.py` and for sameness against the day's batch and the last 30 days, so no two leads get the same email. It reuses the greeting from the first email. `followup_drafts.ps1 -Create` saves each one as a reply in the original SHU thread, with your postal address and opt-out line (from `bin/outbound/gate.config.json`, as on your first emails), category "Auctus follow-up N". Nothing sends. Tests: `test_followup.py`.
 
 **Stop at once on:**
 - Any reply, callback request or booking: lambo owns the lead and every channel goes quiet.
@@ -75,9 +80,11 @@ Nothing here sends, posts or connects. LinkedIn is never scripted.
 
 ## Files
 
-`desk.py` (engine, `test_desk.py` = 35 checks) · `cadence.json` (every number) · `shu_drafts_index.ps1` (read-only Outlook index -> `shu-drafts.json`) · `desk/<date>.md|json` (the day's list).
+`desk.py` (engine, `test_desk.py`) · `cadence.json` (every number) · `shu_drafts_index.ps1` (read-only Outlook index: Drafts, Sent with thread ids, Inbox replies and bounces -> `shu-drafts.json`) · `desk/<date>.md|json` (the day's list) · `sequence.json` + `followup.py` + `followup_drafts.ps1` (follow-ups 2-5, `test_followup.py`) · `followups/<date>.md|json` (what was written) · `morning.ps1` + `install-task.ps1` (the 07:00 run).
+
+**Stops it reads itself (2026-11-20).** A reply from the lead's address or company domain in the SHU Inbox takes the lead off every list (it shows in section 1 for lambo). A bounce notice naming the address turns email off at once, and the desk lists any draft still sitting in Drafts to a dead address under "Don't send these". On 11-20 that caught 3 bounces nobody had logged (All Island, Corner Property, MD Squared).
 
 ## Open setup (Kenneth's)
 
-1. **Daily task, optional.** A 07:00 ET run of the index plus the desk would have the list waiting each morning. It needs ANVIL to install it, on your go. Until then the morning step is the two commands above.
+1. **Daily task.** On Kenneth's go (11-20) the brief is at `os/auctus/routed/2026-11-20-anvil-desk-task-ultron-keel-carousel.md`. ANVIL installs `install-task.ps1`. Until then: `powershell -NoProfile -ExecutionPolicy Bypass -File os\auctus\outreach\morning.ps1`.
 2. **`/outreach`** (`.claude/commands/outreach.md`) still describes the old Gmail batch and the send gate, which has been killed since the 10-27 bounces. Repointing it at this desk is a `.claude` edit, so it's JARVIS's or yours to make.

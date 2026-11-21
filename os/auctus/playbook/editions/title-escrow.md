@@ -27,9 +27,9 @@ After 90 minutes with this playbook you will have scored your agency, pulled one
 
 ## How to use this
 
-Read it yourself first. Then hand the scorecard to each office's escrow or title manager, and the worksheet to whoever runs your numbers.
+Read it yourself. Then give the scorecard to each office's manager and the worksheet to whoever runs your numbers.
 
-Plan 90 minutes. Pull these before you start: your new-order log for the last 60 days, the phone report by officer, and your last 20 closed files with the estimate and the final settlement statement side by side.
+Plan 90 minutes. Pull your new-order log for 60 days, the phone report by officer, and your last 20 closed files with estimate and final settlement statement side by side.
 
 <!-- pagebreak -->
 
@@ -45,14 +45,13 @@ Your customers are four different people: the agent, the lender, the buyer and t
 
 **Where it hides in your workflow.** An order opens from the contract. Someone keys it into SoftPro, Qualia, RamQuest or ResWare. From that moment one officer owns the file and one phone number goes with it. The new-order email lands in a shared inbox with no alert. A status call goes to the officer's direct line. When the officer is at a signing, in a closing room or out sick, nothing catches it.
 
-> **The number to pull.** Time from order received to first human reply, by office and by officer. It lives in your order record and your email timestamps. A phone report shows missed calls by extension. A target I suggest, not an industry fact: every new order gets a named reply the same business day, and every missed call gets one within the hour.
+> **The number to pull.** Time from order received to first human reply, by office and by officer. It lives in your order record and email timestamps. A target I suggest, not an industry fact: every new order gets a named reply the same business day, and every missed call gets one within the hour.
 
 **The fix, in order.**
 
 1. Send a text or email within minutes of every new order and every missed call. It names the officer and the next step.
 2. Give every file a backup officer. If the primary does not respond inside a set time, the call or message goes to the backup.
-3. Give agents one place to see where a file stands, so the question never becomes a call.
-4. Route the shared inbox. Every message gets an owner and a clock.
+3. Give the shared inbox an owner and a clock.
 
 !! 24,768 | Business email compromise complaints to the FBI in 2025, with $3,046,598,558 reported lost. It is the one place where a slow reply costs real money. | FBI IC3 2025
 
@@ -84,14 +83,14 @@ A closing is the one date nobody can move quietly. The seller has a truck booked
 
 One of those dates has a rule on it. Under Regulation Z, the lender must make sure the consumer receives the Closing Disclosure no later than three business days before consummation, with a few listed exceptions. For this rule, business days count every calendar day except Sundays and federal holidays. If the APR becomes inaccurate, the loan product changes or a prepayment penalty is added, corrected disclosures are required and the three-day wait starts over (12 CFR 1026.19(f)(1)(ii) and (f)(2)(ii); business day, 12 CFR 1026.2(a)(6)). The duty sits on the creditor. But a title agency that prepares or delivers the CD, or agrees to deliver it, is working on the lender's clock. A late CD is a moved closing.
 
-> **The number to pull.** Closings that started more than 15 minutes late, and files whose scheduled date moved at least once, per 100 closings, by office. Your escrow software holds the original and current closing dates. Signing appointment logs hold the actual start. A target I suggest, not an industry fact: every date move reaches the agent and the client the same day, with the reason.
+> **The number to pull.** Closings that started more than 15 minutes late, and files whose scheduled date moved at least once, per 100 closings, by office. Your escrow software holds original and current closing dates. A target I suggest, not an industry fact: every date move reaches the agent and the client the same day, with the reason.
 
 **The fix, in order.**
 
 1. Put every milestone date on the file in the system, not in a side sheet.
 2. Send a reminder to the signer and the notary before each appointment. Add an on-my-way message with an ETA when the notary leaves.
 3. When any date moves, message the agent and the client at once, with the reason and the new date.
-4. Run a daily check for files whose closing is inside three business days and whose CD is not yet delivered.
+4. Check daily for files closing inside three business days with no CD delivered.
 
 **An analogy from healthcare, labeled as one.** The best evidence on reminders comes from clinics. A BMJ Open meta-analysis of randomized trials (Robotham and colleagues, 2016) found electronic reminders cut no-shows by about a quarter in relative terms (relative risk 0.75, 95% CI 0.68 to 0.82; pooled 15% against 21%). I found no verified study of reminders for closings. Treat it as direction from another setting.
 
@@ -122,9 +121,8 @@ I found no verified published figure on how often estimates differ from final st
 **The fix, in order.**
 
 1. Put a plain list of what could move the estimate on the estimate itself: payoff changes, tax proration, lender charges.
-2. Run a variance check before any settlement statement goes out. List each line that moved by more than a set amount.
-3. For every moved line, attach a one-line reason.
-4. Tell the agent and the client in writing when a number changes. Do it the day you know.
+2. Run a variance check before any settlement statement goes out. Attach a one-line reason to every moved line.
+3. Tell the agent and client in writing the day a number changes.
 
 > **Where AI helps, where a person decides.** Software can compare estimate to statement line by line, flag moved lines and draft the reason from the file notes. A person approves every figure. Software never posts a number.
 
@@ -144,7 +142,7 @@ I found no verified published figure on how often estimates differ from final st
 - Buyer: "I had no idea what the title issue meant."
 - Seller: "No one told us what we were waiting for."
 
-**Where it hides in your workflow.** A commitment comes back with an exception. A lien needs a release. A payoff letter is late. A seller has not signed. These sit in SoftPro, Qualia, RamQuest or ResWare as a note only your officer understands. The agent sees silence. After closing, the file goes quiet again unless somebody tells the buyer the deed is recorded.
+**Where it hides in your workflow.** A commitment comes back with an exception. A lien needs a release. A payoff letter is late. A seller has not signed. These sit in SoftPro, Qualia, RamQuest or ResWare as a note only your officer understands. The agent sees silence.
 
 !! 30,400 | Mortgage complaints in the CFPB's 2025 report, which repeats a sentence about unresponsiveness and closing delays. | CFPB 2025
 
@@ -156,8 +154,8 @@ The Consumer Financial Protection Bureau's report on 2024 complaints says consum
 
 1. Write a short plain-language note for each title issue. Say what it is, what clears it, who does it and by when.
 2. Send the agent an update at each milestone: commitment out, conditions cleared, CD delivered, funded, recorded.
-3. Set a quiet-file alert. A file with no movement in a set number of days goes to a manager.
-4. Send a recorded-and-policy-issued message to the agent and the buyer after closing.
+3. Set a quiet-file alert: no movement in a set number of days goes to a manager.
+4. Tell the agent and buyer when the deed is recorded and the policy issues.
 
 > **Where AI helps, where a person decides.** Software can turn a file note into a plain update, send it at each milestone and raise the quiet-file alert. A person decides how a title exception is described. Nothing automated explains one on its own.
 
@@ -247,11 +245,11 @@ Software speeds up a process. It does not fix one that does not exist, and it mu
 
 1. **One source of truth.** Orders, dates and customer contacts live in SoftPro, Qualia, RamQuest or ResWare, or in systems that sync. If each office keeps its own side sheet, reminders go out at the wrong time.
 2. **A named owner per leak.** One person, not a committee.
-3. **Access you can control.** Give any tool the least access it can work with. Find out where the data goes.
+3. **Least access.** Find out where the data goes.
 4. **A contract and an assessment for the vendor.** If the tool touches customer information, write down the safeguards you require in the contract and how often you will assess them, as 16 CFR 314.4(f) describes for a covered institution. Ask your counsel whether it covers you.
 5. **Consent and opt-out for texts.** Automated texts fall under the Telephone Consumer Protection Act, 47 U.S.C. 227. Confirm your setup before it goes live. Every text carries opt-out language.
 6. **Wire changes stay with a person.** No tool changes, confirms or answers a wire instruction. My rule of thumb, not a rule from a regulator: confirm every change by calling a number you already hold, never a number in the email.
-7. **Someone answers the replies.** A fast text sets the expectation of a fast answer. That means coverage, escalation and an after-hours rule.
+7. **Someone answers the replies.** A fast text promises a fast answer. Plan coverage and an after-hours rule.
 8. **A baseline.** Thirty days of the numbers in this playbook, before you change anything.
 
 If three or more of these are false, fix them first. That is the real work.
