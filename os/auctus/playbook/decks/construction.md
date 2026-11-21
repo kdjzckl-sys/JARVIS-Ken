@@ -86,7 +86,7 @@ source: AIA A201-2017 sample, Univ. of Wisconsin copy, section 15.1.3.1
 ---
 @steps
 # No work without a signed written directive
-1. Directed work needs a change order or a change directive. A T&M ticket counts if the owner's rep signs it.
+1. Directed work needs a signed change order, directive or owner-signed T&M ticket.
 2. A field directive opens a pending change order that day, with a cost code and a photo.
 3. Read a pending-CO report by job each week, aged in days. The controller reads it too.
 4. Track each sub's change order against your own submittal to the owner.
@@ -128,7 +128,7 @@ Nothing stops a PM from ignoring an overdue RFI. Nothing says a release waits on
 ---
 @steps
 # Update weekly and close out on a clock
-1. Update every owner on the cadence the contract sets, in OAC minutes or a short report.
+1. Update every owner on the contract's cadence, in OAC minutes or a short report.
 2. Review aged RFIs weekly. Ask which answer changed scope and never became a change event.
 3. Put an owner and a date on the punch list the day it is issued.
 4. Track retainage by job with a release date. Someone owns each one.

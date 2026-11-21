@@ -4,6 +4,7 @@ title: The Four Leaks in a Law Firm
 subtitle: Where clients and new matters slip away between the first request and the final bill
 audience: Managing partners, COOs and firm administrators of 20 to 200 lawyer firms
 source: os/auctus/playbook/editions/law-firms.md
+precall: a 90-day anonymized export of new-matter requests from your intake or conflicts system, with the dates the request came in, conflicts cleared, the engagement letter was signed and the matter opened, and no client names
 ---
 
 @statement
@@ -35,15 +36,15 @@ Composites written to show the pattern, not real reviews.
 # The chain from request to matter number
 1. A request reaches a partner by email or phone.
 2. Intake form.
-3. Conflicts search, then a partner clears each hit.
+3. An analyst runs the conflicts search, then a partner reviews each real hit.
 4. Engagement letter, then the matter number.
-5. Associates often start work before the number exists. That time gets written off.
+5. Associates often start work before the number exists. Some of that time is never billed.
 
 ---
 @split
 # Where your system stops
 left: What it already does
-Intapp, Elite and Clio can route an intake form and flag a hit.
+Intapp, Elite, Aderant and Clio can route an intake form and flag a hit.
 right: Where it stops
 A partner sits on a hit for four days. Audit who acts on each alert. Do not buy a new alert.
 
@@ -52,14 +53,14 @@ A partner sits on a hit for four days. Audit who acts on each alert. Do not buy 
 # Speeding up the intake chain
 1. Keep a request log with an age on each request, owned by one person.
 2. Block the intake form until adverse parties and related entities are named.
-3. Move a hit to a second reviewing partner after a time you set.
-4. Draft the engagement letter from the form the moment the search clears.
+3. Move an aged hit to conflicts counsel or the intake committee after a time you set.
+4. Draft the engagement letter from the form once the search clears. New York requires one.
 5. Send the client a same-day holding message saying what you need and do not want yet.
 
 ---
 @note
 # A holding message can imply you took the matter
-Say you do not represent them until the search clears and a letter is signed. Ask them not to send confidential documents yet. [NY Rule 1.18]
+Say you do not represent them until the search clears and a letter is signed. Ask them not to send confidential documents yet. That is New York's text, so check your own state's rule. [NY Rule 1.18]
 
 ---
 @section
@@ -75,17 +76,28 @@ Composites written to show the pattern, not real reviews.
 
 ---
 @points
-# Three handoffs where a date gets lost
+# Four handoffs where a date gets lost
+- Court or the other side to docketing. A notice lands in one attorney's inbox.
 - Docketing to the attorney. Nobody confirms the attorney saw the entry.
 - Attorney to client. The news waits until the attorney has a minute.
+- The client's own dates sit in an email thread.
+
+---
+@split
+# Where your docketing system stops
+left: What it already does
+CompuLaw and CourtAlert compute dates from rules and remind.
+right: Where it stops
+Was the notice entered, did the attorney read it, did the client hear? Audit which notices reach docketing.
 
 ---
 @steps
 # Closing the date gaps
-1. The responsible attorney acknowledges every new docket entry, or it goes on a daily exception list.
-2. Any docket change alerts the attorney and whoever owns the client relationship.
-3. Email the client the same day with the new date and the reason.
-4. List client-controlled dates on each transactional matter, with a named chaser.
+1. Route every court notice, e-filing and opposing counsel date email to docketing, with a second check.
+2. The responsible attorney acknowledges every new docket entry, or it goes on a daily exception list.
+3. Any docket change alerts the attorney and whoever owns the client relationship.
+4. Email the client the same day with the new date and the reason.
+5. List client-controlled dates on each transactional matter, with a named chaser.
 
 ---
 @section
@@ -129,6 +141,11 @@ The matter may be going well. The client cannot tell, so they call.
 Composites written to show the pattern, not real reviews.
 
 ---
+@note
+# The client should not have to ask
+New York says a lawyer shall keep the client reasonably informed about the status of the matter. Agree a rhythm early. [NY Rule 1.4(a)(3)]
+
+---
 @steps
 # Updates before the client asks
 1. Agree a status rhythm in the engagement letter or first call, plus the client's channel.
@@ -138,7 +155,7 @@ Composites written to show the pattern, not real reviews.
 
 ---
 @table
-# Score your firm, 0 to 2 each
+# Score your firm, 0 to 2 each. The full 15 questions are in the playbook
 | Question | Leak | Score (0-2) |
 |---|---|---|
 | Does every new request get a log entry with an owner and an age? | Matter opening | |
@@ -152,40 +169,41 @@ Composites written to show the pattern, not real reviews.
 
 ---
 @table
-# What the time worked before a matter opens costs you
+# What time worked before a matter opens costs you
 | Input | Where it lives | Your number |
 |---|---|---|
 | Matters opened per month (A) | Matter-open report | ____ |
 | Share with time before the open date (B) | Timekeeping | ____ |
 | Average hours worked before the open (C) | Timekeeping | ____ |
 | Average realized rate (D) | Realization report | ____ |
-| Monthly fees at risk: A x B x C x D | | ____ |
+| Share written off or never entered (E) | Write-off and transfer reports | ____ |
+| Monthly fees lost: A x B x C x D x E | | ____ |
 
 ---
 @statement
-Invented example, not a client or a benchmark. 30 matters, 40 percent with 6 hours before the open, $450 an hour: $32,400 of fees at risk a month.
-Fix half and assume 90 percent reaches profit, also invented: $8,748 a year for each of 20 equity partners.
+Invented example, not a client or a benchmark. 80 matters a month, 30 percent with 5 pre-open hours, $400 an hour.
+Suppose 25 percent is written off: $12,000 a month lost. Fix half, assume 90 percent reaches profit, also invented: $64,800 a year.
 
 ---
 @steps
 # Your first 30 days
-1. Measure first. Pull the four numbers and score the 15 questions.
+1. Measure first. Pull the four numbers and score the full scorecard in the playbook.
 2. Then fix the biggest leak, using its first two steps and nothing else.
 3. Next comes the second leak. Do not start a third.
-4. Last, rerun week 1 and decide what your team can do alone.
+4. Last, rerun the week 1 pull and decide what your team can do alone.
 
 ---
 @points
 # Before you automate anything
 - Intake and billing agree on the matter number and the client.
-- Read your clients' guidelines for AI-use clauses first.
+- Read client guidelines for AI clauses. ABA Opinion 512 requires informed consent for self-learning tools.
 - General counsel should see what client data an outside tool would receive.
 - A person reads any message that interprets a legal position or a fee.
 
 ---
 @steps
 # The free 20-minute call
-1. Before the call, send your office list and the systems you run. Nothing else.
-2. We read your public Google reviews and sort them into the four leaks.
-3. You leave with your top leak and its rough monthly cost on your numbers.
+1. Send a 90-day anonymized export of new-matter requests with four dates and no client names.
+2. We read it before we talk and find the median days for each stage.
+3. You leave with your biggest leak and what it costs on your numbers.
 4. You get a straight answer on whether to fix it yourself or with help.
