@@ -1,0 +1,35 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "A",
+ "persona": "Founder and CEO of a $1.4B AUM independent RIA, 9 advisers, 2 offices in NJ/NY",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first AI-ops deck I've seen that knows the custody-rule legend, the ACATS clock and the marketing rule, and that keeps a person on every send, so I'd forward it to my COO. But it never shows it has done this at a single RIA, never says what it plugs into or how it handles client data, and the late-introduction math assumes a slow reply loses the client, so I'm not giving it 20 minutes myself this week.",
+ "wrong_for_my_industry": [
+  "'Late introductions: P x W x 12 x M x G x A' and the $77,760 in the invented example -> counts every CPA introduction answered after one business day as lost. A CPA-referred prospect who hears back on day two still signs most of the time. The real cost is the gap between on-time and late conversion, so the number is inflated and my CFO would throw out the whole cost slide over it.",
+  "Opening statement, 'the week they did not hear back is a common one' -> unsourced. At a multi-adviser firm, most controllable attrition comes from an adviser leaving and taking relationships, or from a spouse or heir consolidating elsewhere, not from one slow week. Waving off heirs in a single line skips the attrition that actually costs firms like mine.",
+  "Leak 3, 'Your billing platform checks the invoice against its own setup' -> presented as an unwatched gap. Most RIAs my size already test billing in the annual 206(4)-7 review, often with an outside compliance consultant. The honest question is whether our sample size and frequency are enough. Also odd that it names the CRMs but not the billing platforms (Orion, Tamarac, Black Diamond).",
+  "Leak 1, 'Send an acknowledgment within minutes' -> for households averaging seven figures, an instant message that obviously came from a machine can read as a bot. Our clients expect a human same-day reply. Fine for a CPA intake, risky as a blanket rule for clients."
+ ],
+ "missing": [
+  "Any proof Auctus has done this at an RIA: one client, even anonymized, with a before and after on median reply time, NIGO rate or aged transfers",
+  "What exactly gets built and where it lives: inside Wealthbox, Redtail or Salesforce FSC and the Schwab or Fidelity feed, or a new app my team has to log into",
+  "The vendor's own data posture: where client data sits, which AI model, no-training terms, archiving through Smarsh or Global Relay, SOC 2 status. My CCO needs this for Reg S-P service-provider oversight, which now applies to us",
+  "How this differs from the AI note-taker and CRM-workflow tools I'm already being pitched every week",
+  "The shape and rough price of an engagement after the call",
+  "How many hours of COO and CCO time the 30-day plan actually takes",
+  "Adviser departure and next-generation heirs, the biggest client-loss risks a firm controls"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Who is asking, and what the 20 minutes are", "fix": "Add one RIA proof point: a named or anonymized adviser firm, its size, and one before-and-after number (median reply time or transfers open past 10 business days).", "why": "A founder doesn't give 20 minutes to an unknown shop with zero references in the industry. One real number changes 'another vendor' into 'someone who has done this'."},
+  {"rank": 2, "where": "What the leaks cost you / Invented example", "fix": "Replace 'late = lost' with a conversion gap: (on-time signing rate minus late signing rate) x late introductions x first-year revenue. Call it illustrative, not invented, and lay the example out as a table instead of steps.", "why": "An inflated number makes the whole cost slide read as a sales gimmick, and the finance-minded reader you're targeting will catch it in ten seconds."},
+  {"rank": 3, "where": "Before you automate anything", "fix": "Add the vendor's own answer to the Reg S-P question: where data lives, which model, no training on client data, archiving integration, SOC 2 or equivalent status, deletion terms.", "why": "The deck tells me to run outside parties through Reg S-P oversight, then never says how Auctus passes it. My CCO stops the conversation right there."},
+  {"rank": 4, "where": "Each 'What your system does / Where it stops' split", "fix": "Say in one line what Auctus builds in that gap and where it runs (inside our CRM and the custodian's daily report), and what my service team stops doing by hand.", "why": "Right now the deck reads like a checklist my director of operations could set up in Wealthbox herself. That's useful, but it gives me no reason to call."},
+  {"rank": 5, "where": "Opening @statement", "fix": "Lead with a sourced figure or your own observed data instead of the unsourced 'common one' claim, and cut the 'Deaths and heirs' aside or turn it into a real point.", "why": "The first slide is the one claim with no source, in a deck that's otherwise careful about sources. It sets the wrong tone for a reader who audits claims for a living."}
+ ],
+ "what_would_make_it_yes": "One before-and-after from an RIA our size (anonymized is fine): median reply time or transfers aged past 10 business days, before and after, built inside the CRM and custodian feed they already used. That proves it isn't another app my ops team has to babysit, and the three-number precall is light enough that I'd book it this week.",
+ "best_part": "The compliance fluency: 'AI drafts, a person decides', archived channels only, the custody-rule legend question, and 'FINRA Rule 11870 binds your custodian, not you'. It's the first AI pitch I've read that wouldn't make my CCO hit delete.",
+ "cut": "Merge the two dense CFR note slides ('Treat every one of these messages as a firm record' and 'Three more rules that bite') into one table (rule, what it means for this message, who signs off), and fold 'The queue is more than transfers' into the Leak 2 steps.",
+ "stopped_reading_at": "Three more rules that bite (skimmed it, picked back up at the scorecard)"
+}

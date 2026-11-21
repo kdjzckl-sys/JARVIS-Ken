@@ -1,0 +1,70 @@
+{
+  "slug": "wealth-advisory",
+  "seat": "C",
+  "persona": "Chief compliance officer at a $3B SEC-registered RIA who reads every vendor document for Marketing Rule and Reg S-P problems before anyone else sees it.",
+  "scores": {
+    "relevance": 8,
+    "accuracy": 8,
+    "usefulness": 7,
+    "credibility": 6,
+    "clarity": 7,
+    "length": 7,
+    "design_structure": 7,
+    "pull_to_call": 5
+  },
+  "overall": 7,
+  "book_call": "maybe",
+  "why": "This is the first vendor deck in a while that gets 204-2(a)(7), the testimonial versus endorsement split, the custody-rule comparison legend and the off-channel point right, and the pre-call ask stays at aggregate numbers, so it never touches nonpublic personal information. But it wants AI drafting client messages from adviser notes and CRM data and never says whose model reads them, where that data sits, how it lands in my archive, or which other RIA has hired you, so I would forward it to my COO rather than book the call myself.",
+  "wrong_for_my_industry": [
+    "'Late introductions: P x W x 12 x M x G x A' and the $77,760 example -> treats every introduction answered past one business day as a lost client. A late reply lowers conversion, it does not zero it; the honest input is the conversion gap between on-time and late, and capitalizing that at 8x overstates firm value.",
+    "'RMDs and address changes sit in the same queue' -> an address change, especially one followed by a distribution or wire request, is a Reg S-ID red flag. It cannot go into an AI-acknowledged status queue without the identity theft program step, including a confirmation to the old address.",
+    "'FINRA Rule 11870 binds your custodian, not you' -> true for a stand-alone RIA, not for a dual registrant or a hybrid with an affiliated broker-dealer, which is a FINRA member.",
+    "'a written agreement above $1,000 a year' -> the de minimis test is compensation over the preceding twelve months, not a calendar year. Minor, but it is the kind of wording I would redline in our own policies.",
+    "'Standing letters of authorization come back not in good order too' -> fine as far as it goes, but anything automated around SLOAs has to respect the conditions that keep SLOAs from creating custody; the deck lists them as a routine queue item."
+  ],
+  "missing": [
+    "Auctus's own posture as a service provider under amended Reg S-P: which AI provider and model, whether prompts and outputs are retained or used for training, where client data is stored, the 72-hour breach notice commitment, SOC 2 or equivalent, cyber and E&O coverage.",
+    "How AI drafts and sent messages are captured in our archive (Smarsh, Global Relay or the CRM), and whether the draft itself is treated as a record.",
+    "Any RIA engagement or reference, even anonymized, or a plain statement that there is none yet.",
+    "The firm's AI-use policy and supervision procedures that need to exist before an adviser team uses AI drafting, given exam attention on AI use and AI-washing.",
+    "Billing platforms by name (Orion, Tamarac, Black Diamond, Advyzon) to match the specificity on CRMs and custodians.",
+    "A source for the opening claim that not hearing back is a common controllable reason clients leave.",
+    "What reading our Form ADV Part 2A and Form CRS before the call actually produces for me, for example a list of Item 5, Form CRS and agreement language that do not match."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "Who is asking, and what the 20 minutes are",
+      "fix": "Add four lines on your own data handling: the AI provider and model, no training and the retention period on prompts and outputs, where data is stored, and that the contract carries the Reg S-P service-provider terms including breach notice within 72 hours. State SOC 2 status honestly, even if it is 'not yet'.",
+      "why": "It is the first question I ask any vendor that will read CRM notes or custodian reports. Without it the deck stalls on my desk no matter how good the rest is."
+    },
+    {
+      "rank": 2,
+      "where": "Who is asking, and what the 20 minutes are",
+      "fix": "Tell the CCO what the call gives the CCO: from our public ADV Part 2A and Form CRS, you bring the fee and disclosure language you would test against a signed agreement, and the template classifications (advertisement or not) you would ask us to make before anything is automated.",
+      "why": "The promised outcome is revenue, which is the COO's problem. A compliance-specific takeaway is the only reason I would spend 20 minutes myself."
+    },
+    {
+      "rank": 3,
+      "where": "Who is asking, and what the 20 minutes are",
+      "fix": "Add one line of proof: an anonymized RIA engagement with a before and after number, or say plainly that this is an early engagement and what that means for price and scope.",
+      "why": "A founder in Hoboken with no reference does not clear vendor review at a $3B firm; honesty about being early would at least keep the credibility the rule citations earned."
+    },
+    {
+      "rank": 4,
+      "where": "What the leaks cost you, from your own records / Invented example",
+      "fix": "Replace P x W x 12 x M x G x A with late introductions times the drop in conversion between an on-time and a late reply, and say whether the 8x applies to recurring revenue only.",
+      "why": "The retention math is careful and labeled as invented; the introduction math assumes every late reply is lost and inflates the total by about 40%. One overstated number makes me discount the whole slide."
+    },
+    {
+      "rank": 5,
+      "where": "The queue is more than transfers",
+      "fix": "Pull address changes out of the routine status queue and add one bullet: an address change followed by a money movement request runs through the identity theft red-flag process and confirms to the old address; SLOAs stay within the conditions that avoid custody.",
+      "why": "That is exactly where automating operations creates exam exposure, and the deck is otherwise careful enough that this omission stands out."
+    }
+  ],
+  "best_part": "The two compliance note slides and the 'AI drafts, a person decides' line on every leak: correct CFR citations, archived channels only, the CCO classifying each template as an advertisement or not, and a pre-call ask of three aggregate numbers with no client names and no file.",
+  "cut": "The letter-variable formula line under 'What the leaks cost you'. Keep the input table, move the algebra to the playbook.",
+  "stopped_reading_at": "What the leaks cost you, from your own records (the revenue math is my COO's, not mine)",
+  "what_would_make_it_yes": "A one-page vendor diligence answer sent before the call: whose AI model reads our data, that it is not trained on or retained, where it is stored, how every draft and sent message lands in our archive, the Reg S-P 72-hour breach notice in the contract, and one RIA I can call. With that in hand, a 20-minute call that only needs three aggregate numbers costs me nothing to take."
+}

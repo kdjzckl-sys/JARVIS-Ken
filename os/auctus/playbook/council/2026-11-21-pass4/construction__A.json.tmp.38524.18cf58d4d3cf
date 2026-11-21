@@ -1,0 +1,35 @@
+{
+ "slug": "construction",
+ "seat": "A",
+ "persona": "Owner of a $60M commercial and residential general contractor in NJ, running Procore for project management and Sage 300 CRE for accounting.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 5, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows how a GC loses money: change events that never become PCOs, CCDs you have to proceed on, fade and underbilling on the WIP, and the NJ 20-day deemed-approved clock. That's more than most vendors who pitch me. But there's nothing showing they've done this for a contractor, and I can't tell what they would actually plug into my Procore. So I'd hand the three numbers to my controller before I'd give up 20 minutes of my own week.",
+ "what_would_make_it_yes": "One real contractor result, even anonymized: 'a $50M NJ GC on Procore and Sage, 41 change events older than 7 days with no PCO worth $1.2M, $380K billed within 60 days.' Put next to it a picture of the actual alert or report they built that caught it. Show me they've done it on Procore once and I'll book the call.",
+ "wrong_for_my_industry": [
+  "Leak 2: 'A late start rarely ends in a cancellation' -> jobs don't get cancelled over a late start. That line reads like it came from an appointment business. On a GC job a late start ends in LDs, extended general conditions and a fight over the schedule.",
+  "Leak 2 step 5: 'Code every slip as owner-caused or your own. Only the first can be recovered' -> that's two buckets when there are four. Owner-caused gets you time and money. Excusable delays like weather and permits get you time only. Sub-caused delays get backcharged to the sub. Only true self-caused delay is a dead loss.",
+  "Leak 1 split: 'Nothing says ... that a trade has no sub quote, unless someone builds that report' -> BuildingConnected and Procore Bid Management already show bidder status and coverage by package. The real gap is owner invitations coming in by email and through portals, not sub coverage.",
+  "CCD note: 'Residential flips it: New Jersey home improvement changes go in writing first' -> the home improvement rules cover consumer work on existing homes. Our residential is new multifamily and custom homes built for developers and owners, and that work doesn't fall under the home improvement regs. The note lumps all residential together.",
+  "Invented example: 'Leak 2 $169,920' and 'plus $67,200 carry saved' -> neither number has any math behind it, while the Leak 4 math right next to them is shown. Unexplained precise figures make me trust the rest less."
+ ],
+ "missing": [
+  "Proof: any contractor client, case result, or anyone on the team who has worked inside a GC or administered Procore.",
+  "What Auctus actually builds and where it touches my stack: Procore API pulls, custom reports, alerts to the PM's phone, a sync to Sage 300 CRE. Also how long it takes and roughly what it costs.",
+  "NJ Construction Lien Law deadlines as a cash leak next to retainage, plus the Prompt Payment Act's leverage beyond day 20: payment due at 30 days, interest, and the right to suspend after notice.",
+  "The sub side of change orders: backcharges, and sub COs billed to me for work nobody authorized.",
+  "Anything specific to the residential half of my business beyond one line on allowances and selections.",
+  "How they handle my data beyond 'NDA if you want one, we delete it', e.g. read-only Procore access versus me exporting files."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing slide (Kenneth Lionel, founder of Auctus)", "fix": "Add one contractor proof point with real numbers, anonymized if needed: firm size, stack (Procore plus an ERP), change events aged past 7 days with no PCO, dollars found, dollars billed, weeks taken. Add one line on who here has construction or Procore experience.", "why": "Vendors pitch me every week. The citations show they did homework, not that they've ever fixed a GC's CO log. Without proof I delegate this, I don't book it."},
+  {"rank": 2, "where": "Procore tracks change events. Your WIP shows what it misses.", "fix": "Add one slide that shows what they build, e.g. a nightly Procore pull that flags change events with no PCO after 7 days and sub COs with no matching prime CO, texts the PM and copies the controller, and rolls into a weekly aged pending-CO report by job.", "why": "Right now I can't tell whether you're selling software, a custom report my Procore admin could build, or a consultant who tells my PMs to fill in forms. Seeing the alert is what makes me picture it on my jobs."},
+  {"rank": 3, "where": "Invented example, a $70M firm", "fix": "Turn the example into a table, one row per leak: inputs, math, result. Show the math for Leak 2's $169,920 and the $67,200 carry. Keep Leak 1 opportunity margin and the cash-tied-up line as separate rows.", "why": "Right now it's a wall of numbers on one slide. Two of those numbers have no math behind them, and that's the slide I'd check hardest before showing my CFO."},
+  {"rank": 4, "where": "Tell the owner the day you know (Leak 2 steps)", "fix": "Replace the two-bucket slip coding with owner-caused (time and money), excusable (time only), sub-caused (backcharge) and self-caused. Cut the 'cancellation' line on the previous slide and say what a late start really costs: LDs, extended GCs, acceleration.", "why": "Getting delay recovery wrong in front of a GC owner is the fastest way to lose them. My PMs know weather gets time, and that we backcharge subs."},
+  {"rank": 5, "where": "Leak 4: 20 days / Update weekly and close out on a clock", "fix": "Add the NJ Construction Lien Law filing deadlines and the rest of the Prompt Payment Act (payment at 30 days, interest, right to suspend after written notice) as the leverage behind chasing withholding. Fix the residential note so it applies only to home improvement work.", "why": "Cash is what I lose sleep over. Day 20 is useful. Knowing what I can do on day 31 and what a missed lien deadline costs would make Leak 4 the slide I forward to my controller."}
+ ],
+ "best_part": "Leak 3, kept together: the 'We'll take care of it' scene, the CCD note that refusing directed work can put you in default, and the Procore slide naming change events with no PCO and sub COs with no prime CO as fade and underbilling on the WIP. Asking for just three numbers before the call (pending count, total value, oldest age) is the right ask too. My controller can pull those in five minutes.",
+ "cut": "Leak 1, from four slides down to one or two. My chief estimator runs bid/no-bid, and for a $60M GC it's the weakest leak. It's also where the tool claim is off.",
+ "stopped_reading_at": "finished; skimmed the Leak 1 steps and the invented-example slide"
+}

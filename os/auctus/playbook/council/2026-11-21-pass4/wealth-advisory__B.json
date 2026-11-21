@@ -1,0 +1,70 @@
+{
+  "slug": "wealth-advisory",
+  "seat": "B",
+  "persona": "COO of a $1.4B AUM NJ/NY RIA who owns onboarding, transfers, the CRM and service requests",
+  "scores": {
+    "relevance": 8,
+    "accuracy": 8,
+    "usefulness": 7,
+    "credibility": 6,
+    "clarity": 7,
+    "length": 7,
+    "design_structure": 7,
+    "pull_to_call": 6
+  },
+  "overall": 7,
+  "book_call": "maybe",
+  "why": "This is the first vendor deck I've read that gets the plumbing right: 11870 binds Schwab and not us, the custody legend, Item 5, SLOAs, wire callbacks, and the pre-call ask is three numbers I can pull without touching a client name. I still hesitate to book because nothing shows Auctus has done this at an RIA my size, how it reads my custodian and CRM data, or where that data goes, and those are the first three questions my CCO will ask me.",
+  "what_would_make_it_yes": "One slide on a comparable RIA you have already done this for: their stack (Redtail or Salesforce, Schwab or Fidelity), transfers open past 10 business days or median reply time before and after, and a COO there I can call for five minutes.",
+  "wrong_for_my_industry": [
+    "Cost table: 'Late introductions: P x W x 12 x M x G x A' -> treats every late reply as a lost prospect. A CPA intro answered on day two still converts at some rate, so the value is the conversion gap between on-time and late, not the whole late pipeline. The $77,760 in the example is overstated and anyone who models will discount the slide.",
+    "Leak 2, 'Tell the client before they ask' -> NIGO is framed only as a messaging problem. The lever on first-pass NIGO is before submission: custodian e-forms and e-sign templates, required-field and signature checks before it goes to Schwab or Fidelity. The deck asks for my NIGO rate but never shows how to lower it.",
+    "Leak 1 step 5, 'compliance sets up the paragraph (b) conditions once, before the first introduction' -> the (b) oversight duty is ongoing and the disclosures travel with each endorsement; it is not a one-time setup. CPAs also carry their own state board and AICPA rules on referral fees, which the CPA will raise before I do.",
+    "First 30 days, 'Week 2. Fix the biggest leak.' -> at a six-team firm the acknowledgment template needs CCO sign-off and adviser buy-in team by team; a one-week fix is not real. Pilot one team, then roll out."
+  ],
+  "missing": [
+    "Any proof Auctus has done this for an RIA: stack, metric before and after, a reference.",
+    "How the system gets status: Schwab, Fidelity or Pershing data feeds or integrations, and the Redtail, Wealthbox or Salesforce FSC connection. 'AI drafts the status' never says from what.",
+    "Auctus's own vendor posture under the Reg S-P it cites at me: where data is processed, which model provider, no training on our data, SOC 2 or equivalent, 72-hour incident notice.",
+    "Archive integration for AI-drafted messages (Smarsh, Global Relay or whatever we run).",
+    "Billing platforms by name (Orion, Tamarac, Black Diamond, Addepar) and how the quarterly invoice-versus-agreement test actually gets run on them.",
+    "NIGO prevention at the source, not just status messaging after the bounce.",
+    "A source for the opening claim that 'the week they did not hear back' is a common reason clients leave.",
+    "What happens after the call: engagement shape or a price range."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "Who is asking, and what the 20 minutes are",
+      "fix": "Add one concrete proof point from a comparable RIA: the stack, transfers past 10 business days or reply time before and after, and a COO reference. If there is none yet, say plainly what you have built and tested.",
+      "why": "I get pitched AI by Practifi, Salesforce partners and a dozen startups. An unknown firm with no RIA result does not get 20 minutes of my week."
+    },
+    {
+      "rank": 2,
+      "where": "Before you automate anything",
+      "fix": "Add Auctus's own answers: where our data lives, which model and provider, no training on our data, SOC 2 status or equivalent controls, incident notice inside 72 hours, and that drafts land in our archived channel.",
+      "why": "The deck tells me to run Reg S-P oversight on vendors, then never answers it for itself. My CCO will ask before I can put the call on my calendar."
+    },
+    {
+      "rank": 3,
+      "where": "Leak 2 steps, 'Tell the client before they ask'",
+      "fix": "Say how the morning status gets read: custodian report export, an integration feed, or a person, and how it lands as a task in Redtail, Wealthbox or Salesforce.",
+      "why": "My whole question as the person who owns the CRM is how this plugs into what I already run. 'AI drafts a one-sentence status' without a data source reads as hand-waving."
+    },
+    {
+      "rank": 4,
+      "where": "Leak 2, 'Requests come back not in good order'",
+      "fix": "Add one step before submission: check paperwork against custodian requirements and use the custodian's e-sign templates, then measure first-pass NIGO weekly. Keep the client status message as the second step.",
+      "why": "I am measured on first-pass NIGO and time to funded. Telling the client faster about a bounce is useful, but not bouncing is the win."
+    },
+    {
+      "rank": 5,
+      "where": "What the leaks cost you / Invented example",
+      "fix": "Change the late-introduction formula to the conversion gap: P x W x 12 x (on-time close rate minus late close rate) x A, and rerun the example on that basis.",
+      "why": "As written it assumes every late intro is lost. That one overstatement makes me doubt the retention math next to it, which is otherwise reasonable."
+    }
+  ],
+  "best_part": "The transfer split: ACATS in good order versus rejects versus non-ACATS, '11870 binds your custodian, not you', and 'pull every transfer open more than 10 business days and sort it into the three kinds'. I could do that Monday morning.",
+  "cut": "Merge the two rules slides ('Treat every one of these messages as a firm record' and 'Three more rules that bite') into one, and push the citations into the source list.",
+  "stopped_reading_at": "Three more rules that bite (skimmed it, picked back up at the scorecard and finished)"
+}

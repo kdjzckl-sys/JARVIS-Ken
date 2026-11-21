@@ -1,0 +1,69 @@
+{
+  "slug": "construction",
+  "seat": "B",
+  "persona": "Director of operations and project executive at a $60M NJ general contractor who runs the PMs, RFIs and change orders.",
+  "scores": {
+    "relevance": 8,
+    "accuracy": 7,
+    "usefulness": 8,
+    "credibility": 6,
+    "clarity": 7,
+    "length": 8,
+    "design_structure": 7,
+    "pull_to_call": 5
+  },
+  "overall": 7,
+  "book_call": "maybe",
+  "why": "This is the first vendor deck that talks about change events with no PCO, sub COs with no matching prime CO and WIP fade like someone has sat in our Monday PM meeting, and I could build that pending-CO aging report myself next week off what it tells me. That is the problem: I can't see what you actually build, which GC you have done it for, or why a Hoboken AI shop beats my Procore admin, so I would forward it to our controller before I booked anything.",
+  "what_would_make_it_yes": "Show me the actual Monday output you would run on our Procore, a sample exception email per PM (change events with no PCO after 7 days, sub COs with no prime CO, RFIs past the spec response time by ball-in-court, pay apps nearing day 20), pulled read-only with no new login for my supers, plus one GC, even anonymized, where pending CO age or dollars actually moved. Then I'd send the three numbers and book.",
+  "wrong_for_my_industry": [
+    "Leak 2 steps: 'Code every slip as owner-caused or your own. Only the first can be recovered.' -> Wrong. Sub-caused delay gets backcharged to the sub under the subcontract, and excusable delay (weather, utility, permit) gets you time but not money. You need three or four buckets, not two, and you have to account for concurrent delay.",
+    "Leak 4 split: 'Nothing stops a PM from ignoring an overdue RFI.' -> Most overdue RFIs sit in the architect's or engineer's court, not my PM's. The leak is that nobody escalates past the spec's response time or logs the schedule impact, not that PMs ignore their own RFIs.",
+    "Leak 3: the title 'No work without a signed written directive' followed by the note 'no change order, no changed work is the wrong rule' -> Reads as a contradiction. In the field, supers take verbal direction at OAC meetings and walks every week. The workable rule is written confirmation the same day: a signed CCD, a T&M ticket the owner's rep signs daily, or a confirmation-of-verbal-direction email. Not a stop-work until there's a signature.",
+    "Leak 4 title 'Owners left in the dark' -> It lumps RFIs (design team), punch and retainage (closeout) under owner communication. Retainage release usually waits on closeout documents, the architect's certificate and consent of surety as much as on punch."
+  ],
+  "missing": [
+    "What you actually build and what access it needs (read-only Procore API? Sage 300 CRE? who touches our data?)",
+    "Any proof: a GC client, a before-and-after number, or construction background for the founder",
+    "What happens after the call and a rough price range",
+    "Sub-side change orders: flow-down notice clauses in our subcontracts, backcharges, sub COs that blow past our own notice window",
+    "The other side of the NJ Prompt Payment Act: we owe subs within 10 days of getting paid, so late owner money becomes our problem with the subs",
+    "RFI response times set by contract or spec, and logging delay impact when the design team is late",
+    "CO markup and OH&P fights, and the approval cycle time with the architect, which is where my pending COs actually age"
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "Closing statement slide (Kenneth Lionel, founder of Auctus Systems & Ops)",
+      "fix": "Add one slide showing the deliverable: a sample weekly PM exception report pulled read-only from Procore (change events with no PCO after 7 days, sub COs with no prime CO, RFIs past response time by ball-in-court, pay apps nearing day 20, retainage past its release date). State exactly what access it needs and confirm it adds no new login for supers.",
+      "why": "The deck teaches me to run this myself. Unless I can see what you add, the call has no reason to exist."
+    },
+    {
+      "rank": 2,
+      "where": "Closing statement slide",
+      "fix": "Add proof: one GC engagement, even anonymized, with a real before-and-after (pending CO age or dollars billed), or the founder's construction background. If you don't have one yet, say so plainly and make the call a specific free audit of the PCO log.",
+      "why": "My owner's first question will be 'who are these guys and have they ever run a job.' Nothing here answers it."
+    },
+    {
+      "rank": 3,
+      "where": "Tell the owner the day you know (Leak 2 steps)",
+      "fix": "Replace 'owner-caused or your own, only the first can be recovered' with buckets: owner-caused (time and money), excusable (time only), sub-caused (backcharge under the subcontract notice clause), self-performed. Add a line on concurrent delay.",
+      "why": "Telling an ops director that sub-caused slips can't be recovered loses him in one line, because backcharges are half my job."
+    },
+    {
+      "rank": 4,
+      "where": "Invented example slide ($70M firm at 10% gross margin)",
+      "fix": "Turn it into a four-row table, one row per leak, showing how $169,920 and $67,200 were derived. Keep carry saved (financing) separate from recovered margin. Leak 1 opportunity margin and cash tied up go on their own lines.",
+      "why": "A wall of precise, unexplained numbers reads as made up, even with the disclaimer, and it's where I stopped reading closely."
+    },
+    {
+      "rank": 5,
+      "where": "No work without a signed written directive (Leak 3 steps)",
+      "fix": "Retitle to 'Get it in writing the same day' and accept a signed CCD, an owner's-rep-signed daily T&M ticket, or a written confirmation of verbal direction, so it stops contradicting the A201 note on the next slide. Also fix the Leak 4 split: overdue RFIs are mostly the design team's court, so the gap is escalation and delay logging, not PMs ignoring them.",
+      "why": "Supers take verbal direction every week. A rule they can't follow in the field gets ignored, and so does the deck."
+    }
+  ],
+  "best_part": "The Leak 3 split: 'Nothing flags a change event with no PCO after seven days, or a sub CO with no matching prime CO. Unpriced work shows up on the WIP as fade and underbilling.' Together with 'ask which RFI answer changed scope and never became a change event,' that's the exact report I'd want on my desk Monday.",
+  "cut": "Shorten Leak 1 (the bid nobody checked) to one slide. Bid/no-bid against bonding capacity belongs to estimating and the president, not the person running PMs, and it delays the change order material that actually lands.",
+  "stopped_reading_at": "Invented example slide ($70M firm). I skimmed the 30-day plan and the close."
+}
