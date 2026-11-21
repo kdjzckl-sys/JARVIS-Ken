@@ -32,6 +32,7 @@ is a DENY.
 from __future__ import annotations
 
 import datetime as dt
+import importlib.util
 import json
 import random
 import re
@@ -173,30 +174,84 @@ def _d(v: str) -> dt.date | None:
 CLASH = ("score", "_lib", "gate", "human_voice", "send_day")
 _MODS: dict[str, object] = {}
 
+# ultron RG6-P1-2 (2026-11-20): MANIFEST pins each gate's SOURCE FILE, but `__import__(name)`
+# resolves a NAME, and in one sys.path directory a package dir (`gate/__init__.py`), an
+# extension module (`human_voice.<tag>.pyd`) or a stdlib-named file beats or joins the pinned
+# `.py`. So every gate, and every repo sibling it imports, is loaded from its EXACT pinned path
+# (spec_from_file_location), never searched for. Each gate's siblings are pre-loaded into
+# sys.modules inside the CLASH scope, so the gate's own `import score` / `from _lib import ...`
+# binds to the exact file. sys.path is restored after the load (the gates insert their own dirs),
+# so a later stdlib import can't be answered from a gate dir.
+GATE_DEPS: dict[str, tuple[tuple[str, Path], ...]] = {
+    "human_voice": (("_lib", SLOP / "_lib.py"), ("score", SLOP / "score.py")),
+    "outreach_gate": (("score", OUTREACH / "score.py"),),
+    "slop_score": (("_lib", SLOP / "_lib.py"),),
+    "send_day": (("score", OUTREACH / "score.py"), ("gate", OUTREACH / "gate.py")),
+}
 
-def _scoped(dirpath: Path, name: str, warm=None):
-    saved = {n: sys.modules.pop(n) for n in CLASH if n in sys.modules}
-    sys.path.insert(0, str(dirpath))
+
+def _load_exact(name: str, path: Path):
+    """Load module `name` from exactly `path` and register it in sys.modules."""
+    if path.suffix != ".py" or not path.is_file():
+        raise GateUnavailable(f"{name}: pinned source {path} is missing")
+    spec = importlib.util.spec_from_file_location(name, str(path))
+    if spec is None or spec.loader is None:
+        raise GateUnavailable(f"{name}: no loader for {path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
     try:
-        mod = __import__(name)
+        spec.loader.exec_module(mod)
+    except BaseException:
+        sys.modules.pop(name, None)
+        raise
+    return mod
+
+
+def _scoped(dirpath: Path, name: str, warm=None, deps: tuple = ()):
+    saved = {n: sys.modules.pop(n) for n in CLASH if n in sys.modules}
+    saved_path = list(sys.path)
+    try:
+        for dn, dp in deps:
+            _load_exact(dn, Path(dp))
+        mod = _load_exact(name, Path(dirpath) / f"{name}.py")
         if warm:
             warm(mod)
         return mod, {n: sys.modules[n] for n in CLASH if n in sys.modules}
     except Exception as exc:  # noqa: BLE001  any failure = gate unavailable
         raise GateUnavailable(f"{name} failed to load from {dirpath}: {exc!r}") from exc
     finally:
-        try:
-            sys.path.remove(str(dirpath))
-        except ValueError:
-            pass
+        sys.path[:] = saved_path
         for n in CLASH:
             sys.modules.pop(n, None)
         sys.modules.update(saved)
 
 
+class _bound:
+    """Run a gate call with ITS family (the exact-file siblings it was loaded with) in
+    sys.modules, and sys.path restored after. human_voice._slop_rules re-imports `_lib` and
+    `score` BY NAME on every call (and inserts bin/slop into sys.path each time); inside this
+    scope those names hit the exact modules, outside it a package dir would win."""
+
+    def __init__(self, key: str):
+        self.key = key
+
+    def __enter__(self):
+        self.saved = {n: sys.modules.pop(n) for n in CLASH if n in sys.modules}
+        self.saved_path = list(sys.path)
+        sys.modules.update(_MODS.get(self.key + ".family") or {})
+        return self
+
+    def __exit__(self, *exc):
+        sys.path[:] = self.saved_path
+        for n in CLASH:
+            sys.modules.pop(n, None)
+        sys.modules.update(self.saved)
+        return False
+
+
 def _get(key: str, dirpath: Path, name: str, warm=None):
     if key not in _MODS:
-        mod, family = _scoped(dirpath, name, warm)
+        mod, family = _scoped(dirpath, name, warm, GATE_DEPS.get(key, ()))
         _MODS[key] = mod
         _MODS[key + ".family"] = family
     return _MODS[key]
@@ -212,6 +267,22 @@ def human_voice():
 
 def outreach_gate():
     return _get("outreach_gate", OUTREACH, "gate")
+
+
+def preload_gates() -> list[str]:
+    """Load every gate now (exact files), so the origin audit sees the whole set before any
+    Chrome starts. Returns problems (a gate that won't load), never raises."""
+    out = []
+    for fn in (human_voice, outreach_gate,
+               lambda: _get("slop_score", SLOP, "score"),
+               lambda: _get("send_day", SEND_DAY, "send_day")):
+        try:
+            fn()
+        except GateUnavailable as exc:
+            out.append(f"gate unavailable: {exc}")
+        except Exception as exc:  # noqa: BLE001
+            out.append(f"gate load error: {exc!r}")
+    return out
 
 
 def outreach_score():
@@ -804,7 +875,9 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
     # OUTCRY spec) is never a silent drop: the reason goes back with the draft.
     try:
         hv = human_voice()
-        for why in hv.check_voice(subject, body):
+        with _bound("human_voice"):          # RG6-P1-2: its by-name slop import binds the exact files
+            voice = list(hv.check_voice(subject, body))
+        for why in voice:
             r.append(f"human_voice: {why}")
     except GateUnavailable as exc:
         hv = None
@@ -841,8 +914,9 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
             r.append(f"{len(mine & theirs) / len(mine):.0%} of the personal paragraph is shared with other drafts/sent mail "
                      f"(max {BATCH_MAX_SHARE:.0%})")
     if hv is not None:
-        share = hv.batch_boilerplate([body] + [x.get("body", "") for x in live if x.get("id") != slug],
-                                     history=sent_bodies)[0]
+        with _bound("human_voice"):
+            share = hv.batch_boilerplate([body] + [x.get("body", "") for x in live if x.get("id") != slug],
+                                         history=sent_bodies)[0]
         if share > BODY_MAX_SHARE:
             r.append(f"{share:.0%} of the whole body is shared with other drafts/sent mail (max {BODY_MAX_SHARE:.0%}): "
                      "the template outweighs the person")

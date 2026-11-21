@@ -74,7 +74,7 @@ below is used.
 
 > The job is to recommend an investment to a team that can say no. That is the part of investing I've actually done, and I'd like to do it where the pool is a $2.7 billion endowment instead of a student fund.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it in committee. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage — diligence at volume, on a clock, on businesses rather than managers, which is the half of your process I haven't seen yet.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover industrials, and wrote the thesis behind our 200-share position in Merck, then defended it in committee. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage — diligence at volume, on a clock, on businesses rather than managers, which is the half of your process I haven't seen yet.
 >
 > On the data side of the role: I run an AI implementation consultancy and built its pipeline myself — 970+ verified targets on a Node, Python and Postgres backend, with an evidence gate that scores every record before it moves. Maintaining an investment database and pulling what the team needs out of it is work I already do daily.
 >

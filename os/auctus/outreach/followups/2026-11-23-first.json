@@ -1,0 +1,35 @@
+{
+ "_about": "First emails rewritten by hand on Kenneth's 'draft today's desk emails' (desk 2026-11-23, rows marked REWRITE). All three were held 11-12 for no strong dated signal; each opens on one plain, sourced fact about the firm instead. followup_drafts.ps1 adds the signature + postal address + opt-out. Nothing here sends.",
+ "built": "2026-11-20",
+ "for": "2026-11-23",
+ "footer_lines": [],
+ "drafts": [
+  {
+   "lead": "berkshire-global-advisors",
+   "company": "Berkshire Global Advisors",
+   "to": "jmitchell@berkshireglobal.com",
+   "step": 1,
+   "subject": "Six mandates since July",
+   "fact_source": "firm's own transaction posts 2026-07-09..2026-10-01 (BMW 2026-10-15-njny-ib-pe); team size from the firm team page",
+   "body": "Hi Julie,\n\nI'm Kenneth Lionel and I run Auctus Systems & Ops, an AI consultancy in Hoboken. Berkshire Global has posted six exclusive mandates since July, Spire, Ironbark and ORIX among them, on a team of about 26. When deal flow runs that hot, the strain usually lands on operations: buyer lists, data rooms and status updates rebuilt by hand for every mandate.\n\nDo you have 20 minutes on Tuesday at 2pm? If not, any open time is here: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outlook&utm_content=fin\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "ed-ryan-real-estate-group",
+   "company": "Ed Ryan Real Estate Group",
+   "to": "eryan@edryanrealestategroup.com",
+   "step": 1,
+   "subject": "After Paige's LIBOR election",
+   "fact_source": "LIBOR news page, election announced 2026-06-24 (BMW, verified first-hand); ~19 licensees per NY DOS",
+   "body": "Hi Ed,\n\nI'm Kenneth Lionel and I run Auctus Systems & Ops, an AI consultancy in Hoboken. Congratulations to Paige on her election as LIBOR's 2027 Secretary/Treasurer. With about 19 agents working Long Island, the leads that come in at night and on weekends are usually the ones that slip, and catching those is the first thing we set AI up to do.\n\nDo you have 20 minutes on Wednesday at 12:30? If not, any open time is here: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outlook&utm_content=re\n\nBest,\nKenneth"
+  },
+  {
+   "lead": "patrick-parker-realty",
+   "company": "Patrick Parker Realty",
+   "to": "pparker@patrickparkerrealty.com",
+   "step": 1,
+   "subject": "Two offices, one broker-owner",
+   "fact_source": "patrickparkerrealty.com/agents/ re-read by BMW 2026-08-12: Bradley Beach + Oakhurst offices, no ops or transaction-coordinator seat on the roster",
+   "body": "Hi Patrick,\n\nI'm Kenneth Lionel and I run Auctus Systems & Ops, an AI consultancy in Hoboken. You run two offices, Bradley Beach and Oakhurst, and the roster on your site doesn't show a transaction coordinator, so I'd guess a lot of the coordination lands on you. That's the work we set AI up to take off a broker-owner's desk.\n\nDo you have 20 minutes on Tuesday at 4pm? If not, any open time is here: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outlook&utm_content=re\n\nBest,\nKenneth"
+  }
+ ]
+}

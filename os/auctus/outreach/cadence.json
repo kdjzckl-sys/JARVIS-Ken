@@ -1,25 +1,33 @@
 {
   "_what": "The Auctus outreach cadence. desk.py reads this file; change the numbers here, not in code. Day = business days after the lead's first touch (day 0). Nothing here sends: every step is a line on Kenneth's daily desk.",
-  "_written": "2026-11-20 by TORQUE, on Kenneth's 'create a system of outreach for Auctus'.",
+  "_written": "2026-11-20 by TORQUE, on Kenneth's 'create a system of outreach for Auctus'. Same day, later: Kenneth 'the system i meant is for the outreach to have multiple emails after the first email to get them to work with Auctus' -> five emails over 17 business days, each with one job (followup.py writes 2-5 from sequence.json).",
   "steps": [
     {"id": "call-1",  "day": 0,  "channel": "call",     "what": "First call. Ask for the decision-maker by name. Never leave your number with a gatekeeper: ask when they're in and call back then."},
     {"id": "email-1", "day": 0,  "channel": "email",    "what": "Signal-first email (subject 7 words or fewer, specific to the signal; identity line, signal line, one value line, a day and time ask). Saved to SHU Outlook Drafts; Kenneth sends."},
     {"id": "li-1",    "day": 0,  "channel": "linkedin", "what": "Connection request, no pitch. A short note naming the signal is fine."},
     {"id": "call-2",  "day": 2,  "channel": "call",     "what": "Second call, at a different time of day than the first (morning vs afternoon)."},
-    {"id": "email-2", "day": 3,  "channel": "email",    "what": "Reply in the same thread: two or three lines, one new fact about them or one concrete first step, a day and time."},
+    {"id": "email-2", "day": 3,  "channel": "email",    "what": "Follow-up 2, in the thread: the bump. One question about where their customers wait, and a day and time."},
     {"id": "li-2",    "day": 5,  "channel": "linkedin", "what": "If the request was accepted: a short DM that refers to the email, no link. If not accepted, skip."},
     {"id": "call-3",  "day": 6,  "channel": "call",     "what": "Third call. If you get voicemail, leave one 20-second message naming the signal and a day you'll call back."},
-    {"id": "email-3", "day": 8,  "channel": "email",    "what": "Close-out in the same thread: 'I'll stop here unless it's useful later.' Two lines."},
-    {"id": "call-4",  "day": 10, "channel": "call",     "what": "Last call. Then the sequence ends."}
+    {"id": "email-3", "day": 7,  "channel": "email",    "what": "Follow-up 3, in the thread: the value. Offer the Four Leaks playbook for their sector (offer it, don't attach it). A yes is a reply: lambo takes over."},
+    {"id": "call-4",  "day": 10, "channel": "call",     "what": "Last call. After this the sequence is email only."},
+    {"id": "email-4", "day": 12, "channel": "email",    "what": "Follow-up 4, in the thread: the offer. What working together looks like: a fixed-fee diagnostic on their own records, the fee credited to the build. No price in writing (it's quoted on the call)."},
+    {"id": "email-5", "day": 17, "channel": "email",    "what": "Follow-up 5, in the thread: the close-out. Stop, and leave a one-word way back ('leaks')."}
   ],
+  "min_gap_bdays": {
+    "_why": "Emails in one thread never land closer than 3 business days apart, even when an earlier one went late. A late follow-up pushes the rest back instead of stacking them.",
+    "email": 3,
+    "call": 1,
+    "linkedin": 3
+  },
   "end": {
     "rest_business_days": 40,
-    "what": "After call-4 the lead rests. It re-enters only on a NEW dated signal or after the rest period, as a re-engage."
+    "what": "After follow-up 5 (business day 17) the lead rests. It re-enters only on a NEW dated signal or after the rest period, as a re-engage."
   },
   "stop_on": [
-    "any reply, callback request or booking -> lambo owns it, every channel goes quiet",
+    "any reply, callback request or booking -> lambo owns it, every channel goes quiet (desk.py reads the SHU Inbox through the index)",
     "not interested / remove me / do not call -> stage lost, never re-enter",
-    "bounce or opt-out on email -> email channel off for good (CAN-SPAM)",
+    "bounce or opt-out on email -> email channel off for good (CAN-SPAM); a bounce in the SHU Inbox counts before it reaches suppression.txt",
     "bad or wrong number -> phone channel off until a new number is verified",
     "stage moves past contacted"
   ],

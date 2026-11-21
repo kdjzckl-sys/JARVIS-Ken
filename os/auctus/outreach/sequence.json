@@ -1,0 +1,287 @@
+{
+  "_what": "The copy for follow-ups 2-5, the emails that come after the first one. followup.py fills these in per lead and saves them as replies inside the original SHU Outlook thread (Drafts only; Kenneth sends). Each follow-up has one job: 2 = the bump (one question about where their customers wait), 3 = the value (offer the Four Leaks playbook), 4 = the offer (what working together looks like), 5 = the close-out (stop, leave a one-word way back).",
+  "_written": "2026-11-20 by TORQUE, on Kenneth's 'the system i meant is for the outreach to have multiple emails after the first email to get them to work with Auctus'.",
+  "_rules": [
+    "Kenneth's shape (Oct 20, 11-12): short, plain, his own words, a day-and-time ask. No 'Quick call about', no stacked hooks, no paraphrasing their posts.",
+    "No price in writing: the diagnostic fee is quoted on the call (decisions/2026-11-18-auctus-diagnostic-size-tiers.md; the live site shows none either).",
+    "No proof Auctus doesn't have: no client names, no results, no case studies, no statistics.",
+    "Each step is a layout plus interchangeable parts. followup.py tries every combination for a lead and keeps the one that shares the fewest five-word runs with the day's batch and the last 30 days of the same step (human_voice.batch_boilerplate, max 30%), so two leads comparing notes don't see the same email."
+  ],
+  "footer": {
+    "_why": "Same footer as Kenneth's approved first emails (Drafts > Auctus send N): postal address and an opt-out line, both required on commercial email (CAN-SPAM). The address is read from bin/outbound/gate.config.json at run time, never copied here.",
+    "lines": [
+      "--",
+      "Auctus Systems & Ops, {address}",
+      "If you'd rather not hear from me, reply and I won't email again."
+    ]
+  },
+  "booking_link": "https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outlook&utm_content=fu{n}",
+  "ask_times": {
+    "ET": [
+      "12:30",
+      "2",
+      "4"
+    ],
+    "PT": [
+      "10 Pacific",
+      "1 Pacific"
+    ]
+  },
+  "ask_skip_days": [
+    "2026-11-27",
+    "2026-12-24",
+    "2026-12-31"
+  ],
+  "history_days": 30,
+  "steps": {
+    "2": {
+      "job": "the bump",
+      "layouts": [
+        "{opener} {q}\n\n{bridge}\n\n{ask}",
+        "{opener} {q} {bridge}\n\n{ask}"
+      ],
+      "parts": {
+        "opener": [
+          "Following up on my note from {when}.",
+          "Circling back on my email from {when}.",
+          "Coming back to my note from {when}.",
+          "Picking up where my email from {when} left off."
+        ],
+        "bridge": [
+          "That's usually the first thing we fix.",
+          "That gap is usually where we start.",
+          "It's the first thing we look at."
+        ],
+        "ask": [
+          "Would {d1} or {d2} at {time} work for 20 minutes?",
+          "Do you have 20 minutes {d1} or {d2} at {time}?",
+          "Could we talk for 20 minutes {d1} or {d2} at {time}?"
+        ]
+      }
+    },
+    "3": {
+      "job": "the value",
+      "layouts": [
+        "{frame}\n\n{offer}"
+      ],
+      "parts": {
+        "frame": [
+          "Most angry reviews of a {noun} aren't about {not_about}. They're about four things: {four}.",
+          "When {who} leave a bad review for a {noun}, it's usually not about {not_about}. It comes down to four things: {four}.",
+          "Something I keep seeing in reviews: the complaint about a {noun} is rarely {not_about}. It's almost always one of four things: {four}."
+        ],
+        "four": [
+          "nobody called back, nobody showed up on time, {leak3}, and nobody explained what was going on",
+          "a call nobody returned, someone who showed up late, {leak3_noun}, or no one explaining what came next",
+          "unreturned calls, missed times, {leak3_noun}, and no updates while it was happening"
+        ],
+        "offer": [
+          "I wrote a short playbook on fixing each one for {plural}. Want me to send it over?",
+          "I put the fix for each into a short playbook for {plural}. Should I send you a copy?",
+          "There's a short playbook on fixing all four, written for {plural}. Happy to send it if it's useful."
+        ]
+      }
+    },
+    "4": {
+      "job": "the offer",
+      "layouts": [
+        "{intro} {method} {fee}\n\n{ask} {fallback}"
+      ],
+      "parts": {
+        "intro": [
+          "To make it concrete, here's how we'd start.",
+          "Here's what working together would look like.",
+          "In case it helps, here's the first step."
+        ],
+        "method": [
+          "We go through {data}, find where {who} are waiting or dropping off, and hand you the fixes ranked by what each one costs you.",
+          "A short diagnostic on {data}: where {who} wait, where they drop off, and what that costs you, ranked.",
+          "We read {data}, mark every place {who} were left waiting, and put a cost next to each fix."
+        ],
+        "fee": [
+          "It's a fixed fee, credited to the build if you keep going.",
+          "The fee comes off the build if you go ahead.",
+          "It's one fixed fee, and it's credited if you build with us."
+        ],
+        "ask": [
+          "Would {d1} or {d2} at {time} work for 20 minutes?",
+          "Do you have 20 minutes {d1} or {d2} at {time}?",
+          "Could we talk for 20 minutes {d1} or {d2} at {time}?"
+        ],
+        "fallback": [
+          "If not, any open time is here: {link}",
+          "Otherwise, any open time is here: {link}"
+        ]
+      }
+    },
+    "5": {
+      "job": "the close-out",
+      "layouts": [
+        "{stop} {back}"
+      ],
+      "parts": {
+        "stop": [
+          "I'll stop here so I'm not crowding your inbox.",
+          "This is my last note on it.",
+          "I won't keep filling your inbox."
+        ],
+        "back": [
+          "If {leak5} ever moves up your list, reply \"leaks\" and I'll send the playbook.",
+          "If {leak5} becomes a priority, just reply \"leaks\" and I'll send over the playbook for {plural}.",
+          "If {leak5} comes up later, a one-word reply (\"leaks\") gets you the playbook."
+        ]
+      }
+    }
+  },
+  "sectors": {
+    "_how": "followup.py checks each sector that carries its own 'match' first (healthcare, private-equity, property-management), then the playbook's matcher (os/auctus/playbook/render.py match_sector). Anything unmatched gets 'default'.",
+    "real-estate": {
+      "noun": "brokerage",
+      "plural": "brokerages",
+      "who": "buyers and sellers",
+      "not_about": "the house",
+      "leak3": "the numbers changed",
+      "leak5": "weekend lead follow-up",
+      "data": "your last 90 days of leads, showing requests and missed calls",
+      "q": [
+        "When a buyer inquiry comes in on a Saturday night, how long until someone on your team calls back?",
+        "When a portal lead lands while the listing agent is at a showing, who picks it up, and how fast?",
+        "When someone fills out the contact form on your site after hours, who sees it first, and when?",
+        "When a seller asks how their listing is doing, how long does it take your team to pull an answer together?"
+      ],
+      "leak3_noun": "numbers that changed"
+    },
+    "property-management": {
+      "match": "property maint|\\bHOA\\b|homeowners association|association manag|landlord",
+      "noun": "property manager",
+      "plural": "property management firms",
+      "who": "tenants and owners",
+      "not_about": "the building",
+      "leak3": "the bill changed",
+      "leak5": "after-hours call coverage",
+      "data": "your last 90 days of tenant calls, work orders and owner emails",
+      "q": [
+        "When owner and tenant calls come in after the office closes, does someone pick up, or do they go to voicemail?",
+        "When a tenant reports a leak at night, how long until they hear back from a person?",
+        "When an owner asks for the month's numbers, how many people touch that report before it goes out?",
+        "When a work order is waiting on a vendor, how does the tenant hear what's happening?"
+      ],
+      "leak3_noun": "bills that changed"
+    },
+    "construction": {
+      "noun": "contractor",
+      "plural": "contractors",
+      "who": "homeowners",
+      "not_about": "the work",
+      "leak3": "the quote changed",
+      "leak5": "quote follow-up",
+      "data": "your last 90 days of quote requests, job calls and change orders",
+      "q": [
+        "When a homeowner calls for a quote while your crew is on a job, who calls them back, and how fast?",
+        "When a job runs past the quote, how does the customer find out, and when?",
+        "When a lead comes in through your site on a weekend, how long until someone calls them?",
+        "When the schedule slips a day, how does the homeowner hear about it?"
+      ],
+      "leak3_noun": "quotes that changed"
+    },
+    "title-escrow": {
+      "noun": "title company",
+      "noun_escrow": "escrow company",
+      "plural": "title and escrow companies",
+      "who": "agents and buyers",
+      "not_about": "the closing itself",
+      "leak3": "the fees changed",
+      "leak5": "file status updates",
+      "data": "your last 90 days of file status requests and closing-date changes",
+      "q": [
+        "When an agent or a buyer asks where a file stands, how many people does it take to answer?",
+        "When a closing date moves, how do the buyer, the seller and both agents find out?",
+        "When a lender sends a condition late in the week, how fast does it reach the person who can clear it?",
+        "How many emails does a typical file take between contract and closing just to answer where things stand?"
+      ],
+      "leak3_noun": "fees that changed"
+    },
+    "wealth-advisory": {
+      "noun": "advisory firm",
+      "plural": "wealth and advisory firms",
+      "who": "clients",
+      "not_about": "returns",
+      "leak3": "the fees weren't what they expected",
+      "leak5": "client follow-up",
+      "data": "your last 90 days of client requests and onboarding paperwork",
+      "q": [
+        "When a client emails a question late on a Friday, how long before they hear back, and who tracks it?",
+        "When a new client is onboarding, how many times does someone on your team chase the same paperwork?",
+        "When a prospect books an intro call, how many emails does it take to get it on the calendar?",
+        "When a client asks for a document, how long does it usually take to get it to them?"
+      ],
+      "leak3_noun": "fees they didn't expect"
+    },
+    "professional-services-distribution": {
+      "noun": "firm",
+      "plural": "professional services firms",
+      "who": "clients",
+      "not_about": "the work itself",
+      "leak3": "the bill changed",
+      "leak5": "intake follow-up",
+      "data": "your last 90 days of client inquiries and intake",
+      "q": [
+        "When a new client inquiry comes in through your site, how long until someone calls back?",
+        "When a client asks where their matter stands, how many people does it take to answer?",
+        "When a client calls while their contact is out, who picks it up, and how fast?",
+        "When a quote or engagement letter goes out, who follows up if nobody answers?"
+      ],
+      "leak3_noun": "bills that changed"
+    },
+    "healthcare": {
+      "match": "health|medical|clinic|dental|physician|patient|pediatric|urgent care|FQHC",
+      "noun": "practice",
+      "plural": "health centers and practices",
+      "who": "patients",
+      "not_about": "the care",
+      "leak3": "the bill wasn't what they expected",
+      "leak5": "missed-call coverage",
+      "data": "your phone and scheduling logs from the last 90 days",
+      "q": [
+        "When the front desk is on another line, how many patient calls go to voicemail, and who calls them back?",
+        "When a patient calls to reschedule after hours, how long until someone gets back to them?",
+        "When a referral comes in by fax or email, how long until the patient gets a call to book?",
+        "How many of the calls that hit voicemail at lunch get a call back the same day?"
+      ],
+      "leak3_noun": "bills they didn't expect"
+    },
+    "private-equity": {
+      "match": "private equity|capital partners|portfolio compan|PE-backed|growth equity|buyout",
+      "noun": "portfolio company",
+      "plural": "middle-market companies",
+      "who": "customers",
+      "not_about": "the product",
+      "leak3": "the quote changed",
+      "leak5": "the portfolio review",
+      "data": "one portfolio company's last 90 days of calls, quotes and service tickets",
+      "q": [
+        "Across your portfolio, which company loses the most customers between the first call and the first job?",
+        "Which of your portfolio companies has the slowest response to a new customer inquiry?",
+        "When you look at a new platform, how do you see how fast it answers a customer today?",
+        "Which portfolio company would you most want to see a missed-call count for?"
+      ],
+      "leak3_noun": "quotes that changed"
+    },
+    "default": {
+      "noun": "business",
+      "plural": "companies like yours",
+      "who": "customers",
+      "not_about": "the work",
+      "leak3": "the quote changed",
+      "leak5": "missed-call coverage",
+      "data": "your last 90 days of calls, inquiries and quotes",
+      "q": [
+        "When a new customer calls and nobody's free to pick up, what happens to that call?",
+        "When a customer asks where their order or job stands, how many people does it take to answer?",
+        "When a quote goes out and nobody answers, who follows up, and when?",
+        "How many of the calls that hit voicemail get a call back the same day?"
+      ],
+      "leak3_noun": "quotes that changed"
+    }
+  }
+}

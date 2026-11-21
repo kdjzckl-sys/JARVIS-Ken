@@ -4,12 +4,12 @@ Built 2026-11-20 from disk only. **DRAFT ONLY.** Kenneth edits and submits every
 
 This file is the only fact source for every Auctus application (YC, speedrun, ERA, Techstars, NJSBDC, Pirates, GSEA and the rest). **When a fact changes, change it here first, then in each draft.** A program answer can be shorter than the core. It can't say more than the core, and it can't use a number the core doesn't carry.
 
-**The existing Auctus drafts are stale on positioning and price.** `os/career/applications/2026-11-01-speedrun-tigerlaunch-auctus.md` and `2026-11-02-yc-w27-auctus-answers.md` lead with a commercial-lender lead engine, "priced on output and results" and a $2,499 Diagnostic. Since then Kenneth chose "AI consultancy for mid-market companies" (2026-11-13/14, `os/auctus/positioning/2026-11-13-ai-consultancy.md`), priced the Diagnostic in three tiers from $2,500 (2026-11-18, `decisions/2026-11-18-auctus-diagnostic-size-tiers.md`), and the 10-19 review found "paid on results" to be a false offer (`os/auctus/MEMORY.md`, 2026-10-19). Re-adapt from this file before reusing any of them.
+**The existing Auctus drafts are stale on positioning and price.** `os/career/applications/2026-11-01-speedrun-tigerlaunch-auctus.md` and `2026-11-02-yc-w27-auctus-answers.md` are stale. The speedrun/TigerLaunch draft leads with the lender engine and "priced on output and results"; the YC draft leads with "AI growth operators" and the lender engine. Both predate the $2,499 site price, which is stale. Since then Kenneth chose "AI consultancy for mid-market companies" (2026-11-13/14, `os/auctus/positioning/2026-11-13-ai-consultancy.md`), priced the Diagnostic in three tiers from $2,500 (2026-11-18, `decisions/2026-11-18-auctus-diagnostic-size-tiers.md`), and the 10-19 review found "paid on results" to be a false offer (`os/auctus/MEMORY.md`, 2026-10-19). Re-adapt from this file before reusing any of them.
 
 ## Rules
 
 - The number goes in the first line. Every number carries its date window and a source path. Counts, never a percentage without a denominator.
-- Revenue is always three separate lines: signed, invoiced, collected (section 5). Pipeline and estimates live on their own line and are never added to revenue (Kenneth, 2026-11-01, `os/auctus/2026-11-01-hot-pipeline.md`).
+- Revenue is always three separate lines: signed, invoiced, collected (section 5). Pipeline and estimates live on their own line and are never added to revenue (TORQUE's record, `os/auctus/2026-11-01-hot-pipeline.md` and `os/auctus/MEMORY.md` 2026-11-01; the signed/invoiced/collected split is this core's own convention).
 - Solo and full-time student are stated plainly, with the defusal right after (section 6).
 - No hype words, no em dashes, no ranking claims ("#1", "top"). "#1 on-the-rise AI firm in NJ" failed substantiation (`os/auctus/MEMORY.md`, 2026-10-21).
 - Class A: client and prospect names never appear. Describe by segment ("a NJ real-estate brokerage", "a commercial lender"). **Named public references approved by Kenneth: none on record (2026-11-20).** A name only enters this file when Kenneth approves it in writing here.
@@ -39,9 +39,9 @@ Entity as stated on forms: Auctus Systems & Ops, Hoboken NJ, founded January 202
 
 ## 3. Customer
 
-- **Target (Kenneth, 2026-11-12/14):** mid-market, $10M-$1B revenue (NCMM definition), any industry, Hoboken and Tri-State first, nationwide remote. Buyers: CEO, COO, or a PE operating partner. Source: `os/auctus/2026-11-12-upmarket-10mm-segment.md`; `os/auctus/playbook/2026-11-17-offer-post.md`.
+- **Target (Kenneth, 2026-11-12/14):** mid-market, $10M-$1B revenue (NCMM definition), any industry, Hoboken and Tri-State first, nationwide remote. Buyers: CEO, COO, or a PE operating partner. Source: `os/auctus/2026-11-12-upmarket-10mm-segment.md`; `os/auctus/playbook/2026-11-17-offer-post.md`; `os/auctus/positioning/2026-11-13-ai-consultancy.md` (Tri-State first, nationwide remote).
 - **First niches under test (mercedes, 2026-11-15, not ratified):** PE-backed architecture/engineering and environmental engineering firms; PE or growth-backed RIAs; PE-backed CPA and tax firms. Source: `os/auctus/2026-11-15-pe-vc-niches/niches.md`.
-- **Beachhead sentence for forms:** "Owner-led and PE-backed mid-market firms in the NJ/NY area, $10M and up, with multiple locations or a services workflow they can measure."
+- **Beachhead sentence for forms (TORQUE draft, awaiting Kenneth's approval; geography is Hoboken and Tri-State first, nationwide remote, per the positioning file):** "Owner-led and PE-backed mid-market firms, Hoboken and Tri-State first, $10M and up, with multiple locations or a services workflow they can measure."
 - Buyers to date: none. The customer is a segment, not a roster.
 
 ## 4. Offer and price tiers
@@ -58,12 +58,12 @@ Source for every row: `decisions/2026-11-18-auctus-diagnostic-size-tiers.md` (20
 | Managed | optional | from $2,500 per month, 6-month initial term | ongoing |
 
 - The full Diagnostic fee is credited to the build (decision 2026-11-18). No tier promises an outcome.
-- Build and Managed rungs are from `os/auctus/rates/README.md` (published ladder; "unchanged" per the 2026-11-18 decision).
+- Build and Managed rungs are from `os/auctus/rates/README.md` (internal ladder, carried unchanged by Kenneth's 2026-11-18 decision; not on the public site).
 - The Diagnostic fee is not refundable, before or after kickoff (Kenneth, 2026-11-14, `os/auctus/MEMORY.md`).
 - The free 20-minute call is the front door, ratified 2026-10-07 (`os/auctus/MEMORY.md`).
 - **The tiers are untested.** Nobody has bought any tier. The $15,000 figure came from scaling the $2,500 rung by days of work, not from a market benchmark (decision 2026-11-18, "What could not be resolved"). Kill check 2027-02-18.
 - **Do not state a price on the public site or as a published price.** auctussystemsops.com shows no Diagnostic price; the fee is quoted on the call (decision 2026-11-18; Kenneth 2026-10-17).
-- **Not in the core (not carried by a newer source):** "Run from $900/month" (staged, unratified, `os/auctus/2026-10-04-offer-shape-proposal.md`); the 2026-10-18 "first three clients at 50% off" (`os/auctus/MEMORY.md`), whose status after the 11-18 tiers is not on record; the $2,499 figure (replaced by $2,500, 2026-11-18). Ask Kenneth before using any of them.
+- **Not in the core (not carried by a newer source):** "Run from $900/mo" (named by Kenneth 2026-11-12 in `os/auctus/2026-11-12-upmarket-10mm-segment.md`; neither re-ratified nor superseded by the 2026-11-18 decision; ask Kenneth whether it survives the tiers); the 2026-10-18 "first three clients at 50% off" (`os/auctus/MEMORY.md`), whose status after the 11-18 tiers is not on record; the $2,499 figure (replaced by $2,500, 2026-11-18). Ask Kenneth before using any of them.
 
 ## 5. Traction
 
@@ -71,7 +71,7 @@ Source for every row: `decisions/2026-11-18-auctus-diagnostic-size-tiers.md` (20
 
 | Line | Amount | Window and source |
 |---|---|---|
-| Signed | none on record | As of 2026-11-20. No signed client agreement on disk. `os/auctus/MEMORY.md` 2026-11-01 ("still ZERO paying clients"). |
+| Signed | unknown | As of 2026-11-20. Agreements (MSA, DPA) were generated for one prospect (an unnamed NJ brokerage) and whether they were sent or signed is unanswered (`os/auctus/MEMORY.md` 2026-11-14). Ask Kenneth before stating "none". Separately, "still ZERO paying clients" (MEMORY 2026-11-01). |
 | Invoiced | none on record | As of 2026-11-20. `os/auctus/ledger/` holds `ledger.py` only: no installs, retainers or invoices file exists. Board line: "$0 ledger revenue" (`os/career/2026-11-20-startup-programs-board.md`). |
 | Collected | none on record, $0 | As of 2026-11-20. Same sources. The 2026-08-24 "won $3,000" was a verbal close and was **never paid** (Kenneth, 2026-11-01); it never counts as revenue. |
 
@@ -81,32 +81,32 @@ Funding: none; self-funded; no investment taken, no entity (Kenneth, 2026-11-01;
 
 - A commercial lender, unnamed: $35,000 to $50,000 per month for 50,000 leads per month, stated by Kenneth 2026-11-01. The client has heard the figure. Unsigned. Kenneth says it can't be produced on his current hardware. Source: `os/auctus/2026-11-01-hot-pipeline.md`. This is a lead-supply proposal, not the current Diagnostic offer.
 - Three real-estate trials (one a NJ brokerage reopened 2026-11-01): 10 free leads each, then a monthly fee "not fully determined, lets say 5-10k monthly", an estimate never quoted to a client. Source: same file. Counts as $0.
-- "Four projects in negotiation, upwards of $80k per month" is Kenneth's own estimate of all four if they close (2026-11-02, `os/career/applications/2026-11-02-yc-w27-auctus-answers.md`). Use only in that framing, never as pipeline value or revenue.
+- "Upwards of 80k per month according to my calculations" is Kenneth's own estimate for four projects in negotiation if they close (2026-11-02, `os/career/applications/2026-11-01-speedrun-tigerlaunch-auctus.md` line 94; the YC file words it "about $80k/mo by Kenneth's estimate"). Use only in that framing, never as pipeline value or revenue.
 - Status of all of the above after 2026-11-02 is not on record. Ask Kenneth before quoting any of it on a new form.
 
 ### Activity counts (each with its window)
 
-- 2026-11-16 to 2026-11-20 (W47): qualified calls 0; 42 calls dialed (22 voicemail, 2 gatekeeper, 2 callback asked, 14 other); 6 emails from the SHU mailbox; 0 LinkedIn touches; 0 replies, 0 booked, 0 held. Source: `os/auctus/MEMORY.md` 2026-11-20 readout.
+- 2026-11-16 to 2026-11-20 (W47): qualified calls 0; 42 calls dialed (breakdown sums to 40 in the source: 22 voicemail, 2 gatekeeper, 2 callback asked, 14 other; unreconciled until recounted from the lambo log.csv); 6 emails from the SHU mailbox; 0 LinkedIn touches; 0 replies, 0 booked, 0 held. Source: `os/auctus/MEMORY.md` 2026-11-20 readout.
 - 2026-06 to 2026-11-02: 1,428 businesses sourced with a named decision-maker; 250 worked. Source: `os/career/applications/2026-11-02-yc-w27-auctus-answers.md` (TORQUE, deals.json).
-- 2026-10-20 email test: 7 sent, 5 hard-bounced, 2 delivered, 0 replies (read 2026-10-27). The email lane was killed that day and is held until a mailbox verifier exists. Source: `os/auctus/2026-10-27-bounce-kill.md`; `os/auctus/MEMORY.md` 2026-11-20.
+- 2026-10-20 email test: 7 sent, 5 hard-bounced, 2 delivered, 0 replies (read 2026-10-27). The automated Gmail send lane has been killswitched since 2026-10-27, pending a mailbox verifier. Manual sends from the SHU mailbox continue (6 in W47, 12 touches in W46; MEMORY 2026-11-20). Source: `os/auctus/2026-10-27-bounce-kill.md`; `os/auctus/MEMORY.md` 2026-11-20.
 - Inbound: 0 of 1,303 deals were inbound (2026-10-06, `os/auctus/MEMORY.md`). Free-call slots Fri 10-30 and Sat 10-31: 0 bookings (2026-10-26). Booked, held, bought from the free call: 0 on record for 2026-10-07 to 2026-11-20.
-- Content: 11 Bottleneck issues staged or published; four posted to the Auctus LinkedIn company page on 2026-11-20 (Issues 08, 09, 10 and an MBA Q3 post). Reels: 0 posted, 287 rendered and unposted (2026-11-20). No audience figure is on record for 2026-11. Source: `os/auctus/MEMORY.md` 2026-11-20.
+- Content: 11 Bottleneck issues published (01-11, `bin/newsletter/bodies`), plus 2 staged and unapproved (Issues 12 and 13, `bin/newsletter/staging`; MEMORY.md line 30); four posted to the Auctus LinkedIn company page on 2026-11-20 (Issues 08, 09, 10 and an MBA Q3 post). Reels: 287 is the aston content-loop unposted backlog (`os/auctus/MEMORY.md` 2026-11-20), not scoped to Auctus; no "0 posted" figure is sourced here. No audience figure is on record for 2026-11.
 
 ### What is built (state each as it is)
 
 - A lead-sourcing and verification engine: 1,428 sourced, 250 worked (above). Built solo, runs on one laptop.
-- A client portal that takes payments through Stripe and issues agreements. No paying client has used it (`os/career/applications/2026-11-01-speedrun-tigerlaunch-auctus.md`, 2026-11-01).
+- A client portal that takes payments through Stripe. No paying client has used it (`os/career/applications/2026-11-01-speedrun-tigerlaunch-auctus.md`, 2026-11-01). Agreement issuance (MSA and DPA templates) is from `os/auctus/MEMORY.md` 2026-11-14.
 - The Diagnostic page on auctussystemsops.com, live 2026-11-14 (`os/auctus/MEMORY.md`).
 - "The Four Leaks at Scale" playbook: core plus 6 sector editions plus 4 lead-specific PDFs, rendered final 2026-11-20 (`os/auctus/MEMORY.md`). It claims no client results.
-- Not built or not live: any delivered Diagnostic, any paid build, a mailbox verifier, the cold-email lane, the Wealth edition's compliance sign-off (rules pre-read only, not legal advice).
+- Not built or not live: any delivered Diagnostic, any paid build, a mailbox verifier, the automated cold-email send lane (killswitched), the Wealth edition's compliance sign-off (rules pre-read only, not legal advice).
 
 ## 6. Founder
 
 **Kenneth Lionel, solo founder.** Sophomore at Seton Hall (started August 2025), BS in Mathematical Finance, class of 2029 (`os/altego/vc-playbook/APPLICATION-CORE.md` 2026-11-02; `os/career/applications/2026-11-02-yc-w27-auctus-answers.md`). He also builds Alt. Ego, a separate consumer product. Never lead an Auctus form with it; list it as a second project only.
 
-**GPA is unsettled, do not quote it until Kenneth picks.** The resume source was set to 3.8 on 2026-11-04 and the S&T resume printed 3.9 on 2026-11-20 (`os/career/MEMORY.md`). Older drafts say 3.9.
+**GPA 3.9** (Kenneth, 2026-11-12; reconfirmed 2026-11-20, `os/career/MEMORY.md` lines 121 and 184). The earlier 3.8 setting was superseded 2026-11-12. The RBC Workday form submitted 2026-11-02 also carried 3.9.
 
-**Solo, stated plainly, then the defusal.** "I'm the only founder and I build, sell and deliver." Defusal: he shipped the sourcing engine, the portal and the Diagnostic page alone, and AI agents he built do the volume work (Kenneth, 2026-11-01/02). The gap is named: no client has paid yet, and no free call has been held (section 5).
+**Solo, stated plainly, then the defusal.** "I'm the only founder and I build, sell and deliver." Defusal: he shipped the sourcing engine and the portal alone, and AI agents he built do the volume work (Kenneth, 2026-11-01/02). The Diagnostic page went live 2026-11-14, built with his agent fleet (`os/auctus/MEMORY.md`), not under the 11-01/02 statement. The gap is named: no client has paid yet, and no free call has been held (section 5).
 
 **Full-time student, stated plainly, then the defusal.** "I'm a full-time student." He runs Auctus around class, mornings on what moves the company and evenings on delivery, 15 to 25 hours a week (Kenneth, 2026-11-01). On the YC form Kenneth chose to take a leave of absence and commit full time if accepted (2026-11-02, `os/career/applications/2026-11-02-yc-w27-auctus-answers.md`). Programs that don't ask for full-time get "I keep building while in school." Do not promise a leave on any other form without asking him.
 

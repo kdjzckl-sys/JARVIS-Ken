@@ -85,7 +85,7 @@ The posting says *"There is a minimum commitment of 10 weeks during summer"* and
 - Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings. It reached 84.6% directional accuracy against a 68.7% always-hold baseline, on point-in-time ALFRED vintages filtered by publication date.
 - Benchmarked that model against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
 - Built a two-sided limit order book in TypeScript, with a market-making seat and an execution seat on one price-time-priority book and execution scored against Almgren-Chriss implementation-shortfall benchmarks. Calibrated it against 1.2 million messages of NASDAQ order-book data. The tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.
-- Hall Street Fund, Co-Vice President: produce healthcare-sector equity research and authored the thesis behind the fund's 200-share Merck & Co. allocation.
+- Hall Street Fund, Co-Vice President: produce industrials equity research and authored the thesis behind the fund's 200-share Merck & Co. allocation.
 - Point72 Equity Research Case Study: built a three-statement model, DCF and comparable company analysis on Li Auto in a four-person team, and delivered a Buy-rated pitch with sensitivity and an explicit risk/reward case.
 
 ### Cover letter: paste into the optional Cover Letter box (254 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)

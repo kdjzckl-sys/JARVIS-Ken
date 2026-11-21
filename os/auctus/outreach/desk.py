@@ -305,6 +305,7 @@ FREEMAIL = {"gmail.com", "googlemail.com", "yahoo.com", "aol.com", "outlook.com"
             "protonmail.com", "proton.me", "ymail.com"}
 AUTO_SUBJ = re.compile(r"^\s*(automatic reply|auto[- ]?reply|autoreply|out of (the )?office|ooo\b|undeliverable|"
                        r"delivery status|read:|accepted:|declined:|tentative:)", re.I)
+AUTO_FROM = re.compile(r"no-?reply|do-?not-?reply|mailer-daemon|postmaster|notifications?|bounce", re.I)
 FOLLOWUP_CAT = re.compile(r"Auctus follow-up (\d)|Follow-up touch (\d)", re.I)
 
 
@@ -321,8 +322,13 @@ def inbound_from_lead(addrs: set[str], first_sent: str, inbox: list[dict]) -> tu
             continue
         if not first_sent or str(r.get("date") or "") < first_sent:
             continue
-        (auto if AUTO_SUBJ.search(str(r.get("subject") or "")) else replies).append(r)
+        robot = AUTO_SUBJ.search(str(r.get("subject") or "")) or AUTO_FROM.search(f.split("@", 1)[0])
+        (auto if robot else replies).append(r)
     return replies, auto
+
+
+def drafts_by_any(addrs: set[str], drafts_by: dict[str, list]) -> list[dict]:
+    return [r for a in sorted(addrs) for r in drafts_by.get(a, [])]
 
 
 def bounced_addrs(inbox: list[dict]) -> set[str]:
@@ -452,7 +458,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
             for a in re.findall(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", r.get("notes") or ""):
                 sent_to.add(a.lower())
 
-    calls, emails, links, callbacks, enroll_pool, replies = [], [], [], [], [], []
+    calls, emails, links, callbacks, enroll_pool, replies, dead_drafts = [], [], [], [], [], [], []
     stats = {"active_sequences": 0, "resting": 0, "lost": 0, "strong_unenrolled": 0,
              "dated_unchecked": 0, "checked_no": 0, "spoken": 0}
     check_queue = []
@@ -472,7 +478,11 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
             replies.append({"id": dl["id"], "company": dl.get("title", ""), "from": last.get("from"),
                             "date": last.get("date"), "subject": last.get("subject", "")[:80], "n": len(came_back)})
             continue
-        dead = sorted(a for a in addrs if a in bounced)
+        dead = sorted(a for a in addrs if a in bounced or a in supp)
+        for r in drafts_by_any(addrs, drafts_by):
+            if r.get("to") in dead:
+                dead_drafts.append({"id": dl["id"], "company": dl.get("title", ""), "to": r.get("to"),
+                                    "folder": r.get("folder", ""), "subject": r.get("subject", "")[:60]})
         if flags["lost"]:
             stats["lost"] += 1
             continue
@@ -627,6 +637,7 @@ def plan(today: dt.date, cad: dict | None = None) -> dict:
         "new": [r["id"] for r in new],
         "replies": sorted(replies, key=lambda r: r.get("date", ""), reverse=True),
         "bounced_seen": sorted(bounced),
+        "dead_drafts": dead_drafts,
         "shu_index_built": shu.get("built", ""),
         "signal_check_queue": check_queue[:60],
     }
@@ -699,6 +710,12 @@ def render(p: dict) -> str:
         status = r.get("followups") or r.get("draft") or ("NEEDS DRAFTING · " + cell(r["signal"])[:90])
         L.append(f"| {i} | {cell(r['company'])} `{r['id']}` | {cell(r['email'])} ({r['email_why']}) | "
                  f"{r['step']}{' (new)' if r.get('new') else ''} | {cell(status)} |")
+    if p.get("dead_drafts"):
+        L += ["", "**Don't send these.** The address bounced or is suppressed, but a draft to it is still in SHU Outlook "
+              "Drafts. Delete each one by hand; the lead stays on calls and LinkedIn.", "",
+              "| Lead | Address | Draft in | Subject |", "|---|---|---|---|"]
+        for r in p["dead_drafts"]:
+            L.append(f"| {cell(r['company'])} `{r['id']}` | {cell(r['to'])} | {cell(r['folder'])} | {cell(r['subject'])} |")
     L += ["", "## 4. LinkedIn (by hand, never automated)", "",
           "Connection request with no pitch on step 1; a short DM on step 2 only if they accepted. "
           "Log: `desk.py log <id> li-invite` / `li-dm`.", "",

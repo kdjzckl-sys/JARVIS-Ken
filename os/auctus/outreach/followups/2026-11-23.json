@@ -1,0 +1,114 @@
+{
+ "_about": "Follow-up replies for the desk of this date. Bodies carry no footer: followup_drafts.ps1 adds footer_lines with the postal address from bin/outbound/gate.config.json. Nothing here sends.",
+ "built": "2026-11-20T22:46-05:00",
+ "for": "2026-11-23",
+ "footer_lines": [
+  "--",
+  "Auctus Systems & Ops, {address}",
+  "If you'd rather not hear from me, reply and I won't email again."
+ ],
+ "drafts": [
+  {
+   "lead": "chemed-health-center",
+   "company": "CHEMED Health Center",
+   "to": "dfriedman@chemedhealth.org",
+   "step": 2,
+   "job": "the bump",
+   "sector": "healthcare",
+   "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010900001A97520129364042A38A86C7B42D10BB000018ADC8000000",
+   "conv": "DC5AA89FC7B8460F9AFDBCF0E624A2BF",
+   "thread_subject": "Following up on my call",
+   "category": "Auctus follow-up 2",
+   "body": "Hi Dr. Friedman,\n\nPicking up where my email from last week left off. When the front desk is on another line, how many patient calls go to voicemail, and who calls them back? It's the first thing we look at.\n\nDo you have 20 minutes Tuesday or Wednesday at 2?\n\nBest,\nKenneth",
+   "sameness": 0.0,
+   "words": 52
+  },
+  {
+   "lead": "gold-coast-property-maintenance",
+   "company": "Gold Coast Property Maintenance",
+   "to": "Service@goldcpm.com",
+   "step": 2,
+   "job": "the bump",
+   "sector": "property-management",
+   "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010900001A97520129364042A38A86C7B42D10BB000018ADC7F10000",
+   "conv": "28DA2E967EA44812AB0A4DF0884B2837",
+   "thread_subject": "Following up on my voicemail",
+   "category": "Auctus follow-up 2",
+   "body": "Hi,\n\nCircling back on my email from earlier this month. When an owner asks for the month's numbers, how many people touch that report before it goes out?\n\nThat gap is usually where we start.\n\nWould Tuesday or Wednesday at 2 work for 20 minutes?\n\nBest,\nKenneth",
+   "sameness": 0.025,
+   "words": 47
+  },
+  {
+   "lead": "the-chen-agency-port-imperial-real-estate-studio",
+   "company": "The Chen Agency / Port Imperial Real Estate Studio",
+   "to": "nelson@chenagency.com",
+   "step": 2,
+   "job": "the bump",
+   "sector": "real-estate",
+   "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010900001A97520129364042A38A86C7B42D10BB000018ADC8030000",
+   "conv": "600A2EB570AB478DBA200BF2734AD4C3",
+   "thread_subject": "Following up on my call",
+   "category": "Auctus follow-up 2",
+   "body": "Hi Nelson,\n\nComing back to my note from last week. When a seller asks how their listing is doing, how long does it take your team to pull an answer together? It's the first thing we look at.\n\nWould Tuesday or Wednesday at 12:30 work for 20 minutes?\n\nBest,\nKenneth",
+   "sameness": 0.14,
+   "words": 51
+  },
+  {
+   "lead": "petra-best-realty-llc",
+   "company": "Petra Best Realty LLC",
+   "to": "ehernandez@petrabestrealty.com",
+   "step": 2,
+   "job": "the bump",
+   "sector": "real-estate",
+   "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010900001A97520129364042A38A86C7B42D10BB000018ADC7FD0000",
+   "conv": "7FA9A630833D453CAF5BD557B4E0BFE9",
+   "thread_subject": "AI In Petra Realty",
+   "category": "Auctus follow-up 2",
+   "body": "Hi Enrique,\n\nCircling back on my email from last week. When someone fills out the contact form on your site after hours, who sees it first, and when?\n\nThat's usually the first thing we fix.\n\nCould we talk for 20 minutes Tuesday or Wednesday at 2?\n\nBest,\nKenneth",
+   "sameness": 0.225,
+   "words": 48
+  },
+  {
+   "lead": "new-venture-escrow",
+   "company": "New Venture Escrow",
+   "to": "info@newventureescrow.com",
+   "step": 2,
+   "job": "the bump",
+   "sector": "title-escrow",
+   "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010900001A97520129364042A38A86C7B42D10BB000163EA2C990000",
+   "conv": "587EDAAE2450434E95725920A8A1E643",
+   "thread_subject": "Following up on my call",
+   "category": "Auctus follow-up 2",
+   "body": "Hi Casey,\n\nFollowing up on my note from last week. How many emails does a typical file take between contract and closing just to answer where things stand? That's usually the first thing we fix.\n\nWould Tuesday or Wednesday at 10 Pacific work for 20 minutes?\n\nBest,\nKenneth",
+   "sameness": 0.225,
+   "words": 48
+  }
+ ],
+ "refused": [],
+ "skipped": [
+  {
+   "lead": "librett-real-estate-group",
+   "why": "already drafted"
+  },
+  {
+   "lead": "fortune-title-agency",
+   "why": "already drafted"
+  },
+  {
+   "lead": "christina-gibbons-group",
+   "why": "already drafted"
+  },
+  {
+   "lead": "tarvin-realtors",
+   "why": "already drafted"
+  },
+  {
+   "lead": "young-america-capital-llc",
+   "why": "already drafted"
+  },
+  {
+   "lead": "zona-properties",
+   "why": "already drafted"
+  }
+ ]
+}

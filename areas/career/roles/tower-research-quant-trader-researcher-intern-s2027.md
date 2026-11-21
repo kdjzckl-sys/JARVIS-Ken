@@ -112,7 +112,7 @@ claim.
 - **Founder, Auctus Systems & Ops** — shipped **8 working systems** on Node, **Python** and
   Postgres; built the outbound engine end to end — sourcing, decision-maker verification,
   multi-channel routing — to **970+ verified NJ/NY targets**.
-- **Co-Vice President, Hall Street Fund** — healthcare equity research pitched to the investment
+- **Co-Vice President, Hall Street Fund** — produce industrials equity research and pitch investment ideas to the investment
   committee; authored the thesis behind a **200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** targets via
   CIMs, P&Ls and full financial statements; advanced **100+** to pre-LOI.
@@ -128,7 +128,7 @@ claim.
 >
 > I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. What I've built: the outbound engine behind my AI implementation consultancy, a multi-agent sourcing, verification and routing pipeline on Node, Python and Postgres. Inside it sits a deterministic evidence gate that scores and filters every record before anything downstream can act on it, and an intent layer that re-ranks the pipeline on observed signals rather than static attributes. That is the shape of the work in your responsibilities — analyzing data for patterns, building tooling around those analyses, and being suspicious of a result that looks too clean — with a different dataset and a far slower clock.
 >
-> On markets: I'm Co-Vice President of the Hall Street Fund, our student-managed fund, where I cover healthcare and wrote the thesis behind our 200-share Merck position. I write weekly equity and macro research for the Stillman Exchange. I was a two-time high school chess champion, which is the closest thing I can offer to the Olympiad line.
+> On markets: I'm Co-Vice President of the Hall Street Fund, our student-managed fund, where I cover industrials and wrote the thesis behind our 200-share Merck position. I write weekly equity and macro research for the Stillman Exchange. I was a two-time high school chess champion, which is the closest thing I can offer to the Olympiad line.
 >
 > What I'd need from Tower is the microstructure, the C++ and the Linux, and I'm not going to pretend the simulator and hardware work in your responsibilities is something I've touched. What I bring is Python I use every day, a gate that already refuses results it can't check, and a weekly habit of writing a market view down and being graded on it.
 
@@ -163,3 +163,4 @@ claim.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-08 hunter (verify batch): Greenhouse boards-api towerresearchcapital/8024128 HTTP 200, still live, "Quantitative Trader/Researcher Intern - Summer 2027", location "New York, Chicago", updated_at 2026-08-12T11:13:16-04:00 (unchanged). No open or close date stated: rolling in effect, date_confidence stated for "none". Eligibility verbatim unchanged: "Bachelor's, Master's, or PhD student" / "Majoring in computer science, mathematics, physics, electrical engineering, or related fields", no class year. Pay verbatim: "Anticipated New York and Chicago weekly base salary range $3,500-5,700"; benefits list "Housing accommodation". Gate: PASS (paid internship, NYC seat, prop/market-making counts as S&T). Held at watch 68: C++/Linux gap, not a rules failure. Packet still drafted-stale (GPA/Stillman reasons above); rebuild is a packet-mode job, not done here.
 - 2026-11-15 19:35 ET (hunter daily): Greenhouse API 8024128 HTTP 200, still live, application_deadline null. Held at watch 68, revisit 12-01.
+- 2026-11-20 — OUTCRY workflow: Hall Street Fund coverage lines now say Industrials (Kenneth 11-20: "Industrials is current"); the Merck thesis is described as written.

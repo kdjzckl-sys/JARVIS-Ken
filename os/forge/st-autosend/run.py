@@ -76,6 +76,7 @@ PINNED = [  # every file whose behaviour decides what auto-sends
     P.SLOP / "_lib.py", P.SLOP / "score.py", P.SLOP / "lexicon.json",
     P.SEND_DAY / "send_day.py", P.CLAIMS_OK, P.REPO / "bin" / "network" / "mark_sent.py",
     P.REPO / "bin" / "loops" / "guard.ps1", P.REPO / "bin" / "loops" / "agent-loop.ps1",
+    HERE / "venv-pin.json",
 ]
 PIN_FILES = "*-st-autosend*.md"   # ultron P1-1: a pin counts only from an st-autosend audit file
 GLOBAL_SENT_CEILING = 30          # ultron P3-3: all Gmail sending in 24h, manual included
@@ -305,6 +306,233 @@ def pin_state() -> tuple[bool, str]:
     return False, f"no audit in os/forge/audits carries `st-autosend-pin: {cur['digest'][:16]}... SHIP`"
 
 
+# ---------------------------------------------------------------- what code is actually running
+# ultron RG6-P1-2 (2026-11-20): the pin hashes source files, but the process runs whatever the
+# import system resolves. Three checks, all fail closed, all cheap, all run on dry runs too:
+#   origin_problems  every loaded module's file is pinned (repo), the interpreter's own stdlib
+#                    and DLLs, or a file the venv pin names. No __init__.py under the repo, no
+#                    .pyd outside base_prefix\DLLs or the venv pin.
+#   venv_problems    the running interpreter is the pinned send venv; no .pth in its
+#                    site-packages beyond the pinned ones (a .pth runs code at startup, -I or
+#                    not); pyvenv.cfg, the .pth files, _virtualenv.py, pywin32_bootstrap.py and
+#                    every websockets file match venv-pin.json; no extra file in websockets/.
+#   import fence     (CLI runs only, see main) a meta_path finder that refuses any by-name import
+#                    resolving into the repo to a file that isn't pinned: a shadow never executes.
+# VENV PIN IN A SIDECAR, not in MANIFEST.json: venv-pin.json is itself in PINNED, so the one
+# digest Kenneth writes still covers it, while MANIFEST keeps its repo-relative file map (the
+# venv lives outside the repo and its paths are absolute). Rebuild with `run.py venv-pin` on the
+# send interpreter, which prints the JSON; writing it moves the digest, so ultron re-pins.
+# RESIDUE (stated, not closed): a .pth runs BEFORE this file does and could disable these
+# checks; the interpreter itself and its stdlib are per-user installs that lionelke can write.
+# Both close only with the separate sender principal (the M fix).
+VENV_PIN = HERE / "venv-pin.json"
+_RP_CACHE: dict[str, str] = {}
+
+
+def _rp(p) -> str:
+    s = str(p)
+    if s not in _RP_CACHE:
+        _RP_CACHE[s] = os.path.normcase(os.path.realpath(s))
+    return _RP_CACHE[s]
+
+
+def _under(path: str, root: str) -> bool:
+    return path.startswith(root.rstrip("\\/") + os.sep)
+
+
+def _site_dirs() -> list[str]:
+    """Real site-packages dirs of the running interpreter. On Windows site.getsitepackages()
+    also lists the prefix ROOT, which is not a site dir (measured 2026-11-20)."""
+    import site
+    out = []
+    for d in list(site.getsitepackages()) + [os.path.join(sys.prefix, "Lib", "site-packages")]:
+        r = _rp(d)
+        if r.endswith(os.sep + "site-packages") and r not in out:
+            out.append(r)
+    return out
+
+
+def load_venv_pin() -> dict | None:
+    try:
+        return json.loads(VENV_PIN.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _venv_allowed(pin: dict | None) -> set[str]:
+    if not pin or _rp(sys.prefix) != os.path.normcase(pin.get("prefix", "")):
+        return set()
+    return {_rp(os.path.join(sys.prefix, rel)) for rel in (pin.get("files") or {})}
+
+
+def _loaded_modules() -> list:
+    mods = list(sys.modules.values())
+    for k, v in list(P._MODS.items()):
+        if k.endswith(".family") and isinstance(v, dict):
+            mods.extend(v.values())
+        else:
+            mods.append(v)
+    return mods
+
+
+def origin_problems(mods=None, pinned=None, repo=None, base_prefix=None, allowed=None) -> list[str]:
+    """Every loaded module's origin is accounted for. Never raises: an error is a problem."""
+    try:
+        mods = _loaded_modules() if mods is None else list(mods)
+        pin = {_rp(p) for p in (PINNED if pinned is None else pinned)}
+        repo = _rp(P.REPO if repo is None else repo)
+        base = _rp(sys.base_prefix if base_prefix is None else base_prefix)
+        base_site = os.path.join(base, "lib", "site-packages")
+        base_dlls = os.path.join(base, "dlls")
+        ok = _venv_allowed(load_venv_pin()) if allowed is None else {_rp(a) for a in allowed}
+        out, seen = [], set()
+        for m in mods:
+            f = getattr(m, "__file__", None)
+            name = getattr(m, "__name__", "?")
+            if not f:
+                for d in list(getattr(m, "__path__", None) or []):
+                    if _under(_rp(d), repo):
+                        out.append(f"{name}: a namespace package from the repo ({d})")
+                continue
+            rf = _rp(f)
+            if rf in seen:
+                continue
+            seen.add(rf)
+            if _under(rf, repo):
+                if os.path.basename(rf) == "__init__.py":
+                    out.append(f"{name}: a package __init__.py from the repo ({f}) shadows a pinned module")
+                elif rf not in pin:
+                    out.append(f"{name}: repo module {f} is not pinned")
+                continue
+            if rf in ok:
+                continue
+            if rf.endswith(".pyd"):
+                if not _under(rf, base_dlls):
+                    out.append(f"{name}: extension module {f} is outside the interpreter's DLLs and the venv pin")
+                continue
+            if _under(rf, base) and not _under(rf, base_site):
+                continue
+            out.append(f"{name}: {f} is outside the interpreter's stdlib and the venv pin")
+        return out
+    except Exception as exc:  # noqa: BLE001
+        return [f"origin audit error: {exc!r}"]
+
+
+def _sha(p) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def venv_problems(pin=None, prefix=None, site_dirs=None) -> list[str]:
+    """The running interpreter is the pinned send venv, unchanged. Never raises."""
+    try:
+        pin = load_venv_pin() if pin is None else pin
+        if not pin:
+            return ["venv pin missing or unreadable (os/forge/st-autosend/venv-pin.json)"]
+        prefix = sys.prefix if prefix is None else prefix
+        if _rp(prefix) != os.path.normcase(pin.get("prefix", "")):
+            return [f"this interpreter ({prefix}) is not the pinned send venv"]
+        out = []
+        sites = _site_dirs() if site_dirs is None else [_rp(d) for d in site_dirs]
+        want_pth = {k.lower(): v for k, v in (pin.get("pth") or {}).items()}
+        for d in sites:
+            for p in sorted(Path(d).glob("*.pth")):
+                h = want_pth.get(p.name.lower())
+                if h is None:
+                    out.append(f"unpinned .pth in site-packages: {p}")
+                elif _sha(p) != h:
+                    out.append(f".pth changed since the venv pin: {p}")
+        files = pin.get("files") or {}
+        for rel, h in files.items():
+            p = Path(prefix) / rel
+            if not p.is_file():
+                out.append(f"venv file missing: {rel}")
+            elif _sha(p) != h:
+                out.append(f"venv file changed since the venv pin: {rel}")
+        for pkg in pin.get("packages") or []:
+            root = Path(prefix) / pkg
+            have = {str(x.relative_to(prefix)).replace("\\", "/").lower() for x in root.rglob("*")
+                    if x.is_file() and "__pycache__" not in x.parts}
+            want = {k.replace("\\", "/").lower() for k in files if k.replace("\\", "/").lower().startswith(pkg.lower() + "/")}
+            for extra in sorted(have - want):
+                out.append(f"file in pinned package not in the venv pin: {extra}")
+        cfg = Path(prefix) / "pyvenv.cfg"
+        if cfg.is_file() and re.search(r"(?im)^\s*include-system-site-packages\s*=\s*true", cfg.read_text(errors="replace")):
+            out.append("pyvenv.cfg includes system site-packages")
+        return out
+    except Exception as exc:  # noqa: BLE001
+        return [f"venv check error: {exc!r}"]
+
+
+def venv_pin_build() -> dict:
+    """The venv pin for the RUNNING interpreter (run it on the send venv). Pins pyvenv.cfg
+    (its `home` picks the stdlib), every .pth, the modules those .pth import, and every file of
+    the packages the transport imports."""
+    prefix = Path(sys.prefix)
+    sp = prefix / "Lib" / "site-packages"
+    files, pth = {}, {}
+    for p in sorted(sp.glob("*.pth")):
+        pth[p.name] = _sha(p)
+    packages = ["Lib/site-packages/websockets"]
+    want = [prefix / "pyvenv.cfg", sp / "_virtualenv.py", sp / "win32" / "lib" / "pywin32_bootstrap.py"]
+    for pkg in packages:
+        want += [x for x in sorted((prefix / pkg).rglob("*")) if x.is_file() and "__pycache__" not in x.parts]
+    for p in want:
+        if p.is_file():
+            files[str(p.relative_to(prefix)).replace("\\", "/")] = _sha(p)
+    return {"_what": "st-autosend send-interpreter pin (ultron RG6-P1-2). In PINNED, so the MANIFEST digest covers it. "
+                     "Rebuild with `run.py venv-pin` on the send venv; any change needs ultron's re-pin.",
+            "prefix": _rp(prefix), "python": sys.version.split()[0],
+            "pth": pth, "packages": packages, "files": files}
+
+
+class _PinnedImportFence:
+    """meta_path finder: a by-name import that resolves into `root` must resolve to a pinned
+    file. A package dir, a .pyd shadow or a stdlib-named file planted in a gate dir is refused
+    BEFORE it executes."""
+
+    def __init__(self, root, allowed):
+        self.root = _rp(root)
+        self.allowed = {_rp(a) for a in allowed}
+
+    def find_spec(self, fullname, path=None, target=None):
+        import importlib.machinery
+        spec = importlib.machinery.PathFinder.find_spec(fullname, path)
+        if spec is None:
+            return None
+        locs = []
+        if spec.origin and spec.origin not in ("built-in", "frozen"):
+            locs.append(spec.origin)
+        locs += list(spec.submodule_search_locations or [])
+        for loc in locs:
+            r = _rp(loc)
+            if _under(r, self.root) and r not in self.allowed:
+                raise ImportError(f"st-autosend: refused to import {fullname!r} from {loc} (not a pinned file)")
+        return None
+
+
+def install_import_fence(root=None, allowed=None) -> _PinnedImportFence:
+    for f in sys.meta_path:
+        if isinstance(f, _PinnedImportFence):
+            return f
+    fence = _PinnedImportFence(P.REPO if root is None else root, PINNED if allowed is None else allowed)
+    sys.meta_path.insert(0, fence)
+    return fence
+
+
+def code_problems() -> list[str]:
+    """Gates loaded, then the origin audit and the venv check. For preflight and status."""
+    return P.preload_gates() + origin_problems() + venv_problems()
+
+
+def click_audit() -> list[str]:
+    """Immediately before the CLICKING row. Armed runs only: an unarmed run never reaches a
+    click (preflight refuses without ST_AUTOSEND_ALLOW=1), and the suite's fake-session tests
+    click unarmed. Re-checks what was imported after preflight."""
+    if os.environ.get("ST_AUTOSEND_ALLOW") != "1":
+        return []
+    return origin_problems() + venv_problems()
+
+
 # ---------------------------------------------------------------- preflight
 
 def preflight(L: Ledger, live: bool, now: dt.datetime) -> list[str]:
@@ -327,6 +555,7 @@ def preflight(L: Ledger, live: bool, now: dt.datetime) -> list[str]:
         b.append("audit pin: " + why)
     if T.websockets is None:
         b.append("websockets missing (run under browser-use-agent\\.venv python)")
+    b += [f"code origin: {x}" for x in code_problems()]      # ultron RG6-P1-2
     free = disk_free_gb()
     if free < MIN_FREE_GB:
         b.append(f"C: has {free:.2f} GB free (< {MIN_FREE_GB} GB): no Chrome on the kenneth-lionel73 profile "
@@ -391,6 +620,8 @@ def cmd_check(a) -> int:
         print(f"no queue at {q}")
         return 0
     L = Ledger()
+    cp = code_problems()
+    print(f"code origin: {'OK' if not cp else str(len(cp)) + ' problem(s): ' + '; '.join(cp[:3])}")
     res = evaluate(load_queue(q), L, P.to_eastern(now).date(), q)
     ok = [m for m, r in res if not r]
     print(f"queue {q.relative_to(P.REPO)}: {len(ok)}/{len(res)} eligible to auto-send")
@@ -436,6 +667,8 @@ def cmd_status(a) -> int:
           f"{len(deferred_writethroughs(L))} deferred write-through(s)")
     ok, why = pin_state()
     print(f"audit pin : {'OK, ' if ok else 'NOT LIVE, '}{why}")
+    cp = code_problems()
+    print(f"code      : {'OK (gates, module origins, send venv)' if not cp else str(len(cp)) + ' problem(s): ' + '; '.join(cp[:3])}")
     print(f"disk C:   : {disk_free_gb():.2f} GB free (Chrome needs >= {MIN_FREE_GB} GB)")
     pb = pacing_blockers(L, now)
     print(f"pacing    : {'open' if not pb else '; '.join(pb)}")
@@ -641,6 +874,9 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
             pb = pacing_blockers(L, t)
             if pb:
                 raise T.Refused("pacing closed before the click: " + "; ".join(pb))
+            ca = click_audit()                 # ultron RG6-P1-2: again, right before CLICKING
+            if ca:
+                raise T.Refused("code origin before the click: " + "; ".join(ca[:3]))
             L.append("CLICKING", send_id=send_id, contact=m["id"], to=m["to"], subject=m["subject"],
                      body=m["body"], kind=m.get("kind"), day=P.et_day(t), clicked_at=t.isoformat(),
                      next_slot=P.next_slot(t).isoformat(), sender=T.SENDER)
@@ -711,10 +947,22 @@ def main(argv: list[str]) -> int:
     s.add_argument("--queue")
     s.add_argument("--live", action="store_true")
     s.add_argument("--headed", action="store_true")
+    sub.add_parser("venv-pin", allow_abbrev=False)
     a = ap.parse_args(argv)
     return {"check": cmd_check, "hooks": cmd_hooks, "status": cmd_status, "digest": cmd_digest,
-            "killcheck": cmd_killcheck, "manifest": cmd_manifest, "send-next": cmd_send_next}[a.cmd](a)
+            "killcheck": cmd_killcheck, "manifest": cmd_manifest, "send-next": cmd_send_next,
+            "venv-pin": cmd_venv_pin}[a.cmd](a)
+
+
+def cmd_venv_pin(a) -> int:
+    """Print (never write) the venv pin for the running interpreter."""
+    print(json.dumps(venv_pin_build(), indent=1, sort_keys=True))
+    return 0
 
 
 if __name__ == "__main__":
+    # RG6-P1-2: from here on, a by-name import that lands in the repo must land on a pinned
+    # file. Real CLI runs only: the suite calls main() in-process and imports unpinned repo
+    # modules of its own (spawn -> fleet), so the fence is not installed by main() itself.
+    install_import_fence()
     raise SystemExit(main(sys.argv[1:]))
