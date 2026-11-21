@@ -1,45 +1,46 @@
-# Markets read — 2026-11-21 pre-close (weekend)
+# Markets read — 2026-11-21 close (weekend)
 
-_As of 15:20 ET. NYSE closed (Saturday). Read scoped to what matters for Monday's open._
+_As of 16:31 ET. NYSE dark (Saturday). Scoped to what matters for Monday's open._
 
 ---
 
-**Fed-meeting odds** (snapshot fomc-dashboard-sigma.vercel.app/fed, cli.py run 2026-11-21 03:27 ET; FOMC engine CLI blocked by guard.ps1 this session):
-- **Dec 9, 2026:** hike 93.0% / hold 7.0% / cut 0.0% this meeting; cumulative vs current 375-400 range: higher 93.0% (SOFR options 97.3% — gap 4.3pp, within threshold)
-- **Jan 27, 2027:** hike 61.0% / hold 39.0% / cut 0.0% this meeting; cumulative: higher 97.3%
-- **Mar 17, 2027:** hike 53.1% / hold 46.9% / cut 0.0% this meeting; cumulative: higher 98.7%
-- **Apr 28, 2027:** hike 14.9% / hold 85.1% / cut 0.0% this meeting; cumulative: higher 98.9%
-
-SOFR-options gaps >10pp at Jun 2027 window (futures 99.2% vs options 85.6%, gap 13.6pp) and Sep 2027 window (futures 99.2% vs options 81.3%, gap 17.9pp) — futures pricing is notably more aggressive than options at the far end of the curve.
+> **ENGINE ODDS — Dec 9, 2026 FOMC:** ENGINE DOWN (guard.ps1 blocked parent-dir cd; fallback `fomc-dashboard-sigma.vercel.app/fed` unreachable, RAM 1050 MB < 1500 MB floor this run). Secondhand only — all figures unverified secondhand:
+> - **Dec 9, 2026**: hike (any size) ~99% / hold ~1% — Kalshi Nov 21 2026: 25bp hike 91% / >25bp hike 8% (unverified secondhand); CME FedWatch via Norada/CryptoBriefing aggregators, Nov 10 vintage: 25bp ~85-89%, 50bp ~11-15% (unverified secondhand). Gap between instruments: <15pp on 25bp, directional agreement (no hold priced in either). Current range: **3.75%–4.00%** (held Oct 28 FOMC). Note: state.md 11/17 and 11/19 reads both recorded "Dec 9 hike 100% locked" — consistent with futures.
+> - **Jan 27 / Mar 17 / Apr 28, 2027** — no engine data this run.
 
 ---
 
 ## Tape
 
-Friday Nov 20 was a historic AI-confidence liquidation, not a macro selloff. S&P 500 closed 6,910.39 (-3.70%, entering official correction >10% from Oct 6 ATH); Nasdaq 22,617.73 (-5.28%, erasing all 2026 YTD gains; Nasdaq-100 25,029, just 49 pts above the bear-market threshold); DJIA 48,147.33 (-1.93%); VIX 35.89 (+26%), intraday high near 40. The catalyst chain is tight: Jensen Huang's resignation (Nov 12, personal misconduct) → NVDA Q3 beat on Nov 17 ignored → Anthropic IPO (ANT) priced at a record valuation Nov 19, failed to revive sentiment, closed -9.5% on its second day → Trump China-chip restriction remarks singling out Jensen → NVDA SEC accounting probe reports hitting the tape → SOX -10.73% Friday alone. The key tell: gold fell 4.4% on a risk-off day ($3,538, -2.38% per Kitco Nov 20 PM report) and 10Y yields dropped 14 bps to 4.91% (Morningstar/Dow Jones; Saturday midday bonds continue bid at ~4.76-4.79% per Fidelity fixedincome, accessed 2026-11-21). Gold declining with equities = forced deleveraging, not a growth scare with safe-haven flow. Bonds rallied because if the AI capex cycle is in question, that's disinflationary at the margin. The Dec 9 hike is 93% priced regardless — the Fed is watching labor and CPI, not NVDA's governance.
+Three-day AI-stack liquidation — the worst week since March 2020. S&P 6,910.39 (−8.6% WoW, correction territory, below every Wall Street year-end target, +0.95% YTD from 6,845.50). Nasdaq 22,617.73 (−10.0% WoW, YTD negative, Nasdaq 100 ~19.8% below Oct 6 high). Dow 48,147.33 (−8.0% WoW, fell ≥1% every session). The trigger chain: Jensen Huang resigned as CEO (Nov 16, interim CEO Kress) → NVDA Q3 beat failed to reverse sentiment (Nov 18) → Anthropic IPO (ANT) initially +14.5% but became a rotation/distribution event, then faded −9.5% (Nov 19) → SEC enforcement staff opened an accounting probe into NVDA (Reuters) + California AG subpoena on China chip exports + Trump singling out Jensen on export controls (Nov 20 morning, compounded into the close). Friday closed: NVDA −12.3% / MU −13% / AVGO −11.3% / VIX 35.89 (+26%) / 10Y −14bps to 4.91% (flight-to-safety). Today Saturday, bonds bid further: 10Y estimated 4.76–4.79% (ZN +0.92% futures), NVDA $125.53 (−43% from peak), Brent $89.95 near the $90 CPI fuse, MRK the lone watchlist green. The single variable driving Monday: **NVDA governance clarity before the open**.
 
 ## Moves that matter
 
-- **NVDA ~$125 (-12.3%)** (source: state.md Nov 20 close): $2.5T+ market cap wiped in the AI rout; down 43% from peak. SEC accounting probe + Jensen out + circular-financing fears (the NVDA/OpenAI backstop narrative from July resurfaces). First earnings call under interim CEO Kress was Nov 17 — the Q3 beat was ignored. Governance vacuum is unresolved going into Monday.
-- **SOX -10.73%** (source: TechFlowPost Nov 20): entire semiconductor complex in drawdown. MU, AVGO each -11-13%; AMD -9%+ (China chip rules, week total -17.2% per state.md Nov 20 preclose).
-- **10Y ~4.76-4.79%** (Fidelity fixedincome, accessed 2026-11-21 intraday): came down hard from 4.91% Friday close, 5.15% high on Nov 14. Bond rally is the market saying AI-capex deceleration = disinflationary. Dec 9 hike still 93% priced — rates are reflecting the growth concern, not a pivot.
-- **GEV $699.33 (-7.53%)** (Yahoo Finance Nov 20 close): carried down in the AI-infrastructure selloff despite power/grid being a physical-capex business with contracted revenue. This is spread contamination, not a GEV-specific story.
-- **MRK $133.72 (+0.69%)** / **LLY $1,347.11 (-0.30%)** (Yahoo Finance Nov 20 close): defensive rotation held. MRK the lone green watchlist name.
-- **Gold $3,538 (-2.38%)** (Kitco Nov 20 PM report): declining on a risk-off day confirms forced liquidation. Not a goldilocks read — this is margin-call selling.
+- **NVDA** ~$125.53 (−12.3% Fri, −43% from peak; source: state.md Nov 20 close + Nov 21 midday, Nov 21 2026): SEC accounting probe + CA AG subpoena + Jensen exit without named successor. Three independent overhangs, only one (governance) can resolve in 48 hours. Interim CEO Kress has not issued a public statement as of this read.
+- **SOX** (−10.73% Fri, −17.2% WoW; source: tradingkey.com/alainguillot.com, Nov 20 2026): AMD −13.25%, MU −13.89%, AVGO −11.3%. China restriction narrative has repriced every silicon name on circular-financing risk — the thesis isn't lack of demand, it's that restricted revenue destabilizes the CapEx cycle.
+- **10Y** ~4.76–4.79% (ZN futures, Nov 21 2026; source: state.md Nov 21 midday): Moved from 5.11–5.15% last Monday — ~35bps in 5 sessions on flight-to-safety + growth-scare bid. Watch the 4.75% level Monday: a break below it while Warsh has a December hike at 100% = market pricing recession risk into a tightening cycle. 2Y unsourced this run; 2s10s derived figure not computable without confirmed 2Y.
+- **VIX** 35.89 (Fri close; source: state.md Nov 20 close): Genuine fear regime. Historically, VIX 35+ has preceded mean-reversion bounces within 5–10 sessions — but governance shock + regulatory overhang means no clear catalytic floor yet.
+- **ANT (Anthropic)** $88.91 (source: Axios/schwab.com, Nov 20 2026 — vs IPO price $83, first-day high $115.10): Year's marquee AI IPO is not holding its float. Institutions who bought at $83 are barely flat; retail who chased the first-day high are down 23%. A close below $83 Monday = the AI IPO narrative is broken.
+- **Brent** ~$89.95 (source: state.md Nov 21 midday): Near $90 — oil hasn't deflated with equities. This is the CPI fuse: Brent $90+ into the Dec 9 FOMC keeps Warsh on a hiking path regardless of the equity tape.
+- **MRK** (lone watchlist green; source: state.md Nov 21 midday): Defensive rotation into pharma/value is real. Watch whether this holds Monday or gets sold as managers raise cash across the board.
 
 ## AI-infra basket
 
-Silicon obliterated (SOX -10.73% Friday alone). Physical-layer names (GEV, VST, CEG) swept lower by contagion but the fundamental story — contracted, infrastructure-capex, power grid — is not what broke. The question for Monday is whether the AI-capex pause narrative spreads from pure-play silicon to the hyperscalers' capex guidance. MSFT and AMZN both reportedly entered bear-market territory for the week (Yahoo Finance, Nov 20 context); Friday Amazon and Microsoft individual closes not separately confirmed. Dec 9 hike 93% priced means the rate cost of building AI infra just went higher again, compounding the multiple compression.
+Full liquidation across all lanes. Silicon: NVDA/AMD/AVGO/MU all −11–14% Friday. SOX −17.2% WoW. Power/grid names (GEV, VST, CEG) under pressure as the market discounts CapEx cut risk if hyperscalers pull back on data-center spend in a rising-rate + governance-shock environment. Data-center REITs (DLR, EQIX) face the double hit — rate cap compression + demand-side uncertainty. The network layer (ANET, VRT) likely caught in the same flush. The only partial hold is contracted revenue: GEV's turbine backlog is sold out through 2029 and can't be cancelled overnight — but the multiple is still compressing on rate and sentiment. The investment thesis (AI CapEx wave is secular) hasn't changed; the discount rate and governance risk have. Those reprice the whole basket.
 
 ## Deals & IPOs
 
-- **Anthropic (ANT) IPO** — Day 2 close -9.5% from IPO price (Axios Nov 20). The failed catalyst: the market expected the Anthropic debut to validate AI as a category; instead it became the moment where selling accelerated into the new supply. That's the proximate irony of the week.
-- **Palo Alto / Applied Compute (AI security startup):** $4.5B (Seeking Alpha Nov 20). One of the week's few deal closings — buyers haven't stopped entirely, they've just gotten selective.
-- **Bending Spoons / Mailchimp (Intuit):** $3.7B (The Middle Market Nov 20).
-- **NextEra / Dominion merger:** DOJ antitrust clearance (Seeking Alpha Nov 20).
+- **Anthropic (ANT)**: $83 IPO → $115.10 first-day high → $88.91 Friday close (−9.5% Fri). Testing issue price. Source: Axios, Schwab, Nov 20 2026.
+- **Kimberly-Clark / Kenvue**: $48.7B deal (source: MergerLinks, undated 2026).
+- **Long Lake (General Catalyst + Alpha Wave) / American Express Global Business Travel**: $6.3B (source: MergerLinks, 2026).
+- **Thoma Bravo / Accelerant**: $4B insurance tech (source: MergerLinks, 2026).
+- **Goldman Sachs / Industry Ventures** (from Petershill Partners): $237M (source: MergerLinks, 2026).
+- Non-tech M&A is holding. No new IPO activity this weekend.
 
 ## The sensitivity
 
-The single variable for Monday's open is the **10Y yield and whether the bond-market bid holds.** Saturday midday 10Y is trading ~4.76-4.79% (Fidelity fixedincome, accessed 2026-11-21), down 12-15 bps from Friday's close. If Globex opens Sunday 18:00 ET and bonds give back this flight bid — 10Y back toward 4.90-5.00% — the AI-multiple compression story gets a second leg down on Monday. The constructive case is that a confirmed 10Y below 4.85% into Monday stabilizes high-multiple names and sets up a relief bid from Friday's deeply oversold prints. The flip: any NVDA governance headline over the weekend (succession announcement, SEC subpoena confirmation, or further China chip news from Trump/Commerce) opens another gap down. NVDA succession or confirmed SEC subpoena → NDX through the 25,000 bear-market line, another 2-4% SPX leg.
+**Primary — NVDA governance before Monday open:** A board statement naming a CEO successor or clearing the SEC probe timeline removes the single most controllable overhang. Expected market reaction: NVDA +10–15% gap-up, SOX relief +5–8%, VIX compression toward 28–30. No statement = fear regime day 4, VIX 35+ holds, 10Y tests 4.70%.
 
-> Magnitude: 10Y 4.90%+ on Monday open → tech -2-3% from Friday close; 10Y sustained below 4.80% → potential +1.5-2% relief bounce. NVDA negative governance event over weekend → an independent -5-8% NVDA / -10% SOX additional move, regardless of rates.
+**Secondary — 10Y hold vs. 4.90%:** If ZN futures sell off Sunday night and 10Y re-approaches 4.90–4.95% (driven by Warsh-adjacent commentary or strong economic data), the relief bid in long rates vanishes and the valuation compression argument reasserts — additional S&P downleg of 2–4%.
+
+_Warsh Dec 9 hike at ~99% (unverified secondhand Kalshi/CME) with current range 3.75%–4.00%. A 50bp hike signal from Warsh = -5–8% additional S&P leg from current 6,910._
