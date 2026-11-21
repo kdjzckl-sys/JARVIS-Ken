@@ -446,3 +446,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-21 12:59] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-21T12-09-36.log) (turns=7, cost=$1.0469)
 [2026-11-21 13:02] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.77)
 - [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-21): git cannot index `os/auctus/playbook/editions/title-escrow.md` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+[2026-11-21 13:52] bmw FAILED — API max_turns: max_turns

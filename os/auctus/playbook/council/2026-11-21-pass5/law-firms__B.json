@@ -1,0 +1,36 @@
+{
+ "slug": "law-firms",
+ "seat": "B",
+ "persona": "COO of a 110-lawyer NYC firm who doubts any consultant understands law-firm intake and conflicts.",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 6, "clarity": 6, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first consultant deck I've seen that knows about a same-day non-engagement letter, Rule 1.18 and New York's dislike of lateral screens, and conflicts-hit aging by reviewing partner is the one cut of data I'd actually want to see. But 'we have not built this for a law firm yet' with no peer I can call means I forward the scorecard to my conflicts manager and GC, and I don't put 20 minutes on my calendar this week.",
+ "what_would_make_it_yes": "A same-size reference: one COO or firm administrator at a 50-200 lawyer firm, ideally in New York, who sent you the four-date export and will tell me in five minutes what came back that their own conflicts team had not already seen.",
+ "wrong_for_my_industry": [
+  "'Intapp, Elite, Aderant, ProLaw, Tabs3, Clio or the conflicts module' -> at 110 lawyers in NYC this is Intapp Open and Conflicts on 3E or Aderant. Putting Tabs3 and Clio in the same list tells me the author is writing for small firms.",
+  "'An analyst runs the conflicts search, then a partner reviews each real hit' -> at our size, conflicts analysts and a conflicts attorney clear most hits. What stalls is the partner who runs the other matter signing off, plus the business-conflict review. The deck folds those into one step.",
+  "'the responsible attorney acknowledges every new docket entry, or it goes on a daily exception list' -> at our docket volume, acknowledging every entry turns into click-through noise. The control that holds is an exception list limited to critical and jurisdictional dates.",
+  "Scorecard 'Does the client hear about a moved date the same business day?' -> this contradicts the deck's own Leak 2 step 4, where the attorney decides whether to tell the client and the notice is logged within one business day. Not every docket move should go to the client the same day.",
+  "Leak 1 calculator (pre-open time written off at transfer) -> most firms move pre-open time onto the new matter instead of writing it off, so this is a small number. The real cost of slow intake is the matter that walks to another firm, and the deck leaves that out of the sum.",
+  "NJ RPC citations on nearly every legal point -> for a New York-only firm, half the rule references are noise. The New York hook is Rule 1.10(e) and (f), which require a conflicts-checking system and lateral checks, and it is absent."
+ ],
+ "missing": [
+  "A peer reference at a 50-200 lawyer firm, or any law-firm engagement at all.",
+  "What exactly you would build, what it reads or writes in Intapp and 3E, and how it gets through our InfoSec vendor review and the vendor clauses in our bank clients' outside counsel guidelines.",
+  "Data from the client side: BTI's 'hard to work with' (slow matter setup, conflict waivers) and Gartner's finding that about 1 in 5 matters stays in budget. Without it, the opening line reads like a consultant's line.",
+  "Business and positional conflicts, and a lateral group's onboarding wave that brings hundreds of hits at once.",
+  "A Leak 3 calculator table. M, N, L and J are referenced but never defined in the deck.",
+  "A plain statement on term length and no lock-in."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing founder slide ('We have not built this for a law firm yet')", "fix": "Keep the honesty, but put proof next to it: a same-size firm reference, or a redacted sample of the conflicts-aging-by-reviewing-partner output run on a real or synthetic Intapp-style export, so I can see what the 20 minutes produces.", "why": "I buy on peers. Admitting no law-firm work with nothing next to it confirms the exact doubt I started with."},
+  {"rank": 2, "where": "Leak 1: The chain from request to matter number / Where your system stops", "fix": "Name what actually stalls at a 100+ lawyer firm: the hit partner's sign-off, business conflicts, and a lateral group's batch of hits. Drop Tabs3 and Clio from the mid-size version, and add NY Rule 1.10(e)'s conflicts-system requirement.", "why": "This is where I decide whether you understand conflicts or read a textbook. Right now it is close, but generic."},
+  {"rank": 3, "where": "Founder slide / Before you automate anything", "fix": "Say in one line what you would build, where it sits (for example, read-only on Intapp and 3E reports), that the term is short with no lock-in, and what vendor security review you can pass.", "why": "My next question after 'free call' is what touches our systems and whether InfoSec and our clients' guidelines will let it. If you don't answer it, the call isn't worth my time."},
+  {"rank": 4, "where": "The two invented-example statement slides", "fix": "Merge them into one table with every variable defined. Add the Leak 3 inputs table so M, N, L and J mean something, and lead with the Leak 3 number because it is the bigger one.", "why": "I lost the thread on the math. Undefined letters on a statement slide read like a spreadsheet pasted into a deck."},
+  {"rank": 5, "where": "Leak 2: Closing the date gaps and the scorecard", "fix": "Reconcile 'same business day' client notice with 'the attorney decides, logged within one business day', and limit attorney acknowledgment to critical and jurisdictional dates.", "why": "My GC will catch the contradiction, and attorneys will ignore a control that fires on every entry."}
+ ],
+ "best_part": "The Leak 1 intake chain and the holding-message note: NY vs NJ screening, the Rule 1.18 warning not to imply representation, the same-day non-engagement letter and Part 1215. Also 'A partner sits on a hit for four days. Audit who acts on each alert. Do not buy a new alert.'",
+ "cut": "The two back-to-back invented-example math slides. Fold them into one defined table or cut them.",
+ "stopped_reading_at": "The two invented-example math slides after the Leak 1 calculator; I skimmed from there to the founder slide."
+}

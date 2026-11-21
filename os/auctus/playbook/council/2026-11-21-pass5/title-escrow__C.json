@@ -1,0 +1,72 @@
+{
+  "slug": "title-escrow",
+  "seat": "C",
+  "persona": "Agency-compliance rep at a title underwriter who audits issuing agents on ALTA Best Practices and strikes every claim that isn't sourced or isn't right.",
+  "scores": {
+    "relevance": 6,
+    "accuracy": 6,
+    "usefulness": 6,
+    "credibility": 5,
+    "clarity": 7,
+    "length": 6,
+    "design_structure": 7,
+    "pull_to_call": 3
+  },
+  "overall": 5,
+  "book_call": "no",
+  "why": "This is more careful than most vendor decks that reach my desk: it labels its composite quotes and its invented math, gets Pillars 3, 5 and 7 right, and keeps wire callbacks with a person. But it averages the wire-callback control into a leak score, tells an agent to 'measure for two weeks, change nothing', and asks for an order export with only client names stripped, sent to a vendor nobody has vetted, so I wouldn't book it and I'd flag it if one of my agents did.",
+  "what_would_make_it_yes": "A one-page written Pillar 3 vendor answer on the call slide: the exact fields you take (an anonymized file ID, source type, opened and closed dates; no names, property addresses, loan numbers or other NPI), where the data sits, who sees it, deletion confirmed in writing, your E&O and cyber cover, and an offer to finish the agent's vendor questionnaire before anything is sent. With that, plus wire callback pulled out of the 'measure first' plan, I'd take 20 minutes to decide whether to point my agents at it.",
+  "wrong_for_my_industry": [
+    "\"CCO (continued certificate of occupancy)\" -> the NJ term is Certificate of Continued Occupancy. It is a municipal and contract item, not a title commitment requirement, yet Leak 2 step 2 lists it under 'open commitment requirements first (payoff, discharge, CCO, judgments)'.",
+    "Scorecard: 'Under 0.8: measure for two weeks before you change anything', and 30-day plan: 'Weeks 1 and 2: measure... change nothing yet' -> wrong for wire verification. A missing callback procedure is a Best Practices failure you fix the same day, not a baseline you measure.",
+    "Scorecard: 'Average each leak' -> the Figures leak averages the wire-callback question with the variance check, so a 0 on wire verification hides behind a 2 on variance and the agency reads 'a pattern' instead of an exposure.",
+    "Leak 3 split: 'nobody checks your title lines on the lender's CD against your own quote' -> every agency I audit balances its CD with the lender before closing. The gap is documenting the reason for each moved line, not doing the check at all.",
+    "Precall: 'Strip the client names first, we only need the dates' -> not an NPI scrub. Property addresses, file numbers and loan numbers still tie the export to consumers, and sending it to an unvetted vendor is a Pillar 3 vendor-oversight finding.",
+    "Title says 'Title and Escrow', but the content is NJ attorney-state practice only (CCO, water and sewer readings, attorney copies). An escrow-state reader gets nothing on escrow instructions, demands or the escrow officer's workflow.",
+    "'We build the systems in this deck' -> the deck lays out procedures and controls, not systems. Nothing says what Auctus actually builds or runs."
+  ],
+  "missing": [
+    "The title production systems by name (SoftPro, Qualia, RamQuest, ResWare) and what each can and can't do on each split slide. 'Your system' is generic.",
+    "Where automation or AI stops: what the tool touches (a drafted status note a closer sends) and what it never touches (wire instructions, payoff figures, NPI).",
+    "Pillar 2: a payoff shortage the agency absorbs is an escrow-account event. I expected three-way reconciliation and notice to the underwriter, not only 'price it as exposure'.",
+    "Vendor vetting answers: insurance, a security summary, data retention, references. ALTA's own selection list puts reviews and references on it.",
+    "Which Best Practices version the pillar numbers refer to, now that 5.0 is out.",
+    "One real, sourced referrer number up front, such as responsiveness versus accuracy of title work, instead of an unsourced 'usually' opening.",
+    "A full citation for the only statistic: report title, date and link."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "Score your agency before you spend a dollar / Your first 30 days",
+      "fix": "Take the wire-callback question out of the averaged Figures score and out of the 'measure two weeks, change nothing' plan. Any 0 or 1 on it is a fix-today item, with the procedure written into the file and the underwriter told if money moved without a callback.",
+      "why": "As written, an agent with no callback procedure averages to 'a pattern' and is told to wait two weeks. That's an audit finding and a likely claim."
+    },
+    {
+      "rank": 2,
+      "where": "Precall line / What happens in the 20 minutes",
+      "fix": "Name the exact fields (anonymized file ID, source type, opened and closed dates), and rule out names, property addresses, loan numbers and NPI. Say where the data is stored, who sees it and how deletion is confirmed in writing, and offer to complete the agent's vendor questionnaire before anything is sent, instead of 'ask us our data questions in writing'.",
+      "why": "Pillar 3 requires oversight of any vendor that touches NPI. Asking the agent to write the questions puts the burden on the wrong side and reads as unprepared."
+    },
+    {
+      "rank": 3,
+      "where": "Opening @statement and the Leak 2 section subtitle",
+      "fix": "Source or soften every 'usually': 'it is usually because information did not move' and 'It is usually the lender's package, not the closing table'. Open on a sourced referrer number instead.",
+      "why": "Unsourced generalizations are the first thing I strike. Only one number in the whole deck carries a source."
+    },
+    {
+      "rank": 4,
+      "where": "40% @number slide",
+      "fix": "Give the report title, publication date and link, and define what 'at least one email a month trying to change wire or payoff instructions' counted (attempts received, or attempts that got through).",
+      "why": "One sponsored, self-selected survey carries the deck's whole evidentiary weight, and I can't check it from the slide as written."
+    },
+    {
+      "rank": 5,
+      "where": "Four leaks table and Leak 2 steps; the 'What your system can do' splits",
+      "fix": "Write 'Certificate of Continued Occupancy (CCO)' and move it out of the commitment-requirements list. Keep payoff, discharge and judgments there. Name SoftPro, Qualia, RamQuest and ResWare in the split slides, with what each one actually does.",
+      "why": "Getting an NJ term backwards in a deck aimed at NJ agents tells me the rest wasn't checked by someone who works files."
+    }
+  ],
+  "best_part": "The slide 'Wire instructions are escrow-loss risk, not a service issue': call back on every instruction and change, payoffs and seller proceeds included, at an independently verified number, log it on the file, a person does it and no tool does. Close behind it is the scorecard line tracking days to policy issued against the remittance window.",
+  "cut": "The four composite quote slides. They're labeled honestly, but invented quotes add four slides and no evidence. Use real sourced lines or drop them.",
+  "stopped_reading_at": "finished"
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "property-management",
+ "seat": "A",
+ "persona": "Owner of a NJ property management firm: 2,400 residential doors plus 30 HOAs, on AppFolio.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first AI-ops deck I've seen that knows NJ deposit law and the source-of-income rule, names AppFolio and Property Meld, and runs the math at my exact door count, and I'd hand the scorecard to my director of maintenance tomorrow. But nobody my size vouches for these people, the payoff it shows is about $72K on a firm doing roughly $4.6M in fees with no line at all for losing a board, and I'm not exporting 90 days of vendor and staff data to a stranger before a first call.",
+ "what_would_make_it_yes": "One named NJ or NY firm at 1,000+ doors on AppFolio that I can call, with the before and after on one leak (after-hours callbacks, or owners lost to service). Show me that and I'll send the three numbers and book.",
+ "wrong_for_my_industry": [
+  "'Lost fees: O 40 x F $160 x 12 = $76,800, about $26,900 at a 35% margin' -> losing 40 doors doesn't shrink my payroll, so nearly the whole fee drops to the bottom line. A door is also worth more than its management fee: leasing fees, renewal fees, maintenance markup, plus what it costs me to win a replacement door. The deck undersells its own case by applying net margin.",
+  "'Doors lost to service (O) x fee per door a month (F) x 12' -> there's no line for an association contract. With 30 HOAs, one board that doesn't renew can cost more than the entire $71,900 example, and associations are priced per association or per unit, not as a percent of rent.",
+  "'Your system ages work orders, but nobody is alerted on a weekend' -> a lot of AppFolio firms my size already pay for an after-hours contact center or answering service with emergency paging. The real gap is the misclassified 'routine' that nobody re-reads, which the deck reaches in step 4. Lead with that.",
+  "'In NJ, a pre-1978 unit also needs a lead-safe certificate at tenant turnover' -> roughly right, but there are exemptions (certified lead-free, seasonal rentals, some DCA-registered multiple dwellings), and a still-valid two-year certificate covers the turnover. Say 'unless exempt or already certified' or a NJ operator will think you read the headline and not the rule."
+ ],
+ "missing": [
+  "Any proof at my size: a client firm, its door count, its system, and one number that moved.",
+  "The owner-churn number. Owners fire managers over communication, not fees, and that is my fear. The deck opens on the idea but never gives me the number.",
+  "HOA specifics: a scorecard question on board and unit-owner requests, the cost of losing an association contract, and board communication around NJ's newer condo structural-inspection and reserve-study requirements.",
+  "What Auctus actually builds after the call: the deliverable, how long it takes, and how it's priced (not per unit, please).",
+  "How you touch my AppFolio data: report exports or API, read-only or not, who sees it, where it's stored.",
+  "Leak 3 in owners' words: a copy of every invoice, a dollar figure on every approval, any markup disclosed.",
+  "A written AI-use policy for my staff, given that the deck says 'software drafts, a person sends.'"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Add one named peer proof: firm (or region and type if it must be anonymous), door count, system (AppFolio or Yardi), and a before/after on one leak, plus a line saying a reference call is available.", "why": "At 2,400 doors I take calls from people who've done it at my size. A founder name and a Hoboken address isn't enough."},
+  {"rank": 2, "where": "What the leaks cost, and whose money it is / Invented example, 2,400 doors", "fix": "Add an association line (contracts at risk x annual contract value). Value lost doors at contribution margin, and include leasing, renewal and markup revenue per door. Re-run the 2,400-door example with an HOA line.", "why": "My money is in owners and boards leaving. Showing $71,900 against roughly $4.6M in fees tells me this isn't worth a meeting."},
+  {"rank": 3, "where": "Opening statement and 'Four leaks do most of the damage'", "fix": "Put the owner-churn figure on slide 2 (owners who fired a manager named communication, labeled as one broker's interviews). Pair the 61% same-day expectation with the gap between how long managers say repairs take and what residents accept.", "why": "A gap between what my team thinks and what owners and residents accept is a hook. A renter expectation on its own is just a target."},
+  {"rank": 4, "where": "Closing slide pre-call ask", "fix": "Lead with the three numbers and make the export optional. Say how the export is handled: who sees it, where it's stored, that no AppFolio login is needed, and that it's deleted after the call.", "why": "A 90-day export with manager and vendor columns is my staff's and vendors' performance record. I won't send that to someone I've never met just to get a first call."},
+  {"rank": 5, "where": "Leak 3 - The bill that changed", "fix": "Add the 'where it breaks' slide the other three leaks get (phone approvals, no dollar figure on the approval, invoice never shown to the owner, undisclosed markup). Note what AppFolio's estimates and per-property maintenance limit already cover.", "why": "It's the leak owners complain about most, and it's the only one that jumps straight to fixes without showing me where my team fails."}
+ ],
+ "best_part": "The table 'Your system covers part of each leak' alongside the 0-2 scorecard. It names AppFolio and Property Meld, says what's already switched on and what's still a person's job, and gives me something my COO can score this week.",
+ "cut": "The NJ deposit-rules note. Every NJ manager knows 46:8-21.1, and it isn't one of the four leaks. Use the slide for an HOA cost line or for proof.",
+ "stopped_reading_at": "What the leaks cost, and whose money it is (skimmed the lettered formulas, picked back up at the 2,400-door example)"
+}

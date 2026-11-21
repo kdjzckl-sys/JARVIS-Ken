@@ -1,0 +1,37 @@
+{
+ "slug": "home-services",
+ "seat": "B",
+ "persona": "GM over the call center, dispatch and the install schedule at a 4-branch NJ HVAC/plumbing/electrical shop on ServiceTitan, in peak heating season",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 6, "length": 8, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It talks my language: CSRs, bookable calls, the Saturday-night after-hours test, unsold estimates by advisor, every branch measured against my own best branch, and it doesn't pitch AI at me, which is why I kept reading. But the deck already hands me the cost table I'd fill in on the call, and the closing says 'I have no result to show you' without saying what you'd do afterward inside my ServiceTitan, what it costs or what the term is, so in the middle of heating season it doesn't earn 20 minutes this week.",
+ "what_would_make_it_yes": "Promise a pre-call deliverable I can't easily produce myself: from my unbooked-call export alone, you come in with the three CSR, hour and reason-code cells losing the most bookings and a dollar figure for each branch. Then say in one line what the follow-on work costs, that it runs inside ServiceTitan with no second login, and that there's no annual contract.",
+ "wrong_for_my_industry": [
+  "'ServiceTitan's own 2022 data from 3,000+ shops: HVAC booking rate 38%' placed next to 'Define bookable once... Rank CSRs by booking rate on it' -> ServiceTitan's 38% is booked jobs over all lead calls, not over bookable calls. My rate on bookable calls runs far higher, so putting the two side by side sets the wrong benchmark and tells me the writer mixed the denominators.",
+  "'The call leaks four ways' -> the slide lists five bullets, and the deck itself says the fifth (no truck free) is not a call leak. Either retitle it or move capacity off the slide.",
+  "'The install lead agrees on site' -> in this trade 'lead' means a sales opportunity. Say lead installer or crew lead.",
+  "Leak 3, first bullet: 'So is an HVAC call that finds a panel the other trade never hears about' -> that is a cross-trade lead that never got handed off (Leak 4), not a price that moved on the job.",
+  "'Its practice rules are said to reach licensed HVACR, plumbing and electrical contractors' -> 'said to' reads like the writer doesn't know. Cite the rule or just say 'ask your attorney'."
+ ],
+ "missing": [
+  "What Auctus actually does after the call, inside ServiceTitan or Housecall Pro, with no new platform or second login",
+  "Price range and contract term in plain words. I've been burned by ServiceTitan auto-renewals and add-on fees.",
+  "A rule that a person approves every customer-facing text and that my customer list stays in my system",
+  "A single weekly one-page view across all four branches (booking rate, late arrivals, unsigned changes, open estimates). The opening names it as the real problem and then never shows it.",
+  "Close-rate levers for replacements: options shown (4+ options close far better) and financing offered, not just a day-5 financing check",
+  "This month's manufacturer price increases as the reason open quotes go stale",
+  "Cross-branch call handling: a shared CSR pool, overflow between branches, and which branch owns a border zip",
+  "Any peer proof at all: one shop like mine, a reference, or a named person besides the founder"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Before you automate anything (Who we are)", "fix": "Add one line on what you build after the call and how: inside my ServiceTitan or Housecall Pro, no second login, a person approves anything a customer sees, my customer list stays in my system. Add the price range and the term ('month to month, no annual contract').", "why": "Every owner and GM I know has been stung by an undisclosed auto-renewal or by features they pay for and never use. If the terms aren't stated I assume the worst and don't book."},
+  {"rank": 2, "where": "Closing call offer / precall line", "fix": "Make the call deliver something the deck doesn't. For example: 'From your unbooked-call export we come in with the three CSR, hour and reason cells losing the most bookings, and the dollar figure for each branch.' Drop the full 90-day estimates export as the default ask.", "why": "The cost table already lets me work out my biggest leak myself. The call has to add analysis I wouldn't get to in heating season."},
+  {"rank": 3, "where": "Leak 1: The call leaks four ways", "fix": "Say that ServiceTitan's 38% is over all lead calls, not bookable ones. Add the 24% (under 5 techs) vs 59% (25+ techs) split, fix the four-versus-five count, and move 'no truck free' to a one-line footnote.", "why": "A call-center GM spots a denominator mix-up instantly. It's the first number in the deck, so it sets whether I trust the rest."},
+  {"rank": 4, "where": "Leak 3: The leak is any job where the scope changes", "fix": "Split the overloaded first bullet. Move the cross-trade panel lead to Leak 4, change 'install lead' to 'lead installer', and add this month's equipment price increases as why a signed quote goes stale before install.", "why": "As written it's the hardest slide to read and mixes two leaks, and that slide is about the install schedule I own."},
+  {"rank": 5, "where": "Opening @statement and the two $ slides", "fix": "Rewrite the opener plainly ('Most days you have the trucks. In a cold snap you may not, so count no-capacity calls separately.') and add a slide showing the four-branch weekly view it promises. Merge the two invented dollar slides into one.", "why": "'Count apart' and 'nobody sees all of them at once' raise my real multi-branch problem and then leave it, and two made-up figures in a row read as filler."}
+ ],
+ "best_part": "Benchmarking each branch against my own best branch rather than an industry average, together with the concrete weekly moves: classify every unbooked and abandoned call, test the after-hours path on a Saturday night, and run a Monday list of estimates over 7 days by advisor.",
+ "cut": "The second invented dollar slide ($21,600). Merge it into the $36,000 slide or replace both with the formula on my own numbers.",
+ "stopped_reading_at": "finished; skimmed the cooling-off-rule note"
+}

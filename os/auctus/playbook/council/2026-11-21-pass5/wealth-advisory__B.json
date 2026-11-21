@@ -1,0 +1,35 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "B",
+ "persona": "COO of a $1.4B AUM NJ/NY RIA who owns onboarding, transfers, the CRM and service requests",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 8, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've seen that knows an ACATS reject from a non-ACATS rollover, and 'AI drafts it, a person sends it from an archived channel' is exactly what my CCO needs to hear. But my team already reads the Schwab NIGO report every morning, you have no RIA client, and nothing here says how your system gets custodian status into our CRM or what my CCO's Reg S-P vendor file would say about you, so the call looks like a cost calculation I can run myself from your own table.",
+ "what_would_make_it_yes": "One page I can hand my CCO before the call: how you get Schwab and Fidelity NIGO and transfer status into our CRM without a migration or my associates re-keying it, which client data that touches, where it sits, which AI provider processes it, a written promise it is never trained on, and your 72-hour breach notice. With that I'd send the three numbers this week. Without it, the call is homework I can do myself.",
+ "wrong_for_my_industry": [
+  "Leak 1, 'A CPA's introduction waits two days. It sits in the shared inbox' -> CPA introductions come to the adviser directly by phone or email, and advisers jump on them the same day because they're the best leads we get. What actually sits in the shared service inbox is an existing client's request: an RMD question, a distribution, an address change. Opening with the CPA case reads like a guess about my firm.",
+  "'FINRA Rule 11870 binds your custodian, and you too if you are a dual registrant' -> the rule binds the receiving and carrying member firms. For accounts custodied at Schwab or Fidelity, having a BD affiliate doesn't put the ACATS clock on my firm. The line is muddled.",
+  "Cost table, 'D. Signing rate on time minus signing rate late, in points | CRM' -> no Redtail, Wealthbox or Salesforce setup I've run tracks signing rate by response time. That number is an assumption, and the deck shouldn't say it's in a record I own.",
+  "Leak 2 step 3, 'Each morning, read the NIGO and pending-transfer report' -> presented as a fix, but any custodial ops team at my size already does this every day. It's the baseline, not the leak. The leak is the chasing after that: hold times, re-papering, re-keying status."
+ ],
+ "missing": [
+  "Schwab's switch to DocuSign-only new-account paperwork on 2026-11-02, the onboarding change on my desk right now",
+  "How custodian status actually reaches our CRM: an Advisor Center or Wealthscape integration, an Orion feed, or a person copying it across",
+  "Auctus's own Reg S-P answer: data touched, where stored, sub-processors including the model provider, no training, 72-hour breach notice",
+  "Any reference at all, even outside RIAs, and how many people would build and support this",
+  "A ballpark of what a fix costs, or how an engagement is structured after the call",
+  "The SEC's 'fee percentages manually entered' finding, the line that would make me pull an invoice sample today",
+  "How the three precall numbers turn into a dollar cost, since reply time, NIGO rate and open transfers aren't inputs to any of the cost formulas"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Who is asking, and what the 20 minutes are", "fix": "Add a two-line vendor answer for my CCO: what client data the system touches, where it sits, which AI provider sub-processes it, never trained on our data, 72-hour breach notice under amended Reg S-P, and no SOC 2 claim you don't hold.", "why": "Amended Reg S-P has applied to firms my size since June 2026. My CCO's first question about any AI vendor is the vendor file, and if the deck doesn't answer it, the call never gets onto my calendar."},
+  {"rank": 2, "where": "Tell the client before they ask", "fix": "Say how status gets from Schwab, Fidelity or Pershing into the CRM task and the draft. Is it a custodian integration, a file feed, or Orion? Make clear the AI is reading data the firm already gets, not a screen someone retypes.", "why": "Drafting a one-sentence status takes my associate 30 seconds. The real cost is moving custodian data into the CRM, and the deck skips that step."},
+  {"rank": 3, "where": "What the leaks cost you, from your own records", "fix": "Use the three precall numbers as inputs in the cost formulas (NIGO rate and transfers open past 10 days drive T, reply time drives W). Cut the table to the inputs I can actually pull, and move D and M to the playbook.", "why": "You ask for three numbers and promise a cost 'on your numbers', but none of the three appears in the math. That makes me doubt the call output is real."},
+  {"rank": 4, "where": "Leak 1 / Fix the introduction first", "fix": "Lead Leak 1 with the existing client's service request sitting in the shared inbox. Keep the CPA introduction as a second case.", "why": "At my firm CPA intros don't sit, but client requests do. Leading with the version I recognize keeps me past slide 3."},
+  {"rank": 5, "where": "Three kinds of transfer, three different clocks", "fix": "Add one line on Schwab's DocuSign-only new-account switch (2026-11-02) and what it does to first-pass NIGO and time to funded.", "why": "It's the onboarding change my team is living with this month. Naming it shows you're current and not working from a generic RIA template."}
+ ],
+ "best_part": "Leak 2: open transfers split into ACATS in good order, rejects and non-ACATS with the 11870 clock, plus the wire-callback and address-change-then-money-request red-flag lines. That's an operations person talking, and it's why I trusted the rest.",
+ "cut": "'Three more rules that bite'. Fold the Reg S-P and Form ADV/CRS line into the records slide and leave the testimonial and endorsement citations to the playbook, since Leak 1 step 5 already covers the CPA endorsement point.",
+ "stopped_reading_at": "Three more rules that bite (skimmed the cost table, then read the invented example and the last slide)"
+}

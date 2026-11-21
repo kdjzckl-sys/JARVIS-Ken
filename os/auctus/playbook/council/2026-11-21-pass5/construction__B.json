@@ -1,0 +1,36 @@
+{
+ "slug": "construction",
+ "seat": "B",
+ "persona": "Director of operations and project executive at a $60M NJ general contractor who runs the PMs, RFIs and change orders.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 6, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is one of the few vendor decks I've read that knows a PCO from a commitment CO, and I can run the day-20 Prompt Payment calendar and the change-event-with-no-PCO filter in Procore on Monday without anyone's help. But I already know my pending CO number, and the deck never says what you'd actually build, whether my supers need another app, or which GC you've done it for. So I'd keep it and maybe send the three numbers, but I wouldn't book this week.",
+ "what_would_make_it_yes": "One GC my size, named or not, where you built the 7-day 'change event with no PCO' and 'sub CO with no matching prime CO' flags inside their existing Procore and Sage setup, with no new app for the field, and what their pending CO aging did in the 60 days after.",
+ "wrong_for_my_industry": [
+  "Leak 2 steps: 'Code every slip as owner-caused or your own. Only the first can be recovered.' -> It isn't two buckets. A sub-caused delay gets backcharged to the sub, and weather or force majeure gets you time but no money. A project exec catches this on the first read.",
+  "Leak 1 split: 'Nothing says ... that a trade has no sub quote, unless someone builds that report.' -> BuildingConnected and Procore Bid Management already show each bidder's status per package (undecided, bidding, declined, submitted). The real gap is that nobody acts on it before bid day.",
+  "Scorecard: 'Does the owner hear about a slip the same day you know?' -> Same-day notice is right for owner-caused delay, because it protects the claim. When the slip is ours, we work to recover it in the look-ahead before we tell the client a contract date moved. Read literally, the question is naive.",
+  "Leak 3 note: 'Residential flips it: New Jersey home improvement changes go in writing first' -> This is noise for a commercial GC. It belongs in a residential edition.",
+  "Leak 4 title: 'The owner nobody updated' -> The slides under it are about RFIs, retainage, pay apps and closeout, which is cash and closeout, not owner updates. 'Owner' also means three things in this deck: the client, the person accountable, and you, the reader.",
+  "First 30 days: 'Week 2, fix the biggest leak with your two worst PMs' -> Change-order discipline across PMs doesn't take hold in one week. Call week 2 a start, not a fix."
+ ],
+ "missing": [
+  "Who you are in construction terms: a GC you've done this for, one result, or anyone on the team who has run a job.",
+  "What you would build and where it lives: inside Procore, Sage 300 CRE or Foundation, or a new tool, and who keeps it running after you leave.",
+  "Where my change order log goes, and a line saying nothing reaches a client without my PM signing off on it.",
+  "A benchmark to check my numbers against, such as industry days from field work to signed CO, or what a normal pending CO aging looks like.",
+  "The sub side of changed work and delay: backcharges, and sub COs that come in after I've already closed the prime CO.",
+  "What happens after the 20 minutes: a project, a retainer, a rough size of engagement."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Four leaks, in contractor words (and the leak order)", "fix": "Open with Leak 3, changed work, headlined in our words ('extra work with no signed change order'). Then slips, then pay apps, RFIs and retainage. Cut the bid leak to one slide at the end.", "why": "Changed work is where I lose money and what I run. Four slides on estimating's problem come first, and that is where an ops reader starts skimming."},
+  {"rank": 2, "where": "Closing statement (Kenneth Lionel, founder...)", "fix": "Replace 'we build the follow-up and status systems in this deck' with one concrete line, for example: flags inside your existing Procore and Sage/Foundation for change events with no PCO after 7 days, sub COs with no prime CO, and pay apps at day 20. No new platform, no field app, a PM approves anything a client sees, and your data stays in your system. Then add one proof point from a GC.", "why": "I've been burned by software the field wouldn't use and by paid training. 'Follow-up and status systems' could be anything, so I can't tell whether the call is worth 20 minutes."},
+  {"rank": 3, "where": "Invented example ($70M firm) statement slide", "fix": "Make it a table with one row per leak, showing each input and the math, including where $67,200 carry and $169,920 come from. Or cut the slide down to the Leak 3 line alone.", "why": "Right now it's a cramped wall of numbers, and two of them have no derivation. Numbers I can't check, I don't trust, even when they're labeled invented."},
+  {"rank": 4, "where": "Leak 2: Tell the owner the day you know", "fix": "Change step 5 to four codes: owner-caused (time and money), excusable (time only), sub-caused (backcharge the sub), ours (recover in the look-ahead). Rewrite the scorecard question to say 'owner-caused slip'.", "why": "'Only the first can be recovered' is wrong as written. It's the one line that makes a project exec doubt the rest."},
+  {"rank": 5, "where": "Leak 1 split: Your tools track bids", "fix": "Drop the claim that nothing shows a trade with no sub quote. Say BuildingConnected shows bidder status, but nobody is assigned to chase the silent trades before bid day, so the number gets plugged.", "why": "Anyone who runs bids in BuildingConnected knows it shows coverage. Getting the tool wrong is how a vendor loses the room."}
+ ],
+ "best_part": "The Leak 3 Procore split: 'Nothing flags a change event with no PCO after seven days, or a sub CO with no matching prime CO. Unpriced work shows up on the WIP as fade and underbilling.' That line shows you know how my month-end actually breaks. The NJ day-20 pay app slide is a close second.",
+ "cut": "Leak 1, from four slides down to one, and the residential home-improvement sentence in the Leak 3 note.",
+ "stopped_reading_at": "Finished. I skimmed the Leak 1 slides and glazed over on the invented-example math slide."
+}

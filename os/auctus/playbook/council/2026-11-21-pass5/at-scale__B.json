@@ -1,0 +1,41 @@
+{
+ "slug": "at-scale",
+ "seat": "B",
+ "persona": "COO of a 14-clinic outpatient physical therapy group, about $60M revenue, owns the front desks and scheduling.",
+ "scores": {"relevance": 4, "accuracy": 5, "usefulness": 6, "credibility": 5, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 5,
+ "book_call": "maybe",
+ "why": "Half of this is written for an HVAC owner (dispatch, heat waves, a $9,000 system, the FTC door-to-door rule), and the clinic parts are one-line add-ons that value a lost patient at one visit instead of a whole episode of care. The measure-first pilot against control clinics and the counts-only precall with a BAA on offer are the most honest pitch I have seen this month, but with no clinic proof, no terms and no named PT systems, it goes in the folder, not on my calendar this week.",
+ "wrong_for_my_industry": [
+  "'Average revenue per job, or per visit in a clinic (J)' -> a missed new-patient call or a plan-of-care dropout loses the remaining episode (8 to 12 visits), not one visit. Per-visit J undercounts Leak 1 and Leak 4 by roughly 10x for outpatient PT.",
+  "'In a clinic, price a no-show at one visit' -> the real cost is the visit plus the dropout risk that follows it. Price it at the remaining authorized visits, and track arrival rate and plan-of-care completion, which are the KPIs I actually report.",
+  "'Text the caller automatically... Clinics verify insurance first' -> nobody verifies insurance before texting a missed caller back. Verification happens before visit one. This line reads like nobody who has run a front desk wrote it.",
+  "'Send after-hours emergencies to on-call dispatch' -> outpatient PT has no emergencies and no dispatch.",
+  "'Draft it from the tech's notes and photos... after every job' -> in a clinic that is the therapist's clinical note, which is PHI. A patient summary belongs at eval, re-eval or progress note and discharge, not after each of 12 visits, and it needs HIPAA handling.",
+  "'Your worst week: the first heat wave, the first freeze, a flu surge' -> my peaks are the January deductible reset and new plan year, the Monday referral fax pile, and fall sports injuries. December is when patients who have met their deductible rush to use it.",
+  "Leak 3 'Report every invoice above the approved quote' and the FTC Cooling-Off slide -> PT price shock is patient responsibility after the EOB: deductible, coinsurance, visit-limit denials and lapsed prior auths. The rule I'd expect named is the No Surprises Act Good Faith Estimate for self-pay patients, not FTC door-to-door sales.",
+  "The worked example ($850 average job, 40 locations, 8x multiple) -> I can't translate an HVAC ticket into my clinics or take it to my CEO."
+ ],
+ "missing": [
+  "A clinic worked example: 14 clinics, about $110 net per visit, about 10 visits per episode, arrival rate and plan-of-care completion",
+  "One real clinic benchmark on the slides (for example, the share of medical groups that miss 11%+ of calls at peak) instead of composite quotes",
+  "Referral leakage from physician offices, meaning faxed or e-referrals that never get scheduled, broken out by referral source. For a PT group that is the biggest Leak 1, and the deck gives it half a line",
+  "The systems you work inside: WebPT, Raintree, Net Health, Prompt, Weave, RingCentral. Do you configure what I own, or add another tool?",
+  "Terms: contract length, whether anything is billed per location, any hardware, and what a pilot costs",
+  "HIPAA posture: BAA signed by default, who touches PHI, where data lives",
+  "Prior auth, visit-limit and authorization tracking under the price leak",
+  "Front desk staffing: turnover, calls per FTE, and centralized call center versus per-clinic desks",
+  "Any proof at all, even one anonymized clinic pilot with a before and after"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Fill this in once per location, then add it up / Invented example", "fix": "Build a clinic version of the worksheet and example. Set J to net revenue per episode (visits per plan of care x net per visit) for missed new patients and plan-of-care dropouts, and add referral-to-scheduled conversion by referral source. Run a 14-clinic PT example in place of the 40-location $850 HVAC one.", "why": "Priced per visit, my leak looks 10x smaller than it is. I can't take an HVAC example to my CEO or board."},
+  {"rank": 2, "where": "Whole deck (Leak 1 steps, Leak 2 steps, Your tools already do part of this, FTC note)", "fix": "Split the clinic edition from home services. Cut ServiceTitan, dispatch, on-my-way texts, heat wave and freeze, the $9,000 system and the FTC slide. Speak in arrival rate, plan-of-care completion, days to first visit and referral conversion, and fix the 'clinics verify insurance first' line in the missed-call step.", "why": "Half the slides are for someone else. That tells me you don't specialize in clinics, and every AI front-desk vendor pitching me this month does."},
+  {"rank": 3, "where": "Kenneth Lionel runs the call, and will say if you do not need us", "fix": "State the terms on the slide: no multi-year contract, not billed per location, no hardware, what a pilot costs, BAA signed by default. Name the systems you configure (WebPT, Raintree, Prompt, Weave).", "why": "I have been burned by 36-month per-location phone contracts. In healthcare the BAA and the data question come before anything else."},
+  {"rank": 4, "where": "Opening statement and the three quote slides", "fix": "Replace the composite quotes with one or two sourced clinic numbers, such as the share of medical groups missing 11%+ of calls at peak and patient-access survey findings, and source the opening claim about reviews.", "why": "An unsourced claim backed by invented quotes is honest about being invented, but it gives me nothing to believe. One real number would."},
+  {"rank": 5, "where": "Leak 3 and Leak 4 steps", "fix": "For clinics, make Leak 3 benefits verification, a patient-share estimate, the Good Faith Estimate for self-pay patients, visit-limit and prior-auth tracking, and collection at time of service. Make Leak 4 a plain summary at eval, progress note and discharge under HIPAA, plus outreach after two missed visits and a re-engagement list for unfinished plans of care.", "why": "That is where my patients get the surprise bill and where the drop-offs happen. 'Report invoices above the quote' doesn't exist in my billing."}
+ ],
+ "best_part": "The 90-day plan: baseline every location, name one owner per leak, pilot the worst clinics against similar ones that wait, and set the go/no-go number before the pilot starts. That is how I'd want to run it, and it answers pilot purgatory.",
+ "cut": "The FTC Cooling-Off Rule slide, and the home-services example table in the clinic edition.",
+ "stopped_reading_at": "Leak 3 (the FTC Cooling-Off slide); skimmed back in at the scorecard",
+ "what_would_make_it_yes": "One real outpatient clinic result: a group like mine where you ran this, with the before and after on missed calls or referral-to-scheduled conversion, priced at episode value, not visit value. With that and a BAA by default on no long contract, I'd send the counts and book the 20 minutes this week."
+}

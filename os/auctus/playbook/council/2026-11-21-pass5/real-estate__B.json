@@ -1,0 +1,34 @@
+{
+  "slug": "real-estate",
+  "seat": "B",
+  "persona": "Director of operations at a 160-agent, 5-office NJ brokerage; I run the CRM, lead routing and the transaction coordinators.",
+  "scores": {"relevance": 9, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 6},
+  "overall": 7,
+  "book_call": "maybe",
+  "why": "This is the first vendor deck I've seen that names my actual setup: FUB claim timers, ShowingTime reports, NJ attorney review, the CIS, the seller-paid mansion tax, and an example brokerage my exact size, so I read every slide. I'd spend 20 minutes to get our prompt-vs-late close-rate gap, but I can't tell if this is one more login I'd have to push on 160 agents, there's no proof and no pricing shape, and the export they ask for can't actually produce the close rate they promise, so it's a maybe.",
+  "what_would_make_it_yes": "Show me a sample of the one-page leak report (on the invented brokerage) with the prompt-vs-late close-rate gap broken out by source and office. I can't pull that cut from Follow Up Boss today, and it would be worth 20 minutes even if we never hire them.",
+  "wrong_for_my_industry": [
+    "precall: 'a masked export of company leads with created time, first-contact time, source and an agent ID' -> with no lead stage or closed outcome (or a lead ID I can match to closed deals in the back office), you can't work out a lead-to-closed rate at all, prompt or late. I'm the one who pulls this export, and I'd catch it right away.",
+    "Worksheet / example: 'Cuts or concessions at the table a month (Q)... from closing statements', priced as Q = 4 x $500 = $24,000 -> seller credits for inspection or repairs come out of the seller's proceeds, not our company dollar. Only commission cuts hit company dollar, so this row mixes two things and overstates the brokerage's loss.",
+    "Example: 'Quiet: F = 4 files a year x J of $4,200' -> in NJ, deals that die after attorney review mostly fail on inspection, appraisal or the mortgage contingency, not on the client not hearing from us. It is labeled soft, but charging full company dollar for each one still overstates it.",
+    "Week 1: 'The COO and office managers pull reports' -> in a shop like mine the office managers are producing managers who won't pull CRM reports. Ops and the TC lead do. Minor."
+  ],
+  "missing": [
+    "Any outside proof that the lead leak is real, e.g. a dated secret-shopper test of big brands' response times. The only proof here is composites.",
+    "Whether the build runs inside our existing Follow Up Boss / BoldTrail and SkySlope/dotloop, or is a new tool agents have to log into.",
+    "Pricing shape and terms: per office or per transaction vs per seat, and whether there's an annual contract. I've been burned by annual CRM lock-ins.",
+    "How the Leak 4 milestone messages fire from dates already in the transaction system, so my coordinators aren't hand-sending another message on every file.",
+    "Agent adoption and usage visibility: who is actually working the CRM, by office. That's the number my CEO asks me for.",
+    "A sample of the one-page leak report I'd leave the call with."
+  ],
+  "top_fixes": [
+    {"rank": 1, "where": "Closing slide / precall line", "fix": "Add the lead stage or closed outcome (or a lead ID we can match to closed deals in Brokermint/Lone Wolf) to the masked export spec, and say the close-rate gap needs it.", "why": "As the CRM owner I'd notice right away that the export can't produce the close rate they promise. That kills trust right at the ask."},
+    {"rank": 2, "where": "Who is behind this, and what the 20 minutes are", "fix": "Add one line: any build runs inside your existing CRM and transaction system, with no new agent login, priced per office or per transaction, with no annual contract.", "why": "My real fear is another tool that 160 agents won't use and another contract I can't get out of. Answering that turns a sales call into a low-risk one."},
+    {"rank": 3, "where": "Leak 1 quote slide", "fix": "Replace or follow the composites with one dated outside measurement of brokerage response times, e.g. a 2026 secret-shopper test across large brands, with the source on the slide.", "why": "Composites written to show the pattern prove nothing. One real third-party number on the lead leak would make me show the deck to my CEO."},
+    {"rank": 4, "where": "Leak 4: Silence after accepted offer reads as trouble", "fix": "Say the milestone status messages trigger off dates already keyed into SkySlope/dotloop, as templates the coordinator approves, not hand-written per file.", "why": "My coordinators are at capacity. A step that adds five messages per file gets ignored by week two."},
+    {"rank": 5, "where": "What a late lead costs you / The invented example", "fix": "Limit Q to commission cuts that reduce company dollar, and drop seller concessions from the Numbers row, or price them separately as a client-experience cost.", "why": "Seller credits aren't our money. A row I can poke a hole in makes me doubt the $98,000 total."}
+  ],
+  "best_part": "Leak 1's framing that the CRM already alerts and the leak is nobody reading the exceptions, plus one queue owner per office, company leads only, and agents keeping their own sphere. That's the actual fight I have with agents, and it names my tools.",
+  "cut": "The NAR settlement note in Leak 3. Every NJ agent sat through that training in 2024, and it pulls the net-sheet section off topic.",
+  "stopped_reading_at": "finished (skimmed the worksheet table)"
+}

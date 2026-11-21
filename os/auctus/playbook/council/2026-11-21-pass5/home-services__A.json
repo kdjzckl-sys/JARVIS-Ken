@@ -1,0 +1,71 @@
+{
+  "slug": "home-services",
+  "seat": "A",
+  "persona": "Owner of a $45M residential HVAC, plumbing and electrical company, 4 NJ branches on ServiceTitan, with a call center manager, branch GMs and a coach who already preaches booking rate and unsold estimates.",
+  "scores": {
+    "relevance": 7,
+    "accuracy": 7,
+    "usefulness": 6,
+    "credibility": 6,
+    "clarity": 7,
+    "length": 8,
+    "design_structure": 7,
+    "pull_to_call": 4
+  },
+  "overall": 6,
+  "book_call": "no",
+  "why": "It's written for my world: it knows ServiceTitan, flue liners, panels a heat pump can't live on and the cooling-off rule, and nothing in it is wrong enough to toss. But every fix in here is something my call center manager and my coach already push, and the last slide tells me you have no result to show me, so a free call means I teach you my business; I'd forward the scorecard to my CSR manager and not book.",
+  "what_would_make_it_yes": "Do the after-hours test for me before I give you anything: call my four branch lines on a Saturday night, send me the recordings, hold times and whether a truck got booked, and tell me in one line what you'd build, that it runs inside ServiceTitan with no second login, what it costs and that there's no auto-renewing term. If that shows a leak my team missed, I'd take the 20 minutes.",
+  "wrong_for_my_industry": [
+    "\"ServiceTitan's own 2022 data from 3,000+ shops: HVAC booking rate 38%\" -> that is the all-sizes average from 2022. The same data puts shops with 25+ techs at 59%. A four-branch shop is in that bucket, so 38% makes me look fine and tells me this was written for a six-truck shop.",
+    "\"The call leaks four ways\" -> the slide lists five. Small, but it's the slide you open on.",
+    "\"Its practice rules are said to reach licensed HVACR, plumbing and electrical contractors\" -> \"said to\" reads like the author doesn't know NJ. Our licensed trades already run contracts past counsel; either state the rule or drop the hedge and just say ask your attorney.",
+    "\"a $9,200 changeout\" -> fine for a furnace, light for a full system in North Jersey. It's consistent with the $12,000 average later, so it's a nit.",
+    "Closing slide precall line: \"Strip the client names first\" -> we have customers, not clients, and it repeats \"customer names stripped\" from the sentence before. On the one slide that asks me for something, it reads unedited."
+  ],
+  "missing": [
+    "The cross-trade lead as its own leak. In a three-trade shop the HVAC tech sees a 60-amp panel or a 15-year water heater and the electrician or plumber never hears about it. The deck gives it half a bullet.",
+    "A payoff for \"with several branches, nobody sees all of them at once.\" It's the best line in the deck, and no slide shows four branches side by side or says which ServiceTitan reports feed that view.",
+    "What Auctus actually builds, where it runs (inside ServiceTitan or a second login), what it costs and the contract term.",
+    "Any proof: one shop, one number, or a no-risk proof you run before the call.",
+    "Size-appropriate benchmarks: 59% booking for 25+ tech shops, and replacement close rate with and without financing and with four or more options.",
+    "Financing as a close-rate lever on Leak 4. My comfort advisors skip asking about it, and that's real money.",
+    "A rule for anything AI or automated that touches my customers: a person approves it, and my customer list stays in my system.",
+    "A dollar line for lapsed memberships. The cost table asks for members and renewal rate but never prices them."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "Before you automate anything (Who we are)",
+      "fix": "Give \"Who we are\" its own slide. Replace \"I have no result to show you\" with a concrete proof you run before the call, such as mystery-shop after-hours calls to each branch line and send the recordings and booking outcome. State in one line what you build, that it runs inside ServiceTitan with no second login, a price range, and the term in plain words.",
+      "why": "At $45M I get pitched daily, and I've been burned by auto-renewing software terms. No proof plus no stated price or term is an automatic pass."
+    },
+    {
+      "rank": 2,
+      "where": "The call leaks four ways",
+      "fix": "Use the size split from the same ServiceTitan data: 59% for 25+ tech shops against 24% under 5, labeled 2022. Tell a multi-branch shop to benchmark against 59% and against its own best branch. Fix the \"four ways\" title over five bullets.",
+      "why": "38% flatters me and signals the deck is aimed at a smaller shop. The best-branch-against-worst-branch gap is the number I'd actually act on."
+    },
+    {
+      "rank": 3,
+      "where": "Opening statement (add one slide after it)",
+      "fix": "Pay off \"nobody sees all of them at once\" with one slide: four branches side by side on booking rate, open estimates over 7 days, replacement close rate and member renewal. Name the ServiceTitan reports that feed each column.",
+      "why": "That rollup is the problem I actually have with four GMs. It's the one thing in here my coach doesn't already hand me."
+    },
+    {
+      "rank": 4,
+      "where": "Leak 3 / Leak 4",
+      "fix": "Make the cross-trade lead a headline: the tech-generated lead for the other trade that never gets entered or booked. Name the report to pull: leads by business unit, tech-sourced leads, booked or not.",
+      "why": "It's the leak only a three-trade shop has, and nobody pitches it. It would tell me you understand a multi-trade operation and didn't just read the ServiceTitan blog."
+    },
+    {
+      "rank": 5,
+      "where": "$36,000 and $21,600 number slides",
+      "fix": "Merge the two invented examples into one slide built from public benchmarks at four-branch scale, and add the financing and four-options close-rate lever plus a lapsed-membership dollar line.",
+      "why": "Two invented numbers in a row read as filler. A benchmark-based range plus a lever I can test this week would actually move me."
+    }
+  ],
+  "best_part": "The cooling-off note on Leak 3: a repair the customer asked for is excluded, but anything extra you sell at the home is not, and an emergency waiver has to be the buyer's own dated, handwritten statement. My install leads and comfort advisors get that wrong, and it's accurate.",
+  "cut": "Cut the two invented-dollar slides down to one, or replace them with benchmark ranges.",
+  "stopped_reading_at": "finished, because it's short, but skimmed from the $36,000 invented example on"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "property-management",
+  "seat": "B",
+  "persona": "VP of operations at a 2,400-door NJ property management firm; owns maintenance dispatch, vendors and the after-hours line.",
+  "scores": {
+    "relevance": 8,
+    "accuracy": 8,
+    "usefulness": 7,
+    "credibility": 6,
+    "clarity": 7,
+    "length": 7,
+    "design_structure": 7,
+    "pull_to_call": 5
+  },
+  "overall": 7,
+  "book_call": "maybe",
+  "why": "Whoever wrote this knows what a no-access close and a 9:40 p.m. 'water stain' look like, and I'd hand the scorecard and the never-close-a-no-access-visit rule to my maintenance manager on Monday. But I already know where my after-hours line leaks, and nothing here shows you've fixed it at a firm my size on my system, so I'm not sending a 90-day work-order export to a founder I've never heard of yet.",
+  "what_would_make_it_yes": "One real before-and-after from a firm over 1,000 doors on AppFolio or Yardi (after-hours misses or recall visits a month, before and 30 days after) with an ops lead there I can call.",
+  "wrong_for_my_industry": [
+    "Leak 2: 'In NJ, a pre-1978 unit also needs a lead-safe certificate at tenant turnover' -> broadly right, but a valid certificate covers two years of turnovers and some units are exempt (certified lead-free, some DCA-registered multiple dwellings), so 'needs one at turnover' overstates it for a multifamily-heavy book. It's also a compliance gate, not a cause of missed windows.",
+    "Cost table, Leak 3 'Whose money: Yours' -> most overages get passed through to the owner, and I only eat the ones I can't defend. The real cost of the bill leak is owner trust and churn, which is already counted in the Leak 4 line, not a dollar-for-dollar cost to me.",
+    "Invented example, 'F $160' fee per door a month -> that's a single-family fee. On a book that's mostly multifamily, fees run closer to 3-5% of rent, so the lost-fees line is inflated for a firm my size."
+  ],
+  "missing": [
+    "The over-triage side of the after-hours line: routine calls paged as emergencies, which burn after-hours vendor premiums and on-call techs every weekend.",
+    "Performance by vendor: arrival in window, no-access rate, recalls and invoices over estimate, and what to do with the bottom of the list.",
+    "A measured response gap (what my team thinks is fast enough versus what residents accept), not only a resident expectation stat.",
+    "Proof: any firm at my door count where this was done, and what moved.",
+    "What the work reads and writes in AppFolio, Yardi or Rent Manager, how it reaches vendors who never open the portal, and whether it's priced per door.",
+    "Vendor markup disclosure in Leak 3. My owners ask about it before they ask about overages.",
+    "The NJ heating-season standard as the line between 'no heat' as an emergency and 'heat is weak' as routine."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "The free 20-minute call",
+      "fix": "Add one real result from a firm over 1,000 doors on AppFolio or Yardi: the metric, before and 30 days after, and whether someone there will take a reference call. If there isn't one yet, say plainly how many firms you've done this for.",
+      "why": "Every vendor in my inbox says they understand maintenance. What gets me to send an export is someone my size who already did it."
+    },
+    {
+      "rank": 2,
+      "where": "Your system covers part of each leak, AppFolio, Yardi or another",
+      "fix": "Say exactly what you build and touch. Do you read from the export or API, and do you write anything back? How does it reach vendors who never open the portal, and how does it work with my answering service? Also say the fee is not per door.",
+      "why": "A missing integration or a per-unit price kills it after the call, so I'd rather know before I spend the 20 minutes."
+    },
+    {
+      "rank": 3,
+      "where": "Fixing unreturned requests",
+      "fix": "Cover the other half of the after-hours line: routine calls paged as emergencies. Add a step (the triage questions and the 9 a.m. review also flag over-paged calls) and a cost line: non-emergency after-hours dispatches a month x the after-hours premium.",
+      "why": "Under-triage costs me owners. Over-triage costs me overtime and vendor premiums every weekend, and that's the number finance asks me about."
+    },
+    {
+      "rank": 4,
+      "where": "Fixing missed visits",
+      "fix": "Add a monthly vendor scorecard: arrival in window, no-access rate, recalls and invoices over estimate, broken out by vendor. Move work away from the bottom two.",
+      "why": "I own vendors. The deck tells me to record arrival times but never tells me what to do with them."
+    },
+    {
+      "rank": 5,
+      "where": "What the leaks cost, and whose money it is / the invented 2,400-door example",
+      "fix": "Define the worksheet letters on the slide or drop them. Show the vacancy inputs the way the other lines are shown. Let the fee per door be either a percent of rent or a flat fee, so a multifamily-heavy book isn't priced at $160 a door.",
+      "why": "I stalled at the formula table. Letters from a worksheet I can't see read as homework, and an inflated fee makes me distrust the total."
+    }
+  ],
+  "best_part": "The Leak 1 and Leak 2 steps: re-read every after-hours 'routine' by 9 a.m., and never close a no-access visit, reschedule it. My coordinators break both rules, and I'd post them this week. The 0-2 scorecard comes a close second.",
+  "cut": "The two compliance note slides (TCPA and 'no vouchers', and the NJ deposit rules). Both are correct, but they're about leasing and move-out, not maintenance, and they break the flow of the leaks. One line each in the full playbook is enough.",
+  "stopped_reading_at": "What the leaks cost, and whose money it is (the formula table with worksheet letters). I picked back up at Your first 30 days."
+}

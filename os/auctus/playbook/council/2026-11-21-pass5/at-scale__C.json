@@ -1,0 +1,36 @@
+{
+ "slug": "at-scale",
+ "seat": "C",
+ "persona": "Operating partner at a middle-market PE firm with home-services and clinic platforms; gets three vendor decks a week and reads them looking for a reason to delete.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 5, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "The worksheet speaks my language: missed calls by location, contribution margin, the sponsor's multiple, and a 90-day pilot against control locations with the go/no-go number set in advance, which is more discipline than most of the three decks I get a week. But it comes from an unknown firm with no case studies, no terms and no sourced benchmark, and it asks for portfolio data before a first call, so I'd forward the scorecard to a platform COO and not book the call myself this week.",
+ "what_would_make_it_yes": "A named multi-location operator I can call who ran this 90-day missed-call pilot and will tell me the booked-lead lift against the control locations. One reference with a real number beats every slide in this deck.",
+ "wrong_for_my_industry": [
+  "\"Text the caller automatically, inside a minute, with a callback time. Clinics verify insurance first.\" -> You can't verify insurance on an unidentified missed caller before an automatic text goes out. In a clinic, eligibility is checked at booking, not before the callback. As written, this step reads like the author hasn't run a front desk.",
+  "\"Leak 4 is L x J\" -> A lost membership renewal or a plan-of-care dropout is worth the membership's value or the remaining visits, not one average job. Using J misprices the leak I care most about in a roll-up, because recurring revenue is what gets the multiple.",
+  "\"At 35% margin (K), then 8x (X) ... $5,712,000 value\" -> Capitalizing a run-rate lift at the full exit multiple is exactly what a buyer's QoE haircuts. You do say 'apply a multiple only after a pilot proves the lift,' but with R at 100% my deal team stops believing the number at this row.",
+  "\"Total of 16 ... Skip any that do not fit\" -> If a location skips questions, the 0-4 / 5-10 / 11-16 bands stop meaning anything. Score it as a percentage of the questions answered.",
+  "Leak 3 for clinics -> You cite the FTC Cooling-Off Rule for home services, but for clinics you skip the No Surprises Act good-faith-estimate rule for self-pay patients, which is the price-change rule that actually binds a clinic platform."
+ ],
+ "missing": [
+  "Commercial terms: a price range, term length, whether you bill per location, whether hardware is involved, and how I exit. I've been burned by 36-month, per-location contracts.",
+  "Any proof at all: one client, one pilot result, one reference, or the named tools you configure as partners.",
+  "How this works when acquired brands run different stacks (ServiceTitan at some, Housecall Pro or FieldEdge at others, different phone systems).",
+  "Who owns and maintains it after you leave, and what that costs every month.",
+  "A sourced benchmark for missed-call rate and booking rate, so I can tell whether a location is bad before any call.",
+  "What the 'three numbers' are if I don't send the full location list.",
+  "Whether the 20 minutes is meant for me or for the platform CEO/COO. Operating partners don't run the phones."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Kenneth Lionel runs the call, and will say if you do not need us", "fix": "Add one line of terms: a price range for the pilot, term length, no per-location multi-year contract, no hardware, cancel any time after the pilot.", "why": "The vendors that burned us did it with 36-month per-location contracts and termination fees. With no terms on the page, I delete the deck by default."},
+  {"rank": 2, "where": "Kenneth Lionel runs the call, and will say if you do not need us", "fix": "Replace 'No case studies' with the strongest proof you actually have: one pilot result with its control group, one operator who will take a reference call, or the systems you configure named as partners.", "why": "I buy from firms I know or that someone I trust vouches for. An unknown firm that offers nothing I can check doesn't get a meeting, however honest it is."},
+  {"rank": 3, "where": "Pull these numbers before you fix anything", "fix": "Put one sourced benchmark next to each metric: for example, the typical ServiceTitan shop books about 42% of calls and the top quartile about 62%, and more than one in three medical groups miss 11% or more of calls at peak.", "why": "A number I can check against my locations today is the only reason I'd keep reading past slide 5. Right now every number in the deck is invented."},
+  {"rank": 4, "where": "Invented example, not a client: the worksheet's letters across 40 locations", "fix": "Add a base-case column with R at 40-50%, beside the 100% upper bound, and show run-rate EBITDA before applying any multiple. Retitle the slide to say what it proves, e.g. 'Ten weak locations can cost about $700k a year in profit'.", "why": "The upper bound gets dismissed by the first associate who reads it. A defensible base case survives my deal team and a QoE."},
+  {"rank": 5, "where": "Closing slide precall line", "fix": "Name the three numbers (locations, inbound calls last month, missed calls last month) and make the data ask go to the platform COO, not to me.", "why": "I won't send portfolio company data to a vendor I've never met, but I'll pass three named numbers to a COO, and that's how this gets into the portfolio."}
+ ],
+ "best_part": "The worksheet-to-value chain together with the 90-day plan: baseline every location, pilot the worst locations against similar ones that wait, set the go/no-go number before starting, and apply a multiple only after the pilot proves the lift. That's how I want every portco initiative run.",
+ "cut": "The three composite-quote slides (Leaks 2, 3 and 4). Invented reviews labeled as invented add nothing for an operating partner. Fold one line from each into the leak's section slide.",
+ "stopped_reading_at": "Skimmed from the Leak 2 quotes to the scorecard, then read the worksheet, the 40-location example and the 90-day plan closely."
+}

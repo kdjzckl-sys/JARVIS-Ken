@@ -1,0 +1,36 @@
+{
+ "slug": "law-firms",
+ "seat": "C",
+ "persona": "General counsel and risk-management partner at a 75-lawyer NJ/NY firm who reads anything touching client confidentiality, engagement letters and AI use for ethics problems.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 7, "clarity": 6, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the rare vendor deck that gets the NJ and NY rules mostly right, sends a missed date to me and the carrier instead of into a template, and offers a medians-only precall so nothing confidential has to leave the building. But the vendor says it has never built this for a law firm, names no peer I can call, asks for reviewing-partner initials I would never hand an outside consultant, and says nothing about what an actual build would touch, so I would clear the COO to take the call on medians only rather than book it myself.",
+ "what_would_make_it_yes": "One reference I can call: a GC or risk partner at a 50 to 150 lawyer NJ/NY firm who sat through this review and will tell me nothing confidential left their building and the slowest-stage finding was something they did not already know.",
+ "wrong_for_my_industry": [
+  "\"New matters for an existing client and a lateral hire's former clients go through the same chain\" -> Lateral conflicts are cleared before the offer, from the limited disclosure the lateral is allowed to make, and end in a screen-or-decline decision on the hire, not an engagement letter and a matter number. It is not the same chain.",
+  "\"show conflicts-hit aging by reviewing partner if you sent initials\" -> A partner-by-partner conflicts delay analysis prepared by an outside non-lawyer consultant is not privileged. It is discoverable in a disqualification motion or a malpractice case, and it is a personnel matter. I would not send initials; any partner-level view runs internally under my direction.",
+  "Scorecard \"Does the client hear about a moved date the same business day?\" -> It contradicts your own steps (\"The responsible attorney decides whether and how to tell the client\") and your missed-date note (GC and carrier first, never a templated client notice). A same-day client notice is the wrong thing to reward when the moved date is our error.",
+  "\"NYC Bar 2024-5 is the New York guidance\" -> It is a city bar opinion. The NYSBA Task Force on AI report, adopted by the state bar in April 2024, is the state-level guidance. Cite both.",
+  "\"A deal that does not clear ends in a letter too\" and \"Six things happen in order\" -> It is a prospective matter, not a deal, and step 6 is a scope note, not a sixth step. Small, but a risk partner notices who has run intake and who has read about it."
+ ],
+ "missing": [
+  "What a build would touch: which systems Auctus would connect to (conflicts database, DMS, email, billing), who at Auctus could see client information, where it runs, subprocessors, and your own insurance. The precall is clean; the build is what I would actually be approving under RPC 5.3 and the confidentiality duty in Rule 1.6(c).",
+  "Client outside counsel guidelines: many restrict vendor access to their data and require consent before any AI use, not only 'AI clauses'.",
+  "A plain statement that no client-facing message, including holding messages and status updates, goes out without attorney review, not only messages that interpret a legal position or a fee.",
+  "After a missed date, the firm's own-interest conflict (Rule 1.7(a)(2)) and whether the responsible lawyer stays on the matter.",
+  "Named notice sources for my courts: NJ eCourts, NYSCEF and CM/ECF NEFs, in the docketing routing step.",
+  "A source for the opening claim that clients leave over service, not law (the BTI 'hard to work with' finding would do it).",
+  "Any reference or prior work at a professional-services firm with confidentiality obligations."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing slide and precall line", "fix": "Drop the reviewing-partner initials and the promise to show conflicts-hit aging by reviewing partner. Make 'bring your four median stage times' the default ask and the dated file the option.", "why": "A GC will not send partner-level performance data to an outside consultant; it is discoverable and it is a personnel issue. Medians-only is the version I can approve without a meeting."},
+  {"rank": 2, "where": "Before you automate anything", "fix": "Add one data-handling box for the build itself: which systems you connect to, who at Auctus sees client information, where it runs, that nothing client-facing sends without attorney review, and that nothing goes into a model without Rule 1.6 and Opinion 512 consent and client guideline clearance.", "why": "The precall answers the call. It does not answer the engagement, and the engagement is what lands on my desk."},
+  {"rank": 3, "where": "Scorecard, 'Does the client hear about a moved date the same business day?'", "fix": "Change it to 'Is the decision whether to tell the client logged within one business day, with any error routed to GC first?'", "why": "As written it rewards the templated client notice your own malpractice note says never to send."},
+  {"rank": 4, "where": "Leak 1, 'The chain from request to matter number'", "fix": "Split lateral conflicts out of the intake chain as a pre-offer, limited-disclosure check, fix 'deal' to 'matter', and fix 'six things happen in order'.", "why": "Conflating lateral clearance with new-matter intake tells a risk partner the author has not run either."},
+  {"rank": 5, "where": "Opening statement", "fix": "Source the claim with BTI's corporate counsel finding that firms are 'hard to work with' (slow matter setup, conflict waivers, clearance delays) and the roughly 1-in-5 budget figure.", "why": "An unsourced opening claim reads as a pitch to a lawyer. Every later slide is carefully cited, and the first one should be too."}
+ ],
+ "best_part": "The holding-message note: say you do not represent them until the search clears and a letter is signed, ask them not to send confidential documents, and treat pre-open work as a conflicts risk first. That is exactly what I would tell our intake team, and it is labeled honestly as practice advice drawn from Rule 1.18, not the rule's text.",
+ "cut": "Collapse the two invented-example math slides into one table with labeled inputs, and drop the unexplained L and J letters. Invented numbers do no work for me.",
+ "stopped_reading_at": "finished; skimmed the two invented-example math slides"
+}

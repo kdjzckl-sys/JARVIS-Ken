@@ -1,0 +1,36 @@
+{
+ "slug": "at-scale",
+ "seat": "A",
+ "persona": "CEO of a 30-location residential HVAC and plumbing platform, about $120M revenue, PE-backed, NJ/NY/PA; ServiceTitan, a central contact center, and acquired brands still on their own setups.",
+ "scores": {"relevance": 6, "accuracy": 6, "usefulness": 6, "credibility": 5, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "The shape fits a roll-up: measure by location, start with the acquired brands, pilot against control locations with the go/no-go number set first. The admission that the numbers are invented and there are no case studies reads straight. But half the steps are clinic boilerplate, it skips the leaks I actually lose money on (booking rate on answered calls, unsold replacement estimates, membership renewals, peak capacity), and an unknown firm with zero home-services proof gets forwarded to my COO, not booked into my calendar.",
+ "what_would_make_it_yes": "One home-services operator, ideally a PE-backed roll-up with acquired brands, who ran your one-leak 30-day pilot against control locations and will take my call, with the booked-revenue lift in dollars. Add the terms on the same slide: no multi-year contract, no per-location fee, works inside ServiceTitan. With that I would take the 20 minutes myself this week. Without it, the deck goes to my COO with a question mark.",
+ "wrong_for_my_industry": [
+  "@note 'The FTC Cooling-Off Rule can apply' -> In NJ, NY and PA the rules that actually bind me are the state home-improvement laws: a written contract, a 3-day right to cancel, and contractor registration in NJ and PA. The federal rule is the footnote, and the slide gives it top billing.",
+  "Leak 3 'Hold the work until the new price is approved' -> In a flat-rate ServiceTitan shop the tech already presents options and gets a tablet signature before any work starts. My price complaints come from the jump from a $79 tune-up to a $9,000 replacement. That is a sales-process and trust problem, not unapproved invoices.",
+  "Worksheet 'Leak 1 costs M x R x C x J' -> This ignores capacity. In the first heat wave I am booked out, so a recovered call either slides to next week or goes nowhere. The value of a missed call at peak is capped by open tech hours.",
+  "'Missed-call rate by location' -> At 30 locations most of my calls route to a central contact center. The leak there is booking rate on eligible calls, by CSR, and abandonment by queue. Location-level missed calls only matter for acquired brands still on their own lines.",
+  "Clinic lines ('Clinics verify insurance first', BAA, plan of care, 'Monday referral rush') -> Not my world. Each one tells me this is one deck written for everybody."
+ ],
+ "missing": [
+  "Unsold estimate follow-up: open replacement quotes chased on a cadence. In residential HVAC that is the biggest known revenue leak, and it is not here.",
+  "An industry benchmark for booking rate on eligible calls (typical shop against top performers), so I know whether my 40-something percent is bad.",
+  "Membership and maintenance-agreement renewal rate as its own number, not a line buried in Leak 4.",
+  "Terms: contract length, whether anything is billed per location, whether it runs inside ServiceTitan or adds another tool on top.",
+  "Any proof from home services: one operator, one pilot, one before-and-after number.",
+  "How much of my team's time the 90-day pilot takes, and who on my side owns it.",
+  "How the result rolls into the annual operating plan number my sponsor asks for."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Kenneth Lionel runs the call, and will say if you do not need us", "fix": "Add one piece of home-services proof: a single-location pilot result against control, or a reference operator I can call. On the same slide, state the terms plainly: term length, no per-location fee, no hardware, works inside ServiceTitan.", "why": "I do not give my time or my call data to a firm nobody I know has used. 'No case studies' is honest, but on its own it is a reason to delegate."},
+  {"rank": 2, "where": "Every @steps slide (Leaks 1-4) and the 90-day plan", "fix": "Cut the clinic lines from the home-services reader's version, or split it into a home-services deck and a clinic deck.", "why": "Every 'in a clinic' line reads as a template, and I stop believing it was written for a platform like mine."},
+  {"rank": 3, "where": "Pull these numbers before you fix anything", "fix": "Lead with booking rate on eligible calls, by location and by CSR, against a published ServiceTitan benchmark (typical versus top performers), with abandonment next to it. Keep missed-call rate as the second line.", "why": "That is the number my contact center director and my operating partner already argue about. Missed-call rate on its own is what a five-truck shop tracks."},
+  {"rank": 4, "where": "Leak 3 and Leak 4 steps", "fix": "Name unsold-estimate follow-up (open replacement quotes chased at set intervals) and membership renewal rate as metrics, each with its own line on the worksheet.", "why": "Those are where the dollars sit in residential HVAC. Leaving them out makes me doubt the author knows the trade."},
+  {"rank": 5, "where": "Fill this in once per location / Invented example across 40 locations", "fix": "Add a capacity cap: recovered leads count only up to open tech hours, and peak weeks are priced separately from shoulder season.", "why": "My CFO's first objection to the $2M line will be 'we couldn't have run those calls in July anyway.' Answer it on the slide, before he asks."}
+ ],
+ "best_part": "The 90-day plan: baseline per location, starting with the acquired brands, then a pilot against similar locations that wait, with the go/no-go number set first. Also the 'automation multiplies a process that exists in 40 versions' slide. That is how my operating partner thinks, and it names exactly what roll-ups get wrong.",
+ "cut": "The three composite-quote slides. Labeled 'not real reviews', they cost a slide each and prove nothing. Use real public review lines from Tri-State HVAC shops, or drop them.",
+ "stopped_reading_at": "Fill this in once per location (the worksheet's wall of letters). I skimmed from there to the dollar example and the who-we-are slide."
+}

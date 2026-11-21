@@ -1,0 +1,69 @@
+{
+  "slug": "property-management",
+  "seat": "C",
+  "persona": "Seasoned regional property manager, a couple thousand doors across NJ/NY, who thinks most 'AI for property management' is a chatbot that annoys residents.",
+  "scores": {
+    "relevance": 8,
+    "accuracy": 8,
+    "usefulness": 8,
+    "credibility": 6,
+    "clarity": 7,
+    "length": 7,
+    "design_structure": 7,
+    "pull_to_call": 5
+  },
+  "overall": 7,
+  "book_call": "maybe",
+  "why": "This is the first AI-for-PM deck I've read that doesn't pitch me a resident chatbot. The after-hours triage, the no-access rule and the not-to-exceed fixes are what I'd tell a new regional, and the NJ and NY legal notes are right. But it never shows one firm my size where you did this, or how you sit on top of AppFolio or Yardi. The deck already hands me the scorecard and the math, so I'd run it myself before I sent a stranger my work-order export.",
+  "what_would_make_it_yes": "Show me one firm at 1,500 to 3,000 doors on AppFolio or Yardi where you did this, with the before and after on one number (after-hours misses, overage write-offs or days stuck In Progress) and exactly what you connected to and never touched. Then I'd book this week.",
+  "wrong_for_my_industry": [
+    "Invented example: 'Lost fees: O 40 x F $160 x 12 = $76,800, about $26,900 at a 35% margin' -> losing 40 doors doesn't cut my payroll, so most of that fee comes straight off contribution, not net margin. It also ignores the leasing and renewal fees on those doors and what it costs me to win replacement doors. That understates the one leak that really hurts.",
+    "'Acknowledge every request on arrival' and 'acknowledgment within minutes, day and night' vs. 'No bot talks to your residents on its own' -> at 9:40 p.m. on a Saturday no person is sending that. Say it's a fixed template with a time promise, not a conversation, or it reads as a contradiction.",
+    "Leak 3, 'The bill that changed' -> it leaves out markups and maintenance coordination fees, which is what owners actually suspect when a bill moves. The owner's ask is a copy of every invoice and a dollar figure on every approval.",
+    "Leak 1 mixes the maintenance request queue and the leasing inbox under one clock, and the cost formula only prices the leasing side as vacancy days. A slow maintenance reply costs me a renewal, not a vacancy day."
+  ],
+  "missing": [
+    "Any firm at any door count where this was done, with before and after numbers.",
+    "How you connect to AppFolio or Yardi (report export, partner API, inbox parsing or someone re-keying), what you read and what you never write.",
+    "The pricing shape or a range, and a promise it isn't per door.",
+    "The measured gap between how fast my team thinks repairs happen and what residents accept, not just what residents expect.",
+    "Owner-side numbers on why owners fire managers. Communication beats fees, and the deck cites renter surveys from software vendors.",
+    "A written resident-communication or AI-use policy I'd get out of the work, so I can show owners and my staff where the software stops.",
+    "One line on who Kenneth is and why a regional PM should trust a Hoboken founder with portfolio data."
+  ],
+  "top_fixes": [
+    {
+      "rank": 1,
+      "where": "The free 20-minute call",
+      "fix": "Add one proof point: a firm's door count and system, what changed, and the before and after on one number. If there's no client yet, say so and offer a one-portfolio pilot against a control portfolio, like the 30-day plan already describes.",
+      "why": "I take calls from people who've done it at my size. Right now 'invented example, not a client' is the only evidence, and it tells me there's no track record."
+    },
+    {
+      "rank": 2,
+      "where": "Your system covers part of each leak, AppFolio, Yardi or another",
+      "fix": "Add one line under the table: what Auctus plugs into in AppFolio and Yardi, what it reads, what it never writes, and no migration.",
+      "why": "Every vendor that burned me failed on the integration I found out about during onboarding. 'On top of the system you already run' is a claim, not an answer."
+    },
+    {
+      "rank": 3,
+      "where": "Four leaks do most of the damage (move up from the last slide)",
+      "fix": "Put 'Software drafts, a person sends. No bot talks to your residents on its own' near the front. In the Leak 1 fix, say the after-hours acknowledgment is a fixed template with a tiered time promise, not a chatbot.",
+      "why": "That's my first objection to anything with AI in it, and the deck doesn't answer it until slide 25."
+    },
+    {
+      "rank": 4,
+      "where": "What the leaks cost, and whose money it is / the invented example",
+      "fix": "Drop the worksheet letters from the deck and write one plain-English line per leak. Re-run the lost-door math on contribution, not a 35% net margin, and add the cost to replace a door.",
+      "why": "I can't read 'W x X x 12' in a meeting. And $72k a year on 2,400 doors reads like it isn't worth 20 minutes, even though owner churn is the leak that actually costs me."
+    },
+    {
+      "rank": 5,
+      "where": "Leak 3: The bill that changed",
+      "fix": "Write it in the owner's words: a copy of every invoice, a dollar figure on every approval, markups and coordination fees disclosed. Open the deck with the owner-side number that communication, not fees, is why owners fire managers.",
+      "why": "That's what my owners say when they leave, and it's the number I could resell to my own owners."
+    }
+  ],
+  "best_part": "The after-hours fix: a written emergency list and triage questions for the answering service, plus someone re-reading every after-hours 'routine' by 9 a.m. And 'Never close a no-access visit. Reschedule it.' I'd put both in front of my maintenance director Monday.",
+  "cut": "The NJ deposit-rule note. Every regional PM in NJ already knows the 30-day rule. It isn't one of the four leaks, and it slows the deck down right when it should be building to the cost.",
+  "stopped_reading_at": "What the leaks cost, and whose money it is (skimmed the letter formulas and the example, picked back up at the call slide)"
+}

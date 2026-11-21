@@ -1,0 +1,37 @@
+{
+ "slug": "home-services",
+ "seat": "C",
+ "persona": "PE operating partner who has rolled six residential HVAC and plumbing shops onto ServiceTitan and has heard every software pitch",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 6, "credibility": 6, "clarity": 6, "length": 7, "design_structure": 6, "pull_to_call": 3},
+ "overall": 5,
+ "book_call": "no",
+ "why": "It's written in my language and it's honest. The cooling-off slide alone is worth forwarding to the GM of a new add-on, but every fix in here is something my platform already runs off ServiceTitan dashboards. A free call that tells me my biggest leak is a diagnosis I already have, from a founder who says he has no result, with no price, no term and no pilot on the table.",
+ "what_would_make_it_yes": "Put a one-branch pilot on the table: a fixed price, a 60-day clock, one named number it has to move (booking rate on bookable calls, or open estimates over 7 days), and no fee if it doesn't move. Then I'd spend 20 minutes scoping it.",
+ "wrong_for_my_industry": [
+  "\"ServiceTitan's own 2022 data ... HVAC booking rate 38%\" next to \"booking rate on bookable calls\" -> 38% can't be a bookable-call rate. My call centers run 75 to 85% on bookable. Say which denominator the 38% uses, or the benchmark and the $36,000 gap math blur together.",
+  "\"The call leaks four ways\" -> the slide lists five. It's the first slide with a number on it, and that's where I check whether the author is careful.",
+  "Leak 4, \"the membership lapses\" -> treated as a follow-up chore. In a roll-up the membership base is recurring revenue and part of the exit multiple. It needs its own number by branch.",
+  "\"$21,600 ... a 3-point close-rate gap\" paired only with a follow-up cadence -> branch close-rate gaps mostly come from how many options get shown and whether financing gets offered at the kitchen table, not from the day-2 call.",
+  "\"Its practice rules are said to reach licensed HVACR, plumbing and electrical contractors\" -> \"said to\" is weak. Cite it or drop it."
+ ],
+ "missing": [
+  "What you actually build, what it costs, the contract term and how I get out",
+  "Any result, pilot or reference from a multi-branch operator",
+  "The roll-up reality: acquired shops on different platforms (ServiceTitan, FieldEdge, Housecall Pro, paper), and normalizing KPI definitions before comparing branches",
+  "Good-better-best options and financing as the close-rate levers",
+  "Membership base as recurring revenue and what it does to exit value",
+  "Manufacturer price increases making open estimates stale and needing a re-quote",
+  "A plain statement that whatever gets built runs inside ServiceTitan, with no second login and a person approving anything a customer sees",
+  "Leak dollars translated to gross margin or EBITDA, not just revenue"
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Before you automate anything / closing call slide", "fix": "Replace \"I have no result to show you, so the free call is the proof\" with a priced one-branch pilot: fixed fee, 60 days, one named metric, and no fee if the metric doesn't move.", "why": "With no case study, skin in the game is the only proof a PE buyer accepts. A free diagnosis is worth nothing to me because I already have the dashboards."},
+  {"rank": 2, "where": "The call leaks four ways", "fix": "Fix the count (four or five), state the denominator behind the 38%, and give a bookable-call benchmark next to it.", "why": "It's the first number I check. If the denominator is fuzzy I stop trusting the $36,000 math two-thirds of the way in."},
+  {"rank": 3, "where": "New slide before the 30-day plan", "fix": "Say what gets built and where it lives: inside ServiceTitan or Housecall Pro, no second login, a person approves every customer-facing message, data stays in my system, and the price and term in plain words.", "why": "Every vendor I've fired buried the auto-renewal or the term. Leaving it out reads like the same play."},
+  {"rank": 4, "where": "What the leaks cost, on your own numbers", "fix": "Break memberships out as recurring revenue with renewal rate by branch, and convert the leak dollars to gross margin or EBITDA.", "why": "That's how I value the platform and how I'd justify the spend to my investment committee."},
+  {"rank": 5, "where": "Give every open estimate one owner", "fix": "Add options presented (three to four tiers) and financing offered on every replacement visit as the close-rate fix, and add re-quoting open estimates after manufacturer price increases.", "why": "Close-rate gaps between my branches come from the kitchen table. Fixing only the follow-up misses the bigger lever."}
+ ],
+ "best_part": "The cooling-off rule note (16 CFR Part 429) and the matching scorecard question. It's correct and specific, and it's a compliance exposure most shops I've diligenced didn't know they had.",
+ "cut": "Collapse the two invented-number slides ($36,000 and $21,600) into one slide that shows the formula. Two slides of made-up math don't earn their space.",
+ "stopped_reading_at": "Leak 2 (skimmed it, because my dispatch already owns window slips). Attention came back at the cooling-off note."
+}

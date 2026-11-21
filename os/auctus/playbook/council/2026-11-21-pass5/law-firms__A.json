@@ -1,0 +1,34 @@
+{
+ "slug": "law-firms",
+ "seat": "A",
+ "persona": "Managing partner of a 60-lawyer New Jersey firm (litigation and corporate), buys on peer references, wary of any vendor near client data",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 7, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that knows a conflicts hit sits on a partner's desk, that an NJ RPC 1.10(c) screen is narrow, and that a missed date goes to our carrier before the client, so it goes to my firm administrator. But the last slide says you have never done this for a law firm and gives me nobody my size to call, and the deck already hands me the steps, so I'd have my administrator pull the four medians in-house before I give a Hoboken shop twenty minutes.",
+ "wrong_for_my_industry": [
+  "Leak 1 section: 'A deal that does not clear ends in a letter too' -> we open matters, not deals; on a litigation-heavy floor it reads like transactional vocabulary.",
+  "Scorecard: 'Does the client hear about a moved date the same business day?' -> contradicts 'Closing the date gaps', which leaves whether and how to tell the client to the responsible attorney and logs it within one business day. Not every moved date goes to the client, and same-day notice on all of them is not the standard I'd hold my litigators to.",
+  "Holding-message note cites only '[NY Rule 1.18]' -> I practice in New Jersey and the note itself says each state has its own rule; cite NJ RPC 1.18 next to it.",
+  "Cost table and invented example: 25 percent of pre-open time 'written off at transfer' -> at a firm my size most of that time moves over from a pending number. The real cost of a slow open is the matter that walks to another firm, and the model leaves that out of the sum."
+ ],
+ "missing": [
+  "A sourced number from the client's side inside the deck itself, such as BTI's corporate counsel calling mid-size firms 'hard to work with' over matter setup and conflict clearance, or that only about 1 in 5 matters stays inside its budget range. The opener is an unsourced assertion.",
+  "Any proof of past work: a reference at any firm, or a result from a comparable professional-services client.",
+  "What the 20-minute readout actually looks like, even a sample on dummy dates.",
+  "What happens after the call: how it is priced, the term, who touches Intapp or Aderant, and that we are not locked in.",
+  "Who on my side does the precall pull, which report it is in Intapp, Aderant or Clio, and how long it takes my administrator.",
+  "The relationship partner who leaves or retires, after which the firm goes quiet on the client. That is the update leak I actually lose clients to."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "New slide before the closing slide", "fix": "Show a sample one-page readout built on dummy dates: the four stage medians, the slowest stage, conflicts-hit aging by reviewing-partner initials, and the dollar line from the cost table.", "why": "I know what I'd get out of the 20 minutes only if I can see it. Right now my administrator could run the same aging report in Intapp in an afternoon, and I don't know what you would add."},
+  {"rank": 2, "where": "Closing statement (Kenneth Lionel, founder...)", "fix": "Keep 'we have not built this for a law firm yet' but put next to it what you have built and for whom, with one number. Offer the first two NJ/NY firms a reference arrangement instead of leaving the gap bare.", "why": "I buy on peer feedback. An honest admission with nothing next to it reads as 'you would be the guinea pig', and no managing partner volunteers for that."},
+  {"rank": 3, "where": "Closing statement / Before you automate anything", "fix": "Add one line on the engagement after the call: how it is priced, a short term, work inside our Intapp, Aderant or CompuLaw with nothing replaced, no lock-in, and no client data until Opinion 512 consent is in place.", "why": "Cost and lock-in are the first two questions any firm my size asks a vendor. Answering them before the call removes the reason to say no."},
+  {"rank": 4, "where": "Opening @statement", "fix": "Back the opener with the corporate-counsel data: BTI's 'hard to work with' over matter setup, conflict waivers and clearance delays, and the drop in clients who would recommend their primary firm. Put the budget statistic on Leak 3.", "why": "An unsourced line about why clients leave reads like a consultant's opinion. My own clients' general counsel saying it is what gets my partners' attention."},
+  {"rank": 5, "where": "The two invented-example @statement slides", "fix": "Merge them into one small table with plain labels instead of M, N, L and J, and put the 'requests withdrawn while a search sat' count first.", "why": "Variable letters that never appear on the worksheet slow me down. The matter that walked is the number a managing partner feels, and the write-off math hides it."}
+ ],
+ "best_part": "The 'Where your system stops' split on Leak 1: 'A partner sits on a hit for four days. Audit who acts on each alert. Do not buy a new alert.' It names my systems, tells me not to buy anything, and is exactly right.",
+ "cut": "The second invented-example slide (Leak 3, M/N/L/J). Fold it into one table with the Leak 1 example or drop it, since the worksheet already gives me the formula.",
+ "stopped_reading_at": "Leak 3, same invented example (attention dropped at the variable-letter math, then came back for 'Before you automate anything')",
+ "what_would_make_it_yes": "One managing partner or firm administrator at a 30 to 100 lawyer firm in New Jersey or New York who I can call. They would have sent you their four dates, and they'd tell me the readout showed them something their own Intapp report didn't. Until that person exists, a sample readout on dummy dates is the closest substitute, but the reference is what gets me to book it this week."
+}

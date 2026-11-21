@@ -1,0 +1,34 @@
+{
+ "slug": "title-escrow",
+ "seat": "B",
+ "persona": "Closing and escrow operations manager at a 25-person NJ title agency who schedules closings and chases lender conditions.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 5, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote the seven-day board slide has seen a closing slip at 9 a.m. CCO, discharge, water and sewer reading, fee sheet before CD prep and the original closing date as its own field are my world, and I could start that board Monday. But I can't tell what you would build on our SoftPro, the call's payoff is referrer-loss math my owner cares about more than I do, and I am not sending our source list to a Hoboken firm with no title references during the year-end rush without his sign-off, so this gets forwarded to him and doesn't get booked by me.",
+ "what_would_make_it_yes": "One slide showing the morning board you would build from our SoftPro export: closings inside seven business days, CTC missing, lender package not in, and a payoff whose good-through date falls before the closing date, plus a status note drafted for my closer to send. Pair that with a pre-call ask of file numbers and dates only, no referrer names, so I can book it myself without asking the owner for our book.",
+ "wrong_for_my_industry": [
+  "\"CCO (continued certificate of occupancy)\" -> in NJ it is the Certificate of Continued Occupancy. The day-before scramble is just as often the smoke/CO/fire extinguisher certificate, and the reversed gloss reads like someone translating our terms rather than using them.",
+  "\"open commitment requirements first (payoff, discharge, CCO, judgments)\" -> the CCO is a municipal and contract item the seller or seller's attorney clears. It is not a Schedule B-I requirement on the commitment. Putting it in that list makes it look like title owns it.",
+  "\"Answer in minutes\" / \"Message within minutes of every order\" vs the scorecard's \"named same-day reply\" -> pick one. An auto-acknowledgment goes out in minutes. A named processor at a 25-person shop replies the same day. Minutes from a person is not what any NJ agency actually runs.",
+  "\"Your software holds the dates\" (all four split slides) -> none of SoftPro, Qualia, RamQuest or ResWare is named. A real order-entry system has specific places for the original closing date and the variance check, so \"your software\" reads generic."
+ ],
+ "missing": [
+  "The payoff good-through date lapsing when a closing moves. That is the real link between Leak 2 and Leak 3, and it is the one that costs us money.",
+  "The lender-conditions chase: CTC conditions, CPL, an updated commitment after a loan amount or vesting change, endorsements, the insured closing letter. That is half my day, and the deck only says to call the lender.",
+  "What Auctus actually builds or runs after the call. \"We build the systems in this deck\" gives me no example, no tool and no picture.",
+  "Any reference, any title or escrow client, any proof you have done this in a shop like mine.",
+  "Data handling up front: no NPI, read-only export, a vendor questionnaire answered before we send anything. Our ALTA Pillar 3 vendor vetting applies to you.",
+  "A sourced number on referrers, such as agents ranking title-officer responsiveness above accuracy of the title work. The opening claim is unsourced and the three quotes are labeled composites."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "What happens in the 20 minutes", "fix": "Add one slide before it showing the deliverable: a morning board built from the SoftPro/Qualia/RamQuest/ResWare export with missing CTC, lender package not received, and payoff good-through before the closing date flagged, plus a drafted status note that the closer sends. State plainly that nothing touches wire instructions or payoff figures.", "why": "Right now I can't tell what you do, so I can't explain to my owner why to give you 20 minutes."},
+  {"rank": 2, "where": "Precall line and the closing ask", "fix": "Make the default ask something an ops manager can send without the owner: file numbers, opened, scheduled, original and closed dates, and source type only. No referrer names, no borrower names, no loan numbers, read-only. Offer to answer our vendor questionnaire first. Put this on a slide, not only on the close.", "why": "Our source list is the book. I won't export it to an outside vendor without the owner and our Pillar 3 vendor vetting."},
+  {"rank": 3, "where": "Leak 2 steps: Watch the next seven business days every morning", "fix": "Add a step that re-checks the payoff good-through date and per diem against the new date whenever a closing moves, and a line for open lender title conditions (CPL, updated commitment, endorsements, insured closing letter) with an owner on each.", "why": "A moved date plus a lapsed payoff is the slip that turns into a shortage we absorb, and conditions are what I actually chase."},
+  {"rank": 4, "where": "The four split slides (Your system can do / Where it usually stops)", "fix": "Name the four TPS and say where each fix lives, for example 'In SoftPro, a custom field on the order; in Qualia, a task date that won't overwrite.'", "why": "Naming our system proves you have been inside one, and that one change does more for credibility than any composite quote."},
+  {"rank": 5, "where": "Leak 1, 2 and 4 quote slides", "fix": "Cut at least two of the three composite quotes. Replace them with a sourced referrer stat (responsiveness ranked above accuracy) and one line on who you have done this for. Also fix the CCO gloss and drop it from the commitment-requirements list.", "why": "Three invented quotes, a slide of invented numbers and one real stat make me wonder whether you have ever worked a title file."}
+ ],
+ "best_part": "The seven-business-day board slide: the original closing date kept as its own field, open requirements first, then the lender's package, CTC and CD with an owner on each, and a call to the lender that morning when there is no CTC at five business days. That is right, and I can run it Monday.",
+ "cut": "The three composite quote slides. They're labeled not real, so each one costs a slide and buys nothing. Keep one at most.",
+ "stopped_reading_at": "Invented numbers, to show the arithmetic only"
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "A",
+ "persona": "Founder and CEO of a $1.4B AUM independent RIA with 9 advisers and 2 offices in NJ/NY",
+ "scores": {"relevance": 8, "accuracy": 8, "usefulness": 7, "credibility": 7, "clarity": 6, "length": 6, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that gets the Marketing Rule, books-and-records and the billing sample right, and the fee leak alone is worth handing to my CCO. But an unknown shop with no RIA client, no price range and no word on where my client data would sit gets forwarded to my COO, not twenty minutes of my own calendar this week.",
+ "what_would_make_it_yes": "One reference I can actually call: a COO at another RIA, any size, who ran the 30-day pilot and will tell me reply time or NIGO moved. Without that, the compliance homework earns a forward to my COO, not a booking from me.",
+ "wrong_for_my_industry": [
+  "Fix the introduction first, step 2: 'For a CPA or web inquiry, send an acknowledgment within minutes' -> a CPA introducing a mutual client expects a call from the lead adviser, not an automated acknowledgment. An auto-reply to a CPA reads like a marketing funnel and cheapens the relationship that sends us our best clients. Fine for a web inquiry, wrong for a CPA.",
+  "Close the gap between what was told and what was billed, step 5: 'AI flags the variance' -> comparing an invoice to the signed fee schedule is a deterministic rules check my CCO needs to be able to reproduce. Putting AI on billing is exactly what makes a CCO nervous after the SEC's AI-washing cases.",
+  "What the leaks cost you: 'D. Signing rate on time minus signing rate late, in points' -> no RIA tracks conversion split by response time, and at about a dozen introductions a month the sample can't resolve a 10-point gap. That input will be a guess, and it drives a headline number.",
+  "What the leaks cost you: 'L. Households lost last year citing service' -> departing clients almost never cite service. They say they're consolidating or a family member has an adviser, so this tag is mostly the CCO's judgment call, and the deck should say so."
+ ],
+ "missing": [
+  "Auctus's own Reg S-P answer: what client data you touch, where it sits, who sub-processes it, 72-hour breach notice, no model training on our data. The deck tells me to vet every outside party and then never vets itself.",
+  "How it plugs in: does this run inside our Wealthbox or Redtail and Schwab Advisor Center, or is it one more tool and a migration? No line says 'no migration, no new portal.'",
+  "Any proof at all: a pilot with before-and-after reply times from any regulated firm, or a reference. 'No RIA case study' is honest, but it leaves nothing in its place.",
+  "A price range or engagement shape. A 9-adviser firm wants to know whether 'with help' means $5k or $50k before giving it 20 minutes.",
+  "The SEC's own words that billing errors trace to fee percentages entered by hand into the billing system. That's the line that would make my COO nod.",
+  "Prepaid fees not refunded at termination, and proration on mid-quarter funding or termination, in the billing test list. The SEC fee alert flagged both.",
+  "Schwab's move to DocuSign-only for new accounts this month. It's the obvious timely hook for the NIGO leak."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Who is asking, and what the 20 minutes are", "fix": "Add one line my CCO can file: what client data Auctus touches, where it is stored, named sub-processors, 72-hour breach notice under amended Reg S-P, and no model training on client data. Claim no attestation you don't hold.", "why": "It's my CCO's first question about any AI vendor, and the deck has just spent two slides telling me to vet outside parties."},
+  {"rank": 2, "where": "Who is asking, and what the 20 minutes are", "fix": "Replace the bare 'no RIA case study' with the best proof you have: a before-and-after reply-time or NIGO number from any regulated client, or one reference COO. Add a price range for the fix-it-with-help path.", "why": "RIAs buy on trust transfer. Without a reference or a number, a careful deck still lands in my COO's inbox rather than on my calendar."},
+  {"rank": 3, "where": "What the leaks cost you, from your own records", "fix": "Cut the table from ten inputs to the four I actually have (R, L, T, C) and move the introduction-conversion formula (P x W x 12 x M x D x A) to the playbook.", "why": "Ten blanks plus a formula line reads like homework, and two of the inputs (W, D) aren't tracked anywhere in my firm."},
+  {"rank": 4, "where": "Close the gap between what was told and what was billed", "fix": "Quote the SEC's finding that fee percentages were entered by hand, add prepaid-fee refunds and proration to the four errors, and change 'AI flags the variance' to a rules check against the agreement, with AI only drafting the client note.", "why": "Billing is where my CCO wants reproducibility, not a model, and the SEC's own phrasing makes the leak undeniable."},
+  {"rank": 5, "where": "Fix the introduction first", "fix": "Split step 2: web inquiries get an automated acknowledgment within minutes, and a CPA introduction gets a same-day call from the lead adviser, never an auto-reply.", "why": "CPA relationships are personal and are our top professional referral source. Automating the first touch to a CPA is the fastest way to lose the next introduction."}
+ ],
+ "best_part": "The Leak 3 billing slides: Orion, Tamarac and Black Diamond bill from their own setup rather than the signed agreement, the fix is a quarterly invoice sample by team testing breakpoints, householding, excluded assets and valuation date, and it's framed as what the 206(4)-7 review should already be doing. I would forward that slide to my CCO today.",
+ "cut": "The ten-row cost table and its formula line. Shrink it to the four inputs a firm actually has and leave the rest to the playbook.",
+ "stopped_reading_at": "What the leaks cost you, from your own records. Attention drops at the ten-input table; I'd skim the invented example and jump to the close."
+}

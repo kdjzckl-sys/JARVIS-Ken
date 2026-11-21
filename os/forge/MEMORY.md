@@ -486,6 +486,11 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - Kenneth then typed the install command, and ANVIL ran it at 01:25:36. JARVIS's stage-2 denies (Write/Edit on bin/loops/**, st-autosend/**) had landed at 01:23:37, so that write went past the fence on his word. Disclosed. From then on: NO writes to those paths by any route until he says "lift".
   - Guard v2 (the rest of the r8 spec, plus alias refusal and `-u`) is staged at os/forge/proposals/2026-11-21-rg8-guard.v2.staged.ps1.txt. Tested from a temp tree, since guard.ps1 derives the repo root from its own location: r8 40/41, r8b 12/12, r6 0.
   - JARVIS already did the Stop hook (f).
+- 2026-11-21: Keel brand v2 redesign proposal (Kenneth: "do a redesign of keel"; brand first, mockups first).
+  - Canvas https://claude.ai/artifact/BnBuBZo6QkfZ3QkcSfqXNa: 5 brand boards + 7 phone screens.
+  - Notes in os/forge/ventures/keel/brand/redesign-2026-11-21/NOTES.md.
+  - Signal orange replaces brass, a round-ballast mark, Instrument Sans / Newsreader / Plex Mono.
+  - 4 open calls overturn BRAND.md's 11-06 decisions (webfonts, home theme, color, wordmark). v1 is untouched until Kenneth picks.
 - 2026-11-21 ~13:05: The RG8 batch is in and GREEN.
   - Guard v2 was installed by JARVIS at Kenneth's instruction after the lift.
   - ultron's r7/r8 probe scripts are pinned via test_st_autosend.Regate8Probes (os/forge/probes/2026-11-21-regate8/; only the ruled residue may stay open).

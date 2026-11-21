@@ -1,0 +1,35 @@
+{
+ "slug": "real-estate",
+ "seat": "A",
+ "persona": "Owner and broker of record of a 160-agent, 5-office residential brokerage in North Jersey.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 6, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "It's the first vendor deck I've seen that knows about the CIS, attorney review and the seller now paying the over-$1M fee, and it leaves my agents' sphere alone, so I'd hand the scorecard to my COO tomorrow. But it comes from a Hoboken shop nobody's heard of, with no brokerage result, nothing on what it installs or how it bills, and an example that tops out at $39k of profit, so I'd want to see my own number before I give it 20 minutes or a lead export.",
+ "wrong_for_my_industry": [
+  "\"Cuts or concessions at the table a month (Q), and dollars each (D)\" -> seller concessions to the buyer don't come out of my company dollar. Only agent commission cuts do. Lumping them together inflates the Numbers leak.",
+  "\"About $39,000 reaches profit at an assumed 40% margin\" -> no brokerage I know runs a 40% margin. If you mean the margin on one extra closing, where the split is already paid, say that. It's actually higher, so the line reads wrong either way.",
+  "\"Lead-to-closed rate, prompt (C) and late (Cl)\" with a 5-minute cutoff -> company leads close around 1%, so one brokerage's prompt bucket is a handful of closings a year. The 0.8-point gap is noise unless you pool 24 months or every office, and the deck doesn't say so.",
+  "\"Files a year cancelled after attorney review (F) x J\" -> in North Jersey, most deals that die after attorney review die on inspection, the mortgage commitment or the appraisal, not on a client who wasn't updated. Pricing every cancellation at full company dollar overstates what silence costs, even marked soft.",
+  "\"Name the coordinator as file owner\" -> plenty of North Jersey offices have no in-house TC. The agent or an outside per-file TC runs the file, so this step needs an 'if you have one', like the ISA line got."
+ ],
+ "missing": [
+  "What you actually build and where it lives: inside Follow Up Boss or BoldTrail, or another login my agents will ignore.",
+  "How it's priced, per office or per file, and whether there's an annual contract. I've been locked into one already.",
+  "One sourced outside number on lead response, like a secret-shop study of the big brands, instead of composite quotes.",
+  "Agent usage visibility: which agents actually work the CRM. I can't see that today, and it's what I'd pay for.",
+  "A sample of the one-page leak report I'm promised I'll leave the call with.",
+  "Who at Auctus I'd be talking to and who touches my export: one founder or a team, and where the data sits until it's deleted."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 1 / the quote slide", "fix": "Replace the composite quotes with a sourced outside secret-shop number. Then offer to run a small test on my own five offices before the call: a few inquiries on my listings, with each office's time to answer.", "why": "Made-up client quotes cost trust with a broker of record. My own offices' response times are the one number that gets me on the phone."},
+  {"rank": 2, "where": "Who is behind this, and what the 20 minutes are", "fix": "Add one line each: it runs inside the CRM and transaction system we already pay for, with no new agent login; it's priced per office or per file, never per seat; there's no annual lock-in.", "why": "Every vendor I've cancelled added a login my agents ignored and a contract I couldn't get out of. Not saying it makes me assume you're the same."},
+  {"rank": 3, "where": "What a late lead costs you: one worksheet", "fix": "Say how many company leads it takes before the prompt-vs-late close-rate gap means anything. Pool 24 months or all offices, and show a range instead of one point.", "why": "At a 1% close rate, a 5-office firm's prompt bucket is a few deals. I'd discount the whole Leak 1 math, and Leak 1 is the biggest row."},
+  {"rank": 4, "where": "The invented example / the $98,000 statement", "fix": "Make Q agent commission cuts only, with seller concessions dropped. Replace '40% margin' with the margin on one extra closing after the split, E&O and transaction fees.", "why": "Those two lines are where an owner who knows his P&L stops believing the $98k, and then he stops believing the rest."},
+  {"rank": 5, "where": "Your first 30 days", "fix": "Rewrite week 4 in plain words: what gets compared to what, and what result means it worked. Then add one slide showing the one-page leak report I'd leave with.", "why": "'One office compares teams or weeks' doesn't read, and I want to see the deliverable before I spend 20 minutes on it."}
+ ],
+ "best_part": "'Re-route company leads only... Agents keep their own sphere on their own phones.' It answers the first thing my agents would throw at me, and it tells me whoever wrote this has sat in a brokerage.",
+ "cut": "The composite quotes slide. Invented client complaints, labeled as invented, take up a slide and cost trust.",
+ "stopped_reading_at": "What a late lead costs you: one worksheet (skimmed the tables, then read the $98,000 line and the bio)",
+ "what_would_make_it_yes": "Walk in with my own number. Before the call, send a few test inquiries on my listings to each of my five offices and tell me how long each one took to answer, or whether anyone did. If you can show me my own response times before I hand over a single export, I book the 20 minutes."
+}

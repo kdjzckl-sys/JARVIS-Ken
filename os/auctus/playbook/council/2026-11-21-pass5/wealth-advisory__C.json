@@ -1,0 +1,35 @@
+{
+ "slug": "wealth-advisory",
+ "seat": "C",
+ "persona": "Chief compliance officer at a $3B SEC-registered RIA who reads every vendor document for Marketing Rule and Reg S-P problems before the COO is allowed to take a call.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "no",
+ "why": "This is the cleanest vendor deck I have read on the Marketing Rule and books and records: the 204-2(a)(7) and (a)(11) cites are right, the CPA endorsement and paragraph (b) line is right, and it admits its premise is unmeasured and it has no RIA case study. But it puts AI in the middle of every client message and never says which model, where our data sits, who sub-processes it or whether they will sign a 72-hour breach notice, so I will forward it to the COO marked 'cleared to read, not cleared to engage' and I am not booking an ops call myself.",
+ "wrong_for_my_industry": [
+  "\"FINRA Rule 11870 binds your custodian, and you too if you are a dual registrant\" -> 11870 binds the FINRA member firms that carry and receive the account. Being dually registered does not put my RIA on that clock; only a BD affiliate that is itself the carrying or receiving member is. One loose cite makes me re-check the others.",
+  "\"L. Households lost last year citing service | Complaint tags, exit calls\" and \"the CCO tags the complaint log\" -> most service-driven departures never produce a written complaint, so the complaint log undercounts L badly. Exit reasons live in termination letters and client service notes, and tagging them is client service's job, not compliance's.",
+  "\"A CPA's referral is an endorsement [(e)(5)]\" -> only when the CPA is not a current client. A CPA who is also our client is giving a testimonial under (e)(17). An unpaid one-to-one referral we never adopt or distribute is not an advertisement at all, which the steps slide gets right and the rules slide blurs.",
+  "\"Test at least these four errors: breakpoints, householding, excluded or cash assets, valuation date\" -> leaves out prepaid fees not refunded at termination and pro-rating of new accounts and flows, both called out in the same November 2021 SEC alert the deck cites.",
+  "\"Put a plain summary on top of each report: what changed, why, what next\" -> 'what next' on a performance report is forward-looking and drifts into advice, and if that report is ever shown to a prospect it becomes an advertisement subject to the performance presentation requirements. The template needs compliance review before any AI drafts into it, not after."
+ ],
+ "missing": [
+  "A vendor data line for Auctus itself: which AI provider and model drafts the messages, where client data is stored, named sub-processors, no training on our data, retention and deletion, and a contractual 72-hour breach notice under amended Reg S-P 248.30(a)(5). The deck cites the rule for everyone except itself.",
+  "Whether Auctus holds a SOC 2 or any attestation, said plainly either way, and whether it will complete our vendor due diligence questionnaire.",
+  "How AI-drafted text gets into our archive (Smarsh, Global Relay, or the CRM's own capture) and how our human-in-the-loop sign-off is documented for an exam. That is what the SEC will ask me.",
+  "Who is behind Auctus: team size, anyone with RIA operations or compliance experience, and one reference I can call even if it is not an RIA.",
+  "The custody rule cite for the compare-your-statements legend, 206(4)-2(a)(2). 'Ask your CCO' is fine, but give me the rule.",
+  "The SEC's own words on the cause of fee errors, 'fee percentages manually entered', which is the line that would make me run the billing test this quarter."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Who is asking, and what the 20 minutes are", "fix": "Add one vendor line for the CCO: the AI provider and model, where data sits, named sub-processors, no training on client data, deletion on request, a 72-hour breach notice written into the contract, and a plain statement of whether you hold a SOC 2.", "why": "I cannot clear an AI vendor without those six facts, and the deck already cites 248.30(a)(5) for everyone else. Answer it for yourself and the COO's call gets cleared before it is booked instead of stalled after."},
+  {"rank": 2, "where": "Who is asking, and what the 20 minutes are", "fix": "Say who touches our numbers and what RIA operations experience sits behind the firm, and offer one reference I can call. Keep the honest 'no RIA case study' line.", "why": "Unknown founder plus no case study plus AI in every client message is three strikes for a CCO. One named reference turns it into one strike."},
+  {"rank": 3, "where": "Close the gap between what was told and what was billed", "fix": "Add prepaid-fee refunds at termination and pro-rating of new accounts and flows to the error list, and quote the SEC's 'fee percentages manually entered' finding on the 130-exams slide.", "why": "Billing is where my exam risk lives. Use the SEC's exact words and I run the test this quarter whether or not I call you, and that is the part that makes me want to talk."},
+  {"rank": 4, "where": "Treat every one of these messages as a firm record", "fix": "Add one line on how your system writes every AI-drafted message and its human approval into the firm's archive, and name the archive tools you integrate with.", "why": "The deck tells me to send only from archived channels but never says your own system does. The exam question is 'show me the record and who approved it', and the deck stops short of answering it."},
+  {"rank": 5, "where": "Three kinds of transfer, three different clocks", "fix": "Change the 11870 line to 'binds the carrying and receiving FINRA members, including your BD affiliate if it is one of them', and on the cost slide source L from termination letters and client service notes, not the complaint log.", "why": "Two loose statements in an otherwise precise deck are what a CCO remembers. Fix them and nothing in the deck reads as a guess."}
+ ],
+ "what_would_make_it_yes": "A Reg S-P vendor line on the last slide naming the AI provider, where our data sits, the sub-processors, no training on client data, deletion, and a signed 72-hour breach notice, plus one reference I can call. With that I can clear Auctus myself and sit in on the COO's 20 minutes this week instead of sending back a due diligence questionnaire first.",
+ "best_part": "The 'Treat every one of these messages as a firm record' slide, together with the rule that a person sends from an archived channel and compliance approves the template once and then samples it. It is the first vendor deck I have read that puts the off-channel and advertisement-recordkeeping risk ahead of the pitch.",
+ "cut": "The ten-input 'What the leaks cost you' table. It is a worksheet, not a slide. Keep the three precall numbers and the invented example and move the rest to the playbook.",
+ "stopped_reading_at": "What the leaks cost you, from your own records"
+}

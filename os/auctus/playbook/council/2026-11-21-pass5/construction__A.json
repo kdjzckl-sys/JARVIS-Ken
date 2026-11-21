@@ -1,0 +1,38 @@
+{
+ "slug": "construction",
+ "seat": "A",
+ "persona": "Owner of a $60M commercial and residential general contractor in NJ, on Procore.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 5, "clarity": 6, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows a directive from a change order and knows what unpriced changed work does to my WIP, and my controller can pull the three numbers out of Procore in five minutes. But it opens on bids instead of the change orders that actually cost me, and nothing tells me you have done this for a GC or whether my supers will need another app, so it gets forwarded to my controller, not booked.",
+ "what_would_make_it_yes": "One slide from a GC my size on Procore showing before and after: days from field directive to signed prime CO, and dollars of changed work recovered, with an owner I could call as a reference and a line that it runs inside my existing Procore with no new app for the field.",
+ "wrong_for_my_industry": [
+  "\"Code every slip as owner-caused or your own. Only the first can be recovered.\" -> There are at least three buckets: owner-caused (time and money), excusable like weather, utilities or permits (time, no money), and sub-caused, which I backcharge to the sub. Concurrent delay is its own fight. My PMs would catch this in a second.",
+  "\"A late start rarely ends in a cancellation.\" -> Nobody on a GC job thinks in cancellations. Reads like it was carried over from a service-business template.",
+  "\"Name one owner per leak\" / \"Put an owner and a date on the punch list\" / \"a named owner for each release\" -> On a job, 'owner' is the client. Using it for the responsible person in the same deck as 'Owners left in the dark' is confusing; the punch list line reads as if the client owns it. Say 'a named PM' or 'who owns it'.",
+  "\"Residential flips it: New Jersey home improvement changes go in writing first\" -> As I understand it, the home improvement rules cover work on existing homes. On ground-up residential or multifamily the contract governs, so this is too broad for a GC doing new residential.",
+  "Leak 1 \"A sub never answers your ITB, an owner invitation sits in an inbox\" -> Two different problems run by different people: sub coverage on my bids, and my go/no-go on owner invitations. Mixing them blurs the leak.",
+  "\"The chief estimator makes bid or no-bid within two working days\" -> At my size go/no-go on an owner invitation is preconstruction plus me, not the estimator alone. Minor."
+ ],
+ "missing": [
+  "Any proof: a GC client, a before and after, a reference I can call.",
+  "What you actually build and where it lives: custom Procore reports and alerts, a sync with Sage 300 CRE or Foundation, or a new app my supers have to learn.",
+  "A line on data and accuracy: where my job data goes, and that a PM approves anything an owner sees.",
+  "What it costs or what happens after the 20 minutes.",
+  "An industry number on change order lag or write-offs. The deck has contract deadlines but no benchmark for how much this costs a GC.",
+  "The sub side of change orders: passing a sub CO through when the owner rejects or cuts the prime CO, and backcharges.",
+  "NJ lien law deadlines next to the retainage and pay app slides.",
+  "More than one line on the residential side of my business."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Four leaks, in contractor words", "fix": "Reorder so changed work is Leak 1. Open with 'extra work done without a signed change order' and one sourced industry number on how long COs take to get signed or how much gets written off. Move the bid leak last and shrink it.", "why": "Change orders are the leak I lose sleep over. Opening on bids made me think this was an estimating pitch, and I nearly skimmed to the end."},
+  {"rank": 2, "where": "Closing statement (Kenneth Lionel, founder of Auctus Systems & Ops)", "fix": "Add one proof slide before the close: a GC on Procore, before and after on pending CO aging and dollars recovered. If there is no GC client yet, say that plainly and say what you have done instead.", "why": "I hang up on vendors. A founder in Hoboken with no construction result is a stranger asking for my CO log."},
+  {"rank": 3, "where": "Before you automate anything", "fix": "Say in one line what the build is: reports and follow-ups inside our Procore and Sage or Foundation, no new field app, our data stays in our systems, and a PM approves anything that goes to an owner.", "why": "The burn every GC remembers is software the field won't use and paid training. If I can't picture the fix, I won't spend 20 minutes on it."},
+  {"rank": 4, "where": "Tell the owner the day you know (Leak 2 steps)", "fix": "Replace the two-way slip code with three: owner-caused (time and money), excusable (time only), ours or a sub's (backcharge the sub). Cut 'A late start rarely ends in a cancellation.'", "why": "One wrong line about delay claims and my PMs stop trusting the A201 and Prompt Payment slides that are actually right."},
+  {"rank": 5, "where": "Invented example, a $70M firm", "fix": "Turn it into a table, one row per leak, with the inputs shown. Show where Leak 2's $169,920 and the $67,200 carry come from, and keep the carry saving apart from the unrecovered loss.", "why": "Precise numbers with no math behind them read as made up, and the slide already says they are made up. It is the densest slide in the deck and I stopped following it."}
+ ],
+ "best_part": "The Procore change event split: nothing flags a change event with no PCO after seven days or a sub CO with no matching prime CO, and unpriced work shows up on the WIP as fade and underbilling. That is the report I would actually have my controller build this week.",
+ "cut": "Shrink Leak 1 to two slides (merge the capacity statement into the split) and move it to the end.",
+ "stopped_reading_at": "Skimmed Leak 1; attention dropped at the 'Invented example, a $70M firm' slide; finished on a skim."
+}

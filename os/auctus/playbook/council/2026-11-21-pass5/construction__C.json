@@ -1,0 +1,38 @@
+{
+ "slug": "construction",
+ "seat": "C",
+ "persona": "Controller of a $70M commercial and residential contractor who judges everything by margin and cash.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck that talks my language: WIP fade and underbilling, A201 directives, the NJ 20-day clock, Procore next to Sage and Vista, and I could put the pay-app clock and a weekly aged pending-CO report to work Monday. But it never shows me what you would actually build, whether it touches my ERP or puts another app in front of PMs who already ignore Procore, and two of the example numbers can't be rebuilt from the slide, so I would send three numbers if a peer vouched for you, not off this deck alone.",
+ "what_would_make_it_yes": "One slide showing the actual weekly exception report you would hand me (change events with no PCO past 7 days, sub COs with no matching prime CO, pending COs aged by job, pay apps past day 20 with no written withholding statement), stated plainly as running on read-only access to Procore and my Sage or Vista, no new field app, my data stays in my system, plus one contractor who runs it today. Show me the output and the data boundary and 20 minutes plus three numbers is an easy trade.",
+ "wrong_for_my_industry": [
+  "Leak 2 steps: 'Code every slip as owner-caused or your own. Only the first can be recovered.' -> Wrong binary. Sub-caused delay gets backcharged under the subcontract, excusable delay (weather, force majeure) gets time but not money, and concurrent delay muddies both. That is four codes, not two, and telling me sub delay is unrecoverable costs me money.",
+  "Invented example: 'Realized: $621,120' -> In my world realized means it already hit the P&L. This is recoverable margin, not realized margin.",
+  "Invented example: 'Leak 2 $169,920' and 'plus $67,200 carry saved' -> no derivation on the slide. Leak 3 and Leak 4 show the math, these two don't, and a number I can't rebuild is a number I throw out.",
+  "Procore split: 'Nothing flags a change event with no PCO after seven days' -> overstated. A Procore custom report can filter change events by status and age. The gap is that nobody builds it or reads it, which is what the Leak 1 split already says correctly.",
+  "Leak 3: the steps slide titled 'No work without a signed written directive' followed by the note ''no change order, no changed work' is the wrong rule' -> reads as a contradiction on a fast pass. On A201 work the CCD is the directive; say that on the first slide.",
+  "Leak 4 titled 'The owner nobody updated' -> the content is cash: the pay-app approval clock, retainage release, lien waivers and COIs at cutoff. Framing it as owner communication undersells the strongest cash lever in the deck.",
+  "A201 cited from a 'Univ. of Wisconsin copy' and 'a modified copy' -> cite the standard AIA form section. A modified copy is by definition not the standard I sign."
+ ],
+ "missing": [
+  "What Auctus actually builds and where it sits: read-only or write access, which systems (Procore, Sage 300 CRE, Vista, Foundation), any new app for the field, who sees my job cost data.",
+  "Any proof: one contractor client, one before-and-after number on pending CO age or days to collect.",
+  "The surety and bank angle: unpriced changed work shows as underbilling and fade on the WIP, the surety and the bank read that WIP, and it costs bonding capacity and covenant room. That is the chain that moves a controller.",
+  "A benchmark for pending CO age so my oldest-age number means something (good, typical, bad).",
+  "0/1/2 anchors on the scorecard; without them every PM scores himself a 2.",
+  "Retainage beyond carry cost: retainage that is never collected or held to final completion is the real exposure, and $24,000 of interest understates it.",
+  "A rough range for what the fix costs after the free call, so I know if this is a $5k or a $50k conversation before I spend 20 minutes."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing statement (Kenneth Lionel, founder...)", "fix": "Replace 'We build the follow-up and status systems in this deck' with a picture of the deliverable: a mock weekly exception report (change events with no PCO past 7 days, sub COs with no matching prime CO, pending COs aged by job, pay apps past day 20) and one line that it runs on read-only Procore and ERP data, adds no field app, and a PM approves anything the owner sees.", "why": "I am the gatekeeper for job cost data and the last software buy died because the field would not use it. Show me the output and the data boundary or I won't send even three numbers."},
+  {"rank": 2, "where": "Invented example statement slide", "fix": "Show the derivation for Leak 2 ($169,920) and the $67,200 carry the same way Leak 3 and Leak 4 are shown, put it in a table instead of a run-on sentence, and change 'Realized' to 'Recoverable'.", "why": "Two unexplained numbers to the dollar make the whole example look generated, and the example is the slide I would actually show my CFO."},
+  {"rank": 3, "where": "Leak 2: Tell the owner the day you know", "fix": "Replace the owner-caused vs your-own binary with four codes: owner-caused (time and money), excusable (time only), sub-caused (backcharge to the sub), ours.", "why": "Sub delay is recoverable from the sub. Getting this wrong in front of a controller kills trust in every other step."},
+  {"rank": 4, "where": "Procore tracks change events. Your WIP shows what it misses.", "fix": "Finish the chain: unpriced work shows as fade and underbilling, the surety and the bank read the WIP, and that costs bonding capacity and covenant room. Add a benchmark for pending CO age next to it.", "why": "Margin, cash and bonding in one line is what gets a controller to act. 'Fade and underbilling' is the best line in the deck; take it one step further."},
+  {"rank": 5, "where": "Four leaks, in contractor words (order of the leaks)", "fix": "Lead with changed work, retitle Leak 4 as cash ('The pay app nobody chased'), and move the bid leak to last and cut it to one slide.", "why": "Changed work and the 20-day clock are where the money is. Bid coverage is estimating's problem and it is the weakest run of slides for anyone in finance."}
+ ],
+ "best_part": "The NJ 20-day deemed-approved slide with its step: date-stamp every pay app on receipt, put day 20 on the calendar, chase any withholding with no written statement. That is cash I can go get this week.",
+ "cut": "Leak 1, the bid leak: cut its four slides to one. It is estimating hygiene and reads like filler before the money leaks.",
+ "stopped_reading_at": "Skimmed Leak 1's steps (Decide on purpose, and log why), picked back up at Leak 2, then finished."
+}
