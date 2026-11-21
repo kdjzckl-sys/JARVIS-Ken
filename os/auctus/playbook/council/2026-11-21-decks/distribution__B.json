@@ -1,0 +1,34 @@
+{
+ "slug": "distribution",
+ "seat": "B",
+ "persona": "VP of operations and inside sales manager at a $35M NJ industrial distributor; owns quotes, order status and backorders.",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 8, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows what an RFQ queue, a vendor ack that lands with a later date and a ship-to not linked to its contract look like, and I could run the override report and the ack-versus-promise check this week without hiring anyone. But it hands me the fix and gives me little reason to call: no proof it has worked at a distributor, nothing on what they would actually automate, no fee range, and the closing slide says they read public reviews right after the deck told me my customers don't write any.",
+ "wrong_for_my_industry": [
+  "'Your customers do not review you. They move the next order.' vs the closing slide's 'before the call they read your public reviews' -> the deck contradicts itself. A $35M industrial distributor has a handful of Google reviews, mostly about the counter or a driver, so the pre-call prep has nothing to read.",
+  "Worksheet line 'RFQs per month' and 'Share answered after a competitor' -> I can't pull either. RFQs arrive in rep inboxes and on the phone, and the ERP only knows quotes once someone enters them. Nobody knows when a competitor answered.",
+  "Invented example 'pay 8 percent commission' -> it doesn't say commission on what. My reps are paid on gross profit, and at well over 8 points of it, so the $51,520 net reads high to anyone who runs comp.",
+  "'Most ERPs record the slip. They rarely tell a person or the customer.' vs Leak 4's 'Most ERPs and portals show status and send notices.' -> two slides disagree. P21 can send backorder and ship notices. The gap is configuration and ownership, not capability, and the Leak 4 slide has that right."
+ ],
+ "missing": [
+  "Stale supplier lead times in the item/vendor master, which is the real reason order entry promises a bad date. No mention of available-to-promise either.",
+  "Unclaimed vendor rebates, SPAs and ship-and-debit claims: in industrial distribution that is often the biggest dollar leak on price, and Leak 3 skips it.",
+  "The metrics I already run the business on: quote hit rate, quote turnaround, fill rate / OTIF, backorder aging, and open POs with no acknowledgment.",
+  "What the 'five questions behind most status calls' actually are.",
+  "Even one concrete example of what Auctus would automate (for example, reading vendor ack emails and comparing them to promise dates), plus one proof point from a real distributor.",
+  "The difference between stock and non-stock / drop-ship lines on the date leak. The risk is very different.",
+  "A fee range or starting point. 'Quoted on the call' makes me guess."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 2: The promise is made before anyone confirms it", "fix": "Lead with stale lead times in the item/vendor master as cause #1. Make step 1 of the fix a daily 'open POs with no vendor ack, or ack date later than promise' report owned by a buyer. Reconcile the 'ERPs rarely tell anyone' line with the Leak 4 slide.", "why": "That is the root cause on my purchasing desk. Without it the date leak reads like it was written by someone who has never run one, and the two slides contradicting each other makes me doubt the rest."},
+  {"rank": 2, "where": "What the quote leak costs you, in gross margin dollars (and the invented example)", "fix": "Replace 'RFQs per month' with 'quotes entered per month (from the ERP)' and 'share sent more than 1 business day after the request', drop 'after a competitor', and add one line on how to count RFQs that never get entered. In the example, state the commission base (share of gross profit).", "why": "If I can't fill line one, the worksheet dies, and the 8 percent number is the first thing my controller would challenge."},
+  {"rank": 3, "where": "Closing slide (Book the free 20-minute call) vs 'Your customers do not review you'", "fix": "Swap 'we read your public reviews' for prep a distributor actually has: your website, portal and quote form, or a 90-day open-quote export and open-PO-without-ack list I send ahead.", "why": "As rendered, the close promises prep on reviews the deck just told me don't exist, which makes the call feel templated."},
+  {"rank": 4, "where": "The free 20-minute call, what you get", "fix": "Add one concrete automation example tied to a leak, one proof point (distributor, before/after number), and a fee range or floor.", "why": "The deck already gave me the do-it-yourself steps. The call has to offer something I can't do myself, and right now it doesn't say what that is."},
+  {"rank": 5, "where": "Leak 3: Four places the price slips", "fix": "Add unclaimed vendor rebates / SPA / ship-and-debit claims, plus a step: reconcile claims filed against eligible sales monthly.", "why": "That is real margin in industrial distribution and the one leak my owner would want a number on first. Leaving it out says the author doesn't know where distributor margin really sits."}
+ ],
+ "best_part": "Fix the date leak in this order, specifically 'No firm date on a special-order line until the vendor acknowledges it' and 'alert a person that day' when the vendor's date beats our promise. That is my backorder pain exactly, and I could start it Monday.",
+ "cut": "The four @quote slides. They repeat the slide-2 table quotes word for word, each with the same 'composites' disclaimer. Fold the one new quote into each section slide and save four slides.",
+ "stopped_reading_at": "finished"
+}
