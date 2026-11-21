@@ -7,15 +7,15 @@ cap: 5
 ---
 # Apply queue
 
-**Five live items, none closing inside 14 days. Nearest is Berkeley, 18 days out. Ordered by close date.**
+**Five live items. #1 Bessemer Summer Analyst 2028 closes 2026-11-30 (9 days, inside the 14-day pin). Ordered by close date.**
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
+bessemer-summer-analyst-2028
 traders-at-berkeley-berkeley-trading-competition-2027
 thrive-capital-summer-fellowship
 rbc-2028-capital-markets-global-markets-sales-trading-summer-analyst
 new-york-life-business-strategy-operations-2027
-fox-ad-sales-intern-s2027
 ```
 
 ---
@@ -30,17 +30,17 @@ Days are counted from **Saturday 11-21** (the 11-20 daily pass ran past midnight
 
 | # | Role | Close | Last safe evening | Days | Mode | Attach | Time |
 |---|---|---|---|---|---|---|---|
-| 1 | Traders at Berkeley - Berkeley Trading Competition (BTC 2027) | 2026-12-06 11:59 PM PST (stated) | Sat 12-05 | **15** | in person at Berkeley, Feb 27-28, 2027 | S&T | ~15-20 min (Google Form not readable without sign-in; see packet) |
-| 2 | Thrive Capital - Thrive Capital Summer Fellowship | 2026-12-11 (stated) | Thu 12-10 | **20** | in person, New York or San Francisco | AI FOUNDER | ~35 min (A3 is your own investment view; read it and own it) |
-| 3 | RBC Capital Markets - 2028 Global Markets Sales & Trading Summer Analyst, New York | 2026-12-31 11:59 PM (stated) | Wed 12-30 | **40** | on-site, New York | S&T | ~25 min (RBCEARLYTALENT1 account should exist from the 11-02 Delaware application) |
-| 4 | New York Life - 2027 Business Strategy & Operations Summer Internship | 2026-12-31 (stated, rolling review) | Wed 12-30 | **40** | hybrid, 3 days in office | MASTER | ~25 min (new applicant account likely) |
-| 5 | Fox Corporation - Summer 2027 Ad Sales internship | 2027-01-10 (stated) | Sat 01-09 | **50** | on-site, New York | SALES | ~15 min plus a foxcareers account |
+| 1 | Bessemer Venture Partners - Summer Analyst 2028 | 2026-11-30 (stated) | Sun 11-29 | **9** | on-site, New York | AI FOUNDER | ~35 min (transcript, peers answer and 1-min video are yours) |
+| 2 | Traders at Berkeley - Berkeley Trading Competition (BTC 2027) | 2026-12-06 11:59 PM PST (stated) | Sat 12-05 | **15** | in person at Berkeley, Feb 27-28, 2027 | S&T | ~15-20 min (Google Form not readable without sign-in; see packet) |
+| 3 | Thrive Capital - Thrive Capital Summer Fellowship | 2026-12-11 (stated) | Thu 12-10 | **20** | in person, New York or San Francisco | AI FOUNDER | ~35 min (A3 is your own investment view; read it and own it) |
+| 4 | RBC Capital Markets - 2028 Global Markets Sales & Trading Summer Analyst, New York | 2026-12-31 11:59 PM (stated) | Wed 12-30 | **40** | on-site, New York | S&T | ~25 min (RBCEARLYTALENT1 account should exist from the 11-02 Delaware application) |
+| 5 | New York Life - 2027 Business Strategy & Operations Summer Internship | 2026-12-31 (stated, rolling review) | Wed 12-30 | **40** | hybrid, 3 days in office | MASTER | ~25 min (new applicant account likely) |
 
-**If one thing gets done this weekend, make it #3, RBC 2028 (score 88).** It's the only item here on his real flagship cycle: class of 2029, Summer 2028 SA, eligible as stated. Banks review SA pools on a rolling basis, so 12-31 is a hard stop, not a target. Berkeley sits first by date only.
+**If one thing gets done this weekend, make it #1, Bessemer (closes first, 9 days, score 86); #4, RBC 2028 (score 88) is the flagship-cycle S&T seat and has until 12-31.** It's the only item here on his real flagship cycle: class of 2029, Summer 2028 SA, eligible as stated. Banks review SA pools on a rolling basis, so 12-31 is a hard stop, not a target. Berkeley sits first by date only.
 
 **Approval is still the conversion step.** All five items above read `review: pending`. The review folder holds 33 drafts with 0 approved since 11-11.
 
-**PINNED, 9 days, NO PACKET YET: Bessemer Summer Analyst 2028 (score 86), closes 2026-11-30.** A concurrent hunter session sourced it at ~00:30 ET 11-21. This pass didn't verify it, and it isn't in the manifest because a queue item has to carry its packet inline. Its packet is owed first. Role file: `areas/career/roles/bessemer-summer-analyst-2028.md`.
+**PINNED, 9 days: Bessemer Summer Analyst 2028 (score 86), closes Mon 2026-11-30, now item 1.** Packet complete and reviewed. Blocked only on what Kenneth must supply: transcript, Q3 peers, the 1-minute video, info-session and how-heard. **Fox (50 days, score 73) was deferred to make room**; it stays open in its role file and its draft is kept.
 
 **Outside the cap, inside 14 days (packeted, `review: pending`):**
 - **Broadridge Summer 2027 Business Internship** (score 52). Workday CXS re-read 11-20: `canApply: true`, endDate 2026-11-27, *"Application Deadline: November 27th."* **6 days.** 11-26 is Thanksgiving, so treat **Wed 11-25** as the last evening. Role file: `areas/career/roles/broadridge-business-internship-summer-2027.md`.
@@ -53,7 +53,76 @@ Days are counted from **Saturday 11-21** (the 11-20 daily pass ran past midnight
 **Behind the cap.** 37 undated open qualifiers (Quadrillion 91, Loop Capital Taxable 87, Optiver FutureFocus 84, BNP Open Sophomore Summit 83 and others). Four of them have no packet yet: Cboe 86, Dalio FO 83, Capstone 81 (and Bessemer above, dated). `python bin/career/queue_query.py` lists them.
 
 ---
-## 1. Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027)
+## 1. Bessemer Venture Partners - Summer Analyst 2028
+
+**Closes 2026-11-30 (stated in the posting body, re-read first-party 2026-11-21). Attach: AI FOUNDER. Apply: https://job-boards.greenhouse.io/bvpanalyst/jobs/4748559005** (packet carried VERBATIM from the role file; fresh-context reviewer pass done 2026-11-21)
+
+**Header:** Bessemer Venture Partners, Summer Analyst 2028. Closes **Monday 2026-11-30** (stated, posting body). Rolling review, so earlier is better. About 35 min of Kenneth time: ~10 min pasting the form, ~5 min pulling the transcript, ~15 min recording the video (two takes), plus the peers question, which only he can answer. No cover letter field and no essay beyond the four boxes below.
+
+**Where to apply:** https://job-boards.greenhouse.io/bvpanalyst/jobs/4748559005 (Greenhouse, no account needed). Fields were read first-party on 2026-11-21 from the Greenhouse questions endpoint.
+
+**Attach:** `Lionel, Kenneth Resume - AI FOUNDER.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`). Leads with the two founded companies, which answers the posting's "builder's instinct" line. The form also has a pasted-text resume box; leave it empty, the PDF is the resume.
+
+**ATS (2026-11-21, `bin/resume/ats_check.py`):** pass. Text layer 5,542 chars on 1 page, name, email, phone and LinkedIn all read back, sections in order. Keyword coverage 36.7% of the top 30 terms; the misses (venture capital, startups, investors, partners) are things he has not done on a resume line, so none are added.
+
+### Resume bullets to lead with (all from the AI FOUNDER PDF text, numbers exact)
+The form takes only the PDF, so these are the order of talking points for the case interview and the video, not a field. Bullet 5's "18.5 points" is the resume's own wording; be ready to say in a sentence what it measures.
+1. Founded Auctus Systems & Ops (Jan 2026 to present), an AI implementation consultancy building custom software, automations and agent systems; 8 working systems shipped to date, including an M&A deal-origination platform, a real-estate distress-scoring engine and a client portal with Stripe billing.
+2. Architected and shipped the outbound system on Next.js, Node and Postgres: a multi-agent sourcing, verification and routing pipeline with 970+ verified targets and 210+ moved into active outreach.
+3. Founder of Alt. Ego: shipped a V1 web app for a consumer identity-intelligence platform; its LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a user's weekly plan.
+4. Acquisition Network, Investment Banking Intern: screened 300+ lower middle-market targets via CIMs, P&Ls and full financial statements; advanced 100+ to the pre-LOI stage.
+5. FOMC Reaction-Function Engine: benchmarked against the fed funds futures strip rather than a baseline it could beat, and published the loss (the market prices moves 18.5 points better at equal false-alarm cost).
+
+### Form answers
+| Field | Answer | Source |
+|---|---|---|
+| Name, email, phone | Kenneth Lionel, lionelke@shu.edu, 917-703-1115 | resume PDF |
+| LinkedIn (optional) | https://linkedin.com/in/kenneth-lionel73 | resume PDF |
+| Graduate Dec 2028 to Jun 2029? | **Yes** | profile.yml, Expected May 2029. The PDF prints no grad date, so this answer plus the transcript carry eligibility. |
+| GPA | **3.7-3.9** | PDF prints 3.9 / 4.0. The form's bands are 4.0 and above / 3.7-3.9 / 3.0-3.6 / 2.9 and below; 3.9 falls in the second. |
+| Unofficial transcript | **KENNETH:** download from Banner/SHU and attach | cannot be drafted |
+| Work authorization | **Yes: U.S. Citizenship or Permanent Residency**; leave the visa-detail box empty | profile.yml |
+| Attended a BVP info session? | **KENNETH:** answer from memory. If none, "No". | not on file |
+| How did you hear? | **KENNETH:** tick the true option(s). Not drafted. | not on file |
+
+### Q1. Lived experiences and background, why suited to venture (1000 char limit; this is 827)
+I founded two companies in January 2026 while I was still sourcing deals for others. At Auctus I build custom software, automations and agent systems for operators across M&A, real estate, capital markets and consumer products, and have shipped 8 working systems to date. At Alt. Ego I own product strategy and shipped a V1 web app for a consumer identity-intelligence platform. At Acquisition Network I screened 300+ lower middle-market targets from CIMs, P&Ls and full financial statements and advanced 100+ to the pre-LOI stage. At Hall Street Fund, a student-managed investment fund, I am Co-Vice President and authored the thesis behind a 200-share allocation to Merck & Co. That mix is what I would bring to venture: I know what is hard to ship, I can screen a long list against criteria, and I verify before I recommend.
+
+*Kenneth-call: the question says "lived experiences and unique background". This answer is built only from what is on the resume. If a personal story shaped how you see technology or entrepreneurship, add one sentence of it in your own words (177 characters of room).*
+
+### Q2. Industry trend plus a Seed or Series A startup (1200 char limit; this is 1013)
+Trend: AI agents moving from drafting text to running an operator's workflow end to end, in industries software never fully reached. I work on this from the build side. At Auctus I build agent systems and automations for operators, and one of the systems I have shipped is a real-estate distress-scoring engine. My own pipeline taught me that the evidence layer around the model matters: I built a deterministic evidence gate that scores and filters every lead before it can be contacted. Company: Uniti AI, a New York startup deploying AI agents across real-estate operations (leasing, customer service, maintenance, payments and collections), which announced a $12M Series A led by Pathlight in July 2026. What I would test before investing: whether its integrations with property-management systems make it hard to replace, or whether a horizontal voice agent could copy the front end. I would start diligence with pilots-to-paid conversion, customer concentration and churn, then talk to operators who use it.
+
+*Kenneth-call: "would consider investing in" is your opinion. Uniti AI is hunter's pick, taken from press coverage (AlleyWatch, Bisnow, Axios Pro, July 2026); its own site was not reachable, so confirm the round and lead on the company's page before submitting, or swap in a startup you actually follow. The distress-scoring engine is a shipped Auctus system per the resume; the "evidence layer matters" lesson is your framing, edit if it is not how you'd say it.*
+
+### Q3. One to three peers with founder potential (1000 char max): BLOCKED ON KENNETH
+Only he can name the people; hunter will not invent peers. Template, one entry per person, about 300 characters each:
+> [Full name], [club or class]: [one thing they built or started, with the fact that proves it]. [One sentence on why that signals founder potential: what they did unprompted, or kept doing after it stopped being easy.]
+
+Do not name anyone you have not checked is fine being named. This answer is read by the BVP team.
+
+### Q4. One-minute video link (required): BLOCKED ON KENNETH (script ready, 146 words, about 60 seconds)
+Record it as a link (Loom, YouTube unlisted, Drive with link access) and paste the URL.
+> I'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. I run two companies: Auctus, where I build AI agent systems for operators, and Alt. Ego, a consumer product. I also screened 300-plus lower middle-market targets at Acquisition Network. Why Bessemer: the analyst is often the first touchpoint a founder has with the firm, across 100-plus founders, from AI infrastructure to fintech. I already do a small version of that work. At WOW I grew a verified pool of small-business owners from 61 to 1,100-plus, and at Auctus I built the outbound system that sources and verifies targets. What I want to learn is the part building does not teach: how a partner decides in the room, and how to judge a founder before the numbers exist. I'd bring a builder's view of what is hard to ship, and a habit of verifying before I pitch.
+
+*The "first touchpoint" and "100+ founders" lines are the posting's own words, so the "why Bessemer" reason is thin: sharpen it with something you actually find in Bessemer's published work, which hunter has not read. The "what I want to learn" sentence is a motive; edit it to what is true for you.*
+
+### Availability line (use only if asked, e.g. a recruiter reply)
+"I can work the full ten weeks, June to August 2028, on site in New York, Monday to Friday." **Kenneth-call:** nothing on file confirms Summer 2028 is free, so confirm before using it. The form itself has no availability field.
+
+### Referral angle
+`areas/network/contacts/chrys-bader.md`: Rosebud's founder; Bessemer led Rosebud's $6M seed (2025-06-04). He is a portfolio founder, not an employee. BVP states it cannot take "individual internship requests or coffee chats outside of our formal recruiting process", so any ask must be about a founder's view of working with Bessemer, never a request for a seat. Hand to extro for one ask at most; extro's queue is saturated. Do not mention it on the form. Questions about the process go to recruiting@bvp.com, the only channel the posting offers.
+
+### What's missing (Kenneth supplies)
+1. Unofficial transcript (required upload).
+2. Q3 peers.
+3. The one-minute video link.
+4. Info-session answer and "how did you hear" (both required, not on file).
+5. Confirm Summer 2028 availability before using the availability line.
+6. Case-interview prep, not a form item: the resume says Alt. Ego is "targeting a 2026 beta" and it is late November 2026, so expect a question on status. Expect "how did you find Uniti AI" too; if you keep it, read its own site first and know one competitor.
+
+---
+## 2. Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027)
 
 **Closes 2026-12-06 (stated, re-read first-party 2026-11-17). Attach: S&T. Apply: https://docs.google.com/forms/d/e/1FAIpQLSduW_v7cIvBFvkImfNs2jzSWnlc9pXykZYE4oukNb1S6KQpnw/viewform** (packet below carried VERBATIM from the role file's ## Packet; where a packet's own day-count differs, the countdown above wins)
 
@@ -114,7 +183,7 @@ Attach `Lionel, Kenneth Resume - S&T.pdf` (cv_route: expect=S&T, has=S&T, OK). *
 4. **Cash float for airfare**, if you're accepted: transport is reimbursed on terms not yet published.
 
 ---
-## 2. Thrive Capital - Thrive Capital Summer Fellowship
+## 3. Thrive Capital - Thrive Capital Summer Fellowship
 
 **Closes 2026-12-11 (stated, re-read first-party 2026-11-17). Attach: AI FOUNDER. Apply: https://fellows.thrivecap.com/** (packet below carried VERBATIM from the role file's ## Packet; where a packet's own day-count differs, the countdown above wins)
 
@@ -177,7 +246,7 @@ Name · `lionelke@shu.edu` · 917-703-1115 · Seton Hall University · Mathemati
 5. **"Summer in New York"** in A4 assumes you're available June–August 2027. Confirm that before you submit.
 
 ---
-## 3. RBC Capital Markets - 2028 Capital Markets, Global Markets Sales & Trading Summer Analyst
+## 4. RBC Capital Markets - 2028 Capital Markets, Global Markets Sales & Trading Summer Analyst
 
 **Closes 2026-12-31 (stated, re-read first-party 2026-11-17). Attach: S&T. Apply: https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/New-York-New-York-United-States-of-America/XMLNAME-2028-Capital-Markets--Global-Markets-Sales---Trading-Analyst_R-0000191757-1** (packet below carried VERBATIM from the role file's ## Packet; where a packet's own day-count differs, the countdown above wins)
 
@@ -289,7 +358,7 @@ esume-2026-08ionel, kenneth cover letter - rbc.pdf` (one page, preview checked).
   2027 seat and this is 2028. Unverified whether RBC caps applications at all.
 
 ---
-## 4. New York Life - 2027 Business Strategy & Operations Summer Internship
+## 5. New York Life - 2027 Business Strategy & Operations Summer Internship
 
 **Closes 2026-12-31 (stated, re-read first-party 2026-11-17). Attach: MASTER. Apply: https://careers.newyorklife.com/careers/job/44683320-2027-business-strategy-operations-summer-internship-new-york-new-york-united-states** (packet below carried VERBATIM from the role file's ## Packet; where a packet's own day-count differs, the countdown above wins)
 
@@ -377,99 +446,3 @@ but not the posting's nouns, and a person reading it will see the process work; 
 - Reviewer pass run 2026-11-17, one revision applied (checklist item 10).
 
 ---
-## 5. Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales
-
-**Closes 2027-01-10 (stated, re-read first-party 2026-11-17). Attach: SALES. Apply: https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US** (packet below carried VERBATIM from the role file's ## Packet; where a packet's own day-count differs, the countdown above wins)
-
-### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
-Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
-
-**Employer:** Fox Corporation · **Role:** Summer 2027 FOX Corporation Internship Program - Ad Sales ·
-**"General Application Deadline: Sunday, January 10, 2027"** (stated, foxcareers.com, re-read 2026-10-13) ·
-**Time to submit: ~15 minutes** plus creating a foxcareers account (yours).
-
-**Apply at:**
-https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US
-
-**Eligibility, verbatim:** "Current class standing of sophomore, (second-year college student) or above" ·
-"Committed and available to work for the entire length of the program" · "Access to own housing and
-transportation to/from the assigned internship site." On-site in New York. $20.00 per hour, 32-40 hours a week.
-Session 1: June 7 - July 30, 2027. Session 2: June 21 - August 13, 2027.
-
-**What the posting asks for:** a 1-page resume (PDF) and a cover letter (PDF) that explains why your background
-fits and shares your top areas of interest. Placement is decided from the cover letter. Interviewees "must
-demonstrate knowledge of the company and media industry."
-
-**CV to attach: `Lionel, Kenneth Resume - SALES.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
-**ATS: PASS 2026-10-13** (4,850 chars, all four contact fields parse). Keyword coverage is 23%. The misses are FOX's
-name, the session dates and media vocabulary he doesn't have, so nothing gets added.
-
-### Resume bullets — all on the attached page
-
-- **Founder, Auctus Systems & Ops** — own every stage of the sale: positioning, pricing, cold email sequences and
-  call scripts built off researched detail about the business, discovery calls and proposals; carried self-sourced
-  leads through to proposal.
-- **Business Development Intern — Outbound, WOW Brand (New York)** — rebuilt guest acquisition from manual
-  prospecting into a systematic sourcing process; grew the verified pool of NY small-business owners from **61 to
-  1,100+**, each with a named owner, a direct phone line and a sourced hook.
-- **Financial Services Representative, Primerica** — run **10-15 appointments a week** off **100+** outbound
-  contacts a week from a self-sourced warm market, while completing life-insurance pre-licensing.
-- **Co-Vice President, Hall Street Fund** — run the student-managed fund's speaker events, office visits and
-  networking nights; interview incoming analysts alongside the Presidents.
-
-### Cover letter — save as PDF and upload (251 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
-
-> Dear FOX Internship Recruiting Team,
->
-> I've spent this year on the part of selling that happens before the pitch: finding the right buyer and earning the meeting. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and I'm applying to the Summer 2027 Ad Sales program to learn the part I haven't done, which is pricing and selling inventory at the scale of FOX Sports, FOX News and Tubi.
->
-> At Auctus Systems & Ops, the AI consultancy I founded, I own every stage of the sale, from positioning and pricing through discovery calls and proposals. As a business development intern at WOW Brand in New York, I rebuilt the team's prospecting into a systematic process and grew its verified pool of small-business owners from 61 to more than 1,100. As Co-Vice President of our student-managed fund, I organize its speaker events and office visits, so hosting senior professionals is already part of my week.
->
-> My top areas of interest, in order, are Pricing & Planning / Digital Yield, Ad Sales, and Business Development. Pricing comes first because pricing perishable inventory against demand is where my math training applies directly. An unsold spot is gone once it airs, and I'd like to learn how your team decides what it's worth before then.
->
-> I live in Hoboken, so on-site in New York is a PATH ride, and I can commit to the full length of either summer session. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
->
-> Kenneth Lionel
-
-*("Run its speaker events" is now "organize", which matches the HSF officer scope.)*
-
-### Short answers — the interview screen
-
-**Why FOX?** ⚠ **YOURS to finish.** Read FOX's latest earnings release first and add one current fact.
-> FOX sells two kinds of audience from one company: live sports and news on the broadcast and cable side, and Tubi,
-> which is ad-supported streaming. Live audiences are scarce and priced that way; streaming inventory behaves more
-> like a market. I want to learn how one sales organization prices and sells both.
-
-**Why ad sales, from a Math Finance major?**
-> Selling is the skill I've practised most this year, and pricing is the one I'm studying. Ad sales is where they
-> meet. An ad slot is perishable inventory whose price moves with demand, and I want to learn from the people who
-> both price it and sell it.
-
-**Tell us about a time you had to sell something.** ⚠ **Have the honest outcome count ready.**
-> Auctus. I founded an AI consultancy with no client list, so every lead had to be self-sourced. I built the
-> outbound engine (970+ verified NJ/NY targets, 210+ advanced into outreach), wrote the sequences and call scripts
-> off researched detail about each business, ran the discovery calls myself and carried leads through to proposal.
-> The lesson: the hook that earns a meeting is a specific detail about their business, never a description of
-> yours.
-> **The first follow-up will be "did they buy?" Hunter does not have that number. Answer it with the real count.**
-
-**Tell us about working on a team.**
-> The Crowe National Case Competition: a four-person team building AuraFlow's business model, go-to-market strategy
-> and the $1.1 million budget plan behind it, which we presented together. Say what your piece was.
-
-**How do you handle rejection?**
-> At Primerica I make 100+ outbound contacts a week to book 10 to 15 appointments, so most of my week is people
-> saying no. I treat a no as information about the list or the opener, and I change one of those before the next
-> hundred.
-
-**What FOX programming do you watch?** ⚠ **YOURS.** The posting names "knowledge of current FOX programming and
-talent" as a top-candidate trait. Answer from what you actually watch.
-
-### What's missing — you must supply
-
-1. **The foxcareers account.** Yours to create.
-2. **Full-session availability.** The posting requires it. If you can't commit to a full session, delete the last
-   sentence of the letter.
-3. **The Auctus outcome count** for the "did they buy?" follow-up.
-4. **Company and programming knowledge for the interview.** FOX's latest earnings release and what you watch.
-5. **An unofficial transcript**, only if accepted.

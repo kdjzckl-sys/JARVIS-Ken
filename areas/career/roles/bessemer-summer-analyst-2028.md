@@ -128,6 +128,7 @@ Record it as a link (Loom, YouTube unlisted, Drive with link access) and paste t
 6. Case-interview prep, not a form item: the resume says Alt. Ego is "targeting a 2026 beta" and it is late November 2026, so expect a question on status. Expect "how did you find Uniti AI" too; if you keep it, read its own site first and know one competitor.
 
 ## Log
+- 2026-11-21 (hunter, queue + network check): Posting re-fetched live from the Greenhouse API (updated 2026-11-02, still published). Packet entered apply-queue.md as item 1 (Fox deferred to hold the 5-item cap). CRM sweep for a warm path: Anthony Rizzo (JPM cross-asset derivatives trader) and Marcelo Espana (GoldenTree BD associate) have no Bessemer or VC link on file; Bessemer-matching alumni are all Bessemer TRUST (a different firm; pirate already excluded both on seat). Only real path stays chrys-bader.md (Rosebud, Bessemer-led seed; status cold, never touched). VC-adjacent but not Bessemer: chris-droussiotis.md (warm SHU professor, Kinisis Ventures; file bars raising ventures on early touches), alumnus Andrew Felbinger (Urban Innovation Fund, seed VC; pirate lane). None sent.
 - 2026-11-21 (hunter, scan): Sourced and VERIFIED first-party via the Greenhouse board API (`bvpanalyst/jobs/4748559005`).
   Title "Summer Analyst 2028", first_published 2026-11-02, updated 2026-11-02, application_deadline null in the API, but the
   posting body states "APPLICATIONS OPEN Monday, November 2nd, 2026 / APPLICATION DEADLINE Monday, November 30th, 2026". Pay,
