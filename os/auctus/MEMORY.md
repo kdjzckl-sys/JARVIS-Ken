@@ -565,3 +565,16 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - render.py v2: cover page, contents, callouts, stat boxes, scorecard and worksheet tables, back-page CTA. sectors/*.md stay as evidence only. Editions are DRAFT until Kenneth approves.
 - 2026-11-20: Parallel subagents sharing one scratchpad collide: the real-estate writer ran the property-management writer's trim.py. Give every agent uniquely named scratch files.
 - 2026-11-20: Rendered to Downloads\Auctus Playbooks: The Four Leaks at Scale.pdf (generalist, final) + 6 industry editions (draft) + a per-lead Petra Best copy (--lead routes to the matching edition). The old insert-built PDFs moved to superseded-2026-11-20-insert-editions/. Copy checks are Kenneth's: ALTA Pillar 3 not citable (behind member login), ABA Rules 1.4/1.6 and Formal Op. 512 not citable (403), CA CSLB not citable (403/404); agents' own scorecard bands and the wealth diagnostic-length mapping are theirs, not ratified.
+- 2026-11-21: Kenneth: "7 calls, 7 emails until i give up". cadence.json now:
+  - emails d0/2/3/5/7/8/10 (inside two weeks; min gap 1), calls d0/1/3/6/8/11/14, li d0/d4; give up after call 7.
+  - Email jobs: 1 first, 2 bump, 3 who owns this, 4 value (playbook), 5 the math (3 numbers), 6 offer (no price), 7 close-out.
+  - Caps: new_enrollments 6 (≈ calls 40 / 7), emails 30. 15 new/day at 7+7 would need ~105 dials/day: raise calls first.
+- 2026-11-21: Gemma 4 31B (google/gemma-4-31b-it) is listed on the live NVIDIA chamber but the revolver is COLD (chambers.json not ratified; `cli.mjs ratify --commit` is Kenneth's, Ultron audit pending). Never ratify it for him. The 11-21 extended research ran on Claude (WebSearch extended).
+- 2026-11-21: Reader council v1: 21 isolated ICP seats over 7 playbooks.
+  - Medians 5-6/10. Book the call: 0 yes / 14 maybe / 7 no. pull_to_call weakest everywhere (3-5).
+  - Verdict + raw seats: os/auctus/playbook/council/2026-11-20/ (tally.py, RUBRIC.md, SECOND-DRAFT.md).
+  - Big misses: NJ attorney review (real estate + title); home services = call center (CSR booking rate), not estimators; PM at scale = Yardi/RealPage/Entrata; RIA fee risk = ADV 2A/Form CRS, not FINRA 2210; the ALTA Best Practices framework IS public; the mixed prof-services edition scored relevance 4.
+- 2026-11-21: Second draft splits construction -> home-services + construction (contractors), and prof-services -> law-firms + accounting-firms + distribution: 10 playbooks.
+  - Every edition gains the "free 20-minute call: what you get" section, an author line (no claims), a data-handling box (NDA, read-only, Claude only, deletion), "what your system already does", and money taken to margin.
+  - The pre-call promise ("we read your public Google reviews before the call") is a commitment Kenneth keeps by hand while the review miner is walled.
+- 2026-11-21: Auctus branding is in render.py: the live site's palette (ink #0d0d0b, paper #ece7da, signal #16b36a, ledger #0d6f3f), Fraunces / Instrument Sans / JetBrains Mono via Google Fonts, the logo at os/auctus/playbook/brand/logo.svg (copied from Downloads/Auctus Website New). Full-bleed ink cover and back page via @page cover/back. Edge needs --virtual-time-budget for the fonts to load.
