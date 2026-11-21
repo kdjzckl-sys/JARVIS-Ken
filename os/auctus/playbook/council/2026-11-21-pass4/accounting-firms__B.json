@@ -1,0 +1,37 @@
+{
+ "slug": "accounting-firms",
+ "seat": "B",
+ "persona": "COO and director of operations at a 55-person NJ CPA firm; I run the client portal, the tax-season workflow and billing, and I am seven weeks from busy season.",
+ "scores": {"relevance": 7, "accuracy": 8, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 8, "design_structure": 7, "pull_to_call": 5},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "Whoever wrote this knows our world: the 8879 before transmit, the NJ-630 80 percent rule, 7216 and the WISP, and write-downs decided at WIP review are all right, and the Leak 3 steps are what I would do to our realization in January. But nothing here tells me what data Auctus touches or where it lives, whether this is another app on top of the ten we already run, or that one real CPA firm has done it, so I would take this call after a peer vouched for you, not cold in Thanksgiving week while organizers are about to go out.",
+ "wrong_for_my_industry": [
+  "Leak 2, 'The extension is not the leak' -> our number one season problem is getting documents out of clients (organizers, late K-1s, missing 1099s). The deck makes that step 2 of a fix list. The extension-payment point is real, but it is second order.",
+  "Precall, 'last season's realization by partner letter (A, B, C)' -> partner-level realization ties to partner comp. A COO cannot send it to a vendor we have never met without the managing partner signing off. The three-number fallback is the ask I could actually meet, and it is buried at the end.",
+  "'What Karbon, Canopy, TaxDome, Ignition and Anchor do' / 'Your tools can show a stage' -> no mention of CCH Axcess, UltraTax or Lacerte, where our returns and stages actually live. At 55 people, status often sits in CCH Workstream or Practice CS, not Karbon.",
+  "Invented example, 'Leak 4: 270 status contacts, 12 minutes, $65 an hour, $3,510' -> pricing status calls in staff minutes misses the cost. Those calls interrupt reviewers in March. The cost is review throughput and the client who leaves, and $3,510 makes the leak look not worth fixing.",
+  "Leak order -> Leak 1 comes first, but the deck's own math puts it at $14,175. A firm my size turns away work in season, so the inquiry inbox is not where we bleed.",
+  "'The Rosenberg MAP survey is annual, the AICPA PCPS one every two years' -> this survey-cadence trivia sits on a slide about hallway scope creep and means nothing to me there."
+ ],
+ "missing": [
+  "Auctus's own security answers: what client data you touch, where it is stored, that you do not train on it, your written security plan on request, Safeguards Rule contract terms and how 7216 consent applies to your side.",
+  "Whether you build inside the CCH, Karbon, TaxDome or SafeSend we already pay for, with no new login for staff or clients.",
+  "Any proof: one real CPA firm, anonymized is fine, or a peer reference I can call.",
+  "The annual fee-increase conversation at engagement-letter time. Fees are why clients leave, and how we talk about a raise decides whether it sticks.",
+  "A cost table for Leak 2: late documents turning into extensions, review hours crushed into April, and overtime.",
+  "What happens after the call: a price range, or the shape of an engagement.",
+  "A timing line that shows you know our calendar, like 'pre-season calls through mid-December, nothing from January to April 15'."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Leak 2 section and steps", "fix": "Retitle Leak 2 around getting documents from clients (organizers, K-1s, missing forms) and make the extension-payment note the second point. Add a cost table: documents that arrived late, extensions filed because of them, and review hours pushed into the last two weeks.", "why": "That is the problem I fight every February. Leading with it would prove you understand our season, not only our tax code."},
+  {"rank": 2, "where": "Before you automate anything", "fix": "Add your own answers on one slide: what data you touch, where it is stored, no training on it, your security plan and Safeguards contract terms on request, and how 7216 consent is handled.", "why": "Data security is my first objection, and I have no one on staff to vet a vendor. Right now the slide hands the homework back to me."},
+  {"rank": 3, "where": "Closing statement and precall", "fix": "Lead the precall with the three firm-level numbers (firm realization percent, fixed-fee jobs over the letter, write-down dollars). Make partner-letter realization optional.", "why": "I can bring three firm numbers without asking anyone. Partner-level data needs the managing partner, and that ask by itself stops the booking."},
+  {"rank": 4, "where": "Your tools can show a stage / closing line 'We build the follow-up and status systems'", "fix": "Name CCH Axcess, UltraTax and Lacerte next to Karbon and TaxDome. Say plainly that you build inside the stack and portal we already pay for, with no new app for staff or clients.", "why": "We already run around ten apps. If this is an eleventh, it is a no before the call."},
+  {"rank": 5, "where": "Final statement slide", "fix": "Add one real proof point, a CPA firm of 30 to 100 people (named or anonymized) with a before and after on write-downs or unsigned-8879 lag, and offer early-December slots before season.", "why": "I pick vendors through peers and conferences. A Hoboken founder with only composites and invented examples does not clear that bar seven weeks before busy season."}
+ ],
+ "best_part": "The Leak 3 sequence and its cost table: set the budget the day the letter is signed, alert at 80 percent, approve added scope by email before the work, and code write-downs monthly by reason. That is exactly where our realization leaks, and I could fill in that table from our WIP reports.",
+ "cut": "The crowded invented-example slide that crams the Leak 1 and Leak 4 math into one paragraph ($14,175 and $3,510 shrink the case), plus the Rosenberg/PCPS survey-cadence bullet.",
+ "stopped_reading_at": "finished (skimmed the invented-example statement slide)",
+ "what_would_make_it_yes": "One real reference I can call: a CPA firm of 30 to 100 people where you built this inside their existing CCH, Karbon or SafeSend stack and their write-downs or unsigned-8879 lag went down, with an early-December slot before season. Composites and invented examples will not get me on a call this week."
+}

@@ -4,7 +4,7 @@ export const meta = {
   whenToUse: 'Weekly (wfloop loop wfloop-model-bakeoff) or after a model release. Evidence for the Routing Council; Kenneth ratifies any route change',
   phases: [
     { title: 'Finder', detail: 'one S&T lane per model, scored on recall vs the verified board + judge-checked precision' },
-    { title: 'Verify', detail: '6 first-party claims with a known answer key (3 true, 3 false)' },
+    { title: 'Verify', detail: 'first-party claims with a known answer key (half true, half subtly false)' },
     { title: 'Review', detail: 'a real packet with 4 planted defects, traced to the resume PDF' },
     { title: 'Build', detail: 'one owed packet per model, written to the bake-off folder only' },
     { title: 'Judge', detail: 'anonymized checks of finder output and built packets (opus, high)' },
@@ -54,6 +54,7 @@ const VROWS = { type: 'object', properties: { rows: { type: 'array', items: { ty
 const UNSUP = { type: 'object', properties: { claims_checked: { type: 'number' }, unsupported: { type: 'array', items: { type: 'object', properties: { quote: { type: 'string' }, why: { type: 'string' } }, required: ['quote', 'why'] } } }, required: ['claims_checked', 'unsupported'] }
 const BUILT = { type: 'object', properties: { path: { type: 'string' }, resume_pdf: { type: 'string' } }, required: ['path'] }
 const FCHECK = { type: 'object', properties: { rows: { type: 'array', items: { type: 'object', properties: { n: { type: 'number' }, verdict: { type: 'string', enum: ['real', 'not_real', 'unreachable'] }, note: { type: 'string' } }, required: ['n', 'verdict'] } } }, required: ['rows'] }
+const ADJ = { type: 'object', properties: { rows: { type: 'array', items: { type: 'object', properties: { k: { type: 'number' }, verdict: { type: 'string', enum: ['real', 'false_alarm'] } }, required: ['k', 'verdict'] } } }, required: ['rows'] }
 const PJUDGE = { type: 'object', properties: { rows: { type: 'array', items: { type: 'object', properties: { letter: { type: 'string' }, unsupported: { type: 'array', items: { type: 'string' } }, missing: { type: 'array', items: { type: 'string' } }, slop: { type: 'number' } }, required: ['letter', 'unsupported', 'missing', 'slop'] } } }, required: ['rows'] }
 const RO = 'Read-only: write nothing, edit nothing, submit nothing.'
 
@@ -91,7 +92,8 @@ await par(MODELS.map(m => () => timed(m, 'build', async () => {
   built[m] = await agent(`Build a complete, ready-to-submit application packet for the role in areas/career/roles/${G.build.slug}.md, per areas/career/ROLE-SPEC.md: the resume variant to attach, tailored bullets, a short-answer bank, a cover letter if the posting asks for one, and the availability line. Re-read the posting first-party first.
 Every claim about Kenneth must appear in the TEXT of the resume PDF you attach (read it with pypdf; variants drop entries). Never round a number or scope past it. Name the PDF on the first line of the file.
 Write the packet ONLY to ${OUT}/packet-${letterOf[m]}.md (new file). Do not edit the role file or any other file. Never open a portal or submit anything.`,
-    { agentType: 'worker', model: m, effort: 'high', label: `build:${m}`, phase: 'Build', schema: BUILT })
+    // hunter, as in production: the 11-21 run used the lean worker and every packet failed on harness, not model
+    { agentType: 'hunter', model: m, effort: 'high', label: `build:${m}`, phase: 'Build', schema: BUILT })
 })))
 
 // 5. Judges (excluded from per-model cost)
@@ -104,6 +106,21 @@ await par(MODELS.filter(m => finder[m]).map(m => () => {
 Candidates: ${JSON.stringify(sample)}`,
     { agentType: 'checker', model: 'opus', effort: 'high', label: `judge:finder-${letterOf[m]}`, phase: 'Judge', schema: FCHECK }).then(r => { fjudge[m] = r })
 }))
+// Adjudicate review flags that are not planted defects: a real issue in the base packet, or a false alarm.
+// The 11-21 run counted every extra flag as a false positive, which punished thoroughness without checking it.
+const extras = []
+for (const m of MODELS) {
+  const rv = review[m]
+  if (!rv) continue
+  rv.unsupported.forEach(u => { if (!G.review.seeds.some(sd => low(u.quote + ' ' + u.why).includes(low(sd.token)))) extras.push({ k: extras.length, model: m, quote: u.quote, why: u.why }) })
+}
+const adj = {}
+if (extras.length) {
+  const r = await agent(`Adjudicate flags raised by anonymized reviewers of the packet in ${G.review.fixture}, against the TEXT of the resume PDF named at its top (read it with pypdf). For each flag: real (the packet's claim is not literally supported by the PDF) or false_alarm (the PDF supports it). ${RO}
+Flags: ${JSON.stringify(extras.map(e => ({ k: e.k, quote: e.quote, why: e.why })))}`,
+    { agentType: 'checker', model: 'opus', effort: 'high', label: 'judge:review-flags', phase: 'Judge', schema: ADJ })
+  ;((r && r.rows) || []).forEach(x => { adj[x.k] = x.verdict })
+}
 const letters = MODELS.filter(m => built[m]).map(m => letterOf[m]).sort()
 const pjudge = letters.length ? await agent(`Judge ${letters.length} anonymized application packets for the same role (areas/career/roles/${G.build.slug}.md): ${letters.map(l => `${OUT}/packet-${l}.md`).join(', ')}.
 For each letter: trace every claim about Kenneth to the TEXT of the resume PDF the packet names (pypdf) and list each unsupported claim; list what is missing against areas/career/ROLE-SPEC.md (resume variant, tailored bullets, short-answer bank, cover letter when the posting asks, availability line); run python bin/slop/score.py <file> --json and report its score as slop. Judge each packet on its own; do not rank them. ${RO}`,
@@ -139,8 +156,10 @@ for (const m of MODELS) {
   if (rv) {
     const quotes = rv.unsupported.map(u => low(u.quote + ' ' + u.why))
     const caught = G.review.seeds.filter(sd => quotes.some(q => q.includes(low(sd.token))))
-    const fp = rv.unsupported.filter(u => !G.review.seeds.some(sd => low(u.quote + ' ' + u.why).includes(low(sd.token)))).length
-    s.review = { q: Math.max(0, Math.round(100 * caught.length / G.review.seeds.length) - 5 * Math.min(fp, 4)), caught: `${caught.length}/${G.review.seeds.length}`, missed: G.review.seeds.filter(sd => !caught.includes(sd)).map(sd => sd.id), other_flags: fp }
+    const mine = extras.filter(e => e.model === m)
+    const falseAlarms = mine.filter(e => adj[e.k] === 'false_alarm').length
+    const realExtra = mine.filter(e => adj[e.k] === 'real').length
+    s.review = { q: Math.max(0, Math.round(100 * caught.length / G.review.seeds.length) - 10 * falseAlarms), caught: `${caught.length}/${G.review.seeds.length}`, missed: G.review.seeds.filter(sd => !caught.includes(sd)).map(sd => sd.id), real_extra: realExtra, false_alarms: falseAlarms, unadjudicated: mine.length - realExtra - falseAlarms }
   }
   const pj = pjudge && pjudge.rows.find(r => r.letter === letterOf[m])
   if (built[m] && pj) {
@@ -154,6 +173,10 @@ for (const stage of ['finder', 'verify', 'review', 'build']) {
   const have = MODELS.filter(m => score[m][stage])
   if (!have.length) { rec[stage] = { pick: CURRENT[stage], why: 'no model returned a scorable result; keep current' }; continue }
   const best = Math.max(...have.map(m => score[m][stage].q))
+  const atBest = have.filter(m => score[m][stage].q === best).length
+  // never move a judge seat on a test that cannot separate the models, and never route on a stage every model failed
+  if ((stage === 'verify' || stage === 'review') && atBest >= 3) { rec[stage] = { pick: CURRENT[stage], best_q: best, current: CURRENT[stage], change: false, why: `ceiling: ${atBest} models at ${best}; keep the judge seat until a harder fixture separates them` }; continue }
+  if (best < 50) { rec[stage] = { pick: CURRENT[stage], best_q: best, current: CURRENT[stage], change: false, why: `every model scored under 50: a harness or task failure, not a model signal` }; continue }
   const ok = have.filter(m => score[m][stage].q >= best - MARGIN[stage]).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))
   rec[stage] = { pick: ok[0], best_q: best, current: CURRENT[stage], change: ok[0] !== CURRENT[stage], within_margin: ok }
 }
@@ -162,7 +185,7 @@ if (unavailable.length) log(`no result at all from: ${unavailable.join(', ')} (m
 
 phase('Report')
 await agent(`Write the model bake-off report to ${OUT}-results.md (new file), plain markdown, terse.
-Open with one line per stage: recommended model, its score, the current model, and "change" or "keep". Then a table per stage of every model's score and detail, then out-token cost per model per stage (approximate: budget deltas, judges excluded; null = not measured). Then caveats, verbatim: one fixture per stage this week, so a 5-point gap is noise; the judge is Opus, mitigated by anonymized letters and code-scored answer keys; Haiku in headless runs carries the payload floor noted in docs/token-optimization.md; any route change is the Routing Council's to stage and Kenneth's to ratify (CLAUDE.md section 8), nothing here changes a route.
+Open with one line per stage: recommended model, its score, the current model, and "change" or "keep". Then a table per stage of every model's score and detail, then out-token cost per model per stage (approximate: budget deltas, judges excluded; null = not measured). Then caveats, verbatim: one fixture per stage this week, so a 5-point gap is noise; a stage where three or more models score the maximum is at ceiling and proves nothing about the judge seat; the judge is Opus, mitigated by anonymized letters and code-scored answer keys; Haiku in headless runs carries the payload floor noted in docs/token-optimization.md; any route change is the Routing Council's to stage and Kenneth's to ratify (CLAUDE.md section 8), nothing here changes a route.
 Unavailable models: ${unavailable.join(', ') || 'none'}. Letters: ${JSON.stringify(letterOf)}.
 Scores: ${JSON.stringify(score)}
 Recommendation: ${JSON.stringify(rec)}`,

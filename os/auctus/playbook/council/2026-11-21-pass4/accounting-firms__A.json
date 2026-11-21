@@ -1,0 +1,38 @@
+{
+ "slug": "accounting-firms",
+ "seat": "A",
+ "persona": "Managing partner of a 55-person accounting firm in NJ (tax, audit, advisory), about $10M in fees, eight weeks from busy season",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "maybe",
+ "why": "This is the first vendor deck I've read that knows what an 8879, an NJ-630 and a WIP review are, and scope creep costing a point of realization is a number my partners would actually argue about. But it never tells me who you are, which CPA firm you've done this for, or what happens to my data, and it wants partner-by-partner realization before a free call, so eight weeks out from busy season I take the Leak 2 and Leak 3 steps and do them myself.",
+ "what_would_make_it_yes": "One named CPA firm of 30 to 100 people in NJ or NY whose managing partner I can call, with their write-down dollars before and after you fixed Leak 3 inside the practice system they already ran. A peer vouching for you gets me on a call. A clever deck from a firm I've never heard of doesn't.",
+ "wrong_for_my_industry": [
+  "\"Clients rarely leave a CPA firm over the work. They leave over a silence.\" -> Clients name fees first when they switch. Silence is why a fee increase doesn't stick. The opener overstates it, and every partner in my room will say 'they left over price.'",
+  "\"What Karbon, Canopy, TaxDome, Ignition and Anchor do\" -> A 55-person tax and audit firm more likely runs CCH Axcess or CS Professional Suite (Practice CS, UltraTax), with CaseWare and Suralink on audit. Canopy and TaxDome read like a 5-person firm's stack.",
+  "\"Audit and attest work sits under SQMS No. 1\" -> SQMS No. 1 covers the whole A&A practice, including SSARS compilations and preparation engagements, not only audit and attest.",
+  "\"On audit, give the client a request list they can see\" -> We call it the PBC list, and Suralink or the CaseWare portal already shows it to the client. The problem is the date slipping, not missing technology.",
+  "\"a person sends an update every two weeks during fieldwork\" -> Fieldwork on a mid-market audit usually runs one to three weeks, and a weekly status call is standard. Every two weeks means one update or none.",
+  "\"Leak 4: 270 status contacts, 12 minutes, $65 an hour, $3,510\" -> This counts staff time, not the client who walks. It works against your own thesis that clients leave over silence, and it tells me Leak 4 isn't worth my time.",
+  "Precall: \"realization by partner letter (A, B, C)\" -> In a firm with seven or eight partners, letters don't anonymize anything. Partner realization is the most political number we have, and no managing partner sends it to an outside vendor before a first call."
+ ],
+ "missing": [
+  "Who Auctus is beyond one line: any CPA firm client, any reference, any before-and-after number.",
+  "Your side of the Safeguards Rule: what data you touch, where it is stored, that you don't train on it, your written security policy, and the contract terms. The deck lists my obligations and none of yours.",
+  "Getting documents from clients as its own headline. It is our number one problem every season, and here it hides under an extension framing.",
+  "A cost for a lost client. The deck says clients leave over silence, but none of the worked numbers prices a client who leaves.",
+  "How to communicate this year's fee increase so it sticks. That is where clients actually leave, and it is the conversation every firm is having this fall.",
+  "A clear statement that the work happens inside the CCH, Karbon or practice system I already pay for, with no new platform.",
+  "What happens after the call: rough scope, timing (May to December, not in season) and the hours my people would have to give."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "Closing statement (Kenneth Lionel, founder of Auctus Systems & Ops)", "fix": "Name one CPA firm you've done this for, with its write-down or realization before and after and a managing partner who will take a call. If you have none yet, say so plainly and offer the first firm something that makes up for the risk.", "why": "I find vendors through peers and conferences and shortlist before anyone cold-reaches me. An unknown Hoboken firm with no CPA client gets deleted, no matter how good the deck is."},
+  {"rank": 2, "where": "Precall line on the closing slide", "fix": "Drop partner-by-partner realization. Ask only for firm realization percent, write-down dollars and the count of fixed-fee jobs that ran over the letter, and accept them as three numbers said on the call.", "why": "Asking for partner realization before a first call tells me you don't understand partnership politics, and it is the one ask that turns a maybe into a no."},
+  {"rank": 3, "where": "Before you automate anything", "fix": "Add a slide with your own answers: what data you touch, where it is stored, no training on it, your WISP is available on request, the contract terms, and that the work runs inside the CCH Axcess, CS or Karbon system we already pay for.", "why": "Data security is my first objection to any AI vendor, and I don't have IT staff to vet you. Answer the question before I have to ask it."},
+  {"rank": 4, "where": "Invented-example statement slide (the $9 million firm)", "fix": "Give each leak's math its own line or slide, and add the cost of one lost client (annual fee x years retained x margin). Leak 1 at $14,175 and Leak 4 at $3,510 shrink the case.", "why": "Your thesis is that clients leave over silence, but the numbers only price staff minutes. What gets a partner's attention is the $25k-a-year client who left in May."},
+  {"rank": 5, "where": "Leak 2 section and its points slide", "fix": "Retitle Leak 2 around getting documents from clients and put document chasing first, ahead of the extension and NJ-630 points.", "why": "Getting documents from clients is the season's number one problem in every firm I know. Leading with extensions makes it read like you picked the leak that's easiest to explain."}
+ ],
+ "best_part": "Leak 3: 'A hallway yes never changes the engagement letter,' the 80 percent budget alert, scope approved by email reply before the work, write-downs reason-coded monthly, and the math landing at about one point of realization. That's the slide I'd forward to my COO.",
+ "cut": "The Rosenberg MAP / AICPA PCPS bullet on the Leak 3 points slide. It's survey trivia that doesn't tell me what to do, and 'your spread between partners tells you more' raises a question the deck never answers.",
+ "stopped_reading_at": "Leak 4 (I skimmed it after the worked example priced it at $3,510)"
+}

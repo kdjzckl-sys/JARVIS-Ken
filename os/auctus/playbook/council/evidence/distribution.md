@@ -18,7 +18,7 @@ Compiled 2026-11-21 for round 5. Public sources only. Capterra, G2, TrustRadius,
 
 Their words are *pass-through*, *replacement cost*, *cost recovery*, *surcharges* and *margin*. They don't say "price change."
 
-**Quote (thin).** The only first-hand voice is from the customer side. An electrical contractor "Faxed a request for price quotation to three supply houses" and got no usable reply from any of them ([Mike Holt forum](https://forums.mikeholt.com/threads/amazingly-poor-customer-service.138246/post-2160915), search excerpt).
+**Quote (thin).** The only first-hand voice is from the customer side. An electrical contractor "Faxed a request for price quotation to three supply houses" One never answered, one fax line was broken, and the third pointed him to an email address ([Mike Holt forum](https://forums.mikeholt.com/threads/amazingly-poor-customer-service.138246/post-2160915), search excerpt).
 
 **Date and status (thin).** A buyer sent emails and voicemails, got no reply, and was then told "the item I had ordered was on backorder" ([Mike Holt forum](https://forums.mikeholt.com/threads/electrical-contractor-network.46942/post-46942), search excerpt). One respondent on the supplier side: "labor shortages and job-site delays are slowing deliveries" (2Q26). I found no distributor dataset on order-status calls. Vendor "where is my order" shares (25-50% of tickets) come from ecommerce and are unsourced. One call-centre analyst sampled 300 recordings and found under 1 in 5 calls were really about where an order was ([DEV](https://dev.to/serguey_shinder_4ab9b87b1/where-is-my-order-was-our-top-call-reason-because-it-was-first-in-the-list-2njd)).
 

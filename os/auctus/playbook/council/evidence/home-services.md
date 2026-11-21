@@ -2,9 +2,9 @@
 
 HVAC, plumbing and electrical owners and call-center GMs. Public sources only.
 
-**Answer first.** The call leak and the price-moved leak have the strongest outside evidence. ServiceTitan's own data put the average HVAC call booking rate at 38%, and 21% of homeowners name surprise costs as their top frustration. Most of the voice on the four leaks belongs to homeowners and trade press, because owner forums were out of reach. Owners' own burns are ServiceTitan contracts they couldn't exit and paying for features they don't use. Trust in AI is low: 11% of contractors trust their AI tools highly and 58% barely or not at all. Evidence on what earns a first call is thin.
+**Answer first.** The call and price-moved leaks have the strongest evidence. ServiceTitan's own data put the HVAC booking rate at 38%, and 21% of homeowners name surprise costs as their top frustration. Most of the voice on the leaks is homeowners and trade press, because owner forums were out of reach. Owners' burns are ServiceTitan contracts they couldn't exit and features they pay for but don't use. Only 11% of contractors trust their AI tools highly. What earns a first call: thin.
 
-**Coverage.** Reddit is blocked to this crawler. HVAC-Talk routes bots to a paid gateway, which I did not use. Capterra, G2 and Software Advice returned 403. Lines from those sites are search excerpts, marked (excerpt). Nexstar and SGI chatter is members-only, so I found none.
+**Coverage.** Reddit is blocked to this crawler. HVAC-Talk routes bots to a paid gateway, which I didn't use. Capterra, G2 and Software Advice returned 403, so lines from them are marked (excerpt). Nexstar and SGI chatter is members-only, so I found none.
 
 ## 1. The four leaks, in their words
 
@@ -23,21 +23,21 @@ HVAC, plumbing and electrical owners and call-center GMs. Public sources only.
 - On Capterra, reviewers say they weren't told the contract ran two years, and that a cancellation filed before onboarding ended was refused with a threat of collections (excerpt, https://www.capterra.com/p/150053/ServiceTitan/reviews/).
 - AI trust (ServiceTitan and Thrive Analytics, 1,017 contractors, September 2026): 11% trust their AI tools highly, 58% little or not at all. Their reasons to try AI are the hiring gap (37%), off-hours support (34%) and lower costs (33%) (https://www.achrnews.com/articles/166737-study-trades-contractors-working-to-translate-ais-benefits).
 - Barriers for residential contractors in 2026: operational complexity 53%, distrust of AI outputs 43%, data security 32%, cost 29% (https://www.achrnews.com/articles/166074-survey-25-of-residential-contractors-using-ai-to-boost-business).
-- No source records what owners ask a vendor first. Trade-press advice to them: "Keep a human in the loop for anything customer-facing." That line is from an advisor, not an owner (https://www.achrnews.com/articles/165671-ai-for-hvac-contractors-where-to-start-what-to-avoid-and-what-works).
+- No source records what owners ask a vendor first. An advisor's line in ACHR News: "Keep a human in the loop for anything customer-facing" (https://www.achrnews.com/articles/165671-ai-for-hvac-contractors-where-to-start-what-to-avoid-and-what-works).
 
 ## 3. What makes them take a call
 
 Thin. No source shows a cold email, a free audit or a referral booking an owner. What does appear:
 - 59% of contractors who adopt AI do it through features built into software they already run, and 8% through custom builds (https://www.achrnews.com/articles/165624-servicetitans-2025-ai-in-the-skilled-trades-report). A fit with ServiceTitan or Housecall Pro is the opener the data supports.
 - Off-hours support is a stated reason to try AI (34%). The after-hours call is a specific, felt problem.
-- Owners join Nexstar peer groups for accountability from other owners (https://www.contractingbusiness.com/archive/article/20862623/the-value-of-peer-groups). That suggests peers carry weight, but the source doesn't show it producing calls.
+- Owners join Nexstar peer groups so other owners hold them accountable (https://www.contractingbusiness.com/archive/article/20862623/the-value-of-peer-groups). Peers carry weight, but nothing shows that producing vendor calls.
 
 ## 4. Their software, in their words
 
-- **ServiceTitan:** the cost, a long learning curve, and contracts covered in section 2. Several sources say it suits shops with about 10 or more techs.
+- **ServiceTitan:** see section 2.
 - **Housecall Pro:** "they also charge extra for just about every add-on feature"; "support doesn't seem very helpful after you sign up"; "I usually have to export everything into Excel" (https://softwarefinder.com/field-service/housecall-pro/reviews).
 
-The gap they describe is reporting they can't get out and features they pay for but don't run. A missing platform isn't the complaint.
+The gap is reporting they can't get out and features they pay for but don't run, not a missing platform.
 
 ## 5. Numbers they cite
 

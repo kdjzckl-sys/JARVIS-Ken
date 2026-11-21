@@ -1,8 +1,8 @@
 # Real buyer evidence: property management, 500–5,000 doors (2026-11-21)
 
-**Answer first.** Owners fire property managers over communication, not fees. In one broker's interviews, 207 of 300 owners shopping for a new manager named communication as the reason. The maintenance timing gap is measured. 44% of managers say issues take 3–5 days, and only 29% of residents accept that. 97% of managers and 89% of renters rate maintenance updates as important. Owners describe the bill leak in plain words: invoices they never saw, approvals sent with no dollar figure, charges nobody explained. Software complaints cluster on owner portals, work-order flow, support and per-unit pricing. What wins a first call is **thin** in the sources. The only behavior they show is managers asking peers at a similar door count, and treating a missing integration as a dealbreaker.
+**Answer first.** Owners fire property managers over communication, not fees. In one broker's interviews, 207 of 300 owners shopping for a new manager named communication as the reason. The maintenance timing gap is measured. 44% of managers say issues take 3–5 days, and only 29% of residents accept that. 97% of managers and 89% of renters rate maintenance updates as important. Owners describe the bill leak plainly: invoices never seen, approvals with no dollar figure, charges nobody explained. Software complaints cluster on owner portals, work-order flow, support and per-unit pricing. What wins a first call is **thin**: managers ask peers at a similar door count, and a missing integration is a dealbreaker.
 
-Method note: Reddit can't be fetched and the NARPM forums are for members only, so I did not log in. Capterra, G2 and Software Advice returned 403 and were not retried. BiggerPockets, TrustRadius and SoftwareFinder were read directly.
+Method note: Reddit can't be fetched, and the NARPM forums are members-only (no login). Capterra, G2 and Software Advice returned 403 and were not retried. BiggerPockets, TrustRadius and SoftwareFinder were read directly.
 
 ## 1. The four leaks in their words
 
@@ -18,7 +18,7 @@ Method note: Reddit can't be fetched and the NARPM forums are for members only, 
 
 - **Burned by onboarding surprises.** A 700-door firm: "We are currently regretting our move to RentVine". Another firm: "Now that we are onboarding I am finding out that there is no integration." ([BiggerPockets](https://www.biggerpockets.com/forums/899/topics/1102142-feedback-on-rentvine))
 - **Burned by price creep.** A 210-unit firm on AppFolio: "Support has gone down substantially imo while costs have gone up." A firm with about 420 units: "I want everything they have to offer but not at 5 a unit." (same thread)
-- **AI is not trusted yet.** 78% can't yet rely on the AI in their legacy property-management software, and 45% plan to consolidate their stacks (n=1,617, AppFolio's own survey; [AppFolio](https://www.appfolio.com/newsroom/property-manager-benchmark-survey-2026)). IREM and AppFolio found 58% use AI and 85% see productivity gains, but only 48% see an effect on NOI. 74% of staff have no AI training and 8% of firms have a written AI policy. 98% have some concern about AI cybersecurity. Managers are least comfortable letting AI near owner and investor communication (n=3,662; [AppFolio/IREM](https://www.appfolio.com/blog/ai-adoption-real-estate-2026)).
+- **AI is not trusted yet.** 78% can't yet rely on the AI in their legacy software, and 45% plan to consolidate their stacks (n=1,617, AppFolio's own survey; [AppFolio](https://www.appfolio.com/newsroom/property-manager-benchmark-survey-2026)). Of AI users, 85% see productivity gains but only 48% see an effect on NOI. 98% have some concern about AI cybersecurity. Managers are least comfortable letting AI near owner and investor communication (n=3,662; [AppFolio/IREM](https://www.appfolio.com/blog/ai-adoption-real-estate-2026)).
 - **What owners ask first:** "the first question they usually ask a PMC is about fees." ([BiggerPockets](https://www.biggerpockets.com/forums/899/topics/1194973-property-management-issues)) No source shows what a property manager asks a consultant first. **Thin.**
 
 ## 3. What makes them take a call
@@ -30,7 +30,7 @@ Method note: Reddit can't be fetched and the NARPM forums are for members only, 
 
 ## 4. Their software, in their words
 
-- **AppFolio:** price and support, as above. Capterra excerpts add slow support and limited custom reports ([Capterra](https://www.capterra.com/p/92228/AppFolio-Property-Manager/reviews/) *(excerpt)*).
+- **AppFolio:** price and support, as above, plus limited custom reports ([Capterra](https://www.capterra.com/p/92228/AppFolio-Property-Manager/reviews/) *(excerpt)*).
 - **Buildium:** "Owner portal is lacking in my opinion." "Work order flow is not intuitive." A maintenance coordinator: "We are not able to update buildium directly of our communications" ([TrustRadius](https://web-v2.prod.trustradius.com/products/buildium-property-management/reviews/all)). It gets outgrown: "switched to something more robust when I hit 150+ units" ([BiggerPockets](https://www.biggerpockets.com/forums/899/topics/1102142-feedback-on-rentvine)).
 - **Yardi Breeze:** "It's challenging to get support, and their response time is often several days." Its report limits lead "to questions on the owners' monthly statements." Phone support costs extra ([SoftwareFinder](https://softwarefinder.com/property-management-software/yardi-breeze/reviews)).
 - **Rentvine (the system firms are switching to):** at 700 doors, "RentVine maintenance is not ready to be used". Lease end dates were not syncing ([BiggerPockets](https://www.biggerpockets.com/forums/899/topics/1102142-feedback-on-rentvine)).
