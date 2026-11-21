@@ -150,6 +150,7 @@ When a task needs a tool outside your context, pick the **most precise path firs
 
 - hermes-mail drafts only — never sends.
 - No headless-scheduled LinkedIn actions (account risk).
+- Framer: edit freely on the canvas, but publishing, unpublishing, deleting a page or deleting a CMS item is outward-facing. Surface the plan and wait for Kenneth's go. Interactive sessions only; no wfloop or headless dispatch touches Framer.
 - Before any computer-use or send action, surface the plan and wait.
 - New MCP servers: pin the version (never float `@latest` in scheduled dispatches), prefer official/curated sources, and have **ultron** audit before it goes live.
 
