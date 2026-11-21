@@ -437,35 +437,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
 [?] [2026-11-12 15:47] — "I have a real word for it. No? And it's a... No? It's a... No. No. No. No." (garbled voice; no context)
 [?] [2026-11-16 16:22] — "is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story." (ambient voice fragment; no work context)
-[2026-11-19 15:40] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-19-markets-preclose.md (turns=17, cost=$1.4099)
-[2026-11-19 15:41] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-19-pirate-alumni.md (turns=32, cost=$3.4413)
-[2026-11-19 15:42] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-19T15-29-31.log) (turns=6, cost=$0.7902)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-19): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-19.md — overnight fleet rollup
-[2026-11-19 15:43] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-19.md (turns=13, cost=$0.5877)
-[2026-11-19 15:50] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-19-extro-daily.md (turns=33, cost=$2.6805)
-[2026-11-19 15:54] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6717)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-20): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-20 12:50] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-20-1248.md (turns=30, cost=$2.1616)
-[2026-11-20 15:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-20-markets-preclose.md (turns=16, cost=$1.4126)
-[2026-11-20 16:05] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-20-esai-social-identity-intelligence.md (turns=29, cost=$2.1191)
-[2026-11-20 16:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-20-markets-close.md (turns=13, cost=$0.9897)
-[2026-11-20 16:52] bmw FAILED — API max_turns: max_turns
-
-- 2026-11-20 auctus-call-prep: 8 callback(s) due, 1 Lost lead(s) at their revisit date. DM-first sheet: os/auctus/dial/sheets/2026-11-20.md. Live: /dial -> DM-first.
-
-[2026-11-20 17:22] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.8344)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-20)
-[2026-11-20T17:46:28] [P1] chairman escalation — self: Gym 28d+ unconfirmed — compass burnout signal active, 3+ consecutive days missed  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
-[2026-11-20T17:46:28] [P1] chairman escalation — self: Reading 21d+ unconfirmed — second non-negotiable in extended breach  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
-[2026-11-20T17:46:28] [P1] chairman escalation — auctus: Conroy kill check fired 11-17 — outcome unknown; close as quoted-unspecified unless 4 facts delivered  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
-[2026-11-20T17:46:28] [P1] chairman escalation — jarvis: 4 OSes with simultaneous live errors (0x800710E0 pattern) — box at 92% commit, 3523 MB free  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
-[2026-11-20T17:46:28] [P1] chairman escalation — auctus: BMW kill check tripped — 5 api_max_turns errors since 10-28, run /decision-retro bmw-maxturns-30  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
-[2026-11-20T17:46:28] [P1] chairman escalation — auctus: 185+ cruise emails staged, DMARC PASS confirmed — run auctus_autosend.py to open pipeline  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
-[2026-11-20T17:46:28] [P1] chairman escalation — jarvis: Evercore ISI S&T SA closed 11-15 — confirm if submitted; hunter + extro to check re-open  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md
-[2026-11-20 17:47] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md (turns=30, cost=$1.6047)
-[2026-11-20T18:21:37] [REMIND Kenneth] Message Clay Mason (LivX co-founder, Seton Hall MS alum) and Elliot Horowitz (CEO, H Equities, CRE lending) on LinkedIn. He skipped both on 11-20 and asked to be reminded. Drafts (#9, #10) are in areas/network/connect/drafts/2026-11-20-linkedin-connections.md. Both are Auctus-angle, relationship first. Kenneth sends them himself.
-- [2026-11-20 19:13] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-11-20 19:50] vision FAILED — API max_turns: max_turns
-[2026-11-20 19:56] chairman FAILED — API budget_exhausted: budget_exhausted
+[2026-11-20 20:05] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-20T20-00-37.log) (turns=5, cost=$1.0512)
