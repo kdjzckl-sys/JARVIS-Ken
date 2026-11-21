@@ -1,6 +1,6 @@
 [auctus · board mode]
 
-_Generated 2026-11-18 by `bin/lambo-board.py` from deals.json (updated 2026-11-18, 1684 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-11-20 by `bin/lambo-board.py` from deals.json (updated 2026-11-20, 1684 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
 * **sourced**: 1341
@@ -12,48 +12,51 @@ _Generated 2026-11-18 by `bin/lambo-board.py` from deals.json (updated 2026-11-1
 Active (workable): **338** · Sourced backlog (not yet contacted): **1341**
 
 ## ⚠ Needs Action
-* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **82d overdue**. Work / contact
-* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **82d overdue**. Work / contact
-* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **82d overdue**. Work / contact
-* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **80d overdue**. Work / contact
-* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **79d overdue**. Work / contact
-* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **79d overdue**. Work / contact
-* **CSG Partners, LLC** — *contacted*, next_touch 2026-09-01 is **78d overdue**. Work / contact
-* **Levitt-Fuirst Associates, Ltd.** — *contacted*, next_touch 2026-09-01 is **78d overdue**. Work / contact
-* **Thalle Industries, Inc.** — *contacted*, next_touch 2026-09-01 is **78d overdue**. Work / contact
-* **Clarion Capital Partners, LLC** — *contacted*, next_touch 2026-09-02 is **77d overdue**. Work / contact
-* **Tompkins Excavating Corp.** — *contacted*, next_touch 2026-09-02 is **77d overdue**. Work / contact
-* **Murphy Brothers Contracting, Inc.** — *contacted*, next_touch 2026-09-02 is **77d overdue**. Work / contact
-* **Thompson & Bender** — *contacted*, next_touch 2026-09-03 is **76d overdue**. Work / contact
-* **Garnett Station Partners** — *contacted*, next_touch 2026-09-03 is **76d overdue**. Work / contact
-* **A Neumann & Associates, LLC** — *contacted*, next_touch 2026-09-03 is **76d overdue**. Work / contact
-* **Librett Real Estate Group** — *contacted*, next_touch 2026-09-08 is **71d overdue**. Dial Steve Librett 914-636-6100 - NYS Lead Rental Registry HQ ZIP signal (decays today) - Keel Phase-0 operator conversation Day 7
-* **Ed Ryan Real Estate Group** — *contacted*, next_touch 2026-09-22 is **57d overdue**. COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline; score 89 hot
-* **Carollo Management** — *contacted*, next_touch 2026-10-16 is **33d overdue**. CALL: Anthony Carollo 718-366-6636 -- HPD lapse opener; multi-borough PM firm; compliance risk angle. Was overdue 2026-10-08.
-* **TKR Property Services, Inc.** — *contacted*, next_touch 2026-10-23 is **26d overdue**. CALL: Howard Mandel (718) 788-7900 -- MDL s.325 compliance angle. Email sent 10-19 (howard@tkrmgmt.com). HPD urgency window expired 10-20; rent-recovery bar still live.
-* **Sawyer Smith (Corcoran)** — *proposal*, next_touch 2026-11-07 is **11d overdue**. Get company name + contact from Kenneth. No scope goes out without a name.
-* **KeyVest LLC** — *contacted*, next_touch 2026-11-12 is **6d overdue**. Dial Thomas Santoro 732-597-1840 - Long Branch Ord O-16-26 CO angle (decays today) - Keel Phase-0 operator conversation Day 7
-* **Stanton Company REALTORS** — *proposal*, next_touch 2026-11-13 is **5d overdue**. Run the 10-lead trial; set and quote the monthly fee in writing (disclosed pilot, written scope)
-* **Team Car Wash Holdings LLC (Team Car Wash)** — *contacted*, next_touch 2026-11-14 is **4d overdue**. Work / contact
-* **Fortune Title Agency** — *contacted*, next_touch 2026-11-16 is **2d overdue**. Work / contact
-* **GenNx360 Capital Partners** — *contacted*, next_touch 2026-11-16 is **2d overdue**. Work / contact
-* **The Chen Agency / Port Imperial Real Estate Studio** — *contacted*, next_touch 2026-11-17 is **1d overdue**. Work / contact
-* **Lone Eagle Management** — *contacted*, next_touch 2026-11-17 is **1d overdue**. Work / contact
-* **Team Francesco / Christie's IRE Group Hoboken** — *contacted*, next_touch 2026-11-17 is **1d overdue**. Work / contact
-* **Candlelight Curated Inc.** — *contacted*, next_touch 2026-11-17 is **1d overdue**. Call John this morning (he said mornings are better, 11/16 call)
-* **TruArc Partners** — *contacted*, next_touch 2026-11-17 is **1d overdue**. Call back today (Tue): not in the office Mon 11/16
-* **Conroy (Commerical Lending)** — *proposal*, next_touch 2026-11-17 is **1d overdue**. Get: (1) client name + contact, (2) written delivery spec, (3) deposit / month-1 scope before signing — hardware gap blocks full delivery
-* **Brown Harris Stevens NJ - Hoboken** — *proposal*, cold (fit 7 / intent 22), **12 days stale** (last touch 2026-11-06, no next_touch set). DEPRIORITIZED 2026-10-22 per Kenneth: not a priority. Contact is a franchise-office sales associate (no budget, no timeline); not quick money. No action.
-* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **91 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **91 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **91 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Henry J. Austin Health Center** — *contacted*, warm (fit 50 / intent 10), **30 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
-* **Zufall Health Center** — *contacted*, warm (fit 48 / intent 10), **30 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
-* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **141 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **141 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **141 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **141 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* _…and **220** more stale active deals (up to 141d), ranked below. None has a next_touch booked._
+* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **84d overdue**. Work / contact
+* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **84d overdue**. Work / contact
+* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **84d overdue**. Work / contact
+* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **82d overdue**. Work / contact
+* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **81d overdue**. Work / contact
+* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **81d overdue**. Work / contact
+* **CSG Partners, LLC** — *contacted*, next_touch 2026-09-01 is **80d overdue**. Work / contact
+* **Levitt-Fuirst Associates, Ltd.** — *contacted*, next_touch 2026-09-01 is **80d overdue**. Work / contact
+* **Thalle Industries, Inc.** — *contacted*, next_touch 2026-09-01 is **80d overdue**. Work / contact
+* **Clarion Capital Partners, LLC** — *contacted*, next_touch 2026-09-02 is **79d overdue**. Work / contact
+* **Tompkins Excavating Corp.** — *contacted*, next_touch 2026-09-02 is **79d overdue**. Work / contact
+* **Murphy Brothers Contracting, Inc.** — *contacted*, next_touch 2026-09-02 is **79d overdue**. Work / contact
+* **Thompson & Bender** — *contacted*, next_touch 2026-09-03 is **78d overdue**. Work / contact
+* **Garnett Station Partners** — *contacted*, next_touch 2026-09-03 is **78d overdue**. Work / contact
+* **A Neumann & Associates, LLC** — *contacted*, next_touch 2026-09-03 is **78d overdue**. Work / contact
+* **Librett Real Estate Group** — *contacted*, next_touch 2026-09-08 is **73d overdue**. Dial Steve Librett 914-636-6100 - NYS Lead Rental Registry HQ ZIP signal (decays today) - Keel Phase-0 operator conversation Day 7
+* **Ed Ryan Real Estate Group** — *contacted*, next_touch 2026-09-22 is **59d overdue**. COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline; score 89 hot
+* **Carollo Management** — *contacted*, next_touch 2026-10-16 is **35d overdue**. CALL: Anthony Carollo 718-366-6636 -- HPD lapse opener; multi-borough PM firm; compliance risk angle. Was overdue 2026-10-08.
+* **TKR Property Services, Inc.** — *contacted*, next_touch 2026-10-23 is **28d overdue**. CALL: Howard Mandel (718) 788-7900 -- MDL s.325 compliance angle. Email sent 10-19 (howard@tkrmgmt.com). HPD urgency window expired 10-20; rent-recovery bar still live.
+* **Sawyer Smith (Corcoran)** — *proposal*, next_touch 2026-11-07 is **13d overdue**. Get company name + contact from Kenneth. No scope goes out without a name.
+* **KeyVest LLC** — *contacted*, next_touch 2026-11-12 is **8d overdue**. Dial Thomas Santoro 732-597-1840 - Long Branch Ord O-16-26 CO angle (decays today) - Keel Phase-0 operator conversation Day 7
+* **Stanton Company REALTORS** — *proposal*, next_touch 2026-11-13 is **7d overdue**. Run the 10-lead trial; set and quote the monthly fee in writing (disclosed pilot, written scope)
+* **Team Car Wash Holdings LLC (Team Car Wash)** — *contacted*, next_touch 2026-11-14 is **6d overdue**. Work / contact
+* **Fortune Title Agency** — *contacted*, next_touch 2026-11-16 is **4d overdue**. Work / contact
+* **GenNx360 Capital Partners** — *contacted*, next_touch 2026-11-16 is **4d overdue**. Work / contact
+* **The Chen Agency / Port Imperial Real Estate Studio** — *contacted*, next_touch 2026-11-17 is **3d overdue**. Work / contact
+* **Lone Eagle Management** — *contacted*, next_touch 2026-11-17 is **3d overdue**. Work / contact
+* **Team Francesco / Christie's IRE Group Hoboken** — *contacted*, next_touch 2026-11-17 is **3d overdue**. Work / contact
+* **Candlelight Curated Inc.** — *contacted*, next_touch 2026-11-17 is **3d overdue**. Call John this morning (he said mornings are better, 11/16 call)
+* **TruArc Partners** — *contacted*, next_touch 2026-11-17 is **3d overdue**. Call back today (Tue): not in the office Mon 11/16
+* **Conroy (Commerical Lending)** — *proposal*, next_touch 2026-11-17 is **3d overdue**. Get: (1) client name + contact, (2) written delivery spec, (3) deposit / month-1 scope before signing — hardware gap blocks full delivery
+* **RupCoe Plumbing, Heating & Air Conditioning** — *contacted*, next_touch 2026-11-18 is **2d overdue**. Work / contact
+* **Force Plumbing & Heating LLC** — *contacted*, next_touch 2026-11-18 is **2d overdue**. Work / contact
+* **Wealthspring** — *contacted*, next_touch 2026-11-18 is **2d overdue**. Work / contact
+* **Brown Harris Stevens NJ - Hoboken** — *proposal*, cold (fit 7 / intent 22), **14 days stale** (last touch 2026-11-06, no next_touch set). DEPRIORITIZED 2026-10-22 per Kenneth: not a priority. Contact is a franchise-office sales associate (no budget, no timeline); not quick money. No action.
+* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **93 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **93 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **93 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Henry J. Austin Health Center** — *contacted*, warm (fit 50 / intent 10), **32 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
+* **Zufall Health Center** — *contacted*, warm (fit 48 / intent 10), **32 days stale** (last touch 2026-10-19, no next_touch set). Work / contact
+* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **143 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **143 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **143 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **143 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* _…and **220** more stale active deals (up to 143d), ranked below. None has a next_touch booked._
 
 ## Sourced backlog (1341)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.

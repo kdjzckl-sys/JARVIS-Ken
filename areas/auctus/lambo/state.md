@@ -2745,3 +2745,41 @@ Carried forward (open ambiguities):
 - **CB Title Group, Soundcore Capital Partners, One Rock**: explicit rejections/removal requests logged 11/16; close-lost not yet written to deals.json.
 - **TLC Loans**: explicit rejection logged 11/12; still not closed in deals.json.
 - 2026-11-20 17:49 | Conroy kill-check audit + pipeline state: (1) Did Kenneth provide entity name, g | slug: conroy-kill-check-audit-pipeline-state-1-did-ken
+
+---
+## 2026-11-20 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 35+ total; top 10 ranked by stage × days overdue (proposals highest). Stale callback tier listed separately below.
+
+1. **Sawyer Smith (Corcoran)** — *proposal*, 13d overdue (nt 2026-11-07). BLOCKED: Kenneth holds company name + contact. No scope goes out without it.
+2. **Stanton Company REALTORS** — *proposal*, 7d overdue (nt 2026-11-13). HOT (fit 44 / intent 50). Action: run 10-lead trial; set and quote monthly fee in writing (disclosed pilot). Phone 917-536-8257 / office 973-746-1313.
+3. **Conroy (Commercial Lending)** — *proposal*, 3d overdue (nt 2026-11-17). BLOCKED: Kenneth holds entity name, delivery spec, deposit. Hardware gap blocks full delivery.
+4. **Ed Ryan Real Estate Group** — *contacted*, 59d overdue (nt 2026-09-22). Score 89 hot (fit 44 / intent 45). Navigate past Paige Ryan (entry point only) to DM. Phone 631-647-4100.
+5. **Carollo Management** — *contacted*, 35d overdue (nt 2026-10-16). HPD lapse opener. Anthony Carollo 718-366-6636.
+6. **TKR Property Services, Inc.** — *contacted*, 28d overdue (nt 2026-10-23). MDL s.325 angle permanent (email sent 10/19 to howard@tkrmgmt.com). Phone (718) 788-7900.
+7. **Team Car Wash Holdings LLC** — *contacted*, 6d overdue (nt 2026-11-14). No deal-specific note.
+8. **KeyVest LLC** — *contacted*, 8d overdue (nt 2026-11-12). Keel Phase-0 angle. Thomas Santoro 732-597-1840.
+9. **Fortune Title Agency** — *contacted*, 4d overdue (nt 2026-11-16). Email nicole@fortunetitle.com.
+10. **GenNx360 Capital Partners** — *contacted*, 4d overdue (nt 2026-11-16). No deal-specific note.
+
+**Stale callbacks (decide tier)** — 15 deals, now 76–84d overdue (up 2d from 11/18 sweep). Appeared in 12+ consecutive sweeps with zero activity and generic "Work / contact" action. No new notes, no channel attempts logged. These are dead weight until Kenneth makes a terminal call. Full list unchanged from 11/18: Blue Wolf Capital Partners LLC (84d), Stone-Goff Partners (84d), Atlantic Westchester Inc. (84d), The Agency Rutherford (82d), O'Neill Logistics (81d), MidCap Advisors LLC (81d), CSG Partners LLC (80d), Levitt-Fuirst Associates Ltd. (80d), Thalle Industries Inc. (80d), Clarion Capital Partners LLC (79d), Tompkins Excavating Corp. (79d), Murphy Brothers Contracting Inc. (79d), Thompson & Bender (78d), Garnett Station Partners (78d), A Neumann & Associates LLC (78d). **Recommendation unchanged: log a terminal outcome (batch re-contact wave or close-lost) for each rather than repeating them.**
+
+**Stale deals** — Thresholds applied: Proposal >3d = stale; Contacted >7d = stale; Meeting >3d = stale.
+- Proposal (3 of 4 stale): Sawyer Smith 13d, Stanton 7d, Conroy 3d (all BLOCKED on info Kenneth holds). Brown Harris Stevens NJ-Hoboken 14d (deprioritized per Kenneth — no action).
+- Contacted: 220+ stale per board (structural gap unchanged — most have no next_touch set).
+- Meeting: EFK Group — stage=meeting vs close-lost ambiguity unresolved. 12th-sweep carry.
+
+**Signal changes** — deals whose notes since the 2026-11-18 sweep indicate a real state change:
+
+1. **Wealthspring** (contacted, log 2026-11-17) — fragment: "call back Sarah." Next_touch 2026-11-18 (2d overdue). CA RIA, $370M AUM, Long Beach. Sarah is the named touchpoint.
+2. **805title / 805escrow** (contacted, log 2026-11-17) — fragment: "already pretty much set, run a diagnostic on his business he uses groq and claude." Positive engagement — prospect confirmed active AI use; Auctus pitch is an operator-layer conversation, not a cold value-prop.
+3. **Stonebridge Financial Group** (contacted, log 2026-11-17) — fragment: "blair.martin@sb-fg.com draft an email to him, 11/17." Email to Blair Martin queued by Kenneth; delivery not confirmed in log. CA RIA, $896M AUM.
+4. **Oakwood Escrow** (contacted, log 2026-11-17) — fragment: "call back in december." Explicit defer. Next_touch should be set to 2026-12-01.
+5. **Jet Wealth Advisors** (contacted, log 2026-11-17) — fragment: "Call after Jan. 1." Explicit defer. Next_touch should be set to 2027-01-01.
+6. **Aaron Valuation Inc** (log 2026-11-20 today) — cruise draft-held + dyno routing this morning. Outbound being handled; no call needed today.
+7. **The Chen Agency / Port Imperial** (carry from 11/18) — fragment: "draft an email to him, but remind me to call back tmr [11/17]." Email to nelson@chenagency.com + callback was due 11/17; now 3d overdue.
+
+Carried forward (open ambiguities):
+- **EFK Group**: stage=meeting vs close-lost-then-restored — deals.json fix still pending (12th sweep).
+- **CB Title Group, Soundcore Capital Partners, One Rock**: explicit rejections/removal requests logged 11/16; close-lost not yet written to deals.json.
+- **TLC Loans**: explicit rejection logged 11/12; still not closed in deals.json.

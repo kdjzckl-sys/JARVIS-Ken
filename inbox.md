@@ -441,3 +441,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-20): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 
 - [2026-11-20 20:17] keeper HELD eb2b5eaf-8f29-4421-82b0-2a3227996548: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release eb2b5eaf-8f29-4421-82b0-2a3227996548` and reopen by hand.
+[2026-11-20 20:23] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-20T20-20-36.log) (turns=12, cost=$0.7122)

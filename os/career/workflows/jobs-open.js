@@ -3,7 +3,8 @@ export const meta = {
   description: 'Sweep paid internships and part-time/full-time roles Kenneth can apply to now across hunter role families (beyond S&T), verify first-party, gate, board, packet the best by remote-first split plus owed packets',
   whenToUse: 'OUTCRY seat when Kenneth wants job and internship applications (Kenneth 11-10: "applications" = internships, full-time jobs etc). S&T insights and SA programs stay in st-open-programs.js',
   phases: [
-    { title: 'Sweep', detail: '8 lane finders (opus)' },
+    { title: 'Taste', detail: 'what Kenneth actually applied to, from disk (sonnet, low)' },
+    { title: 'Sweep', detail: '8 lane finders (sonnet)' },
     { title: 'Critic', detail: 'names role families or firms the sweep missed' },
     { title: 'Gap sweep' },
     { title: 'Verify', detail: 'first-party + gates, writes role files' },
@@ -88,6 +89,7 @@ const ROWS = {
           eligible: { type: 'string', enum: ['yes', 'no', 'unclear'] }, class_text: { type: 'string' },
           gate: { type: 'string', enum: ['pass', 'kill', 'ask'] }, gate_reason: { type: 'string' },
           has_packet: { type: 'boolean' }, file_action: { type: 'string', enum: ['created', 'updated', 'none'] },
+          taste: { type: 'number', description: '0-100 match to the revealed pattern in the prompt' },
         },
         required: ['slug', 'employer', 'role', 'arrangement', 'status', 'deadline', 'paid', 'eligible', 'gate', 'has_packet', 'file_action'],
       },
@@ -106,15 +108,41 @@ const REVIEW = {
   required: ['slug', 'claims_checked', 'fixed', 'verdict'],
 }
 
+// 11-20 (Kenneth: "use your judgement based on the ones I have been applying to"): learn the revealed pattern
+// from what he actually applied to, feed it to every finder, score each verified row against it, and rank packets by it.
+// One sonnet read of files already on disk; the 50/25/25 split and every gate above still bind.
+const TASTE_S = {
+  type: 'object',
+  properties: {
+    sample: { type: 'string', description: 'what was read and how many applications it covers' },
+    families: { type: 'array', items: { type: 'string' }, description: 'role families ranked by how often he applied, with counts' },
+    employer_types: { type: 'array', items: { type: 'string' } }, title_patterns: { type: 'array', items: { type: 'string' } },
+    arrangement_mix: { type: 'string' }, locations: { type: 'array', items: { type: 'string' } },
+    avoids: { type: 'array', items: { type: 'string' }, description: 'what he saved or saw but did not apply to, or dropped' },
+    exemplars: { type: 'array', items: { type: 'string' }, description: 'up to 8 employer + role pairs that best show the pattern' },
+  },
+  required: ['sample', 'families', 'employer_types', 'title_patterns', 'arrangement_mix', 'avoids', 'exemplars'],
+}
+phase('Taste')
+const taste = await agent(`Disk only, read-only, write nothing. Derive the pattern in the roles Kenneth has actually applied to.
+Read: areas/career/applied-214-forensics.md (his LinkedIn Easy Apply history), role files in areas/career/roles/ with an applied: date (\`grep -l "^applied: *[0-9]" areas/career/roles/*.md\`), areas/career/apply-board/board.json, os/career/applications/, os/career/2026-11-10-linkedin-saved-p1.md and areas/career/linkedin-saved-triage.md (saved = interest, not applied; keep them apart).
+Return counts, not adjectives. Revealed preference beats stated preference; where they disagree, say so in avoids.`,
+  { agentType: 'worker', model: 'sonnet', effort: 'low', label: 'taste', phase: 'Taste', schema: TASTE_S })
+const TASTE_LINE = taste
+  ? `Kenneth's revealed pattern (${taste.sample}): families ${taste.families.join('; ')}; employers ${taste.employer_types.join('; ')}; titles ${taste.title_patterns.join('; ')}; arrangement ${taste.arrangement_mix}; examples ${taste.exemplars.join('; ')}; he passes on ${taste.avoids.join('; ') || 'nothing on record'}. Use it to choose WHERE to look first and to rank, never to drop a role the rules above keep.`
+  : 'No applied-history pattern this run (taste step failed): rank by the rules above only.'
+if (!taste) log('taste step failed: finders run without the applied-history pattern')
+
 const finder = (lane, firms) => `Find every paid role in this lane Kenneth can apply to as of ${TODAY} (open now, or opening before 2027-03-31).
 Lane: ${lane}. Look at: ${firms}.
 Method: the employer's own careers page/ATS first (Greenhouse/Lever/Ashby JSON, Workday CXS, JSON-LD JobPosting). Aggregators, Handshake and LinkedIn are leads only: first_party false. Check tracking with \`ls areas/career/roles | grep -i <employer>\` and set existing_slug; report a tracked role only if its status or deadline changed.
 ${RULES}
+${TASTE_LINE}
 Return candidates only, write nothing, skip closed roles, terse fields. Quality over count: 8 real roles beat 20 thin ones.`
 
 phase('Sweep')
 const swept = await par(LANES.map(([lane, firms]) => () =>
-  agent(finder(lane, firms), { ...H, effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: CAND })))
+  agent(finder(lane, firms), { ...H, model: 'sonnet', effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: CAND })))
 let results = swept.filter(Boolean)
 if (results.length < LANES.length) log(`${LANES.length - results.length} sweep lane(s) returned nothing`)
 
@@ -127,7 +155,7 @@ const gaps = ((crit && crit.gaps) || []).slice(0, 3)
 if (gaps.length) {
   phase('Gap sweep')
   const g = await par(gaps.map(x => () =>
-    agent(finder(`Gap: ${x.lane} (${x.reason})`, x.firms), { ...H, effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: CAND })))
+    agent(finder(`Gap: ${x.lane} (${x.reason})`, x.firms), { ...H, model: 'sonnet', effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: CAND })))
   results = results.concat(g.filter(Boolean))
 }
 
@@ -154,15 +182,18 @@ For each: open the employer's page or ATS; confirm open, deadline, verbatim elig
 Then write or update its role file per areas/career/ROLE-SPEC.md. Match an existing slug first (\`ls areas/career/roles | grep -i <employer>\`) and add a dated log line instead of duplicating. A killed role gets a file only if one already exists.
 Do NOT edit apply-queue.md, any apply board or any shared index: C: runs near full and a rewrite of a big file can truncate it.
 ${RULES}
+Score taste 0-100 against this pattern; it ranks packets and never kills a role. ${TASTE_LINE}
 Roles: ${JSON.stringify(b)}`,
     { ...H, effort: 'high', label: `verify:${i + 1}/${batches.length}`, phase: 'Verify', schema: ROWS })))
 const rows = verified.filter(Boolean).flatMap(v => v.rows)
 if (verified.some(v => !v)) log(`${verified.filter(v => !v).length} verify batch(es) failed; their roles are not on the board`)
 
-// packet picks: open + pass + paid, eligible yes before no, then the 50/25/25 remote/hybrid/in-person split, then deadline
+// packet picks: open + pass + paid, eligible yes before no, then taste (his applied pattern, in 20-point bands so a
+// near-tie still goes to the earlier deadline), then the 50/25/25 remote/hybrid/in-person split, then deadline
 const dkey = r => { const d = String(r.deadline || ''); const m = d.match(/\d{4}-\d{2}-\d{2}/); return m ? m[0] : (/rolling|none|no close|not stated|unknown|tbd|open until/i.test(d) ? HORIZON : '9999') }
+const band = r => Math.floor((typeof r.taste === 'number' ? r.taste : 50) / 20)
 const ok = rows.filter(r => r.status === 'open' && r.gate === 'pass' && r.paid === 'yes' && r.eligible !== 'unclear' && !r.has_packet && dkey(r) <= HORIZON)
-  .sort((a, b) => (a.eligible === b.eligible ? 0 : a.eligible === 'yes' ? -1 : 1) || (dkey(a) < dkey(b) ? -1 : dkey(a) > dkey(b) ? 1 : 0))
+  .sort((a, b) => (a.eligible === b.eligible ? 0 : a.eligible === 'yes' ? -1 : 1) || (band(b) - band(a)) || (dkey(a) < dkey(b) ? -1 : dkey(a) > dkey(b) ? 1 : 0))
 const quota = { remote: Math.ceil(MAX_PACKETS * 0.5), hybrid: Math.round(MAX_PACKETS * 0.25), in_person: Math.round(MAX_PACKETS * 0.25) }
 const picked = []
 for (const arr of ['remote', 'hybrid', 'in_person']) picked.push(...ok.filter(r => r.arrangement === arr).slice(0, quota[arr]))
@@ -173,10 +204,10 @@ if (ok.length > picked.length) log(`${ok.length - Math.min(picked.length, MAX_PA
 phase('Board')
 const board = await agent(`Write the jobs board to ${BOARD} (new file; do not touch other boards or apply-queue.md).
 Sections: (1) closes within 14 days of ${TODAY}; (2) open, by arrangement: remote, hybrid, in-person; (3) opens later (watch); (4) ask (Kenneth's call, one line each); (5) killed and unpaid/unknown-pay (one line each, verbatim class text for eligible: no).
-Per row: days left, employer, role, family, arrangement, pay, eligible, gate, packet status, role-file link. Mark these as "packet: building this run": ${packetSet.map(t => t.slug).join(', ') || 'none'}.
+Per row: days left, employer, role, family, arrangement, pay, eligible, gate, taste, packet status, role-file link. Add one line under the header naming the applied-history pattern used: ${taste ? taste.sample : 'none (taste step failed)'}. Mark these as "packet: building this run": ${packetSet.map(t => t.slug).join(', ') || 'none'}.
 Open with three lines: open paid count (remote/hybrid/in-person), closing within 14 days, the single next submission. Kenneth submits every application himself. Terse tables, no narration.
 Rows: ${JSON.stringify(rows)}`,
-  { ...H, effort: 'medium', label: 'board', phase: 'Board' })
+  { ...H, model: 'sonnet', effort: 'low', label: 'board', phase: 'Board' })
 
 phase('Packets')
 // build then review per role, max_parallel roles at a time (pipeline() would run every role at once)
@@ -199,4 +230,5 @@ return {
   next_deadlines: rows.filter(r => r.status === 'open' && r.gate !== 'kill').sort((a, b) => dkey(a) < dkey(b) ? -1 : 1).slice(0, 10),
   packets: packets.filter(Boolean),
   gaps,
+  taste,
 }

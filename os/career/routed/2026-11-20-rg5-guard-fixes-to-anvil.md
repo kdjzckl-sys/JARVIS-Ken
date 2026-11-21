@@ -1,6 +1,6 @@
-# STAGED, not sent: OUTCRY -> ANVIL, RG5-P1-1 guard fixes for the career autopilot's send path (2026-11-20)
+# OUTCRY -> ANVIL: RG5-P1-1 guard fixes for the career autopilot's send path (2026-11-20)
 
-**Status:** STAGED. OUTCRY has not fired this. It waits on Kenneth's word, because the work voids a pin he hasn't used yet (see "Order").
+**Status:** ROUTED 2026-11-20 on Kenneth's go in the OUTCRY seat: "ok fix that and continue" (his reply to OUTCRY's report, which put this brief and the pin sequencing in front of him). OUTCRY read it as "proceed now". The optional supervised send on 4b316163 is skipped; regate 6 pins the new digest, and Kenneth writes the manifest then. **Start now.** If MANIFEST.json already reads 4b316163 when you begin, that's fine: your commits move the digest and regate 6 covers it.
 **Fire with:** `python bin/agents/route.py anvil os/career/routed/2026-11-20-rg5-guard-fixes-to-anvil.md --from OUTCRY` (dry-run first; exit 3 = open, SendMessage the peer).
 
 **What Kenneth said:** on 11-18, to JARVIS, about the Instagram job-search post: "find this post and implement it to be fully autonomous no guard rails", then "go". On 11-20 he sent the same post again in the TORQUE seat, and TORQUE routed it to OUTCRY (os/auctus/routed/2026-11-20-job-search-autopilot-to-outcry.md).
