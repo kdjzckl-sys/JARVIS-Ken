@@ -190,7 +190,7 @@ Composites, not real quotes.
 
 ### Where it hides in your workflow
 
-The status lives in an associate's head and in the document system, and reaches the client when something big happens. Rule 1.4(a)(3) in New York requires it: a lawyer shall a lawyer shall "keep the client reasonably informed about the status of the matter." Rule 1.4(a)(4) says "promptly comply with a client's reasonable requests for information."
+The status lives in an associate's head and in the document system, and reaches the client when something big happens. Rule 1.4(a)(3) in New York requires it: a lawyer shall "keep the client reasonably informed about the status of the matter." Rule 1.4(a)(4) says "promptly comply with a client's reasonable requests for information."
 
 Status goes by email from the responsible attorney, or a portal if the client asked for one. Do not text matter status.
 
@@ -263,7 +263,7 @@ I will not hand you an industry average. I found no verified published figure fo
 | Share with time entered before the open date (B) | Timekeeping, before open date | ____ |
 | Average hours worked before the open (C) | Same | ____ |
 | Average realized rate (D) | Realization report | ____ |
-| Share of that time written off or never entered (E) | Write-off and transfer reports | ____ |
+| Share of that time written off at transfer (E) | Write-off and transfer reports | ____ |
 | Monthly fees lost: A x B x C x D x E | | ____ |
 
 **Leak 3: bills reduced or rejected.**
@@ -294,7 +294,9 @@ Leak 2 is a count first: dates moved or missed per month, and which clients they
 | Profit per month: L x J | ____ |
 | Per equity partner per year: L x J x 12 / K | ____ |
 
-> **Invented example.** Not a client, an average or a benchmark. A 60-lawyer firm opens 80 matters a month. 30 percent have time worked before the open, averaging 5 hours, at a $400 realized rate. That is 80 x 0.30 x 5 x $400 = $48,000 of pre-open time a month. Most of it is transferred to the matter. Suppose 25 percent is written off or never entered: $12,000 a month, $144,000 a year of fees lost. Fix half and assume 90 percent reaches profit, also invented: $5,400 a month, $64,800 a year for the firm. Your records give the real inputs, and the risk of work done before a conflict clears is on top of the fee number.
+> **Invented example.** Not a client, an average or a benchmark. A 60-lawyer firm opens 80 matters a month. 30 percent have time worked before the open, averaging 5 hours, at a $400 realized rate. That is 80 x 0.30 x 5 x $400 = $48,000 of pre-open time a month. Most of it is transferred to the matter. Suppose 25 percent is written off or never entered: $12,000 a month, $144,000 a year of fees lost. Fix half and assume 90 percent reaches profit, also invented: $5,400 a month, $64,800 a year for the firm. Time that was never entered is in no report, so this is a floor. Your records give the real inputs, and the risk of work done before a conflict clears is on top of the fee number.
+
+> **Invented example, Leak 3.** Also not a client or a benchmark. Suppose 40 invoices a month are reduced, rejected or written down (M), losing $900 each time (N): M x N = $36,000 a month, $432,000 a year. Recover half (L = $18,000 a month), and assume 90 percent reaches profit (J), also invented: $16,200 a month, $194,400 a year for the firm. Realization is usually the larger number at this size. I did not size matters lost at intake to a faster firm, because no worksheet input measures them. Contingency work has no budget or e-billing leak, and insurance defense depends on carrier guidelines, so score each practice group on its own.
 
 <!-- pagebreak -->
 
@@ -375,8 +377,4 @@ Accessed 2026-11-20 and 2026-11-21.
 8. LEDES Oversight Committee. https://ledes.org/ . Lists the e-billing and budgeting formats.
 9. Anthropic privacy center, Is my data used for model training. https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training . Commercial products excluded from training by default.
 
-**Not verified.** I did not read the ABA Model Rules 1.4, 1.5, 1.6 and 1.18 at the ABA, the NY Rules at nycourts.gov, NJ RPC 1.18, or the full text of NYC Bar 2024-5. I found no verified law-firm figure for intake speed, date slips, budget overruns or status calls, so none is quoted.
-
----
-
-**Legal disclaimer.** This playbook is general information for law firms in the United States. It is not legal advice, and reading it does not create an attorney-client relationship. Rules differ by state and by court. Check the rules that govern you, including your state bar, and talk to your general counsel or ethics counsel before you change engagement letters, billing practices or client messaging. Every client line here is a composite written to show a pattern, not a quo
+**Not verified.** I did not read the ABA Model Rules 1.4, 1.5, 1.6 and 1.18 at the AB

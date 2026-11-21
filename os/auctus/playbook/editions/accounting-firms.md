@@ -145,7 +145,7 @@ The number that shows this is realization: what you collected against what the t
 ### The fix, in order
 
 1. A budget in the practice system for every engagement, set when the letter is signed.
-2. An alert at a set share of budget, say 80 percent, that goes to the partner and the manager, with a rule that the partner calls the client within a week.
+2. An alert at a set share of budget, say 80 percent, that goes to the partner and the manager. Above a fee you set, the partner calls the client within a week. Below it, the manager does.
 3. A one-paragraph change order for any added scope, approved by email reply before the work, even if the fee does not move.
 4. A monthly list of write-downs with the reason coded: scope, error, estimate, client delay.
 
@@ -236,7 +236,7 @@ No number here is an average or a benchmark. Every blank comes from your records
 | Average fee value of the extra scope (H) | ____ |
 | Share you could have billed with a change order (I) | ____ |
 | Recovered revenue: F x G x H x I | ____ |
-| Contribution margin (work is already done, so it is high) (J) | ____ |
+| Share of the recovered fee that reaches profit (J). Near 100 percent if the hours are spent; use less if you expect collection loss | ____ |
 | Profit: recovered revenue x J | ____ |
 
 Two cross-checks. Realization by partner: collected divided by standard value of time, for each partner. And the write-downs coded by reason: scope, error, estimate, client delay. Only the "scope" ones belong in this worksheet.
@@ -262,11 +262,21 @@ Two cross-checks. Realization by partner: collected divided by standard value of
 | Loaded hourly cost of the person who takes it (M) | ____ |
 | Cost: K x L / 60 x M | ____ |
 
-Leak 2 starts as a count: returns on extension with no written payment note, and documents outstanding past 14 days. Put dollars on it only for penalties you reimbursed, clients you lost or hours your staff spent chasing.
+**Leak 2: chasing and penalties.** Start with two counts: returns on extension with no written payment note, and documents outstanding past 14 days.
+
+| Input | Your number |
+|---|---|
+| Staff hours chasing documents and signatures in season (N) | ____ |
+| Loaded hourly cost (M) | ____ |
+| Penalties or interest you reimbursed (O) | ____ |
+| Clients lost over a penalty notice, times their annual fee (Q) | ____ |
+| Cost: N x M + O + Q | ____ |
+
+Freed hours reach profit only if you redeploy or bill them.
 
 If you think in firm value, as a firm with outside investors does: profit recovered x your multiple. The multiple is whatever your deal or valuation uses, not mine.
 
-> **Invented example.** Not a client, an average or a benchmark. A firm with $9 million of revenue has 400 fixed-fee engagements. 25 percent go past the letter, so 100 engagements, with $4,500 of extra scope each. It could have billed half with a change order: 100 x $4,500 x 0.5 = $225,000 of revenue. At an 80 percent contribution margin that is $180,000 of profit. For scale, one point of realization on $9 million is about $90,000. Next, the firm gets 60 inquiries a year, and 15 are answered after a competitor. 30 percent of promptly answered inquiries become clients, at a $9,000 first-year fee. Upper bound: 15 x 0.30 x $9,000 = $40,500 of revenue, or $14,175 of profit at a 35 percent margin. Last, 900 returns draw 270 status contacts in season, 12 minutes each, at $65 an hour: 270 x 12 / 60 x $65 = $3,510. At an invented 8x multiple the first two profit lines, $194,175, would be $1,553,400 of firm value. Your records give the real inputs.
+> **Invented example.** Not a client, an average or a benchmark. A firm with $9 million of revenue has 400 fixed-fee engagements. 25 percent go past the letter, so 100 engagements, with $2,000 of extra scope each. It could have billed half with a change order: 100 x $2,000 x 0.5 = $100,000 of revenue. If 90 percent of it reaches profit, that is $90,000, about one point of realization on $9 million. Next, the firm gets 60 inquiries a year, and 15 are answered after a competitor. 30 percent of promptly answered inquiries become clients, at a $9,000 first-year fee. Upper bound: 15 x 0.30 x $9,000 = $40,500 of revenue, or $14,175 of profit at a 35 percent margin. Last, 900 returns draw 270 status contacts in season, 12 minutes each, at $65 an hour: 270 x 12 / 60 x $65 = $3,510. At an invented 8x multiple the first two profit lines, $104,175, would be $833,400 of firm value. Your records give the real inputs.
 
 <!-- pagebreak -->
 
@@ -295,9 +305,11 @@ If you think in firm value, as a firm with outside investors does: profit recove
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** Last season's realization and WIP report by partner, from your practice system, plus a list of your fixed-fee engagements that ran over. A read-only export is enough. If you only have one, send that one.
+**What to send before the call.** Last season's realization by partner letter (A, B, C, not names), plus a count and dollar total of your fixed-fee engagements that ran over, with no client names. Strip the names first. NDA if you want one. We delete it after the call. No file at all? Bring three numbers: firm realization percent, fixed-fee jobs over the letter and write-down dollars.
 
-**What we do before it.** We read it before the call and tag the write-downs and overruns to the four leaks.
+**What we do before it.** We read it and tag what we can to the four leaks. Leaks 1, 2 and 4 are not in a realization report, so we ask about them on the call: how long inquiries wait, how many extended clients owed a balance, and how many where-is-my-return calls you get in March and April.
+
+**The 20 minutes.** We go through your biggest leak and what it costs, using the worksheets here. Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We have no client list or results to show. The diagnostic is the offer.
 
 **What you leave with.** Your biggest leak, its cost on your numbers, and a straight answer on whether to fix it yourself or with help.
 
@@ -348,4 +360,4 @@ Accessed 2026-11-21 unless noted.
 
 ---
 
-**Legal disclaimer.** This playbook is general information for accounting firms anywhere in the United States. It is not legal, tax or professional-standards advice. Rules on tax-return information, confidentiality, independence, quality management and fee disclosure differ by engagement type and by state. Check the rules that govern you, including your state board of accountancy, and talk to your counsel before you change engagement letters, client messaging or the tools that touch client data. Every client line here is a composite 
+**Legal disclaimer.** This p
