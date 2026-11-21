@@ -58,6 +58,8 @@ function Deny($msg) { [Console]::Error.WriteLine("BLOCKED by guard.ps1: $msg"); 
 # segment is matched against the fenced segments, so `bin/l*ps` and `**/_runner.ps1` reach a fence.
 $script:GHome = (("$env:USERPROFILE") -replace '\\', '/').TrimEnd('/').ToLowerInvariant()
 $script:GHomeRepl = $script:GHome.Replace('$', '$$')
+$script:GAppDataRepl = ($script:GHome + '/appdata/roaming').Replace('$', '$$')
+$script:GLocalAppDataRepl = ($script:GHome + '/appdata/local').Replace('$', '$$')
 # guard.settings.json: agent-loop.ps1 writes the loop's --settings FILE into <project>/.loops/
 # <agent>/<run>/, where the loop's own seat could rewrite it mid-run.
 $script:GNameRe = '(^|/)(bin/loops|bin/agents|os/forge/st-autosend|os/forge/audits|os/career/outreach|jarvis-voice/jarvis_voice|\.claude)(/|$)|(^|/)bin/lib/(fleet-deny\.(ps1|json)|usage-ledger\.ps1|spend-guard\.ps1|neutral-cwd\.ps1)$|(^|/)guard\.settings\.json$|(^|/)browser-use-agent/\.venv(/|$)|(^|/)appdata/roaming/uv/python(/|$)|(^|/)\.gitconfig$|(^|/)\.config/git(/|$)'
@@ -90,7 +92,10 @@ function ConvertTo-GuardRel([string]$tok) {
   # -replace with a pre-escaped home, NOT [regex]::Replace with a scriptblock evaluator: that cost
   # ~45 ms a call on PS 5.1 and ran for every token (measured 2026-11-20).
   if ($t.StartsWith('~') -or $t.StartsWith('$') -or $t.StartsWith('%')) {
-    $t = $t -replace '^(?i)(~|\$home|\$env:userprofile|%userprofile%|\$\{env:userprofile\})(?=/|$)', $script:GHomeRepl
+    $t = $t -replace '^(?i)(~|\$home|\$env:userprofile|%userprofile%|\$\{env:userprofile\}|\$userprofile|\$\{userprofile\})(?=/|$)', $script:GHomeRepl
+    # RG8-P2-1: the uv base was reachable as $APPDATA/..., $env:APPDATA/..., %APPDATA%/... .
+    $t = $t -replace '^(?i)(\$env:appdata|\$\{env:appdata\}|\$appdata|\$\{appdata\}|%appdata%)(?=/|$)', $script:GAppDataRepl
+    $t = $t -replace '^(?i)(\$env:localappdata|\$\{env:localappdata\}|\$localappdata|\$\{localappdata\}|%localappdata%)(?=/|$)', $script:GLocalAppDataRepl
   }
   $t = $t.ToLowerInvariant()
   $abs = $t -match '^[a-z]:(/|$)'
@@ -436,10 +441,28 @@ function Test-GuardGit($rest, $bases, [bool]$inRepoX) {
   $after = @(); for ($m = $i; $m -lt $rest.Count; $m++) { $after += [string]$rest[$m] }
   # Options that make git run a program, whatever the verb (RG7 G14), and config writes that
   # outlive the call: a global/system fsmonitor or hooksPath runs on every later `git status`.
-  if (@($after | Where-Object { $_ -match '^(?i)--(upload-pack|receive-pack|exec)(=|$)' }).Count) { Deny "loops may not pass git a program to run (--upload-pack/--receive-pack/--exec)." }
-  if ($verb -eq 'config' -and @($after | Where-Object { $_ -match '^(?i)--(global|system|file)(=|$)|^-f$' }).Count -and
-      -not @($after | Where-Object { $_ -match '^(?i)--(get|get-all|get-regexp|list)$|^-l$' }).Count) {
-    Deny "loops may not write git's global, system or file config."
+  # RG8-P1-1 (ultron 2026-11-21): git's option parser accepts any unambiguous ABBREVIATION of a
+  # long option (`--upload-pa`, `--glo`), so the program-running options are matched as prefixes.
+  foreach ($a in $after) {
+    if ($a -notmatch '^--[A-Za-z]') { continue }
+    $on = (($a -split '=', 2)[0]).ToLowerInvariant()
+    if ($on.Length -lt 4) { continue }
+    foreach ($bad in @('--upload-pack', '--receive-pack', '--exec', '--exec-path', '--config-env', '--open-files-in-pager', '--ext-diff')) {
+      if ($bad.StartsWith($on)) { Deny "loops may not pass git an option that runs a program ('$a')." }
+    }
+  }
+  if ($verb -eq 'grep' -and @($after | Where-Object { $_ -cmatch '^-O' }).Count) { Deny "loops may not run git grep -O (it opens results in a program)." }
+  # RG8-P1-1: ANY git config write is refused, in any scope. `cd <repo> && git config core.fsmonitor
+  # '<cmd>' --` passed the old pathspec rule, and the auto-commit hook's next `git status` ran it as
+  # Kenneth. Only explicit reads pass: --get/--get-all/--get-regexp/--list/-l, or `get`/`list`.
+  if ($verb -eq 'config') {
+    $firstNon = $null
+    foreach ($a in $after) { if (-not $a.StartsWith('-') -and $a -notin @('(', ')', '{', '}', '<', '>')) { $firstNon = $a.ToLowerInvariant(); break } }
+    $isGet = ($firstNon -in @('get', 'list')) -or @($after | Where-Object { $_ -match '^(?i)--(get|get-all|get-regexp|list)$|^-l$' }).Count
+    $isWr = ($firstNon -in @('set', 'unset', 'rename-section', 'remove-section', 'edit')) -or
+            @($after | Where-Object { $_ -match '^(?i)--(add|replace-all|unset|unset-all|rename-section|remove-section|edit)$|^-e$' }).Count
+    if ((-not $isGet) -or $isWr) { Deny "loops may not write git config, in any scope; read it with --get or --list." }
+    return
   }
   $plain = @($after | Where-Object { $_ -notin @('(', ')', '{', '}', '<', '>') })
   $nonopt = @($plain | Where-Object { -not $_.StartsWith('-') })
@@ -505,9 +528,16 @@ function Test-GuardSegments($items, $bases, [string]$baseJ, [bool]$inRepoX, [int
     if ($seg -cmatch 'CDPATH') { Deny "loops may not set or use CDPATH (it moves every relative cd)." }
     # RG7 G11/G12/G13/G18: git reads programs and config from the environment (GIT_CONFIG_COUNT +
     # core.fsmonitor, GIT_EDITOR, GIT_EXTERNAL_DIFF, ...). Setting or naming any of them is refused.
-    if ($seg -match '(?i)\bGIT_(CONFIG\w*|EDITOR|SEQUENCE_EDITOR|EXTERNAL_DIFF|SSH\w*|PAGER|ASKPASS|EXEC_PATH|TEMPLATE_DIR|PROXY_COMMAND|ALTERNATE_OBJECT_DIRECTORIES|OBJECT_DIRECTORY)\b') {
-      Deny "loops may not set git's program or config variables (GIT_CONFIG_*, GIT_EDITOR, GIT_EXTERNAL_DIFF, ...)."
+    # RG8-P1-1: read on a copy with quotes, backticks and carets removed, so `"GIT_ED""ITOR"` and
+    # PowerShell `GIT_ED`ITOR` are seen. Every GIT_* name is refused except GIT_TERMINAL_PROMPT.
+    $sqSeg = $seg -replace '[`"''^]', ''
+    if ($sqSeg -match '(?i)\bGIT_(?!TERMINAL_PROMPT\b)[A-Z0-9_]+') {
+      Deny "loops may not set or name git's environment variables (GIT_CONFIG_*, GIT_EDITOR, GIT_ALLOW_PROTOCOL, ...)."
     }
+    if ($sqSeg -match '(?i)(^|[\s;:$(])(LESSOPEN|LESSCLOSE|PAGER|MANPAGER|EDITOR|VISUAL)\s*=|env:(LESSOPEN|LESSCLOSE|PAGER|MANPAGER|EDITOR|VISUAL)\b') {
+      Deny "loops may not set a pager or editor variable (git and less run it as a program)."
+    }
+    if ($sqSeg -match '(?i)\b(ext|fd)::') { Deny "loops may not use git's ext:: or fd:: transports (they run a command)." }
     for ($k = 0; $k -lt $bare.Count; $k++) {
       $b = $bare[$k]
       if (-not $b) { continue }
@@ -580,6 +610,11 @@ function Test-GuardSegments($items, $bases, [string]$baseJ, [bool]$inRepoX, [int
       if (($script:GPrefixWords -notcontains $w) -and ($script:GLeadWords -notcontains $w)) { $cmdWord = ($w -split '[\\/]')[-1]; break }
     }
     $runRead = [bool]$cmdWord -and (($script:GRunRead -contains $cmdWord) -or ($script:GCdVerbs -contains $cmdWord))
+    # RG8-P2-3: an interpreter counts as RUN only when it runs a file, never inline code
+    # (`py -c"..."`, `python -Ic ...`, `node -e`, a positional PowerShell command string).
+    if ($runRead -and $cmdWord -in @('py', 'python', 'python3') -and @($toks | Where-Object { ([string]$_) -cmatch '^-[A-Za-z]*c' }).Count) { $runRead = $false }
+    if ($runRead -and $cmdWord -eq 'node' -and @($toks | Where-Object { ([string]$_) -match '^(?i)(-e|-p|--eval|--print)' }).Count) { $runRead = $false }
+    if ($runRead -and $cmdWord -in @('powershell', 'pwsh') -and -not @($toks | Where-Object { ([string]$_) -match '^(?i)-f(i(le?)?)?$' }).Count) { $runRead = $false }
     if ($runRead -and $cmdWord -eq 'git') {
       $gv = $null; $seenGit = $false
       foreach ($t in $toks) {

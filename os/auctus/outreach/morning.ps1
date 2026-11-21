@@ -25,6 +25,7 @@ try {
   if (-not (Test-Path $desk)) { Log 'no desk written: stop'; exit 1 }
   if (-not ((Get-Content -Raw -Encoding UTF8 $desk) | ConvertFrom-Json).business_day) { Log 'not a business day: no drafts'; exit 0 }
   Log ("followup: " + (& py -3 -I (Join-Path $S 'followup.py') --date $today 2>&1 | Out-String).Trim())
+  Log ("precall reviews: " + (& py -3 -I (Join-Path $Repo 'os\auctus\reviewmine\precall.py') 2>&1 | Out-String).Trim())
   $out = Join-Path $S "followups\$today.json"
   if (Test-Path $out) {
     Log ("drafts: " + (& powershell -NoProfile -File (Join-Path $S 'followup_drafts.ps1') -File $out -Create 2>&1 | Out-String).Trim())

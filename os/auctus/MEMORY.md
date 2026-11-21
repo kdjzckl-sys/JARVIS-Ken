@@ -589,3 +589,18 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - (4) The wealth edition defers SOC 2: does Auctus have one? No.
   - (5) Unverified items are listed in each writer's report (ABA rules text 403, Epicor, Sage, Schwab FSC feed, etc.).
 - 2026-11-21: Edge headless PDF render: the first runs took 100-200 s each with the Google Fonts link (one hit the 120 s timeout); later runs took 17 s. render.py timeout is now 300 s. If it stalls again, vendor the font files into brand/fonts.
+- 2026-11-21: Kenneth decided:
+  - (1) KEEP the price table OFF the playbooks.
+  - (3) "the review miner should handle" the pre-call review read.
+  - "Use gemma and other google gemini models".
+  - "formatting/branding looks too ai and you can put it into slides".
+- 2026-11-21: Decks BUILT: os/auctus/playbook/DECK-SPEC.md + deck.py (16:9 HTML -> Edge PDF) + decks/<slug>.md (10 decks, 25-28 slides each, by aston) -> Downloads\Auctus Playbooks\Decks\.
+  - Design: editorial. Warm paper, Fraunces statements, ink cover and chapter openers, green at most once per slide, no boxes, labels or badges.
+  - The playbook PDFs got a "quiet pass" in render.py CSS: no green squares, no uppercase mono labels, no tinted boxes.
+- 2026-11-21: reviewmine run.py now has `--lead "<company>" --area "<city ST>"` (one named business, no filters, no staging). precall.py reads booked leads (stage meeting/proposal; 5 today) and morning.ps1 runs it.
+  - The Google sign-in wall is STILL UP (11-21: stopped on Sort at Petra Best). The "gated: None" on a 1-place probe meant nothing was read, not that the wall had lifted.
+  - It needs a reviews API with lowest-first sort (Outscraper or SerpApi free tiers) or a signed-in separate Google account. Kenneth's pick, plus his key.
+- 2026-11-21: The Gemma lane is staged (os/auctus/routed/2026-11-21-gemma-gemini-lane.md + playbook/council/gemma_seat.py).
+  - Blockers: the pool is not ratified (Kenneth's command); no route reaches google/gemma-4-31b-it (forge stages it); no AI Studio key for Gemini.
+  - The auto-mode classifier DENIED a test fire to the pool as unsanctioned communication: don't retry.
+- 2026-11-21: os/auctus/trust/data-handling.md is a draft of how the 4 data promises are kept (NDA, read-only exports, Claude only, deletion note), plus industry add-ons. Not live until Kenneth approves.
