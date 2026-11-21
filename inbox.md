@@ -317,6 +317,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **JARVIS: Kokoro TTS gate — HOLD, C: too full (Ultron 2026-11-15)** — supply chain PASS but install.py must NOT run yet — C: has 0.67 GB free and install lands ~0.5 GB on pagefile drive; free C: to >=1.5 GB first. Brief: `os/forge/audits/2026-11-15-kokoro-tts-gate.md`
 - [P1] **Alt. Ego: Option A kill check fired 11-15 (0 posts, 0 starts) — confirm park or answer Maybach** — option A kill condition tripped 2d ago; confirm park explicitly OR answer Maybach positioning question at `runtime/agent-replies/20261101-234127-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-17-executive-brief.md`
 - **email-them: Saint James Health, Inc.** — note says to email them; no real address on file (`first.last@saintjameshealth.com` is a template). Put the address in the deal note and save; draft writes itself. (2026-11-17)
+- [P1] **Self: Reading 21d+ unconfirmed — second non-negotiable in extended breach** — (Chairman 2026-11-20) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md`
+- **Career: Evercore ISI S&T SA — confirm if submitted (deadline was 11-15); hunter + extro to check if re-open** — (Chairman 2026-11-20) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md`
+- **[REMIND] Message Clay Mason (LivX co-founder, Seton Hall MS alum) and Elliot Horowitz (CEO, H Equities, CRE lending) on LinkedIn (skipped 2026-11-20)** — Drafts (#9, #10): `areas/network/connect/drafts/2026-11-20-linkedin-connections.md`. Both Auctus-angle, relationship first; Kenneth sends manually.
 
 ---
 
@@ -464,3 +467,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-20 17:47] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-20-executive-brief.md (turns=30, cost=$1.6047)
 [2026-11-20T18:21:37] [REMIND Kenneth] Message Clay Mason (LivX co-founder, Seton Hall MS alum) and Elliot Horowitz (CEO, H Equities, CRE lending) on LinkedIn. He skipped both on 11-20 and asked to be reminded. Drafts (#9, #10) are in areas/network/connect/drafts/2026-11-20-linkedin-connections.md. Both are Auctus-angle, relationship first. Kenneth sends them himself.
 - [2026-11-20 19:13] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-11-20 19:50] vision FAILED — API max_turns: max_turns
+[2026-11-20 19:56] chairman FAILED — API budget_exhausted: budget_exhausted
