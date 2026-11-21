@@ -1,0 +1,38 @@
+{
+ "slug": "real-estate",
+ "seat": "C",
+ "persona": "Managing broker of a 40-agent office; has sat through every proptech pitch since 2015 and trusts none of them.",
+ "scores": {"relevance": 7, "accuracy": 7, "usefulness": 8, "credibility": 6, "clarity": 8, "length": 6, "design_structure": 7, "pull_to_call": 4},
+ "overall": 6,
+ "book_call": "no",
+ "why": "This is the first proptech deck in years that didn't try to sell me a new CRM. The Leak 1 audit and the Monday untouched-lead list are things my office manager can start this week. But the quotes are made up, the dollar example is made up, no brokerage is named as having done this, and 'no price in writing, quoted on the call' is what every vendor since 2015 has told me, so I'll run the steps myself and skip the call.",
+ "wrong_for_my_industry": [
+  "Leak 3: 'A net sheet said one thing on the phone. The lender said another.' and 'points to the lender's Loan Estimate' -> a net sheet is a seller document and sellers never get a Loan Estimate. The buyer's cost estimate ties to the LE. The seller's net sheet ties to the title or settlement agent's figures and the payoff. Mixing the two tells me the writer hasn't sat at a closing table.",
+  "Leak 2 step 2 'dashboard of listings with no seller message in seven days' and Leak 4 step 5 'Show files with no client message in seven days' -> my agents text sellers and buyers from their personal cells. No CRM or transaction platform sees those messages, so both dashboards show nothing unless messages go through a brokerage channel, and the deck never says which one.",
+  "The free 20-minute call: 'We read your public Google reviews and sort them into the four leaks' -> a brokerage's Google profile has a handful of five-star reviews that agents asked their friends to post. The complaints sit on agent-level Zillow and Realtor.com profiles, and the worst leak is the lead who never called back and never wrote a review. Reviews also can't give you 'its rough monthly cost'. That number needs my CRM timestamps.",
+  "Your first 30 days, Week 4: 'compares pilot offices with comparison offices. Keep what moved.' -> an online lead takes months to close. Two weeks after a fix, closings and company dollar can't have moved. Only response time and update counts can, and the deck doesn't say to measure those.",
+  "Bot note: 'Autodialed or prerecorded calls to cell phones need prior express consent' -> that understates it for lead follow-up. Marketing calls and texts by autodialer or prerecorded voice need prior express written consent, and the FCC now treats AI-generated voices as artificial voice. Also, 'may start a clock' doesn't tell me which clock.",
+  "Leak 1 and Leak 4 legal notes cite New Jersey only (CIS, 3-day attorney review) -> a New York office works from the DOS agency disclosure form and an attorney-drafted contract after a memo of sale, with no 3-day review. There the quiet period before contract signing runs weeks, and that's where Leak 4 actually happens.",
+  "'Follow Up Boss, kvCORE and Lofty' -> minor: kvCORE has been sold as BoldTrail since 2024. Using the old name dates the deck."
+ ],
+ "missing": [
+  "Who you are and one real brokerage where this moved speed-to-lead or seller updates. There is no proof anywhere in the deck.",
+  "A definition of a 'late' lead: minutes during business hours and after hours. I can't fill in the worksheet's 'answered late or never' row without one.",
+  "Portal leads. Zillow Flex and Premier Agent already track response time and take leads away from slow agents, and those leads carry the referral fee the worksheet asks about.",
+  "Transaction coordinators. Most offices my size have an in-house or outsourced TC who already owns milestone updates, so Leak 4 should start with the TC.",
+  "The systems for Leaks 2 and 4. Leak 1 names CRMs, but there's nothing on ShowingTime or BrokerBay (which already send sellers feedback) or on dotloop and SkySlope (where the file lives).",
+  "Fair housing alongside TCPA in the bot note. A bot that qualifies buyers raises screening and steering risk, not only consent.",
+  "What to do when the top producer ignores the re-route rule and the Monday list. The agents doing 80% of my volume are the ones who won't comply.",
+  "A one-office version of the 30-day plan, and what 'the build' actually is, with a price range."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Replace the Google-review read with a data ask. I send a 90-day CSV export of company leads (created time, first contact time, source, agent), and on the call you hand back my late-lead count and my Leak 1 dollar. State in one line what 'the build' is and give a price range in writing.", "why": "Reviews can't produce the 'rough monthly cost' the slide promises, and 'no price in writing' is the oldest proptech tell there is. A real number from my own data is the only thing that would get me on the phone."},
+  {"rank": 2, "where": "Fill in your numbers / the $52,000 statement", "fix": "Define a late lead (for example, first human contact after X minutes in business hours or Y minutes after hours). Then fill the worksheet with the invented example's actual inputs so I can see the $52,000 come out of the formula.", "why": "As it stands, the number has no math behind it and my late-lead row has no threshold. I won't trust a figure I can't recompute with my own CRM."},
+  {"rank": 3, "where": "Leak 2 and Leak 4 steps", "fix": "Add one step that names the channel where client messages must happen to be counted: CRM texting with logging, the transaction platform's client portal, or a TC cc on every update. Say plainly that personal-cell texts are invisible to the brokerage.", "why": "Without that step, both seven-day dashboards show nothing in my office, and the first managing broker who tries it will conclude the whole deck doesn't work."},
+  {"rank": 4, "where": "The four composite quote slides", "fix": "Cut them, or swap in real public review excerpts with names removed and the source listed. One slide of real quotes beats four of invented ones.", "why": "A vendor promising to read my real reviews opens each leak with fake ones. That's four slides of fiction in a 10-minute read, and the 'not real reviews' line under each one keeps reminding me."},
+  {"rank": 5, "where": "Your first 30 days", "fix": "Name the leading metrics to compare in Week 4: median first-response time on company leads, the share of listings with a weekly seller update, and the share of files messaged in the last seven days. Add a one-office variant that compares teams, or before-and-after weeks, instead of offices.", "why": "Nothing in closings moves in two weeks, so 'keep what moved' has nothing to read. And a single 40-agent office has no comparison offices."}
+ ],
+ "best_part": "Leak 1's 'Your CRM already alerts, and nobody checks that anyone acted' plus its steps. Audit what's already turned on, re-route only company leads and write that into agent policy, and give managing brokers a Monday untouched-lead list. It respects that my agents are independent contractors and doesn't ask me to buy software.",
+ "cut": "The four composite quote slides. They take four of about 30 slides and are labeled as invented on the slide itself.",
+ "stopped_reading_at": "finished, but skimmed from the Leak 2 composite quotes onward (read the steps, skipped the quotes) and checked out at the invented $52,000 statement"
+}

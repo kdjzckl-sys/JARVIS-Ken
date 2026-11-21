@@ -441,22 +441,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
 [?] [2026-11-12 15:47] — "I have a real word for it. No? And it's a... No? It's a... No. No. No. No." (garbled voice; no context)
 [?] [2026-11-16 16:22] — "is a scary Lewis because it's fair and look, Killian is an Oscar winner on paper. He'd be a great Tony but Downey didn't just play to my story." (ambient voice fragment; no work context)
-[2026-11-20 20:05] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-20T20-00-37.log) (turns=5, cost=$1.0512)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-20): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-
-- [2026-11-20 20:17] keeper HELD eb2b5eaf-8f29-4421-82b0-2a3227996548: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release eb2b5eaf-8f29-4421-82b0-2a3227996548` and reopen by hand.
-[2026-11-20 20:23] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-20T20-20-36.log) (turns=12, cost=$0.7122)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-20)
-- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-20): git cannot index `areas/career/drafts/bridgewater-investment-associate-intern-2028.md` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-21): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-21): git cannot index `os/auctus/playbook/editions/accounting-firms.md` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-21 00:44] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-20-hunter-daily.md (turns=26, cost=$2.9183)
-[2026-11-21 00:47] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-21-appraisal-appeal-season-desk.md (turns=45, cost=$2.9429)
-[2026-11-21 01:23] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-21-pirate-alumni.md (turns=33, cost=$2.1662)
-[2026-11-21 01:30] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-21-extro-daily.md (turns=33, cost=$4.075)
-
-- 2026-11-21 auctus-call-prep: 8 callback(s) due, 1 Lost lead(s) at their revisit date. DM-first sheet: os/auctus/dial/sheets/2026-11-21.md. Live: /dial -> DM-first.
-
-[2026-11-21 12:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-21-markets-midday.md (turns=20, cost=$1.4408)
 [2026-11-21 12:24] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-21-ies-prints-clean-into-the-liquidation-and-a-us-business-listed-in-london.md (turns=30, cost=$3.7303)
