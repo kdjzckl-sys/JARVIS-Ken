@@ -11,9 +11,10 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-11-21
 first_touch: ""
-planned_first_touch: 2026-12-01
+planned_first_touch: 2026-12-15
 last_touch: ""
-next_touch: 2026-12-01
+next_touch: 2026-12-15
+blocked_by: "joseph-sierotko (one Mizuho door at a time)"
 priority: medium
 pirate_overlap: false
 source_urls:
@@ -26,6 +27,7 @@ source_urls:
 Director on Mizuho Americas' XVA Trading desk with 6 years in the industry; Fordham alum who says "I got my first full-time job at Mizuho, and I never left," a rare internal-path example for a Mathematical Finance student. Her desk prices X-Value Adjustments and manages counterparty and funding risk on collateralized and uncollateralized derivatives, trading credit, rates and FX products. The trade: Kenneth offers his FOMC rate-decision model and the quant angle from his Mathematical Finance track; Clara could give a read on how quant-heavy derivatives desks view junior hires and what to build before applying for Summer 2028.
 
 ## Touchpoints
+- 2026-11-21 — extro-daily: blocked_by joseph-sierotko (one Mizuho door at a time). Not drafted yet.
 - 2026-11-21 — sourced by extro (daily pass); not contacted.
 
 ## Hook (verified)

@@ -11,9 +11,9 @@ how_met: cold
 status: connected
 sourced: 2026-10-30
 first_touch: ""
-planned_first_touch: 2026-11-04
+planned_first_touch: 2026-11-24
 last_touch: ""
-next_touch: 2026-11-04
+next_touch: 2026-11-24
 priority: medium
 pirate_overlap: false
 email: ""
@@ -42,6 +42,7 @@ crm: st
 Seat is as of the 09-06 export. Before sending, Kenneth glances at the profile: if the title changed, fix the seat line in the message.
 
 ## Touchpoints
+- 2026-11-21 — extro-daily: open draft fixed in place (phone ask added, rung-4 seat hook); see the 2026-11-21 draft section below. Send Tue 11-24. Nothing sent.
 
 - 2026-10-30 - Entered by extro from the connect queue (`li:ken-maruri`, linkedin_note). Draft below and in `connect/drafts/2026-10-30.md`. Nothing sent.
 
@@ -51,3 +52,11 @@ Seat is as of the 09-06 export. Before sending, Kenneth glances at the profile: 
 
 - 50 words, 275 characters. Gate `--level associate`: MASS 7 / SIGNAL 59, REWRITE. Only flag: * ANCHOR (cannot judge: no facts on file for this recipient): nothing here is true only of this person. Add one retrieve
 - After sending: `py -3 bin/network/mark_sent.py ken-maruri`.
+
+## Draft - 2026-11-21 (LinkedIn in-thread DM, send Tue 2026-11-24; supersedes the 10-30 draft)
+
+> Hi Ken, Kenneth Lionel here, a sophomore studying Mathematical Finance at Seton Hall. I saw you're an Associate in US Cash Management Sales at RBC Capital Markets. What does a client conversation on that desk actually cover? Would you have 10 minutes by phone the week of 11/30?
+> Best,
+> Kenneth
+
+- About 290 characters, 49 words. The outreach gate was not run this pass (blocked in loop mode). Follow-up: no reply by Tue 12-08 means one followup-t1 with a new fact, then stop.

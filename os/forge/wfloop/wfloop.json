@@ -1,0 +1,25 @@
+{
+  "_what": "Global switch + budget for os/forge/wfloop. Nothing runs until approved_by_kenneth is true here AND on the loop's own config AND the loop has a max_budget_usd. Set by `wfloop.py approve` on Kenneth's word only.",
+  "approved_by_kenneth": false,
+  "weekly_budget_usd": null,
+  "ram_floor_mb": 1500,
+  "ram_tiers": [
+    [
+      2500,
+      1
+    ],
+    [
+      4000,
+      2
+    ],
+    [
+      999999,
+      3
+    ]
+  ],
+  "battery_min_pct": 40,
+  "max_attempts_per_day": 2,
+  "hold_after_fail_days": 3,
+  "driver_model": "claude-sonnet-5",
+  "driver_max_turns": 14
+}

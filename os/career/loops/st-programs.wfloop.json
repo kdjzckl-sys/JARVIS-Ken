@@ -1,0 +1,35 @@
+{
+  "id": "outcry-st-programs",
+  "os": "career",
+  "operator": "hunter",
+  "what": "S&T / Markets programs Kenneth can still apply to: sweep, gap critic, first-party verify, board, packets for the closest",
+  "workflow": "os/career/workflows/st-open-programs.js",
+  "args": {
+    "today": "{today}",
+    "horizon": "{today+56}",
+    "max_packets": 3
+  },
+  "cadence": {
+    "days": [
+      "Monday",
+      "Thursday"
+    ],
+    "at": "07:00",
+    "window_hours": 8
+  },
+  "min_interval_days": 3,
+  "wall_clock_min": 100,
+  "outputs": [
+    {
+      "path": "os/career/{today}-open-programs-board.md",
+      "min_bytes": 2000,
+      "must_contain": "Open programs board"
+    }
+  ],
+  "measured": "2026-11-20: 24 agents, 2.84M subagent tokens, 50 min (resumed at max_parallel 3)",
+  "class": "A",
+  "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
+  "approved_by_kenneth": false,
+  "max_budget_usd": null,
+  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+}

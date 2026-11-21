@@ -11,9 +11,10 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-11-21
 first_touch: ""
-planned_first_touch: 2026-12-01
+planned_first_touch: 2027-01-12
 last_touch: ""
-next_touch: 2026-12-01
+next_touch: 2027-01-12
+blocked_by: "joseph-sierotko (one Mizuho door at a time; md, sourced only after no third junior could be verified)"
 priority: medium
 pirate_overlap: false
 source_urls:
@@ -26,6 +27,7 @@ source_urls:
 Managing Director trading interest rate derivatives, such as options and cross-currency swaps, at Mizuho Americas; 13 years in the industry, MIT Sloan MBA. He is quoted: "We believe that, in the near future, we can be the number one financial institution in businesses such as Sales & Trading." That makes rates and Mizuho's S&T build-out his stated priority. The trade: Kenneth offers his FOMC rate-decision model as a concrete rates-curiosity artifact; Shigeo could give a read on the rates options desk and what he looks for in a junior. He is the single MD in this batch; the two junior seats at the same firm (Joseph Sierotko, Clara Huang) are the primary targets and he is the upward path.
 
 ## Touchpoints
+- 2026-11-21 — extro-daily: blocked_by joseph-sierotko (one Mizuho door at a time). Not drafted yet.
 - 2026-11-21 — sourced by extro (daily pass); not contacted.
 
 ## Hook (verified)

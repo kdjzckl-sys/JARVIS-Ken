@@ -1,0 +1,35 @@
+{
+  "id": "prism-funding-apply",
+  "os": "altego",
+  "operator": "hunter",
+  "what": "Alt. Ego funding applications drafted from APPLICATION-CORE.md, every claim adversarially checked; restricted numbers stay [DECIDE: Kenneth OK]. Kenneth submits",
+  "workflow": "os/altego/workflows/funding-apply.js",
+  "args": {
+    "today": "{today}",
+    "max_drafts": 4,
+    "sweep": "auto",
+    "board_max_age": 7
+  },
+  "cadence": {
+    "days": [
+      "Thursday"
+    ],
+    "at": "09:00",
+    "window_hours": 6
+  },
+  "min_interval_days": 13,
+  "wall_clock_min": 60,
+  "outputs": [
+    {
+      "path": "os/altego/vc-playbook/{today}-FUNDING-BOARD.md",
+      "min_bytes": 1000,
+      "must_contain": "funding board"
+    }
+  ],
+  "measured": "2026-11-20: 12 agents, 0.77M subagent tokens (sweep skipped, board fresh)",
+  "class": "A",
+  "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
+  "approved_by_kenneth": false,
+  "max_budget_usd": null,
+  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+}

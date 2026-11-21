@@ -1,0 +1,32 @@
+{
+  "id": "outcry-startup-programs",
+  "os": "career",
+  "operator": "hunter",
+  "what": "Accelerator / incubator / fellowship / grant board for every venture. Both funding loops read it instead of re-sweeping while it is under 7 days old",
+  "workflow": "os/career/workflows/startup-programs.js",
+  "args": {
+    "today": "{today}"
+  },
+  "cadence": {
+    "days": [
+      "Wednesday"
+    ],
+    "at": "07:00",
+    "window_hours": 8
+  },
+  "min_interval_days": 6,
+  "wall_clock_min": 120,
+  "outputs": [
+    {
+      "path": "os/career/{today}-startup-programs-board.md",
+      "min_bytes": 2000,
+      "must_contain": "Startup programs board"
+    }
+  ],
+  "measured": "2026-11-20: 3.23M subagent tokens (full sweep)",
+  "class": "A",
+  "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
+  "approved_by_kenneth": false,
+  "max_budget_usd": null,
+  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+}

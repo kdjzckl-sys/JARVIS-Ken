@@ -45,5 +45,6 @@ crm: st
 **None. No hook on file.** The export gives 'Associate' with no group (PE, credit, real estate, hedge-fund solutions, or a corporate function), and the kenneth-t1 ladder needs a fact true only of her. Her seat as written is true of hundreds of people. Before drafting: Kenneth opens her profile and reads the group from the headline or experience line, then extro writes the note. Not guessed here.
 
 ## Touchpoints
+- 2026-11-21 — extro-daily: linkedin_note move held again. No hook on file (group unknown). Nothing sent.
 
 - 2026-11-01 - Entered by extro (daily pass, part A) from Kenneth's LinkedIn export. No draft: no hook on file. Nothing sent.

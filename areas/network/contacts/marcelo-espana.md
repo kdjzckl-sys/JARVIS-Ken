@@ -125,6 +125,7 @@ through co-occurrence, even though either note alone is fine.
 move the easy one. Resolve the program route first; the message follows from it.
 
 ## Touchpoints
+- 2026-11-21 — extro-daily: report-back re-drafted in `connect/drafts/2026-11-21.md` (the 11-14 follow-up, send 11-17, was not logged as sent). Thread re-read: he gave no advice, only the coffee offer. Slots: Tue 12/1 5pm call or Thu 12/3 5pm in person. Send Mon 11-23. Nothing sent.
 - 2026-11-07: Report-back re-drafted (`connect/drafts/2026-11-07.md`): the 10-15 slots had all passed, so there are new ones (Thu 11/12 8:30, Wed 11/18 5pm, Thu 11/19 8:30). Send Mon 11-09. Nothing sent.
 
 - 2026-03-17 | Kenneth cold note (LinkedIn) -> España replied same day offering coffee at 49th & Park -> Kenneth promised times, never sent. (Recovered from the export 2026-10-13.)

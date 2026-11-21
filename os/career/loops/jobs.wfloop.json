@@ -1,0 +1,33 @@
+{
+  "id": "outcry-jobs-open",
+  "os": "career",
+  "operator": "hunter",
+  "what": "Paid internships and part-time / full-time roles beyond S&T, taste-ranked from what he actually applied to; board plus packets on the 50/25/25 remote-first split",
+  "workflow": "os/career/workflows/jobs-open.js",
+  "args": {
+    "today": "{today}",
+    "horizon": "{today+56}"
+  },
+  "cadence": {
+    "days": [
+      "Tuesday"
+    ],
+    "at": "07:00",
+    "window_hours": 8
+  },
+  "min_interval_days": 6,
+  "wall_clock_min": 130,
+  "outputs": [
+    {
+      "path": "os/career/{today}-jobs-board.md",
+      "min_bytes": 2000,
+      "must_contain": "Jobs board"
+    }
+  ],
+  "measured": "2026-11-20: 36 agents, 3.90M subagent tokens, 81 min",
+  "class": "A",
+  "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
+  "approved_by_kenneth": false,
+  "max_budget_usd": null,
+  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+}

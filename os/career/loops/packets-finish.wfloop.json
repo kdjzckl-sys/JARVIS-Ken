@@ -1,0 +1,34 @@
+{
+  "id": "outcry-packets-finish",
+  "os": "career",
+  "operator": "hunter",
+  "what": "Catch-up for packets the sweeps leave behind: claims-review every drafted-but-unreviewed packet, build owed ones (score 75+), due inside 60 days or rolling. $0 skip when nothing is owed",
+  "workflow": "os/career/workflows/packets-finish.js",
+  "args": {
+    "today": "{today}"
+  },
+  "args_from": "packets_targets",
+  "max_review": 9,
+  "max_build": 4,
+  "min_score_build": 75,
+  "horizon_days": 60,
+  "exclude": [
+    "^five-rings-",
+    "^mlt-"
+  ],
+  "build_notes": {},
+  "cadence": {
+    "daily": true,
+    "at": "13:00",
+    "window_hours": 4
+  },
+  "min_interval_days": 1,
+  "wall_clock_min": 75,
+  "outputs": [],
+  "measured": "2026-11-21: 17 agents (9 reviews, 4 builds), 2.26M subagent tokens, 33 min, 0 holds",
+  "class": "A",
+  "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
+  "approved_by_kenneth": false,
+  "max_budget_usd": null,
+  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+}

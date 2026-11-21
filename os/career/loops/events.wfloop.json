@@ -1,0 +1,33 @@
+{
+  "id": "outcry-events",
+  "os": "career",
+  "operator": "extro",
+  "what": "Free events in NYC / North Jersey: in person, plus live online for the three S&T lanes; first-party verify, class-conflict check, prep cards. Kenneth registers himself",
+  "workflow": "os/career/workflows/events-sweep.js",
+  "args": {
+    "today": "{today}",
+    "to": "{today+30}"
+  },
+  "cadence": {
+    "days": [
+      "Sunday"
+    ],
+    "at": "17:00",
+    "window_hours": 5
+  },
+  "min_interval_days": 6,
+  "wall_clock_min": 60,
+  "outputs": [
+    {
+      "path": "os/career/events/{today}-events-board.md",
+      "min_bytes": 800,
+      "must_contain": "Events board"
+    }
+  ],
+  "measured": "2026-11-20: 19 agents, 1.44M subagent tokens, 29 min (6 lanes; now 8)",
+  "class": "A",
+  "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
+  "approved_by_kenneth": false,
+  "max_budget_usd": null,
+  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+}

@@ -25,6 +25,7 @@ source_urls:
 Founder & CEO of Be Hard, a consumer mobile app built on time-limited challenges with clear rules and a restart penalty, aimed at discipline, weight loss and quitting bad habits. In his TechRound interview he reports over 1 million users impacted, $490K monthly recurring revenue, no outside funding, and says the company is "transitioning in to a comprehensive, AI-driven self-improvement ecosystem" that ranks areas of a user's life (sports, diet, sleep) and generates multi-phase plans, which is adjacent to Alt. Ego's Higher-Self world. The trade: Kenneth offers a founder-to-founder compare of identity-first (Astra) versus challenge-first onboarding; Zakhar could give a read on bootstrapped consumer acquisition, retention mechanics and what the AI plan layer is doing to conversion.
 
 ## Touchpoints
+- 2026-11-21 — extro-daily: peer note drafted in `connect/drafts/2026-11-21.md`. Channel unspecified; Kenneth picks the platform. Send Tue 12-01. Nothing sent.
 - 2026-11-21 — sourced by extro (daily pass); not contacted.
 
 ## Hook (verified)

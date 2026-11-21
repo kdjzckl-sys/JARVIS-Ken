@@ -1,0 +1,14 @@
+{
+  "id": "outcry-focus",
+  "os": "career",
+  "operator": "extro",
+  "interactive_only": true,
+  "what": "LinkedIn inbox triage + replies, S&T packets due in 21 days, networking follow-ups. Reads Kenneth's logged-in Chrome, so it is NEVER scheduled (CLAUDE.md section 6: no headless LinkedIn). Run it from the OUTCRY tab: inbox lane daily, st + network lanes Mon/Wed/Fri",
+  "workflow": "os/career/workflows/outcry-focus.js",
+  "args": {
+    "today": "{today}"
+  },
+  "class": "A",
+  "class_reason": "Reads Kenneth's record, resume content, CRM contact files and role files; runs inside the Anthropic lane only.",
+  "approval_ref": "os/forge/wfloop/APPROVAL.md"
+}

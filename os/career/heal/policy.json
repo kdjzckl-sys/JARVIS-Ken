@@ -1,0 +1,46 @@
+{
+  "_what": "Policy for os/career/heal/heal.py. Nothing fixes itself until ratified_by_kenneth is true AND a healer's mode is auto AND the healer is on heal.py's AUTO_ELIGIBLE list (a policy edit cannot widen that list). Change modes with `heal.py ratify`, which records Kenneth's words; never by hand-editing this file to get around a block.",
+  "ratified_by_kenneth": false,
+  "ratified_note": "",
+  "healers": {
+    "memory-lf":      {"mode": "propose", "recommended": "auto",    "why": "CRLF -> LF on os/career MEMORY files; byte-level, backed up, no judgment"},
+    "memory-size":    {"mode": "propose", "recommended": "propose", "why": "report only: an archive pass needs judgment about which bullets are spent"},
+    "stale-temp":     {"mode": "propose", "recommended": "auto",    "why": "deletes fit.py _fit-*.docx copies and ~$ owner files older than 2 h while Word is closed, and .run.lock files older than 4 h"},
+    "tracker-missed": {"mode": "propose", "recommended": "auto",    "why": "re-runs the Class C S&T tracker rebuild when the 07:30 task missed or was killed"},
+    "resume-drift":   {"mode": "propose", "recommended": "auto",    "why": "rebuilds one resume PDF from content.py when it prints a retired fact; one per run, only at >= 1100 MB free with Word closed; frozen pages never touched"},
+    "packet-facts":   {"mode": "propose", "recommended": "propose", "why": "rewrites a retired fact (old GPA, healthcare coverage) on a live packet line; application text, so you see each one"},
+    "stale-dates":    {"mode": "propose", "recommended": "propose", "why": "moves a past Monday/Wednesday/Friday call-day line in an unsent draft to next week; outreach text, so you see each one"},
+    "sent-reconcile": {"mode": "propose", "recommended": "auto",    "why": "logs SHU sends the CRM missed with mark_sent; on its own only for addresses we drafted for, everything else waits for you"},
+    "shu-recipients": {"mode": "propose", "recommended": "auto",    "why": "re-resolves the same address on a SHU draft whose recipient never resolved; drafts only, never sends, only while Outlook is already open"},
+    "sender-pin":     {"mode": "propose", "recommended": "propose", "why": "never auto: restoring a pinned sender file is your keystroke; forge-owned drift is report-only"},
+    "tests":          {"mode": "propose", "recommended": "propose", "why": "report only; a red suite is a code fault for an OUTCRY session or the model repair tier"}
+  },
+  "retired_gpa": ["3.7", "3.8"],
+  "retired_phrases": [
+    ["healthcare[- ]sector equity research", "industrials equity research"],
+    ["Senior Equity Research Analyst \\(Healthcare\\)", "Senior Equity Research Analyst (Industrials)"],
+    ["\\bpitch healthcare ideas\\b", "pitch industrials ideas"]
+  ],
+  "resume_retired_patterns": ["Expected GPA", "healthcare[- ]sector", "Analyst \\(Healthcare\\)"],
+  "resume_frozen": ["BUYSIDE-SELLSIDE (PE)", "S&T (Evercore ISI)", "S&T (RBC Conduit)", "STRATEGY", "IB (Scotiabank)",
+                    "MARKETS (Bank of China)", "Scotiabank IB", "Bank of China MKD"],
+  "_resume_frozen_note": "Left as sent on purpose (sent, closed, killed or no live role), per the 2026-11-20 GPA and Industrials passes.",
+  "test_suites": ["os/career/autopilot/test_autopilot.py", "bin/career/test_seat_gate.py", "bin/career/test_apply_board.py",
+                  "bin/network/test_apply_findings.py", "os/career/heal/test_heal.py"],
+  "memory_line_cap": 150,
+  "tracker_check_after_hour": 9,
+  "word_ram_floor_mb": 1100,
+  "sent_window_days": 30,
+  "stale_dates_horizon_days": 60,
+  "max_auto_per_run": 6,
+  "max_heavy_per_run": 1,
+  "test_timeout_s": 300,
+  "llm_repair": {
+    "enabled": false,
+    "model": "claude-opus-5-5",
+    "max_turns": 40,
+    "max_per_run": 1,
+    "ram_floor_mb": 1500,
+    "_note": "heal-agent.ps1 refuses while enabled is false. Turning it on needs Kenneth's word and a ratified route for workload career-heal-repair (os/career/proposals/2026-11-21-career-heal-llm-repair.md). Its output is approve-only `edits` tickets; it never applies anything."
+  }
+}
