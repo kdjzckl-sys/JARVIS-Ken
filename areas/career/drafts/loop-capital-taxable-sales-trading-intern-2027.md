@@ -63,8 +63,8 @@ https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05e
 then "Apply for this Position".
 
 **CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from `C:\Users\lionelke\Downloads\resume-2026-08\` (the `cv_route`
-pick). ATS 2026-10-09: hard checks PASS (5,692 chars; name, email, phone, LinkedIn parse; sections intact). Keyword
-coverage is 30%. The misses are "fixed income", "sales" and Loop's own nouns. The S&T page never uses the words "fixed
+pick). ATS re-run 2026-11-21 on the current (11-20) PDF: hard checks PASS (5,201 chars; name, email, phone, LinkedIn
+parse; sections intact). Keyword coverage was 30% on the 2026-10-09 run against the posting text (not re-scored). The misses are "fixed income", "sales" and Loop's own nouns. The S&T page never uses the words "fixed
 income", and nothing was added that he hasn't done. The letter below carries the rates work in plain words.
 
 ### The form
@@ -78,15 +78,15 @@ Lionel · lionelke@shu.edu · 917-703-1115 · linkedin.com/in/kenneth-lionel73 �
 sponsorship: **No** · expected graduation **May 2029**. If a "how did you hear" field appears: the Loop Capital careers
 page. If the form doesn't ask for a cover letter, attach it anyway wherever it takes "additional documents".
 
-### Cover letter — save as PDF (283 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter — save as PDF (276 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`; claims re-traced to the S&T PDF 2026-11-21)
 
 > Dear Loop Capital Recruiting Team,
 >
-> I've built a trading desk in miniature: a limit order book simulator where a market-making seat quotes inventory against an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, a rising junior next summer, and I'd like to spend it learning the real version on your Taxable Sales & Trading desk in New York.
+> I built a two-sided limit order book simulator in which a market-making seat and an execution seat trade one shared price-time-priority book, and I calibrated it against 1.2 million messages of real NASDAQ order-book data. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, a rising junior next summer, and I'd like to spend that summer on your Taxable Sales & Trading desk in New York.
 >
-> My closest work to rates is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market was better on the meetings where the Fed moved, and I published that. A desk that prices bonds every day is where I'd learn why. At Acquisition Network I read CIMs, P&Ls and full financial statements for more than 300 lower middle-market companies, which is the same statement work a view on an issuer starts from.
+> My closest work to rates is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. I benchmarked it against the fed funds futures strip and published the loss: the market prices moves 18.5 points better at equal false-alarm cost. A desk that prices bonds every day is where I'd learn why. At Acquisition Network I screened 300+ lower middle-market targets, working through CIMs, P&Ls and full financial statements, which is the same statement work a view on an issuer starts from.
 >
-> What draws me to this seat is where your posting puts the intern: supporting "the interactions between Sales and Trading," moving data between the two groups, and monitoring desk inventory and product spreads. In my simulator, inventory is what the market-making seat has to manage on every tick. I want to see how a real desk watches it, and how a client request turns into a trade on the other side.
+> What draws me to this seat is where your posting puts the intern: supporting "the interactions between Sales and Trading," moving data between the two groups, and monitoring desk inventory and product spreads. My simulator has two seats trading one book. I want to see how a real desk watches its inventory, and how a client request turns into a trade on the other side.
 >
 > The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
@@ -116,4 +116,4 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 2. **The cover letter as a PDF.**
 3. **Bloomberg:** the posting names it and it isn't on the resume. The posting has no close date, so **Bloomberg Market Concepts** (free in many university labs, ~8 hours) can be finished before you submit. If you do it, add one sentence to the letter. If you don't, the letter stays silent and you answer honestly on the call.
 4. **PowerPoint:** the posting names it, and the resume lists Excel only. Don't claim it unless it's true.
-5. **The field-sales line:** confirm "carried a quota in door-to-door field sales" is how you'd describe the WOW role. It comes from your profile, not the resume.
+5. **Re-export the cover letter PDF.** `Lionel, Kenneth Cover Letter - Loop Capital (Taxable S&T).pdf` (saved 11-20) still carries the pre-11-21 text ("trading desk in miniature", "quotes inventory", "inventory ... every tick", "better on the meetings where the Fed moved"). Save the letter above over it before you submit.

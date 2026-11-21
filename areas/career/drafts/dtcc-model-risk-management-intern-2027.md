@@ -65,22 +65,23 @@ https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/
 
 ### CV variant + ATS result
 **FINANCE, a deliberate divergence from the table's MASTER default for fit-other.** The MASTER PDF no longer prints the FOMC engine, and that model-validation project is the only direct evidence for this seat. A packet built on it has to attach the resume that shows it.
+**ATS (2026-11-21): pass.** `bin/resume/ats_check.py` on `Lionel, Kenneth Resume - FINANCE.pdf` vs the full posting text (Oracle REST 214401): text layer 5,133 chars / 1 page, name, email, phone, LinkedIn all read back, sections in order. Keyword coverage 26.7% of top 30 (missing "validation", "governance", "documentation": reported, not added; the PDF does not use those terms and the packet does not claim them).
 
 ### Tailored resume bullets
 - Built an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, scored walk-forward on 233 meetings on point-in-time ALFRED vintages: 84.6% directional accuracy against a 68.7% always-hold baseline.
 - Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
-- Built a three-statement model, DCF and comparable company analysis on Li Auto Inc. in a four-person Point72 equity research case team; delivered a Buy-rated pitch with sensitivity and an explicit risk/reward case.
+- Built a three-statement model, DCF and comparable company analysis on Li Auto Inc. in a four-person team for the Point72 Equity Research Case Study; delivered a Buy-rated pitch grounded in valuation, sensitivity and an explicit risk/reward case.
 - Investment Banking Intern (Deal Sourcing), Acquisition Network: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements; advanced 100+ to the pre-LOI stage.
 
-### Cover letter (about 260 words; built to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter (about 250 words; built to `os/career/cover-letters/PLAYBOOK.md`)
 
 Dear DTCC Early Talent Recruiting Team,
 
-I'm a Mathematical Finance sophomore at Seton Hall (GPA 3.9, expected May 2029), and I built a Python model of Federal Reserve decisions, then tested it against the hardest benchmark I could find, which beat it. I'm applying for the Model Risk Management Intern role in the 2027 Summer Internship Program.
+I'm a Mathematical Finance student at Seton Hall's Stillman School of Business (GPA 3.9). I built a Python model of Federal Reserve policy decisions, benchmarked it against the market, and published the loss. I'm applying for the Model Risk Management Intern role in the 2027 Summer Internship Program.
 
-The model is an ordered logit, written in dependency-free Python and scored walk-forward on 233 FOMC meetings using point-in-time ALFRED vintages, so each forecast only used data that was public at the time. It reached 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip instead of a baseline it could beat, and published the result: the market prices moves 18.5 points better at equal false-alarm cost. Checking assumptions, testing out of sample and writing down what failed is the part of that project I learned the most from.
+The model is an ordered logit of the Fed's reaction function, written in dependency-free Python and scored walk-forward on 233 meetings on point-in-time ALFRED vintages. It reached 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost. Scoring it walk-forward and publishing the loss is the part of that project I learned the most from.
 
-On the finance side, I worked on the three-statement model, DCF and comps for a four-person Point72 equity research case on Li Auto. At Acquisition Network I screened 300+ lower middle-market companies from their CIMs and financial statements.
+On the finance side, I worked on the three-statement model, DCF and comparable company analysis on Li Auto in a four-person team for the Point72 Equity Research Case Study. At Acquisition Network I screened 300+ lower middle-market targets through their CIMs, P&Ls and full financial statements.
 
 Model Risk Management interests me because DTCC's models feed the margin and liquidity that clearing members meet every day, so a weak assumption shows up in what the market posts. I would like to learn validation from a team where that is the stake.
 
@@ -89,9 +90,9 @@ I live in Hoboken, so three days a week in Jersey City works. I'm reachable at 9
 Kenneth Lionel
 
 ### Short-answer bank
-**Why Model Risk Management? (if asked, ~100 words)** I learned the most from my Fed model on the day it lost. I benchmarked it against fed funds futures instead of an always-hold baseline, and the market came out 18.5 points better. Model validation is that step done as a job: independent testing of assumptions, performance and behavior, written up so governance can act on it. Doing it at DTCC means the models in question set real margin and liquidity.
+**Why Model Risk Management? (if asked, ~100 words)** The part of my Fed model I learned the most from was the loss. It reached 84.6% directional accuracy against a 68.7% always-hold baseline; then I benchmarked it against the fed funds futures strip rather than a baseline it could beat, and the market prices moves 18.5 points better at equal false-alarm cost. Model validation is that step done as a job: independent testing of model behavior, assumptions, performance and results, documented so governance can act on it. Doing it at DTCC means the models in question set real margin and liquidity.
 
-**Programming / technical tools?** Python (the Fed model is dependency-free Python), Excel for financial statements and valuation. I have not used R or Power BI. Say so, and say you would learn whichever one the team uses.
+**Programming / technical tools?** Python (the Fed model is dependency-free Python) and Excel, plus financial statement analysis, valuation (DCF, comps, precedent transactions) and three-statement modeling, as the resume's Technical line lists them. R and Power BI are not on the resume: if you have not used them, say so, and say you would learn whichever one the team uses.
 
 **Expected graduation date:** May 2029. Enter it as it is. The posting asks for Spring 2028; that is the one hard miss, and it is recorded `eligible: no`.
 

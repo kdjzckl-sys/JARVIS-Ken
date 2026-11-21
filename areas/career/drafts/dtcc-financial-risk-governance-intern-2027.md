@@ -64,7 +64,8 @@ resume_as_of: 2026-11-12 (FINANCE PDF). Class-year miss (Spring 2028 asked, May 
 https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214400
 
 ### CV variant + ATS result
-FINANCE (`Lionel, Kenneth Resume - FINANCE.pdf`). It is the only variant that carries the FOMC model, which is the risk-analysis evidence this letter leans on.
+FINANCE (`Lionel, Kenneth Resume - FINANCE.pdf`). It carries the FOMC model, the Acquisition Network seat and the Accounts Payable line, the three things this letter leans on.
+ATS (2026-11-21, `bin/resume/ats_check.py` against the full req 214400 posting text): **pass**, all five hard checks (text layer, name, email, phone, LinkedIn), section order intact. Keyword coverage 16.7% of top 30 (covered: risk, financial risk, financial markets); missing terms are clearing/governance/monitoring words he has not done, so nothing added.
 
 ### Tailored resume bullets
 - Built an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, scored walk-forward on 233 meetings on point-in-time ALFRED vintages: 84.6% directional accuracy against a 68.7% always-hold baseline.
@@ -76,9 +77,9 @@ FINANCE (`Lionel, Kenneth Resume - FINANCE.pdf`). It is the only variant that ca
 
 Dear DTCC Early Talent Recruiting Team,
 
-I'm a Mathematical Finance sophomore at Seton Hall (GPA 3.9, expected May 2029), and the closest thing I have built to your team's work is a model of Federal Reserve decisions that I tested against the fed funds futures market. I'm applying for the Financial Risk & Governance Intern role in the 2027 Summer Internship Program.
+I'm a Mathematical Finance sophomore at Seton Hall (GPA 3.9, expected May 2029), and the closest thing I have built to your team's work is a model of Federal Reserve policy decisions that I benchmarked against the fed funds futures strip. I'm applying for the Financial Risk & Governance Intern role in the 2027 Summer Internship Program.
 
-Your posting asks for analysis of trading activity and for documentation that holds up in governance. My Fed model is an ordered logit in Python, scored walk-forward on 233 meetings using point-in-time data: 84.6% directional accuracy against a 68.7% always-hold baseline. I benchmarked it against the futures strip too, and wrote up the result where the market beat it by 18.5 points at equal false-alarm cost. At Acquisition Network I screened 300+ lower middle-market companies from their CIMs and financial statements. At Seton Hall's Accounts Payable office I processed 70 to 100 vendor invoices a day in Banner Finance, where one wrong field means a wrong payment.
+Your posting asks for analysis of member trading patterns and for documentation that supports strong governance and controls. My Fed model is an ordered logit in dependency-free Python, scored walk-forward on 233 meetings on point-in-time ALFRED vintages: 84.6% directional accuracy against a 68.7% always-hold baseline. I benchmarked it against the futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost. At Acquisition Network I screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements. At Seton Hall's Accounts Payable office I processed 70 to 100 vendor invoices a day in Unimarket and Banner Finance and ran document control for the invoice cycle.
 
 DTCC interests me because it is where the risk from every member's trading ends up: in the margin, collateral and liquidity the clearing agencies manage. With the SEC's Treasury clearing rule moving more of that market into central clearing, that work is growing, and I would like to learn it from the team that measures it.
 
@@ -87,7 +88,7 @@ I live in Hoboken, so three days a week in Jersey City works. Thank you for your
 Kenneth Lionel
 
 ### Short-answer bank
-**Why DTCC / why this team? (if asked, ~100 words)** DTCC is where the risk from member trading lands: margin, collateral and liquidity at the clearing agencies. This team watches those numbers move day to day and explains them to members and to governance. I build models and then try to break them. My Fed model lost to the futures market, and I published that result. I want to learn how a systemically important clearing firm measures risk when the test is real.
+**Why DTCC / why this team? (if asked, ~100 words)** DTCC is where the risk from member trading lands: margin, collateral and liquidity at the clearing agencies. This team monitors those numbers day to day and supports the reporting and governance around them. I built a model of Fed policy decisions and benchmarked it against the fed funds futures strip rather than a baseline it could beat. The market prices moves 18.5 points better at equal false-alarm cost, and I published the loss. I want to learn how a systemically important clearing firm measures risk when the test is real.
 
 **Expected graduation date:** May 2029. Enter it as it is. The posting asks for Spring 2028; that is the one hard miss, and it is recorded `eligible: no`.
 

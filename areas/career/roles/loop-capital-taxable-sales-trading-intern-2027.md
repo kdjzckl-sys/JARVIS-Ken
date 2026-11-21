@@ -25,8 +25,8 @@ lead_urls: []
 crm_link: ""
 packet: drafted
 cv_variant: "S&T"
-ats: "pass (2026-10-09) — hard checks pass; 30.0% keyword coverage, misses are fixed income / sales / Loop nouns — not claimed beyond what he has done"
-reviewed: "2026-10-09"
+ats: "pass (2026-11-21) — hard checks pass on the 11-20 S&T PDF (5,201 chars); 30.0% keyword coverage from the 2026-10-09 run, misses are fixed income / sales / Loop nouns — not claimed beyond what he has done"
+reviewed: "2026-11-21"
 sourced: 2026-10-09
 applied: ""
 revisit: ""
@@ -83,8 +83,8 @@ https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05e
 then "Apply for this Position".
 
 **CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from `C:\Users\lionelke\Downloads\resume-2026-08\` (the `cv_route`
-pick). ATS 2026-10-09: hard checks PASS (5,692 chars; name, email, phone, LinkedIn parse; sections intact). Keyword
-coverage is 30%. The misses are "fixed income", "sales" and Loop's own nouns. The S&T page never uses the words "fixed
+pick). ATS re-run 2026-11-21 on the current (11-20) PDF: hard checks PASS (5,201 chars; name, email, phone, LinkedIn
+parse; sections intact). Keyword coverage was 30% on the 2026-10-09 run against the posting text (not re-scored). The misses are "fixed income", "sales" and Loop's own nouns. The S&T page never uses the words "fixed
 income", and nothing was added that he hasn't done. The letter below carries the rates work in plain words.
 
 ### The form
@@ -98,15 +98,15 @@ Lionel · lionelke@shu.edu · 917-703-1115 · linkedin.com/in/kenneth-lionel73 �
 sponsorship: **No** · expected graduation **May 2029**. If a "how did you hear" field appears: the Loop Capital careers
 page. If the form doesn't ask for a cover letter, attach it anyway wherever it takes "additional documents".
 
-### Cover letter — save as PDF (283 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter — save as PDF (276 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`; claims re-traced to the S&T PDF 2026-11-21)
 
 > Dear Loop Capital Recruiting Team,
 >
-> I've built a trading desk in miniature: a limit order book simulator where a market-making seat quotes inventory against an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, a rising junior next summer, and I'd like to spend it learning the real version on your Taxable Sales & Trading desk in New York.
+> I built a two-sided limit order book simulator in which a market-making seat and an execution seat trade one shared price-time-priority book, and I calibrated it against 1.2 million messages of real NASDAQ order-book data. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, a rising junior next summer, and I'd like to spend that summer on your Taxable Sales & Trading desk in New York.
 >
-> My closest work to rates is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market was better on the meetings where the Fed moved, and I published that. A desk that prices bonds every day is where I'd learn why. At Acquisition Network I read CIMs, P&Ls and full financial statements for more than 300 lower middle-market companies, which is the same statement work a view on an issuer starts from.
+> My closest work to rates is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. I benchmarked it against the fed funds futures strip and published the loss: the market prices moves 18.5 points better at equal false-alarm cost. A desk that prices bonds every day is where I'd learn why. At Acquisition Network I screened 300+ lower middle-market targets, working through CIMs, P&Ls and full financial statements, which is the same statement work a view on an issuer starts from.
 >
-> What draws me to this seat is where your posting puts the intern: supporting "the interactions between Sales and Trading," moving data between the two groups, and monitoring desk inventory and product spreads. In my simulator, inventory is what the market-making seat has to manage on every tick. I want to see how a real desk watches it, and how a client request turns into a trade on the other side.
+> What draws me to this seat is where your posting puts the intern: supporting "the interactions between Sales and Trading," moving data between the two groups, and monitoring desk inventory and product spreads. My simulator has two seats trading one book. I want to see how a real desk watches its inventory, and how a client request turns into a trade on the other side.
 >
 > The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
@@ -136,7 +136,7 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 2. **The cover letter as a PDF.**
 3. **Bloomberg:** the posting names it and it isn't on the resume. The posting has no close date, so **Bloomberg Market Concepts** (free in many university labs, ~8 hours) can be finished before you submit. If you do it, add one sentence to the letter. If you don't, the letter stays silent and you answer honestly on the call.
 4. **PowerPoint:** the posting names it, and the resume lists Excel only. Don't claim it unless it's true.
-5. **The field-sales line:** confirm "carried a quota in door-to-door field sales" is how you'd describe the WOW role. It comes from your profile, not the resume.
+5. **Re-export the cover letter PDF.** `Lionel, Kenneth Cover Letter - Loop Capital (Taxable S&T).pdf` (saved 11-20) still carries the pre-11-21 text ("trading desk in miniature", "quotes inventory", "inventory ... every tick", "better on the meetings where the Fed moved"). Save the letter above over it before you submit.
 
 ## Log
 - 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, Paycor posting HTTP 200, "Salary Range: $22.00 - $30.00 per hour", "Enrollment as a rising college Junior or Senior in Summer of 2027" (he is a rising junior in Summer 2027: eligible as written). No close stated.
@@ -161,3 +161,4 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 - 2026-11-08 hunter: Paycor Job Id 415 re-read first-party. Page still shows 'Apply for this Position', no closing date, location 'New York, NY' (header Chicago, IL and New York, NY), pay '$22.00 - $30.00 per hour'. Eligibility verbatim: 'Enrollment as a rising college Junior or Senior in Summer of 2027 with a record of high academic achievement'. CORRECTION to the 11-08 candidate note ('rising junior is not him, eligible: no'): Kenneth finishes sophomore year in spring 2027, so he IS a rising junior in Summer 2027. eligible stays yes. Unchanged, open, packet drafted.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
 - 2026-11-21 hunter verify pass: Paycor Job Id 415 re-read first-party (WebFetch). Still "Taxable Sales & Trading 2027 Summer Intern", "Apply for this Position" shown, no closing date, "Location: New York, NY", "$22.00 - $30.00 per hour", "June 7, 2027 through August 13, 2027", eligibility verbatim "Enrollment as a rising college Junior or Senior in Summer of 2027 with a record of high academic achievement". The relayed candidate note said eligible: no again. That is wrong: he finishes sophomore year in spring 2027 and is a rising junior that summer, so eligible stays yes (third correction, after 11-08). Added work_mode: in-person (the posting names an office and says nothing about remote). Gate PASS: paid >= $20/hr, NYC, S&T desk seat. drafts/ shows review: pending, submitted: blank. Still open, still not submitted.
+- 2026-11-21 hunter adversarial claims review against the TEXT of `Lionel, Kenneth Resume - S&T.pdf` (pypdf, 11-20 build). 19 claims traced. Fixed 5 in the letter: (1) "built a trading desk in miniature" -> the PDF's "two-sided limit order book simulator"; (2) "a market-making seat quotes inventory against an execution seat" -> "a market-making seat and an execution seat trade one shared price-time-priority book" (the PDF never mentions inventory); (3) "inventory is what the market-making seat has to manage on every tick" cut, replaced by "My simulator has two seats trading one book"; (4) "the market was better on the meetings where the Fed moved" -> the PDF's "published the loss: the market prices moves 18.5 points better at equal false-alarm cost"; (5) "read CIMs ... for more than 300 lower middle-market companies" -> "screened 300+ lower middle-market targets, working through CIMs, P&Ls and full financial statements"; also "FOMC decisions / 233 meetings" -> "decisions / 233 scheduled meetings". Supported as written: 3.9 GPA, Seton Hall Math Finance, 1.2M NASDAQ messages, 36 years, 84.6% vs 68.7%, futures benchmark, contact block, Excel, equity theses (Merck, Li Auto), "market prices them better than my model did". Not on the PDF but kept as true profile facts: "sophomore" / "rising junior next summer" (the page omits the grad year by Kenneth's 11-11 rule; form answer stays May 2029) and the availability line (Kenneth 10-20 rule). Removed stale what's-missing #5 (the D2D quota line was already cut 11-11) and replaced it with a re-export instruction: the saved letter PDF still has the old text. ATS hard checks re-run on the current PDF: PASS, 5,201 chars. Letter now 276 words. reviewed -> 2026-11-21.

@@ -88,7 +88,7 @@ The posting says *"There is a minimum commitment of 10 weeks during summer"* and
 - Hall Street Fund, Co-Vice President: produce industrials equity research and authored the thesis behind the fund's 200-share Merck & Co. allocation.
 - Point72 Equity Research Case Study: built a three-statement model, DCF and comparable company analysis on Li Auto in a four-person team, and delivered a Buy-rated pitch with sensitivity and an explicit risk/reward case.
 
-### Cover letter: paste into the optional Cover Letter box (254 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter: paste into the optional Cover Letter box (257 words incl. salutation and sign-off; rebuilt 2026-11-11, claims-traced 2026-11-21 to `os/career/cover-letters/PLAYBOOK.md`)
 
 > Dear Tudor Recruiting Team,
 >
@@ -96,7 +96,7 @@ The posting says *"There is a minimum commitment of 10 weeks during summer"* and
 >
 > The first is an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions with point-in-time ALFRED vintages and scored walk-forward across 233 meetings. It gets 84.6% of directional calls right, against 68.7% for always predicting a hold. Then I benchmarked it against the fed funds futures strip and published that the market prices moves 18.5 points better at equal false-alarm cost.
 >
-> The second is a two-sided limit order book in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and exposed one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names. On the equity side, I wrote the healthcare thesis behind the Hall Street Fund's 200-share Merck & Co. allocation.
+> The second is a two-sided limit order book in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and exposed one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names. On the equity side, I authored the thesis behind a 200-share allocation to Merck & Co. in the Hall Street Fund's portfolio.
 >
 > Tudor runs discretionary and quantitative global macro next to equity strategies. My Fed model asks the question a macro desk asks every meeting. The market answered it better. I want to learn how a macro firm decides what the market knows that a model doesn't, and when the model is the one that's right.
 >
@@ -106,7 +106,7 @@ The posting says *"There is a minimum commitment of 10 weeks during summer"* and
 
 ### Short-answer bank: the form has no essays, so this is for the first phone screen
 **Why Tudor?**
-> Tudor trades fixed income, currencies, commodities and equities through both discretionary and quantitative global macro. My two projects sit on either side of that line. One is a quantitative model of Fed decisions. The other shows where a quantitative model loses to the market, because the futures strip beats my Fed model by 18.5 points. A firm that runs both approaches side by side is where I'd learn what the discretionary side sees that the model doesn't.
+> Tudor trades fixed income, currencies, commodities and equities through both discretionary and quantitative global macro. My Fed project sits on both sides of that line. It's a quantitative model of Fed decisions, and when I benchmarked it against the fed funds futures strip, the market priced moves 18.5 points better at equal false-alarm cost. A firm that runs both approaches side by side is where I'd learn what the discretionary side sees that the model doesn't.
 
 **Revenue or Infrastructure?**
 > Revenue. The posting requires a technical or quantitative major for Revenue roles, and mine is Mathematical Finance. The work I've done is investment questions: a Fed reaction function, an order book, a single-name thesis.
@@ -118,7 +118,7 @@ The posting says *"There is a minimum commitment of 10 weeks during summer"* and
 > I don't know yet, and I'd rather say that than guess. The strip prices everything the market knows between meetings, and my model sees only published data. Finding out what's in that gap is the first thing I'd want to learn from someone who trades it.
 
 **Tell me about a time you were wrong.**
-> I calibrated my order book simulator against 1.2 million messages of real NASDAQ data instead of my own assumptions. The tape falsified five of my parameters and showed a mechanism I'd left out. I fixed each one against the data, and the corrected model passes 59 of 60 stylized-fact checks across six names.
+> I calibrated my order book simulator against 1.2 million messages of real NASDAQ data instead of my own assumptions. The tape falsified five of my parameters and showed a mechanism I'd left out. The corrected model passes 59 of 60 stylized-fact checks across six names.
 
 **Programming?**
 > Python: the Fed model is dependency-free Python. TypeScript: the order book. Of the languages the posting lists (C++, Python, R, Java, MATLAB), Python is the one I use. *(Don't claim the others.)*

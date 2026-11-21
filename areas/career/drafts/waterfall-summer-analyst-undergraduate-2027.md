@@ -77,13 +77,14 @@ so nothing was added.
 - LinkedIn Profile URL: linkedin.com/in/kenneth-lionel73
 - Website, blog or portfolio: leave blank
 
-**The three resume lines a credit screener should land on** (already on the attached page, unedited; also the
+**The three resume lines a credit screener should land on** (quoted verbatim from the attached page; also the
 first-round talking points):
-- Acquisition Network: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements for
-  earnings durability and customer concentration, which is an underwriting read.
-- Acquisition Network: advanced 100+ opportunities to pre-LOI by weighing downside and upside drivers against mandate
-  criteria.
-- FOMC reaction-function engine: an ordered-logit model scored walk-forward across 233 meetings, benchmarked against
-  the fed funds futures strip, and he published the loss. That's the rates intuition behind bond math.
+- Acquisition Network: "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation,
+  and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality,
+  earnings durability, customer concentration, and acquisition fit."
+- Acquisition Network: "Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing
+  downside and upside drivers, and prioritizing the pipeline against mandate criteria."
+- FOMC Reaction-Function Engine: "scored walk-forward across 233 scheduled meetings" and "Benchmarked it against the
+  fed funds futures strip rather than a baseline it could beat, and published the loss."
 
 **What's missing:** street address; the 18+ answer. Nothing else.

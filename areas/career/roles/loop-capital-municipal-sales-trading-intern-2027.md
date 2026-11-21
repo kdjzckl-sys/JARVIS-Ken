@@ -26,7 +26,7 @@ crm_link: "areas/network/contacts/loop-capital-recruiting.md"
 packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-15) - S&T page, 5,692 chars, all contact fields parse; 23.3% coverage, misses are municipal, fixed income, bond, sales and Loop nouns; none added (not on the page)"
-reviewed: "2026-10-15"
+reviewed: "2026-11-21"
 sourced: 2026-10-09
 applied: ""
 revisit: ""
@@ -94,17 +94,17 @@ Expect Paycor's standard fields:
 | Cover letter / additional documents | The letter below as a PDF. If there's no cover-letter slot, attach it wherever the form takes additional documents. |
 | Address, EEO, anything else | ⚠ **YOURS**, on the day |
 
-### Cover letter (save as PDF) (248 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter (save as PDF) (258 words incl. salutation and sign-off, claims-checked 2026-11-21; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
 > Dear Loop Capital Recruiting Team,
 >
-> I'm applying to the municipal desk because it puts rates, credit and the buyer in one seat, and the work I've done so far touches each of them separately. I'm a Mathematical Finance sophomore at Seton Hall with an expected 3.9 GPA, a rising junior next summer.
+> I'm applying to the municipal desk because it puts rates, credit and the buyer in one seat, and the work I've done so far touches each of them separately. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, a rising junior next summer.
 >
 > On rates, I built an ordered-logit model of the Federal Reserve's reaction function, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market priced moves 18.5 points better at equal false-alarm cost, and I published that result.
 >
-> On credit, as a deal-sourcing intern at Acquisition Network I worked through CIMs, P&Ls and full financial statements for 300+ lower middle-market companies, assessing earnings durability and customer concentration. Munis add what that work never touched: an issuer that is a government or a project, and the tax treatment that decides who buys.
+> On credit, as an investment banking intern in deal sourcing at Acquisition Network I screened 300+ lower middle-market targets, working through CIMs, P&Ls and full financial statements to assess business quality and earnings durability. Munis add what that work never touched: an issuer that is a government or a project, and the tax treatment that decides who buys.
 >
-> On the buyer, I pitch investment ideas to the Hall Street Fund's investment committee as Co-Vice President and defend them under challenge. Your sales team brings Loop's origination product to bond funds, insurance companies, hedge funds and ETFs, and I'd like to learn how that conversation works on a muni desk.
+> On the buyer, as Co-Vice President of the Hall Street Fund, our student-managed investment fund, I produce equity research and pitch investment ideas to the investment committee. Your sales team brings Loop's origination product to bond funds, insurance companies, hedge funds and ETFs, and I'd like to learn how that conversation works on a muni desk.
 >
 > The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
@@ -116,7 +116,7 @@ Expect Paycor's standard fields:
 ### Short-answer bank (phone screen)
 
 **Why municipal, and why apply to both desks?**
-> A muni's price moves on rates, the issuer's credit and the tax treatment at once, and Loop also underwrites munis, so the desk sees an issue from origination to the buyer. I've worked those inputs one at a time: a Fed model on rates, financial statements on 300+ private companies, and investment ideas pitched to a committee that pushes back. I applied to both fixed-income desks because I want the division, and each letter names its own desk.
+> A muni's price moves on rates, the issuer's credit and the tax treatment at once, and Loop also underwrites munis, so the desk sees an issue from origination to the buyer. I've worked those inputs one at a time: a Fed model on rates, financial statements on 300+ lower middle-market targets, and investment ideas pitched to a student fund's investment committee. I applied to both fixed-income desks because I want the division, and each letter names its own desk.
 
 **What makes a muni different from a Treasury?** ⚠ **Learn it before the call; don't recite it from here.** The basics to be able to explain: tax-exempt interest (and why that changes who buys), general obligation versus revenue bonds, and credit that depends on a government or project rather than a corporation.
 
@@ -146,3 +146,4 @@ Expect Paycor's standard fields:
 - 2026-11-12 — GPA aligned in packet, 3.8 -> 3.9. Kenneth 11-12 set every variant to "GPA: 3.9 / 4.0" (bin/resume/content.py); hunter regenerated the seven base PDFs with fit.py at 14:23 and re-read them with pdftotext.
 - 2026-11-20 — OUTCRY: the remaining 3.8 GPA lines in this packet now read 3.9 (Kenneth 11-12: every variant "GPA: 3.9 / 4.0", "expected" removed). Dated history above is unchanged.
 - 2026-11-21 hunter verify pass: Paycor Job Id 417 re-read first-party (WebFetch). Still "Municipal Sales & Trading 2027 Summer Intern", "Apply for this Position" shown, no closing date, "Chicago, IL and New York, NY" (select New York), "$22.00 - $30.00 per hour", June 7 - August 13, 2027, eligibility verbatim "Enrollment as a rising college Junior or Senior in Summer of 2027 with a record of high academic achievement". eligible stays yes (rising junior in Summer 2027; the relayed "eligible: no" is wrong). Gate PASS. The fresh-context reviewer has still not run on the 11-07 rebuild, so read the letter once before pasting. drafts/ shows review: pending, submitted: blank.
+- 2026-11-21 adversarial claims review against the S&T PDF text (pypdf, 1 page). 14 claims traced; 5 restated to the PDF's words: "expected 3.9 GPA" -> "3.9 GPA" (PDF: "GPA: 3.9 / 4.0", "expected" removed 11-12); "customer concentration" cut (PDF: "business quality, earnings durability, and acquisition fit"); "300+ ... companies" -> "screened 300+ lower middle-market targets" and title restated as "investment banking intern in deal sourcing"; "defend them under challenge" cut, HSF line now "produce equity research and pitch investment ideas to the investment committee"; short answer "300+ private companies" and "a committee that pushes back" restated the same way. FOMC numbers (36 yrs, 233 meetings, 84.6% vs 68.7%, 18.5 points, published) match verbatim. May 2029 grad date, contact fields and Co-VP title verified. ATS not pending (pass 2026-10-15). reviewed -> 2026-11-21.

@@ -87,11 +87,11 @@ excellence". None was added.
 >
 > I wrote the thesis behind the 200-share Merck & Co. allocation in the Hall Street Fund's portfolio. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business with a 3.9 GPA, applying for the 2028 Equity Research Summer Associate program in New York.
 >
-> As Co-Vice President of the fund, Seton Hall's student-managed fund, I produce industrials equity research, pitch ideas to the investment committee and oversee its pitch process. On a four-person Point72 equity research case, we built a three-statement model, a DCF and comparable company analysis on Li Auto and delivered a Buy-rated pitch with an explicit risk/reward case. For the High Finance Club I produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources. At Acquisition Network I worked through CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies, so reading a business from its statements is routine for me.
+> As Co-Vice President of the fund, a student-managed investment fund, I produce industrials equity research, pitch ideas to the investment committee and oversee its pitch process. On a four-person Point72 equity research case, we built a three-statement model, a DCF and comparable company analysis on Li Auto and delivered a Buy-rated pitch with an explicit risk/reward case. For the High Finance Club I produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources. At Acquisition Network I screened more than 300 lower middle-market targets, working through CIMs, P&Ls and full financial statements to assess business quality and earnings durability.
 >
 > I hold my own models to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip and published that the market beat it. A research call is worth what it says consensus is missing, and I would rather learn early when mine doesn't.
 >
-> Your program puts each summer associate on one sector team under one senior analyst for ten weeks, and two of the sectors you list are ones I have already worked in: Healthcare, through the Merck thesis, and Energy, through the Exxon-Pioneer analysis. That is the summer I want: one coverage universe, models I maintain, and research the team publishes.
+> Your program puts each summer associate on one research sector for the full ten weeks, working with an established analyst and that sector's team, and two of the sectors you list are ones my work has touched: Healthcare, through the Merck thesis, and Energy, through the Exxon-Pioneer analysis I did as the club's oil & gas analyst. That is the summer I want: one coverage universe, models I maintain, and research the team publishes.
 >
 > The summer is full time and in person. I'd welcome the chance to walk through the Merck thesis and what I'd change in it now. I'm reachable at 917-703-1115 or lionelke@shu.edu. Thank you for your time.
 >
@@ -102,12 +102,13 @@ the PNG preview. **Name collision:** the trading-req letter already lives at `Li
 build_pdf archives it before running; if it does, rename that one first, or the 11-12 letter PDF gets moved.
 
 **PLAYBOOK §8 checklist:** 1. Firm name: "RBC" only, no other bank (Point72 appears as the case sponsor, not as a firm he's
-applying to). PASS. 2. ~300 words, no stated cap, under 320. PASS. 3. Hook in sentence 1 (the Merck thesis), identity in
+applying to). PASS. 2. 311 words after the 11-21 fixes, no stated cap, under 320. PASS. 3. Hook in sentence 1 (the Merck thesis), identity in
 sentence 2. PASS. 4. Swap test: **PARTIAL FAIL on P4.** The sector match rests on RBC's own posting list, but other banks run
 one-analyst, one-sector programs too. No RBC-specific conversation or event is on file, so none was invented. 5. Numbers all
 map to the BUYSIDE-SELLSIDE page: 200-share, four-person, $59.5 billion, 300+. "3.9" and "sophomore" are Kenneth-stated
 (content.py 11-12, class of 2029). PASS. 6. "Healthcare, through the Merck thesis": the page calls the coverage industrials
-and doesn't label Merck's sector; Merck is a pharmaceutical company, so the sector is a fact about Merck, not a new claim.
+and doesn't label Merck's sector, so the letter now says the sectors his work "has touched" (one Merck thesis, one Exxon-Pioneer
+analysis), not sectors he has "worked in" (2026-11-21 claims review).
 7. Slop: not run this pass. 8. Close: availability, thanks and contact. PASS.
 
 ### Short-answer bank (standard RBC campus Workday set)
@@ -124,14 +125,14 @@ and doesn't label Merck's sector; Merck is a pharmaceutical company, so the sect
 | Referral | Leave empty (nobody in the CRM has agreed to refer) |
 
 **Why equity research? (~75 words)**
-> The part of the fund work I'd do for free is the research: taking a company apart from its filings and deciding what the market has wrong. I've done it on Merck for the Hall Street Fund, on Li Auto for a Point72 case, and on Exxon-Pioneer as an M&A analysis. A summer under one senior analyst on one sector is the fastest way to learn what that work looks like when clients pay for it.
+> The part of the fund work I'd do for free is the research: taking a company apart from its filings and deciding what the market has wrong. I've done it on Merck for the Hall Street Fund, on Li Auto for a Point72 case, and on Exxon-Pioneer as an M&A analysis. A summer with one established analyst on one sector is the fastest way to learn what that work looks like when clients pay for it.
 
 **Why RBC Capital Markets? (~60 words)**
-> Your program assigns each summer associate to one sector team for the full ten weeks, and two of the sectors you list, Healthcare and Energy, are the ones I've already worked in. I'd rather go deep on one coverage universe and maintain the models than rotate through several.
+> Your program assigns each summer associate to one sector team for the full ten weeks, and two of the sectors you list, Healthcare and Energy, are the two my work has touched. I'd rather go deep on one coverage universe and maintain the models than rotate through several.
 *(Same swap-test gap as the letter. Add one RBC-specific line only if a real one exists.)*
 
 **Tell us about a time you were wrong. (~60 words)**
-> I built a model of the Federal Reserve's reaction function and scored it walk-forward across 233 meetings at 84.6% directional accuracy. Then I benchmarked it against the fed funds futures strip instead of a baseline it could beat. The market priced moves 18.5 points better, and I published that. A view is only worth something against consensus.
+> I built a model of the Federal Reserve's reaction function and scored it walk-forward across 233 meetings at 84.6% directional accuracy. Then I benchmarked it against the fed funds futures strip instead of a baseline it could beat. The market priced moves 18.5 points better at equal false-alarm cost, and I published the loss. A view is only worth something against consensus.
 
 **Teamwork. (~50 words)**
 > For the Point72 equity research case I worked in a team of four on Li Auto. We built a three-statement model, a DCF and comparable company analysis, and delivered a Buy-rated pitch with an explicit risk/reward case. At the Hall Street Fund I interview incoming analysts alongside the Presidents.
@@ -140,8 +141,8 @@ and doesn't label Merck's sector; Merck is a pharmaceutical company, so the sect
 route it to `belfort` the moment this converts.
 
 ### What's missing (you supply)
-- **Reviewer pass not run.** This workflow seat had no subagent tool, so `reviewed:` is empty and the packet is not
-  queue-eligible until a fresh-context review runs. ATS passed.
+- **Claims review done 2026-11-21** (`reviewed:` set): every claim traced to the BUYSIDE-SELLSIDE PDF text; five fixed,
+  see Log. ATS passed.
 - **Cover-letter PDF**: build it (see the name-collision note above).
 - **One RBC-specific line** for P4 and Why RBC, only if a real one exists.
 - **Graduation date:** the page doesn't print one, so final-year eligibility rests on the form's May 2029.

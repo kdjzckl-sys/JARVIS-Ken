@@ -27,7 +27,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-11-21)"
-reviewed: ""
+reviewed: "2026-11-21"
 sourced: 2026-11-21
 applied: ""
 revisit: ""
@@ -76,14 +76,15 @@ so nothing was added.
 - LinkedIn Profile URL: linkedin.com/in/kenneth-lionel73
 - Website, blog or portfolio: leave blank
 
-**The three resume lines a credit screener should land on** (already on the attached page, unedited; also the
+**The three resume lines a credit screener should land on** (quoted verbatim from the attached page; also the
 first-round talking points):
-- Acquisition Network: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements for
-  earnings durability and customer concentration, which is an underwriting read.
-- Acquisition Network: advanced 100+ opportunities to pre-LOI by weighing downside and upside drivers against mandate
-  criteria.
-- FOMC reaction-function engine: an ordered-logit model scored walk-forward across 233 meetings, benchmarked against
-  the fed funds futures strip, and he published the loss. That's the rates intuition behind bond math.
+- Acquisition Network: "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation,
+  and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality,
+  earnings durability, customer concentration, and acquisition fit."
+- Acquisition Network: "Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing
+  downside and upside drivers, and prioritizing the pipeline against mandate criteria."
+- FOMC Reaction-Function Engine: "scored walk-forward across 233 scheduled meetings" and "Benchmarked it against the
+  fed funds futures strip rather than a baseline it could beat, and published the loss."
 
 **What's missing:** street address; the 18+ answer. Nothing else.
 
@@ -98,3 +99,10 @@ first-round talking points):
 - 2026-11-21 - reviewer: not run. This workflow step has no subagent tool, and the packet carries no free text (form
   answers and resume lines only), so `reviewed:` stays blank. Run the reviewer pass before it takes a queue slot.
   Not added to apply-queue.md (this step does not edit the queue).
+- 2026-11-21 - claims review vs BUYSIDE-SELLSIDE.pdf text (pypdf): 14 claims traced. Fixed 3 talking-point lines that
+  were labelled "unedited" but paraphrased: cut "which is an underwriting read" (interpretation, not on the page),
+  restored the mandate-criteria bullet's real structure (prioritizing the pipeline, not weighing drivers, is what runs
+  against mandate criteria), cut "That's the rates intuition behind bond math" (the FOMC model forecasts policy
+  decisions; the page makes no bond-math claim). All three now quote the PDF verbatim. Contact fields, GPA 3.9 / 4.0,
+  Hoboken, NJ and "Some College" check out. ATS re-run: hard checks pass, 36.7% of top 30, matches the record.
+  reviewer: claims-review fixed 3; reviewed set.

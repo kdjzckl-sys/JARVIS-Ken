@@ -92,17 +92,17 @@ Expect Paycor's standard fields:
 | Cover letter / additional documents | The letter below as a PDF. If there's no cover-letter slot, attach it wherever the form takes additional documents. |
 | Address, EEO, anything else | ⚠ **YOURS**, on the day |
 
-### Cover letter (save as PDF) (248 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter (save as PDF) (258 words incl. salutation and sign-off, claims-checked 2026-11-21; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
 > Dear Loop Capital Recruiting Team,
 >
-> I'm applying to the municipal desk because it puts rates, credit and the buyer in one seat, and the work I've done so far touches each of them separately. I'm a Mathematical Finance sophomore at Seton Hall with an expected 3.9 GPA, a rising junior next summer.
+> I'm applying to the municipal desk because it puts rates, credit and the buyer in one seat, and the work I've done so far touches each of them separately. I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, a rising junior next summer.
 >
 > On rates, I built an ordered-logit model of the Federal Reserve's reaction function, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market priced moves 18.5 points better at equal false-alarm cost, and I published that result.
 >
-> On credit, as a deal-sourcing intern at Acquisition Network I worked through CIMs, P&Ls and full financial statements for 300+ lower middle-market companies, assessing earnings durability and customer concentration. Munis add what that work never touched: an issuer that is a government or a project, and the tax treatment that decides who buys.
+> On credit, as an investment banking intern in deal sourcing at Acquisition Network I screened 300+ lower middle-market targets, working through CIMs, P&Ls and full financial statements to assess business quality and earnings durability. Munis add what that work never touched: an issuer that is a government or a project, and the tax treatment that decides who buys.
 >
-> On the buyer, I pitch investment ideas to the Hall Street Fund's investment committee as Co-Vice President and defend them under challenge. Your sales team brings Loop's origination product to bond funds, insurance companies, hedge funds and ETFs, and I'd like to learn how that conversation works on a muni desk.
+> On the buyer, as Co-Vice President of the Hall Street Fund, our student-managed investment fund, I produce equity research and pitch investment ideas to the investment committee. Your sales team brings Loop's origination product to bond funds, insurance companies, hedge funds and ETFs, and I'd like to learn how that conversation works on a muni desk.
 >
 > The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
@@ -114,7 +114,7 @@ Expect Paycor's standard fields:
 ### Short-answer bank (phone screen)
 
 **Why municipal, and why apply to both desks?**
-> A muni's price moves on rates, the issuer's credit and the tax treatment at once, and Loop also underwrites munis, so the desk sees an issue from origination to the buyer. I've worked those inputs one at a time: a Fed model on rates, financial statements on 300+ private companies, and investment ideas pitched to a committee that pushes back. I applied to both fixed-income desks because I want the division, and each letter names its own desk.
+> A muni's price moves on rates, the issuer's credit and the tax treatment at once, and Loop also underwrites munis, so the desk sees an issue from origination to the buyer. I've worked those inputs one at a time: a Fed model on rates, financial statements on 300+ lower middle-market targets, and investment ideas pitched to a student fund's investment committee. I applied to both fixed-income desks because I want the division, and each letter names its own desk.
 
 **What makes a muni different from a Treasury?** ⚠ **Learn it before the call; don't recite it from here.** The basics to be able to explain: tax-exempt interest (and why that changes who buys), general obligation versus revenue bonds, and credit that depends on a government or project rather than a corporation.
 
