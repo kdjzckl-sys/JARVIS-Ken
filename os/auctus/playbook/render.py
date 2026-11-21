@@ -1,17 +1,23 @@
-"""Assemble and render the Four Leaks playbook: core + a sector edition (+ one lead's own diagnosis) -> PDF.
+"""Render the Four Leaks playbooks -> PDF.
 
-  py -3 os/auctus/playbook/render.py                          generic edition
-  py -3 os/auctus/playbook/render.py --sector real-estate     one sector edition
-  py -3 os/auctus/playbook/render.py --all                    generic + every sector edition
-  py -3 os/auctus/playbook/render.py --lead "Acme Realty"     the edition that matches that lead's sector, with
-                                                              "Prepared for <company>" and, if reviewmine has read
-                                                              that company, its own diagnosis as an extra page
-  add --final to drop the DRAFT badge (only once Kenneth has approved the copy)
+Since 2026-11-20 (Kenneth: "create each playbook tailored to that industry besides the one at scale and the one at
+scale should be a generalist playbook") there are two kinds of document:
 
-Core: 2026-11-17-playbook.md, with insertion markers <!-- sector:intro|leaks|data|example -->.
-Editions: sectors/<slug>.md, frontmatter (name, title_suffix, match, icp) + "## intro/leaks/data/example".
+  The Four Leaks at Scale   2026-11-17-playbook.md, the GENERALIST edition (the sector markers render empty)
+  industry editions         editions/<slug>.md, each a standalone playbook written for one industry (EDITION-SPEC.md)
+
+  py -3 os/auctus/playbook/render.py                            the generalist edition
+  py -3 os/auctus/playbook/render.py --edition real-estate      one industry edition
+  py -3 os/auctus/playbook/render.py --all                      generalist + every industry edition
+  py -3 os/auctus/playbook/render.py --lead "Acme Realty"       the edition that matches that lead (else the
+                                                                generalist), with "Prepared for <company>" and its
+                                                                reviewmine diagnosis as an extra page if one exists
+  add --final to drop the DRAFT badge (only once Kenneth has approved that document's copy)
+
+Layout (methods in EDITION-SPEC.md): a full cover page, a contents page, labelled callout boxes, stat boxes,
+scorecard and worksheet tables, page breaks, and a back-page call to book the free call.
 Output: Downloads/Auctus Playbooks/*.pdf (Edge headless, Letter). Class C: no model, nothing sent.
-The internal dropped-claims note and the frontmatter never reach the PDF.
+The internal dropped-claims note and the frontmatter never reach the PDF. sectors/*.md stay as evidence only.
 """
 from __future__ import annotations
 
@@ -30,8 +36,12 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 CORE = HERE / "2026-11-17-playbook.md"
 SECTORS = HERE / "sectors"
+EDITIONS = HERE / "editions"
 OUTDIR = Path.home() / "Downloads" / "Auctus Playbooks"
 MARKERS = ("intro", "leaks", "data", "example")
+BOOKING = "https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=playbook&utm_content={slug}"
+CALLOUTS = {"quick win this week": "win", "quick win": "win", "watch out": "warn", "the number to pull": "num",
+            "where ai helps, where a person decides": "ai", "invented example": "eg", "rule of thumb": "rule"}
 
 
 # ---------------------------------------------------------------- sources
@@ -60,7 +70,38 @@ def read_sector(slug: str) -> dict:
 
 
 def sectors() -> list[dict]:
-    return [read_sector(Path(p).stem) for p in sorted(glob.glob(str(SECTORS / "*.md")))]
+    """What --lead matches against: the standalone industry editions once they exist, else the old sector files."""
+    eds = editions()
+    return eds if eds else [read_sector(Path(p).stem) for p in sorted(glob.glob(str(SECTORS / "*.md")))]
+
+
+def read_edition(slug: str) -> dict:
+    t = (EDITIONS / f"{slug}.md").read_text(encoding="utf-8")
+    meta, body = {}, t
+    m = re.match(r"\A---\n(.*?)\n---\n", t, re.S)
+    if m:
+        body = t[m.end():]
+        for ln in m.group(1).splitlines():
+            if ":" in ln:
+                k, v = ln.split(":", 1)
+                meta[k.strip()] = v.strip().strip('"').strip("'")
+    meta["slug"] = slug
+    meta["body"] = body.strip() + "\n"
+    meta["edition"] = True
+    return meta
+
+
+def editions() -> list[dict]:
+    return [read_edition(Path(p).stem) for p in sorted(glob.glob(str(EDITIONS / "*.md")))]
+
+
+def assemble_edition(ed: dict, company: str = "", diagnosis_md: str = "") -> str:
+    t = ed["body"]
+    if company:
+        t = re.sub(r"(?m)^(# .+)$", lambda m: m.group(1) + f"\n\n**Prepared for {company}.**", t, count=1)
+    if diagnosis_md:
+        t += "\n\n<!-- pagebreak -->\n\n## Your reviews, read\n\n" + diagnosis_md + "\n"
+    return t
 
 
 def clean_core(t: str) -> str:
@@ -208,7 +249,19 @@ def md_html(md: str) -> str:
         if st == "---":
             flush(); close(); out.append("<hr>"); i += 1; continue
         if st.startswith("<!--"):
+            flush(); close()
+            if "pagebreak" in st:
+                out.append('<div class="pb"></div>')
             i += 1; continue
+        if st.startswith("!!"):
+            flush(); close()
+            stats = []
+            while i < len(lines) and lines[i].strip().startswith("!!"):
+                parts = [p.strip() for p in lines[i].strip()[2:].split("|")] + ["", ""]
+                stats.append('<div class="stat"><div class="n">%s</div><div class="t">%s</div><div class="s">%s</div></div>'
+                             % (inline(parts[0]), inline(parts[1]), inline(parts[2])))
+                i += 1
+            out.append('<div class="stats">%s</div>' % "".join(stats)); continue
         m = re.match(r"^(#{1,4})\s+(.*)$", st)
         if m:
             flush(); close()
@@ -221,16 +274,34 @@ def md_html(md: str) -> str:
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
             rows = [r for r in rows if not all(re.fullmatch(r":?-{2,}:?", c) for c in r if c) or not any(rows)]
             body = [r for r in rows if not all(re.fullmatch(r":?-{2,}:?", c) or c == "" for c in r)]
-            out.append("<table><thead><tr>%s</tr></thead><tbody>" % "".join("<th>%s</th>" % inline(c) for c in body[0]))
+            score = bool(re.match(r"score", body[0][-1].strip(), re.I))
+            work = any("____" in c for r in body[1:] for c in r)
+            cls = " class='score'" if score else (" class='work'" if work else "")
+            out.append("<table%s><thead><tr>%s</tr></thead><tbody>" % (cls, "".join("<th>%s</th>" % inline(c) for c in body[0])))
             for r in body[1:]:
-                out.append("<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in r))
+                cells = []
+                for j, c in enumerate(r):
+                    if score and j == len(r) - 1 and not c.strip():
+                        cells.append('<td class="box"><span>0</span><span>1</span><span>2</span></td>')
+                    else:
+                        cells.append("<td>%s</td>" % inline(c).replace("____", '<span class="blank"></span>'))
+                out.append("<tr>%s</tr>" % "".join(cells))
             out.append("</tbody></table>"); continue
         if st.startswith(">"):
             flush()
             q = []
             while i < len(lines) and lines[i].strip().startswith(">"):
                 q.append(lines[i].strip().lstrip(">").strip()); i += 1
-            out.append("<blockquote>%s</blockquote>" % inline(" ".join(q))); continue
+            text = "\n".join(q)
+            m = re.match(r"\*\*([^*]+?)\.?\*\*\s*", text)
+            kind = CALLOUTS.get(m.group(1).strip().rstrip(".").lower()) if m else None
+            if kind:
+                rest = text[m.end():]
+                inner = "".join("<p>%s</p>" % inline(p.replace("\n", " ")) for p in re.split(r"\n\s*\n|\n(?=[-*] )", rest) if p.strip())
+                out.append('<div class="callout c-%s"><div class="lab">%s</div>%s</div>' % (kind, inline(m.group(1)), inner))
+            else:
+                out.append("<blockquote>%s</blockquote>" % inline(" ".join(q)))
+            continue
         m = LIST.match(ln)
         if m:
             flush()
@@ -277,16 +348,90 @@ td { border-bottom: 1px solid var(--rule); padding: 5px 6px; vertical-align: top
 tbody tr:nth-child(even) td { background: var(--soft); }
 blockquote { margin: 6px 0 8px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--soft); font-style: italic; }
 .foot { margin-top: 18px; font-size: 8pt; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 6px; }
+/* v2 layout, 2026-11-20 (EDITION-SPEC.md): cover page, contents, callouts, stats, scorecard, worksheet, back page */
+.pb { break-after: page; height: 0; }
+.coverpage { height: 9.3in; display: flex; flex-direction: column; justify-content: space-between; break-after: page;
+             border-left: 10px solid var(--accent); padding: 0.3in 0 0.2in 0.45in; box-sizing: border-box; }
+.coverpage .top { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.coverpage .big { font-size: 34pt; line-height: 1.06; font-weight: 700; color: var(--accent); margin: 0 0 14px; letter-spacing: -.01em; }
+.coverpage .sub { font-size: 14pt; line-height: 1.35; color: #2b3340; max-width: 5.6in; }
+.coverpage .who { margin-top: 22px; font-size: 10pt; color: var(--muted); max-width: 5.4in; }
+.coverpage .prep { margin-top: 18px; font-size: 12pt; font-weight: 600; color: var(--ink); }
+.coverpage .mark { font-size: 9.5pt; color: var(--muted); }
+.coverpage .mark b { color: var(--accent); font-size: 11pt; }
+.coverpage .conf { align-self: flex-start; font-size: 8pt; color: #8a1c1c; border: 1px solid #8a1c1c; padding: 2px 7px; border-radius: 3px; letter-spacing: .08em; text-transform: uppercase; }
+.toc { break-after: page; }
+.toc h2 { border: 0; font-size: 16pt; }
+.toc ol { list-style: none; padding: 0; counter-reset: c; }
+.toc li { counter-increment: c; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 10.5pt; }
+.toc li::before { content: counter(c, decimal-leading-zero); color: var(--accent); font-weight: 700; margin-right: 12px; }
+.callout { break-inside: avoid; margin: 10px 0 12px; padding: 9px 12px 7px; border-radius: 4px; border: 1px solid var(--rule); background: #fff; }
+.callout .lab { font-size: 7.8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 3px; }
+.callout p { margin: 3px 0; }
+.c-win { border-left: 5px solid #1d7a4f; background: #f1f8f4; } .c-win .lab { color: #1d7a4f; }
+.c-warn { border-left: 5px solid #a3361c; background: #fbf2ef; } .c-warn .lab { color: #a3361c; }
+.c-num { border-left: 5px solid var(--accent); background: var(--soft); } .c-num .lab { color: var(--accent); }
+.c-ai { border-left: 5px solid #6b4fa3; background: #f5f2fa; } .c-ai .lab { color: #6b4fa3; }
+.c-eg { border-left: 5px solid #8a6d1d; background: #faf6ea; } .c-eg .lab { color: #8a6d1d; }
+.c-rule { border-left: 5px solid #444; background: #f6f6f6; } .c-rule .lab { color: #444; }
+.stats { display: flex; gap: 10px; margin: 10px 0 12px; break-inside: avoid; }
+.stat { flex: 1; border-top: 3px solid var(--accent); background: var(--soft); padding: 8px 10px; }
+.stat .n { font-size: 20pt; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.stat .t { font-size: 9pt; margin-top: 3px; } .stat .s { font-size: 7.5pt; color: var(--muted); margin-top: 3px; }
+table.score td.box { white-space: nowrap; width: 1.1in; }
+table.score td.box span { display: inline-block; width: 18px; height: 16px; border: 1px solid #9aa1ad; margin-right: 4px; text-align: center; font-size: 7.5pt; line-height: 16px; color: #6b7280; }
+.blank { display: inline-block; min-width: 0.9in; border-bottom: 1px solid #6b7280; height: 1em; }
+table.work td { padding: 7px 6px; }
+.backpage { break-before: page; height: 9.2in; display: flex; flex-direction: column; justify-content: center;
+            border-left: 10px solid var(--accent); padding-left: 0.45in; box-sizing: border-box; }
+.backpage .big { font-size: 26pt; font-weight: 700; color: var(--accent); line-height: 1.12; margin-bottom: 14px; }
+.backpage p { font-size: 11.5pt; max-width: 5.4in; }
+.backpage .btn { display: inline-block; margin: 16px 0 8px; padding: 10px 18px; background: var(--accent); color: #fff; font-weight: 600; border-radius: 4px; text-decoration: none; word-break: normal; }
+.backpage .small { font-size: 9pt; color: var(--muted); }
 """
 
 
-def to_html(md: str, title: str, final: bool) -> str:
+def cover_html(meta: dict, title: str, final: bool, company: str = "") -> str:
+    head, sep, tail = title.partition(":")
+    big = meta.get("title") or (head if sep else title)
+    sub = meta.get("subtitle") or (tail.strip() if sep else "")
+    badge = "" if final else '<div class="conf">Draft · not yet published</div>'
+    who = meta.get("audience", "")
+    prep = f'<div class="prep">Prepared for {H.escape(company)}</div>' if company else ""
+    return (f'<div class="coverpage"><div>{badge}<div class="top">{H.escape(meta.get("kicker") or "Auctus Systems & Ops · Free playbook")}</div></div>'
+            f'<div><div class="big">{inline(big)}</div><div class="sub">{inline(sub)}</div>'
+            f'{"<div class=who>For " + inline(who) + "</div>" if who else ""}{prep}</div>'
+            f'<div class="mark"><b>Auctus Systems &amp; Ops</b><br>auctussystemsops.com</div></div>')
+
+
+def toc_html(body_html: str) -> str:
+    items = [re.sub(r"<[^>]+>", "", h) for h in re.findall(r"<h2>(.*?)</h2>", body_html)]
+    items = [i for i in items if i.strip().lower() not in ("sources", "contents")]
+    if len(items) < 4:
+        return ""
+    return '<div class="toc"><h2>Contents</h2><ol>%s</ol></div>' % "".join(f"<li>{H.escape(H.unescape(i))}</li>" for i in items)
+
+
+def back_html(slug: str) -> str:
+    url = BOOKING.format(slug=slug or "core")
+    return ('<div class="backpage"><div class="big">Want a second set of eyes on your numbers?</div>'
+            "<p>Book the free 20-minute call. Bring your scorecard and the worksheet, even half filled in. We'll go "
+            "through them with you and tell you which leak to fix first, and whether it's a job for your own team.</p>"
+            f'<a class="btn" href="{url}">Book the free 20-minute call</a>'
+            f'<p class="small">{url}</p><p class="small">Auctus Systems &amp; Ops · auctussystemsops.com</p></div>')
+
+
+def to_html(md: str, title: str, final: bool, meta: dict | None = None, company: str = "") -> str:
+    meta = meta or {}
+    md = re.sub(r"(?m)^\*\*Prepared for .+?\.\*\*\s*$", "", md)          # shown on the cover instead
     body = md_html(md)
-    badge = "" if final else '<span class="conf">Draft · not yet published</span>'
-    body = re.sub(r"^<h1>(.*?)</h1>", lambda m: f'<div class="cover">{badge}<div class="kicker">Auctus Systems &amp; Ops · '
-                  f'Free playbook</div><h1>{m.group(1)}</h1></div>', body, count=1)
+    m = re.match(r"\s*<h1>(.*?)</h1>", body)
+    h1 = H.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else title
+    if m:
+        body = body[m.end():]
+    page = cover_html(meta, h1, final, company) + toc_html(body) + body + back_html(meta.get("slug", ""))
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>{H.escape(title)}</title><style>{CSS}</style>"
-            f"</head><body>{body}<div class='foot'>Auctus Systems &amp; Ops · auctussystemsops.com</div></body></html>")
+            f"</head><body>{page}</body></html>")
 
 
 def edge() -> str:
@@ -297,12 +442,12 @@ def edge() -> str:
     raise SystemExit("Microsoft Edge not found: needed to print the PDF")
 
 
-def render(md: str, name: str, final: bool) -> Path:
+def render(md: str, name: str, final: bool, meta: dict | None = None, company: str = "") -> Path:
     OUTDIR.mkdir(parents=True, exist_ok=True)
     title = re.search(r"(?m)^# (.+)$", md).group(1) if re.search(r"(?m)^# (.+)$", md) else name
     tmp = Path(tempfile.mkdtemp(prefix="playbook-"))
     page = tmp / "playbook.html"
-    page.write_text(to_html(md, title, final), encoding="utf-8")
+    page.write_text(to_html(md, title, final, meta, company), encoding="utf-8")
     pdf = OUTDIR / (re.sub(r'[<>:"/\\|?*]+', "-", name) + ("" if final else " (draft)") + ".pdf")
     subprocess.run([edge(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--user-data-dir={tmp / 'edge'}", f"--print-to-pdf={pdf}", page.as_uri()],
@@ -315,35 +460,46 @@ def render(md: str, name: str, final: bool) -> Path:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sector")
+    ap.add_argument("--edition", help="an industry edition slug (editions/<slug>.md)")
+    ap.add_argument("--sector", help="old name for --edition")
     ap.add_argument("--lead", help="deals.json id or company name (substring), or a bmw CSV company")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--md", action="store_true", help="also write the assembled markdown next to the PDF")
     a = ap.parse_args()
-    jobs = []
+    core = {"slug": "core", "kicker": "Auctus Systems & Ops · Free playbook · Generalist edition",
+            "audience": "CEOs, COOs and operating partners of US middle-market companies ($10M to $1B), "
+                        "multi-location service operators first"}
+
+    def ed_name(e: dict) -> str:
+        return re.sub(r"\s+", " ", (e.get("title") or f"The Four Leaks {e.get('title_suffix') or e['slug']}")).strip()
+
+    jobs = []                                   # (meta, edition-or-None, company, diagnosis, file name)
     if a.all:
-        jobs.append((None, "", "", "The Four Leaks at Scale"))
-        for s in sectors():
-            jobs.append((s, "", "", f"The Four Leaks at Scale {s.get('title_suffix') or '- ' + s['slug']}"))
+        jobs.append((core, None, "", "", "The Four Leaks at Scale"))
+        for e in editions():
+            jobs.append((e, e, "", "", ed_name(e)))
     elif a.lead:
         lead = find_lead(a.lead)
         if not lead:
             raise SystemExit(f"no lead matching {a.lead!r} in deals.json or bmw CSVs")
-        s = match_sector(lead)
+        e = match_sector(lead)
+        e = e if e and e.get("edition") else None
         diag = lead_diagnosis(lead["company"])
-        print(f"lead: {lead['company']} -> edition: {s['slug'] if s else 'generic'}"
+        print(f"lead: {lead['company']} -> edition: {e['slug'] if e else 'generalist (at scale)'}"
               f"{' + its own review diagnosis' if diag else ''}")
-        jobs.append((s, lead["company"], diag, f"The Four Leaks - prepared for {lead['company']}"))
+        jobs.append((e or core, e, lead["company"], diag, f"The Four Leaks - prepared for {lead['company']}"))
+    elif a.edition or a.sector:
+        e = read_edition(a.edition or a.sector)
+        jobs.append((e, e, "", "", ed_name(e)))
     else:
-        s = read_sector(a.sector) if a.sector else None
-        jobs.append((s, "", "", f"The Four Leaks at Scale {s.get('title_suffix') or '- ' + s['slug']}" if s else "The Four Leaks at Scale"))
-    for s, company, diag, name in jobs:
-        md = assemble(s, company, diag)
+        jobs.append((core, None, "", "", "The Four Leaks at Scale"))
+    for meta, e, company, diag, name in jobs:
+        md = assemble_edition(e, company, diag) if e else assemble(None, company, diag)
         left = re.findall(r"<!-- sector:\w+ -->", md)
         if left:
             raise SystemExit(f"unfilled markers: {left}")
-        pdf = render(md, name, a.final)
+        pdf = render(md, name, a.final, meta, company)
         if a.md:
             pdf.with_suffix(".md").write_text(md, encoding="utf-8")
         print("pdf:", pdf)

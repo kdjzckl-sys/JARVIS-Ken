@@ -54,7 +54,7 @@ None. The single apply_now program is drafted.
 - Entity: none exists. No listed form requires one; EO is silent. Write "Kenneth Lionel, doing business as Auctus Systems & Ops", never LLC.
 - First paid client: $0 collected (os/auctus/MEMORY.md, 2026-11-20). The 2026-08-24 $3,000 was never paid. Blocks EO GSEA.
 - Pipeline status after 2026-11-02 not on disk; Kenneth states what can be quoted.
-- Portfolio slot: Pirates Pitch, LaunchPad, UPitchNJ are SHU-gated; Kenneth picks Auctus or Alt. Ego per program. Alt. Ego fit not judged here; needs its own pass.
+- Portfolio slot: Pirates Pitch, LaunchPad, UPitchNJ are SHU-gated. Kenneth 2026-11-20: "it depends" - he picks Auctus or Alt. Ego per program when each opens, so draft whichever he names then. Alt. Ego fit not judged here; needs its own pass.
 - GPA unsettled (3.8 vs 3.9): leave off every form.
 - Pirates Pitch entry is an email to the CIE Director; Kenneth sends it.
 

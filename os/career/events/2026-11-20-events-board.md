@@ -4,6 +4,25 @@
 - Open this week: 1 (Startup Grind, today). Nothing else dated 11-21 to 11-22.
 - Total cost of top picks: $20 minimum (top 5 by score: ODSC AI Summit $0 Open Pass, Founder/VC Dinner $20, AI Founders Supper Club $0, Consumer Tech Day $0, Founders Mixer $0 lowest tier). ODSC, Supper Club and Consumer Tech Day need approval. Calendar not readable, so conflicts come from class schedule only.
 
+## 0. Free only (Kenneth, 2026-11-20: "for events it should be free")
+
+Go list, free and no class conflict:
+
+| Date | Time | Event | How it's free | Catch |
+|---|---|---|---|---|
+| 11-20 | 17:00 | Startup Grind Tech Happy Hour | free (GarysGuide; Luma lists no price) | tonight |
+| 12-02 | 17:45 | Startup Networking Founders/Investors/Talent Mixer | $0 tier | 21+ |
+| 12-03 | 18:30 | Ugly Talk: Raise Your First Round | free tech-founder ticket | approval; 2-4 spots left |
+| 12-10 | 17:00 | Founder/VC Dinner at Oppenheimer | free via Founders Bay (approval); $20 otherwise | overlaps 1PB; only bank tie |
+| 12-10 | 17:30 | 1PB Founder Pitch Night ($5K) | free | 21+; pitch apps due 12-06 |
+| 12-16 | 18:00 | For The Firsts Year Two Mixer | free | approval |
+
+Free but clashes with a class: Consumer Tech Day 12-03 (BITM2701), ODSC Open Pass 12-02/03 (approval, small fee possible), AI Founders Supper Club 12-08 (PHIL1125).
+
+Price not stated, confirm $0 before registering: Health Frontier hackathon 12-04/05 (approval closes 11-24), Ship 'n Run 12-04, Partnership Awards 12-09, AI Tinkerers demo day 12-17, AI Summit hackathon 12-09/10.
+
+Off the list as paid: both Marshall chess events 11-27, Startup Pitch Mixer 12-02 ($22), AI Demo Night 12-10 ($8), AI Dev NYC. Their prep cards stay on disk unused. Sections 1-3 below are the pre-filter view.
+
 Owner OS: career = OUTCRY, altego = PRISM, auctus = TORQUE, forge = ANVIL. Prep cards are in `os/career/events/2026-11-20/`; "none" = no card built.
 
 ## 1. This week

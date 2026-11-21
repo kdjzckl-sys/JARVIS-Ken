@@ -78,7 +78,7 @@ ATS 2026-11-12, measured on the older build and not yet re-run on the 11-20 rebu
 
 ### Cover letter: optional field, attach it (314 words; drafted 2026-11-12 to `os/career/cover-letters/PLAYBOOK.md`, revised once after review, Hall Street Fund sentence updated 2026-11-20)
 
-*Paste into the "Cover Letter" text box. **Do not attach the existing cover-letter PDF** (`Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Bridgewater.pdf`, built 2026-11-12): it is stale and still says "where I pitch healthcare ideas". Rebuild it from this section first (`python os/career/cover-letters/build_pdf.py bridgewater-investment-associate-intern-2028 --firm "Bridgewater"`), then attach the new PDF. "Sophomore" is Kenneth-stated (the brief, and every house letter). The attached resume page prints no class year. "18.5 points … on the meetings where the Fed actually moved" is recall on moves, per `Downloads\fomc-engine\README.md` ("18.5 points of recall"). The page prints the 18.5.*
+*Paste into the "Cover Letter" text box, or attach `Downloads\resume-2026-08\Lionel, Kenneth Cover Letter - Bridgewater.pdf`: it was rebuilt 2026-11-20 from this section (`python os/career/cover-letters/build_pdf.py bridgewater-investment-associate-intern-2028 --firm "Bridgewater"`) and says "where I pitch industrials ideas". "Sophomore" is Kenneth-stated (the brief, and every house letter). The attached resume page prints no class year. "18.5 points … on the meetings where the Fed actually moved" is recall on moves, per `Downloads\fomc-engine\README.md` ("18.5 points of recall"). The page prints the 18.5.*
 
 > Dear Bridgewater Recruiting Team,
 >
