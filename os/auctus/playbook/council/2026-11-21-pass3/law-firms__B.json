@@ -1,0 +1,39 @@
+{
+ "slug": "law-firms",
+ "seat": "B",
+ "persona": "COO of a 110-lawyer New York City firm who doubts any consultant understands law-firm intake and conflicts",
+ "scores": {"relevance": 8, "accuracy": 7, "usefulness": 7, "credibility": 6, "clarity": 7, "length": 7, "design_structure": 7, "pull_to_call": 5},
+ "overall": 7,
+ "book_call": "maybe",
+ "why": "This is closer to how our intake and conflicts desk actually runs than I expected. The partner sitting on a hit, escalating an aged hit to conflicts counsel, pre-open time that never gets billed and the 1.18 risk in a holding message are all real, and I would forward Leak 1 to my director of intake. But it skips waivers, overstates two rules, sizes the problem at $64,800 a year for a firm billing over $100M and never says who you are, so I take the call only if my GC clears the export and you show me you have done this inside a firm.",
+ "wrong_for_my_industry": [
+  "'That is New York's text, so check your own state's rule. [NY Rule 1.18]' -> The text of Rule 1.18 defines duties to prospective clients and screening. It does not say to tell them you do not represent them or to ask them not to send confidential documents. That is practice guidance drawn from the rule and its comments, and calling it 'New York's text' is an overclaim my GC would catch in one read.",
+  "'Draft the engagement letter from the form once the search clears. New York requires one.' -> 22 NYCRR Part 1215 has exceptions that matter at my size: fees under $3,000, and services of the same general kind previously rendered to and paid for by the client, which covers most of our repeat institutional work. It also allows the letter within a reasonable time after work starts. Cite Part 1215 and say 'for most new clients'.",
+  "'Intapp, Elite, Aderant and Clio can route an intake form and flag a hit.' -> Clio is a small-firm tool, and its conflict check is a name search, not a routed hit review. A 110-lawyer firm runs Intapp with Elite 3E or Aderant. Putting Clio next to Intapp tells me you are not sure who you are writing for.",
+  "'ABA Opinion 512 requires informed consent for self-learning tools.' -> ABA formal opinions are advisory and do not bind a New York firm. For a NYC reader the closer guidance is the NYC Bar's own generative AI opinion and the NYSBA AI task force report.",
+  "'The chain from request to matter number' -> It leaves out the step that holds most of our matters. A real hit often needs a waiver from an existing client (informed consent confirmed in writing under Rule 1.7), a business-conflict review or an ethical screen. 'A partner reviews each real hit' makes that sound like a sign-off, but it is often a week of negotiation with another client. New-client acceptance (credit and KYC/sanctions) also runs alongside it.",
+  "'Share written off or never entered (E) | Write-off and transfer reports' -> Time that was never entered is in no report, and C (hours before the open) only counts time that was entered. The input as labeled cannot be pulled, and the result is a floor, not an estimate.",
+  "Precall 'the dates the request came in' -> The first timestamp in our intake system is when the form is submitted. Your own Leak 1 says the request sits in a partner's email before the form exists, so the export you ask for cannot measure the stage you say leaks most."
+ ],
+ "missing": [
+  "Who 'we' are, and any evidence you have done this inside a law firm: a role, a number of firms, one before and after. No slide has it.",
+  "Waivers, consents and ethical screens as their own intake stage, with the days they typically add.",
+  "Lateral-hire conflicts, which are a large share of conflicts-desk load at a NYC midsize firm.",
+  "A size for the other three leaks. Only pre-open time is costed. At my size the money is in e-billing rejections, pre-bill write-downs and clients lost over Leaks 2 to 4.",
+  "Where e-billing rejections actually come back from (Legal Tracker, CounselLink, Collaborati and the like) and LEDES/UTBMS by name. The deck mentions task codes but stops there.",
+  "How court notices reach individual attorney inboxes: NYSCEF and ECF notices sent to the attorney of record, which is why they miss docketing.",
+  "A data-handling line for the precall export: who reads it, where it is stored, when it is deleted, and whether you sign an NDA. My GC asks this before anything leaves the intake system.",
+  "Any benchmark or range for median days from request to matter open, so I know whether my number is bad.",
+  "A 'where your system stops' slide for Leak 4 (client portal, CRM) to match the other three leaks."
+ ],
+ "top_fixes": [
+  {"rank": 1, "where": "The free 20-minute call", "fix": "Add a data-handling line: dates only, no matter descriptions, who reads it, deleted after the call, NDA on request. Say what to send when the request date is not in the system, for example the form date plus the partner's estimate of when the request arrived. Merge this slide with the rendered closing slide so the ask is not made twice.", "why": "Nothing leaves my intake system without GC sign-off, so an ask with no handling terms dies in my inbox. As written, the export also cannot capture the stage the deck says leaks most."},
+  {"rank": 2, "where": "The chain from request to matter number", "fix": "Add a waiver/consent and ethical-screen step between hit review and the engagement letter. Replace the bare '2. Intake form.' with what the form must hold: client and related entities, adverse parties, practice-group approval, credit and KYC.", "why": "That is the step that holds my matters for a week. Leaving it out is exactly how I can tell a consultant has never sat with a conflicts department."},
+  {"rank": 3, "where": "Invented example / What time worked before a matter opens costs you", "fix": "Size the example for the stated audience: NYC realized rates nearer $600 to $800, more matters a month. Add a second line costing e-billing rejections and write-downs from Leak 3. Relabel E as 'share written off at transfer' and add a footnote that never-entered time makes the result a floor.", "why": "$64,800 a year does not earn a meeting at a firm my size. An honest floor that is bigger would."},
+  {"rank": 4, "where": "A holding message can imply you took the matter", "fix": "Change 'That is New York's text' to 'Drawn from NY Rule 1.18 and its comments.' Cite 22 NYCRR Part 1215 and its repeat-client exception on the engagement-letter step, and Rule 1.4 on the Leak 4 slide. On the automation slide, say ABA 512 is advisory and point to New York's own guidance.", "why": "A law-firm reader checks you on the rules first. One overclaim and I discount every other slide."},
+  {"rank": 5, "where": "Quote slides opening each leak", "fix": "Cut the four composite-quote slides. Use one of the freed slides to say who is behind this, what law-firm intake or billing work you have done, and one real number from it.", "why": "Invented quotes carry no weight with me, however honestly they are labeled. Not knowing who you are is the main reason I would hold off on the call."}
+ ],
+ "best_part": "The 'Where your system stops' split in Leak 1 ('A partner sits on a hit for four days. Audit who acts on each alert. Do not buy a new alert.') with the step that escalates an aged hit to conflicts counsel or the intake committee. That is the line that made me think you have seen the inside of a firm.",
+ "cut": "The four composite-quote slides. They are invented, labeled as invented, and the section titles already make the point.",
+ "stopped_reading_at": "Leak 4: A client who has to ask for an update is already unhappy (skimmed to the scorecard, then read the calculator and the call slide)"
+}

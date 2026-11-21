@@ -63,14 +63,13 @@ if ($FixAsks) {
       $sig = ''
       $cut = $body.IndexOf("`n--`n")
       if ($cut -ge 0) { $sig = $body.Substring($cut + 1); $body = $body.Substring(0, $cut) }
-      $body = $body -replace ",?\s*and that.s exactly what we set AI up to do\.", '.'
-      $body = $body -replace ",\s*and in 20 minutes I can point out the two or three that AI can take over first\.", '.'
+      $body = [regex]::Replace($body, $CLAUSE, '.')
       $paras = @($body.Trim() -split "`n\s*`n")
       $out = New-Object System.Collections.Generic.List[string]
       $added = $false; $touched = $false
       foreach ($p in $paras) {
         $sents = [regex]::Split($p.Trim(), '(?<=[.?!])\s+(?=[A-Z])')
-        $keep = @($sents | Where-Object { $_ -notmatch $ASKRX })
+        $keep = @($sents | Where-Object { $_ -notmatch $ASKRX -and $_ -notmatch $PITCH })
         if ($keep.Count -ne $sents.Count) { $touched = $true }
         if ($keep.Count -eq 0) {
           if (-not $added) { $out.Add($NEW); $added = $true }
@@ -83,4 +82,14 @@ if ($FixAsks) {
         Write-Output "----- [$($f.Name)] $($it.Subject)"
         Write-Output $newText
         $shown++
-      } 
+      } else {
+        Write-Output ("{0}  [{1}]  {2}" -f ($(if ($Apply) { 'fixed' } else { 'would fix' })), $f.Name, $it.Subject)
+      }
+      if ($Apply) {
+        $it.HTMLBody = To-Html ($newText + "`n`n" + $sig.Trim())
+        $it.Save()
+      }
+    }
+  }
+}
+Write-Output ("done: {0} draft(s) {1} (nothing sent)" -f $changed, $(if ($Apply) { 'changed' } else { 'to change' }))

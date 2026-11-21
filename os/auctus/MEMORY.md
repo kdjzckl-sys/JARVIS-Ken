@@ -627,3 +627,11 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
     - ADV 2A / Form CRS (RIA), intake timestamps (law), realization / WIP (CPA).
     - Google reviews fit only home-services and the multi-location generalist.
   - The 11-21 overnight batch stalled because the box slept: 20 seats lost; relaunched in batches.
+- 2026-11-21: Kenneth (twice): outreach "should sound like a conversation rather than a pitch every time I email them". Done in SHU Outlook, nothing sent (outreach/redraft_build.py + redraft.ps1):
+  - 14 drafts rewritten: Monday's 5 follow-ups, the 3 first emails, the 6 touch-2s.
+  - All 61 "Auctus send 1-4" first emails rewritten: every Calendly link and "20 minutes / pick a time" ask removed, the pitch clauses cut ("and we set up AI that...", "I can show you..."), closing line "I'd love to get on the phone sometime and hear how it's going." Rescan: 0 asks, 0 pitch lines left.
+  - followup.py sector_for: the analyst notes ("landlord", "HOA") are now only a fallback after company name/source and the playbook matcher.
+- 2026-11-21: Pass-3 council (30 seats, council/2026-11-21-pass3/): medians 7 in 9 of 10 decks (at-scale 6). Book the call 0 yes / 29 maybe / 1 no (pass 2: 0/25/4; pass 1: 0/14/7). pull_to_call 5-6.
+  - Dominant remaining fix (14 of 30): the pre-call data ask needs ONE line (strip names / summary export OK, NDA on request, who reads it, deleted after the call).
+  - That conflicts with Kenneth's 11-21 removal of the data section, so it is his call.
+  - Next most common: who we are / proof, and costing every leak.
