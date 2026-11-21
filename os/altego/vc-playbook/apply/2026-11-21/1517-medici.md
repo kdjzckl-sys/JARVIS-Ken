@@ -94,7 +94,7 @@ Thank you for your time.
 Kenneth Lionel
 [FILL: your sending email and phone, if you want them in the signature]
 
-(71 words, body only)
+(70 words including greeting, excluding bracketed instructions and the signature line below — no limit is published for this field)
 
 ---
 
