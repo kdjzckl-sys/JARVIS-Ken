@@ -284,7 +284,31 @@ def collect(trade: str, area: str, places: int, max_low: int, min_reviews: int, 
             "gated": gated, "businesses": out}
 
 
-def finish(raw: dict, promote: int) -> None:
+def collect_lead(name: str, area: str, max_low: int, headless: bool) -> dict:
+    """One named business (a pipeline lead before its call): no chain, known, or size filters, one listing only.
+    Kenneth 2026-11-21: the pre-call review read "should be handled by the review miner"."""
+    import gmaps
+    m = gmaps.Maps(headless=headless)
+    out, hits, gated = [], [], None
+    try:
+        hits = m.search(f"{name} {area}", limit=3)
+        key = common.norm_key(name)
+        pick = next((h for h in hits if common.norm_key(h["name"]) == key), hits[0] if hits else None)
+        if pick:
+            try:
+                b = m.place(pick["url"], max_low=max_low)
+                out.append(b)
+                print(f"  {b['name'][:40]:40} {b.get('rating')}* ({b.get('review_count')})  low read: {len(b.get('low_reviews', []))}")
+            except gmaps.Gated as e:
+                gated = {"read": 0, "at": pick["name"], "why": str(e)}
+                print(f"  ! STOPPED: {e}. Google's sign-in wall is up; retry later.")
+    finally:
+        m.close()
+    return {"trade": "lead", "area": f"{name}, {area}", "run": dt.date.today().isoformat(), "searched": len(hits),
+            "skipped": {}, "gated": gated, "businesses": out}
+
+
+def finish(raw: dict, promote: int, stage: bool = True) -> None:
     trade, area = raw["trade"], raw["area"]
     slug = "reviews-" + re.sub(r"[^a-z0-9]+", "-", f"{trade} {area}".lower()).strip("-")
     for b in raw["businesses"]:
@@ -324,6 +348,8 @@ def finish(raw: dict, promote: int) -> None:
     rows = [to_row(b, trade) for b in bizs if b["core_n"]]
     shipped = sum(1 for r in rows if r["gate_status"] == "shipped")
     print(f"[{slug}] {len(bizs)} read, {len(rows)} with leaks ({shipped} with a named owner) -> {md}")
+    if not stage:                     # a pipeline lead's pre-call read: the card is the product, nothing to stage
+        return {"read": len(bizs), "leaks": len(rows), "named": shipped, "report": str(md), "staged": ""}
     if not rows:
         print("  staged -> nothing (no leak rows, so no empty CSV)")
         return {"read": len(bizs), "leaks": 0, "named": 0, "report": str(md), "staged": ""}
@@ -351,7 +377,19 @@ def main() -> int:
     ap.add_argument("--gap", type=float, default=12.0, help="seconds between businesses (randomized +-30%%)")
     ap.add_argument("--target-gap", type=float, default=240.0, help="seconds between batch targets (randomized +-30%%)")
     ap.add_argument("--show", action="store_true", help="run the browser visibly")
+    ap.add_argument("--lead", help='one named business before its call, e.g. --lead "Petra Best Realty" --area "Perth Amboy NJ"')
     a = ap.parse_args()
+    if a.lead:
+        if not a.area:
+            ap.error("--lead needs --area (city and state)")
+        RAW.mkdir(parents=True, exist_ok=True)
+        print(f"reviewmine {dt.datetime.now():%Y-%m-%d %H:%M} | pre-call read: {a.lead} / {a.area}")
+        raw = collect_lead(a.lead, a.area, a.reviews, headless=not a.show)
+        rp = RAW / f"{raw['run']}-lead-{_slug({'trade': 'lead', 'area': a.lead + ' ' + a.area})}.json"
+        rp.write_text(json.dumps(raw, ensure_ascii=False, indent=1), encoding="utf-8")
+        res = finish(raw, 0, stage=False)
+        print(f"SUMMARY | {a.lead}: {res['read']} read, {res['leaks']} with leaks -> {res['report']}")
+        return 3 if raw.get("gated") else 0
     if a.from_raw:
         finish(json.load(open(a.from_raw, encoding="utf-8")), a.promote)
         return 0

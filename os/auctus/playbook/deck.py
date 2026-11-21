@@ -133,6 +133,16 @@ def title_of(body: list[str]) -> tuple[str, list[str]]:
     return "", body
 
 
+def lower_first(s: str) -> str:
+    """'Managing partners of ...' -> 'managing partners of ...' after 'For'; leaves acronyms ('COOs', 'CEOs') alone."""
+    return s[0].lower() + s[1:] if len(s) > 1 and s[0].isupper() and s[1].islower() else s
+
+
+def curly(s: str) -> str:
+    s = re.sub(r'(^|[\s(])"', "\\1\u201c", s)
+    return s.replace('"', "\u201d").replace("'", "\u2019")
+
+
 def texts(body: list[str]) -> list[str]:
     return [ln.strip() for ln in body if ln.strip()]
 
@@ -155,7 +165,7 @@ def slide(kind: str, body: list[str]) -> tuple[str, bool]:
         t = texts(body)
         fn = t[-1] if t and not t[-1].startswith(('"', "“")) else ""
         qs = [x for x in t if x != fn]
-        return ('<div class="qs">' + "".join(f'<div class="q">{I(q)}</div>' for q in qs) + "</div>"
+        return ('<div class="qs">' + "".join(f'<div class="q">{I(curly(q))}</div>' for q in qs) + "</div>"
                 + (f'<div class="fn">{I(fn)}</div>' if fn else "")), False
     title, rest = title_of(body)
     head = f"<h2>{I(title)}</h2>" if title else ""
@@ -217,7 +227,7 @@ def build(path: Path, final: bool) -> Path:
              + ("" if final else '<div class="draft">Draft</div>')
              + f'<div class="t">{R.inline(meta.get("title", slug))}</div>'
              + (f'<div class="sub">{R.inline(meta.get("subtitle", ""))}</div>' if meta.get("subtitle") else "")
-             + (f'<div class="aud">For {R.inline(meta.get("audience", ""))}</div>' if meta.get("audience") else ""))
+             + (f'<div class="aud">For {R.inline(lower_first(meta.get("audience", "")))}</div>' if meta.get("audience") else ""))
     out.append(wrap(cover, "cover", True))
     for kind, body in slides:
         inner, dark = slide(kind, body)

@@ -1381,3 +1381,36 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   Kenneth's action (send from the staged backlog); the crowded 11-23 day is flagged for the next
   pass that stages a new draft, so nothing new lands on top of it without checking first. Files
   written: `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-21 (goal-run).** Session flagged an active handoff-pulse memory
+  advisory (1358 MB free / 1500 MB floor, 97% commit) at the top of this invocation — no
+  subagents, workflows or renders started; direct tool calls only. No checklist box open (12/12).
+  Applied **les-00110** (newest in the ledger, seen 2026-11-20, never yet exercised — confirmed by
+  grep of this file and `state.md`, zero prior hits) rather than re-running the gate/queue sweep
+  the three 11-20 invocations already fully closed. `grep -c '^channel_verified:'
+  areas/network/contacts/*.md` found the field a standing CRM convention on 656 files; a
+  directory-wide absence check started but was **stopped deliberately** once the scope proved
+  large (dozens of mostly-legacy `entry: directed`/sheet-import files, e.g. `aaron-karl-van-kan.md`,
+  `alan-greco.md`, `boaz-weinstein.md`) — a full backfill is not a bounded single-pass increment
+  under this session's RAM constraint and would be exactly the kind of unscoped mass-edit this
+  file's own lessons warn against; flagging it here as a real, separate, future-pass finding
+  rather than attempting it. **Found the bounded, genuinely actionable instance of the same
+  defect: `jing-ma.md`, `louise-cohn.md`, `amanda-mcadams.md`** — all three sourced 2026-11-19 by
+  the same Markets Media WIF sourcing pass that, one day earlier (11-18), produced
+  `jacqueline-desautels.md` *with* `channel_verified`/`channel_source`/`currency_check` fully
+  populated. The three 11-19 files regressed on a convention the 11-18 batch from the identical
+  source and pipeline already held — not a stale legacy gap but a one-day regression on live,
+  still-unsent drafts. **Fixed by promoting content each file already stated in prose, not
+  inventing anything new:** Jing Ma — `channel_verified: none`, `channel_source` (no profile URL
+  retrieved, common-name caution already in the file's Pre-send check), `currency_check` (the
+  BrokerCheck-inapplicable note already in its Verification section); Louise Cohn —
+  `channel_verified: none`, `channel_source`, `currency_check` (the BrokerCheck CRD 7083970 line
+  already in its Verification section); Amanda McAdams — same three fields, `currency_check`
+  citing the BrokerCheck CRD 5818330 line already in its Verification section, `channel_source`
+  noting she is currently blocked behind `matthew-casamassima.md`. **A real verified increment —
+  a one-day regression caught and fixed on already-shipped, still-unsent drafts, with the larger
+  pre-existing legacy gap named but deliberately not attempted this pass** — not a new checklist
+  box (none open) and not a new draft (`draftsToday` unaffected — a frontmatter completeness fix,
+  not a new send-ready message). Nothing sent, queued, scheduled, or automated on any channel; no
+  LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains
+  Kenneth's action (send from the staged backlog). Files written: `jing-ma.md`, `louise-cohn.md`,
+  `amanda-mcadams.md`, `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.

@@ -449,3 +449,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-21): git cannot index `os/auctus/playbook/editions/accounting-firms.md` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-11-21 00:44] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-20-hunter-daily.md (turns=26, cost=$2.9183)
 [2026-11-21 00:47] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-21-appraisal-appeal-season-desk.md (turns=45, cost=$2.9429)
+[2026-11-21 01:23] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-21-pirate-alumni.md (turns=33, cost=$2.1662)

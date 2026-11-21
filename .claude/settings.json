@@ -126,7 +126,19 @@
       "Bash(*upload-pack*)",
       "PowerShell(*upload-pack*)",
       "Bash(*attr-source*)",
-      "PowerShell(*attr-source*)"
+      "PowerShell(*attr-source*)",
+      "Bash(*fsmonitor*)",
+      "PowerShell(*fsmonitor*)",
+      "Bash(*hooksPath*)",
+      "PowerShell(*hooksPath*)",
+      "Bash(*open-files-in-pager*)",
+      "PowerShell(*open-files-in-pager*)",
+      "Bash(*ext::*)",
+      "PowerShell(*ext::*)",
+      "Bash(*LESSOPEN*)",
+      "PowerShell(*LESSOPEN*)",
+      "Bash(*APPDATA*uv*)",
+      "PowerShell(*APPDATA*uv*)"
     ]
   },
   "hooks": {

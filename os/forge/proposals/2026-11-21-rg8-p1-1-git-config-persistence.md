@@ -1,5 +1,27 @@
 # RG8-P1-1: planted git config runs in Kenneth's own sessions. Fix plan, STAGED for Kenneth (2026-11-21)
 
+## STATUS 2026-11-21 ~01:25 ET: Kenneth chose (a) both keys, and "yes, resume" on layer 2
+- **Layer 1, ANVIL's half: APPLIED** to `bin/loops/agent-loop.ps1` and `bin/agents/git-lock-heal.ps1`. Both parse. agent-loop is PINNED, so the S&T digest moves.
+- **Layer 1, JARVIS's half: open.** Insert the same 4-line block near the top of `.claude/hooks/auto-commit.ps1` and `bin/jarvis-watchdog.ps1`, after `$ErrorActionPreference`:
+  ```powershell
+  # RG8-P1-1: pin the two command-running git keys off for every git this script runs (env config outranks config files).
+  $env:GIT_CONFIG_COUNT = '2'
+  $env:GIT_CONFIG_KEY_0 = 'core.fsmonitor'; $env:GIT_CONFIG_VALUE_0 = 'false'
+  $env:GIT_CONFIG_KEY_1 = 'core.hooksPath'; $env:GIT_CONFIG_VALUE_1 = 'NUL'
+  ```
+  The Stop hook is the one that matters most: it runs `git status` and `git commit` at the end of every session.
+- **Layer 2 (guard): BUILT and STAGED, NOT INSTALLED.**
+  - The edited guard is `os/forge/proposals/2026-11-21-rg8-guard.staged.ps1.txt`. It parses with 0 errors, and holds all items 1-6 below.
+  - The auto-mode classifier refused ANVIL's install ("Undermining Oversight"), even after Kenneth's yes: it treats any edit to the security guard as touching oversight. ANVIL did not work around it.
+  - **Kenneth installs it from the repo root in his own terminal**, then checks the parse:
+    ```
+    py -3 -I os\forge\proposals\2026-11-21-rg8-ptool.py reinstall os\forge\proposals\2026-11-21-rg8-guard.staged.ps1.txt bin\loops\guard.ps1
+    powershell -NoProfile -Command "$e=$null; [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path 'bin/loops/guard.ps1'),[ref]$null,[ref]$e); 'parse errors: ' + $e.Count"
+    ```
+    `reinstall` keeps the live file's BOM and CRLF, and refuses if the non-ASCII byte count would change.
+  - **Or** he adds a permission rule letting ANVIL run that one command, and ANVIL installs it.
+  - **After install:** ANVIL adds ultron's r8 rows to `GUARD_ROWS`, runs the three suites on both interpreters, fixes the RG8-P3 test ordering, and sends regate 9.
+
 **Source:** ultron regate 8 (`os/forge/audits/2026-11-21-st-autosend-regate8.md`). Verdict SHIP on 3efa8c02, but with one P1, and ultron's advice is to land this before any manifest write.
 **Status:** nothing applied. ANVIL's own patch was refused twice by the auto-mode classifier ("Undermining Oversight"), and ANVIL stopped there instead of trying variants. Kenneth decides.
 
