@@ -278,9 +278,9 @@ I could not find a sourced industry average, so fill in your own numbers, one po
 
 **Week 1: measure.** The VP of Operations has a coordinator pull the numbers. The owner or COO scores the firm. Change nothing yet.
 
-**Week 2: fix the biggest leak.** Pick the leak with the lowest percentage. A portfolio manager or office manager owns it. Start with one portfolio and keep another as a comparison.
+**Week 2: fix the biggest leak.** Pick the leak with the lowest percentage. A portfolio manager or office manager leads it. Start with one portfolio and keep another as a comparison.
 
-**Week 3: fix the second leak.** Another owner takes the next lowest. Keep the first fix running.
+**Week 3: fix the second leak.** A second lead takes the next lowest. Keep the first fix running.
 
 **Week 4: review.** Sit down for an hour with the baseline and the new numbers. Did the number move? Did the comparison portfolio move less? Is a person answering the replies?
 
@@ -293,7 +293,7 @@ If 60% or more of the complaints in one portfolio fall into one leak, start ther
 Automation speeds up a process. It does not create one. Check these first.
 
 1. **One source of truth.** Residents, owners, work orders and vendors live in one system, or in systems that sync.
-2. **A named owner per leak.** One person, not a committee. Coordinators and leasing agents turn over, so write the process down so it survives them.
+2. **A named lead per leak.** One person, not a committee. Coordinators and leasing agents turn over, so write the process down so it survives them.
 3. **Portfolio managers measured on it.** If no leak metric sits on their scorecard, the first busy week will switch it off.
 4. **Consent on file.** For every resident, owner and prospect who will get a text, you can show how they agreed and how they opt out, and your sending number is registered with carriers.
 5. **Someone answers the replies.** A fast text sets the expectation of a fast answer. You need coverage, an escalation path and an after-hours rule.
