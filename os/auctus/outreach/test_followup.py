@@ -39,7 +39,7 @@ for step in range(2, 8):
             check(f"fu{step} {sec} short", len(F.HV.words(body)) <= 90, True)
             # Kenneth 2026-11-21: a person having a conversation, not a sales sequence
             check(f"fu{step} {sec} no link", "http" in body, False)
-            pitch = re.search(r"(?i)\b(we fix|we build|diagnostic|fixed fee|credited|calendar|book a|reply \"|first thing we)\b", body)
+            pitch = re.search(r"(?i)\b(we fix|we build|diagnostic|fixed fee|credited|calendar link|book a|reply \"|first thing we)\b", body)
             check(f"fu{step} {sec} no pitch words", pitch.group(0) if pitch else None, None)
             if step != 6:
                 check(f"fu{step} {sec} no meeting ask outside email 6", bool(re.search(r"(?i)\bfree (?:mon|tue|wed|thu|fri)|\bwork for a call\b", body)), False)

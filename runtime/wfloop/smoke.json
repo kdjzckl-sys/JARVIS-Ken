@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-21",
+  "ok": true,
+  "result": {
+    "run_id": "wf_2375a8b4-c63",
+    "status": "completed",
+    "error": "",
+    "summary": "{\"status\":\"smoke-ok\",\"today\":\"2026-11-21\"}"
+  },
+  "driver": {
+    "timed_out": false,
+    "rc": 0,
+    "session_id": "03dfe214-ffb6-425f-8b18-574d5203dfb1",
+    "cost_usd": 0.3388234,
+    "is_error": false,
+    "subtype": "success",
+    "stderr": ""
+  }
+}

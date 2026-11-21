@@ -201,13 +201,13 @@
   "key": "ats/Bank of China MKD",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': ok boc      9.25pt  slack 0.60\"  Lionel, Kenneth Resume - Bank of China MKD.pdf",
   "opened": "2026-11-21 12:25",
   "owner": "",
   "seen": "2026-11-21 12:25",
-  "status": "open",
+  "status": "resolved",
   "title": "ats resume 'Bank of China MKD': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:25"
+  "updated": "2026-11-21 12:47"
  },
  "rd-536e54": {
   "auto_ok": true,
@@ -236,13 +236,13 @@
   "key": "standing/S&T (RBC Conduit)",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': ok rbc_conduit 10.25pt  Lionel, Kenneth Resume - S&T (RBC Conduit).docx   bottom slack 0.44\" | PDF: C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T (RBC Conduit).pdf",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:25",
-  "status": "open",
+  "seen": "2026-11-21 12:47",
+  "status": "resolved",
   "title": "standing resume 'S&T (RBC Conduit)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:25"
+  "updated": "2026-11-21 12:47"
  },
  "rd-5c1692": {
   "auto_ok": true,
@@ -271,13 +271,13 @@
   "key": "standing/MARKETS (Bank of China)",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "",
+  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:25",
-  "status": "open",
+  "seen": "2026-11-21 12:47",
+  "status": "deferred",
   "title": "standing resume 'MARKETS (Bank of China)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:25"
+  "updated": "2026-11-21 12:47"
  },
  "rd-6a8738": {
   "auto_ok": true,
@@ -306,13 +306,13 @@
   "key": "standing/STRATEGY",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "",
+  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:25",
-  "status": "open",
+  "seen": "2026-11-21 12:47",
+  "status": "deferred",
   "title": "standing resume 'STRATEGY': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:25"
+  "updated": "2026-11-21 12:47"
  },
  "rd-723d27": {
   "auto_ok": true,
@@ -341,13 +341,13 @@
   "key": "ats/Scotiabank IB",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "",
+  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:25",
-  "status": "open",
+  "seen": "2026-11-21 12:47",
+  "status": "deferred",
   "title": "ats resume 'Scotiabank IB': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:25"
+  "updated": "2026-11-21 12:47"
  },
  "rd-a23862": {
   "auto_ok": true,
@@ -376,13 +376,13 @@
   "key": "standing/S&T (Evercore ISI)",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "",
+  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:25",
-  "status": "open",
+  "seen": "2026-11-21 12:47",
+  "status": "deferred",
   "title": "standing resume 'S&T (Evercore ISI)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:25"
+  "updated": "2026-11-21 12:47"
  },
  "rd-dcd358": {
   "auto_ok": true,
@@ -411,13 +411,13 @@
   "key": "standing/IB (Scotiabank)",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "",
+  "note": "deferred by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': WINWORD.EXE is running",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:25",
-  "status": "open",
+  "seen": "2026-11-21 12:47",
+  "status": "deferred",
   "title": "standing resume 'IB (Scotiabank)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:25"
+  "updated": "2026-11-21 12:47"
  },
  "rd-fa9239": {
   "auto_ok": true,
@@ -446,13 +446,13 @@
   "key": "standing/BUYSIDE-SELLSIDE (PE)",
   "kind": "cmd",
   "llm_ok": false,
-  "note": "",
+  "note": "applied by OUTCRY on Kenneth's 'gpa 3.9 all across all resumes': ok buyside_pe 10.75pt  Lionel, Kenneth Resume - BUYSIDE-SELLSIDE (PE).docx   bottom slack 0.44\" | PDF: C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE (PE).pdf",
   "opened": "2026-11-21 12:25",
   "owner": "",
-  "seen": "2026-11-21 12:25",
-  "status": "open",
+  "seen": "2026-11-21 12:47",
+  "status": "resolved",
   "title": "standing resume 'BUYSIDE-SELLSIDE (PE)': no 'GPA: 3.9'; retired fact /Expected GPA/; retired fact /healthcare[- ]sector/; retired fact /GPA:?\\s*(?:3\\.7|3\\.8)(?!\\d)/",
-  "updated": "2026-11-21 12:25"
+  "updated": "2026-11-21 12:47"
  },
  "sp-495586": {
   "auto_ok": true,
