@@ -220,13 +220,12 @@ I will not give you an industry average. I found no source I trust. Every figure
 
 | Input | Where it lives | Your number |
 |---|---|---|
-| Qualified requests per month (L) | CRM or bid log | ____ |
-| Share answered late or never (M) | CRM timestamps | ____ % |
-| Share that would have booked a visit or bid (V) | CRM | ____ % |
-| Share of those that sign (W) | Estimate log | ____ % |
+| Invitations a year passed on by default or late (D) | Bid log | ____ |
+| Share you would have bid (V) | Bid log | ____ % |
+| Hit ratio on bids submitted (W) | Bid log | ____ % |
 | Average contract value (J) | Job cost | $ ____ |
 | Gross margin on that work (G) | WIP schedule | ____ % |
-| Share of missed jobs your crews had room to build (C) | Crew schedule | ____ % |
+| Share of those jobs you had PM, superintendent and bonding room to build (C) | Backlog and bonding | ____ % |
 | Slips a year with no notice (S) | Schedule vs actual | ____ |
 | Idle crew hours plus remobilization per slip (H) | Daily reports | $ ____ |
 | Extended general conditions per slip (E) | Job cost | $ ____ |
@@ -234,28 +233,32 @@ I will not give you an industry average. I found no source I trust. Every figure
 | Share of that cost never recovered (U) | Final CO vs cost | ____ % |
 | Average pending CO value outstanding (P) | Weekly CO report | $ ____ |
 | Your line-of-credit rate (r) | Bank | ____ % |
+| Retainage held past its earned date (R) | AR aging | $ ____ |
+| Average days it sat past that date (d) | AR aging | ____ |
 
-**Leak 1.** L x M x V x W x J x G x C = monthly margin not captured. An upper bound: not every missed caller would have hired you.
+**Leak 1.** D x V x W x J x G x C = yearly margin not captured. An upper bound: not every invitation you passed on would have been won.
 
 **Leak 2.** S x (H + E) = yearly cost. Add liquidated damages if a contract applies them.
 
 **Leak 3.** Margin eaten: K x U. Cash carried: P x r a year, which falls in proportion as you cut the days to bill.
 
-**Leak 4.** Retainage held past the date it was earned, times your line rate, for the days it sat. Price the rest from callbacks and lost repeat work only after you have a baseline.
+**Leak 4.** R x r x d / 365 = yearly carry on retainage held past its earned date. Price the rest from lost repeat work only after you have a baseline.
 
 **To the bottom line.** Recovered margin lands on overhead you already carry, so most of it reaches profit. If you or your banker value the firm on EBITDA, each recurring dollar recovered is worth that dollar times your multiple. I give no multiple.
 
 **The prize is the gap.** Take your best PM or division on each leak and ask what the others would recover at its rate. That beats any benchmark.
 
-> **Invented example.** Every input is made up to show the arithmetic. It is not a client, an average or a benchmark.
+> **Invented example.** A commercial firm with $70M of revenue and a 10% gross margin ($7M of gross profit). Every input is made up to show the arithmetic. It is not a client, an average or a benchmark.
 >
-> Remodel division: 60 requests a month (L), 25% late (M), half would book (V), 40% sign (W), $30,000 average (J), 25% margin (G). That is 3 jobs a month, $90,000 revenue, $22,500 margin. Crews had room for half (C), so $11,250 a month, $135,000 a year, as an upper bound.
+> Leak 1: 30 invitations passed on by default (D), 40% you would have bid (V), 15% hit ratio (W), $2,000,000 average contract (J), 10% margin (G). That is 1.8 jobs, $3,600,000 of revenue and $360,000 of margin. Room to build half (C): $180,000 a year, as an upper bound.
 >
-> Commercial division: 12 unannounced slips a year (S). Each costs $11,760 (3 idle days x 6 workers x 8 hours x $65, plus $2,400 to remobilize), or $141,120. Four also run $7,200 of extended general conditions, or $28,800. Total $169,920.
+> Leak 2: 12 unannounced slips a year (S). Each costs $11,760 (3 idle days x 6 workers x 8 hours x $65, plus $2,400 to remobilize), or $141,120. Four also run $7,200 of extended general conditions, or $28,800. Total $169,920.
 >
-> Changed work: $6,000,000 a year at cost (K), 6% never recovered (U): $360,000 of margin eaten. Pending CO value averages $1.8M (P) at an 8% line (r): $144,000 a year of carry. Cut the days to bill from 75 to 40 and pending value drops to about $960,000, freeing $840,000 and saving about $67,200 a year.
+> Leak 3: $6,000,000 a year of changed work at cost (K), 6% never recovered (U): $360,000 of margin eaten. Pending CO value averages $1,800,000 (P) at an 8% line (r): $144,000 a year of carry. Cut the days to bill from 75 to 40 and pending value drops to about $960,000, freeing $840,000 and saving about $67,200 a year.
 >
-> Margin and carry at these invented inputs: $135,000 + $169,920 + $360,000 + $67,200 = $732,120 a year, before the cost of fixing it.
+> Leak 4: $1,500,000 of retainage held 73 days past its earned date (R, d) at 8% (r): $24,000 a year.
+>
+> Margin and carry at these invented inputs: $180,000 + $169,920 + $360,000 + $67,200 + $24,000 = $801,120 a year, before the cost of fixing it. That is about 1.1% of revenue and 11.4% of gross profit.
 
 <!-- pagebreak -->
 
@@ -263,7 +266,7 @@ I will not give you an industry average. I found no source I trust. Every figure
 
 **Week 1: measure.** Owner: CFO or controller, with the COO. Pull the "number to pull" figures. Score the 16 questions. Name one owner per leak. Change nothing yet.
 
-**Week 2: fix the biggest leak.** Owner: that leak's owner. If you cannot decide, start with Leak 3 if any open job has changed work with no signed directive, or Leak 1 if residential callbacks take over a day. Start with your two worst PMs or divisions and keep the best two as a comparison.
+**Week 2: fix the biggest leak.** Owner: that leak's owner. If you cannot decide, start with Leak 3 if any open job has changed work with no signed directive, or Leak 1 if invitations sit more than two working days with no decision. Start with your two worst PMs or divisions and keep the best two as a comparison.
 
 **Week 3: fix the second leak.** Same method. Hold the third until the first two run a week.
 
@@ -279,8 +282,8 @@ Automation speeds up a process. It does not create one.
 
 1. **One source of truth.** Bids, jobs, change orders and billings live in one system or in systems that sync.
 2. **A named owner for each leak.** One person, not "the PMs."
-3. **Someone answers the replies.** A fast text sets up the expectation of a fast answer.
-4. **Consent.** Permission to text, and opt-out language on every text.
+3. **Someone owns each reply.** An RFI, a change event or an owner's email needs a named person and a due date.
+4. **Roles set in the system.** Who holds each RFI, change event and approval is set, not assumed.
 5. **A rate sheet and a cost code for change work.** A CO needs a standard price and a place for its cost from day one.
 6. **Contracts that say what you do.** Read your prime contracts and subcontracts for the directive, notice and pay-when-paid terms. Your attorney confirms the rule you give the field.
 7. **The field on board.** If the tool takes five minutes on a phone, it will not be used.
@@ -294,7 +297,7 @@ If four or more are false, fix them first. It is cheaper, and it is the real wor
 
 A diagnostic finds your leaks with your own data, before anyone proposes a build.
 
-**What we read.** The WIP schedule, job cost by cost code, the change order log with directive, approval and billing dates, pending CO aging, AR aging and retainage, the bid log, schedule against actual starts and Google reviews. We work from the systems you already run.
+**What we read.** The WIP schedule, job cost by cost code, the change order log with directive, approval and billing dates, pending CO aging, AR aging and retainage, the bid log, retainage by job and schedule against actual starts. We work from the systems you already run.
 
 **Who we talk to.** The owner or president, the controller or CFO, a project executive, a PM or estimator, a superintendent and whoever answers the phone.
 
@@ -312,31 +315,31 @@ I am not promising a result. I have no published results for this, and I will no
 
 Edit the brackets. None promise a result or a date the field has not confirmed. Have your attorney read anything that touches your contract.
 
-**1. Request text-back (Leak 1)**
+**1. Invitation acknowledgment (Leak 1)**
 
-"Sorry we missed you. This is [Name] at [Company]. What do you need help with? We will call you by [time]. Reply STOP to opt out."
+"Thank you for the invitation to bid [project]. We have it logged, and [Name] will confirm bid or no-bid by [date]. Questions in the meantime? Call [Name] at [number]."
 
-**2. Schedule change notice (Leak 2)**
+**2. Notice of delay (Leak 2)**
 
-"[Name], the [scope] start is moving from [date] to [new date] because of [reason]. Next step: [item]. Questions? Call [Name] at [number]."
+"[Name], this is written notice that the [scope] start on [project] is moving from [date] to [new date] because of [reason]. We reserve our right to request an adjustment of time under [contract section]. Next step: [item]. Call [Name] at [number]."
 
 **3. Directive or T&M sign-off (Leak 3)**
 
 "Hi [Name]. While working on [area] we found [issue] / you asked for [item]. Per your direction we will proceed on time and material, not to exceed $[amount], adding [X] days. Please sign the attached directive or today's T&M ticket. Pricing follows within [X] days."
 
-**4. Weekly job update (Leak 4)**
+**4. Owner update (Leak 4)**
 
-"[Name], your week. Done: [item]. Next week: [item]. Changed: [item and why, or 'nothing']. Open RFIs: [count and who holds them]. Photos attached. Questions? Call [Name] at [number]."
+"[Name], your update. Done: [item]. Next week: [item]. Changed: [item and why, or 'nothing']. Open RFIs: [count and who holds them]. Photos attached. Questions? Call [Name] at [number]."
 
 <!-- pagebreak -->
 
 ## The free 20-minute call: what you get
 
-**What to send before the call (optional).** Your office or location list.
+**What to send before the call.** Your pending change order log and last month's WIP report. A Procore or accounting export is fine. Retainage held by job helps too. Read-only exports are enough, and nothing needs to be shared in a live system.
 
-**What we do before it.** We read your public Google reviews and sort them into the four leaks. For commercial-heavy firms with few reviews, we start from whatever you send.
+**What we do before it.** We read both and age every pending change order. We look for changed work with no signed directive, change orders that waited weeks for approval and fade on the WIP that the change work explains. You do not need to clean anything first.
 
-**What you leave with.** Your top leak, its rough monthly cost on your numbers, and a straight answer on whether to fix it yourself or with help.
+**What you leave with.** Your biggest leak, what it costs on your numbers, and a straight answer on whether to fix it yourself or with help.
 
 No price here. The fee is fixed by size, quoted on the call and credited to the build.
 
@@ -346,17 +349,13 @@ No price here. The fee is fixed by size, quoted on the call and credited to the 
 
 All accessed 2026-11-20 and 2026-11-21.
 
-1. Telephone Consumer Protection Act, 47 U.S.C. 227. https://www.law.cornell.edu/uscode/text/47/227
-2. FTC, Cooling-Off Rule, 16 CFR Part 429. https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429 . $25 or more at the buyer's home; cancel until midnight of the third business day.
-3. NJ Division of Consumer Affairs, N.J.A.C. 13:45A-16.2 adoption notice. https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf . Contracts above $500 and changes in writing. One state's example.
-4. AIA A201-2017 General Conditions, copy published by the University of Wisconsin System, which carries modifications. https://www.wisconsin.edu/procurement/download/construction_contracts/A201-2017---220617.pdf . Sections 7.3.1, 7.3.6, 7.3.9, 15.1.3.1. Not AIA's unmodified form; check your own contract.
-5. NJ Prompt Payment Act, P.L. 2006, c.96. https://pub.njleg.gov/bills/2006/PL06/96_.HTM . 30 days after billing, 20-day objection, 10 days to pay subs.
-6. California Civil Code § 8811. https://california.public.law/codes/civil_code_section_8811 . 5% retention cap, contracts entered into on or after January 1, 2026.
-7. Procore support, Change Orders. https://support.procore.com/products/online/user-guide/project-level/change-orders . Vendor documentation.
-8. Buildertrend, Change Order Overview. https://buildertrend.com/help-article/change-order-overview/ . Vendor documentation.
-9. JobTread, Change Orders. https://www.jobtread.com/features/change-orders . Vendor claim.
-10. Foundation Software, Job Costing. https://www.foundationsoft.com/software/job-costing . Vendor claim.
-11. Sage, Intacct Construction WIP. https://www.sage.com/en-us/blog/construction-wip-reporting/ . Over and under billing automation for Sage Intacct; I could not confirm an equivalent in Sage 300 CRE.
-12. Anthropic privacy center. https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training . No training on commercial inputs or outputs by default, with feedback and opt-in exceptions.
+1. FTC, Cooling-Off Rule, 16 CFR Part 429. https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429 . $25 or more at the buyer's home; cancel until midnight of the third business day.
+2. NJ Division of Consumer Affairs, N.J.A.C. 13:45A-16.2 adoption notice. https://www.njconsumeraffairs.gov/Adoptions/hicado_110104.pdf . Contracts above $500 and changes in writing. One state's example.
+3. AIA A201-2017 General Conditions, copy published by the University of Wisconsin System, which carries modifications. https://www.wisconsin.edu/procurement/download/construction_contracts/A201-2017---220617.pdf . Sections 7.3.1, 7.3.6, 7.3.9, 15.1.3.1. Not AIA's unmodified form; check your own contract.
+4. NJ Prompt Payment Act, P.L. 2006, c.96. https://pub.njleg.gov/bills/2006/PL06/96_.HTM . 30 days after billing, 20-day objection, 10 days to pay subs.
+5. Procore support, Change Orders. https://support.procore.com/products/online/user-guide/project-level/change-orders . Vendor documentation.
+6. Foundation Software, Job Costing. https://www.foundationsoft.com/software/job-costing . Vendor claim.
+7. Sage, Intacct Construction WIP. https://www.sage.com/en-us/blog/construction-wip-reporting/ . Over and under billing automation for Sage Intacct; I could not confirm an equivalent in Sage 300 CRE.
+8. Anthropic privacy center. https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training . No training on commercial inputs or outputs by default, with feedback and opt-in exceptions.
 
 **Legal note.** This playbook is general information for contractors in the United States, not legal advice. Federal rules apply everywhere. Licensing, written-contract, retainage and prompt-payment rules differ by state, and an example from one state is an illustration, not the law where you operate. Commercial change directive, notice and claim terms come from your own contract. Talk to a licensed attorney before you change contracts or customer messaging.

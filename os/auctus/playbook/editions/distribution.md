@@ -140,11 +140,13 @@ Composites, not real quotes.
 
 **The quote expired.** An old quote is honored by accident, or refused after a rep said yes.
 
-**Cost moved.** A vendor cost increase, a mill increase or a tariff lands between quote and ship. The sell price stays and the margin shrinks, unseen until the month-end report. Freight works the same way: not on the quote, so it first shows on the invoice.
+**Cost moved.** A vendor cost increase, a mill increase or a tariff lands between quote and ship. The sell price stays and the margin shrinks, unseen until the month-end report. Freight works the same way: not on the quote, so it first shows on the invoice. The quieter version is a vendor increase that was never loaded. Cost-plus contracts then bill off a stale cost, and the margin report looks fine while you under-bill.
 
-Two related leaks sit nearby. A special pricing agreement (SPA) or vendor rebate you did not claim is margin you earned and did not collect. A late or wrongly costed claim may not pay back at all.
+**The claim was never filed.** A special pricing agreement (SPA), a vendor rebate or a ship-and-debit claim you did not file is margin you earned and did not collect. A late or wrongly costed claim may not pay back at all. In many distributors this is among the larger dollar leaks on price.
 
-> **The number to pull.** Invoice lines from the last 90 days where the price differs from matrix, contract or quote, from your override report or a quote-to-invoice comparison. Count them and add up the gross margin dollars given up. Add lines sold below a margin floor you set. A target I suggest: every override has a reason code and an approver, and the owner or GM sees the override report weekly.
+**The mismatch costs cash too.** An invoice that does not match the quote becomes a short-pay, a deduction or a credit memo, and adds days before you collect.
+
+> **The number to pull.** Invoice lines from the last 90 days where the price differs from matrix, contract or quote, from your override report or a quote-to-invoice comparison. Count them and add up the gross margin dollars given up. Add lines sold below a margin floor you set. Add the dollar value of rebate, SPA and ship-and-debit claims you were eligible for last quarter and did not file. A target I suggest: every override has a reason code and an approver, and the owner or GM sees the override report weekly.
 
 ### The fix, in order
 
@@ -153,8 +155,8 @@ Two related leaks sit nearby. A special pricing agreement (SPA) or vendor rebate
 3. Convert quotes in the ERP instead of retyping them. If they must come from a spreadsheet, load them.
 4. An expiry date on every quote and a rule for day 31.
 5. Freight and surcharges on the quote.
-6. A cost-change alert: when a vendor cost goes up, list the open quotes and orders priced below it.
-7. A monthly SPA and rebate check against claims filed.
+6. A cost-change rule: when a vendor cost goes up, load it, then list the open quotes and orders priced below it and the cost-plus contracts that did not move.
+7. A monthly reconciliation of rebate, SPA and ship-and-debit claims filed against the sales that qualify, owned by purchasing or accounts payable.
 
 > **Rule of thumb.** What your system already does, and where it stops. Epicor markets contract and matrix pricing for Prophet 21, with start and end dates (vendor brochure). Infor, NetSuite, Sage and Eclipse have price structures of their own. A matrix is only as good as its records. Check who maintains the contracts, whether an override needs a reason and whether a cost update flags the open quotes it touches.
 
@@ -212,7 +214,7 @@ Score each 0, 1 or 2. 0 means no. 1 means sometimes, or one person does it. 2 me
 | Quotes that close without an order carry a lost-sale reason that someone reviews. | Quote | |
 | Quotes are converted in the ERP, not retyped at order entry. | Quote | |
 | You give no firm date on a special-order line until the vendor acknowledges it. | Date | |
-| When a vendor's acknowledged date is later than your promise, a person is alerted that day. | Date | |
+| Open POs with no vendor acknowledgment are listed daily, and when an acknowledged date is later than your promise, a person is alerted that day. | Date | |
 | Backorders and partial shipments reach the customer the day you learn of them. | Date | |
 | A weekly report lists price overrides and below-floor lines, and a named person reads it. | Price | |
 | Contracts ending in the next 60 days are listed, and renewals are loaded on time. | Price | |
@@ -235,15 +237,30 @@ Want your lowest leak turned into a rough monthly figure? The free call at the e
 
 Money here means gross margin dollars, not revenue. A $3,000 order at 25 percent is $750. Every blank comes from your records.
 
-**Leak 1a: RFQs answered late.**
+Start with the price leak. It is the one you can measure to the dollar from a report you already own. The quote leak is a count of sales you may have lost, so it is an upper bound, not a total.
 
-| Input | Your number |
-|---|---|
-| RFQs per month (A) | ____ |
-| Share answered after a competitor, or after one business day (B) | ____ |
-| Hit rate on promptly answered RFQs (C) | ____ |
-| Gross margin dollars per won order (D) | ____ |
-| Monthly upper bound: A x B x C x D | ____ |
+**Leak 3: prices that moved.**
+
+| Input | Where it lives | Your number |
+|---|---|---|
+| Override and below-floor lines per month (H) | Price-override report | ____ |
+| Average gross margin dollars given up per line (J) | Same report | ____ |
+| Lines billed off an ended or unloaded contract (N) | Contract audit | ____ |
+| Average dollars missed per contract line (O) | Contract audit | ____ |
+| Rebate, SPA and ship-and-debit claims eligible and not filed, per month (P) | Claims against qualifying sales | ____ |
+| Monthly cost: H x J + N x O + P | | ____ |
+
+**Leak 1a: quotes sent late.**
+
+| Input | Where it lives | Your number |
+|---|---|---|
+| Quotes entered per month (A). Add RFQs by phone or text that never got entered. | Open quote report | ____ |
+| Share sent more than one business day after the request (B) | Entered and sent dates | ____ |
+| Hit rate on quotes sent promptly (C) | Quote-to-order history | ____ |
+| Gross margin dollars per won order (D) | Order history | ____ |
+| Monthly upper bound: A x B x C x D | | ____ |
+
+You cannot see when a competitor answered, so this counts only the one-business-day test.
 
 **Leak 1b: quotes that died with no second touch.**
 
@@ -254,15 +271,6 @@ Money here means gross margin dollars, not revenue. A $3,000 order at 25 percent
 | Share you would win with a second touch, from a test on 20 (G) | ____ |
 | Gross margin dollars per won order (D) | ____ |
 | Monthly upper bound: E x F x G x D | ____ |
-
-**Leak 3: prices that moved.**
-
-| Input | Your number |
-|---|---|
-| Invoice lines per month (H) | ____ |
-| Share priced below matrix, contract or quote (I) | ____ |
-| Average gross margin dollars given up per line (J) | ____ |
-| Monthly cost: H x I x J | ____ |
 
 **Leaks 2 and 4: rep time.**
 
@@ -275,15 +283,15 @@ Money here means gross margin dollars, not revenue. A $3,000 order at 25 percent
 
 Leak 2 also costs expedite freight and credits. Add them as a line if you track them.
 
-**From leak to profit.** Recovered gross margin is not profit. Take your yearly total and the share you think you can recover. Subtract the commission you pay on gross margin and any added freight or handling. What remains reaches the bottom line. If you value the business on EBITDA, multiply by your multiple. Your fixed costs are already paid, so recovered margin lands more cleanly than new sales.
+**From leak to contribution.** Recovered gross margin is not profit. Take your yearly total and the share you think you can recover. Subtract the commission your reps earn on gross profit and the added freight, picking and delivery cost. What remains adds to contribution. Card fees and bad debt come off too if they apply. Your fixed costs are already paid, so recovered margin lands more cleanly than new sales.
 
-> **Invented example.** Not a client, an average or a benchmark. A distributor gets 600 RFQs a month. 140 are answered after a competitor or past a day. 25 percent of promptly answered RFQs become an order, at $400 gross margin. Upper bound: 140 x 0.25 x $400 = $14,000 a month, or $168,000 a year. Suppose it recovers one third: $56,000. At 8 percent commission on gross margin, $4,480 goes to commission and $51,520 reaches the bottom line. At an invented multiple of 5, that is $257,600 of value. A second invented line: 19,000 invoice lines a month, 0.5 percent priced below matrix at $30 of margin each. 95 x $30 = $2,850 a month, or $34,200 a year. Your records give the real inputs.
+> **Invented example.** Not a client, an average or a benchmark. Price leak: 95 override and below-floor lines a month at $30 of margin each is $2,850. 20 lines billed off an unloaded contract at $45 is $900. $1,500 of eligible claims not filed. The total is $5,250 a month, or $63,000 a year, before any fix. Quote leak: a distributor enters 600 quotes a month and sends 140 of them more than a business day after the request. 25 percent of promptly sent quotes become an order, at $400 gross margin. Upper bound: 140 x 0.25 x $400 = $14,000 a month, or $168,000 a year. Suppose it recovers one third: $56,000. Take away an invented 20 percent commission on gross profit ($11,200) and 5 percent of the margin for freight and handling ($2,800). $42,000 a year adds to contribution. Your records give the real inputs.
 
 <!-- pagebreak -->
 
 ## Your first 30 days: measure, fix the biggest leak, fix the second, review
 
-**Week 1: measure.** Owner: the VP of operations or GM, with the controller. Pull the four "number to pull" figures. Score the 14 questions with the inside sales manager and the customer service lead. Tag six months of credit memos, price corrections and lost-sale notes to the four leaks.
+**Week 1: measure.** Owner: the VP of operations or GM, with the controller. Pull the four "number to pull" figures, starting with the price-override report and the list of open POs with no acknowledgment. Score the 14 questions with the inside sales manager and the customer service lead. Tag six months of credit memos, price corrections and lost-sale notes to the four leaks.
 
 **Week 2: fix the biggest leak.** Owner: the inside sales manager for quotes and prices, the customer service lead for dates and status. Do the first two fix steps and nothing else.
 
@@ -334,11 +342,11 @@ Edit them and send from the person named. Texts go only to people who agreed to 
 
 ## The free 20-minute call: what you get
 
-**What to send before the call (optional).** Your branch or warehouse list. An open quote report, if you are willing to share one, as a read-only export. We sign an NDA first.
+**What to send before the call.** A 90-day quote export from your ERP (Prophet 21, Eclipse, Infor, NetSuite or Sage) with quote date, sent date, follow-up date and won or lost. And your price-override report for the same 90 days. Both are read-only exports. We sign an NDA first. If you also have a list of open POs with no vendor acknowledgment, send that too.
 
-**What we do before it.** We read your public Google reviews and sort them into the four leaks. A distributor often has only a handful. We read what exists, and where there is little we say so and work from what you tell us.
+**What we do before it.** We read both before we talk. We count the quotes that went out and died, and the override lines and the gross margin dollars they gave up. Then we sort what we find into the four leaks.
 
-**What you leave with.** Your top leak. A rough monthly cost on your numbers, in gross margin dollars. A straight answer on whether to fix it yourself or with help.
+**What you leave with.** Your biggest leak. Its cost on your numbers, in gross margin dollars. A straight answer on whether to fix it yourself or with help.
 
 There is no price in this playbook. The fee is set by size, quoted on the call and credited to the build if you go ahead with one.
 

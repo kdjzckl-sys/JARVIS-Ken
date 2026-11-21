@@ -177,7 +177,7 @@ I found no verified figure on what drives attrition in wealth management. That t
 
 > **Where AI helps, where a person decides.** AI can turn the custodian's status and the adviser's notes into a plain draft. A note explaining a change in an advisory account is about advice. A person checks that it matches what the client was told in writing, including the IPS and your ADV, promises nothing on performance, and sends it from an archived channel. It is a record under 204-2(a)(7).
 
-**What your system already does, and where it stops.** Your reporting platform produces the report. It does not write the plain paragraph on top of it. That paragraph is the fix.
+**What your system already does, and where it stops.** Your reporting platform produces the report. It does not write the plain paragraph on top of it. That paragraph is the fix. Put it on your own performance report. The custodian's statement belongs to the custodian, and you cannot add to it. Ask your CCO whether your report needs a legend telling clients to compare it with the custodian's statement.
 
 > **Quick win this week.** Rewrite one report's first paragraph in four sentences: what changed, why, what it means for you, what happens next.
 
@@ -207,10 +207,10 @@ Score each question 0 (no, or you do not know), 1 (partly) or 2 (yes, and you ca
 | Do you know, by team, the median time from client request to first human reply? | 1 | |
 | Does every CPA, attorney or client introduction get a personal reply from the lead adviser the same business day? | 1 | |
 | Does each service queue have a backup owner for when someone is out? | 1 | |
-| Do you track first-pass NIGO rate by form type and custodian? | 2 | |
+| Do you track first-pass NIGO rate by form type and custodian, for openings, transfers and money movement? | 2 | |
 | Do you split open transfers into ACATS in good order, ACATS rejected and non-ACATS, each with its own flag? | 2 | |
-| Is the client told before a review meeting or report date slips? | 2 | |
-| Does each review meeting have a confirmed agenda the week before? | 2 | |
+| Is the client told before a review meeting or report date slips? | 4 | |
+| Does each review meeting have a confirmed agenda the week before? | 4 | |
 | Does your billing review compare a sample of invoices with the advisory agreement and Form ADV Item 5? | 3 | |
 | Does a billing review flag an invoice outside the client's expected range? | 3 | |
 | Is every fee change confirmed in writing and updated in the billing platform the same day? | 3 | |
@@ -332,15 +332,15 @@ I am naming rules so you know where to look, not telling you what they permit. T
 
 ## The free 20-minute call: what you get
 
-**Before the call (optional).** Send me your office or location list. I do not need client data and I do not want any on the call.
+**Before the call, send us** three numbers from your own records: the median reply time to a client request (your CRM's ticket timestamps), your first-pass NIGO rate (the operations queue or the custodian's NIGO report), and the count of transfers open more than 10 business days (the custodian's pending-transfer report). Read-only. A number is all we need. I do not want client names or account numbers, on paper or on the call.
 
-**What we do before it.** We read your public Google reviews and sort them into the four leaks. A firm like yours has few, so we also read your website as a prospect would.
+**What we do before it.** We read your Form ADV Part 2A and Form CRS, both public, and your website as a prospect would, then read them next to your three numbers. Most RIAs have few public reviews and avoid them for good reason, so we do not go looking.
 
-**What you leave with.** Your top leak, its rough monthly cost on your numbers, and a straight answer on whether to fix it yourself or with help.
+**What you leave with.** Your biggest leak, what it costs on your numbers, and a straight answer on whether to fix it yourself or with help.
 
 No price. The fee is fixed by size, quoted on the call and credited to the build.
 
-**To book:** auctussystemsops.com. Bring your team list and, if you have started, your score.
+**To book:** auctussystemsops.com. Bring your score if you have started.
 
 <!-- pagebreak -->
 
@@ -367,4 +367,6 @@ All accessed 2026-11-21 unless noted.
 17. Fidelity Institutional, Salesforce Financial Services Cloud integration, September 21, 2022 (vendor claim). https://newsroom.fidelity.com/pressreleases/fidelity-institutional--offers-new-integration-with-salesforce-to-deliver-more-streamlined-digital-p/s/f73fcc76-bbed-4862-9205-13954acbe88c
 18. Anthropic, Commercial Terms of Service, Sections B and C. https://www.anthropic.com/legal/commercial-terms
 19. Anthropic Privacy Center, "Is my data used for model training?" https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
-20. SEC, Form CRS relationship summary. https://www.sec.gov/rules-regulations/2019/06/form-crs-relationship-summary-amendments
+20. SEC, Form CRS relationship summary. https://www.sec.gov/rules-regulations/2019/06/form-crs-relationship-summary-amendments-form-adv
+
+Every client line is a composite written by Auctus, not a real quote. Every example is invented. This playbook is general operations guidance, not legal or compliance advice.

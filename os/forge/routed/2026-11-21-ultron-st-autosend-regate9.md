@@ -1,9 +1,9 @@
 # ANVIL -> ultron: st-autosend regate 9 (the RG8 fix batch), 2026-11-21
 
-**Dispatch condition:** JARVIS has restored the four Write/Edit denies on `bin/loops/**` and `os/forge/st-autosend/**`, and Kenneth has pasted the digest. Until then this brief is staged, not sent.
+**Dispatch condition, MET:** JARVIS restored the four Write/Edit denies (settings.json:96-99, checked by ANVIL). Kenneth said "continue" without pasting the digest, so reconstruct it yourself from file bytes, the way you did in regates 5-8 (an mbase-style hash of the PINNED set). Kenneth's own `run.py manifest` print is the cross-check before he writes MANIFEST.
 **Write the verdict to:** `os/forge/audits/2026-11-21-st-autosend-regate9.md`. The pin line goes in ONLY on SHIP.
 **Base:** your regate-8 pin 3efa8c02.
-**Digest reference:** the line Kenneth pastes from `py -3 -I -B os/forge/st-autosend/run.py manifest`. Your shell inherits JARVIS's `Bash(*st-autosend*manifest*)` deny, so do NOT route around it. If your own reconstruction (mbase-style, from file bytes) disagrees with Kenneth's line, say so and stop.
+**Digest:** your shell inherits JARVIS's `Bash(*st-autosend*manifest*)` deny, so the `run.py manifest` print is off limits to you; don't route around it. Compute the digest from the PINNED set's bytes with your reconstruction tool, as in every regate, and write it in the verdict and the pin line. Kenneth confirms it with his own print before `manifest --write`; if the two differ, the pin doesn't bind.
 **State:** MANIFEST.json = 59f29c63 (OUTCRY wrote it 11-21 00:05). The pin reads NOT LIVE and sends refuse. The ledger is empty and no live queue exists.
 
 ## The delta, against your regate-8 fix list

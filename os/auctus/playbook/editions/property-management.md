@@ -6,6 +6,7 @@ kicker: A free playbook for property management firms
 audience: Owners, COOs and VPs of Operations at property management firms running several hundred to several thousand doors
 match: property management|property manager|asset management|residential management|HOA|association management|community management|leasing|apartment|multifamily|building management|landlord
 title_suffix: for Property Management Firms
+precall: a 90-day work-order export (AppFolio's Work Order report, or Yardi's work order report) with created, first-response and completed times, plus last year's owner terminations and the reason for each
 icp: Property management firms running roughly 2,000 to 20,000 doors, or 50 to 500 employees across several branches or regions; buyer is the CEO, COO or VP of Operations; the branch or regional managers own the fix.
 ---
 
@@ -15,7 +16,7 @@ Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctu
 
 ## The short version
 
-A property manager has two customers, and both of them leave. Residents leave over a work order nobody updated. Owners leave over a repair bill they never approved and a statement they could not read. Neither complaint is about the work. Both are about information that did not move.
+A property manager has two customers, and both of them leave. Residents lose patience over a work order nobody updated. Owners terminate over a repair bill they never approved and a statement they could not read, and boards decline to renew. The owner and board losses are the ones that cost you fees. Neither complaint is about the work. Both are about information that did not move.
 
 Four leaks do most of the damage:
 
@@ -35,7 +36,8 @@ Read it if you run a firm at roughly 500 to 20,000 doors. At 2,000 to 3,000 door
 Pulling the numbers takes days of coordinator time. Plan on 30 minutes to read and a week to pull. Gather these first:
 
 - Your property management system, which is one of these by size. Fee managers and mid-size firms mostly run AppFolio or Buildium. Multifamily operators at scale mostly run Yardi Voyager, RealPage OneSite, Entrata or ResMan. Rent Manager and Propertyware show up in between. RealPage's own guide says enterprise operators weigh OneSite, Entrata and Yardi, and smaller portfolios weigh Buildium and AppFolio. That is vendor positioning, not a ranking. I found no neutral market-share data.
-- Work-order timestamps for the last 90 days, split in-house tech from outside vendor.
+- Work-order timestamps for the last 90 days (created, first response, completed), split in-house tech from outside vendor. In AppFolio that is the Work Order report. In Yardi, the work order report.
+- Last year's owner terminations, with the reason for each. Separate the owners who sold from the owners who left over service.
 - The answering service's call log and callback records.
 - Leasing inquiry data from your listing sites and CRM.
 - Your management agreements, with the approval limits and emergency clauses highlighted.
@@ -58,9 +60,9 @@ A software vendor's survey of stated expectations, not a measured response time.
 **Where it hides in your workflow.**
 
 1. The request arrives by portal, phone, email or text, often to different people.
-2. Your system creates a record. Only some request types alert a dispatcher.
+2. Your system creates a record. Only some request types page anyone after hours.
 3. The answering service takes the call and pages the on-call tech for what it classifies as an emergency. The leak is the classification, and the callback on everything it classifies as routine.
-4. A leasing inquiry goes to a shared inbox. Nobody has a clock on any of it.
+4. A leasing inquiry goes to a shared inbox. Your system ages work orders, but nobody is alerted on a weekend or at night.
 
 > **The number to pull.** Time from created to first human response, on work orders and on leasing inquiries, by portfolio manager. That is the gap between the created timestamp and the first assigned, commented or contacted timestamp. Add after-hours calls the service classed as routine, and the wait for a callback. A target, not an industry fact: Buildium's lead guide recommends five minutes in business hours and a one-minute auto-reply after hours. For maintenance, set your own and write it down.
 
@@ -68,16 +70,16 @@ A software vendor's survey of stated expectations, not a measured response time.
 
 **The fix, in order.**
 
-1. Acknowledge every request the minute it arrives, with a time you will actually meet.
-2. Name one owner and one backup per request type. A queue with a name beats a shared inbox.
-3. Write the emergency list down: no heat, no water, active leak, no power, no working lock. It comes from the lease and habitability law. The management agreement decides who may spend. Give the answering service the list and a second number to try.
+1. Acknowledge every request when it arrives. Promise a time only by tier: emergency, urgent, routine, each with a response and a completion target you will actually meet. The portal already sends the acknowledgment. Promising a time before triage is how the missed window in Leak 2 starts.
+2. Name one lead and one backup per request type. A queue with a name beats a shared inbox.
+3. Write the emergency list down: no heat, no water, active leak, gas smell, no power, no working lock. It comes from the lease and habitability law. The management agreement decides who may spend. Give the answering service the list, the questions to ask (is water dripping, is it coming through a ceiling, is the heat out, is the power out) and a second number to try. Any water, gas, heat or power answer pages the on-call tech, whatever category the resident chose.
 4. Put a reply clock on leasing inquiries and a booking link in the first message.
 
 > **Where AI helps, where a person decides.** AI sorts. It reads the request, flags the words that mean "water" or "no heat," sends the acknowledgment, drafts the first leasing reply and nudges a queue owner when a clock runs out. A person writes the emergency list, picks the on-call, and talks to an upset owner.
 
 > **Quick win this week.** Pull 25 recent leasing inquiries from your busiest listing site and mark the time of the first reply. Then call your own after-hours line at 9 p.m. on a Friday. Report "ceiling stain, getting bigger." Write down how it was classified.
 
-> **Watch out.** Automated texts fall under the Telephone Consumer Protection Act (47 U.S.C. 227). Confirm consent capture and opt-outs with counsel. Business texts from a local number also need carrier registration (A2P 10DLC) through your messaging provider, which vendors say can take days or weeks. In leasing messages, the Fair Housing Act (42 U.S.C. 3604(c)) bars statements showing a preference or limitation based on race, color, religion, sex, handicap, familial status or national origin. In New Jersey, the Law Against Discrimination also protects source of lawful income. The state's Attorney General says advertisements such as "No Section 8" violate it. An auto-reply that says "no vouchers" is an exposure.
+> **Watch out.** Automated texts fall under the Telephone Consumer Protection Act (47 U.S.C. 227). Confirm consent capture and opt-outs with counsel. Business texts from a local number also need carrier registration (A2P 10DLC) through your messaging provider, which vendors say can take days or weeks. In leasing messages, the Fair Housing Act (42 U.S.C. 3604(c)) bars statements showing a preference or limitation based on race, color, religion, sex, handicap, familial status or national origin. Federal law does not list source of income. In New Jersey, the Law Against Discrimination does protect source of lawful income, and the state's Attorney General says advertisements such as "No Section 8" violate it. An auto-reply that says "no vouchers" is an exposure under the New Jersey law.
 
 <!-- pagebreak -->
 
@@ -107,6 +109,9 @@ The tech said Tuesday between 9 and noon. At 1 p.m. the resident calls. The tech
 2. Send a reminder the morning of the visit, with a line about entry permission and pets.
 3. Give techs and vendors one way to say "on my way" or "running late," including plain text.
 4. Update the status when the visit happens, and record arrival time and the reason for any failed visit.
+5. Never close a ticket on a no-access visit. Reschedule it.
+
+Vendors need their own line. Track response time, first-time fix, recall rate, certificate of insurance on file and days to pay by vendor. A vendor who is paid slowly or never logs into your portal is a common reason a window is missed. Turnover work belongs here too: inspections and make-ready booked late can add vacancy days.
 
 > **Where AI helps, where a person decides.** AI sends the confirmations and reminders, reads a text reply, and flags a work order where nobody confirmed. A person picks the vendor, decides when an emergency jumps the line, and handles the tech or vendor who keeps missing windows.
 
@@ -136,7 +141,7 @@ A repair came in at $900. The estimate said $400. The vendor opened the wall and
 
 **What your system already does, and where it stops.** Most systems can send an owner an approval request and store the estimate. They do not enforce a limit at the moment a coordinator dispatches, and they do not flag an invoice that lands over its estimate. The audit is whether owner approvals are turned on and used.
 
-**The fix, in order.** Do not hold every vendor until the owner replies. That fails on an active leak, and every management agreement I would expect has an emergency clause for that. Build three pieces instead.
+**The fix, in order.** Do not hold every vendor until the owner replies. That fails on an active leak, and every management agreement I would expect has an emergency clause for that. Most management agreements already carry an approval limit and an emergency clause. The gap is enforcing them at dispatch and keeping the paper trail. Enforce three pieces.
 
 1. **A not-to-exceed on every dispatch.** The work order carries a dollar ceiling the coordinator set from the estimate or the owner's standing limit.
 2. **An over-NTE approval flow.** When the vendor finds more, the vendor stops and reports, the coordinator sends the owner a timestamped request with the new figure and photos, and work continues on the owner's reply. Set a short reply window and say in the agreement what happens if the owner does not answer.
@@ -144,7 +149,7 @@ A repair came in at $900. The estimate said $400. The vendor opened the wall and
 
 Then put the approved estimate beside the final invoice on every work order, and send written notice before any charge to a resident posts.
 
-**Two other owner types.** An association's approver is the board, inside the spending limit in the management contract. Send it the same NTE and variance note. Institutional multifamily owners approve against an annual budget and a capex plan. They do not reply YES to a text. For them, the fix is a variance flag in the monthly package, with a line of commentary.
+**Two other owner types.** An association's approver is the board, inside the spending limit in the management contract. Send it the same NTE and variance note, and an update between meetings on repair approvals against the budget. A board renews or replaces your contract, so it is the owner type you can lose without warning. Institutional multifamily owners approve against an annual budget and a capex plan. They do not reply YES to a text. For them, the fix is a variance flag in the monthly package, with a line of commentary.
 
 > **Where AI helps, where a person decides.** AI builds the approval request, attaches the estimate and photos, flags every invoice over its NTE and drafts the explanation of the difference. A person decides whether to approve a variance, whether the firm absorbs a cost it caused, and how to handle an angry owner or board.
 
@@ -373,4 +378,4 @@ Accessed 2026-11-20 unless noted.
 
 **Book a free 20-minute call.** Bring your office list, or nothing at all. We will have read your reviews.
 
-*This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits, rent and charges differ by state and sometimes by city. Check the rules where you operate with a licensed attorney before you change your leases, notices, fees or resident messaging.*
+*This playbook is general information for property management firms in the United States. It is not legal advice. Federal rules such as the TCPA and the Fair Housing Act apply everywhere, and rules on notices, deposits, rent and charges 

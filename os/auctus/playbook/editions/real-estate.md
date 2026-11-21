@@ -262,19 +262,19 @@ I found no industry average I trust. Fill in each office and add them up. Do not
 
 **The prize is the gap.** Ask what your other offices recover at your best office's rate. That beats any benchmark.
 
-> **Invented example.** Not a client, an average or a benchmark. A 12-office brokerage, two routed sources per office per month. Own site: 60 leads, $2,800 company dollar per closed deal, 1.2% lead-to-closed. Paid portal: 60 leads, $1,900 after a referral fee, 0.8%. A worst-four office answers 30 leads per source late or never. A best-eight office, 8 on the site and 7 on the portal. Worst: 30 x 0.012 x $2,800 = $1,008, plus 30 x 0.008 x $1,900 = $456, so $1,464 a month. Best: 8 x 0.012 x $2,800 = $268.80, plus 7 x 0.008 x $1,900 = $106.40, so $375.20. Gap per worst office: $1,088.80 a month. Four offices: $4,355.20 a month, $52,262 a year. At an assumed 40% contribution margin, $20,905 a year to profit. At an assumed 6x earnings multiple, about $125,000 of value. Every input is invented. Put yours in the table.
+> **Invented example.** Not a client, an average or a benchmark. A 5-office, 160-agent brokerage with two routed company sources. Own site: 60 leads a month answered late or never, 1.2% lead-to-closed when answered promptly, 0.4% when late, $2,800 company dollar per closed deal. Paid portal: 45 late leads, 0.8% prompt, 0.3% late, $1,900 after a referral fee. Own site: 60 x (0.012 - 0.004) x $2,800 = $1,344 a month. Portal: 45 x (0.008 - 0.003) x $1,900 = $427.50 a month. Together $1,771.50 a month, $21,258 a year. At an assumed 40% contribution margin, $8,503 a year to profit. At an assumed 6x earnings multiple, about $51,000 of value. It is a modest number, and a modest number is a finding too. Every input is invented. Put yours in the table.
 
 <!-- pagebreak -->
 
 ## Your first 30 days
 
-**Week 1: measure.** Owner: COO, with managing brokers. Pull the reports, audit the CRM and showing tool settings, record each office's baseline, score each office. Change nothing yet.
+**Week 1: measure.** Owner: COO, with office managers. Pull the reports, audit the CRM and showing tool settings, record each office's baseline, score each office. Change nothing yet.
 
-**Week 2: fix the biggest leak.** Owner: the managing broker of the worst office, with the COO. For most brokerages it is Leak 1. Tighten the alert, claim timer and reassignment rule in two or three worst offices, name the queue owner, start the weekly untouched-lead list. Leave two similar offices alone as a comparison.
+**Week 2: fix the biggest leak.** Owner: the office manager of the worst office, with the COO. For most brokerages it is Leak 1. Tighten the alert, claim timer and reassignment rule in two or three worst offices, name the queue owner, start the weekly untouched-lead list. Leave two similar offices alone as a comparison.
 
-**Week 3: fix the second leak.** Owners: the principal broker for the numbers, the coordinator lead for attorney review, managing brokers for seller updates.
+**Week 3: fix the second leak.** Owners: the broker of record for the numbers, the coordinator lead for attorney review, office managers for seller updates.
 
-**Week 4: review.** Owner: the CEO. Compare pilot offices with comparison offices on the week-1 numbers. Keep what moved. Drop what did not.
+**Week 4: review.** Owner: the CEO. Compare pilot offices with comparison offices on the week-1 numbers: median first response on company leads, the share of listings with a weekly seller update, and the share of files messaged in the last seven days. Closings will not move in 30 days, so read those leading numbers. A single office compares teams, or before and after weeks. Keep what moved. Drop what did not.
 
 If 60 percent of one office's complaints are one leak, start there. Clients have voted.
 
@@ -299,7 +299,7 @@ If three or more are false, fix those first.
 
 You can do all of this yourself. It gets harder when the fixes must connect your CRM, showing tool, phone system and transaction system across offices.
 
-**What we read.** CRM timestamps by source and office, call and text logs, showing and seller-report records, milestone dates, closing statements and your complaint log. We compare your Google reviews to those records. Zillow and Realtor.com reviews usually sit on agent profiles, so we start with the brokerage's Google listing.
+**What we read.** We start with a 90-day export of company leads from your CRM: created time, first-contact time, source and assigned agent. If you want to go further, call and text logs, showing and seller-report records, milestone dates, closing statements and your complaint log. Your clients mostly review the agent, on Zillow, Realtor.com and RateMyAgent, so office-level Google reviews are too thin to size a leak. We do not lean on them.
 
 **What you get.** A ranked list of leaks by office, each cost on your numbers down to contribution margin, a per-office scorecard, an owner map, and a written plan for the first fix. If the fix is a setting you already pay for, we say so.
 
@@ -337,11 +337,11 @@ None of these promise a price, an outcome or a date you do not control.
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** Optional: your office or location list.
+**What to send before the call.** A 90-day export of company leads from your CRM (Follow Up Boss, BoldTrail, Lofty or similar) with created time, first-contact time, source and assigned agent. Read-only, and nothing else from the system.
 
-**What we do before it.** We read your public Google reviews and sort them into the four leaks.
+**What we do before it.** We read the export before the call. We count your late and untouched leads by source, office and agent, and work out what the gap costs you with the Leak 1 math above.
 
-**What you leave with.** Your top leak, its rough monthly cost on your numbers, and a straight answer on whether to fix it yourself or with help.
+**What you leave with.** Your biggest leak, its cost on your numbers, and a straight answer on whether to fix it yourself or with help. If you want help, we build the pieces in this playbook: the first text on company leads, the weekly seller report, the milestone updates. A person on your side decides price, offers and compensation.
 
 No price in writing. The fee is fixed by size, quoted on the call, and credited to the build.
 

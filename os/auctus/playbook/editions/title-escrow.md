@@ -7,7 +7,8 @@ audience: Owners and presidents of title agencies and escrow companies with roug
 match: title|escrow|settlement|closing services|abstract|title insurance|title agency|signing service|notary
 title_suffix: for Title and Escrow Companies
 icp: Independent title agencies and escrow companies with one or several offices, roughly 5 to 60 staff, NJ first and California second. The buyer is the owner or president. The closing or title manager in each office owns the fix.
-cta: Book the free 20-minute call. Send nothing but your office list, and we will find your top leak together.
+precall: a read-only 90-day order export from SoftPro, Qualia, RamQuest or ResWare, by source (attorney, lender or agent), with opened, clear-to-close and closed dates
+cta: Book the free 20-minute call. Send a 90-day order export by source, and we will read it first and bring your top leak and what it costs.
 ---
 
 Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctus builds the automations in this playbook.
@@ -16,7 +17,7 @@ Written by Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. Auctu
 
 Your referral sources send you the next file based on how the last one felt. They rarely tell you why they stopped.
 
-In North Jersey that referral source is often the buyer's attorney. Most of what goes wrong is not the search or the policy. It is information that did not move: a call nobody returned, a closing that slipped, a number that changed, a file that went quiet. Each one is fixable once you can see it.
+In North Jersey that referral source is often the buyer's attorney. When a referrer leaves over service, it is usually because information did not move, not because of the search or the policy. The four leaks: a call nobody returned, a closing that slipped, a number that changed, a file that went quiet. Each one is fixable once you can see it.
 
 Here are the four leaks in your words.
 
@@ -47,22 +48,18 @@ The order usually does not start at the contract. A broker-prepared NJ residenti
 
 **Where it hides in your workflow.** Order entry keys the order into SoftPro, Qualia, RamQuest or ResWare. A processor owns searches, the commitment and lender conditions. A closer owns the table. A post-closer owns discharges, recording and the final policy. Four hands, one file. The new-order email lands in a shared inbox with no alert, and the paralegal calls a processor who is on another call.
 
-**What your system already does, and where it stops.** SoftPro, Qualia and the others can send milestone emails and open a portal. Check what is switched on and who gets it. The gap is usually that the attorney is not on the distribution and nobody watches the shared inbox. Audit what is configured and who acts on it, rather than turning on another text.
+**What your system already does, and where it stops.** SoftPro, Qualia and the others can send milestone emails, open a portal and put the attorney's contact on the distribution. Check what is switched on and who gets it. The gap is usually setup: the attorney was never added as a recipient and nobody watches the shared inbox. Audit what is configured and who acts on it, rather than turning on another text.
 
 > **The number to pull.** Minutes from order received to first named human reply, by office and by order-entry person. Your email timestamps and order log hold it. A target I suggest, not an industry fact: every new order gets a named reply the same business day, and every missed call gets one within the hour.
 
 **The fix, in order.**
 
-1. Send a text or email within minutes of every new order. It names the processor and the next step. Copy the attorney's office.
+1. Send a text or email within minutes of every new order. It names the processor and the next step. Copy the attorney's office, or the agent where no attorney is on the file. An order that lands in a lender portal at 4:55 gets its message at the next open.
 2. Give every file a backup processor. If the owner does not respond inside a set time, the message goes to the backup.
 3. Give the shared inbox an owner and a clock.
 4. Count open files per processor. Overload is why the phone goes unanswered, and no reminder fixes it.
 
-!! 40% | Share of title companies that got at least one email a month trying to change wiring or payoff instructions, in ALTA's 2025 survey of 360 participants, sponsored by CertifID. Self-selected sample. | ALTA 2025
-
-If a wire does go to the wrong account, call the sending bank to start a recall right away, file at ic3.gov and tell your underwriter.
-
-> **Where AI helps, where a person decides.** Software can send the instant acknowledgement, copy the attorney, route the message and hand an unanswered file to the backup. A person answers the question. Nothing automated answers a wire question or changes an instruction.
+> **Where AI helps, where a person decides.** Software can send the instant acknowledgement, copy the attorney, route the message and hand an unanswered file to the backup. A person answers the question. Wire instructions are covered under the third leak, because that is a fraud control, not a callback problem.
 
 > **Quick win this week.** Take your shared order inbox for last Tuesday and last Friday. Write down the minutes until each new order got a human reply. That is your baseline.
 
@@ -93,8 +90,8 @@ The creditor stays responsible for the borrower's CD, even when a settlement age
 **The fix, in order.**
 
 1. Put every milestone date in the system, not in a side sheet. Add the original closing date as its own field.
-2. Run a daily board of files closing in the next seven business days. For each, show CTC, lender package, a balanced CD and open payoff or municipal items. A file with no CD issued at six to seven business days out gets a call that day. Checking at three days fires after the closing is already lost.
-3. On closing morning confirm the seller's CD is ready before anyone sits down.
+2. Run a daily board of files closing in the next seven business days. For each, show CTC, lender package, a balanced CD, open lender conditions (who owes what, by when, including CPL, payoff, CCO and smoke or CO certificate) and open municipal items. A file with no CD issued at six to seven business days out gets a call that day. Checking at three days fires after the closing is already lost.
+3. The day before closing, confirm the seller's CD is balanced against the lender's and approved. Closing morning is too late to find a seller figure that is off.
 4. When any date moves, message the attorney, the agent and the client at once with the reason and the new date.
 5. Keep reminders for the signer and, on refinances, the notary. They fix the smallest slice.
 
@@ -108,7 +105,7 @@ The creditor stays responsible for the borrower's CD, even when a settlement age
 
 ## A number that moves after you quoted it costs you the next file
 
-Lenders and customers mind a number nobody explained.
+Lenders and customers mind a number nobody explained. Some over-the-estimate disputes are not a moved figure at all. The lender's Loan Estimate may have been built on a stale quote, or an endorsement or search fee went in late. Sort the two before you answer.
 
 In NJ, title premiums are filed rates. Under the Title Insurance Act, a title agent may not charge for a policy except under filed or approved rates (N.J.S.A. 17:46B), and the New Jersey Land Title Insurance Rating Bureau publishes the manual. So the premium should move only with price, loan amount or endorsements. What moves is everything else.
 
@@ -118,9 +115,9 @@ In NJ, title premiums are filed rates. Under the Title Insurance Act, a title ag
 
 **Where it hides in your workflow.** On a financed deal the lender's Loan Estimate is compared with the Closing Disclosure. Some charges must match what was disclosed, some may rise by no more than 10 percent in total, and some have no limit if estimated in good faith (12 CFR 1026.19(e)(3)). When a charge you quoted busts a bucket, the lender pays the cure and remembers who caused it. On a cash deal, compare your first figures with the final statement.
 
-What moves in NJ files: payoffs, tax adjustments, final water and sewer, municipal liens and search charges, CO fees, endorsements, the realty transfer fee and lender charges.
+What moves in NJ files: payoffs, tax adjustments, added and omitted assessments, final water and sewer, municipal liens and search charges, CO fees, endorsements, the realty transfer fee and lender charges.
 
-**What your system already does, and where it stops.** SoftPro and Qualia hold your fee quote and the settlement statement, but neither compares them line by line without a report you build. The fix is a variance report and an owner, not a new tool.
+**What your system already does, and where it stops.** SoftPro and Qualia hold your fee quote and the settlement statement and can run a variance report. Out of the box nothing compares them line by line, so someone has to build the report and own it. The fix is that report and an owner, not a new tool.
 
 > **The number to pull.** For your last 20 closed files, line up what you quoted the lender or the client against the final statement. Count files where any line moved, and where the lender or customer got a written reason before closing. A target I suggest, not an industry fact: no line moves without a written reason in the customer's hands before closing.
 
@@ -128,10 +125,17 @@ What moves in NJ files: payoffs, tax adjustments, final water and sewer, municip
 
 1. Give lenders and attorneys a plain list of what can move: payoffs, tax proration, municipal figures, endorsements.
 2. Run a variance check before any settlement statement goes out, with a one-line reason for each moved line.
-3. Reverify payoff and proceeds instructions by phone before any wire when a figure changes late.
-4. Tell the lender and attorney the day a number changes.
+3. Call back on every wire instruction you receive or that changes, payoffs and seller proceeds included, before any money moves.
+4. Call a number you already had, never one from the email, and log the callback on the file.
+5. Tell the lender and attorney the day a number changes.
 
-> **Where AI helps, where a person decides.** Software can compare quoted figures to the statement line by line, flag moved lines and draft the reason from file notes. A person approves every figure. Software never posts a number.
+!! 40% | Share of title companies that got at least one email a month trying to change wiring or payoff instructions, in ALTA's 2025 survey of 360 participants, sponsored by CertifID. Self-selected sample. | ALTA 2025
+
+**The wire rule.** Call back on every wire instruction you receive or that changes, payoffs and seller proceeds included, at a number you already had and not one from the email. Do it before any money moves, whatever the timing, and log the callback on the file. A changed amount and changed account details are different events, and the rule covers both. It is a fraud control for the escrow desk, not a customer-service step.
+
+If a wire does go to the wrong account, call the sending bank to start a recall right away, file at ic3.gov and tell your underwriter.
+
+> **Where AI helps, where a person decides.** Software can compare quoted figures to the statement line by line, flag moved lines and draft the reason from file notes. A person approves every figure. Software never posts a number, and nothing automated changes, confirms or answers a wire instruction.
 
 > **Quick win this week.** Before the next three settlement statements go out, write one sentence per moved line. If you cannot explain a line, find out why first.
 
@@ -151,7 +155,7 @@ What moves in NJ files: payoffs, tax adjustments, final water and sewer, municip
 
 After closing the file is still open: the seller's discharge, recording and the final policy. Underwriters audit this. Tell the attorney, who often tells the buyer.
 
-**What your system already does, and where it stops.** Your software shows a status per milestone and can send a note. It will not write a plain sentence for the attorney, and it will not tell a manager a file has sat for six days. That takes a quiet-file report that someone reads every morning.
+**What your system already does, and where it stops.** Your software shows a status per milestone and can send a note. It can flag a file with no activity in a set number of days, once someone writes that rule. It will not write the plain sentence for the attorney, and a flag nobody reads does nothing. That takes a quiet-file report that someone reads every morning.
 
 > **The number to pull.** Status calls per 100 open files, by office, from your two-week hash-mark tally, plus open files per processor. Add days from closing to recording and to policy delivery. A target I suggest, not an industry fact: every file gets a plain update to the attorney and the agent at each milestone, so the call to ask is not needed.
 
@@ -179,12 +183,12 @@ Score each question 0, 1 or 2. Zero means never, one means sometimes, two means 
 | Does every new order get a named reply the same business day, copying the attorney? | Callback | |
 | Does every missed call get a reply within an hour? | Callback | |
 | Does every file have a backup processor? | Callback | |
-| Is every wire or payoff change confirmed by phone to a number you already hold? | Callback | |
 | Do you know open files per processor and per closer? | Callback | |
 | Is CTC and lender package receipt logged on the file? | Timing | |
 | Is a daily board run on files closing inside seven business days? | Timing | |
 | Is the original closing date kept, and does a move reach the attorney the same day? | Timing | |
-| Is the seller's CD checked before the closing starts? | Timing | |
+| Is the seller's CD balanced and approved the day before closing? | Timing | |
+| Is every wire instruction or change called back at a number you already had, and logged? | Figures | |
 | Is a variance check run before every settlement statement goes out? | Figures | |
 | Does every moved line carry a written reason? | Figures | |
 | Does the agent or attorney get an update at every milestone? | Quiet file | |
@@ -192,7 +196,7 @@ Score each question 0, 1 or 2. Zero means never, one means sometimes, two means 
 | Is a quiet-file alert read every morning? | Quiet file | |
 | Are discharge, recording and policy delivery tracked with dates? | Quiet file | |
 
-**Reading your score.** Total the points for each leak, then divide by the number of questions in that leak. Callback has five, Timing four, Figures two, Quiet file four. Compare the averages, not the raw totals.
+**Reading your score.** Total the points for each leak, then divide by the number of questions in that leak. Callback has four, Timing four, Figures three, Quiet file four. Compare the averages, not the raw totals.
 
 - **1.5 to 2.0 average:** your gaps are small. Fix them one at a time and do not buy anything yet.
 - **0.8 to 1.4:** you have a pattern. Start with the leak that averaged lowest.
@@ -247,9 +251,9 @@ I will not hand you an industry average. I found no source I trust. Title orders
 
 **Week 4, the second leak.** Same shape, owned by the closing manager in each office. After the callback, the variance check or the seven-day board is usually next.
 
-Then remeasure the same numbers from the same systems and compare changed offices with one you left alone.
+Then remeasure the same numbers from the same systems and compare against your baseline. If you have a second office, compare changed offices with one you left alone.
 
-If 60 percent or more of an office's complaints are one leak, start there regardless. Your customers have voted.
+The exception is a threshold I suggest, not an industry rule: if 60 percent or more of an office's complaints are one leak, start there regardless of the dollar figure. Your customers have voted.
 
 <!-- pagebreak -->
 
