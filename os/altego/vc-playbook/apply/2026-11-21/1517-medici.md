@@ -18,6 +18,8 @@
 | **Prompts (verbatim from the page)** | Video: "who you are (how you got interested in your topic area, unique hobbies)"; "why you want to eat, drink, and breathe your project"; "how a grant would help further your future." Form: "Which best describes you?" (4 options, listed above); "tell us about who you are and what you're up to"; "I'm working on... (Short and sweet, please!)". No character or word limits are published; the video cap is five minutes. |
 | **Only Kenneth can supply** | **Video** — doesn't exist yet; needs Kenneth on camera, one take, under 5 minutes (script below). **Login** — a Loom account to record and host the link (Loom free can't download a video, which is fine here since the deliverable is a link, per `os/altego/MEMORY.md` 2026-10-26). **References** — none are asked for anywhere on the page, none are listed, none were invented. **Entity** — none on record; no stock issued; he'd own 100% at formation (core section 6). The page doesn't say a company is required and the stipend may be paid to him personally — confirm with 1517 before forming anything for a $1K grant. Also only his: the sending email and phone for the signature, the Venmo handle if it's a yes, and the first name of the 1517 team member to address. |
 
+Checked 2026-11-21: 31 claims, 3 fixed
+
 ### Why this one fits
 
 Cleanest fit at a stage with zero traction: a no-strings grant, no equity, no fees, no entity required, open to current undergrads, solo, fully remote. That neutralizes the weakest fact in the core: 0 starts in the 7 days to 2026-11-02 (still the most recent funnel read on disk, now 19 days old). No usage numbers are needed anywhere below (Kenneth's rule, 11-02), so the video leads with the person, the build and a concrete use of funds, not metrics. The 280x inference-cost stat (Stanford AI Index 2025, core section 3a) gives a factual, sourced reason the ask is cheaper to make now than two years ago, and ties directly to the one thing not yet live: the AI mentor. 1517's own two-week reply window (for in-thesis form submitters) means a send by the board's internal 12-05 target would land an answer before winter break — that date is useful for sequencing on Kenneth's side only, never stated to 1517 as a deadline of theirs.
@@ -63,7 +65,7 @@ I built all of this alone, with AI coding tools, mostly Claude Code, and I ship 
 
 ### 3. How a grant would help further your future: 161 words
 
-A grant with no equity fits where I am. I don't have investors, so this isn't about a round, it's about straightforwardly funding the next few months of the thing I'm already building. The clearest use of it is LLM inference: the live AI mentor isn't on yet because I don't have a model key running continuously. The cost of running a model like this fell about 280 times from November 2022 to October 2024, per the Stanford AI Index 2025, so this is a cheaper bet to make now than it would have been two years ago. [FILL: a specific dollar figure for the LLM inference budget, only if real] I'd put that straight into the inference budget so the mentor can go live on real users. The rest goes to getting strangers in the door, which is the distribution gap I already named. The thing I'd want from 1517 beyond the money is people who have taken a consumer app from friends to strangers. That's the skill I'm missing. Thanks for watching.
+A grant with no equity fits where I am. I don't have investors, so this isn't about a round, it's about straightforwardly funding the next few months of the thing I'm already building. The clearest use of it is LLM inference: the in-app mentor runs on scripted replies; no live model is on yet. GPT-3.5-level inference got about 280 times cheaper from November 2022 to October 2024, per the Stanford AI Index 2025, than it was in 2022. [FILL: a specific dollar figure for the LLM inference budget, only if real] I'd put that straight into the inference budget so the mentor can go live on real users. The rest goes to getting strangers in the door, which is the distribution gap I already named. The thing I'd want from 1517 beyond the money is people who have taken a consumer app from friends to strangers. That's the skill I'm missing. Thanks for watching.
 
 **Sources for the two numbers in the video:** 200M+ tests taken in the U.S., on 16Personalities' counter (core section 3a). 280x cheaper GPT-3.5-level inference, Nov 2022 to Oct 2024, Stanford AI Index 2025 (core section 3a; core says never write "10x"). Say "tests, not people" aloud, as scripted.
 
@@ -94,7 +96,7 @@ Thank you for your time.
 Kenneth Lionel
 [FILL: your sending email and phone, if you want them in the signature]
 
-(70 words including greeting, excluding bracketed instructions and the signature line below — no limit is published for this field)
+(65 words including greeting, excluding bracketed instructions and the signature line below — no limit is published for this field)
 
 ---
 

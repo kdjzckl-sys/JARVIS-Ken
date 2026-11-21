@@ -465,6 +465,11 @@ def tick(cfg_path, today, guard_file=None, dry=False):
             pass
     good, cls, detail = verify(cfg, today, result_path, targets)
     cost = d.get("cost_usd")
+    cap = float(cfg.get("max_budget_usd") or 0)
+    if not good and cap and cost and float(cost) >= 0.95 * cap:
+        # 11-21: torque-funding-apply died at $4.47 against a $4 cap and logged only "no result file"
+        cls, detail = "budget_stop", f"hit the ${cap:g} per-run cap at ${float(cost):.2f}; raise max_budget_usd in {cfg_path} and the next fire resumes from cache"
+        append_line(INBOX, f"[{stamp()}] wfloop {lid}: per-run cap ${cap:g} hit at ${float(cost):.2f} (run stopped mid-way). Raise max_budget_usd in {cfg_path}; finished agents resume from cache the same day.")
     append_line(USAGE_LOG, f"{now().strftime('%Y-%m-%dT%H:%M:%S')} agent=wfloop-{lid} lane=wfloop status={'ok' if good else 'error'} "
                            f"reason={cls} cost_usd={float(cost or 0):.4f}")
     ledger(lid, "end", ok=good, cls=cls, detail=detail, cost_usd=cost, session_id=d.get("session_id"),
@@ -481,7 +486,7 @@ def tick(cfg_path, today, guard_file=None, dry=False):
         say(f"wait: refused inside the run ({detail})")
         return EXIT_WAIT
     run_id = (load_json(result_path) or {}).get("run_id") or find_run_id(d.get("session_id"))
-    if cls in ("no_result", "failed") and run_id and d.get("session_id"):
+    if cls in ("no_result", "failed", "budget_stop") and run_id and d.get("session_id"):
         st["pending_resume"] = {"session_id": d["session_id"], "run_id": run_id, "date": today}
         say(f"failed ({cls}: {detail}); next fire resumes {run_id} from its cache")
     else:

@@ -2,6 +2,11 @@
   "held": false,
   "fail_days": [],
   "attempts": {
-    "2026-11-21": 1
+    "2026-11-21": 2
+  },
+  "pending_resume": {
+    "session_id": "d6370140-c258-42fb-872a-fc34f5a2ef9e",
+    "run_id": "wf_c6f1433f-60b",
+    "date": "2026-11-21"
   }
 }
