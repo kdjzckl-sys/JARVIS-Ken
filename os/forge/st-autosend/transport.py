@@ -36,9 +36,11 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import random
 import re
 import subprocess
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -65,11 +67,50 @@ def websockets_available() -> bool:
     return _WEBSOCKETS_FOUND
 
 
+_HERE = Path(__file__).resolve().parent
+
+
+def _pinned_websockets_init(pin: dict | None = None, prefix: str | None = None) -> Path:
+    """RG8-P2-2 (ultron regate 8): the exact websockets/__init__.py the venv pin hashed. The running
+    interpreter must be the pinned send venv; there is NO by-name fallback, because the venv root
+    and the base root sit ahead of site-packages on sys.path and a `websockets.py` there wins a
+    by-name import (measured by ultron on tv8). Raises Refused."""
+    if pin is None:
+        try:
+            pin = json.loads((_HERE / "venv-pin.json").read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            raise Refused(f"venv pin unreadable, websockets not loaded: {exc!r}") from exc
+    want = os.path.normcase(str(pin.get("prefix", "")))
+    have = os.path.normcase(os.path.realpath(sys.prefix if prefix is None else prefix))
+    if not want or have != want:
+        raise Refused(f"this interpreter ({have}) is not the pinned send venv; websockets not loaded")
+    init = Path(pin["prefix"]) / "Lib" / "site-packages" / "websockets" / "__init__.py"
+    if not init.is_file():
+        raise Refused(f"pinned websockets missing at {init}")
+    return init
+
+
+def _load_websockets_from(init: Path):
+    """Load the websockets package from one exact __init__.py (its submodules resolve through the
+    package's own __path__, i.e. inside that directory), register it, return it."""
+    spec = importlib.util.spec_from_file_location("websockets", str(init), submodule_search_locations=[str(init.parent)])
+    if spec is None or spec.loader is None:
+        raise Refused(f"cannot build a spec for {init}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["websockets"] = mod
+    try:
+        spec.loader.exec_module(mod)
+    except BaseException:
+        sys.modules.pop("websockets", None)
+        raise
+    return mod
+
+
 def _load_websockets():
     global websockets
     if websockets is None:
-        import websockets as _ws  # noqa: PLC0415  deliberately late: see above
-        websockets = _ws
+        # deliberately late (see above), and by EXACT PATH (RG8-P2-2): what loads is what was hashed.
+        websockets = _load_websockets_from(_pinned_websockets_init())
     return websockets
 
 SENDER = "kenneth.lionel73@gmail.com"
@@ -397,38 +438,4 @@ class Page:
         if ctxid is not None:
             p["contextId"] = ctxid
         r = await self.cmd("Runtime.evaluate", p)
-        return r.get("result", {}).get("result", {}).get("value")
-
-
-SEARCH_STATE = r"""(function(){
-  var vis=function(e){return !!(e.offsetParent||e.getClientRects().length);};
-  var mains=[].slice.call(document.querySelectorAll('[role="main"]')).filter(vis);
-  if(!mains.length)return {ready:false,hash:location.hash};
-  var n=0,txt='';
-  mains.forEach(function(mn){txt+=' '+(mn.innerText||'');
-    n+=[].slice.call(mn.querySelectorAll('tr.zA')).filter(vis).length;});
-  return {ready:true,hash:location.hash,rows:n,empty:/No messages matched your search/i.test(txt)};})()"""
-
-SENT_SUBJECTS = ("(function(){return [].slice.call(document.querySelectorAll('tr.zA'))"
-                 ".map(function(x){var s=x.querySelector('.bog');return s?s.innerText:'';});})()")
-
-SENT_RECIPIENTS = ("(function(){var out=[];[].slice.call(document.querySelectorAll('div[role=\"main\"] tr.zA'))"
-                   ".slice(0,10).forEach(function(r){[].slice.call(r.querySelectorAll('[email]'))"
-                   ".forEach(function(e){out.push(e.getAttribute('email')||'');});});return out;})()")
-
-PROBE = ("(function(){try{var ce=document.querySelector("
-         "'[contenteditable=\"true\"],[contenteditable=\"plaintext-only\"]');"
-         "return (!!ce||document.designMode==='on');}catch(e){return false}})()")
-
-FIELDS = ("(function(){var d=document.querySelector('[role=\"dialog\"]')||document;"
-          "var s=d.querySelector('input[name=\"subjectbox\"]');"
-          "var chips=[].slice.call(d.querySelectorAll('[data-hovercard-id]'))"
-          ".map(function(x){return (x.getAttribute('data-hovercard-id')||'').toLowerCase();})"
-          ".filter(function(x){return x.indexOf('@')>0;});"
-          "return {subject:s?s.value:null, chips:chips};})()")
-
-CLICK_SEND = r"""(function(){
-  var d=document.querySelector('[role="dialog"]')||document;
-  var b=d.querySelector('[role="button"][aria-label^="Send"]');
-  if(!b)return'no-send-button';
-  b.click();return'clicked';})()"""
+       
