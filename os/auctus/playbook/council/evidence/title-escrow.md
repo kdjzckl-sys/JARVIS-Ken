@@ -2,7 +2,7 @@
 
 Audience: title agency owners and closing managers (SoftPro, Qualia, RamQuest, ResWare shops; NJ first). Gathered 2026-11-21.
 
-**Answer first.** The people who send title orders pick a title company on how fast it answers. In one agent survey, "responsiveness and communication of the title officer" beat accuracy of the title work, 39% to 30%. Agents also say their clients nearly always use the title company they recommend. Public complaints are about the call nobody returned and the file that went quiet, not about the search. Timing and figures slip on payoffs and releases: a payoff is in more than 90% of files, and 59% of title pros call prior-mortgage releases their hardest curative problem. On AI, staff already use it, firms have no policy, and fraud is the fear. Any vendor that touches data meets ALTA Best Practices vendor vetting. Owner voice in public is thin. Most quotes here come from their customers and referrers.
+**Answer first.** The people who send title orders pick a title company on how fast it answers. In one agent survey, "responsiveness and communication of the title officer" beat accuracy of the title work, 39% to 30%. Public complaints are about the unreturned call and the quiet file, not the search. Timing and figures slip on payoffs and releases: a payoff is in more than 90% of files, and 59% of title pros call prior-mortgage releases their hardest curative problem. Staff already use AI with no firm policy, and fraud is the fear. Any vendor touching data meets ALTA vendor vetting. Owner voice in public is thin, so most quotes come from their customers and referrers.
 
 **Coverage.** Reddit is blocked to this crawler. G2 and Capterra returned 403, and lines from them are search-index excerpts, marked *(excerpt)*. I found no title-owner forum threads. Several surveys are vendor-run (Qualia, PropLogix, CertifID, Real), and each is flagged.
 
@@ -19,8 +19,7 @@ Audience: title agency owners and closing managers (SoftPro, Qualia, RamQuest, R
 - **Judgment stays human.** ALTA's CEO: "We don't have AI making decisions in our (business)" *(excerpt)* (https://www.thetitlereport.com/articles/alta-ceo-discusses-fraud-ai-and-advocating-for-tit-98268.aspx).
 - **Security is the open wound.** Only 28% think enough is being done on fraud and data or escrow security, and 40% say it isn't *(excerpt)* (Voice of the Title Agent 2025, https://www.thetitlereport.com/articles/voice-of-the-title-agent-many-agents-say-more-need-94397.aspx). CertifID says 17% of title companies had client money sent to fraudulent accounts (vendor, *(excerpt)*, https://www.certifid.com/state-of-wire-fraud).
 - **What they ask a vendor first.** ALTA's TitleNews selection list: ease of use and training, workflow, integration, security and compliance, cost, reviews and references *(excerpt)* (https://www.alta.org/news-and-publications/titlenews-magazine/2023/may_2023.pdf). ALTA keeps "Vetting a Vendor" guidance, and Best Practices 5.0 was published 10-08-2026 (https://www.alta.org/business-tools/best-practices).
-- **What burned them.** Qualia add-ons are "very expensive," especially for "a smaller firm" *(excerpt)* (https://www.capterra.com/p/159101/Qualia/reviews/). A vendor guide puts a title production system migration at 6 to 12 months (vendor, unverified).
-- **What gets an email deleted:** no source found. Thin.
+- **What burned them.** Qualia add-ons are "very expensive," especially for "a smaller firm" *(excerpt)* (https://www.capterra.com/p/159101/Qualia/reviews/). What gets an email deleted: no source. Thin.
 
 ## 3. What makes them take a call
 
@@ -39,10 +38,9 @@ Thin. No source shows a referral, an audit or a trade-association tie booking a 
 ## 5. Numbers
 
 - ALTA, 449 title pros in 47 states: more than 80% of purchases need 11 or more documents reviewed. Nearly 60% need 3 to 5 title issues cleared. Payoffs are in more than 90% of files and HOA items in about 57%. 59% name prior-mortgage releases as the top curative challenge. More than half spend 11 or more hours a month on fraud prevention (https://www.housingwire.com/articles/alta-study-title-production-complexity-curative-work/).
-- PropLogix 2021, 400+ pros: 42% say they juggle too many responsibilities and 40% lack time to finish tasks. For 49% of leaders, hiring and training is the top challenge. TPS share: SoftPro 20%, Qualia 16%, ResWare 15%, RamQuest 12% (ALTA URL above; dated).
+- PropLogix 2021, 400+ pros: 42% juggle too many responsibilities and 40% lack time to finish tasks. For 49% of leaders, hiring is the top challenge. TPS share was SoftPro 20%, Qualia 16%, ResWare 15%, RamQuest 12% (ALTA URL above; dated).
 - Real 2025: 62% of agents say clients use their recommended title provider 75 to 100% of the time (URL above).
 - NAR, Nov 2025: 15% of contracts had delayed settlements in the past three months, and 6% were terminated (https://www.nar.realtor/sites/default/files/2025-12/2025-11-realtors-confidence-index-12-19-2025.pdf).
-- Zillow 2026: about two in five buyers paid more in closing costs than they expected (51% of first-time buyers, 37% of repeat buyers) *(excerpt)* (https://www.thestreet.com/real-estate/zillow-homebuyers-cry-home-buying-stress).
 
 ## 6. Five rules for the playbook and deck
 

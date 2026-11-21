@@ -6,7 +6,7 @@ kicker: A free playbook for property management firms
 audience: Owners, COOs and VPs of Operations at property management firms running several hundred to several thousand doors
 match: property management|property manager|asset management|residential management|HOA|association management|community management|leasing|apartment|multifamily|building management|landlord
 title_suffix: for Property Management Firms
-precall: a 90-day work-order export with created, scheduled and completed dates, plus last year's lost owners as door counts, months and a one-word reason. Strip the names and unit numbers first, we only need the dates. NDA if you want one. We delete it after the call. No export? Bring three numbers: work orders a month, doors lost last year, repairs over estimate last month
+precall: a 90-day work-order export with created, scheduled and completed dates, plus last year's lost owners as door counts, months and a one-word reason. Strip resident names and unit numbers, but keep the assigned manager, category and vendor or in-house columns. Any standard work-order export works. NDA if you want one. We delete it after the call. No export? Bring three numbers: work orders a month, doors lost last year, repairs over estimate last month
 icp: Property management firms running roughly 2,000 to 20,000 doors, or 50 to 500 employees across several branches or regions; buyer is the CEO, COO or VP of Operations; the branch or regional managers own the fix.
 ---
 
@@ -155,7 +155,7 @@ Then put the approved estimate beside the final invoice on every work order, and
 
 > **Quick win this week.** Take the last ten repairs that went over an owner's limit. Check whether a timestamped approval exists for each. For any that lack one, write down who approved and how.
 
-> **Watch out.** The deposit-deduction complaint is a resident charge, not an owner bill, but it lands here because the charge posts with no notice. New Jersey's security deposit rules bite. The Department of Community Affairs says the landlord must return the deposit plus interest, together with an itemized list of deductions, within 30 days of the end of the tenancy, by personal delivery or registered or certified mail. A tenant who disputes the withholding may sue for double the amount wrongly withheld, plus costs and fees (N.J.S.A. 46:8-21.1). The bulletin is older, so confirm current text with counsel. I did not verify other states, municipal rent rules or New York, so I am not stating them.
+> **Watch out.** The deposit-deduction complaint is a resident charge, not an owner bill, but it lands here because the charge posts with no notice. New Jersey's security deposit rules bite. The Department of Community Affairs says the landlord must return the deposit plus interest, together with an itemized list of deductions, within 30 days of the end of the tenancy, by personal delivery or registered or certified mail. A tenant who disputes the withholding may sue for double the amount wrongly withheld, plus costs and fees (N.J.S.A. 46:8-21.1). The bulletin is older, so confirm current text with counsel. New York's deadline is 14 days under N.Y. GOL 7-108, so a book that crosses the river needs both rules. I did not verify other states or municipal rent rules, so I am not stating them.
 
 <!-- pagebreak -->
 
@@ -186,7 +186,7 @@ Both are software vendor surveys of stated intent, and correlations. AppFolio su
 
 **The fix, in order.**
 
-1. When a work order closes, send a short plain note, split by reader. The resident gets what was done and when. The owner or board gets who did it, what it cost and why. Cost goes to a resident only on a chargeback. Software drafts the note from the work order and the coordinator checks it.
+1. When a work order closes, send a short plain note, split by reader. The resident gets what was done and when. The owner or board gets who did it, what it cost and why. Cost goes to a resident only on a chargeback. An owner hears at once about anything over their limit, and the rest rolls up on the statement. Software drafts the note from the work order and the coordinator checks it.
 2. Put two or three sentences at the top of every owner statement: what changed this month and what happens next.
 3. Tell the owner at move-out and at re-lease milestones, in a message that is not the statement.
 4. Send the board a variance note and an update between meetings, in the same plain way.
@@ -259,20 +259,20 @@ I could not find a sourced industry average, so fill in your own numbers, one po
 
 - Leak 1, vacancy: E x L x (P / 30) is the daily rent the owner loses each month. Your share is that times G. Add any delayed leasing fee. Use your best portfolio's E as the benchmark, not zero.
 - Leak 1, turnover: N x (T + vacancy days x P / 30) is what maintenance-driven non-renewals cost the owner. Your fee share is vacancy rent x G.
-- Leak 2: W x X per month, plus any water-damage claims you have paid. Whose money depends on who dispatches. It is yours if your own techs go or you absorb the second trip. Check your lease and management agreement for who pays a vendor's trip charge on a no-access visit. If it is not you, your cost is coordinator time and the complaint. Make-ready and turnover inspections booked late also add vacancy days, so count those here, not under Leak 1. Leak 1 is only the extra days from slow replies.
-- Leak 3: V x D per month, which is the total overage dollars you absorbed or credited, plus hours spent on disputes.
+- Leak 2: W x X per month, times 12 for a year, plus any water-damage claims you have paid. Whose money depends on who dispatches. It is yours if your own techs go or you absorb the second trip. Check your lease and management agreement for who pays a vendor's trip charge on a no-access visit. If it is not you, your cost is coordinator time and the complaint. Make-ready and turnover inspections booked late also add vacancy days, so count those here. In New Jersey a pre-1978 rental needs a valid lead-safe certificate at tenant turnover, or an inspection first, and a late booking there is a common reason a unit sits (P.L. 2021, c.182; the first-inspection deadline of July 22, 2024 has passed), not under Leak 1. Leak 1 is only the extra days from slow replies.
+- Leak 3: V x D per month, times 12 for a year, which is the total overage dollars you absorbed or credited, plus hours spent on disputes.
 - Leak 4, owner churn: O x F x 12 is the management fee you lose each year, every year the owner would have stayed. Count only owners who left over service. An owner who sold the building is not a leak. You can price it this week. Call the last ten owners who left and ask why. Code what they say.
 - The prize is the gap between your best portfolio's rate and the rest.
 
-**To the bottom line.** Multiply recovered revenue by your contribution margin (revenue less the coordinator and tech time to deliver it). Subtract the cost of the fix. What is left is profit. If you value the firm on a multiple, add one line: recovered contribution x your EBITDA multiple is the change in enterprise value.
+**To the bottom line.** Absorbed costs in Leaks 2 and 3 are already profit dollars, so count them in full. Multiply recovered revenue, meaning lost fees and your share of vacancy rent, by your contribution margin (revenue less the coordinator and tech time to deliver it). Subtract the cost of the fix. What is left is profit. If you value the firm on a multiple, add one line: recovered contribution x your EBITDA multiple is the change in enterprise value.
 
 > **Invented example.** Illustrative only. The inputs are invented. It is not a client, an average or a benchmark. A firm has 2,400 doors, two offices and eight portfolio managers. An average door rents for $2,000 and the firm earns an 8% fee, so $160 a door a month. In 12 months the firm loses three owners with 55 doors total. Two owners with 40 doors leave over service and one sells the building. Only the 40 count: 40 x $160 x 12 = $76,800 in management fee a year.
 >
 > Vacancy: 120 leases a month, and the two slowest portfolios add 4 vacancy days per lease against the best portfolio. Say that affects 40 of the 120 leases. 40 x 4 x ($2,000 / 30) is $10,667 of rent the owners lose a month. The firm's 8% share is $853 a month, about $10,200 a year. Small. Vacancy hurts the owner far more than the firm.
 >
-> If 35% of recovered fees reach contribution margin, the churn fix recovers about $13,400 a year of contribution if the firm keeps half of those owners ($38,400 x 35%), and the vacancy fix about $3,600. Every number is an assumption. Run yours.
+> If 35% of lost fees reach contribution margin, the churn line is about $26,900 a year of contribution, or about $13,400 if the fix keeps half of those owners, and the vacancy line about $3,600. Every number is an assumption. Run yours.
 >
-> Dispatch, same invented firm. Say 30 visits a month fail or miss their window (W) and each costs $95 in a second trip charge, tech time and staff time (X). That is $2,850 a month. Say 6 repairs a month go over estimate with no prior approval (V) and the firm absorbs $150 on each (D). That is $900 a month. Together $3,750 a month, $45,000 a year. At the same 35% contribution margin, about $15,750 a year. The fix also costs something, so subtract it. Association doors pay a fraction of $160 a door, and losing a board means losing the whole contract at renewal. Run association and rental doors as separate lines.
+> Dispatch, same invented firm. Say 30 visits a month fail or miss their window (W) and each costs $95 in a second trip charge, tech time and staff time (X). That is $2,850 a month. Say 6 repairs a month go over estimate with no prior approval (V) and the firm absorbs $150 on each (D). That is $900 a month. Together $3,750 a month, $45,000 a year, counted in full because the firm already paid it. Add the churn line at a 35% margin, about $26,900, and leaks 2 to 4 come to about $71,900 a year. The fix also costs something, so subtract it. Association doors pay a fraction of $160 a door, and losing a board means losing the whole contract at renewal. Run association and rental doors as separate lines.
 
 <!-- pagebreak -->
 
@@ -349,7 +349,7 @@ Edit each to your voice and have counsel check any before it goes out as an auto
 
 ## The free 20-minute call: what you get
 
-**What to send before the call.** A 90-day work-order export from your own system, with created, scheduled and completed dates, status, category and vendor or tech. Add first response only if you track it. Add last year's lost owners as door counts, months and a one-word reason. Strip the names and unit numbers first, we only need the dates. NDA if you want one. We delete it after the call. It is a read-only export and we need no login. No export? Bring three numbers: work orders a month, doors lost last year, repairs over estimate last month.
+**What to send before the call.** A 90-day work-order export from your own system, with created, scheduled and completed dates, status, category and vendor or tech. Add first response only if you track it. Add last year's lost owners as door counts, months and a one-word reason. Strip resident names and unit numbers, but keep the assigned manager, category and vendor or in-house columns. Any standard work-order export works. NDA if you want one. We delete it after the call. It is a read-only export and we need no login. No export? Bring three numbers: work orders a month, doors lost last year, repairs over estimate last month.
 
 **What we do before it.** We read the export before we talk. We sort work orders by portfolio manager and by leak, find where the clock runs longest, and separate the owners who left over service from the ones who sold. The software we use drafts, and a person checks. No bot talks to your residents on its own.
 

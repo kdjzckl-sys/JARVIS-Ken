@@ -2,7 +2,7 @@
 
 Audience: RIA founders, COOs and CCOs (Redtail, Wealthbox, Orion, Schwab and Fidelity shops). Gathered 2026-11-21.
 
-**Answer first.** The strongest primary source for any of the four leaks is the SEC itself. Its 2021 fee initiative ran about 130 exams and found fee deficiencies in most of them, many traced to "fee percentages manually entered" into portfolio systems. Onboarding is the operations pain advisers name most: 72% in one survey, and Schwab went DocuSign-only for new accounts on 2026-11-02. Communication matters to clients, but it is not their top reason for firing an adviser, so the edition's "my premise, not a measured rate" line is right. CCOs have AI policies for their own staff (86%) but mostly not for third-party AI (30%), and amended Reg S-P now puts a 72-hour breach clock on every vendor. Advisers rate marketing vendors lowest of all their software. New business comes through trust: 62% of new clients arrive by client referral, and CPAs are the top professional source.
+**Answer first.** The best primary source on any leak is the SEC. Its 2021 fee initiative ran about 130 exams, found fee deficiencies in most, and traced many to "fee percentages manually entered" into portfolio systems. Onboarding is the ops pain advisers name most (72%), and Schwab went DocuSign-only for new accounts on 2026-11-02. Communication matters to clients but isn't their top reason for firing an adviser, so the edition's "my premise" line is right. CCOs have AI policies for staff (86%) but mostly not for third-party AI (30%), and Reg S-P now puts a 72-hour breach clock on every vendor. Advisers rate marketing vendors lowest. New clients arrive through trust: 62% by client referral, with CPAs the top professional source.
 
 **Coverage.** Reddit is blocked to this crawler. G2, Capterra, Morningstar and the CapIntel PDF returned 403. Lines from those are search-index excerpts, marked *(excerpt)*. I found no Kitces comment threads with operator voice; the Kitces material is the research itself. Vendor-run sources are flagged.
 
@@ -19,8 +19,7 @@ Audience: RIA founders, COOs and CCOs (Redtail, Wealthbox, Orion, Schwab and Fid
 - **Overclaiming AI has been fined.** In March 2024 the SEC settled with Delphia ($225k) and Global Predictions ($175k) over false AI claims (https://www.sec.gov/newsroom/press-releases/2024-36).
 - **What the CCO asks first.** Amended Reg S-P: RIAs under $1.5B AUM had to comply by June 3, 2026. Service providers must give notice within 72 hours of a breach, and the firm still owns client notification *(excerpt)* (https://www.dwt.com/blogs/privacy--security-law-blog/2026/05/reg-sp-smaller-entities-june-2026-deadline). Practitioner checklists add whether the vendor trains on your data, retention, and sub-processors. A SOC 2 "proves controls exist for a stated scope," not that data stays out of training (vendor, *(excerpt)*, https://www.thefirm.media/articles/ai-notetaker-vendor-client-data-questions/).
 - **What burned them: marketing vendors.** Marketing and business-development tech averages 6.9/10 satisfaction, the lowest of Kitces's groups (operations scores 7.6). "Not a single vendor out of the more than 100" in those categories met Kitces's bar for a standout (Kitces 2026 PDF, above).
-- **On consultants.** "Your decision shouldn't rest on charisma." Value one who says "your team isn't ready" (Ezra Group, https://wealthtechtoday.com/2025/06/11/buyers-guide-how-rias-can-choose-the-right-wealthtech-consultant/).
-- **What gets an email deleted:** only vendor blogs, which call RIA owners heavily over-solicited. Thin.
+- **On consultants.** "Your decision shouldn't rest on charisma." Value one who says "your team isn't ready" (Ezra Group, https://wealthtechtoday.com/2025/06/11/buyers-guide-how-rias-can-choose-the-right-wealthtech-consultant/). What gets an email deleted: vendor blogs only. Thin.
 
 ## 3. What makes them take a call
 
@@ -35,7 +34,7 @@ Thin. No source shows a vendor call booked by a referral, an audit or an associa
 - **Redtail:** "feels a bit outdated," "a lot of menu diving," workflows "clunky for automations" *(excerpt)* (https://capterra.com/p/121349/RedTail-CRM/reviews/).
 - **Wealthbox:** "no way to automatically have reports run and automatically emailed," email sync "always needs to be redone," workflows "fairly elementary" *(excerpt)* (https://www.capterra.com/p/175666/Wealthbox/reviews/).
 - **Orion:** "report builder quirks," custodian integrations "could be a bit better" *(excerpt, G2 URL above)*.
-- **Migration:** some Redtail fields "did not export 1 to 1" into Wealthbox *(excerpt)* (https://www.g2.com/discussions/which-is-better-redtail-or-wealthbox).
+- **Migration:** Redtail fields "did not export 1 to 1" into Wealthbox *(excerpt, G2)*.
 - **The pattern:** the complaints are about the step between systems (scheduled reports, automated workflow steps, email sync, custodian feeds), not missing features.
 
 ## 5. Numbers
@@ -43,8 +42,8 @@ Thin. No source shows a vendor call booked by a referral, an audit or an associa
 - SEC 2021: about 130 exams, with fee deficiencies found "during most of these examinations" (SEC PDF above).
 - F2 Strategy: 72% of advisers name onboarding their top pain point (RIABiz, above).
 - Kitces 2026: client referrals used by 88% and COIs by 64%. Client referrals bring 62% of new clients, at $0.34 in acquisition cost per dollar of new revenue (PDF above).
-- ACA/IAA 2026: 85%, about 80%, 86%, 30% and 48% (above). ACA 2025 (577 advisers): only 15% had AI-use policies *(excerpt)* (https://www.businesswire.com/news/home/20250722816977/en/Survey-Artificial-Intelligence-Identified-as-Top-Compliance-Concern-Among-Investment-Adviser-Firms).
-- First-submission NIGO rates of 25 to 40% come from a transition-software vendor's marketing only. Don't use them as a benchmark (https://fasttrackr.ai/blog/nigos-hidden-revenue-killer-advisor-transitions).
+- ACA 2025 (577 advisers): only 15% had AI-use policies, so the 2026 figure of 86% is a one-year jump *(excerpt)* (https://www.businesswire.com/news/home/20250722816977/en/Survey-Artificial-Intelligence-Identified-as-Top-Compliance-Concern-Among-Investment-Adviser-Firms).
+- No sourced NIGO benchmark exists. The 25 to 40% first-pass figures online come from a transition vendor's marketing. Don't cite them.
 
 ## 6. Five rules for the playbook and deck
 

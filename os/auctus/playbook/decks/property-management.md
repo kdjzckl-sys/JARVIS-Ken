@@ -2,7 +2,7 @@
 slug: property-management
 title: The Four Leaks in Property Management
 subtitle: Where owners and residents lose patience with your firm, and the order to fix it
-precall: a 90-day work-order export with created, scheduled and completed dates, plus last year's lost owners as door counts, months and a one-word reason. Strip the names and unit numbers first, we only need the dates. NDA if you want one. We delete it after the call. No export? Bring three numbers: work orders a month, doors lost last year, repairs over estimate last month
+precall: a 90-day work-order export with created, scheduled and completed dates, plus last year's lost owners as door counts, months and a one-word reason. Strip resident names and unit numbers, but keep the assigned manager, category and vendor or in-house columns. Any standard work-order export works. NDA if you want one. We delete it after the call. No export? Bring three numbers: work orders a month, doors lost last year, repairs over estimate last month
 audience: Owners, COOs and VPs of Operations at property management firms running several hundred to several thousand doors
 source: os/auctus/playbook/editions/property-management.md
 ---
@@ -62,8 +62,8 @@ Your tech was told Tuesday and came Wednesday, or the resident was not home.
 ---
 @points
 # Visits fail in four places before the tech arrives
-- Outside vendors never open your portal, so the resident hears nothing.
-- Turnover inspections and make-ready booked late can add vacancy days.
+- Some outside vendors never open your portal, so the resident hears nothing.
+- Make-ready booked late adds vacancy days. In NJ, a pre-1978 unit also needs a lead-safe certificate at tenant turnover.
 - A no-access visit gets closed as done, with no reason recorded.
 - A wrong diagnosis or a missing part sends a second trip, and a recall misses its own window.
 
@@ -105,7 +105,7 @@ source: AppFolio 2026 Renter Preferences Report, 3,002 renters
 ---
 @steps
 # Fixing the silence
-1. When a work order closes, the resident gets what was done and when. The owner or board gets who, what it cost and why. Software drafts it, the coordinator checks.
+1. When a work order closes, the resident gets what was done and when. An owner hears at once about anything over their limit, and the rest rolls up on the statement. Software drafts it, the coordinator checks.
 2. Put two or three sentences at the top of every owner statement.
 3. Tell the owner at move-out and re-lease milestones, outside the statement.
 4. Send the board a variance note and an update between meetings.
@@ -113,7 +113,7 @@ source: AppFolio 2026 Renter Preferences Report, 3,002 renters
 ---
 @note
 # New Jersey deposit rules apply at move-out
-Return the deposit plus interest and an itemized list of deductions within 30 days, by personal delivery or registered or certified mail. A tenant can sue for double the amount wrongly withheld. Confirm current text with counsel. [N.J.S.A. 46:8-21.1]
+Return the deposit plus interest and an itemized list of deductions within 30 days, by personal delivery or registered or certified mail. A tenant can sue for double the amount wrongly withheld. New York's deadline is 14 days, so a book that crosses the river needs both. Confirm current text with counsel. [N.J.S.A. 46:8-21.1; N.Y. GOL 7-108]
 
 ---
 @split
@@ -125,7 +125,7 @@ Approves spend against a budget, wants a variance note and updates between meeti
 
 ---
 @table
-# Your system covers part of each leak. Ask your rep what is switched on.
+# Your system covers part of each leak, AppFolio, Yardi or another. Ask your rep what is switched on.
 | Leak | Your system may already do | Still left for a person |
 |---|---|---|
 | 1 | Auto-acknowledge requests. AppFolio says its AI answers inquiries and triages maintenance. | Who owns the queue. Who calls back when the category was wrong. |
@@ -152,18 +152,18 @@ Approves spend against a budget, wants a variance note and updates between meeti
 # What the leaks cost, and whose money it is
 | Leak | Formula (worksheet letters) | Whose money | Your number |
 |---|---|---|---|
-| 1 | E x L x P / 30, extra vacancy days from slow replies only | The owner's rent. Yours is G percent of it | ____ |
-| 2 | W x X, plus N x (T + vacancy days x P / 30) for late turns and maintenance non-renewals | Yours if your techs go or you absorb it. Otherwise the owner's | ____ |
-| 3 | V x D, the overage dollars you absorbed | Yours | ____ |
-| 4 | O x F x 12, doors lost to service, not sales | Yours | ____ |
-| Total | Leaks 2, 3 and 4, plus your G share of leak 1 | Yours | ____ |
+| 1 | Extra vacancy days from slow replies (E) x leases a month (L) x daily rent (P / 30) | The owner's rent. Yours is your fee percent (G) of it | ____ |
+| 2 | Missed visits a month (W) x cost per visit (X) x 12, plus maintenance non-renewals (N) x (turn cost (T) + vacancy days x P / 30) | Yours if your techs go or you absorb it. Otherwise the owner's | ____ |
+| 3 | Repairs over estimate a month (V) x dollars absorbed on each (D) x 12 | Yours | ____ |
+| 4 | Doors lost to service (O) x fee per door a month (F) x 12. Not property sales | Yours | ____ |
+| Total | Leaks 2 and 3 in full dollars. Lost fees and rent at your margin | Yours | ____ |
 
 ---
 @statement
 Invented example, 2,400 doors, not a client or a benchmark.
-O 40 x F $160 x 12 = $76,800 a year. W 30 x X $95 = $2,850 a month. V 6 x D $150 = $900 a month.
-Vacancy: your 8% of the owners' lost rent is about $850 a month.
-At a 35% margin, leaks 2 and 3 leave about $15,750 a year.
+Absorbed, dollar for dollar: W 30 x X $95 x 12 = $34,200. V 6 x D $150 x 12 = $10,800. Together $45,000 a year.
+Lost fees: O 40 x F $160 x 12 = $76,800, about $26,900 at a 35% margin.
+Total, leaks 2 to 4: about $71,900 a year. Vacancy adds your 8% share of lost rent, about $850 a month.
 
 ---
 @steps
@@ -184,7 +184,7 @@ At a 35% margin, leaks 2 and 3 leave about $15,750 a year.
 ---
 @steps
 # The free 20-minute call
-1. Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck.
+1. Kenneth Lionel, founder of Auctus Systems & Ops in Hoboken, NJ. We build the follow-up and status systems in this deck, on top of the system you already run. We don't replace it.
 2. We read what you send before we talk, by portfolio manager and by leak.
 3. In 20 minutes you get your biggest leak and what it costs, on your numbers.
 4. You get a straight answer: fix it yourself, or with help. The fee is quoted on the call.
