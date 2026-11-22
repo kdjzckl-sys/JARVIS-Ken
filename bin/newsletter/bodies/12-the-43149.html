@@ -1,0 +1,75 @@
+<p>Issue 11 ended on a denominator. MBA divides what lenders spend on production by the loans that closed, so every file that died on the way is in the cost and nowhere in the count. This issue counts those files, using the one public dataset that records them: the Home Mortgage Disclosure Act data, which lenders file for every application they act on.</p>
+
+<p>In 2025, lenders reported <strong>162,839</strong> first-lien purchase and refinance applications on one-to-four-family homes in New Jersey. 98,756 closed. 16,756 were denied. And <strong>43,149</strong>, 26.5% of the total, ended with nobody turning them down. The applicant withdrew, or the file was closed because the paperwork never came.</p>
+
+<h2>The table</h2>
+
+<div class="tscroll">
+<table class="datatable">
+  <caption>HMDA 2025, first-lien applications on 1&ndash;4 unit site-built homes, by final action</caption>
+  <thead><tr><th>Applications</th><th>NJ purchase</th><th>NJ refinance</th><th>NJ total</th><th>NY total</th></tr></thead>
+  <tbody>
+    <tr><td>All, with a final action</td><td>98,064</td><td>64,775</td><td>162,839</td><td>185,890</td></tr>
+    <tr><td>Closed</td><td>67,433</td><td>31,323</td><td>98,756</td><td>124,460</td></tr>
+    <tr><td>Denied</td><td>6,392</td><td>10,364</td><td>16,756</td><td>20,444</td></tr>
+    <tr><td>Withdrawn by applicant</td><td>19,290</td><td>13,774</td><td>33,064</td><td>27,430</td></tr>
+    <tr><td>Closed for incompleteness</td><td>2,865</td><td>7,220</td><td>10,085</td><td>9,241</td></tr>
+    <tr><td><strong>Withdrawn or incomplete</strong></td><td><strong>22.6%</strong></td><td><strong>32.4%</strong></td><td><strong>26.5%</strong></td><td><strong>19.7%</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Put it next to issue 11's denominator. For every 100 loans that closed in New Jersey last year, 44 files were withdrawn or closed incomplete. On purchases alone, 33. That is arithmetic on the table above, and it is the part of the pipeline MBA's cost per loan spreads across the files that funded.</p>
+
+<p>New Jersey ran higher than New York on both: 22.6% against 16.5% on purchases, 32.4% against 28.1% on refinances. And it is not a one-year blip. The same cut of the 2024 data comes to 25.6%.</p>
+
+<h2>What the two codes <em>mean</em></h2>
+
+<p>The definitions are in the CFPB's official commentary to Regulation C, and they are narrower than they sound.</p>
+
+<p><strong>Withdrawn</strong> means the application was &ldquo;expressly withdrawn by the applicant&rdquo; before the lender approved it, denied it, or closed it. That includes a borrower who walks away after a conditional approval, before meeting the conditions.</p>
+
+<p><strong>Closed for incompleteness</strong> is more specific still. The lender &ldquo;sent a written notice of incompleteness&rdquo; and the applicant &ldquo;did not respond to the request for additional information within the period of time specified in the notice.&rdquo; So each of New Jersey's 10,085 is a written request, with a deadline, that nobody answered.</p>
+
+<p>Add the 2,672 denials where &ldquo;credit application incomplete&rdquo; was listed among the reasons and roughly 12,800 New Jersey files ended on paperwork last year.</p>
+
+<h2>What it <em>can't</em> tell you</h2>
+
+<p>Three limits, stated plainly.</p>
+
+<ul>
+  <li><strong>Applications, not borrowers.</strong> Someone who applies at two lenders and closes at one shows up as one closed loan and one withdrawal. Regulation C also lets more than one lender report an action on the same application, so a broker's file reviewed by two lenders can appear twice. Some of the 33,064 is shopping, not failure, and the data can't say how much.</li>
+  <li><strong>No clock.</strong> HMDA records where a file ended, not how far it got. A withdrawal on day two cost almost nothing. One in week five cost a processor's fortnight. You can't build a cost per dead file from this, and I haven't tried.</li>
+  <li><strong>Who's counted.</strong> Lenders above HMDA's reporting thresholds. If you're a broker, your files are in here under the lenders who reviewed them: the commentary has the institution that made the credit decision, or was reviewing the file when it died, report it.</li>
+</ul>
+
+<h2>The spread is the <em>controllable</em> part</h2>
+
+<p>Same state, same year. Among the 110 lenders that acted on at least 250 of these New Jersey applications, one in five lost <strong>16.5% or less</strong> to withdrawal or incompleteness. Another one in five lost <strong>31.7% or more</strong>.</p>
+
+<p>That is my computation from the public file, not a published figure, and it is not a ranking. A direct-to-consumer lender that takes a lot of rate-shopping applications will run high for reasons that have nothing to do with its processors. The public file can't separate the two. Each lender can, for itself.</p>
+
+<h2>The test</h2>
+
+<p>If you file HMDA, your own number is already sitting in your LAR. Count action codes 4 and 5 for last year and divide by everything you acted on. If you're a broker, your pipeline report has the same thing under another name.</p>
+
+<p>Then pull the last twenty files that withdrew or closed incomplete. From the LOS notes, write down three things on each:</p>
+
+<ul>
+  <li><strong>The last open condition</strong> when the file died.</li>
+  <li><strong>The last message</strong> in the file, and who sent it.</li>
+  <li><strong>Days</strong> from that message to the file being closed.</li>
+</ul>
+
+<p>If the same condition keeps showing up at the end, that's where your files die. One request, rewritten once, beats the same request chased on every file.</p>
+
+<div class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li>FFIEC, HMDA 2025 Snapshot National Loan-Level Dataset, New Jersey and New York extracts from the HMDA Data Browser, retrieved 8 October 2026. Cut used throughout: final action taken 1&ndash;5 (excludes purchased loans and preapproval-only requests); first lien; closed-end; not a reverse mortgage; not primarily for a business purpose; one-to-four-unit site-built dwelling; loan purpose home purchase, refinancing or cash-out refinancing. New Jersey: 162,839 applications, 98,756 originated, 4,178 approved but not accepted, 16,756 denied, 33,064 withdrawn, 10,085 closed for incompleteness. New York: 185,890 applications, 124,460 originated, 20,444 denied, 27,430 withdrawn, 9,241 closed for incompleteness. Excludes about 2,000 New Jersey rows from partially exempt filers that do not report the closed-end, reverse or business fields; including them moves the New Jersey share from 26.5% to 26.4%. State totals before the cut reconcile with the Data Browser's own aggregation for every action code. <a href="https://ffiec.cfpb.gov/data-browser/">Data Browser</a>.</li>
+    <li>FFIEC, HMDA 2024 One-Year Dataset, New Jersey extract, same cut: 147,050 applications, 37,709 withdrawn or closed for incompleteness (25.6%). <a href="https://ffiec.cfpb.gov/data-browser/">Data Browser</a>.</li>
+    <li>Consumer Financial Protection Bureau, Regulation C (12 CFR 1003), Supplement I, official interpretations: comment 4(a)(8)(i)-5 (application withdrawn), comment 4(a)(8)(i)-6 (file closed for incompleteness), comment 4(a)-2 (which institution reports when more than one is involved, including applications received from a broker). <a href="https://www.consumerfinance.gov/rules-policy/regulations/1003/interp-4/">Commentary</a>.</li>
+    <li>CFPB, HMDA loan application register field definitions: action taken codes 1&ndash;8; denial reason code 7, &ldquo;Credit application incomplete.&rdquo; Published in the CFPB's HMDA platform source. <a href="https://github.com/cfpb/hmda-frontend/blob/master/src/tools/larft/schema/schema_lar.psv">Schema</a>.</li>
+    <li>Derived figures, labelled as such in the text: 44 and 33 per 100 closed loans (withdrawn plus incomplete, divided by originated); &ldquo;roughly 12,800&rdquo; (10,085 closed for incompleteness plus 2,672 denials listing reason code 7); the lender spread (share withdrawn or incomplete for each of the 110 lenders with at least 250 New Jersey applications in the cut, covering 143,272 of them; 20th percentile 16.5%, median 23.0%, 80th percentile 31.7%). All computed from source 1.</li>
+  </ol>
+</div>

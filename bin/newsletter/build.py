@@ -160,6 +160,16 @@ ISSUES = [
         blurb="Lenders spent $10,936 to produce each loan in Q2 2026 and kept $973. Two-thirds of the cost is people, and nobody publishes where those hours go.",
         card="MBA's Q2 2026 report: lenders spent $10,936 to produce each loan they closed and kept $973. The denominator is closed loans, so the files that died are in the cost. Personnel is about two-thirds of it, and nobody publishes how the post-application hours split. You can count them yourself in an afternoon.",
     ),
+    # Issue 12: staged 2026-10-08 (staging/12-the-43149.json, every figure re-derived from HMDA loan-level files);
+    # it missed its Tuesday. Shipped 2026-11-21 on Kenneth's "ship tuesday's issue that haven't been shipped".
+    dict(
+        n=12, slug="the-43149", date="2026-11-17", read=6,
+        title="The 43,149",
+        h1="43,149 New Jersey files.<br>Nobody <em>said no.</em>",
+        standfirst="A quarter of New Jersey's first-mortgage applications last year ended with the borrower withdrawing or the file closed for missing paperwork. Not denied. Federal data counts every one, the cost per loan hides them, and in the same state one lender in five loses a sixth of its files this way while another fifth loses a third.",
+        blurb="HMDA 2025: 43,149 New Jersey first-mortgage applications, 26.5%, were withdrawn or closed incomplete. None were denied. The cost per loan hides them.",
+        card="Federal HMDA data for 2025: of 162,839 first-lien purchase and refinance applications on New Jersey homes, 43,149 ended with the borrower withdrawing or the file closed for incompleteness. Nobody turned them down. For every 100 loans that closed, 44 files died this way. The lowest fifth of lenders lost 16.5% or less; the highest fifth, 31.7% or more.",
+    ),
 ]
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",

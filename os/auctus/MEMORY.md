@@ -679,6 +679,19 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - calculator defaults showing a $675k leak;
   - the "JARVIS" nav label.
   The site email lionelke@shu.edu is Kenneth's own 11-14 call (ANVIL, site 47ee3ae): note it, never "fix" it. Page facts: 9 requests, ~324 KB, 0 broken internal links, slop 0.0.
+- 2026-11-21 22:20: SHIPPED LIVE on Kenneth's list ("finish the services voice, change the diagnostic length, ship tuesday's issue, keep the calculator modest or bear case"). Pushed 50248ad..43054bc and verified live by curl.
+  - Site commit 4d1373d:
+    - the services section, plus every leftover "install" line, the FAQ, meta and JSON-LD;
+    - the nav reads "What I do" on 15 pages AND in bin/newsletter/build.py (or the next build reverts it);
+    - the diagnostic reads "one to four weeks by size" on the homepage, /diagnostic (sub, facts, metas, plus a note that the 7-day table is the one-week version) and insights/response-time;
+    - calculator defaults are a cautious 10-person firm (30 inquiries x $5,000, 10% cold / 20% close / 30% won back; 2 people x 5 h x $40 x 30%) = $16,560 upside (was $396,636).
+  - Newsletter commit 43054bc: Issue 12 "The 43,149" is live at /newsletter/the-43149 with its date kept at 2026-11-17, because build.py asserts every issue date is a Tuesday. The email send to the list is still manual; the LinkedIn text is at bin/newsletter/staging/12-the-43149-linkedin.md.
+  - JARVIS-Newsletter-Ship next runs Tue 11-24 05:46. Issue 13 "The 59%" is staged and NOT in ISSUES, pending Kenneth's OK.
+- 2026-11-21: Leads vs site (os/auctus/site/2026-11-21-leads-vs-site.md):
+  - Geography MATCHES: 88% Tri-State where the state is known, CA 12% (22% of contacted).
+  - Industry MATCHES: real estate 28%, title 8%, PM 7%, wealth 6%, 41% outside the playbooks.
+  - Size does NOT: 98 of 135 deals with a stated headcount (73%) are under 50 people, while the site says "mid-market" in the title, meta, hero, FAQ and /diagnostic kicker. Only 47 deals carry a real revenue figure (the rest are sales volume, AUM or raises).
+  - Options, Kenneth's call: re-aim the site copy (6 lines), re-aim bmw at 50-999 people, or two doors.
 - 2026-11-21: LESSON: the auto-mode classifier DENIED testing a fetcher whose fallback tiers (browser UA, then the r.jina.ai reader) would get past a site's bot wall ("Unauthorized Access"). fetch.py is now polite: an honest UA, robots.txt obeyed, the browser used only for JS-rendered open pages, and 401/403/429, a bot wall or a robots disallow is final. Never build "self-healing" that routes around a site's access controls.
 - 2026-11-21: wfloop facts: one success a day at most (min_interval_days is in whole days, max 2 attempts/day), so a "24 h" job is one big parallel run plus daily heals. The mockrun fakes every number as 70 and every enum as its first value, so a fails-based hold short-circuits a dry run: test scratch copies with the threshold lifted.
 - 2026-11-21: Pre-existing registry --strict findings, not from today: bin/tmp orphan; the propsignal-bridge-radar loop is an orphan while auctus claims a goal of that name that isn't on disk, plus its pin drift.
