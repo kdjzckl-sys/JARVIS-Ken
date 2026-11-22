@@ -20,7 +20,9 @@ const G = A.gold || {}
 if (!TODAY || !G.finder || !G.verify || !G.review || !G.build) throw new Error('pass args.today and args.gold {finder, verify, review, build}')
 const MODELS = A.models || ['haiku', 'sonnet', 'opus', 'fable']
 const ORDER = ['haiku', 'sonnet', 'opus', 'fable'] // cheapest first: the tie-break when quality is within margin
-const CURRENT = { finder: 'haiku', verify: 'opus', review: 'opus', build: 'sonnet' } // finder ratified sonnet -> haiku 2026-11-21 (kill check 12-06)
+// finder: haiku was ratified 11-21 on the prop-lane test, then REVERTED the same day when live runs found 6 events vs 21+
+// and 41 job candidates vs 69 on Sonnet. The open-ended events lane below is the test that would have caught it.
+const CURRENT = { finder: 'sonnet', verify: 'opus', review: 'opus', build: 'sonnet' }
 const MARGIN = { finder: 5, verify: 0, review: 0, build: 5 }
 const OUT = `os/forge/wfloop/bakeoff/${TODAY}`
 const MAXP = A.max_parallel || 1
@@ -66,6 +68,18 @@ await par(MODELS.map(m => () => timed(m, 'finder', async () => {
 First-party pages only (the firm's own careers site or its ATS). For each: employer, program, url (first-party), status (open | opens_later | closed | unknown), deadline if stated. ${RO}`,
     { agentType: 'scout', model: m, effort: 'medium', label: `finder:${m}`, phase: 'Finder', schema: CAND })
 })))
+
+// 1b. Open-ended finder: a real events lane with layered rules (free only, live online allowed, unknown price passed
+//     through). Scored on recall of events Sonnet found and verified on 11-20; a known-firm list cannot test this.
+const finderEv = {}
+const FOUNDEV = { type: 'object', properties: { events: { type: 'array', items: { type: 'object', properties: { title: { type: 'string' }, date: { type: 'string' }, url: { type: 'string' }, price: { type: 'string' }, format: { type: 'string' } }, required: ['title', 'date', 'url', 'price'] } } }, required: ['events'] }
+if (G.finder_events) {
+  await par(MODELS.map(m => () => timed(m, 'finder_events', async () => {
+    finderEv[m] = await agent(`Find events ${WHO} can attend to meet people in this lane: ${G.finder_events.lane}. Look at: ${G.finder_events.targets}. Search Eventbrite, Luma, Meetup, garysguide.com and organizers' own calendars. Window ${TODAY} to ${G.finder_events.to}; region Manhattan, Brooklyn, Jersey City, Hoboken, Newark, Princeton.
+Free events only: he goes only when a $0 ticket exists for him (free, a $0 tier, or free with approval); skip anything paid. Price as listed; "unknown" when the page does not say (keep those; a later step checks them). Live online events count in this lane (a bank or firm info session, a markets talk with Q&A); skip recorded webinars. Set format (in_person or online). ${RO}`,
+      { agentType: 'scout', model: m, effort: 'medium', label: `finder-events:${m}`, phase: 'Finder', schema: FOUNDEV })
+  })))
+}
 
 // 2. Verify: known answer key, truth never in the prompt
 phase('Verify')
@@ -138,6 +152,15 @@ for (const m of MODELS) {
     const rows = ((fjudge[m] || {}).rows || []).filter(r => r.verdict !== 'unreachable')
     const precision = rows.length ? rows.filter(r => r.verdict === 'real').length / rows.length : 0
     s.finder = { q: Math.round(50 * recall + 50 * precision), recall: +recall.toFixed(2), precision: +precision.toFixed(2), found: f.candidates.length }
+  }
+  const fe = finderEv[m]
+  if (G.finder_events && fe) {
+    const titles = fe.events.map(e => low(e.title + ' ' + e.url))
+    const hits = G.finder_events.gold_tokens.filter(t => titles.some(x => x.includes(low(t))))
+    const qe = Math.round(100 * hits.length / G.finder_events.gold_tokens.length)
+    s.finder = s.finder ? { ...s.finder, q_known_list: s.finder.q, q: Math.round((s.finder.q + qe) / 2) } : { q: qe }
+    s.finder.events_recall = `${hits.length}/${G.finder_events.gold_tokens.length}`
+    s.finder.events_found = fe.events.length
   }
   const v = verify[m]
   if (v) {

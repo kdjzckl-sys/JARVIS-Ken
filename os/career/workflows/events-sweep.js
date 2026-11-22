@@ -105,7 +105,7 @@ const swept = await par(RUN.map(([id, lane, targets]) => () =>
 ${PLATFORMS} ${SKIP}
 ${WHO}
 Keep events in the window and region that a student can attend. ${FREE} Price as listed; "unknown" when the page does not say. audience = who the page says attends. why = who he could meet there, one line. ${VIRTUAL_OK.has(id) ? 'Live online events count in this lane (a bank or firm info session, a markets talk with Q&A); skip recorded webinars. Set format.' : 'In person only: skip online-only events.'} Skip sold-out and cancelled events. Return events only, write nothing, terse fields. 10 good rooms beat 30 thin ones.`,
-    { agentType: 'scout', model: 'haiku', effort: 'medium', label: `sweep:${id}`, phase: 'Sweep', schema: FOUND })
+    { agentType: 'scout', model: 'sonnet', effort: 'medium', label: `sweep:${id}`, phase: 'Sweep', schema: FOUND })
     .then(r => r ? { ...r, events: r.events.map(e => ({ ...e, lane: id, os: LANES.find(l => l[0] === id)[3] })) } : null)))
 if (swept.some(x => !x)) log(`${swept.filter(x => !x).length} sweep lane(s) returned nothing`)
 

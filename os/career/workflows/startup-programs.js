@@ -158,7 +158,7 @@ const gaps = ((crit && crit.gaps) || []).slice(0, 3)
 if (gaps.length) {
   phase('Gap sweep')
   const g = await par(gaps.map(x => () =>
-    agent(finder(`Gap: ${x.lane} (${x.reason})`, x.targets), { ...H, model: 'haiku', effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: PROGS })))
+    agent(finder(`Gap: ${x.lane} (${x.reason})`, x.targets), { ...H, model: 'sonnet', effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: PROGS })))
   results = results.concat(g.filter(Boolean))
 }
 

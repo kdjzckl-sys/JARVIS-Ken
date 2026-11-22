@@ -18,5 +18,6 @@
   "ratified_by_kenneth": true,
   "ratified": "2026-11-21, Kenneth in session: \"ratify the haiku finders\"",
   "applied": "2026-11-21: 9 finder calls moved sonnet -> haiku (st-open-programs sweep+gap, jobs-open sweep+gap, startup-programs sweep+gap, events-sweep sweep, both funding-apply sweeps). Stub runs confirm every verify / critic / fit / review stage still on opus.",
-  "known_gap": "The bake-off tested Haiku as a scout-agent finder. The st-open-programs, jobs-open and startup-programs sweeps run Haiku under the heavier hunter agent; that pairing is first exercised by the daily loops, and the weekly bake-off plus the loops' own HELD alarm are the tripwire."
+  "REVERTED": "2026-11-21 ~17:30, Kenneth chose \"Revert all to Sonnet\" after the first live runs on Haiku: events found 6 events against 21+16+5 on Sonnet 11-20 (Haiku dropped online S&T talks the lane allows and dropped unknown-price events instead of passing them through), and jobs found 41 candidates against 69. All 9 finder calls are back on sonnet. The bake-off now adds an open-ended S&T events finder test with layered rules (gold = the five 11-20 S&T events); the prop-firm list test alone was too narrow.",
+  "known_gap":"The bake-off tested Haiku as a scout-agent finder. The st-open-programs, jobs-open and startup-programs sweeps run Haiku under the heavier hunter agent; that pairing is first exercised by the daily loops, and the weekly bake-off plus the loops' own HELD alarm are the tripwire."
 }

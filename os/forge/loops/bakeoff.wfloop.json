@@ -155,6 +155,20 @@
       },
       "build": {
         "slug": "cboe-enterprise-strategy-corp-dev-intern-2027"
+      },
+      "finder_events": {
+        "lane": "S&T desks and markets talks (in person, or live online for S&T)",
+        "targets": "bank and trading-firm info sessions and recruiter Q&As (HSBC, Goldman Sachs, Morgan Stanley, JPMorgan, Citi, BofA, Barclays, Jefferies), STANY, FIA, SIFMA, Museum of American Finance talks, Economic Club of New York, NY Fed public events, CFA Society New York, fintech and crypto-institutional meetups (Fintech NYC, CryptoMondays)",
+        "to": "2027-01-31",
+        "gold_tokens": [
+          "cryptomondays",
+          "wigglesworth",
+          "pisani",
+          "fintech breakfast",
+          "hsbc"
+        ],
+        "_gold_source": "os/career/events/2026-11-20-events-board-st.md: five free S&T events (Sonnet finders, Opus verified) incl. two online MoAF talks that the S&T lanes allow",
+        "_refresh_by": "2026-11-29 (CryptoMondays 11-23 and HSBC 12-02 pass; re-key from the newest S&T events board)"
       }
     }
   },
