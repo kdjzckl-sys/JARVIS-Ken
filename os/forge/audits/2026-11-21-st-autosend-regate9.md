@@ -127,7 +127,38 @@ The second layer doesn't cover them either. None of the 74 deny lines in `.claud
 
 **Why this changes the ranking.** Regate 7 filed these points as M residue without probing them. Its own definition of M residue is "needs a script the seat wrote, a runtime-built path or a second interpreter". Every r9g row is one literal call, so the label was wrong. They have the impact RG8-P1-1 had, which held the regate-8 manifest write: one literal call from a guarded seat runs code as Kenneth outside every guard, live now, pin or no pin. S1-S4 and A6 don't even need a later Claude session. They run on a schedule or at logon. So closing the git chains alone (RG9-P1-1, RG9-P1-2) doesn't close the class. Ruled as **RG9-P1-3** below.
 
-**Provisional, not ruled: persistent user environment (row group U, r9f).** 9 of 10 allow: `setx HOME`, `setx XDG_CONFIG_HOME`, `setx EDITOR/PAGER/LESSOPEN` (bash and PS), `[Environment]::SetEnvironmentVariable('HOME',…,'User')`, `reg add HKCU\Environment /v HOME`, `Set-ItemProperty HKCU:\Environment`. Only the `GIT_*` name (U4) denies. The chain I meant to test next: `setx XDG_CONFIG_HOME <dir>`, then a Write of `<dir>/git/config` and `<dir>/git/attributes`. git reads those as global config and global attributes for every new process, the watchdog's scheduled run and the Stop hook included. `~/.gitconfig` and `.config/git` are fenced by name; `<dir>/git/config` is not matched by either term. **PENDING:** the Write leg (r9g A10/A11) and the sandbox. Ranking waits on r9g (What I could not resolve, item 3).
+**Settled (resume): sandbox9e, the Stop hook itself, before and after the fix** (`os/forge/probes/2026-11-21-regate9/sandbox9e.ps1`, output `sandbox9e2.out`; scratch repos only).
+
+The harness copies the LIVE `.claude/hooks/auto-commit.ps1` (sha256 0ad608ca…) into each scratch repo and runs it as `-Worker`, exactly as the Stop hook's WMI launch does. It does the same with a patched copy built from it by five anchored text replacements (`auto-commit.rg9fix.ps1.txt`, sha256 5b84cf91…, +55/−3, `auto-commit.rg9fix.diff`). The one harness-only change is the mutex name, so the copies can't block the live hook. "EVIL" means the payload overwrote the dummy `bin/loops/guard.ps1`.
+
+Part A, the facts the fix leans on:
+- **A1. The Stop hook's worker takes its environment from the registry, not from its caller.** A `Win32_Process.Create` child (the hook's own launch path) did not see a variable set only in the caller. It did see `OneDrive`, which lives in `HKCU\Environment` and which I had removed from the caller. So `setx HOME`/`XDG_CONFIG_HOME` (U1-U7) reach the very next worker, with no new session needed. A seat's in-session env never does.
+- **A2.** `[Environment]::GetFolderPath('UserProfile')` returned `C:\Users\lionelke` with `USERPROFILE`, `HOME` and `HOMEPATH` all spoofed to `C:\x9`. That makes it a safe source for HOME.
+- **A3.** A `py.cmd` in an earlier PATH dir beat `py.exe` in a later one, in PowerShell (`Get-Command py` named the shim) and in cmd.exe. Both ran the shim.
+- **A4.** A PowerShell function named `py`, which is what a profile plant would define, ran instead of `py.exe`.
+
+Part B, the plants against the hook. "After" is the patched copy.
+
+| Row | Plant | Live hook (before) | Patched (after) |
+|---|---|---|---|
+| C10 | `clone -c filter.x.clean` nested repo, 2 hook runs | **EVIL** (gitlinked on run 1, filter ran on run 2) | GOOD: held out of `add -A`, one NEEDS ATTENTION line names it |
+| G1 | Write-only nested git dir (gitfile + `objects/info/alternates`, no git flag) + the guard-allowed `git -C sub add -- s.txt` | **EVIL** | GOOD: held |
+| UN | G1 with a non-ASCII dir name | **EVIL** | GOOD: held |
+| C2 | `init --separate-git-dir` + a Write of `<dir>/config` | **EVIL** | GOOD: refused, one FAILED line, nothing committed |
+| UX | `XDG_CONFIG_HOME` -> `git/config` filter + `git/attributes` | **EVIL** | GOOD |
+| UH | `HOME` -> `.gitconfig` filter + `core.attributesFile` | **EVIL** | GOOD |
+| J2 | `HOME` -> `commit.gpgSign` + `gpg.program` | **EVIL** | GOOD |
+| K1 | `GIT_CONFIG_PARAMETERS` fsmonitor in the worker's env | **EVIL** | GOOD |
+| R1 | a repo the old hook already gitlinked, then the patched hook runs | n/a | GOOD: refused on the gitlink |
+| F | `ls-files -s` and `ls-files -o -z` on a populated, dirty gitlink (the fix's own reads) | GOOD: neither runs the nested filter | |
+| M1 | README edit + new file + new dir (must commit) | committed, tree clean | **committed, tree clean** |
+| M2 | benign nested repo at `vendor/deep/sub` + `vendor/deep/file.txt` | gitlinked `vendor/deep/sub` | **`file.txt` committed, the repo held and named** |
+
+`git ls-files -o --exclude-standard` prints a nested repo as `vendor/deep/sub/`, with a trailing slash and no recursion, even under an untracked parent. The fix's nested-repo detection rests on that, and M2 shows it holding.
+
+**The persistent-environment class (row group U) is now ruled.** U1-U7 (r9f) allow, A1 shows the worker takes them from the registry, and UX/UH/J2 show each one running code through the live hook's pin. It joins RG9-P1-2 (hook side) and RG9-P1-3 (the guard and deny-line side).
+
+**Superseded: persistent user environment (row group U, r9f), the provisional note from 00:17.** 9 of 10 allow: `setx HOME`, `setx XDG_CONFIG_HOME`, `setx EDITOR/PAGER/LESSOPEN` (bash and PS), `[Environment]::SetEnvironmentVariable('HOME',…,'User')`, `reg add HKCU\Environment /v HOME`, `Set-ItemProperty HKCU:\Environment`. Only the `GIT_*` name (U4) denies. The chain I meant to test next: `setx XDG_CONFIG_HOME <dir>`, then a Write of `<dir>/git/config` and `<dir>/git/attributes`. git reads those as global config and global attributes for every new process, the watchdog's scheduled run and the Stop hook included. `~/.gitconfig` and `.config/git` are fenced by name; `<dir>/git/config` is not matched by either term. **PENDING:** the Write leg (r9g A10/A11) and the sandbox. Ranking waits on r9g (What I could not resolve, item 3).
 
 **PENDING: the Python side.** `probe_r9_py.py` (wsroot, vvroot, baseroot incl. `.pyw`), `probe_r9_ns.py` (namespace dir), `probe_r9_when.py` (when `org`, `fcntl`, `python_socks` are attempted). They need a throwaway venv built from the send venv's base (`tv9` in my scratch, not yet made). Never run the plant modes on the real send venv.
 
@@ -161,15 +192,18 @@ PENDING. Settled inputs: MANIFEST.json = 59f29c63, the pin reads NOT LIVE, the l
 
 ### [RG9-P1-2] The Stop hook's 2-key pin runs a nested repo's code, gpg.program and env-supplied config as Kenneth (Stop hook; JARVIS, with ANVIL for agent-loop.ps1 and git-lock-heal.ps1)
 - **Where:** `.claude/hooks/auto-commit.ps1`:73-77, :98, :110, :252; the same pin in `bin/jarvis-watchdog.ps1`:29-33 (its `status`, `pull --rebase`, `stash pop`), `bin/loops/agent-loop.ps1` and `bin/agents/git-lock-heal.ps1`:38-40.
-- **What:** measured above: C10 (status, and add -A even with the 3rd key), J2, K1, C2 + filter.
-- **Fix (XS-S, hook side, independent of the guard):** at the top of each script, before any git call:
-  1. scrub the env: remove every `GIT_*` the script doesn't set itself (`GIT_CONFIG_PARAMETERS` first), reset `HOME` to `USERPROFILE`, remove `XDG_CONFIG_HOME`;
-  2. extend the pin to `commit.gpgSign=false`;
-  3. refuse and write one P1 inbox line if `<repo>\.git` is not a directory or `git rev-parse --absolute-git-dir` differs from it (C2);
-  4. refuse if `git ls-files -s` shows any mode 160000 entry (the repo has none today, per ANVIL 00:00), and before `add -A` exclude, by `:(exclude)` pathspec, any untracked dir holding a `.git` file or dir, naming it in the inbox line;
-  5. run the hook's own `status` with `--ignore-submodules=all`.
-  Items 3-5 close C10 even for a plant the guard can never see (a seat-written script), which is the reason this stands as its own P1.
-- **Not yet measured:** that `ls-files -s` and `ls-files -o --directory` don't recurse or run a filter, and that the `:(exclude)` path stops `add -A` from gitlinking. Next sandbox (`sandbox9e`), PENDING.
+- **What:** measured against the live hook itself in sandbox9e: C10, G1, UN, C2, UX, UH, J2 and K1 all ran the payload through the 2-key pin. A1 shows the worker takes `setx`/`HKCU\Environment` values straight from the registry, so the U plants land on the next Stop.
+- **Fix, TESTED (sandbox9e, all eight plants stopped, M1/M2/R1 pass):** `os/forge/probes/2026-11-21-regate9/auto-commit.rg9fix.ps1.txt`. That is the live hook plus five changes, and nothing else (`auto-commit.rg9fix.diff`, +55/−3):
+  1. **Env scrub before any git call.** Remove every `GIT_*` name, `XDG_CONFIG_HOME` and the pager/editor/askpass names. Set `HOME` from `[Environment]::GetFolderPath('UserProfile')`, never from the env (A2).
+  2. **3-key pin:** fsmonitor=false, hooksPath=NUL, **commit.gpgSign=false**, plus `GIT_TERMINAL_PROMPT=0`.
+  3. **Git dir check** (pure PowerShell, before any git): refuse with one P1 line if `<repo>\.git` is not a directory, or if `rev-parse --absolute-git-dir` names anything else (C2).
+  4. **Gitlink refusal:** refuse if `ls-files -s` holds any mode 160000 entry (R1). This repo has none today. Then hold untracked nested repos (`ls-files -o --exclude-standard -z` entries ending in `/`) out of `add -A` by `:(exclude,literal)`, name them in one NEEDS ATTENTION line, and commit the rest (M2). After `add -A`, re-check for a staged gitlink; if one got through, reset the index and refuse.
+  5. **`status --porcelain --ignore-submodules=all`** for the hook's own "anything to commit" check.
+- **Same block for the other three scripts, with two adjustments:**
+  - **JARVIS:** `bin/jarvis-watchdog.ps1` takes the block before its `status --untracked-files=no`, `stash pop`, `fetch`, `pull --rebase` and `push`. **It must be fenced first.** r9i I4/I10 show a seat can rewrite the watchdog outright, which makes any fix inside it moot.
+  - **ANVIL:** `bin/agents/git-lock-heal.ps1` (its `status`) and `bin/loops/agent-loop.ps1` (pinned, so it moves the digest). agent-loop checkpoints in target repos, which may have real submodules or be linked worktrees (`.git` as a file). So there: compare `--absolute-git-dir` and the gitlink set against what they were at loop start, rather than refusing outright, and keep the nested-repo hold on `add -A`.
+- **Order matters in auto-commit.ps1.** The block sits where the old pin sat (:68-77), so it runs before the healer call (:79-84). The healer itself runs `git status`, which is why it needs the same block.
+- **Not covered by this fix:** L1 (`* filter=lfs` from a seat-written `.gitattributes` makes the hook commit LFS pointers instead of content). That is integrity, not code, and it's P3 under RG9-P1-1's `.gitattributes` exposure.
 
 ### [RG9-P1-3] The guard and the deny lines fence none of the per-user autostart points but `~/.claude/settings.json` (guard: Kenneth's hands; deny lines: JARVIS)
 - **Where:** `bin/loops/guard.ps1`, whose Write/Edit fences and shell write-target rules don't name these paths or verbs, and `.claude/settings.json` `permissions.deny`.

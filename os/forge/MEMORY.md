@@ -551,6 +551,12 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - Fix brief to TORQUE: os/forge/routed/2026-11-22-torque-resend-fixes.md. The freeze is lifted for the fix list only.
   - Ledger and Vision lines go to BALLAST (owns areas/learning): os/forge/routed/2026-11-22-ballast-ultron-ledger-lines.md. Staged, with no seat opened because of RAM.
   - The bus escalation is NOT sent, because runtime/ is outside ANVIL's walls; Kenneth was told directly.
+- 2026-11-22 ~01:40: TORQUE's Resend fix batch, verified by ANVIL:
+  - send_issue.py @ 896a6da1: test_send_issue.py 16/16. It is pytest-only; `python file.py` and `-m unittest` both run 0 tests.
+  - ship-tuesday.ps1 (uncommitted) parses with 0 errors and has the trap, the pathspec add/commit, the -Date guard, and DPAPI key load + finally-remove.
+  - The site P2-4/P2-5 fix is off main: os/auctus/site/2026-11-22-resend-p2-4-p2-5.patch, branch 12/12. That push is Kenneth's.
+  - P1-3 (Turnstile + double opt-in) is next from TORQUE.
+  - Delta check staged for ultron: os/forge/routed/2026-11-22-ultron-resend-delta-regate.md. It launches after regate 9 (RAM 1,319 MB < floor) and must land before Tue 05:45.
 - 2026-11-22: TORQUE's Resend forms gate (os/auctus/routed/2026-11-22-ultron-resend-forms.md) is staged as os/forge/routed/2026-11-22-ultron-auctus-resend-forms.md, with verdict to os/forge/audits/2026-11-22-auctus-resend-forms.md.
   - It adds to TORQUE's five questions: segment-only and unsubscribe/postal enforced in code; the ARMED Tuesday task as a headless broadcast; the Full-access key in user env via setx; and mailing arbitrary addresses from /subscribe.
   - NOT dispatched yet: it waits on RAM.
