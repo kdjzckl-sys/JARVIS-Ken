@@ -697,7 +697,8 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Routed:
     - ANVIL: nightly-vertical.py lane bands + bmw-weekly.md "small/mid-market" (os/auctus/routed/2026-11-21-bmw-midmarket-anvil.md). NOT opened: the sales school was mid-run and a seat costs ~1.4 GB.
     - JARVIS: bmw.md default target, the 4 sales-school agent pointers, and the manifest task line (os/auctus/2026-11-21-asks-for-jarvis.md).
-  - Preview-only proposal: calculator defaults for a cautious 60-person firm ($71,280 upside) to match option 2. Live is still the 10-person version ($16,560).
+  - Kenneth then: "ship the 60 person calculator" -> LIVE 2e93c03, verified live. Defaults: 60 inquiries x $12,000, 10/20/30%; 6 people x 5 h x $45 x 30% = $71,280 upside.
+  - Kenneth: "keep this" -> the PE / VC / hedge-fund / S&T lanes KEEP the 08-27 10-500 band; only the main lanes move to 50-999. The ANVIL brief was updated to say so.
 - 2026-11-21: Issue 13 "The 59%" queued in build.py ISSUES for Tue 11-24 (JARVIS-Newsletter-Ship 05:46). "ALTA's new survey" -> "September survey". Body in bodies/. The hub's "scheduled" teaser and the noindex preview sit uncommitted in the site repo until Tuesday's run commits them. Dry run as of 11-24: published 13.
 - 2026-11-21: RULE: agent MEMORY.md files (os/auctus/agents/<x>/) say "Written by <x> only". TORQUE appended sales-school pointers to maverick/lambo/cruise/apex at 21:4x and REVERTED them at 23:3x. Pointers go into the agent files via JARVIS.
 - 2026-11-21: torque-sales-school first run STARTED 23:00 (free 1,740 MB, max_parallel 1).

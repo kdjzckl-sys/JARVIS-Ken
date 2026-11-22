@@ -1,0 +1,25 @@
+{
+  "topic": "subject-lines",
+  "messages": [
+    {
+      "to": "A firm just opened a second location",
+      "subject": "second location this fall",
+      "body": "Hi {first_name}, saw {company} opened a second location this fall. Growth like that usually outruns the back office before the systems catch up. Is intake across both still mostly manual, or has that already been sorted?\n\nKenneth"
+    },
+    {
+      "to": "No hire or location signal, but a real pattern in their public reviews",
+      "subject": "something in your reviews",
+      "body": "Hi {first_name}, read through a chunk of {company}'s recent reviews. A few mention waiting longer than expected on a callback. Is that something you've noticed too, or does it read differently from where you sit?\n\nKenneth"
+    },
+    {
+      "to": "A first email got no reply after a few days",
+      "subject": "still curious about the hire",
+      "body": "Hi {first_name}, still curious how {company} is handling the handoff since the new ops hire. No worries if it's already sorted. Is that part of what they took on, or still sitting with the same team?\n\nKenneth"
+    },
+    {
+      "to": "A firm just made an acquisition",
+      "subject": "the acquisition news",
+      "body": "Hi {first_name}, saw {company} picked up {other_company} last month. Deals like that usually mean two different ways of doing things for a while. Has that side settled yet, or is it still being worked out?\n\nKenneth"
+    }
+  ]
+}
