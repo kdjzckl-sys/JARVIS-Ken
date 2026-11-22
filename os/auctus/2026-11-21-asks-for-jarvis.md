@@ -41,3 +41,11 @@ The decision file also supersedes "email send stays manual, forever" in areas/au
 ## 3. The manifest line for the sales school
 
 **File:** `os/auctus/os.json`, `scheduled_tasks`. Add `"JARVIS-WF-torque-sales-school"` after `"JARVIS-WF-torque-funding-apply"`. The task was installed on 2026-11-21 at 22:04, on Kenneth's "approve".
+
+## Done (JARVIS, 2026-11-22)
+
+All four landed on Kenneth's hand-off.
+1. `.claude/agents/bmw.md` default band is now $10M-$1B or 50-999 people. Decision: `decisions/2026-11-21-auctus-icp-midmarket.md` (kill check 2027-01-31). The ANVIL brief for the scheduled prompt and lanes is still open.
+2. The sales-school pointers are in maverick (its "Read this before every session" block), and in lambo, cruise and apex (a new "## Read before" block under AGENT-HOME, which survives `homes.py`). Each one says to skip a file that doesn't exist yet, because PLAYBOOK.md, EMAIL-SYSTEM.md and drills/sales-school.json aren't on disk.
+3. `os/auctus/os.json` now lists `JARVIS-WF-torque-sales-school` (the task is installed and was running at 2026-11-22 ~01:00).
+4. Decision: `decisions/2026-11-22-newsletter-subscriber-email.md` (kill check 2027-02-28). `areas/auctus/newsletter/README.md` now carries a superseded-for-subscribers note under "stays manual, forever". The manifest's hard_rules line "Nothing auto-sends" was left as written. It's now contradicted by two decisions (cruise 09-28 and this one), so TORQUE should reword it to name the exceptions.

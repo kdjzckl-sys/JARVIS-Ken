@@ -211,6 +211,11 @@ Enable-ScheduledTask -TaskName JARVIS-Newsletter-Ship   # arm the weekly publish
 **The automation publishes the website only.** The email send to the 176 stays
 manual, forever — nothing in `bin/newsletter/` touches a mailbox. Do not add that.
 
+**Superseded for site subscribers only (2026-11-22,
+`decisions/2026-11-22-newsletter-subscriber-email.md`):** `bin/newsletter/send_issue.py`
+emails each new issue to the Resend subscriber segment. The 176 above are not
+subscribers and stay manual.
+
 ## The list
 
 `send-list-2026-08-26.csv` — **176 deliverable addresses**, deduped and classified.
