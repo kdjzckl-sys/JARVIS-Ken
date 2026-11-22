@@ -14,7 +14,7 @@ Kenneth's cadence (2026-11-21): 7 emails in two weeks on days 0/2/3/5/7/8/10, wi
 ## What the evidence says
 - Reply rates to follow-up prospecting emails decline with each additional touch, from roughly 31% at follow-up 2 to about 14% by follow-up 8 (Gong Labs, data, n=304,174 follow-up emails, published 2021-08-24, updated 2026-03-06) [1].
 - Wording that explicitly flags the email as a follow-up trades replies for meetings: "Following up" raises response rates but cuts booked meetings by 5%, "Never heard back" raises replies but cuts meetings by 14%, and "Thoughts?" raises replies but cuts meetings by 20%. "Hope this finds you well" is the one phrase in the set that raised both, lifting meetings booked by 24% (Gong Labs, data, n=304,174, 2021-08-24/2026-03-06) [1].
-- Short "just checking in" bump emails are, in Gong's own words, "15x less likely" to help book a meeting than a longer email that carries real value (Gong Labs, data, n=304,174, 2021-08-24/2026-03-06) [1].
+- Short "just checking in" bump emails are, in Gong's own words, "15x less likely" to help book a meeting than a longer email that carries something new (Gong Labs, data, n=304,174, 2021-08-24/2026-03-06) [1].
 - Instantly's 2026 benchmark, built on cold-email sending activity from January 1 to December 18, 2025, found the first email draws 58% of all replies a sequence ever gets, the remaining 42% come from the steps after it, and "sequences under four steps stop too early" while ones "beyond seven show diminishing returns unless each touch adds new value." It recommends spacing follow-ups 3-4 days apart (Instantly, data, 2025-01-01 to 2025-12-18) [2].
 - The same report found step-2 emails written to read like a reply in the same thread, rather than a formal follow-up, outperform formal ones by about 30% (Instantly, data, 2025-01-01/2025-12-18) [2].
 - Yesware's analysis of 33 million tracked email and call touches across eight tech companies with $100M+ revenue found the average cadence ran 7.56 touches over roughly two to four weeks, with gaps of 1 to 5 days between attempts, and its guidance is to never wait less than a day or more than five (Yesware, data, n=33M interactions over 3 years, published 2022-05-03) [3].
@@ -26,7 +26,7 @@ Kenneth's cadence (2026-11-21): 7 emails in two weeks on days 0/2/3/5/7/8/10, wi
 Six emails, one per follow-up job in Kenneth's cadence (day 0's first touch is its own card). Each is under 90 words, carries no link, no price and only one of the six asks for a call. The same text is held in `cards/email-follow-up.emails.json`.
 
 **Day 2, a real question.** Subject: one more question.
-Hi {first_name}, wanted to come back to {detail} from my last note. How does your team handle it right now: does someone already track it, or does it mostly get handled case by case? Genuinely curious how that works day to day at a firm your size.
+Hi {first_name}, wanted to come back to {detail} from my last note. How does your team handle it right now: does someone already track it, or does it mostly get handled case by case? I'm curious how that works day to day at a firm your size.
 Kenneth
 
 **Day 3, who to talk to.** Subject: right person?

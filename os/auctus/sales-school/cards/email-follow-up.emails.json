@@ -4,7 +4,7 @@
     {
       "to": "Day 2 of the sequence: the first follow-up, a real question about the thing the first email raised",
       "subject": "one more question",
-      "body": "Hi {first_name}, wanted to come back to {detail} from my last note. How does your team handle it right now: does someone already track it, or does it mostly get handled case by case? Genuinely curious how that works day to day at a firm your size.\n\nKenneth"
+      "body": "Hi {first_name}, wanted to come back to {detail} from my last note. How does your team handle it right now: does someone already track it, or does it mostly get handled case by case? I'm curious how that works day to day at a firm your size.\n\nKenneth"
     },
     {
       "to": "Day 3 of the sequence: asking who the right person is, in case it isn't the recipient",
