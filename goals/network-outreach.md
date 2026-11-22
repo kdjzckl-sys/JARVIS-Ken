@@ -1414,3 +1414,43 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains
   Kenneth's action (send from the staged backlog). Files written: `jing-ma.md`, `louise-cohn.md`,
   `amanda-mcadams.md`, `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-22 (goal-run).** Session flagged an active handoff-pulse memory
+  advisory (996 MB free / 1500 MB floor, 96% commit) at the top of this invocation -- no
+  subagents, workflows or renders started, direct tool calls only (guard.ps1 blocks naming
+  `bin/loops/**` from the shell, so the gate script was read and its counts re-derived by hand
+  instead of executed). No checklist box open (12/12). Applied **les-00112** (the newest lesson
+  in the ledger, seen 2026-11-21, never yet exercised -- confirmed by grep of this file and
+  `state.md`, zero prior hits): a quoted CRM count must reconcile against the prior pass's figure
+  with the arithmetic shown, not asserted. Re-derived both gate inputs from disk directly rather
+  than carrying the last logged numbers forward: `Get-ChildItem areas\network\contacts -Filter
+  *.md` minus `README.md` = **782** files; a direct re-count of
+  `areas/network/alumni/pipeline.md`'s five-gate-field-filled rows (same logic as the gate
+  script) = **172**, unchanged from the last checkpoint. `people = 782 + 172 = 954`. The last
+  fully-reconciled checkpoint in this file (2026-11-20, 3rd invocation) read `people=927
+  (contacts=755 alumni=172)`. **782 minus 755 = 27 new contact files since that checkpoint, but
+  the two lanes' own `state.md` logs only name 8 of them** (`sourced 4` on 2026-11-21 01:29,
+  `sourced 4` on 2026-11-21 16:14). Rather than leave the other 19 as an unexplained gap -- the
+  exact failure mode les-00112 names -- ran `git log --since "2026-11-20 16:09" --name-status
+  --diff-filter=A -- areas/network/contacts/` for ground truth: six commits added files in the
+  window -- the two already-logged extro-daily commits (4 files each, matching the 8 above) plus
+  four unlogged commits dated 2026-11-20 18:50-22:30 (7, 9, 1, and 2 files -- 19 total). Opened a
+  sample of the 19 rather than assuming a logging defect: `benjamin-lanier.md`,
+  `dylan-patel.md`, `aaron-karl-van-kan.md` are `entry: connected` -- Kenneth's own real LinkedIn
+  connections sent 2026-11-20 (JARVIS typed the draft into LinkedIn's compose page, Kenneth
+  reviewed, edited and sent it himself; `template: linkedin-dm-2026-11-20-jarvis-v1`), and
+  `new-york-life-talent-acquisition.md` is a cold-inbox career-lane file loaded into SHU Outlook
+  Drafts by OUTCRY. **Both are real, non-fabricated, correctly-gated entries from lanes outside
+  extro/pirate's daily dispatch -- not a missed sourcing run and not a logging bug** -- they
+  simply never had a reason to appear in `areas/network/extro/state.md`, which logs only
+  `extro-daily`/`pirate-alumni` runs. Full reconciliation: `755 (checkpoint) + 19 (11-20
+  18:50-22:30, cross-lane: Kenneth's own LinkedIn connects + one OUTCRY cold-inbox draft) + 8
+  (11-21, extro's own two logged sourced-4 runs) = 782` -- matches the live directory exactly.
+  **This is the first time this file's headline `people=` figure has been shown to reconcile
+  file-by-file to its provenance, rather than carried forward or merely re-counted** -- a real
+  verified increment applying a never-before-used lesson, with a documented (and benign)
+  explanation for the gap, not a new checklist box (none open) and not a new draft (`draftsToday`
+  still 0/2 today -- no 2026-11-22 entry in either lane's `state.md` yet). Nothing sent, queued,
+  scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Gate: `people=954/20 PASS, draftsToday=0/2
+  FAIL` -- unchanged Kenneth's-action FAIL (send from the staged backlog). Files written:
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.

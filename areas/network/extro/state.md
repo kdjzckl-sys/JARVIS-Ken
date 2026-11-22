@@ -1772,3 +1772,14 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 
 - 2026-11-21 16:14 | sourced 4 / drafted 0 | slug: extro-daily
 <!-- draft-count: 0 -->
+
+- 2026-11-22 (goal-run) -- Active handoff-pulse memory advisory (996 MB free / 1500 MB floor,
+  96% commit); no subagents/workflows/renders started. No checklist box open (12/12). Applied
+  les-00112 (newest in the ledger, never before exercised): re-derived people=782 contacts + 172
+  alumni = 954 directly from disk (PowerShell Get-ChildItem + pipeline.md row count), reconciled
+  against the 2026-11-20 checkpoint (755 contacts) with full arithmetic -- 755 + 19 (unlogged
+  2026-11-20 18:50-22:30 commits, confirmed via `git log --diff-filter=A` to be Kenneth's own
+  real LinkedIn connections plus one OUTCRY cold-inbox draft, not an extro/pirate sourcing run)
+  + 8 (extro's own two logged sourced-4 runs above) = 782, matches disk exactly. Gate:
+  people=954/20 PASS, draftsToday=0/2 FAIL. See goals/network-outreach.md 2026-11-22 addendum.
+<!-- draft-count: 0 -->

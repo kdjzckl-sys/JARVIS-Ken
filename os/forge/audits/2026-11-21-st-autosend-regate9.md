@@ -141,7 +141,12 @@ Settled:
 - **JARVIS's "does `diff --name-only/--numstat` invoke textconv?"** No, measured (J3 above).
 - **JARVIS's `filter.<x>.clean` on `add -A`, and `commit.gpgSign` + `gpg.program`:** both execute under the 2-key pin (J1, J2). The guard now denies config writes and fences `.git/config`, but C2 and C10 are paths the guard misses, so "a plant would need a path the guard misses" is met today. Hook-side fixes are in RG9-P1-2.
 
-PENDING: v2's fail-closed costs (commit `--file`, restore `--worktree`, log `--glob=`, diff `--text`, hash-object, symbolic-ref; r9 C-K13..C-K20 all measured as denied, the short forms -F/-W/-a allow), and `.zip`/`.egg` in the base-root check. My lean on the costs is accept, since every one has a short form or a read alternative that still passes; not yet written as a ruling.
+Settled on resume:
+- **v2's fail-closed costs: accept.** r9 C-K13 to C-K20 measured every named cost as denied: `commit --file=`, `restore --worktree`, `log --glob=`, `diff --text`, `hash-object`, `symbolic-ref`, `show-branch`. C-K19 (`status --long`) allows. Each denied form has a working alternative a seat can use: `-F`, `-W` or `--staged`, `--branches`/`--all`, `-a`, `rev-parse`, `branch --show-current`.
+  - The prefix rule only costs abbreviations of a bad name. `--follow`, `--format` and `--oneline` are not prefixes of `--file` or `--output`, so they still pass.
+  - That's also why RG9-P1-1 can drop the floor to one letter at almost no cost. `clone --u=` executed (A3), so git takes a one-letter abbreviation where it's unambiguous.
+  - The unknown-verb deny (`GGitKnown`) is the right default. An alias can shadow nothing built in, but an unknown verb can be an alias that runs `!<cmd>`.
+- **`.zip`/`.egg` in the base-root check: accept.** Only `python311.zip` is ever on `sys.path` (first entry, absent today), but refusing every `.zip`/`.egg` in that root is free and fails closed. The real gaps in that check are `.pyw` and namespace dirs (Task 2, Python), which my own rg8 spec left out.
 
 ## Task 5: what stands between the manifest write and a supervised run
 

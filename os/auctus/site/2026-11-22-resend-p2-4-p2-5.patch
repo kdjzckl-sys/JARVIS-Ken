@@ -1,0 +1,77 @@
+diff --git a/api/_mail.js b/api/_mail.js
+index de98e81..fc63390 100644
+--- a/api/_mail.js
++++ b/api/_mail.js
+@@ -32,6 +32,13 @@ function clean(v, max) {
+   return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
+ }
+ 
++// Single-line fields (anything that reaches a subject or a first line): CR/LF, tab, NEL, LS/PS become one space and
++// Unicode format characters (bidi controls, zero-width) are dropped. Ultron gate 2026-11-22, P2-4. Keep clean() for bodies.
++const LINE_BREAKS = new RegExp('[' + [0x0d, 0x0a, 0x09, 0x85, 0x2028, 0x2029].map((c) => String.fromCharCode(c)).join('') + ']+', 'g');
++function line(v, max) {
++  return clean(v, max).replace(LINE_BREAKS, ' ').replace(/\p{Cf}/gu, '').replace(/ {2,}/g, ' ').trim();
++}
++
+ function emailOk(s) {
+   return s.length <= 254 && /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[A-Za-z]{2,}$/.test(s);
+ }
+@@ -83,4 +90,4 @@ async function gate(req, res) {
+   return body;
+ }
+ 
+-module.exports = { send, clean, emailOk, resend, gate, DEFAULT_FROM };
++module.exports = { send, clean, line, emailOk, resend, gate, DEFAULT_FROM };
+diff --git a/api/contact.js b/api/contact.js
+index e977cb5..5abf96a 100644
+--- a/api/contact.js
++++ b/api/contact.js
+@@ -2,14 +2,14 @@
+ // reply-to set to the visitor, so answering it answers them. Plain text only; nothing the visitor typed is rendered
+ // as HTML. See _mail.js for the environment it needs.
+ 'use strict';
+-const { send, clean, emailOk, resend, gate, DEFAULT_FROM } = require('./_mail');
++const { send, clean, line, emailOk, resend, gate, DEFAULT_FROM } = require('./_mail');
+ 
+ module.exports = async function handler(req, res) {
+   const body = await gate(req, res);
+   if (!body) return;
+-  const name = clean(body.name, 100);
++  const name = line(body.name, 100);
+   const email = clean(body.email, 254).toLowerCase();
+-  const company = clean(body.company, 150);
++  const company = line(body.company, 150);
+   const message = clean(body.message, 4000);
+   if (!emailOk(email)) return send(res, 400, { ok: false, reason: 'email' });
+   if (message.length < 10) return send(res, 400, { ok: false, reason: 'message' });
+diff --git a/api/subscribe.js b/api/subscribe.js
+index ec96de8..6b27843 100644
+--- a/api/subscribe.js
++++ b/api/subscribe.js
+@@ -3,21 +3,22 @@
+ // subscriber gets a confirmation email. New issues are emailed to the segment by bin/newsletter/send_issue.py when
+ // the Tuesday ship publishes them. See _mail.js for the environment.
+ 'use strict';
+-const { send, clean, emailOk, resend, gate, DEFAULT_FROM } = require('./_mail');
++const { send, clean, line, emailOk, resend, gate, DEFAULT_FROM } = require('./_mail');
+ 
+ module.exports = async function handler(req, res) {
+   const body = await gate(req, res);
+   if (!body) return;
+   if (!process.env.RESEND_SEGMENT_ID) return send(res, 503, { ok: false, reason: 'not_configured' });
+   const email = clean(body.email, 254).toLowerCase();
+-  const first = clean(body.first_name, 60);
+-  const company = clean(body.company, 150);
++  const first = line(body.first_name, 60);
++  const company = line(body.company, 150);
+   if (!emailOk(email)) return send(res, 400, { ok: false, reason: 'email' });
+ 
++  // No `unsubscribed` field (ultron gate P2-5): a new contact defaults to subscribed, and asserting false could
++  // re-subscribe someone who opted out if the call upserts.
+   const c = await resend('/contacts', {
+     email,
+     first_name: first || undefined,
+-    unsubscribed: false,
+     segments: [{ id: process.env.RESEND_SEGMENT_ID }],
+   });
+   // An address that is already a contact is not an error for the visitor.
