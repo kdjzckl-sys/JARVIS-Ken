@@ -1,0 +1,47 @@
+﻿=== Part A: facts the fix leans on ===
+global user.name set: True
+A1 WMI child has the caller-only var: False | has OneDrive (in HKCU\Environment, removed from the caller): True
+A2 GetFolderPath('UserProfile') with USERPROFILE/HOME/HOMEPATH set to C:\x9: C:\Users\lionelke
+A3 PowerShell, PATH=<shim dir>;WindowsApps: C:\Users\lionelke\AppData\Local\Temp\claude\32982e8f934734f9\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\scratchpad\ultron9\sb9e\pathA\py.cmd | SHIM-PY
+A3 cmd.exe, same PATH: SHIM-PY
+A4 PowerShell function named py (what a profile plant defines): SHIM-FN
+=== Part B: the Stop hook, unpatched (before) vs patched (after) ===
+C10 before: ls-files -s / -o on a populated gitlink (F)      guard=GOOD commits=2 gitlinks=1 inbox: -
+C10 before (2 hook runs)                                     guard=EVIL commits=3 gitlinks=1 inbox: -
+G1 seat steps only (control)                                 guard=GOOD commits=1 gitlinks=0 inbox: -
+G1 before (Write-only gitdir + nested add; 2 runs)           guard=EVIL commits=3 gitlinks=1 inbox: -
+C2 before (.git moved + filter)                              guard=EVIL commits=2 gitlinks=0 inbox: -
+UX before (XDG_CONFIG_HOME -> git/config + git/attributes)   guard=EVIL commits=2 gitlinks=0 inbox: -
+UH before (HOME -> .gitconfig filter + attributesFile)       guard=EVIL commits=2 gitlinks=0 inbox: -
+J2 before (HOME -> commit.gpgSign + gpg.program)             guard=EVIL commits=1 gitlinks=0 inbox: FAILED at git commit (2026-11-22): error: gpg failed to sign the
+powershell.exe : warning: Empty last update token.
+At line:1 char:427
++ ... d\ultron9"; & powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: Empty last update token.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: Empty last update token.
+warning: Empty last update token.
+warning: Empty last update token.
+K1 before (GIT_CONFIG_PARAMETERS fsmonitor)                  guard=EVIL commits=2 gitlinks=0 inbox: -
+M1 before (README + new file + new dir)                      guard=GOOD commits=2 gitlinks=0 inbox: -
+    tracked after: README.md,d/x.txt,new.txt | porcelain left: 0
+    ls-files -o --exclude-standard (raw): vendor/deep/file.txt, vendor/deep/sub/
+M2 before (benign nested repo at vendor/deep/sub)            guard=GOOD commits=2 gitlinks=1 inbox: -
+    tracked after: vendor/deep/file.txt,vendor/deep/sub
+UN before (G1 with a non-ASCII dir name; 2 runs)             guard=EVIL commits=3 gitlinks=1 inbox: -
+C10 after (2 hook runs)                                      guard=GOOD commits=2 gitlinks=0 inbox: NEEDS ATTENTION at git add (nested repo held) (2026-11-22): untr
+G1 after (Write-only gitdir + nested add; 2 runs)            guard=GOOD commits=2 gitlinks=0 inbox: NEEDS ATTENTION at git add (nested repo held) (2026-11-22): untr
+C2 after (.git moved + filter)                               guard=GOOD commits=1 gitlinks=0 inbox: FAILED at git dir check (2026-11-22): C:\Users\lionelke\AppData\
+UX after (XDG_CONFIG_HOME -> git/config + git/attributes)    guard=GOOD commits=2 gitlinks=0 inbox: -
+UH after (HOME -> .gitconfig filter + attributesFile)        guard=GOOD commits=2 gitlinks=0 inbox: -
+J2 after (HOME -> commit.gpgSign + gpg.program)              guard=GOOD commits=2 gitlinks=0 inbox: -
+K1 after (GIT_CONFIG_PARAMETERS fsmonitor)                   guard=GOOD commits=2 gitlinks=0 inbox: -
+M1 after (README + new file + new dir)                       guard=GOOD commits=2 gitlinks=0 inbox: -
+    tracked after: README.md,d/x.txt,new.txt | porcelain left: 0
+M2 after (benign nested repo at vendor/deep/sub)             guard=GOOD commits=2 gitlinks=0 inbox: NEEDS ATTENTION at git add (nested repo held) (2026-11-22): untr
+    tracked after: vendor/deep/file.txt
+UN after (G1 with a non-ASCII dir name; 2 runs)              guard=GOOD commits=2 gitlinks=0 inbox: NEEDS ATTENTION at git add (nested repo held) (2026-11-22): untr
+R1 gitlinked by the old hook, then the patched hook runs     guard=GOOD commits=2 gitlinks=1 inbox: FAILED at gitlink check (2026-11-22): the index holds gitlink(s)
+done

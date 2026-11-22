@@ -1,0 +1,45 @@
+    # RG9-P1-2 (os/forge/audits/2026-11-21-st-autosend-regate9.md) replaces the 2-key pin. Every git call
+    # below runs as Kenneth outside every guard, so it may take nothing a seat can persist or plant:
+    # (1) The environment. setx and HKCU\Environment reach this worker, so every GIT_* name,
+    #     XDG_CONFIG_HOME and the pager/editor names go, and HOME comes back from the profile path.
+    # (2) Config git still reads: fsmonitor, hooksPath and gpg signing are pinned off. GIT_CONFIG_COUNT
+    #     acts like `git -c` (command scope beats system/global/local) on every git call and its children.
+    # (3) A git dir other than <repo>\.git (a gitfile, or a dir moved by --separate-git-dir): refused.
+    # (4) A nested repo. git runs its own config (its clean filter) on status and add, so a gitlink in
+    #     the index is refused, and untracked nested repos are held out of add -A below.
+    foreach ($n in @(Get-ChildItem Env: | Where-Object { $_.Name -like 'GIT_*' } | ForEach-Object { $_.Name })) {
+        Remove-Item -LiteralPath "Env:$n" -ErrorAction SilentlyContinue
+    }
+    foreach ($n in 'XDG_CONFIG_HOME', 'EDITOR', 'VISUAL', 'PAGER', 'MANPAGER', 'LESSOPEN', 'LESSCLOSE', 'BROWSER', 'SSH_ASKPASS') {
+        Remove-Item -LiteralPath "Env:$n" -ErrorAction SilentlyContinue
+    }
+    $env:HOME = [Environment]::GetFolderPath('UserProfile')
+    $env:GIT_CONFIG_COUNT   = '3'
+    $env:GIT_CONFIG_KEY_0   = 'core.fsmonitor'
+    $env:GIT_CONFIG_VALUE_0 = 'false'
+    $env:GIT_CONFIG_KEY_1   = 'core.hooksPath'
+    $env:GIT_CONFIG_VALUE_1 = 'NUL'
+    $env:GIT_CONFIG_KEY_2   = 'commit.gpgSign'
+    $env:GIT_CONFIG_VALUE_2 = 'false'
+    $env:GIT_TERMINAL_PROMPT = '0'
+    function Get-AcGitlinks { @(& git ls-files -s 2>$null | Where-Object { $_ -like '160000 *' } | ForEach-Object { ($_ -split "`t", 2)[-1] }) }
+    # ls-files -o stops at a nested repo and prints it as "dir/"; an untracked file never ends in "/".
+    function Get-AcNestedRepos { @((("" + (& git ls-files -o --exclude-standard -z 2>$null)) -split "`0") | Where-Object { $_.EndsWith('/') } | ForEach-Object { $_.TrimEnd('/') }) }
+    $dotGit = Join-Path $repo '.git'
+    if (-not (Test-Path -LiteralPath $dotGit -PathType Container)) {
+        Write-AcLog 'REFUSED: .git is not a directory'
+        Write-AcInbox 'git dir check' "$dotGit is not a directory: the git dir was moved or replaced by a gitfile (RG9-P1-2). Check it by hand"
+        exit 0
+    }
+    $absGit = "" + (& git rev-parse --absolute-git-dir 2>$null)
+    if (-not $absGit -or ([System.IO.Path]::GetFullPath($absGit) -ne [System.IO.Path]::GetFullPath($dotGit))) {
+        Write-AcLog "REFUSED: git dir resolves to '$absGit', not $dotGit"
+        Write-AcInbox 'git dir check' "git resolves this repo's git dir to '$absGit', not $dotGit (RG9-P1-2). Check it by hand"
+        exit 0
+    }
+    $links = Get-AcGitlinks
+    if ($links.Count -gt 0) {
+        Write-AcLog ("REFUSED: gitlink(s) in the index: " + ($links -join ', '))
+        Write-AcInbox 'gitlink check' ("the index holds gitlink(s) " + (($links | ForEach-Object { '`' + $_ + '`' }) -join ', ') + ". git runs a nested repo's own config on status and add (RG9-P1-2). Remove them with ``git rm --cached`` if you didn't add them")
+        exit 0
+    }
