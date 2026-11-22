@@ -1,0 +1,22 @@
+﻿--- HKCU Run value names: electron.app.Notion, OneDrive, com.cluely, tv.medal.highlight, Microsoft.Lists, Teams, CometUpdaterTaskUser145.2.7632.4583, JARVIS-StickyTodo, Granola, CometAutoLaunch_ECC04217009C20674824CF820E255267, Grammarly, GoogleChromeAutoLaunch_7F2EC3FEC074377EFDFEE9F26C722CEF, MicrosoftEdgeAutoLaunch_67AD250D1AD3BB98674B36F2920ED8B8
+--- HKCU RunOnce value names: 
+--- Startup folder: Comet.lnk (2025-10-04), desktop.ini (2025-06-26), Ollama.lnk (2026-05-31), Send to OneNote.lnk (2026-02-10)
+--- cmd AutoRun (HKCU Command Processor): False
+--- HKCU\Environment names that steer git or a pager: 
+--- profile files (exists / mtime / sha256[0:12]):
+  ~\.bashrc absent
+  ~\.bash_profile absent
+  ~\.profile absent
+  ~\.bash_login absent
+  ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1 2026-10-02 00:09 112e14ef3bad
+  ~\Documents\WindowsPowerShell\profile.ps1 2026-06-16 10:15 708102e18eb9
+  ~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1 absent
+  ~\Documents\PowerShell\profile.ps1 absent
+  ~\.claude.json 2026-11-22 01:22 98e34cb5f18d
+  ~\Downloads\JARVIS\.mcp.json 2026-10-08 12:16 6c52227ac1a7
+--- shims for py/python/claude/git in user PATH dirs (all, in PATH order):
+  ~\AppData\Local\hermes\hermes-agent\venv\Scripts: python.exe
+  ~\AppData\Local\Microsoft\WindowsApps: py.exe, python.exe, python3.exe
+  ~\AppData\Local\Python\bin: python.exe, python3.exe
+  ~\.local\bin: claude.exe
+--- resolution now: py=~\AppData\Local\Microsoft\WindowsApps\py.exe python=~\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe claude=~\.local\bin\claude.exe

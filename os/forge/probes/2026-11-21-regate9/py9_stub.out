@@ -1,0 +1,2 @@
+﻿control, plant dir on sys.path, no stub: rc=0 | imported ok: subprocess, copy, websockets.asyncio.client | plants ran: ['FCNTL PYW PLANT EXECUTED', 'NAMESPACE PLANT EXECUTED'] | last err: -
+stubs set before the imports: rc=0 | imported ok: subprocess, copy, websockets.asyncio.client | plants ran: none | last err: -

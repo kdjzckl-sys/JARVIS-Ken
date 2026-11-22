@@ -1,0 +1,46 @@
+﻿tv9 sys.prefix: C:\Users\lionelke\AppData\Local\Temp\claude\32982e8f934734f9\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\scratchpad\ultron9\tv9 | version: 3.11.15
+--- wsroot
+clean venv_problems: []
+with root websockets.py -> venv_problems: ['websockets resolves to C:\\Users\\lionelke\\AppData\\Local\\Temp\\claude\\32982e8f934734f9\\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\\scratchpad\\ultron9\\tv9\\websockets.py on this sys.path, not the pinned Lib/site-packages/websockets/__init__.py', 'unexpected entry in the venv root (on sys.path ahead of site-packages): websockets.py']
+exact-path load: c:\users\lionelke\appdata\local\temp\claude\32982e8f934734f9\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\scratchpad\ultron9\tv9\Lib\site-packages\websockets\__init__.py | shadow attr present: False
+default _pinned_websockets_init() on tv8 (real venv-pin.json): Refused: this interpreter (c:\users\lionelke\appdata\local\temp\claude\32982e8f934734f9\4738f4c0-e1
+--- vvroot, no plant
+startup marker R8_VV_ROOT: <not set>
+_virtualenv loaded from: C:\Users\lionelke\AppData\Local\Temp\claude\32982e8f934734f9\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\scratchpad\ultron9\tv9\Lib\site-packages\_virtualenv.py
+venv_problems(pin from this venv): []
+--- vvroot, with tv9\_virtualenv.py planted (rg8's plant)
+startup marker R8_VV_ROOT: <not set>
+_virtualenv loaded from: C:\Users\lionelke\AppData\Local\Temp\claude\32982e8f934734f9\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\scratchpad\ultron9\tv9\_virtualenv.py
+venv_problems(pin from this venv): ['_virtualenv resolves to C:\\Users\\lionelke\\AppData\\Local\\Temp\\claude\\32982e8f934734f9\\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\\scratchpad\\ultron9\\tv9\\_virtualenv.py on this sys.path, not the pinned Lib/site-packages/_virtualenv.py', 'unexpected entry in the venv root (on sys.path ahead of site-packages): _virtualenv.py']
+    marker: ROOT _virtualenv PLANT RAN
+--- baseroot (described temp layouts)
+base root plant evil.py                      -> REFUSED  ['code file in the base interpreter root (on sys.path): evil.py']
+base root plant evil.pyc                     -> REFUSED  ['code file in the base interpreter root (on sys.path): evil.pyc']
+base root plant evil.pyd                     -> REFUSED  ['code file in the base interpreter root (on sys.path): evil.pyd']
+base root plant x.pth                        -> REFUSED  ['code file in the base interpreter root (on sys.path): x.pth']
+base root plant python311.zip                -> REFUSED  ['code file in the base interpreter root (on sys.path): python311.zip']
+base root plant x.egg                        -> REFUSED  ['code file in the base interpreter root (on sys.path): x.egg']
+base root plant evil.pyw                     -> passes  []
+base root plant websockets.pyw               -> REFUSED  ['websockets resolves to C:\\Users\\lionelke\\AppData\\Local\\Temp\\claude\\32982e8f934734f9\\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\\scratchpad\\ultron9\\tmp9\\rg9-1g_ryotv\\base\\websockets.pyw on this sys.path, not the pinned Lib/site-packages/websockets/__init__.py']
+base root plant python311._pth               -> passes  []
+base root plant evil.cp311-win_amd64.pyd     -> REFUSED  ['code file in the base interpreter root (on sys.path): evil.cp311-win_amd64.pyd']
+--- imports
+88 top-level names imported; outside Lib/DLLs or not found:
+  fcntl                    NOT LOADED (attempted, not found)
+  ledger                   c:\users\lionelke\downloads\jarvis\os\forge\st-autosend\ledger.py
+  org                      NOT LOADED (attempted, not found)
+  policy                   c:\users\lionelke\downloads\jarvis\os\forge\st-autosend\policy.py
+  python_socks             NOT LOADED (attempted, not found)
+  run                      c:\users\lionelke\downloads\jarvis\os\forge\st-autosend\run.py
+  transport                c:\users\lionelke\downloads\jarvis\os\forge\st-autosend\transport.py
+  websockets               c:\users\lionelke\appdata\local\temp\claude\32982e8f934734f9\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\scratchpad\ultron9\tv9\lib\site-packages\websockets\__init__.py
+  writethrough             c:\users\lionelke\downloads\jarvis\os\forge\st-autosend\writethrough.py
+--- namespace dir
+venv_problems with base/org/python/core.py and base/python_socks/ (no __init__.py): []
+by-name import from a namespace dir: imported <class 'dict'> | NAMESPACE PLANT EXECUTED
+--- when
+phase 1 run.py stdlib header (argparse..uuid)        fcntl                    from subprocess.py:58
+phase 5 websockets.asyncio.client (Session.start)    org                      from copy.py:60
+phase 5 websockets.asyncio.client (Session.start)    python_socks             from client.py:671
+--- leftovers in tv9 root: Include, Lib, Scripts, pyvenv.cfg
+--- leftovers in tmp9: 0

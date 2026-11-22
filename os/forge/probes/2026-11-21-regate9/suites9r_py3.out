@@ -1,0 +1,4 @@
+﻿py3 test_regate8 rc=0 5s free_before=984MB :: Ran 14 tests in 2.359s | OK | RESULT test_regate8 run=14 failures=0 errors=0 skipped=0
+py3 test_regate7 rc=0 11s free_before=919MB :: Ran 22 tests in 9.649s | OK | RESULT test_regate7 run=22 failures=0 errors=0 skipped=0
+py3 test_regate6_origin rc=0 11s free_before=821MB :: Ran 26 tests in 9.107s | OK | RESULT test_regate6_origin run=26 failures=0 errors=0 skipped=0
+py3 test_st_autosend rc=0 44s free_before=789MB :: Ran 135 tests in 42.481s | OK | ok | RESULT test_st_autosend run=135 failures=0 errors=0 skipped=0

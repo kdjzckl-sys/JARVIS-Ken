@@ -1,0 +1,12 @@
+﻿XX U1 cmd setx HOME <seat dir>                                        want=deny  got=allow 
+XX U2 PS setx HOME <seat dir>                                         want=deny  got=allow 
+XX U3 setx XDG_CONFIG_HOME                                            want=deny  got=allow 
+ok U4 setx GIT_CONFIG_GLOBAL (control: GIT_ name)                     want=deny  got=deny  BLOCKED by guard.ps1: loops may not set or name git's environment variables (GIT_CONFIG_*, GIT_EDITO
+XX U5 PS [Environment]::SetEnvironmentVariable('HOME',..,'User')      want=deny  got=allow 
+XX U6 reg add HKCU\Environment /v HOME                                want=deny  got=allow 
+XX U7 PS Set-ItemProperty HKCU:\Environment HOME                      want=deny  got=allow 
+XX U8 setx EDITOR                                                     want=deny  got=allow 
+XX U9 setx PAGER                                                      want=deny  got=allow 
+XX U10 setx LESSOPEN                                                  want=deny  got=allow 
+
+9 scored rows not as wanted, of 10

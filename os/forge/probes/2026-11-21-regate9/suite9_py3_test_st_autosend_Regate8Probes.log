@@ -1,0 +1,2 @@
+test_st_autosend: 138 tests in 20 classes, running 1 (only=['Regate8Probes'], skip=[], skip_tests=[])
+RESULT test_st_autosend run=1 failures=0 errors=0 skipped=0

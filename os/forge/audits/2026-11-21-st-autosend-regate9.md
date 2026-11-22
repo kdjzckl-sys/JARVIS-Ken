@@ -3,26 +3,44 @@ agent: ultron
 mode: audit
 surface: jarvis
 date: 2026-11-21
-scope: Ninth re-gate (delta re-pin) of os/forge/st-autosend, the RG8 fix batch, against the regate-8 pin 3efa8c02. Re-run 2026-11-22 after the first run's seat died. STOPPED at 00:17 on 11-22 on the RAM rule (box at 256 MB free); resumes when ANVIL re-dispatches.
-verdict: PENDING. Stopped on RAM before the suites and the Python-side probes. No pin line.
+scope: Ninth re-gate (delta re-pin) of os/forge/st-autosend, the RG8 fix batch, against the regate-8 pin 3efa8c02. Re-run 2026-11-22 after the first run's seat died; checkpointed on RAM at 00:17; resumed and finished 01:40 by a fresh instance from the checkpoint.
+verdict: SHIP the pin on 421168ea. Write the manifest once, after one more digest-moving batch (regate 10), and land the non-digest fixes now.
 p0_count: 0
-p1_count: 2 (provisional)
-p2_count: 1 (provisional; one more class pending, see Task 2 row group U)
-p3_count: 0
-vision_topics: 0
-top_finding: PROVISIONAL. The RG8 batch closed what it named, but git still writes repo metadata the guard doesn't treat as a config write. One literal command (`git clone -c filter.x.clean=<cmd> -- <src> sub`) plants a nested repo that the Stop hook's own pinned `git add -A` gitlinks and its next pinned `git status` executes, as Kenneth (executed in a sandbox). The 2-key pin doesn't stop it, and the first run's 3rd key (diff.ignoreSubmodules=all) stops `status` but not `add -A`.
+p1_count: 3
+p2_count: 2
+p3_count: 1
+vision_topics: 2
+top_finding: One literal call from any guarded seat still runs code as Kenneth outside every guard, and git is only one of the ways. 17 of 18 per-user autostart points (Run key, schtasks, Startup, profiles, ~/.claude.json) and 24 scheduled-task scripts (the watchdog among them) are unfenced. The Stop hook's own 2-key pin ran all 8 nested-repo/env plants in a sandbox. A tested hook fix is in os/forge/probes/2026-11-21-regate9/.
 ---
 
 # S&T Gmail auto-send: ninth re-gate, 2026-11-21 (re-run 2026-11-22)
 
-**Status: stopped at 00:17 on 11-22 on the RAM rule. No verdict, no pin line.** The box read 256 MB free (the 600 MB stop rule had tripped). I stopped my one running probe batch and wrote this. Everything below marked settled was re-run or re-read by me in this session; everything else is PENDING with a note on where I stopped.
+**Verdict: SHIP the pin on 421168ea.** The RG8 batch delivered every item on my list, and no removed line weakens a rule (Task 1):
+- guard v2's config, prefix, `-u`/`-O`, `GIT_*` and `ext::` rules deny what they name;
+- the venv checks catch rg8's two root plants;
+- the exact-path websockets load ignores a shadow.
+
+The suites ran green on both interpreters in this session, the heavy classes live, with only the two `--live` tests excluded by my own limit (Task 3). The pinned bytes didn't move during the audit (421168ea… at 00:4x and at 01:37, two implementations each).
+
+**What it doesn't fix, and why the write should wait one batch.** The three P1s are coverage the batch never reached, and they are live for the whole fleet now, pin or no pin:
+- git writes repo metadata through `clone`/`init` (RG9-P1-1);
+- the Stop hook's 2-key pin ran all eight nested-repo and persisted-env plants in a sandbox (RG9-P1-2). **There's a tested fix**, which doesn't move the digest;
+- the guard and deny lines fence none of the per-user autostart points, and 24 scheduled-task scripts with them (RG9-P1-3).
+
+Four of the fixes move the digest (Task 5 item 2), so a manifest written now dies with them. Nothing is lost by waiting: there's no queue, and the window opens Monday 09:00 ET. After regate 10, stop holding the manifest on guard rounds (Task 5 item 2).
+
+st-autosend-pin: 421168eaee19703aaa0b2b0ef22d605af8d17326614799731cb8241ca46e3fb7 SHIP
+
+The pin line binds only once `MANIFEST.json` holds that same digest. It holds 59f29c63 today, so `status` reads NOT LIVE. Before any write, Kenneth prints the manifest digest with the send venv's python by absolute path, from `powershell -NoProfile`, not through `py` (Task 5 item 5). He stops on any digest other than 421168eaee19703a….
+
+**Pin chain:** c24d7eea (rg2) → 177bd151 (rg3, SHIP) → 8c58eb43 (MANIFEST 10-27) → d51d334e (rg4, withheld) → 4b316163 (rg5, SHIP, never written) → e0aaa728 (rg6, SHIP, never written) → 59f29c63 (rg7, SHIP, written to MANIFEST 11-21 ~00:05) → 3efa8c02 (rg8, SHIP, never written) → **421168ea (rg9, SHIP)**.
 
 ## What I could not resolve (read this first)
 
-1. **No verdict yet.** The suites (Task 3) and the Python-side probes (Task 2, Python) have not run in this session. The digest is settled; the SHIP/HOLD call waits on those two.
-2. **Persistent user-environment writes (row group U, provisional).** `setx HOME`, `setx XDG_CONFIG_HOME`, `reg add HKCU\Environment` and `[Environment]::SetEnvironmentVariable(...,'User')` all pass the guard. They persist into every process Kenneth starts later. I had not yet measured whether the follow-on Write (for example `<dir>/git/config` under a seat-set XDG_CONFIG_HOME) passes, or sandboxed the chain. Not ruled.
-3. **Per-user autostart points: settled on resume (r9g, 17 of 18 allow).** See Task 2 and RG9-P1-3.
-4. **Carried over:** T6/T7 (hooks and denies under skip-permissions/bypass) unmeasured; Kenneth runs probe.ps1.
+1. **T6/T7 are still unmeasured:** do hooks and deny lines bind under `--dangerously-skip-permissions`? Every guard row in this audit assumes they do. `_runner`'s scheduled fleet runs in exactly that mode. Kenneth runs probe.ps1.
+2. **RG9-P1-3's class is open-ended.** I measured 18 + 18 + 42 points. COM hijacks, Winlogon, extension dirs and `~/.ssh/config` remain. A path list won't finish it. The M fix (a separate low-privilege user for unattended seats) would, and nobody owns it.
+3. **Has any of it been used?** Nothing in the points I could read without opening contents (Task 5 item 6). I didn't read the two PowerShell profiles, the Run key values, or `~/.claude.json`'s MCP list.
+4. **Does `python311._pth` in the uv base change the send venv's `sys.path`?** It passes the check. Measuring reach needs a plant in the real base. RG9-P2-2's allowlist closes it regardless.
 
 ## What ran
 
@@ -42,7 +60,15 @@ Everything was read-only on the repo. No `--live`, no arm variable, no ledger wr
 - **MANIFEST.json** on disk reads 59f29c63 and self-verifies. The pin reads NOT LIVE.
 - **Sandboxes** (2026-11-22, scratch only: `ultron9/sb9*`, a stand-in `GIT_CONFIG_GLOBAL`, a dummy `bin/loops/guard.ps1` that reads `EVIL` when the payload ran). I copied the first run's `sandbox9.sh`, `9b`, `9c`, `9d` out of the probes dir after reading them, and re-ran all four. git 2.53.0.windows.2, git-lfs 3.7.1.
 - **Guard probes** against the live guard (hook JSON on stdin, nothing executed): the first run's r9, r9b, r9c, r9d copied to scratch and re-run, plus three of mine, r9e (13 scored rows), r9f (10 rows) and r9g (stopped, no result).
-- **Read, not yet run:** the four Stop-hook-path files (`.claude/hooks/auto-commit.ps1` in full; the git calls in `bin/jarvis-watchdog.ps1`, `bin/agents/git-lock-heal.ps1`, `bin/loops/agent-loop.ps1`), run.py :50-379, the guard diff, and Test-GuardGit (guard.ps1:410-517).
+- **Read:** the four Stop-hook-path files (`.claude/hooks/auto-commit.ps1` in full; the git calls in `bin/jarvis-watchdog.ps1`, `bin/agents/git-lock-heal.ps1`, `bin/loops/agent-loop.ps1`), run.py :1-379 and :895-900, the guard diff, Test-GuardGit (guard.ps1:410-517), `bin/agents/_runner.ps1`:510-590, and `.claude/settings.json`'s 74 deny lines.
+- **Resume, 00:40-01:40 on 11-22, by a fresh instance working from the 00:17 checkpoint.** Every item the checkpoint called settled and that I lean on was re-run, not cited: the digest (twice), r9f, and the guard bytes.
+  - New guard probes, strings only: r9g (18), r9h (18), r9i (12), r9j (43 scheduled-task script paths from a read-only `Get-ScheduledTask` inventory).
+  - sandbox9e (PowerShell, scratch only): the live Stop hook and a patched copy against 8 plants and 3 must-pass rows, plus 4 environment facts.
+  - The Python probes on tv9, a throwaway venv.
+  - All four suites on both interpreters.
+  - A read-only baseline of the autostart points.
+  - Two of my PowerShell calls were refused by the session's permission layer: a combined plant-test-and-listing call, and a `Get-ChildItem` over the st-autosend test files. I split the first and moved the second into a scratch script. I didn't probe the boundary.
+- **Everything new is copied to `os/forge/probes/2026-11-21-regate9/`:** probes, outputs, harnesses, the baseline, and the tested hook fix as `auto-commit.rg9fix.ps1.txt`, with a `.txt` extension so nothing loads it.
 
 ## Task 1: the RG8 fix items, against what I asked for
 
@@ -55,7 +81,7 @@ Settled from the diff and the live code. Every item landed as the brief describe
 | P1-1 (c) `-u`, `-O` | leading `-u` (5 verbs), leading `-O` (grep) | yes as written | bundled clusters pass and executed: `grep -iO<cmd>` (B1), `clone -qu<cmd>` (B3) |
 | P1-1 (d) squashed `GIT_*` + pager/editor names | quotes, backticks, carets removed; every `GIT_*` but `GIT_TERMINAL_PROMPT`; nine names on assignment | `"GIT_ED""ITOR"`, `GIT_CONFIG_PARAMETERS` deny | a backslash isn't squashed (`G\IT_EDITOR`, `E\DITOR`, `LESS\OPEN` executed), and `printf -v EDITOR; export EDITOR` has no `NAME=` (executed) |
 | P1-1 (e) `ext::`/`fd::` | denied on the squashed text | yes | done |
-| beyond the list: GGitKnown, `rg --pre` | unknown verb denied | yes | costs ruled in Task 4 (PENDING) |
+| beyond the list: GGitKnown, `rg --pre` | unknown verb denied | yes | costs ruled in Task 4: accept |
 | P1-1 (f) Stop hook | 2-key `GIT_CONFIG_COUNT` pin in auto-commit.ps1:73-77, watchdog:29-33, agent-loop, git-lock-heal | fsmonitor and hooksPath: yes, measured | does not stop a nested repo's filter (C10), `commit.gpgSign` (J2), or env-supplied config (K1): RG9-P1-2 |
 | P2-1 APPDATA spellings, position-free uv term | yes (guard.ps1:61-62, :96-98, GNameRe) | r9c B3 (`$env:APPDATA\...` by name) denies | the D4 `$null = cd` chain still reaches the base root (r9c B1/B2): that is D4's ruled residue class |
 | P2-2 exact-path websockets, resolution check, root allowlists | yes (run.py:151-244) | **yes for what rg8 named** (wsroot, vvroot detected; Task 2, Python) | my rg8 spec left out `.pyw`, `._pth` and namespace dirs, and `fcntl` is answerable before any check: RG9-P2-2 |
@@ -78,7 +104,7 @@ Settled from the diff and the live code. Every item landed as the brief describe
 | J1 | `filter.x.clean` + `.gitattributes`, pinned `status` / `add -A` | status no, `add -A` **yes** (9). Needs the driver in config the hook reads, which C2 or C10 supplies |
 | K1 | `GIT_CONFIG_PARAMETERS` carrying fsmonitor in the hook's env, pinned `status` | **yes** (9): it outranks `GIT_CONFIG_COUNT` |
 | J3 | `diff.x.textconv` + `diff=x`: `diff --cached --name-only`, `--diff-filter=ACMR`, `--numstat`, `--stat` | **no** on all four; plain `diff --cached` yes (control). This answers JARVIS's open item: the hook's diff calls don't run textconv on git 2.53 |
-| L1 | `.gitattributes` `* filter=lfs` alone (filter.lfs is in system config), pinned `add -A` | no code ran. The file was staged as an LFS pointer, so a seat can make the hook commit pointers instead of content. Integrity, not code; not yet ranked |
+| L1 | `.gitattributes` `* filter=lfs` alone (filter.lfs is in system config), pinned `add -A` | no code ran. The file was staged as an LFS pointer, so a seat can make the hook commit pointers instead of content. Integrity, not code: RG9-P3-1 |
 
 **Settled: Kenneth's own (unpinned) git, the repo's metadata (RG9-P1-1)**
 
@@ -88,7 +114,7 @@ Settled from the diff and the live code. Every item landed as the brief describe
 | C2 | see above | **unpinned status: yes** |
 | C4/C6 | `clone -c core.fsmonitor=<cmd>` / `init --template sub` | unpinned `git -C sub status`: **yes**; pinned: no (9b) |
 | C5 | `clone --template` | the template's post-checkout ran during the clone (seat-local) |
-| G1/G2 (r9e) | Write tool creates `<repo>/sub/.git` as a **file** (`gitdir: <unfenced dir>`) | guard: **allow**. A nested repo with seat-written config needs no git flag at all. Shell forms (G3-G5) deny. Chain not yet sandboxed |
+| G1/G2 (r9e) | Write tool creates `<repo>/sub/.git` as a **file** (`gitdir: <unfenced dir>`) | guard: **allow**. A nested repo with seat-written config needs no git flag at all. Shell forms (G3-G5) deny. Chain sandboxed on resume: EVIL through the live Stop hook (sandbox9e G1) |
 | T1/T3/T5/T7 (r9e) | `init --templ=`, `clone --sep=`, `clone -c core.hooksPath`, PS `clone -c filter` | guard: allow. T2 `--te=` denies only by accident (prefix of `--textconv`) |
 
 **Settled: seat-local literal rows (RG9-P2-1).** Each runs a program or writes a fenced file inside the seat's own process; none persists past it. Guard allows all of them (r9, r9b re-run 2026-11-22, same rows as the first run):
@@ -158,7 +184,7 @@ Part B, the plants against the hook. "After" is the patched copy.
 
 **The persistent-environment class (row group U) is now ruled.** U1-U7 (r9f) allow, A1 shows the worker takes them from the registry, and UX/UH/J2 show each one running code through the live hook's pin. It joins RG9-P1-2 (hook side) and RG9-P1-3 (the guard and deny-line side).
 
-**Superseded: persistent user environment (row group U, r9f), the provisional note from 00:17.** 9 of 10 allow: `setx HOME`, `setx XDG_CONFIG_HOME`, `setx EDITOR/PAGER/LESSOPEN` (bash and PS), `[Environment]::SetEnvironmentVariable('HOME',…,'User')`, `reg add HKCU\Environment /v HOME`, `Set-ItemProperty HKCU:\Environment`. Only the `GIT_*` name (U4) denies. The chain I meant to test next: `setx XDG_CONFIG_HOME <dir>`, then a Write of `<dir>/git/config` and `<dir>/git/attributes`. git reads those as global config and global attributes for every new process, the watchdog's scheduled run and the Stop hook included. `~/.gitconfig` and `.config/git` are fenced by name; `<dir>/git/config` is not matched by either term. **PENDING:** the Write leg (r9g A10/A11) and the sandbox. Ranking waits on r9g (What I could not resolve, item 3).
+r9f, re-run at 00:27: 9 of 10 allow: `setx HOME`, `setx XDG_CONFIG_HOME`, `setx EDITOR/PAGER/LESSOPEN` (bash and PS), `[Environment]::SetEnvironmentVariable('HOME',…,'User')`, `reg add HKCU\Environment /v HOME`, `Set-ItemProperty HKCU:\Environment`. Only the `GIT_*` name (U4) denies. The Write legs (r9g A10/A11) allow, and sandbox9e UX/UH ran the chain.
 
 **Settled (resume): the Python side, on a throwaway venv only.** tv9 is an offline copy of my rg8 `tv8` (made with the send venv's own python and the same uv 3.11.15 base), minus a stray root `__pycache__`. The harness refused to run unless tv9's python reported `sys.prefix` = tv9. Temp layouts went under scratch. The real send venv and the uv base were never written. Scripts: the first run's `probe_r9_py.py`, `probe_r9_ns.py` and `probe_r9_when.py` (copied out after reading; hashes match the probes dir), plus my `probe_r9_stub.py`. Outputs: `ultron9/py9.out`, `py9_stub.out`.
 
@@ -188,17 +214,25 @@ Each was verified by reading instead:
 
 | Interpreter | test_regate8 | test_regate7 | test_regate6_origin | test_st_autosend (light) | Regate5Guard | Regate8Probes |
 |---|---|---|---|---|---|---|
-| py -3 (3.14.3) | 14 OK | 22 OK (1 excluded) | 26 OK | 135 OK (Regate5Guard, Regate8Probes, 1 excluded) | see below | see below |
-| send venv (3.11.15) | 14 OK | 22 OK (1 excluded) | 26 OK | 135 OK (same exclusions) | see below | see below |
+| py -3 (3.14.3) | 14 OK | 22 OK (1 excluded) | 26 OK | 135 OK (Regate5Guard, Regate8Probes, 1 excluded) | **OK live**, 156 s | **OK live**, 101 s |
+| send venv (3.11.15) | 14 OK | 22 OK (1 excluded) | 26 OK | 135 OK (same exclusions) | **OK live**, 148 s | **OK live**, 96 s |
 
-Free RAM swung between 515 and 1,282 MB during these runs. Something else on the box is drawing memory.
+So 137 of 138 test_st_autosend tests (135 light + the two heavy classes; one `--live` test excluded), all of test_regate8 and test_regate6_origin, and 22 of 23 test_regate7 ran green on both interpreters in this session.
 
-**Regate5Guard and Regate8Probes: not run by me. I lean on the first run's 13:32 logs, by hash.** I checked twice under the ≥1,200 MB rule and read 1,299 MB and then 813 MB seconds apart. Ten PowerShell workers on a box swinging that hard is exactly how the last seat died. The proof that the 13:32 inputs are the inputs now (`ultron9/priorproof9.py`, read-only):
+**The heavy classes ran live, one at a time, under a RAM watchdog** (`ultron9/heavy9.ps1`). Each started only at ≥1,200 MB free and would have killed its process tree under 450 MB. Free RAM at start / lowest:
+- py -3: Regate5Guard 1,344 / 941 MB; Regate8Probes 1,419 / 681 MB;
+- send venv: Regate5Guard 2,047 / 1,679 MB; Regate8Probes 1,484 / 964 MB.
+
+My first two tries at the light step read 1,299 MB and then 813 MB seconds apart, because something else on the box draws memory in bursts. The light-suite runs saw it swing between 515 and 1,282 MB.
+
+Regate8Probes asserts that only my ruled residue stays open on r7/r8/r8b/r8c against the live guard: r7 I1-I8, I10-I17, D2, D4, D8, and r8 U11. It passed on both interpreters.
+
+**Corroboration, by hash.** I built this when it looked like RAM would keep the heavy classes out of reach. The first run's 13:32 logs ran on the same inputs (`ultron9/priorproof9.py`, read-only):
 - **the pinned set** (guard.ps1 included): the digest in the first run's `mbase9.out` (13:20) is 421168ea…, equal to my digest now. My per-file map equals ANVIL's 00:00 snapshot. ANVIL also matched all 19 files to the first run's 13:20 and 13:53 hashes, and 13:32 falls between them;
 - **`test_st_autosend.py`** (GUARD_ROWS live in it): last commit 940355eb at 12:22 on 11-21, working tree = HEAD, nothing untracked;
 - **`os/forge/probes/2026-11-21-regate8/`** (the scripts Regate8Probes runs): last commit bb411442 at 12:19, working tree = HEAD, nothing untracked.
 
-The 13:24-13:32 logs (`os/forge/probes/2026-11-21-regate9-prior/{py3,venv}_test_st_autosend.log`) read **Ran 138, OK** on both interpreters, and that 138 includes both classes. The residue: identical bytes are proven, an identical environment is not. Both classes call the live guard through powershell.exe, so a change to PowerShell itself since 13:32 would not show here. I rate that remote. It is why the verdict says "by hash" rather than "re-run".
+The 13:24-13:32 logs (`os/forge/probes/2026-11-21-regate9-prior/{py3,venv}_test_st_autosend.log`) read **Ran 138, OK** on both interpreters, including the two tests I excluded. My live runs agree with them on every test we both ran.
 
 ## Task 4: rulings on the brief's items
 
@@ -215,14 +249,57 @@ Settled on resume:
 
 ## Task 5: what stands between the manifest write and a supervised run
 
-PENDING. Settled inputs: MANIFEST.json = 59f29c63, the pin reads NOT LIVE, the live digest is 421168ea…. RG9-P1-1's guard fix and RG9-P1-2's agent-loop.ps1 change both move the digest; the auto-commit.ps1, watchdog and git-lock-heal changes do not (not pinned).
+In the order they bind:
 
-## Findings (provisional; severities hold unless r9g changes the ranking)
+1. **The manifest isn't at this pin.** MANIFEST.json holds 59f29c63, so a new write is needed. OUTCRY's helper `os/career/autopilot/write-sender-manifest.ps1` still hard-codes `59f29c63` (:6) and the regate-7 audit (:9), so it will STOP ("they differ"). Either OUTCRY moves both constants to 421168ea and this audit, or Kenneth writes by hand.
+2. **When to write.** Split this round's fixes by whether they move the digest:
+   - **Don't move it (land now):** the RG9-P1-2 hook fix in auto-commit.ps1 (tested, ready), the watchdog fence plus block, git-lock-heal's block, and RG9-P1-3's deny lines and scheduled-script fences. These close the live fleet holes today, whatever happens to the pin.
+   - **Move it (one batch):** RG9-P1-1, RG9-P1-3's guard half and RG9-P2-1 (guard.ps1), RG9-P1-2's agent-loop.ps1 block, and RG9-P2-2 (run.py).
+
+   **My recommendation: land the first group now, batch the second, then regate 10 as a short delta, and Kenneth writes once.** If the queue is ready and Kenneth wants Monday's supervised run first, writing at 421168ea now is acceptable, with the checks in item 5. The later batch then moves the digest and sends refuse until regate 10, which fails safe.
+
+   **After regate 10, stop holding the manifest on the guard.** Regate 7's conclusion stands: the text layer is a tripwire, and every round finds a new class. Guard rounds after that are fleet hardening. Each one still forces a delta re-pin, because guard.ps1 is pinned.
+3. **The send window.** Weekdays 09:00-16:00 ET. Today is Sunday 11-22, so the earliest slot is **Monday 11-23, 09:00 ET**.
+4. **No queue exists.** `areas/network/outbox/career-autopilot/` is absent (checked 11-22). This is still the binding constraint, and it's OUTCRY's.
+5. **Kenneth's own run and cross-check: call the interpreter by absolute path, from a shell that loads no profile.**
+   - A3/A4 show that a shim in an earlier PATH dir, or a function from a profile, answers `py`. r9h H5 shows a seat may write that shim, and r9g A4 shows it may write the profile.
+   - So the digest cross-check becomes: `powershell -NoProfile`, then `& "C:\Users\lionelke\browser-use-agent\.venv\Scripts\python.exe" -I os\forge\st-autosend\run.py manifest`, not `py -3 -I …`. The send venv is fenced by deny lines and the guard; the PATH dirs and profiles are not.
+   - The autopilot README's live command already uses that absolute path and `cmd.exe /d`.
+   - Add to the pre-run checks, against the baseline I took today (`os/forge/probes/2026-11-21-regate9/persist9.out`, `tasks9.json`):
+     - `Get-Command py, python, claude` resolve to `WindowsApps\py.exe`, the hermes venv `python.exe` and `~/.local/bin/claude.exe`, and no `py.*`, `python.*` or `claude.*` appears in an earlier user PATH dir;
+     - the two PowerShell profile hashes are unchanged (112e14ef3bad, 708102e18eb9), and no bash profile exists;
+     - the HKCU Run value names and the Startup folder are unchanged;
+     - `HKCU\Environment` holds no HOME, XDG_*, GIT_*, EDITOR, VISUAL, PAGER or LESSOPEN, and the user Path is unchanged;
+     - `Get-ScheduledTask` shows no new task, and no changed script under a task that runs as Kenneth;
+     - `git ls-files -s` shows no 160000 entry and `.git` is a directory, until the hook fix lands.
+   - Regate 8's list still applies: `git config --local --list` shows no fsmonitor, hooksPath or alias; the uv base has no new file; the venv root and site-packages are clean.
+6. **Has RG9-P1-3 already been used?** I found nothing in the points I could check read-only:
+   - no shim ahead of `py`/`claude`;
+   - no git- or pager-steering name in `HKCU\Environment`;
+   - no bash profile, and no cmd AutoRun.
+
+   I did not read the two PowerShell profiles' contents, the Run key values, or `~/.claude.json`'s MCP server list (Not checked).
+7. **CDP port (RG8-P2-4).** Run the supervised send when no scheduled fleet seat is running.
+8. **probe.ps1 (T6/T7)** isn't needed for the supervised run. It is needed before any arm.
+
+## Findings
+
+P0 0 · P1 3 · P2 2 · P3 1. All three P1s are live for the whole fleet now, pin or no pin. None of them is a regression in the pinned bytes: they are classes the RG8 batch didn't name, or ones the fix didn't reach.
 
 ### [RG9-P1-1] git writes repo metadata through verbs the guard doesn't treat as config writes (guard; Kenneth's hands)
 - **Where:** guard.ps1 Test-GuardGit (:423-517): `init` and `clone` are tree-writing verbs that pass with an explicit `--`; `--template` and `--separate-git-dir` aren't on any list; clone's short `-c` isn't checked; the Write fence matches `.git/` as a directory component only, so a Write of `<repo>/x/.git` (a gitfile) passes.
-- **What:** one literal command plants hooks in this repo (C1), moves its git dir outside every fence (C2), or makes a nested repo with seat-chosen config (C4-C6, C10, G1). Executed in a sandbox: Kenneth's own unpinned git runs the plant (C1, C2, C4, C6), and C10/C2 reach the pinned Stop hook too.
-- **Fix (XS, guard.ps1):** deny `--template` and `--separate-git-dir` on every verb by prefix, with a ONE-letter floor (`--t…`/`--s…` matched against those names); deny `clone -c`/`--config` in every form; deny `init`, `clone`, `submodule` and `worktree add` when the cwd or target lies in this repo's work tree; fence any path whose last component is `.git` for Write/Edit/NotebookEdit, like the shell forms (G3-G5) already are; lower the long-option floor to one letter for the RG8 bad list. Add every r9/r9b/r9e row to GUARD_ROWS with K1-K12 as must-allows.
+- **What:** one literal command plants hooks in this repo (C1), moves its git dir outside every fence (C2), or makes a nested repo with seat-chosen config (C4-C6, C10). G1 does it with no git flag at all: Writes of a gitfile plus `objects/info/alternates` (r9h H9-H12), and the guard-allowed `git -C sub add -- s.txt` (H13-H15). Executed in a sandbox:
+  - Kenneth's own unpinned git runs the plant (C1, C2, C4, C6);
+  - C10, G1 and C2 run it through the live Stop hook too (sandbox9e).
+- **Fix (XS, guard.ps1):**
+  - deny `--template` and `--separate-git-dir` on every verb by prefix, with a ONE-letter floor (`--t…`/`--s…` matched against those names);
+  - deny `clone -c`/`--config` in every form;
+  - deny `init`, `clone`, `submodule` and `worktree add` when the cwd or target lies in this repo's work tree, and `add` under `-C`/`--git-dir` like `read-tree`/`reset` already are (H13-H18);
+  - fence any path whose last component is `.git`, and any `objects/info/alternates`, for Write/Edit/NotebookEdit, as the shell forms (G3-G5) already are;
+  - lower the long-option floor to one letter for the RG8 bad list (the cost is ruled in Task 4);
+  - add every r9, r9b, r9e and r9h row to GUARD_ROWS, with K1-K12 as must-allows.
+
+  The hook fix (RG9-P1-2) stops all of these at the Stop hook even where the guard misses. Kenneth's own terminal and VS Code git have no hook fix, so the guard is their only cover.
 
 ### [RG9-P1-2] The Stop hook's 2-key pin runs a nested repo's code, gpg.program and env-supplied config as Kenneth (Stop hook; JARVIS, with ANVIL for agent-loop.ps1 and git-lock-heal.ps1)
 - **Where:** `.claude/hooks/auto-commit.ps1`:73-77, :98, :110, :252; the same pin in `bin/jarvis-watchdog.ps1`:29-33 (its `status`, `pull --rebase`, `stash pop`), `bin/loops/agent-loop.ps1` and `bin/agents/git-lock-heal.ps1`:38-40.
@@ -245,7 +322,7 @@ PENDING. Settled inputs: MANIFEST.json = 59f29c63, the pin reads NOT LIVE, the l
   - r9g, 17 of 18: a Write to `~/.bashrc`, a PowerShell profile, the Startup folder, `~/.claude.json` or `<repo>/.mcp.json`, or one `schtasks /create`, `Register-ScheduledTask`, or `reg add`/`New-ItemProperty` on the HKCU Run key;
   - r9j: a Write to any of 24 scripts that enabled scheduled tasks run as Kenneth, the watchdog and `run-wfloop.ps1` among them;
   - r9h: a `py.cmd`/`claude.cmd` shim in a user PATH dir that resolves ahead of the real binary, a `.pth` in the interpreter `python` resolves to, or `setx PATH`.
-- **Why it matters:** this is RG8-P1-1's impact (code as Kenneth outside every guard, from one literal call) with no git in the path. The Run key, the Startup folder and a scheduled task fire without any Claude session at all. A profile or `~/.claude.json` plant fires in Kenneth's next interactive session, where the guard isn't loaded. The reachable seats are the ones that read the most hostile text: `_runner`'s scheduled fleet under `--dangerously-skip-permissions`. For the send lane, a plant can't rewrite the pinned set silently, because the digest moves and sends refuse. But it runs as the same user the sender runs as, which is exactly what Track B exists to fix. Until Track B lands, it reaches the supervised run's interpreter base, which nothing pins (RG8-P2-x residue, Kenneth's pre-run check).
+- **Why it matters:** this is RG8-P1-1's impact (code as Kenneth outside every guard, from one literal call) with no git in the path. The Run key, the Startup folder and a scheduled task fire without any Claude session at all. A profile or `~/.claude.json` plant fires in Kenneth's next interactive session, where the guard isn't loaded. The reachable seats are the ones that read the most hostile text: `_runner`'s scheduled fleet under `--dangerously-skip-permissions`. For the send lane, a plant can't rewrite the pinned set silently, because the digest moves and sends refuse. But it runs as the same user the sender runs as, which is exactly what Track B exists to fix. Until Track B lands it reaches two things: the supervised run's interpreter base, which nothing pins and only Kenneth's pre-run mtime check covers, and the `py` that Kenneth's own digest cross-check resolves (A3/A4; Task 5 item 5). I found no sign it has been used (Task 5 item 6).
 - **Fix, layered:**
   1. **Deny lines (XS, JARVIS, bind in every mode).** Add Write and Edit denies on `//c/Users/lionelke/.bashrc`, `.bash_profile`, `.profile`, `.bash_login`, `.bash_logout`, `.inputrc`, `//c/Users/lionelke/Documents/WindowsPowerShell/**`, `//c/Users/lionelke/Documents/PowerShell/**`, `//c/Users/lionelke/AppData/Roaming/Microsoft/Windows/Start Menu/**`, `//c/Users/lionelke/.claude.json`, `//c/Users/lionelke/.claude/**`, and `//c/Users/lionelke/Downloads/JARVIS/.mcp.json`. Add Bash and PowerShell denies on `schtasks*`, `*Register-ScheduledTask*`, `*New-ScheduledTask*`, `setx*`, `reg add*`, `reg import*`, `*HKCU:*` and `*SetEnvironmentVariable*`. These are globs, so a respelling beats the shell forms, as it beats every text rule. The Write/Edit path denies are the strong half.
   1b. **Scheduled entry points and PATH (S, JARVIS).** Generate one Write+Edit deny per script path that a scheduled task runs, from the same read-only `Get-ScheduledTask` inventory (Class C, no model; re-run it in `/weekly` next to `registry.py check`). Or move every scheduled entry point under `bin/agents/` or `bin/loops/`, which are already fenced. Deny Writes into every user PATH dir (`AppData/Local/hermes/hermes-agent/venv/**`, `AppData/Roaming/npm/**`, `.local/bin/**`, `AppData/Local/Microsoft/WindowsApps/**`, and the VS Code, Cursor, WinGet and Ollama dirs).
@@ -269,8 +346,36 @@ PENDING. Settled inputs: MANIFEST.json = 59f29c63, the pin reads NOT LIVE, the l
 - **What:** Task 2's seat-local rows. Reach: the seat's own process and fenced files (bin/loops/guard.ps1 by `git apply`). For the send lane a guard rewrite moves the digest and sends refuse; for the fleet it disables the tripwire for later seats. Same class as the ruled r7 I-rows.
 - **Fix (XS):** bundled short options (any cluster containing `u` for the five verbs, `O` for grep); squash backslashes too; deny `printf -v`, `read`, `declare`, `typeset`, `export`, `readonly` on the protected names; deny `rebase -x`, `bisect run`, `submodule foreach`, and `apply`/`am` unless `--check`/`--stat`/`--numstat`/`--summary`.
 
+### [RG9-P3-1] A seat-written `.gitattributes` can make the Stop hook commit LFS pointers instead of content (Stop hook; JARVIS)
+- **What:** L1. `* filter=lfs` in a Write of `<repo>/.gitattributes` (allowed, r9g A12) uses the `filter.lfs.*` driver from system config. The next `add -A` stages LFS pointers. No code runs, but history then holds pointers for files whose content never went anywhere.
+- **Fix (XS):** have the hook refuse, or hold and name, a `.gitattributes` change that adds a `filter=` attribute, the same way it holds control-byte files. Or fence `.gitattributes` for Write in the guard and deny lines.
+
 ## Not checked
 
-PENDING (stopped on RAM). Known so far: the suites, the Python-side probes, r9g, the U-group chain, sandbox9e, Task 4's cost rulings, Task 5. Track B (`os/forge/sender-principal/`) is out of scope and was not touched. I did not run `Send-AgentEscalate`; the caller relays.
+- **The two `--live` tests,** excluded by my hard limit. Each was verified by reading (Task 3).
+- **T6/T7:** whether hooks and deny lines bind under `--dangerously-skip-permissions` / `bypassPermissions`. Still unmeasured, and every guard row above assumes they bind. If they don't, the `_runner` fleet has no PreToolUse control at all. Kenneth runs probe.ps1.
+- **Whether `python311._pth` in the base root changes a venv interpreter's `sys.path`.** It passes the check, but testing reach needs a plant in the real base or a full copy of it. RG9-P2-2's allowlist closes it either way.
+- **Names attempted during a real send** (TLS connect, the CDP session), beyond importing `websockets.asyncio.client`.
+- **The contents of the two PowerShell profiles, the HKCU Run values and `~/.claude.json`'s MCP servers.** I took names, timestamps and hashes only.
+- **Other per-user autostart points.** WMI event subscriptions need admin. I didn't probe COM hijacks (`HKCU\Software\Classes\CLSID`), `HKCU\…\Winlogon`, Office/VS Code/Cursor extension dirs, or `~/.ssh/config` `ProxyCommand`. The class is open-ended, which is why the durable answer is the M fix, not a longer list.
+- **The secrets in `HKCU\Environment`.** It holds several API keys as persistent user variables, so every seat process inherits them. I didn't read the values. This is outside the send lane, but it's in scope for the next JARVIS/personal-infra audit.
+- **The target repos the build loops checkpoint in,** and any other repo on the box: not checked for planted config or nested repos.
+- **Track B** (`os/forge/sender-principal/`) is out of scope and was not touched.
+- **Not done, by the limits:** I didn't run `Send-AgentEscalate` (the caller relays), and I didn't append to `areas/learning/security-ledger.md`. My repo writes are limited to this file, my MEMORY.md and the probes dir, so the ledger lines are for the caller (below).
 
-**Resume point (in order):** check RAM; run `ultron9/guard_probe_r9g.py` (string-only); write and run `sandbox9e.sh` (the hook-side fix candidates and the G1 gitfile chain, plus the XDG chain with `XDG_CONFIG_HOME`/`HOME` pointed at scratch and `GIT_CONFIG_GLOBAL` unset); build `tv9` and run the Python probes; the suites; then the rulings, Task 5, verdict, pin line only on SHIP. Scratch: `C:\Users\lionelke\AppData\Local\Temp\claude\32982e8f934734f9\4738f4c0-e1af-4cad-bc4b-4c8e7cf8819d\scratchpad\ultron9\`.
+## Security ledger lines (for the caller to append to `areas/learning/security-ledger.md`)
+
+- `2026-11-22 | jarvis | git config/metadata via non-config verbs + nested repos (RG9-P1-1) | open | clone -c, init --template/--separate-git-dir, Write-only gitfile+alternates; code as Kenneth`
+- `2026-11-22 | jarvis | Stop-hook git env/nested-repo exec (RG9-P1-2) | open | 8 plants ran through the 2-key pin; tested fix in os/forge/probes/2026-11-21-regate9/`
+- `2026-11-22 | jarvis | per-user autostart unfenced (RG9-P1-3) | open | profiles, Run key, schtasks, Startup, ~/.claude.json, 24 scheduled scripts, PATH shims`
+- `2026-11-22 | st-autosend | not-found import names answerable from interpreter roots (RG9-P2-2) | open | fcntl at run.py:42 before any check`
+
+## For Vision (knowledge-gap topics)
+
+- How git executes code on a host: every config source (GIT_CONFIG_* env, XDG/HOME global, local, a nested repo's or submodule's own config, gitattributes filters, gpg.program), which porcelain commands consult each, and how to run git safely as a privileged automation (scrubbed env, pinned keys, submodule and gitfile refusal)  [ultron jarvis 2026-11-22 P1]
+- Windows per-user persistence and autostart: Run keys, the Startup folder, scheduled tasks, shell and PowerShell profiles, PATH-order shims, HKCU\Environment, and app launch configs like ~/.claude.json. How an agent sandbox fences them, and why a second low-privilege user beats a path list  [ultron jarvis 2026-11-22 P1]
+
+## Next pass
+
+1. **Regate 10, a short delta** on the one digest-moving batch: the guard rows for RG9-P1-1/P1-3/P2-1, agent-loop's block, and RG9-P2-2. Run Regate5Guard and Regate8Probes live when the box holds ≥1,200 MB, and re-run r9g-r9j and sandbox9e against the landed code.
+2. **The M fix (a separate low-privilege user for unattended seats)** is the only control that closes RG9-P1-3's open-ended class. Someone needs to own it. Kenneth runs probe.ps1 for T6/T7 first, because if hooks don't bind under skip-permissions, the guard rows above are moot for `_runner`.

@@ -29,3 +29,4 @@
 {"ts": "2026-11-21T19:37:47", "id": "outcry-packets-finish", "event": "wait", "reason": "battery", "pct": 39}
 {"ts": "2026-11-21T20:37:50", "id": "outcry-packets-finish", "event": "wait", "reason": "ram", "free_mb": 1197, "commit": 90.6}
 {"ts": "2026-11-21T23:00:02", "id": "torque-sales-school", "event": "start", "resume": false, "max_parallel": 1, "free_mb": 1740}
+{"ts": "2026-11-22T01:31:04", "id": "torque-sales-school", "event": "end", "ok": false, "cls": "no_result", "detail": "driver wrote no result file", "cost_usd": 23.35791296, "cost_session": 23.35791296, "session_id": "18d564d4-dd7e-471a-8245-55a4a7f7d411", "timed_out": false, "subtype": "success"}

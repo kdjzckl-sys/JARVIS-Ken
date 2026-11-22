@@ -1,0 +1,834 @@
+﻿[
+    {
+        "task":  "\\Adobe Acrobat Update Task",
+        "state":  "Ready",
+        "exe":  "C:\\Program Files (x86)\\Common Files\\Adobe\\ARM\\1.0\\AdobeARM.exe",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Aston",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Berkshire",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Bmw",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Bmw-Nightly",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Bugatti",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Chairman",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Chairman-Digest",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Dyno",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Extro",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Ferrari",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Ford",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Hunter",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Inbox",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Kenny",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Kenny-Close",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Kenny-Midday",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Kenny-Open",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Kenny-Podcast",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Kenny-Postclose",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Kenny-Preclose",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Lambo",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Maybach",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Mercedes",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Pirate",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Reaper",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\loops\\agent-reaper.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Rolls",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Spotter",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Structuro",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Agent-Vision",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Auctus-Boutique-Filter",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\loops\\gates\\boutique-queue.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Auctus-Call-Prep",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\dial\\morning.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Auctus-Desk",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\outreach\\morning.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Auctus-Open-Today",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\loops\\gates\\open-today.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Auctus-ReviewMine",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\reviewmine\\weekly.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Aston",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Bmw",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Bugatti",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Extro",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Ferrari",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Ford",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Hunter",
+        "state":  "Disabled",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Kenny",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Mercedes",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Midas",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Pirate",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Autoresearch-Vision",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_autoresearch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Career-Sweep",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\career\\sweep.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-ClippingWatcher",
+        "state":  "Running",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\clipping-watcher.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Connect-Queue",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\connect\\daily.py"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Connect-Sheet",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\connect\\daily.py"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Daily-Brief",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\daily-brief.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Daily-Workout",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\daily-workout.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Dyno-Outbound",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\loops\\dyno-pass.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-EOD-Build-Loop",
+        "state":  "Disabled",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\loops\\eod-build-loop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Events",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\service-launch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-FeedPuller",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\feed-puller.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Forge-TradingLab",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\ventures\\ai-trading-firm\\lab\\daily.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Goal-Runner",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\loops\\goal-runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Keeper",
+        "state":  "Ready",
+        "exe":  "C:\\Users\\lionelke\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\keeper\\keeper.py"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Learned-Weekly",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\_runner.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-LoopDashboard",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\service-launch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-MCP",
+        "state":  "Ready",
+        "exe":  "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\jarvis-mcp\\install\\mcp-launch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Modellab-PinCheck",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\modellab\\pin-check.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Newsletter-Ship",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\newsletter\\ship-tuesday.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Reels-Rerender",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\reels\\rerender-nightly.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Reflect-All",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\loops\\reflect-all.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Self-GymAlert",
+        "state":  "Ready",
+        "exe":  "PowerShell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\self\\gym-alert.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Sticky-2026-10-08-AltEgo-LinkedIn",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\altego\\sticky-notes\\2026-10-08-linkedin-page.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Sticky-2026-10-08-AltEgo-LinkedIn-Open",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\altego\\sticky-notes\\2026-10-08-linkedin-page.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Sticky-2026-10-08-Bottleneck01",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\sticky-notes\\2026-10-08-bottleneck-01-personal.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Sticky-2026-10-08-ST-Drafts",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\sticky-notes\\2026-10-08-st-drafts-send.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Sticky-2026-10-09-Unity-Decks",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\sticky-notes\\2026-10-09-unity-sponsor-decks.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-Watcher-MidasPagani",
+        "state":  "Running",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\midas-pagani-watcher.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-WF-outcry-events",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\wfloop\\run-wfloop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-WF-outcry-jobs-open",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\wfloop\\run-wfloop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-WF-outcry-packets-finish",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\wfloop\\run-wfloop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-WF-outcry-st-programs",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\wfloop\\run-wfloop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-WF-outcry-startup-programs",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\wfloop\\run-wfloop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-WF-prism-funding-apply",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\wfloop\\run-wfloop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-WF-torque-funding-apply",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\wfloop\\run-wfloop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-WF-torque-sales-school",
+        "state":  "Running",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\wfloop\\run-wfloop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JARVIS-WF-wfloop-model-bakeoff",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\wfloop\\run-wfloop.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JarvisCockpit",
+        "state":  "Ready",
+        "exe":  "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\jarvis-ui\\install\\cockpit-launch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\JarvisTTS",
+        "state":  "Running",
+        "exe":  "C:\\Users\\lionelke\\Downloads\\JARVIS\\jarvis-voice\\.venv\\Scripts\\pythonw.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\jarvis-voice\\.venv\\Scripts\\pythonw.exe run_server.py"
+                    ]
+    },
+    {
+        "task":  "\\JarvisVoice",
+        "state":  "Running",
+        "exe":  "C:\\Users\\lionelke\\Downloads\\JARVIS\\jarvis-voice\\.venv\\Scripts\\pythonw.exe",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\JarvisWatchdog",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\jarvis-watchdog.ps1"
+                    ]
+    },
+    {
+        "task":  "\\OneDrive Reporting Task-S-1-12-1-4148076061-1090185037-4050517130-2446966369",
+        "state":  "Ready",
+        "exe":  "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\OneDrive Startup Task-S-1-12-1-4148076061-1090185037-4050517130-2446966369",
+        "state":  "Ready",
+        "exe":  "C:\\Program Files\\Microsoft OneDrive\\26.212.1029.0006\\OneDriveLauncher.exe",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\OUTCRY-Career-Heal",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\heal\\run-heal.ps1"
+                    ]
+    },
+    {
+        "task":  "\\OUTCRY-ST-Tracker-Daily",
+        "state":  "Ready",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\career\\common-ground-run.ps1"
+                    ]
+    },
+    {
+        "task":  "\\Overnight-Dispatch-20261012",
+        "state":  "Disabled",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\runtime\\overnight\\2026-10-12\\dispatch.ps1"
+                    ]
+    },
+    {
+        "task":  "\\RevEngine-Nightly",
+        "state":  "Disabled",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\saas-lead-gen-enterprise\\scripts\\nightly-run.ps1"
+                    ]
+    },
+    {
+        "task":  "\\RtkAudUService64_BG",
+        "state":  "Running",
+        "exe":  "\"\"C:\\windows\\System32\\DriverStore\\FileRepository\\realtekservice.inf_amd64_58659e73f250a60f\\RtkAudUService64.exe\"\"",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\WOW-Cockpit",
+        "state":  "Disabled",
+        "exe":  "C:\\Program Files\\nodejs\\node.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\wow-cockpit.js"
+                    ]
+    },
+    {
+        "task":  "\\WOW-Nightly",
+        "state":  "Disabled",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\JARVIS\\bin\\agents\\wow-nightly.ps1"
+                    ]
+    },
+    {
+        "task":  "\\WOW-Sales-Nightly",
+        "state":  "Disabled",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\wow-sales\\bin\\wow-sales-nightly.ps1"
+                    ]
+    },
+    {
+        "task":  "\\WOW-Sales-UI",
+        "state":  "Disabled",
+        "exe":  "powershell.exe",
+        "scripts":  [
+                        "C:\\Users\\lionelke\\Downloads\\wow-sales\\bin\\start-ui.ps1"
+                    ]
+    },
+    {
+        "task":  "\\ZoomUpdateTaskUser-S-1-12-1-4148076061-1090185037-4050517130-2446966369",
+        "state":  "Ready",
+        "exe":  "\"C:\\Users\\lionelke\\AppData\\Roaming\\Zoom\\bin\\Zoom.exe\"",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\GoogleUserPEH\\RunPlatformExperienceHelperOnUnlock",
+        "state":  "Ready",
+        "exe":  "\"C:\\Program Files\\Google\\Chrome\\Application\\PlatformExperienceHelper\\platform_experience_helper.exe\"",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\GoogleUserPEH\\RunPlatformExperienceHelper_Daily",
+        "state":  "Ready",
+        "exe":  "\"C:\\Program Files\\Google\\Chrome\\Application\\PlatformExperienceHelper\\platform_experience_helper.exe\"",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\GoogleUserPEH\\RunPlatformExperienceHelper_Metrics",
+        "state":  "Ready",
+        "exe":  "\"C:\\Program Files\\Google\\Chrome\\Application\\PlatformExperienceHelper\\platform_experience_helper.exe\"",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\Lenovo\\Power Manager\\Background monitor",
+        "state":  "Running",
+        "exe":  "\"C:\\windows\\SysWOW64\\Lenovo\\PowerMgr\\PowerMgr.exe\"",
+        "scripts":  [
+
+                    ]
+    },
+    {
+        "task":  "\\PerplexityUser\\CometUpdater\\CometUpdaterTaskUser145.2.7632.4583{D4F63503-863F-4180-BA28-5C2BD47A3F2E}",
+        "state":  "Ready",
+        "exe":  "\"C:\\Users\\lionelke\\AppData\\Local\\Perplexity\\CometUpdater\\145.2.7632.4583\\updater.exe\"",
+        "scripts":  [
+
+                    ]
+    }
+]

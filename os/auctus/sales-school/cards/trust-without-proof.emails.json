@@ -1,0 +1,25 @@
+{
+  "topic": "trust-without-proof",
+  "messages": [
+    {
+      "to": "Reply by email when a prospect asks what results Auctus has gotten for other firms",
+      "subject": "re: your question",
+      "body": "Honest answer: none yet, this is a new firm. What I can offer instead is a one-week diagnostic scoped to {workflow_area}, with one clear deliverable and no obligation past that first step. Want me to send over what it covers?\n\nKenneth"
+    },
+    {
+      "to": "Reply by email when a prospect says the outreach sounds like every other AI pitch",
+      "subject": "re: fair question",
+      "body": "Fair, I'd be skeptical too. The one thing I can actually prove is scope: a one-week look at {workflow_area}, one deliverable, done by me, not a team you've never met. No obligation to go further if it's not worth it.\n\nKenneth"
+    },
+    {
+      "to": "Reply by email when a prospect asks to talk to someone who's used Auctus before",
+      "subject": "re: good question",
+      "body": "Straight answer: no one yet, there's no one to put you in touch with. What's real right now is the one-week diagnostic itself, scoped to {workflow_area} with one deliverable you can judge for yourself. Happy to walk through what that looks like, {time1} or {time2} this week.\n\nKenneth"
+    },
+    {
+      "to": "One follow-up email when a prospect goes quiet after asking about references or a client list",
+      "subject": "re: no worries either way",
+      "body": "No worries if the no-client-list thing was the sticking point, that's a fair reason to pass. If it's still open, the first step stays small on purpose: one week, one workflow, {time1} or {time2} to walk through what it'd look like.\n\nKenneth"
+    }
+  ]
+}

@@ -6,6 +6,42 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-22, stark, 115th pass)
+**No increment — re-verified, still blocked, unchanged (now 49 consecutive identical passes).**
+Lessons ledgers named in the brief (`bin/loops/lessons/wall-street-os.md`,
+`bin/loops/lessons/stark-content.md`) still don't exist (`Glob bin/loops/lessons/*.md` → 22 files,
+neither name among them). Checklist grep (`^- \[[ x]\]`) confirms 13 `[x]`, exactly one `[ ]` —
+`Postgres parity for new workspaces` (line 2201), text unchanged: still explicitly blocked on
+Kenneth provisioning a Neon/Supabase project for Wall Street OS and handing over `DATABASE_URL` +
+`WSO_ORG_ID`. `mcp__neon__list_projects(search: "wall-street")` → zero results, still no Postgres
+host. Session opened under a handoff pulse warning (1716MB free, floor 1500, commit 91%)
+instructing no new subagents/renders until it clears — kept this pass to Glob/Grep/MCP-read only,
+no git/worktree re-check (114 prior passes already established it clean and stale at `689c13b`,
+nothing left to re-derive there), no build/typecheck/gate commands, no subagents. **This is the
+49th consecutive pass to reconfirm the identical external blocker.** Repeating the standing
+recommendation: this loop should be paused or moved to an event-triggered/monthly cadence until
+Kenneth provisions a Postgres host (new Neon/Supabase project, or names an existing one to reuse)
+and hands over `DATABASE_URL` + `WSO_ORG_ID`. Not changing `status:`/cadence myself — that's
+Kenneth's call. Flagging the memory-pressure note separately: 1716MB free is above this session's
+own floor but worth mentioning once per instruction.
+
+## Status note (2026-11-22, stark, 114th pass)
+**No increment — re-verified, still blocked, unchanged (now 48 consecutive identical passes).**
+Lessons ledgers named in the brief (`bin/loops/lessons/wall-street-os.md`,
+`bin/loops/lessons/stark-content.md`) still don't exist (direct Read on both → "File does not
+exist"). `mcp__neon__list_projects(search: "wall-street")` → zero results, still no Postgres
+host. Worktree (`../wso-worktree-stark`) clean, `git log -1` still `689c13b` on
+`feat/accounts-connectors` — unchanged since the 50th pass (now 64 passes stale). Session opened
+under a handoff pulse warning (1484MB free, floor 1500, commit 94%) instructing no new
+subagents/workflows/renders until it clears — kept this pass to Bash(git status/log)/MCP-read
+only, no build/typecheck/gate commands, no subagents, no checklist re-grep (113 prior passes
+already established 13/14 checked with the same single item outstanding; nothing left to
+re-derive there). **This is the 48th consecutive pass to reconfirm the identical external
+blocker.** Repeating the standing recommendation: this loop should be paused or moved to an
+event-triggered/monthly cadence until Kenneth provisions a Postgres host (new Neon/Supabase
+project, or names an existing one to reuse) and hands over `DATABASE_URL` + `WSO_ORG_ID`. Not
+changing `status:`/cadence myself — that's Kenneth's call.
+
 ## Status note (2026-11-22, stark, 113th pass)
 **No increment — re-verified, still blocked, unchanged (now 47 consecutive identical passes).**
 Lessons ledgers named in the brief (`bin/loops/lessons/wall-street-os.md`,

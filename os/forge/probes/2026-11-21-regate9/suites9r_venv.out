@@ -1,0 +1,4 @@
+﻿venv test_regate8 rc=0 3s free_before=1282MB :: RESULT test_regate8 run=14 failures=0 errors=0 skipped=0 | Ran 14 tests in 1.741s | OK
+venv test_regate7 rc=0 12s free_before=1158MB :: Ran 22 tests in 10.170s | OK | RESULT test_regate7 run=22 failures=0 errors=0 skipped=0
+venv test_regate6_origin rc=0 9s free_before=515MB :: Ran 26 tests in 7.664s | OK | RESULT test_regate6_origin run=26 failures=0 errors=0 skipped=0
+venv test_st_autosend rc=0 46s free_before=994MB :: Ran 135 tests in 44.247s | OK | ok | RESULT test_st_autosend run=135 failures=0 errors=0 skipped=0
