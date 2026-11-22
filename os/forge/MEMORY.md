@@ -557,6 +557,21 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - The site P2-4/P2-5 fix is off main: os/auctus/site/2026-11-22-resend-p2-4-p2-5.patch, branch 12/12. That push is Kenneth's.
   - P1-3 (Turnstile + double opt-in) is next from TORQUE.
   - Delta check staged for ultron: os/forge/routed/2026-11-22-ultron-resend-delta-regate.md. It launches after regate 9 (RAM 1,319 MB < floor) and must land before Tue 05:45.
+- 2026-11-22 ~01:40: **Regate 9 = SHIP the pin on 421168ea (0/3/2/1).**
+  - ANVIL verified: one pin line (:32), 19/19 files unchanged, guard 7a19c535, MANIFEST still 59f29c63.
+  - Ultron advises: land the non-digest fixes now, batch the digest-moving ones, run regate 10 as a short delta, write once. After regate 10, stop holding the manifest on guard rounds. Writing now for a Monday supervised run is acceptable with the Task 5 checks; Kenneth's call.
+  - RG9-P1-1: guard (git metadata plants). RG9-P1-2: the Stop hook's 2-key pin, plus the watchdog, agent-loop and git-lock-heal. RG9-P1-3: 17/18 autostart points and 29/42 scheduled-task scripts are unfenced.
+  - P2-1 is guard respellings. P2-2 is the run.py:42 fcntl stub.
+  - sandbox9e proved the hook drop-in (os/forge/probes/2026-11-21-regate9/auto-commit.rg9fix.ps1.txt): 8/8 plants stopped.
+  - Kenneth's digest cross-check must use `powershell -NoProfile` plus the send venv's python by absolute path. NEVER `py`, which a shim or profile function can answer.
+  - T6/T7 (do hooks/denies bind under skip-permissions) are still unmeasured. probe.ps1 is Kenneth's, before any arm.
+- 2026-11-22: `.claude/settings.json:100-101` now deny ANVIL Write/Edit on `bin/agents/**`, the same as bin/loops. So the git-lock-heal RG9 patch is STAGED at os/forge/proposals/2026-11-22-rg9-git-lock-heal.staged.ps1.txt (7efd494e9421; parses 0; scratch dry run OK).
+  - The classifier refused a probe that planted GIT_CONFIG_PARAMETERS. The same probe without the plant passed.
+- 2026-11-22 ~02:00: Briefs written; JARVIS, OUTCRY and BALLAST are not delivered (no open seat or messages held), so Kenneth pastes.
+  - JARVIS: os/forge/routed/2026-11-22-jarvis-regate9-verdict.md (supersedes the 2 earlier notes). It covers the hook drop-in, the watchdog fence-first, the P1-3 deny lines, the git-lock-heal install, shared memory, and the Resend decision record.
+  - OUTCRY: os/forge/routed/2026-11-22-outcry-sender-manifest-helper.md (the $Pin/$audit constants, plus `py` -> venv absolute path).
+  - BALLAST: the ledger brief now also holds regate 9's lines.
+  - The Resend delta check was launched ~01:55 at 1,594 MB free.
 - 2026-11-22: TORQUE's Resend forms gate (os/auctus/routed/2026-11-22-ultron-resend-forms.md) is staged as os/forge/routed/2026-11-22-ultron-auctus-resend-forms.md, with verdict to os/forge/audits/2026-11-22-auctus-resend-forms.md.
   - It adds to TORQUE's five questions: segment-only and unsubscribe/postal enforced in code; the ARMED Tuesday task as a headless broadcast; the Full-access key in user env via setx; and mailing arbitrary addresses from /subscribe.
   - NOT dispatched yet: it waits on RAM.
