@@ -1,6 +1,16 @@
 # Turn on the contact form, newsletter signup and issue emails (Resend), 2026-11-22
 
-Kenneth chose "Contact form via Resend" and "Resend" for the newsletter. The code is live and switched OFF: until the steps below are done, the forms answer "not switched on yet" and point people to the call, and the Tuesday ship sends nothing.
+**LIVE 2026-11-22 ~00:45 ET.** TORQUE set it up in Kenneth's Chrome on his "do the contact form and etc for me".
+- **Domain:** auctussystemsops.com was ALREADY verified in Resend (3 months), so no DNS work was needed.
+- **Segment:** "The Bottleneck", id dfd2beeb-88d5-4cc1-87d6-a5aa5ddb420a.
+- **Key:** "Auctus Website v2" (Full access).
+- **Vercel Production (sensitive):** RESEND_API_KEY, CONTACT_TO=kdjzck.l@gmail.com, RESEND_SEGMENT_ID, MAIL_FROM="Auctus Systems & Ops <hello@auctussystemsops.com>", CONFIRM_SUBSCRIBERS=1. Redeployed as b9b03e5.
+- **This laptop's User env:** RESEND_API_KEY, RESEND_SEGMENT_ID, NEWSLETTER_FROM="Kenneth Lionel <kenneth@auctussystemsops.com>".
+- **Live test:** /api/contact and /api/subscribe both returned ok, and Resend's log shows all 3 emails Delivered to kdjzck.l@gmail.com. Kenneth is subscriber #1 (test), so he gets issue 13 on Tuesday.
+- **OWED by Kenneth:** delete the API key named "Auctus Website (contact + newsletter)" (prefix re_QQPHDLai). TORQUE's DOM check printed its full value into the session transcript; it was never saved or used. The deletion was refused to the agent.
+- **Ultron's review** (step 1 below) was skipped on Kenneth's go and is still worth running.
+
+The original plan follows.
 
 **What's built**
 - **Site** (commit c0ff56a):
