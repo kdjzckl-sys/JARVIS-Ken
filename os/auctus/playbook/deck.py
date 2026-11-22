@@ -146,6 +146,51 @@ p, li, td, th { font-size: 16pt; }
 .statement .big.xlong { font-size: 22pt; line-height: 1.3; margin-top: 0.8in; }
 .table td.fill { white-space: nowrap; }
 .table td.fill .blank, .table .blank { min-width: 0.8in; }
+/* ---- Color pass (2026-11-21, Kenneth: "the decks for the playbooks are too blank"). Same consulting skeleton, more
+   weight: ink cover, section, number and closing slides; a green rail on content slides; tinted panels for
+   statements, quotes, splits and notes; points and steps as tiles; ink table heads. Amber (#F2A93B, the site's third
+   color) marks numbers and title rules, never body text on white. FIT_JS also scales a sparse slide's body up. */
+:root { --amber:#f2a93b; --tint:#eef5f0; --cream:#f5f0e5; --ink2:#15181c; --signal:#16b36a; --tile:#f1f4f2; }
+.s { border-left: 0.14in solid var(--green); }
+.s.dark, .s.number { border-left: 0; background: var(--ink2); color: #ece7da; }
+.dark .foot, .number .foot { color: #8f8b80; border-top-color: #34363a; }
+h2 { border-bottom: 0; padding-bottom: 0; }
+h2::after { content: ""; display: block; width: 1.1in; height: 4px; background: var(--amber); margin-top: 0.16in; }
+.cover .t, .back .t { color: #ffffff; }
+.cover .t::after { background: var(--amber); width: 1in; height: 5px; }
+.cover .sub, .back p { color: #cfcabc; }
+.cover .aud { color: #a19d90; }
+.cover .draft { color: var(--amber); }
+.cover::after, .back::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0.22in; background: var(--signal); }
+.back .link, .back .link a { color: var(--signal); }
+.section .k { color: var(--amber); }
+.section .t { color: #ffffff; }
+.section .t::after { display: block; content: ""; width: 1in; height: 5px; background: var(--signal); margin-top: 0.35in; }
+.section p { color: #cfcabc; }
+.statement { background: var(--cream); }
+.statement .big::before { background: var(--amber); height: 5px; width: 0.9in; }
+.statement p { color: #4a4f56; }
+.number .n { color: var(--amber); }
+.number .m { color: #ffffff; }
+.number .src { color: #a19d90; }
+.quote { background: var(--tint); }
+.quote .q { border-left: 5px solid var(--green); }
+.points ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2in 0.24in; max-width: none; }
+.points li, .points li:last-child { border: 0; border-left: 5px solid var(--green); background: var(--tile); padding: 0.18in 0.22in; }
+.points li:nth-child(even) { border-left-color: var(--amber); }
+.steps ol { display: grid; gap: 0.14in; max-width: none; }
+.steps li, .steps li:last-child { border: 0; background: var(--tile); padding: 0.16in 0.22in; align-items: center; }
+.steps li::before { flex: none; width: 0.44in; height: 0.44in; border-radius: 50%; background: var(--green); color: #ffffff;
+                    display: flex; align-items: center; justify-content: center; font-size: 15pt; min-width: 0.44in; }
+.split .cols { max-width: none; }
+.split .col { background: var(--tile); border-top: 5px solid var(--green); padding: 0.24in 0.26in; }
+.split .col + .col { border-top-color: var(--amber); }
+.note .body { background: var(--cream); border-left: 5px solid var(--amber); padding: 0.28in 0.34in; }
+.table th { background: var(--ink2); color: #ffffff; border-bottom: 0; padding: 0.1in 0.12in; }
+.table th:first-child, .table td:first-child { padding-left: 0.14in; }
+.table tbody tr:nth-child(even) td { background: #f5f7f6; }
+.points li.stretched { display: flex; flex-direction: column; justify-content: center; }
+.quote .q { font-size: 27pt; }
 """
 
 # Runs in the page before Edge prints it (same engine that lays the slide out). For each slide, the lowest edge of any
@@ -171,13 +216,41 @@ FIT_JS = """
     var targets = kids.length < f.children.length ? kids : [f];
     var h2 = f.querySelector(':scope > h2');
     var span = (h2 || f).getBoundingClientRect().width;   // a zoomed table still spans the title rule
-    var z = 1;
-    while (bottom() > limit() && z > FLOOR + 1e-9) {
-      z = Math.round((z - 0.02) * 100) / 100;
+    function apply(z) {
       targets.forEach(function (t) {
         t.style.zoom = z;
         if (t.tagName === 'TABLE') { t.style.maxWidth = 'none'; t.style.width = (span / z) + 'px'; }
       });
+    }
+    var z = 1;
+    while (bottom() > limit() && z > FLOOR + 1e-9) { z = Math.round((z - 0.02) * 100) / 100; apply(z); }
+    // A sparse content slide reads blank: scale its body up (to GROW) while 0.45in still separates it from the
+    // footer, then step back if the last step overshot. Designed slides (cover, section, statement, number,
+    // closing, sources) keep their set sizes.
+    // No backslashes in this JS: it lives in a plain Python string, where a regex word boundary becomes a backspace.
+    var GROW = 1.3, grows = /(^| )(points|steps|split|note|table|quote)( |$)/.test(s.className);
+    if (z === 1 && grows && targets[0] !== f) {
+      while (z < GROW && bottom() < limit() - 0.45 * IN) { z = Math.round((z + 0.04) * 100) / 100; apply(z); }
+      while (bottom() > limit() && z > 1) { z = Math.round((z - 0.02) * 100) / 100; apply(z); }
+    }
+    // Still space left after the cap: stretch tile rows (points, steps, split columns) to fill it, so the slide
+    // ends in color, not white. The box is zoomed, so its own pixels are visual pixels divided by z.
+    var box = f.querySelector(':scope > ul, :scope > ol, :scope > .cols');
+    var spare = limit() - bottom() - 0.12 * IN;
+    if (grows && box && spare > 0.3 * IN) {
+      var items = [].slice.call(box.children);
+      var rows = box.tagName === 'UL' ? Math.ceil(items.length / 2) : (box.tagName === 'OL' ? items.length : 1);
+      var bz = parseFloat(box.style.zoom || '1') || 1;
+      items.forEach(function (it) {
+        it.style.minHeight = ((it.getBoundingClientRect().height + spare / rows) / bz) + 'px';
+        it.classList.add('stretched');
+      });
+    }
+    // A quote slide: center the quotes in the space above the footnote.
+    var qs = f.querySelector(':scope > .qs');
+    if (qs) {
+      var room = limit() - 0.5 * IN - bottom();
+      if (room > 0) qs.style.marginTop = (parseFloat(getComputedStyle(qs).marginTop) + room * 0.5) + 'px';
     }
     s.setAttribute('data-fit', z);
     s.setAttribute('data-over', ((bottom() - limit()) / IN).toFixed(2));
@@ -325,7 +398,7 @@ def sources_slides(slug: str) -> list[str]:
 def build(path: Path, final: bool) -> Path:
     meta, slides = parse(path.read_text(encoding="utf-8"))
     slug = meta.get("slug") or path.stem
-    logo = R.logo_uri()
+    logo = R.logo_uri(dark=False)   # the cover and closing slides are ink since the 11-21 color pass: cream logo
     total = len(slides) + 2 + len(sources_slides(slug))
     out, n = [], 0
 
@@ -378,10 +451,4 @@ def main() -> int:
     ap.add_argument("--final", action="store_true")
     a = ap.parse_args()
     paths = sorted(DECKS.glob("*.md")) if a.all else [DECKS / f"{a.slug}.md"]
-    for p in paths:
-        print("deck:", build(p, a.final))
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+    for p in 
