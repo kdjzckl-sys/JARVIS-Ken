@@ -521,3 +521,10 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
 - 2026-11-22 ~00:05: Regate 9 re-dispatched to ultron at 1,435-1,619 MB free, battery 76% discharging.
   - Addendum brief: os/forge/routed/2026-11-22-ultron-st-autosend-regate9-redispatch.md. Rules: write as you go, suites one interpreter at a time, stop under 600 MB free, sandboxes outside the work tree.
 - 2026-11-22: The Bash deny `*st-autosend*manifest*` also trips on a grep whose pattern names both words. Use the Grep and Read tools; Read on MANIFEST.json works.
+- 2026-11-22 ~00:17: Free RAM fell from 1,619 to 256 MB in ~12 min with regate 9 running, on battery at 58%. 46 node processes held 1.1 GB, probably MCP servers across 5 claude sessions.
+  - ANVIL told regate 9 to checkpoint into the audit file.
+  - ANVIL held the second ultron dispatch rather than run two auditors at <1 GB.
+- 2026-11-22: TORQUE's Resend forms gate (os/auctus/routed/2026-11-22-ultron-resend-forms.md) is staged as os/forge/routed/2026-11-22-ultron-auctus-resend-forms.md, with verdict to os/forge/audits/2026-11-22-auctus-resend-forms.md.
+  - It adds to TORQUE's five questions: segment-only and unsubscribe/postal enforced in code; the ARMED Tuesday task as a headless broadcast; the Full-access key in user env via setx; and mailing arbitrary addresses from /subscribe.
+  - NOT dispatched yet: it waits on RAM.
+  - The standing "newsletter email manual forever" memory conflicts with this until JARVIS files the decision (TORQUE asks-for-jarvis item 4).
