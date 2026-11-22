@@ -532,7 +532,14 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - The first run's 3rd-key fix stops `status` but NOT `add -A`.
   - Resume order: r9g (autostart points), U group, suites one interpreter at a time, then the tv9 Python probes. Resume above 1.5 GB.
   - Heads-up for JARVIS: os/forge/routed/2026-11-22-jarvis-rg9-p1-2-stop-hook.md.
+- 2026-11-22 ~00:40: A finished background subagent could NOT be resumed by SendMessage ("No transcript found for agent ID"). The checkpoint written into the audit file is the only resume path, so every long gate writes as it goes.
+- 2026-11-22 ~00:40: Kenneth said "continue and update everything" at 715 MB free.
+  - The ram-floor PreToolUse hook (bin/agents/ram-floor.json, floor 1,500 MB) refused BOTH ultron launches, at 770 and 900 MB.
+  - Never lower that floor to get past it. Staged: os/forge/routed/2026-11-22-ultron-regate9-resume.md, plus the Resend brief.
+  - Status to JARVIS (jarvis-1a): os/forge/routed/2026-11-22-jarvis-regate9-status.md, plus the RG9-P1-2 heads-up. The message was HELD by that session (permission-mode mismatch) and NOT delivered, so Kenneth pastes the path.
+  - TORQUE was told the gate is staged.
+  - The chain at 715 MB was Chrome ~2.7 GB, claude x5 ~2.1 GB, node x39.
 - 2026-11-22: TORQUE's Resend forms gate (os/auctus/routed/2026-11-22-ultron-resend-forms.md) is staged as os/forge/routed/2026-11-22-ultron-auctus-resend-forms.md, with verdict to os/forge/audits/2026-11-22-auctus-resend-forms.md.
   - It adds to TORQUE's five questions: segment-only and unsubscribe/postal enforced in code; the ARMED Tuesday task as a headless broadcast; the Full-access key in user env via setx; and mailing arbitrary addresses from /subscribe.
   - NOT dispatched yet: it waits on RAM.
-  - The standing "newsletter email manual forever" memory conflicts with this until JARVIS files the decision (TORQUE asks-for-jarvis item 4).
+  - The standing "newsletter
