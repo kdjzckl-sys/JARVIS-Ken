@@ -6,6 +6,24 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-22, stark, 116th pass)
+**No increment — re-verified, still blocked, unchanged (now 50th consecutive identical pass).**
+Lessons ledgers named in the brief (`bin/loops/lessons/wall-street-os.md`,
+`bin/loops/lessons/stark-content.md`) still don't exist (direct Read on both → "File does not
+exist"). Checklist grep (`^- \[[ x]\]`) confirms 13 `[x]`, exactly one `[ ]` — `Postgres parity
+for new workspaces` (line 2220). `mcp__neon__list_projects(search: "wall-street")` → zero
+results, still no Postgres host. `inbox.md` grep for `wall-street|wso_|WSO_ORG_ID|DATABASE_URL`
+→ only unrelated Alt. Ego/security hits, nothing from Kenneth handing over credentials. Session
+opened under a handoff pulse warning (1521MB free, floor 1500, commit 91%) instructing no new
+subagents/renders until it clears — kept this pass to Grep/MCP-read only, no git/worktree
+re-check (115 prior passes already established it clean and stale, nothing left to re-derive
+there), no build/typecheck/gate commands, no subagents. **This is the 50th consecutive pass to
+reconfirm the identical external blocker — a round number worth flagging hard: this loop should
+be paused or moved to an event-triggered/monthly cadence until Kenneth provisions a Postgres host
+(new Neon/Supabase project, or names an existing one to reuse) and hands over `DATABASE_URL` +
+`WSO_ORG_ID`.** Not changing `status:`/cadence myself — that's Kenneth's call. Flagging the
+memory-pressure note separately: 1521MB free is at this session's own floor.
+
 ## Status note (2026-11-22, stark, 115th pass)
 **No increment — re-verified, still blocked, unchanged (now 49 consecutive identical passes).**
 Lessons ledgers named in the brief (`bin/loops/lessons/wall-street-os.md`,

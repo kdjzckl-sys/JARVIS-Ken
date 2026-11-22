@@ -44,7 +44,7 @@ The pin line binds only once `MANIFEST.json` holds that same digest. It holds 59
 
 ## What ran
 
-Everything was read-only on the repo. No `--live`, no arm variable, no ledger write, no `manifest --write`, no task registration, no send. The `Bash(*st-autosend*manifest*)` deny was not routed around: the digest comes from file bytes. One of my own Bash calls (a grep over the hook files) was refused by a session deny; I used the Read tool instead.
+Read-only on the repo except this file, `os/forge/agents/ultron/MEMORY.md` and the probes dir `os/forge/probes/2026-11-21-regate9/`. No `--live`, no arm variable, no ledger write, no `manifest --write`, no task registration, no send. The `Bash(*st-autosend*manifest*)` deny was not routed around: the digest comes from file bytes. One of my own Bash calls (a grep over the hook files) was refused by a session deny; I used the Read tool instead.
 
 - **First run's residue** (`os/forge/probes/2026-11-21-regate9-prior/`) was used as leads only. Every row cited below was re-run or re-read in this session.
 - **Digest, two independent implementations, 2026-11-22:**
