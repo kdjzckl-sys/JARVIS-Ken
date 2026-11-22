@@ -542,4 +542,4 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
 - 2026-11-22: TORQUE's Resend forms gate (os/auctus/routed/2026-11-22-ultron-resend-forms.md) is staged as os/forge/routed/2026-11-22-ultron-auctus-resend-forms.md, with verdict to os/forge/audits/2026-11-22-auctus-resend-forms.md.
   - It adds to TORQUE's five questions: segment-only and unsubscribe/postal enforced in code; the ARMED Tuesday task as a headless broadcast; the Full-access key in user env via setx; and mailing arbitrary addresses from /subscribe.
   - NOT dispatched yet: it waits on RAM.
-  - The standing "newsletter
+  - The standing "newsletter email manual forever" memory conflicts with this until JARVIS files the decision (TORQUE asks-for-jarvis item 4).
