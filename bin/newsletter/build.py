@@ -192,7 +192,7 @@ def nav(current_is_hub, campaign):
   <div class="wrap">
     <a class="brand" href="/" aria-label="Auctus Systems and Ops, home"><img class="brand-logo" src="/logo.svg" width="339" height="154" decoding="async" alt="Auctus Systems &amp; Ops"></a>
     <div class="navlinks">
-      <a href="/#services">What we install</a>
+      <a href="/#services">What I do</a>
       <a href="/#how">How it works</a>
 {course}      <a href="/newsletter/"{hub}>Newsletter</a>
     </div>
@@ -211,7 +211,7 @@ def footer():
   <div class="wrap">
     <img class="brand-logo brand-logo-foot" src="/logo.svg" width="339" height="154" loading="lazy" decoding="async" alt="Auctus Systems &amp; Ops">
     <div class="fnav">
-      <a href="/#services">What we install</a>
+      <a href="/#services">What I do</a>
       <a href="/#how">How it works</a>
 {course}      <a href="/newsletter/">Newsletter</a>
       <a href="/insights/">Insights</a>
