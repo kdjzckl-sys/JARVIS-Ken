@@ -166,8 +166,14 @@ FIT_JS = """
       });
       return b;
     }
+    // Titles keep one size across the deck: zoom the body under an h2, or the whole slide when it has no h2.
+    var kids = [].filter.call(f.children, function (c) { return c.tagName !== 'H2'; });
+    var targets = kids.length < f.children.length ? kids : [f];
     var z = 1;
-    while (bottom() > limit() && z > FLOOR + 1e-9) { z = Math.round((z - 0.02) * 100) / 100; f.style.zoom = z; }
+    while (bottom() > limit() && z > FLOOR + 1e-9) {
+      z = Math.round((z - 0.02) * 100) / 100;
+      targets.forEach(function (t) { t.style.zoom = z; });
+    }
     s.setAttribute('data-fit', z);
     s.setAttribute('data-over', ((bottom() - limit()) / IN).toFixed(2));
   });

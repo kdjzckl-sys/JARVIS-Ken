@@ -502,7 +502,21 @@ td { border-bottom: 1px solid var(--rule); }
 .backpage p { color: var(--muted); }
 .backpage .btn { background: var(--accent); color: #fff; border: 0; font-family: var(--sans); font-weight: 700; }
 .backpage .small { color: var(--muted); font-family: var(--sans); }
+/* ---- Page pass (2026-11-21, Kenneth: "fix formatting on the slides and the playbook"). A running footer like the
+   decks (firm left, page right; none on the cover or back page), 3-line widows and orphans, and soft page breaks:
+   render() keeps a writer's page break only where the page it ends is at least 55% full (measured in the PDF). */
+@page { @bottom-left { content: "Auctus Systems & Ops"; font-family: Arial, Helvetica, sans-serif; font-size: 8pt;
+                       color: #7b828a; vertical-align: top; padding-top: 0.3in; }
+        @bottom-right { content: counter(page) " / " counter(pages); font-family: Arial, Helvetica, sans-serif;
+                        font-size: 8pt; color: #7b828a; vertical-align: top; padding-top: 0.3in; } }
+@page cover { @bottom-left { content: none; } @bottom-right { content: none; } }
+@page back { @bottom-left { content: none; } @bottom-right { content: none; } }
+p, li { orphans: 3; widows: 3; }
+h2 + p, h3 + p, h2 + ul, h3 + ul, h2 + ol, h3 + ol { break-before: avoid; }
 """
+
+FILL_MIN = 0.55      # a hard page break is kept only if the page it ends is at least this full
+BOTTOM_MARGIN_IN = 0.8  # matches @page margin-bottom above; the footer prints inside it
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400;500;600"
          "&family=JetBrains+Mono:wght@400;500&display=swap")
@@ -576,18 +590,89 @@ def edge() -> str:
     raise SystemExit("Microsoft Edge not found: needed to print the PDF")
 
 
+def _norm(s: str) -> str:
+    s = H.unescape(re.sub(r"<[^>]+>", " ", s))
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def number_breaks(html: str) -> tuple[str, dict[int, str]]:
+    """Give every writer's page break an id, and note the first text that follows it (to find it in the PDF)."""
+    n = [0]
+
+    def tag(_m):
+        n[0] += 1
+        return f'<div class="pb" data-pb="{n[0]}"></div>'
+
+    html = re.sub(r'<div class="pb"></div>', tag, html)
+    after = {}
+    for m in re.finditer(r'<div class="pb" data-pb="(\d+)"></div>\s*<(h[1-4]|p|div)[^>]*>(.*?)</\2>', html, re.S):
+        after[int(m.group(1))] = _norm(m.group(3))
+    return html, after
+
+
+def underfilled_breaks(pdf: Path, after: dict[int, str], dropped: set[int]) -> tuple[set[int], list[float]]:
+    """Breaks that end a page filled under FILL_MIN. Fill = how far down the content area the last line reaches; the
+    footer sits in the bottom margin and doesn't count. Cover (first) and back page (last) are never judged."""
+    import pymupdf
+    doc = pymupdf.open(pdf)
+    fills, firsts = [], []
+    for pg in doc:
+        h = pg.rect.height
+        top, bot = 0.75 * 72, h - BOTTOM_MARGIN_IN * 72
+        lines = [(ln["bbox"][1], ln["bbox"][3], "".join(s["text"] for s in ln["spans"]))
+                 for b in pg.get_text("dict")["blocks"] for ln in b.get("lines", [])
+                 if "".join(s["text"] for s in ln["spans"]).strip() and ln["bbox"][1] < bot - 1]
+        lines.sort()
+        fills.append(max((ln[1] for ln in lines), default=top) - top)
+        fills[-1] = fills[-1] / (bot - top)
+        firsts.append(_norm(lines[0][2]) if lines else "")
+    doc.close()
+    drop = set()
+    for k in range(1, len(fills) - 2):
+        if fills[k] >= FILL_MIN or not firsts[k + 1]:
+            continue
+        head = firsts[k + 1][:30]
+        for bid, text in after.items():
+            if bid not in dropped and text and (text.startswith(head) or head.startswith(text[:30])):
+                drop.add(bid)
+                break
+    return drop, fills
+
+
 def render(md: str, name: str, final: bool, meta: dict | None = None, company: str = "") -> Path:
     OUTDIR.mkdir(parents=True, exist_ok=True)
     title = re.search(r"(?m)^# (.+)$", md).group(1) if re.search(r"(?m)^# (.+)$", md) else name
     tmp = Path(tempfile.mkdtemp(prefix="playbook-"))
     page = tmp / "playbook.html"
-    page.write_text(to_html(md, title, final, meta, company), encoding="utf-8")
+    html, after = number_breaks(to_html(md, title, final, meta, company))
     pdf = OUTDIR / (re.sub(r'[<>:"/\\|?*]+', "-", name) + ("" if final else " (draft)") + ".pdf")
-    subprocess.run([edge(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=10000",
-                    f"--user-data-dir={tmp / 'edge'}", f"--print-to-pdf={pdf}", page.as_uri()],
-                   capture_output=True, timeout=300)
-    if not pdf.exists() or pdf.stat().st_size < 5000:
-        raise SystemExit(f"PDF not written: {pdf}")
+    try:
+        import pymupdf  # noqa: F401  (soft breaks need it; without it every writer's break is kept)
+        passes = 6
+    except ImportError:
+        print("  pymupdf missing: page breaks kept as written")
+        passes = 1
+    dropped: set[int] = set()
+    for _ in range(passes):
+        out = re.sub(r'<div class="pb" data-pb="(\d+)"></div>',
+                     lambda m: "" if int(m.group(1)) in dropped else m.group(0), html)
+        page.write_text(out, encoding="utf-8")
+        if pdf.exists():
+            pdf.unlink()
+        subprocess.run([edge(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=10000",
+                        f"--user-data-dir={tmp / 'edge'}", f"--print-to-pdf={pdf}", page.as_uri()],
+                       capture_output=True, timeout=300)
+        if not pdf.exists() or pdf.stat().st_size < 5000:
+            raise SystemExit(f"PDF not written: {pdf}")
+        if passes == 1:
+            break
+        new, fills = underfilled_breaks(pdf, after, dropped)
+        if not new:
+            low = [f"p{k + 1} {f:.0%}" for k, f in enumerate(fills[1:-2], start=1) if f < FILL_MIN]
+            print(f"  {len(fills)} pages; {len(dropped)} of {len(after)} page breaks softened"
+                  + (f"; under {FILL_MIN:.0%} and not a break: {', '.join(low)}" if low else ""))
+            break
+        dropped |= new
     return pdf
 
 
