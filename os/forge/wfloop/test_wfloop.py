@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wfloop as W  # noqa: E402
 
+W.power = lambda: (True, 100)  # tests must not depend on the real battery (11-21: they failed on battery at 34%)
 TMP = Path(tempfile.mkdtemp(prefix="wfloop-test-"))
 W.RUNTIME = TMP / "runtime"
 W.LEDGER = W.RUNTIME / "ledger.jsonl"
@@ -138,6 +139,20 @@ reset(); W.GLOBAL.write_text(json.dumps({"approved_by_kenneth": True, "weekly_bu
 W.ledger("other", "end", cost_usd=0.9)
 W.drive = fake()
 check("weekly budget would be exceeded -> skip, no call", W.tick(cfg(), TODAY, str(GUARD)) == 0 and not fake.calls)
+
+# 9b. a script edited after a failed run -> the next fire starts fresh instead of resuming a stale cache
+reset(); W.GLOBAL.write_text(json.dumps({"approved_by_kenneth": True, "weekly_budget_usd": 1000, "ram_floor_mb": 1}), encoding="utf-8")
+scr = TMP / "edit-me.js"
+scr.write_text("export const meta = { name: 'e', description: 'e' }\nreturn { ok: 1 }\n", encoding="utf-8")
+W.find_run_id = lambda s: "wf_test-2" if s == "sess-2" else None
+W.drive = fake(status=None, write_out=False, session="sess-2")
+W.tick(cfg(workflow=str(scr).replace("\\", "/")), TODAY, str(GUARD))
+check("stall records a script fingerprint", bool((W.load_state("t-loop").get("pending_resume") or {}).get("script_sha")))
+scr.write_text("export const meta = { name: 'e', description: 'e' }\nreturn { ok: 2 }\n", encoding="utf-8")
+W.drive = fake()
+W.tick(cfg(workflow=str(scr).replace("\\", "/")), TODAY, str(GUARD))
+check("edited script -> fresh start, not a resume", fake.calls[-1]["resume"] is None)
+W.find_run_id = real_find
 
 # 10. {today+N} rendering
 check("args render {today+56}", W.fill({"h": "{today+56}", "t": "{today}"}, "2026-11-21") == {"h": "2027-01-16", "t": "2026-11-21"})

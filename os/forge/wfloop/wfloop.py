@@ -282,6 +282,14 @@ def packet_targets(today, cfg):
 
 
 # ---------- dry run, driver, verify ----------
+def script_sha(path):
+    import hashlib
+    try:
+        return hashlib.sha1(Path(path).read_bytes()).hexdigest()[:12]
+    except Exception:
+        return None
+
+
 def node():
     return shutil.which("node") or "node"
 
@@ -479,6 +487,13 @@ def tick(cfg_path, today, guard_file=None, dry=False):
         say("refusing an unguarded run (no --settings from run-wfloop.ps1)")
         return 2
     resume = st.get("pending_resume") if (st.get("pending_resume") or {}).get("date") == today else None
+    sha = script_sha(REPO / cfg["workflow"])
+    if resume and resume.get("script_sha") != sha:
+        # the cache replays only up to the first changed call; after a script edit a "resume" is a fresh run
+        # dragging the old session's context, so start clean (11-21: jobs after the haiku revert)
+        ledger(lid, "resume_dropped", reason="script changed since the failed run")
+        say("script changed since the failed run; starting fresh instead of resuming")
+        resume = None
     result_path = RUNTIME / lid / f"{today}-result.json"
     if result_path.exists():
         result_path.unlink()
@@ -530,7 +545,7 @@ def tick(cfg_path, today, guard_file=None, dry=False):
         return EXIT_WAIT
     run_id = (load_json(result_path) or {}).get("run_id") or find_run_id(d.get("session_id"))
     if cls in ("no_result", "failed", "budget_stop") and run_id and d.get("session_id"):
-        st["pending_resume"] = {"session_id": d["session_id"], "run_id": run_id, "date": today}
+        st["pending_resume"] = {"session_id": d["session_id"], "run_id": run_id, "date": today, "script_sha": sha}
         say(f"failed ({cls}: {detail}); next fire resumes {run_id} from its cache")
     else:
         st["pending_resume"] = None  # a completed run with bad output replays the same output on resume
