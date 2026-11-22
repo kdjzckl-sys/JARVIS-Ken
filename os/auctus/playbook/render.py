@@ -575,10 +575,13 @@ def to_html(md: str, title: str, final: bool, meta: dict | None = None, company:
     meta = meta or {}
     md = re.sub(r"(?m)^\*\*Prepared for .+?\.\*\*\s*$", "", md)          # shown on the cover instead
     body = md_html(md)
-    m = re.match(r"\s*<h1>(.*?)</h1>", body)
+    # The cover shows the title, so the document's h1 never prints again, even when a line sits above it (law-firms).
+    m = re.search(r"<h1>(.*?)</h1>\s*", body)
+    if m and "<h2>" in body[:m.start()]:
+        m = None
     h1 = H.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else title
     if m:
-        body = body[m.end():]
+        body = body[:m.start()] + body[m.end():]
     # Sources read as endnotes: smaller type from the Sources heading to the next h2 (or the end).
     body = re.sub(r"(<h2>[^<]*Sources[^<]*</h2>)(.*?)(?=<h2>|\Z)", r'\1<div class="endnotes">\2</div>', body, flags=re.S)
     page = cover_html(meta, h1, final, company) + toc_html(body) + body + back_html(meta.get("slug", ""), meta)
