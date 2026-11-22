@@ -28,3 +28,4 @@
 {"ts": "2026-11-21T19:02:05", "id": "outcry-jobs-open", "event": "end", "ok": false, "cls": "refused", "detail": "ram-floor: refused this Workflow launch. Free RAM is 1227 MB, below the 1500 MB floor (waited 45s). A new agent here risks Claude Code's low-memory reaper killing every open seat and tab (2026-10-27). Do NOT retry in a loop. Finish with the agents already running, do the work inline, or tell Kenneth", "cost_usd": 0.21931220000000096, "cost_session": 13.020515179999999, "session_id": "8734084e-613e-4102-bb2f-3f307de47c72", "timed_out": false, "subtype": "success"}
 {"ts": "2026-11-21T19:37:47", "id": "outcry-packets-finish", "event": "wait", "reason": "battery", "pct": 39}
 {"ts": "2026-11-21T20:37:50", "id": "outcry-packets-finish", "event": "wait", "reason": "ram", "free_mb": 1197, "commit": 90.6}
+{"ts": "2026-11-21T23:00:02", "id": "torque-sales-school", "event": "start", "resume": false, "max_parallel": 1, "free_mb": 1740}
