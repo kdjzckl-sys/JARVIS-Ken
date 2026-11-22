@@ -27,6 +27,17 @@ TORQUE wrote these into the agents' own MEMORY.md files on 11-21, then reverted 
 
 The files these point to fill in as the loop's cards pass. Its first run started 2026-11-21 23:00.
 
+## 4. A decision to file: newsletter email to subscribers
+
+**Kenneth, 2026-11-22:** subscribers "should get an email notification about the signup and the newsletters when they publish".
+
+This is a standing exception to "nothing auto-sends", for people who subscribed on the site only:
+- `send_issue.py` broadcasts each newly published issue to the Resend segment;
+- `/api/subscribe` sends a confirmation;
+- the prospect list is never included.
+
+The decision file also supersedes "email send stays manual, forever" in areas/auctus/newsletter/README.md for subscribers. Setup: `os/auctus/site/2026-11-22-resend-setup.md`. Suggested kill check: 2027-02-28. Kill on a spam-complaint rate over 0.3%, or a bounce rate over 2%.
+
 ## 3. The manifest line for the sales school
 
 **File:** `os/auctus/os.json`, `scheduled_tasks`. Add `"JARVIS-WF-torque-sales-school"` after `"JARVIS-WF-torque-funding-apply"`. The task was installed on 2026-11-21 at 22:04, on Kenneth's "approve".

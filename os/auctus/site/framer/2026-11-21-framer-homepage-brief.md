@@ -85,6 +85,38 @@ Never use amber as text on the cream band (it fails contrast there), and never o
 
 Re-grade with screenshots at 1440 / 768 / 390 px and write `os/auctus/site/<date>-framer-rating.md`.
 
+## Added 2026-11-22 (Kenneth)
+
+**"run the design skills on the whole website for everything"**
+
+Before building, run the design skills over every live page, read as screenshots at 1440 / 768 / 390 px:
+- `frontend-design`;
+- `apple-design` plus its family: foundations, materials, motion, web, tactics;
+- `ui-libraries`;
+- `a11y`;
+- `webview-ui` for phone width.
+
+The pages: /, /diagnostic, /course, /insights (3 articles), /newsletter plus issues, /tuesday-test, /jarvis, /contact, /subscribe. Write per-page findings to `os/auctus/site/framer/<date>-design-audit.md` and build from them. This needs at least 2 GB free, so it wasn't run from the 11-21 window (it was at 0.5-1 GB).
+
+**"un aislop everything"**
+
+Done, 11-22:
+- homepage, /diagnostic, /course, /jarvis, /tuesday-test, /contact and /subscribe all score 0.0;
+- issues 11-13 are clean.
+
+Still owed:
+- about 150 em dashes in newsletter issues 01-10 (`bin/newsletter/bodies/`) and their ISSUES strings in build.py;
+- the 3 insights pages;
+- a few flagged words ("genuinely", "leverage", "landscape").
+
+A worker launch for this was refused by the RAM floor at 834 MB. Run `site/slop_all.py` (TORQUE scratch) or `bin/slop/score.py` per page before and after. Numbers and verbatim quotes never change.
+
+**Email**
+
+- The SHU address is gone from the site (c0ff56a).
+- Contact and subscribe are `/contact` and `/subscribe`, posting to `/api/contact` and `/api/subscribe` (Resend). In Framer, point the forms at the same endpoints and add the Framer domain to `ALLOWED_ORIGINS` on Vercel.
+- Setup and the Ultron gate: `os/auctus/site/2026-11-22-resend-setup.md`.
+
 ## Done when
 
 - The Framer draft homepage exists (unpublished), with the copy, colors and fixes above.

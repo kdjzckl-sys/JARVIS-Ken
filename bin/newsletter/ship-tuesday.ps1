@@ -10,9 +10,10 @@
   written to disk as noindex previews and are not linked from the hub, so this is
   safe to run any day - it only ever changes what is already due.
 
-  This publishes to the WEBSITE only. The email send to the 176-address list stays
-  manual, forever, per areas/auctus/newsletter/README.md. Nothing here touches a
-  mailbox.
+  After the push, send_issue.py emails the new issue to the people who SUBSCRIBED on
+  the site (Resend segment, Kenneth 2026-11-22). It is off until its keys are set.
+  The 176-address prospect list is not a subscriber list: it is never imported into
+  the segment, and any mail to it stays manual, per areas/auctus/newsletter/README.md.
 
 .PARAMETER DryRun
   Render and report, but do not commit or push.
@@ -87,7 +88,16 @@ try {
   if ($LASTEXITCODE -ne 0) { throw "git push failed - site NOT updated" }
 
   Write-Log "PUBLISHED - pushed to main; Vercel redeploys on push"
-  Write-Log "REMINDER: the email send is still manual. Website only."
+
+  # Email the new issue to the people who subscribed on the site (Kenneth 2026-11-22). send_issue.py mails only an
+  # issue dated in the last 3 days, only once, only to the Resend newsletter segment, and exits 4 until its keys are
+  # set. It can never fail the ship: the site is already live at this point.
+  try {
+    $mail = & python (Join-Path $PSScriptRoot 'send_issue.py') --date $Date 2>&1
+    $mail | ForEach-Object { Write-Log "  mail: $_" }
+  } catch {
+    Write-Log "  mail: error $_"
+  }
 }
 finally {
   Pop-Location
