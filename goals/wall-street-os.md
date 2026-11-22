@@ -6,6 +6,27 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-22, stark, 118th pass)
+**No increment — re-verified, still blocked, unchanged (now 52nd consecutive identical pass).**
+Lessons ledgers named in the brief (`bin/loops/lessons/wall-street-os.md`,
+`bin/loops/lessons/stark-content.md`) still don't exist (direct Read on both → "File does not
+exist"). Checklist grep (`^- \[[ x]\]`) confirms 13 `[x]`, exactly one `[ ]` — `Postgres parity
+for new workspaces` (line 2258). `mcp__neon__list_projects(search: "wall-street")` → zero
+results, still no Postgres host. `inbox.md` grep for `wall-street|wso_|WSO_ORG_ID|DATABASE_URL`
+→ same stale hits as every prior pass (Alt. Ego `server/.env` items, old Ultron audit P1/P2
+briefs) — nothing from Kenneth handing over credentials for this goal. Session opened under a
+handoff pulse warning (1589MB free, floor 1500, commit 91%) instructing no new subagents/renders
+until it clears, and this session's own budget is very tight ($2.21 total) — kept this pass to
+Grep/MCP-read only, no git/worktree re-check (117 prior passes already established it clean and
+stale, nothing left to re-derive there), no build/typecheck/gate commands, no subagents. **52
+consecutive passes reconfirming the identical external blocker — repeating the standing
+recommendation: this loop should be paused or moved to an event-triggered/monthly cadence until
+Kenneth provisions a Postgres host (new Neon/Supabase project, or names an existing one to reuse)
+and hands over `DATABASE_URL` + `WSO_ORG_ID`.** Not changing `status:`/cadence myself — that's
+Kenneth's call. Flagging the memory-pressure note separately per this session's own pulse
+warning: 1589MB free, at this session's floor — noted once per instruction, no lifeboat armed
+since this pass did no build/subagent work.
+
 ## Status note (2026-11-22, stark, 117th pass)
 **No increment — re-verified, still blocked, unchanged (now 51st consecutive identical pass).**
 Lessons ledgers named in the brief (`bin/loops/lessons/wall-street-os.md`,
