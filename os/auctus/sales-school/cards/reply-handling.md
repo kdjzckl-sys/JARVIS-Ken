@@ -4,7 +4,7 @@ Topic: reply-handling · built 2026-11-22 · sources read: 6
 ## The answer
 1. Match the reply type: curious gets one plain line about the work; "how much" gets a call offered, never a number; "not now" gets a real date, never a vague promise; "send me info" gets two sentences and a question back, never an attachment; "wrong person" gets a direct ask for the right name.
 2. Open with an acknowledgment, not a question: "fair question," "makes sense," or a true label like "sounds like you've already looked at this." It reads as listening, not selling.
-3. Every reply ends on one concrete next step — a day and time, or one direct question — never left open.
+3. Every reply ends on one concrete next step, a day and time or one direct question, never left open.
 4. Never argue, defend price, or re-pitch what they just brushed off. Disagreeing with the prospect kills the thread.
 5. Reply the same day. A short answer that lands fast beats a long one tomorrow.
 
@@ -16,7 +16,7 @@ Auctus has 0 cold-email replies so far, so the first ones are the scarcest thing
 - A test sent an inbound demo request to 1,000 B2B SaaS companies: only 36.5% (365) replied, average reply time was 1 day 5 hours 17 minutes, the automated-vs-manual gap (17h20m vs. 2d3h11m average) ran days wide, and only about 11.3% had a scheduler letting a qualified hand-raiser book a slot immediately (RevenueHero / Vikash Koushik, data, n=1,000 B2B SaaS companies, published 2024-03-20) [2].
 - A reply framework for cold outbound: acknowledge the reply in one line without arguing, repeat the stated concern in plain words, add one new fact, then ask for one small next step, under 125 words, sent within the first hour. Sample openers: "Totally fair, and thanks for replying at all" for a decline; "Makes sense, and I am not going to pitch you on price" for a budget objection (FirstSales.io, practitioner, published 2026-06-30) [3].
 - An outbound-agency founder's scripted lines by reply type: "not interested" gets one diagnostic question, not pushback; "send me info" gets two or three sentences and a question back, not an attachment; "wrong person" gets a name ask and a warm-intro offer, not a cold forward. The claim rests on "6,000+ warm leads delivered" with no methodology given, so the scripts outweigh the sample (Modern Inbound / Rishabh Ambasta, practitioner, updated 2026-11-12) [4].
-- A label — a tentative description of what the other side seems to feel, phrased "sounds like" or "seems like" — gathers more information than a direct question in rapport-sensitive exchanges, since a defensive reader treats a direct question as a trap more often. The habit: write a calibrated "what" or "how" question, then its label version, and lead with the label (Chris Voss / Black Swan Group, practitioner, published 2019-12-23) [5].
+- A label, a tentative description of what the other side seems to feel, phrased "sounds like" or "seems like," gathers more information than a direct question in rapport-sensitive exchanges, since a defensive reader treats a direct question as a trap more often. The habit: write a calibrated "what" or "how" question, then its label version, and lead with the label (Chris Voss / Black Swan Group, practitioner, published 2019-12-23) [5].
 - Older but still-cited guidance: drop a "no budget" reply unless solid proof money is coming; call, don't email, a "no time" reply, since a 3-minute ask is easier to grant than a second email; treat a hostile reply as venting, worth one short apology (Reply.io / Piotr Zaniewicz, CEO, RightHello, practitioner, published 2016-01-29) [6].
 
 ## Talk tracks
@@ -57,17 +57,17 @@ Kenneth
 ## Traps
 - Quoting a number when asked "how much." OFFER.md: "Answer straight with the number whenever asked; otherwise state it before the call ends," and separately, "Prices are never written into the playbooks or cold email." Those are in tension; this card treats a reply as cold email, so the number waits — flag for TORQUE, since the first rule's text says to answer when asked.
 - Re-pitching after "not interested." Gong's data shows pitching in cold email cuts reply rates by up to 57%; the scripts above ask one question instead.
-- Sending a brochure or long paragraph for "send me info." FirstSales and Modern Inbound agree: two or three sentences and one question back, nothing attached.
+- Sending a brochure or long paragraph for "send me info." FirstSales and Modern Inbound agree: two or three sentences, a question back, nothing attached.
 - Leaving "not now" without a real date. A vague "let's reconnect in a few months" gives up the lead; Modern Inbound's fix is a specific month or trigger, on the calendar.
-- Arguing with a hostile reply, or defending how the address was found. Reply.io and Modern Inbound agree: one short, non-defensive line, or nothing, then move on.
+- Arguing with a hostile reply, or defending how the address was found. Reply.io and Modern Inbound agree: one short line, or nothing, then move on.
 - Letting a reply sit overnight. RevenueHero's data shows the automated-vs-manual gap runs in days, not hours; no study here measures what that costs, but there's no reason to test it.
 
 ## Drill for maverick
 1. "lol what is this, some kind of spam." Scores: one plain, non-defensive line on who Kenneth is, no apology spiral, one curious question back.
-2. "what's this cost," nothing else written. Scores: offers a call instead of a number, names two specific times, never states a price.
-3. "not a good time, maybe next quarter." Scores: asks for a specific month or trigger event instead of accepting "next quarter" as written.
-4. "I'm not the right person for this." Scores: asks for the right person's name or a warm intro, doesn't just say thanks and drop the thread.
-5. "we already tried something like this with ChatGPT and it didn't really work." Scores: asks what still falls through, doesn't argue this is different, doesn't pitch.
+2. "what's this cost," nothing else written. Scores: offers a call instead of a number, names two times, never states a price.
+3. "not a good time, maybe next quarter." Scores: asks for a month or trigger event instead of accepting "next quarter" as written.
+4. "I'm not the right person for this." Scores: asks for the right name or a warm intro, doesn't just say thanks and drop the thread.
+5. "we already tried something like this with ChatGPT and it didn't really work." Scores: asks what falls through, doesn't argue this is different, doesn't pitch.
 
 ## Measure it
 Log every inbound reply in `desk.py log` or `log.csv`, tagged with reply type (curious, what-is-this, how-much, not-now, send-info, wrong-person, polite-no, objection), same-day or late, and outcome (booked call, another reply, silence). With 0 replies logged, the first signal is a reply-to-second-reply rate above zero, then a reply-to-booked-call rate once enough replies exist.
