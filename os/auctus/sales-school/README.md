@@ -4,7 +4,7 @@ Kenneth, 2026-11-21:
 - "I want the agents to learn sales so create a browser automation self healing loop to understand sales in 24 hrs so we can close deals and get cash flow in."
 - "This is for cold emails and their system so we don't sound salesy and are able to close deals."
 
-**STAGED. Nothing has run and nothing will run until Kenneth approves a budget and runs the installer (below).**
+**LIVE since 2026-11-21 22:04.** Kenneth said "approve" on the $35 per-run cap, and the installer registered `JARVIS-WF-torque-sales-school` (first fire 23:00, hourly to 07:00, each fire waits under 1.5 GB free RAM). Still owed: adding that task name to `os/auctus/os.json` `scheduled_tasks`. The manifest is walled to TORQUE, so JARVIS adds it.
 
 ## What it does
 

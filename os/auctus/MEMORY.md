@@ -670,6 +670,15 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
 - 2026-11-21: Site preview of the services-firm section: scratch copy served by serve.py on 127.0.0.1:8790 (scratchpad site/preview; make_preview.py copies over in place because the server holds the folder). Before/after PNGs are in os/auctus/site/2026-11-21-services-preview-{desktop,phone}.png. 0 px overflow at 1280 and 390.
   - Copy tightened so nothing wraps one word onto its own line: card 3 is "Custom tools", the stance is "I do the work myself.".
   - The site repo has had no change since 11-15 on any branch. Framer is connected at user scope but its tools didn't load in this session.
+- 2026-11-21 22:04: Kenneth "approve" -> sales school LIVE with a $35 per-run cap. Set by hand in the loop config, because wfloop.py approve also re-saves forge's global wfloop.json (outside TORQUE's walls). Kenneth sent the installer command and TORQUE ran it: JARVIS-WF-torque-sales-school, first fire 23:00. os/auctus/os.json is WALLED to TORQUE (Edit denied), so the scheduled_tasks line is JARVIS's; registry --strict didn't flag it.
+- 2026-11-21: Site rated 7.9/10 with the services wording (os/auctus/site/2026-11-21-site-rating.md). Fixes ranked:
+  - 6 leftover install/installed/installs lines, the FAQ's "builds it into", and the meta description;
+  - the diagnostic shown as "One week" vs the 1 / 2 / 3-4 week tiers;
+  - "mid-market" x4 vs the owner-run small firms the emails target;
+  - "every Tuesday" with the 11-17 issue skipped;
+  - calculator defaults showing a $675k leak;
+  - the "JARVIS" nav label.
+  The site email lionelke@shu.edu is Kenneth's own 11-14 call (ANVIL, site 47ee3ae): note it, never "fix" it. Page facts: 9 requests, ~324 KB, 0 broken internal links, slop 0.0.
 - 2026-11-21: LESSON: the auto-mode classifier DENIED testing a fetcher whose fallback tiers (browser UA, then the r.jina.ai reader) would get past a site's bot wall ("Unauthorized Access"). fetch.py is now polite: an honest UA, robots.txt obeyed, the browser used only for JS-rendered open pages, and 401/403/429, a bot wall or a robots disallow is final. Never build "self-healing" that routes around a site's access controls.
 - 2026-11-21: wfloop facts: one success a day at most (min_interval_days is in whole days, max 2 attempts/day), so a "24 h" job is one big parallel run plus daily heals. The mockrun fakes every number as 70 and every enum as its first value, so a fails-based hold short-circuits a dry run: test scratch copies with the threshold lifted.
 - 2026-11-21: Pre-existing registry --strict findings, not from today: bin/tmp orphan; the propsignal-bridge-radar loop is an orphan while auctus claims a goal of that name that isn't on disk, plus its pin drift.

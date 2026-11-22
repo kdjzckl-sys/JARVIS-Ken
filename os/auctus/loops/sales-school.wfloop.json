@@ -26,8 +26,10 @@
   "measured": "not yet run. Estimate: the first run builds the 19 email and closing cards: about 19 researchers + 19-35 opus checks + fixes + 4 clerks, roughly 50-65 agents at the measured ~$0.27 per agent = $14-18, up to ~2x for research-heavy agents. The 5 phone cards build on run 2. Later runs rebuild only failed, unchecked or 30-day-stale cards: a few dollars, near $0 when nothing is owed",
   "class": "A",
   "class_reason": "Inputs are public web pages plus cohort tape numbers and Auctus offer facts (no prospect PII), but it is Auctus-adjacent and the revolver's P1-1 identity gap blocks every Auctus payload, so it runs inside the Anthropic lane only.",
-  "approved_by_kenneth": false,
-  "max_budget_usd": null,
+  "approved_by_kenneth": true,
+  "max_budget_usd": 35.0,
   "approval_ref": "os/auctus/sales-school/README.md",
+  "approved_at": "2026-11-21 22:04",
+  "approved_note": "Kenneth in the TORQUE seat, 2026-11-21: 'approve' (on the $35 per-run cap proposed in the README). Set by hand on this config only: wfloop.py approve also re-saves forge's global wfloop.json, which is outside TORQUE's walls; the global switch was already approved ($300/week).",
   "cadence_note": "Kenneth 2026-11-21: 'learn sales ... in 24 hrs'. The first run builds the 19 priority 1-2 cards in one go (about 1.5-2.5 h wall clock); daily runs after it heal and refresh. 21:00 start keeps clear of the 04:00-17:00 loops."
 }
