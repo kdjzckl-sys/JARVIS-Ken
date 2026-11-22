@@ -524,6 +524,14 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
 - 2026-11-22 ~00:17: Free RAM fell from 1,619 to 256 MB in ~12 min with regate 9 running, on battery at 58%. 46 node processes held 1.1 GB, probably MCP servers across 5 claude sessions.
   - ANVIL told regate 9 to checkpoint into the audit file.
   - ANVIL held the second ultron dispatch rather than run two auditors at <1 GB.
+- 2026-11-22 00:30: Regate 9 re-run CHECKPOINTED on RAM.
+  - The audit file is 19.5 KB with 12 PENDING. Verdict PENDING; provisional counts 0/2/1/0, with one class (U, persistent user env) still unranked.
+  - Digest 421168ea, computed two ways.
+  - RG9-P1-1 is guard (Kenneth's hands): `init --template`, `--separate-git-dir`, `clone -c` / `--template`, and Write of `*/.git`.
+  - RG9-P1-2 is the Stop hook (JARVIS) plus agent-loop and git-lock-heal (ANVIL, fenced). The chain: `clone -c filter`, then the hook's `add -A` gitlinks it, then `status` executes it. Also gpg, and GIT_CONFIG_PARAMETERS.
+  - The first run's 3rd-key fix stops `status` but NOT `add -A`.
+  - Resume order: r9g (autostart points), U group, suites one interpreter at a time, then the tv9 Python probes. Resume above 1.5 GB.
+  - Heads-up for JARVIS: os/forge/routed/2026-11-22-jarvis-rg9-p1-2-stop-hook.md.
 - 2026-11-22: TORQUE's Resend forms gate (os/auctus/routed/2026-11-22-ultron-resend-forms.md) is staged as os/forge/routed/2026-11-22-ultron-auctus-resend-forms.md, with verdict to os/forge/audits/2026-11-22-auctus-resend-forms.md.
   - It adds to TORQUE's five questions: segment-only and unsubscribe/postal enforced in code; the ARMED Tuesday task as a headless broadcast; the Full-access key in user env via setx; and mailing arbitrary addresses from /subscribe.
   - NOT dispatched yet: it waits on RAM.
