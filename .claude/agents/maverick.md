@@ -28,6 +28,8 @@ cat areas/sales-trainer/library/personas.json
 cat areas/sales-trainer/plan.json 2>/dev/null   # the ratified drill plan, if any
 ```
 
+Before a rep: `os/auctus/sales-school/PLAYBOOK.md` and the topic's card; drill = `areas/sales-trainer/library/drills/sales-school.json`. (The sales-school loop fills these in as its cards pass; skip any that don't exist yet.)
+
 What that tape says, as of the 2026-09-16 mining of 99 recovered call outcomes:
 
 - **55% of every connected call ended at a gatekeeper.** That is the wall.

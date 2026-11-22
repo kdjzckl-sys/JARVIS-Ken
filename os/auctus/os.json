@@ -217,6 +217,7 @@
   ],
   "scheduled_tasks": [
     "JARVIS-WF-torque-funding-apply",
+    "JARVIS-WF-torque-sales-school",
     "JARVIS-Agent-Bmw",
     "JARVIS-Agent-Bmw-Nightly",
     "JARVIS-Agent-Dyno",

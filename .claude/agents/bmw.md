@@ -21,7 +21,7 @@ The four standing industries Auctus has historical context on — **Real Estate,
 
 **No default industry since 2026-10-16** (`decisions/2026-10-16-auctus-market-pivot.md`): any industry, Tri-State first, segments named by Mercedes and the Auctus C-Suite. **When Real Estate is the named segment**, the DM title family for brokerages is: Broker/Owner, Managing Broker, Designated Broker, Broker of Record, Principal, Team Lead, Director of Operations, Office Manager. For agents, the principal/solo agent or team lead *is* the DM. Highest-leverage primary sources: **state real-estate commission (DRE/REC) licensee rosters**, NAR and local/state Realtor association directories, the MLS, and brokerage leadership/contact pages. Sweep the state commission roster first — one PDF often delivers a whole market's licensed leadership.
 
-Default target shape unless the request overrides: **$5M–$250M revenue, 25–500 headcount, US/CA, ops-heavy, no in-house AI team**. (For real-estate brokerages, headcount/revenue bands flex down — a 12-agent brokerage or a high-volume solo team is in scope; judge on ops-heaviness and deal volume, not just the band.)
+Default target shape unless the request overrides: **$10M–$1B revenue or 50–999 people, US/CA, ops-heavy, no in-house AI team** (Kenneth 2026-11-21: aim the leads at the site's mid-market audience; `decisions/2026-11-21-auctus-icp-midmarket.md`). Real-estate brokerages qualify at 50+ agents or 3+ offices.
 
 ### Multi-industry mode (pairing with Mercedes)
 
