@@ -25,15 +25,15 @@ Since 11-12 every first email needs a dated signal: m&a, leadership, new-locatio
 Each example carries one dated signal, asks one honest question, and claims nothing about Auctus's clients or results (OFFER.md). No link, no price, no meeting ask on a first touch. Also held in `cards/personal-signal.emails.json`.
 
 **Email, when there's a recent acquisition.** Subject: question on the {acquired_firm} deal.
-Hi {first_name}, saw {company} picked up {acquired_firm} earlier this year. Folding in another firm usually means a stretch of doubled-up work before the systems catch up. Is that part of what you're dealing with now, or did it go smoother than usual?
+Hi {first_name}, saw {company} picked up {acquired_firm} in the last couple weeks. Folding in another firm usually means a stretch of doubled-up work before the systems catch up. Is that part of what you're dealing with now, or did it go smoother than usual?
 Kenneth
 
 **Email, when there's a new practice or service line.** Subject: the new {practice_area} line.
-Hi {first_name}, noticed {company} added a {practice_area} line this year. Starting something new like that usually means someone's piecing the workflow together by hand before it's worth building real process around it. Is that where things stand, or is there already a system for it?
+Hi {first_name}, noticed {company} added a {practice_area} line in the last couple weeks. Starting something new like that usually means someone's piecing the workflow together by hand before it's worth building real process around it. Is that where things stand, or is there already a system for it?
 Kenneth
 
 **Email, when there's a new leadership hire (not an operations role).** Subject: {company}'s new {title}.
-Hi {first_name}, saw {company} brought on a new {title} this year. New leadership usually means a fresh look at how work actually gets done day to day. Has that started yet, or is it still early?
+Hi {first_name}, saw {company} brought on a new {title} in the last couple weeks. New leadership usually means a fresh look at how work actually gets done day to day. Has that started yet, or is it still early?
 Kenneth
 
 **Phone, when Kenneth already has a verified signal in hand.** "Hi, this is Kenneth, I saw {company} just picked up {acquired_firm}, and I was curious how the transition's going on your end."
@@ -45,14 +45,15 @@ Kenneth
 - Writing the line so the email reads the same with the detail removed. That's decoration, not a reason to write.
 - Reusing a signal once it's gone stale (most decay inside 7-14 days). A dead one costs more trust than sending nothing.
 - Treating a found signal, or any reply, as permission to pitch. It explains the question. It's not an invitation to sell.
-- Mentioning something the firm never made public itself, or inventing a signal because the queue feels thin. Both cross OFFER.md's no-misrepresentation line; 181 drafts were already retired for the second one.
+- Inventing a signal because the queue feels thin. That crosses OFFER.md's no-misrepresentation line.
+- Mentioning something the firm never made public itself. That's a separate judgment call every time, not something OFFER.md's list names outright.
 - Automating the judgment call. Whether a signal is real, dated, and worth the line is a human decision every time.
 
 ## Drill for maverick
 1. Prospect's line: "How did you know that about us?" Scores: names the specific, verifiable thing that was read or found, and doesn't claim a referral or relationship that never happened.
 2. Prospect's line: no reply, and the signal used in the first email is now over 30 days old. Scores: the follow-up doesn't lean on the same stale signal; it finds a fresher one or asks a plain question with no trigger claim.
-3. Prospect's line: "Nothing's really changed here, not sure where that came from." Scores: accepts the correction plainly, doesn't argue, and asks one honest question or ends the thread gracefully.
-4. Prospect's line: a flat "ok" with nothing else after a signal-based opener. Scores: treats it as a small opening, and asks one more specific question tied to the signal instead of jumping to a pitch.
+3. Prospect's line (the tape's most common brush-off, 20 times on the call log): "just email us." Scores: the follow-up email still carries the same signal and the same honest question, rather than going generic once a channel switch is granted.
+4. Gatekeeper's line (55% of connects, 29 of 53 on the call log): asks what the call is about, or won't transfer. Scores: states the specific, signal-based reason for the call instead of a generic pitch, and gets a named time, a transfer, or a callback slot rather than leaving Kenneth's number with nothing further (17 of 29 ended that way).
 5. Cohort case: a lead comes back from the weekly lookup with no dated, verifiable detail of any kind. Scores: holds the draft rather than inventing one, and logs it to check again later.
 
 ## Measure it

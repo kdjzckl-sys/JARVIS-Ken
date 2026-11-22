@@ -18,4 +18,6 @@ Box was at 781 MB free / 94% commit at the start. Progress is logged here after 
 - [x] Canvas v39: LiftSoftForms (09, x1680 y8420, F1-F12; picks F3 higher lift, F5 lean forward, F10 grown self) + LiftSoftMaterials (10, x3360 y8420; M1-M4 metal, F1 Framer page, C1-C4 Canva). 9 images in the artifact asset store.
 - [x] Canva create-design lockup sheet: design DAHbnJkkQ-Y https://canva.link/pjmouhcq6vdovjv (horizontal / stacked / tagline, mixed-case grotesk; close to L2). Exported PNG viewed.
 - [x] Canvas v40: LiftSoftLockups (11, x1680 y9840; L1-L12, picks L1 Michroma, L6 mark-as-O, L7 mark-as-dot; L12 = Adobe shortlist links) + LiftSoftContext (12, x3360 y9840; K1 Instagram profile, K2 reel end card, K3 splash, K4 favicon 16-48px, K5 business card, K6 Canva sheet).
+- [x] Canvas v41: LiftSoftAllInOne2 (13, x0 y10620; B1 core rings, B2 rising thirds, B3 climbing bands, B4 triad, B5 rosette, B6 orbit; P1 three-world pattern, P2 super-graphic). Picks B1, B3.
+- [x] Framer: "The Lift, moving" section on the home page: paper half still, raised half in a wrapper frame with appear (y 24 -> 0 spring) + loop (y -8, mirror, 2.6s, pauses offscreen). Effects can't sit on SVGNode; wrap in a FrameNode.
 - Renders downloaded to scratchpad/symbol/renders/ (metal-astra/higherself/brotherhood/bands.jpg, framer-brandlab-page.jpg).
