@@ -145,7 +145,7 @@ Method: the program's own site first (application page, FAQ, terms). Aggregators
 
 phase('Sweep')
 const swept = await par(LANES.map(([lane, t]) => () =>
-  agent(finder(lane, t), { ...H, model: 'haiku', effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: PROGS })))
+  agent(finder(lane, t), { ...H, model: 'sonnet', effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: PROGS })))
 let results = swept.filter(Boolean)
 if (results.length < LANES.length) log(`${LANES.length - results.length} sweep lane(s) returned nothing`)
 

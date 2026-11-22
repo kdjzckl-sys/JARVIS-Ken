@@ -55,7 +55,10 @@ first_touch_mailbox: outlook
 
 ## Next
 
-- Call Fri 11-06 15:00 ET. Card: os/career/calls/2026-11-06-jordan-cila-call-card.md.
-- OPEN: who dials and on what number. Maggie's note names no medium. If no invite lands by Thu 11-05, Kenneth asks Maggie in the same thread.
-- After the call: same-day thank-you, then `mark_reply` is already done; log the call in Touchpoints.
-- 2026-11-14 (extro-daily) - Intro ask for jenny-xia drafted (connect/drafts/2026-11-14.md). Separate email, only after he answers the 11-12 thank-you, which is still in SHU Drafts and two days late. Nothing sent.
+(Rewritten 2026-11-21 19:45 ET by OUTCRY. The 11-06 call card, "who dials" and "thank-you still in Drafts" items were stale: the call moved to 11-12 and was held, Kenneth dials 305-753-5836, and the thank-you went out 11-12 11:18 ET.)
+
+- OPEN, Kenneth's word only: was the Fri 11-20 13:00 ET call HELD, and what did Jordan say? Log it in Touchpoints. If it was held, a same-day-style thank-you that cites one thing he said is now one day late.
+- OPEN: who is intro #2. Bryce is #1. Dylan Ankersen and Isabella McClary were cc'd, but neither is confirmed. Settle it from the call or the thread, not from more search.
+- After the Bryce call (week of 11-30): a short note back to Jordan that the intro landed, citing one thing Bryce said.
+- HOLD: the jenny-xia intro ask (connect/drafts/2026-11-14.md). It goes as a separate email only once the two promised intros have landed. Asking for a third before then overreaches. Nothing sent.
+- SHU mailbox re-swept 2026-11-21 19:40 ET: nothing new from Jordan, Maggie or Bryce since 11-20, and nothing new in Sent Items.

@@ -462,3 +462,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-21 16:52] wfloop outcry-jobs-open: per-run cap $12 hit at $12.31 (run stopped mid-way). Raise max_budget_usd in os\career\loops\jobs.wfloop.json; finished agents resume from cache the same day.
 [2026-11-21 17:32] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8467)
 [2026-11-21 18:05] wfloop outcry-packets-finish: per-run cap $8 hit at $8.01 (run stopped mid-way). Raise max_budget_usd in os\career\loops\packets-finish.wfloop.json; finished agents resume from cache the same day.
+- [2026-11-21 19:08] feed-puller dropped 2 new clipping(s) into the triage queue

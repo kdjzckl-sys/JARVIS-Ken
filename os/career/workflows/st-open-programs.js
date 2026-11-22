@@ -110,7 +110,7 @@ Return candidates only, write nothing. Skip anything already closed. Put firms c
 
 phase('Sweep')
 const swept = await par(LANES.map(([lane, firms]) => () =>
-  agent(finder(lane, firms), { ...H, model: 'haiku', effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: CAND })))
+  agent(finder(lane, firms), { ...H, model: 'sonnet', effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: CAND })))
 let results = swept.filter(Boolean)
 if (results.length < LANES.length) log(`${LANES.length - results.length} sweep lane(s) returned nothing (agent died or was skipped)`)
 
@@ -123,7 +123,7 @@ const gaps = ((crit && crit.gaps) || []).slice(0, 4)
 if (gaps.length) {
   phase('Gap sweep')
   const g = await par(gaps.map(x => () =>
-    agent(finder(`Gap: ${x.lane} (${x.reason})`, x.firms), { ...H, model: 'haiku', effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: CAND })))
+    agent(finder(`Gap: ${x.lane} (${x.reason})`, x.firms), { ...H, model: 'sonnet', effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: CAND })))
   results = results.concat(g.filter(Boolean))
 }
 
