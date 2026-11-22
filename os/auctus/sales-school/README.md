@@ -1,72 +1,74 @@
 # Auctus sales school
 
-Kenneth, 2026-11-21: "I want the agents to learn sales so create a browser automation self healing loop to understand sales in 24 hrs so we can close deals and get cash flow in."
+Kenneth, 2026-11-21:
+- "I want the agents to learn sales so create a browser automation self healing loop to understand sales in 24 hrs so we can close deals and get cash flow in."
+- "This is for cold emails and their system so we don't sound salesy and are able to close deals."
 
 **STAGED. Nothing has run and nothing will run until Kenneth approves a budget and runs the installer (below).**
 
 ## What it does
 
-One loop (`torque-sales-school`, run by ANVIL's wfloop supervisor) builds a library of sales cards. There is one card per skill in `CURRICULUM.json`, 18 in all, ordered by where Kenneth's real deals die today:
+One loop (`torque-sales-school`, run by ANVIL's wfloop supervisor) builds a library of researched sales cards from `CURRICULUM.json`. Email comes first:
 
-- **Priority 1:** gatekeeper, "email us", the first 30 seconds, asking for the meeting, the free call, objections, closing the diagnostic, selling with no clients yet, follow-up.
-- **Priority 2:** voicemail, show rate, qualification, price, proposal to build, referrals, selling AI to skeptics.
-- **Priority 3:** call metrics, pipeline math.
+| Priority | Topics | Built |
+|---|---|---|
+| 1. Cold email and its system | first touch, what reads as salesy, subject lines, the personal line, the follow-up sequence, replies, the "email us" email, selling with no clients, deliverability | run 1 |
+| 2. Closing | the free call, asking for the meeting, objections, price, closing the diagnostic, proposal to build, qualification, referrals, selling AI to skeptics, pipeline math | run 1 |
+| 3. Phone prospecting | gatekeeper, the first 30 seconds, voicemail, show rate, call metrics | run 2 |
 
 Each card goes through four stages:
 
 1. **Research** (sonnet). At least 5 sources it actually read, at least 2 of them data. Pages are read with WebFetch, or with `fetch.py`, the headless-browser reader for pages that need JavaScript.
-2. **Write** to `RUBRIC.md`'s shape: the answer, why it matters on the tape, the evidence, talk tracks in Kenneth's voice, traps, five drill variants for maverick, and what to log.
-3. **Check** (opus). Every cited claim is re-read against its source; any Auctus claim must match `OFFER.md` and its hard lines; then it's graded on six dimensions.
+2. **Write** to `RUBRIC.md`'s shape. Email cards also write `cards/<id>.emails.json` with every example email, and each one must pass `bin/outbound/human_voice.py`, the same gate cruise's drafts pass.
+3. **Check** (opus). Every cited claim is re-read against its source, the voice gate is re-run, and any Auctus claim must match `OFFER.md` and its hard lines. An email with a link, a price or a meeting ask in a first touch, flattery or "we help companies like yours" scores 4 at most for talk tracks.
 4. **Heal.** One fix pass with an immediate re-check. A card that still fails is rebuilt on the next run with the checker's note. A card that fails 3 runs is held for Kenneth. A passed card is refreshed after 30 days.
 
-Whenever a card passes, the run also recompiles two things from passed cards only:
+## What it feeds
 
-- **`PLAYBOOK.md`:** the 10 lines to have in front of you while dialing, then the whole motion in call order.
-- **`areas/sales-trainer/library/drills/sales-school.json`:** a drill for `/reps drill`.
-
-## How the agents learn it
-
-| Agent | Reads | When |
+| Output | What it is | Who uses it |
 |---|---|---|
-| maverick | the drill + the cards | `/reps drill areas/sales-trainer/library/drills/sales-school.json`, and as background for every rep |
-| lambo | PLAYBOOK.md + the relevant card | before scripting a call |
-| cruise, apex | follow-up, email-us, trust-without-proof | before drafting |
-| rolls | `runs/<date>.md` | the weekly rollup |
+| `EMAIL-SYSTEM.md` | the rules every Auctus email follows (first touch, subject, personal line, voice thresholds, the 7 follow-up jobs, replies, the "email us" email, the call recap, deliverability), each linked to its card | cruise and apex before drafting; lambo on replies; TORQUE when it changes the sequence |
+| `os/auctus/outreach/sequence.proposed.json` | a proposed rewrite of follow-ups 2-7, only where a card's evidence says the live text reads as a pitch. Must print `followup tests: ok` under `SEQUENCE=... test_followup.py` | **never written over `sequence.json`.** Kenneth or the TORQUE seat reviews it and promotes it by hand |
+| `PLAYBOOK.md` | the 10 lines to have in front of you, then the motion in call order | lambo before a call |
+| `areas/sales-trainer/library/drills/sales-school.json` | a drill for `/reps drill` | maverick |
+| `runs/<date>.md` | what passed, failed, healed or is held | rolls, Kenneth |
 
-Each of those agents has a pointer line in its own MEMORY.md (added 2026-11-21), so it reads the school when its seat opens.
+maverick, lambo, cruise and apex each have a pointer line in their own MEMORY.md (added 2026-11-21).
 
 ## The browser reader is polite on purpose
 
-`fetch.py` sends an honest user agent and obeys robots.txt. It uses headless Chromium only for pages that are open but render their text with JavaScript. A 401, 403 or 429, a bot or login wall, or a robots.txt disallow means "unreadable, pick another source"; nothing tries to get past a block. LinkedIn is refused outright (CLAUDE.md section 6). The headless fleet's deny list still applies (Chrome and LinkedIn tools are never loaded), and nothing in this loop sends, posts or contacts anyone.
+`fetch.py` sends an honest user agent and obeys robots.txt. It uses headless Chromium only for pages that are open but render their text with JavaScript. A 401, 403 or 429, a bot or login wall, or a robots.txt disallow means "unreadable, pick another source"; nothing tries to get past a block. LinkedIn is refused outright (CLAUDE.md section 6). The headless fleet's deny list still applies, and nothing in this loop sends, posts or contacts anyone.
 
 ## Cost and timing
 
 | | Estimate |
 |---|---|
-| First run | all 18 cards: about 45-60 agents. At the measured ~$0.27 per agent that is **$12-16**, up to ~2x for research-heavy agents. About 1.5-2.5 h wall clock. |
-| Daily runs after | only failed, unchecked or stale cards: a few dollars, near $0 when nothing is owed |
+| First run | the 19 priority 1-2 cards: about 50-65 agents. At the measured ~$0.27 per agent that is **$14-18**, up to ~2x for research-heavy agents. About 1.5-2.5 h wall clock. |
+| Run 2 | the 5 phone cards plus heals: about $3-6 |
+| Daily after | only failed, unchecked or stale cards: a few dollars, near $0 when nothing is owed |
 | Budget | shares wfloop's $300/week; the per-run cap stops a runaway, and a capped run resumes from cache on the next fire |
 
-**Timing.** The loop fires hourly from 21:00 for 10 hours, starting once free RAM is at least 1.5 GB and the laptop is plugged in or above 40% battery. Approve and install tonight and the first run can finish overnight, which is inside the 24 hours.
+**Timing.** The loop fires hourly from 21:00 for 10 hours, starting once free RAM is at least 1.5 GB and the laptop is plugged in or above 40% battery.
 
 **Verified at $0 on 2026-11-21:**
-- Every agent stubbed, three paths: the plan path (2 agents), checks passing (7 agents), checks needing fixes (10 agents). No runtime error, prompt smell or interpolation warning.
-- `fetch.py`: refuses LinkedIn and local addresses, reads Gong Labs over HTTP, and reports a missing page as missing.
+- The mock ran with every agent stubbed: the plan path, checks passing, checks needing fixes, and the email-system path (including the guard that rejects a sequence proposal that didn't pass its test). No runtime error, prompt smell or interpolation warning.
+- `test_followup.py` takes `SEQUENCE=<path>` and still passes on the live sequence.
+- `fetch.py` refuses LinkedIn and local addresses, reads Gong Labs over HTTP, and reports a missing page as missing.
 
 ## To turn it on (Kenneth)
 
-1. **Approve with a per-run cap.** Tell TORQUE or JARVIS "approve the sales school, $30 cap", which runs:
-   `py -3 -I os/forge/wfloop/wfloop.py approve torque-sales-school --run-usd torque-sales-school=30`
+1. **Approve with a per-run cap.** Tell TORQUE or JARVIS "approve the sales school, $35 cap", which runs:
+   `py -3 -I os/forge/wfloop/wfloop.py approve torque-sales-school --run-usd torque-sales-school=35`
 2. **Install** (an agent session can't register scheduled tasks):
    `powershell -NoProfile -ExecutionPolicy Bypass -File os\forge\wfloop\install-wfloop-cron.ps1`
 3. **After install**, TORQUE adds `JARVIS-WF-torque-sales-school` to `os/auctus/os.json` `scheduled_tasks` so `registry.py check --strict` stays clean.
 
-Watch it with `py -3 -I os/forge/wfloop/wfloop.py status`. Each run writes `runs/<date>.md`. To release a held loop: `wfloop.py release torque-sales-school`.
+Watch it with `py -3 -I os/forge/wfloop/wfloop.py status`. To release a held loop: `wfloop.py release torque-sales-school`.
 
 ## Files
 
-`CURRICULUM.json`, `OFFER.md`, `RUBRIC.md`, `fetch.py`, `cards/` (built), `PLAYBOOK.md` (built), `INDEX.json` (state), `runs/` (reports). The workflow is `os/auctus/workflows/sales-school.js`; the loop config is `os/auctus/loops/sales-school.wfloop.json`.
+`CURRICULUM.json`, `OFFER.md`, `RUBRIC.md`, `fetch.py`, `cards/` (built), `EMAIL-SYSTEM.md` and `PLAYBOOK.md` (built), `INDEX.json` (state), `runs/` (reports). The workflow is `os/auctus/workflows/sales-school.js`; the loop config is `os/auctus/loops/sales-school.wfloop.json`.
 
 ## What this cannot do
 
-The cards teach what the evidence says and give Kenneth the words. Deals close on dials and on calls held. The trainer (`/reps`) is where the words become habit, and `desk.py score` is where it shows up as booked calls.
+It can make the emails read like a person and give the agents evidence-backed rules. Cold email reaches nobody while the KILLSWITCH is down (71% bounce since 10-27) and 115 leads wait on a mailbox verifier, so the deliverability card's findings and the verifier decision are what unblock the channel. Deals still close on calls held.

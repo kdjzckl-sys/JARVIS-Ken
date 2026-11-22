@@ -11,12 +11,14 @@ export const meta = {
   ],
 }
 
-// args: { today: 'YYYY-MM-DD', max_topics?: 18, refresh_days?: 30, max_parallel?: 3 }
+// args: { today: 'YYYY-MM-DD', max_topics?: 19, refresh_days?: 30, max_parallel?: 3 }
+// Kenneth 2026-11-21: "this is for cold emails and their system so we don't sound salesy and are able to close
+// deals". Priority 1 = cold email and the email system, 2 = closing, 3 = phone prospecting (built on the next run).
 // Token plan: researchers and writers on sonnet, the checker on opus/high (routing law: verify = opus), clerks on haiku.
 const A = args || {}
 const TODAY = A.today
 if (!TODAY) throw new Error('pass args.today as YYYY-MM-DD')
-const MAX_TOPICS = A.max_topics == null ? 18 : A.max_topics
+const MAX_TOPICS = A.max_topics == null ? 19 : A.max_topics
 const REFRESH = A.refresh_days == null ? 30 : A.refresh_days
 const MAXP = A.max_parallel || 3
 const DIR = 'os/auctus/sales-school'
@@ -27,8 +29,16 @@ const INDEX = `${DIR}/INDEX.json`
 const PLAYBOOK = `${DIR}/PLAYBOOK.md`
 const REPORT = `${DIR}/runs/${TODAY}.md`
 const DRILL = 'areas/sales-trainer/library/drills/sales-school.json'
+const EMAIL_SYSTEM = `${DIR}/EMAIL-SYSTEM.md`
+const SEQ_LIVE = 'os/auctus/outreach/sequence.json'
+const SEQ_PROPOSED = 'os/auctus/outreach/sequence.proposed.json'
 const FETCH = `py -3 -I ${DIR}/fetch.py`
 const HOLD_AFTER = 3
+// cards that carry example emails: each also writes cards/<id>.emails.json and must pass the outbound voice gate
+const EMAIL_TOPICS = ['cold-email-first-touch', 'not-salesy-voice', 'subject-lines', 'personal-signal', 'email-follow-up',
+  'reply-handling', 'email-us', 'trust-without-proof', 'book-the-meeting', 'close-diagnostic', 'referrals', 'objections']
+const SEQ_TOPICS = ['email-follow-up', 'not-salesy-voice', 'cold-email-first-touch', 'reply-handling', 'personal-signal']
+const emailsOf = id => `${DIR}/cards/${id}.emails.json`
 
 async function par(thunks) {
   const out = new Array(thunks.length).fill(null)
@@ -113,9 +123,10 @@ Read first: the "${t.id}" entry in ${CURR} (title, the question the card must an
 Research: at least 5 sources you actually read, at least 2 of them data (a study, a dataset, a measured benchmark) and at least 2 from people who sell services or B2B to small and mid-sized businesses. Seeds are leads, not requirements; find the best evidence for THIS question. WebSearch to find them.
 ${READ_RULE}
 ${TRUTH_RULE}
-Write the card to ${cardOf(t.id)} (overwrite) in RUBRIC.md's shape, dated ${TODAY}. Talk tracks are for Kenneth on the phone or by email: short, plain, conversational, ending on a next step. Then run \`py -3 -I bin/slop/score.py ${cardOf(t.id)} --json\` and rewrite any line that pushes the score over 0.3. Return the schema.`
+Write the card to ${cardOf(t.id)} (overwrite) in RUBRIC.md's shape, dated ${TODAY}. Talk tracks are for Kenneth on the phone or by email: short, plain, conversational, ending on a next step. Then run \`py -3 -I bin/slop/score.py ${cardOf(t.id)} --json\` and rewrite any line that pushes the score over 0.3.${EMAIL_TOPICS.includes(t.id) ? `
+This is an email topic: the goal is cold email that doesn't sound salesy and still moves a deal. Also write ${emailsOf(t.id)} as {"topic": "${t.id}", "messages": [{"to": "<when to use it>", "subject": "...", "body": "..."}]} holding every example email in the card (placeholders like {first_name} and {company} allowed, no real names). Run \`py -3 -I bin/outbound/human_voice.py ${emailsOf(t.id)}\` and rewrite until every message passes; the card's emails and the JSON must match. Cold emails carry no link, no price and no meeting ask in a first touch (OFFER.md and ${SEQ_LIVE} _rules).` : ''} Return the schema.`
 }
-const checkPrompt = path => `Grade ${path} against ${RUBRIC} and try to refute it. Read ${OFFER} first.
+const checkPrompt = path => `Grade ${path} against ${RUBRIC} and try to refute it. Read ${OFFER} first.${EMAIL_TOPICS.some(id => path === cardOf(id)) ? ` It is an email card: also run \`py -3 -I bin/outbound/human_voice.py ${path.replace(/\.md$/, '.emails.json')}\`; a missing file or any FAIL line is a refuted claim, and an email that reads as a pitch (a link, a price or a meeting ask in a first touch, flattery, "we help companies like yours") caps talk_tracks at 4.` : ''}
 For every claim that cites a source, re-read that source (WebFetch, or \`${FETCH} "<url>"\` when WebFetch fails or the page needs JavaScript; a source that refuses automated reading counts as UNVERIFIABLE, never try to get around it) and mark it VERIFIED, REFUTED or UNVERIFIABLE. A number must match the source's own number, sample and date; a quote must be verbatim.
 Also REFUTED: any statement about Auctus that ${OFFER} doesn't support; a talk track that misrepresents (a pretended prior contact or referral, implied clients or results, false urgency, invented scarcity); anything that crosses a hard line in ${OFFER}; a drill that names a real person, firm, number or place.
 Score each rubric dimension 0-10. verdict: pass = nothing refuted, every dimension at least 6, mean at least 7. fix = refuted claims or weak dimensions a line-level rewrite can repair. fail = fewer than 5 readable sources, no data source, or wrong at the core. note = one line on what a rebuild must change (fail) or what the fixes cover. Write nothing.`
@@ -174,13 +185,33 @@ Then write ${DRILL} (overwrite) for maverick, in the shape of areas/sales-traine
     { agentType: 'worker', model: 'sonnet', effort: 'high', label: 'compile', phase: 'Compile' })
 }
 
+// the email system: rules from every passed email card, and a proposed follow-up sequence that must pass the same
+// test as the live one. The live sequence.json is never written; Kenneth or the TORQUE seat promotes the proposal.
+const emailPassed = passed.filter(id => EMAIL_TOPICS.includes(id))
+const seqChanged = Object.values(results).some(r => r.status === 'passed' && SEQ_TOPICS.includes(r.id))
+let seqProposed = false
+if (changed && emailPassed.length) {
+  phase('Compile')
+  const em = await agent(`Compile the Auctus email system from the passed email cards ONLY: ${emailPassed.map(id => cardOf(id) + ' + ' + emailsOf(id)).join(', ')}. Read them, ${OFFER}, and the live sequence ${SEQ_LIVE} with its _rules.
+1. Write ${EMAIL_SYSTEM} (overwrite), dated ${TODAY}: the rules every Auctus email follows, in this order: the first touch, subject lines, the personal line, voice (what reads as salesy and what doesn't, with the thresholds human_voice.py and the slop score should hold), the follow-up sequence (each of the 7 jobs, kept or changed, with the card's evidence), replies (one short answer per reply type), the "email us" email, the call-recap email after a free call, deliverability (what must be true before the KILLSWITCH comes down). Each rule links its card. Rules only from the cards; plain voice, no em dashes; slop at or under 0.3.
+2. ${seqChanged ? `Write ${SEQ_PROPOSED} (new file, NEVER touch ${SEQ_LIVE}): a copy of ${SEQ_LIVE} with the same keys and schema, where the step layouts, parts and _rules change ONLY where a passed card's evidence says the live text reads as a pitch or won't earn a reply. Keep footer, ask_times, ask_skip_days, history_days and sectors as they are. Add "_proposed": {"date": "${TODAY}", "why": [one line per change, naming its card]}. Then run \`SEQUENCE=${SEQ_PROPOSED} py -3 -I os/auctus/outreach/test_followup.py\` and fix the proposal until it prints "followup tests: ok". If it can't pass, delete ${SEQ_PROPOSED} and say so.` : `Do not write a sequence proposal this run (no sequence card changed).`}
+Return what you wrote.`,
+    { agentType: 'worker', model: 'sonnet', effort: 'high', label: 'compile:email', phase: 'Compile',
+      schema: { type: 'object', properties: { email_system: { type: 'string' }, sequence_proposed: { type: 'boolean' },
+        test: { type: 'string', description: 'the last line test_followup.py printed, or "not run"' }, changes: { type: 'array', items: { type: 'string' } } },
+      required: ['email_system', 'sequence_proposed', 'test'] } })
+  seqProposed = !!(em && em.sequence_proposed && /followup tests: ok/.test(em.test || ''))
+  if (em && em.sequence_proposed && !seqProposed) log(`sequence proposal did not pass test_followup.py: ${em.test}`)
+}
+
 // ---------------------------------------------------------------- index + report
 phase('Index')
 const rows = plan.topics.map(t => { const v = index.topics[t.id]; const r = results[t.id] || {}
   return `| ${t.id} | ${t.priority} | ${v.status} | ${v.score || ''} | ${r.sources == null ? '' : r.sources + ' (' + r.data + ' data, ' + r.browser + ' via browser)'} | ${String(v.note || '').replace(/\|/g, '/').slice(0, 140)} |` })
 const report = [`# Sales school run, ${TODAY}`, '',
   `Built ${build.length}, re-checked ${recheck.length}. Passed now: ${passed.length} of ${plan.topics.length}. Held for Kenneth: ${Object.values(index.topics).filter(v => v.status === 'held').length}.`,
-  `Playbook: ${changed && passed.length ? PLAYBOOK + ' (recompiled)' : 'unchanged'}. Drill: ${changed && passed.length ? DRILL : 'unchanged'}.`, '',
+  `Playbook: ${changed && passed.length ? PLAYBOOK + ' (recompiled)' : 'unchanged'}. Drill: ${changed && passed.length ? DRILL : 'unchanged'}.`,
+  `Email system: ${changed && emailPassed.length ? EMAIL_SYSTEM + ' (recompiled from ' + emailPassed.length + ' email card(s))' : 'unchanged'}. Sequence proposal: ${seqProposed ? SEQ_PROPOSED + ' passed test_followup.py; review it and promote it over ' + SEQ_LIVE + ' only by hand' : 'none this run'}.`, '',
   '| Topic | Priority | Status | Score | Sources read | Note |', '|---|---|---|---|---|---|', ...rows, '',
   'Self-healing: retry = rebuilt next run with the checker\'s note; fixed = re-checked next run; passed = refreshed after ' + REFRESH + ' days; held = ' + HOLD_AFTER + ' failed builds, needs Kenneth. Drafts only: nothing here sends.'].join('\n')
 await agent(`Write two files exactly as given, byte for byte, creating folders as needed, then stop.
@@ -192,6 +223,7 @@ ${report}`,
 
 return {
   report: REPORT, playbook: changed && passed.length ? PLAYBOOK : null,
+  email_system: changed && emailPassed.length ? EMAIL_SYSTEM : null, sequence_proposed: seqProposed ? SEQ_PROPOSED : null,
   counts: { topics: plan.topics.length, built: build.length, rechecked: recheck.length, passed: passed.length,
     held: Object.values(index.topics).filter(v => v.status === 'held').length },
   summary: `Sales school ${TODAY}: ${passed.length} of ${plan.topics.length} cards passed; built ${build.length}, re-checked ${recheck.length}`,

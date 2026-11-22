@@ -1,5 +1,9 @@
-"""Checks for followup.py. py -3 -I os/auctus/outreach/test_followup.py"""
+"""Checks for followup.py. py -3 -I os/auctus/outreach/test_followup.py
+
+SEQUENCE=<path> checks a proposed sequence (e.g. sequence.proposed.json from the sales school) against the same
+rules before anyone promotes it; the default is the live sequence.json."""
 import datetime as dt
+import os
 import re
 import importlib.util
 import json
@@ -10,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("followup", HERE / "followup.py")
 F = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(F)
-SEQ = json.loads((HERE / "sequence.json").read_text(encoding="utf-8"))
+SEQ = json.loads(Path(os.environ.get("SEQUENCE") or HERE / "sequence.json").read_text(encoding="utf-8"))
 
 bad = 0
 
