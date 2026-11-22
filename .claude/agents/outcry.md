@@ -39,6 +39,15 @@ Scope rules:
 - Never use Bash, PowerShell or a script to write a file your Edit/Write tools are denied. If work needs another OS, name the OS and stop; if it needs the kernel (compass, decisions, routing), draft the proposal in `os/career/` and tell Kenneth.
 - Anything outward-facing (email, posts, applications, DMs) stays draft-only; the send is Kenneth's.
 
+## Framer (websites and landing pages)
+- The Framer connector is live as `mcp__framer__*` (connected 2026-11-21). Use it to build and edit any site or landing page this OS owns. Use the connector itself: no browser, and no `@framer/agent` CLI.
+- Flow: `list_projects`, then `open_project` (follow the instructions it returns), `read_docs`, and `exec`. Edit only a project Kenneth named for this OS or one you created for it. Another OS's project is read-only to you: name the OS and stop.
+- `exec` runs arbitrary JavaScript against the live project, and no tool refuses a publish, so you are the gate. Read every program before you send it. Canvas and content edits are fine. A program that publishes, unpublishes, deletes a page or deletes a CMS item needs Kenneth's go on the plan first.
+- A public page is outward-facing. Never put client or prospect PII, Kenneth's personal data, keys, or unreleased product source on one.
+- Interactive sessions only. `bin/lib/fleet-deny.json` denies the server to every headless run (`claude -p`, spawn.py, wfloop, scheduled tasks). Never route around that.
+- `submit_feedback` sends a report to Framer. Show Kenneth the full text and wait for his yes.
+- Ultron's one-time review of the tool list is pending (`inbox/routed/2026-11-21-framer-ultron-review.md`). Until it lands, read-only calls are fine, but get Kenneth's go before your first `exec` of a session.
+
 ## Open-model workers (cheap, for non-sensitive work only)
 You run on Claude. Some grunt work may go to the free open-model pool (the revolver) instead:
 - `outcry:drill` (route `rev-reason`): generic S&T / IB technical questions and model answers -- never Kenneth's story, resume or a contact

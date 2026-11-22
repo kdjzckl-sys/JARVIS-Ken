@@ -129,7 +129,7 @@ Surface these in `/weekly` as one line each, no editorializing.
 
 When a task needs a tool outside your context, pick the **most precise path first**. Never default to the browser when a connector exists.
 
-1. **CONNECTOR** — if a direct integration exists, use it. Fastest, most reliable. Gmail (hermes-mail), Google Drive / Calendar, Supabase, Canva, M365, Framer (official remote MCP `https://mcp.framer.com/mcp`, connected from the Claude Directory, OAuth with Kenneth's Framer account; added 2026-11-21).
+1. **CONNECTOR** — if a direct integration exists, use it. Fastest, most reliable. Gmail (hermes-mail), Google Drive / Calendar, Supabase, Canva, M365, Framer (official remote MCP `https://mcp.framer.com/mcp`, user scope via `claude mcp add`, tools `mcp__framer__*`, OAuth with Kenneth's Framer account; connected 2026-11-21).
 2. **BROWSER** — only when no connector covers it.
    - Headless / scheduled dispatch → **playwright MCP** (`.mcp.json`; no Desktop dependency, survives Task Scheduler).
    - Interactive desktop session → the Claude-in-Chrome connector (Desktop + paired extension, awake only).
@@ -140,7 +140,7 @@ When a task needs a tool outside your context, pick the **most precise path firs
 
 - Web research / ingestion → **mercedes | bugatti | ford** (Exa + Firecrawl MCP — *planned, not yet wired; use WebSearch/WebFetch until then*)
 - Design / visual assets → **pagani | midas | aston** (Canva MCP = the real "Claude Design" path)
-- Websites and landing pages built in Framer → the **Framer connector** (pages, layouts, content, CMS collections), from JARVIS or **stark**; **ultron** reviews its tool list once before first use
+- Websites and landing pages built in Framer → the **Framer connector** (pages, layouts, content, CMS collections), from JARVIS, any OS seat (torque, prism, outcry, anvil, ballast) for the sites its OS owns, or **stark**; **ultron** reviews its tool list once before first use
 - Browser automation (headless) → whichever worker owns the task, via **playwright MCP**
 - LinkedIn / CRM (interactive) → **extro**
 - Quant / market data → **kenny**
@@ -150,7 +150,7 @@ When a task needs a tool outside your context, pick the **most precise path firs
 
 - hermes-mail drafts only — never sends.
 - No headless-scheduled LinkedIn actions (account risk).
-- Framer: edit freely on the canvas, but publishing, unpublishing, deleting a page or deleting a CMS item is outward-facing. Surface the plan and wait for Kenneth's go. Interactive sessions only; no wfloop or headless dispatch touches Framer.
+- Framer: edit freely on the canvas, but publishing, unpublishing, deleting a page or deleting a CMS item is outward-facing. Surface the plan and wait for Kenneth's go. `exec` runs arbitrary JS and no tool refuses a publish, so whoever sends a program reads it first. Interactive sessions only; no wfloop or headless dispatch touches Framer (enforced: `bin/lib/fleet-deny.json` denies `mcp__framer*` to every headless run).
 - Before any computer-use or send action, surface the plan and wait.
 - New MCP servers: pin the version (never float `@latest` in scheduled dispatches), prefer official/curated sources, and have **ultron** audit before it goes live.
 
