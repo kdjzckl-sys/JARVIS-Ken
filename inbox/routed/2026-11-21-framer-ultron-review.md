@@ -37,6 +37,16 @@ Routed by JARVIS, 2026-11-21. Destination: forge (ANVIL); ultron runs item 1.
 - `open_project` returns about 20k tokens of server-written instructions that tell the client to "follow them". That supports item 1's injection-surface question.
 - The first build was additive only: 5 color tokens in the folder Colors › OS Identity, plus a draft page `/os` ("OS Identity", id Au8NF5O1D) in project 7X0PaF0zHSQB9H5mopdb. Nothing was published, deleted or changed outside that.
 
+3. **Register the new `framer` agent in `bin/agents/tiers.json`.** The kernel session is walled out of `bin/agents/`. Kenneth (2026-11-21): "use framer agent for website design etc".
+   - JARVIS already wrote:
+     - `.claude/agents/framer.md`: model `claude-opus-5-5`, explicit tool list with no `submit_feedback`
+     - the forge roster entry in `os/forge/os.json`
+     - `os/forge/agents/framer/MEMORY.md` and `projects.md`
+     - the CLAUDE.md section 6 routing line
+   - `registry.py check --strict` shows no framer finding. Its 4 findings are all pre-existing (propsignal-bridge-radar, bin/tmp).
+   - Add `"framer": {"tier": "build", "why": "website design in Framer via the connector; interactive only"}` next to stark. Then run `homes.py` so the agent file gets its AGENT-HOME block.
+   - Item 2's generator mirror now also needs the sentence the five seat files got: "Design work (a new page, a site, a redesign) goes to the `framer` agent, a forge leaf any OS can use. Small edits you can make yourself."
+
 ## Unknown
 - Whether the OAuth grant is scoped to one workspace or the whole account. Today only "Kenneth's Workspace" is listed, on the free plan.
 

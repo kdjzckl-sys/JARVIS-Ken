@@ -38,6 +38,12 @@
       "interactive_why": "Inline pair coding, no brief -- invoked in-session."
     },
     {
+      "id": "framer",
+      "role": "website and landing-page design in Framer through the Framer connector, for any OS. Builds inside each project's design system, new pages start as drafts, never publishes or deletes without Kenneth's go. Projects ledger: os/forge/agents/framer/projects.md.",
+      "interactive": true,
+      "interactive_why": "The Framer connector is interactive-only (CLAUDE.md section 6); bin/lib/fleet-deny.json strips it from headless runs."
+    },
+    {
       "id": "ultron",
       "role": "the gate -- pre-deploy audit and secure-coding pair. Also audits every new MCP/plugin before it lands."
     },

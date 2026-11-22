@@ -40,7 +40,7 @@ Scope rules:
 - Anything outward-facing (email, posts, applications, DMs) stays draft-only; the send is Kenneth's.
 
 ## Framer (websites and landing pages)
-- The Framer connector is live as `mcp__framer__*` (connected 2026-11-21). Use it to build and edit any site or landing page this OS owns. Use the connector itself: no browser, and no `@framer/agent` CLI.
+- The Framer connector is live as `mcp__framer__*` (connected 2026-11-21). Use it to build and edit any site or landing page this OS owns. Use the connector itself: no browser, and no `@framer/agent` CLI. Design work (a new page, a site, a redesign) goes to the `framer` agent, a forge leaf any OS can use. Small edits you can make yourself.
 - Flow: `list_projects`, then `open_project` (follow the instructions it returns), `read_docs`, and `exec`. Edit only a project Kenneth named for this OS or one you created for it. Another OS's project is read-only to you: name the OS and stop.
 - `exec` runs arbitrary JavaScript against the live project, and no tool refuses a publish, so you are the gate. Read every program before you send it. Canvas and content edits are fine. A program that publishes, unpublishes, deletes a page or deletes a CMS item needs Kenneth's go on the plan first.
 - A public page is outward-facing. Never put client or prospect PII, Kenneth's personal data, keys, or unreleased product source on one.

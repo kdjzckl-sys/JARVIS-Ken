@@ -140,7 +140,7 @@ When a task needs a tool outside your context, pick the **most precise path firs
 
 - Web research / ingestion → **mercedes | bugatti | ford** (Exa + Firecrawl MCP — *planned, not yet wired; use WebSearch/WebFetch until then*)
 - Design / visual assets → **pagani | midas | aston** (Canva MCP = the real "Claude Design" path)
-- Websites and landing pages built in Framer → the **Framer connector** (pages, layouts, content, CMS collections), from JARVIS, any OS seat (torque, prism, outcry, anvil, ballast) for the sites its OS owns, or **stark**; **ultron** reviews its tool list once before first use
+- Website and landing-page design → the **framer** agent (forge leaf; any OS can send it work; Kenneth 2026-11-21). It builds in Framer through the **Framer connector** (pages, layouts, content, CMS collections). JARVIS and the OS seats can still make small Framer edits directly. Code-level sites stay with **stark**. **ultron** reviews the connector's tool list once before first use.
 - Browser automation (headless) → whichever worker owns the task, via **playwright MCP**
 - LinkedIn / CRM (interactive) → **extro**
 - Quant / market data → **kenny**
