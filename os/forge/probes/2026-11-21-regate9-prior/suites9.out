@@ -1,0 +1,10 @@
+venv test_regate8 rc=0 3s :: Ran 14 tests in 1.416s OK 
+py3 test_regate8 rc=0 4s :: Ran 14 tests in 1.369s OK 
+venv test_regate7 rc=0 9s :: Ran 23 tests in 7.767s OK (skipped=1) 
+py3 test_regate7 rc=0 10s :: Ran 23 tests in 8.314s OK 
+venv test_regate6_origin rc=0 9s :: Ran 26 tests in 7.222s OK 
+py3 test_regate6_origin rc=0 9s :: Ran 26 tests in 7.131s OK 
+venv test_st_autosend rc=0 469s :: Ran 138 tests in 467.870s OK 
+venv DONE
+py3 test_st_autosend rc=0 482s :: Ran 138 tests in 479.722s OK 
+py3 DONE

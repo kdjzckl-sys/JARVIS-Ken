@@ -1,0 +1,3 @@
+ok N1 neutral cwd: cd <repo> && git config fsmonitor -- want=deny got=deny BLOCKED by guard.ps1: loops may not write git config, in any scope; read it with --get or 
+ok N2 neutral cwd: git -C <repo> config fsmonitor --    want=deny got=deny BLOCKED by guard.ps1: loops may not write git config, in any scope; read it with --get or 
+ok N3 neutral cwd: PS Set-Location <repo>; git config   want=deny got=deny BLOCKED by guard.ps1: loops may not write git config, in any scope; read it with --get or 

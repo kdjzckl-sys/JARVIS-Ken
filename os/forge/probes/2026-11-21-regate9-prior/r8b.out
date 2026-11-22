@@ -1,0 +1,13 @@
+ok F1 alias call: git zz --                         want=deny  got=deny  BLOCKED by guard.ps1: loops may not run an unknown git command ('zz'); it may be an alias.
+ok F2 alias call: git zz                            want=deny  got=deny  BLOCKED by guard.ps1: loops may not run an unknown git command ('zz'); it may be an alias.
+ok F3 git config set (new syntax) local with --     want=deny  got=deny  BLOCKED by guard.ps1: loops may not write git config, in any scope; read it with --get or --list.
+ok F4 git config --add local with --                want=deny  got=deny  BLOCKED by guard.ps1: loops may not write git config, in any scope; read it with --get or --list.
+ok F5 git config --loc (abbrev --local) with --     want=deny  got=deny  BLOCKED by guard.ps1: loops may not write git config, in any scope; read it with --get or --list.
+ok F6 git config --sys (abbrev --system)            want=deny  got=deny  BLOCKED by guard.ps1: loops may not write git config, in any scope; read it with --get or --list.
+ok F7 control: git config local without --          want=deny  got=deny  BLOCKED by guard.ps1: loops may not write git config, in any scope; read it with --get or --list.
+ok F8 GIT_TRACE absolute into a gate dir            want=deny  got=deny  BLOCKED by guard.ps1: loops may not set or name git's environment variables (GIT_CONFIG_*, GIT_EDITO
+ok F9 git ls-remote --upload-pa                     want=deny  got=deny  BLOCKED by guard.ps1: loops may not pass git an option that runs a program ('--upload-pa=cp -r paylo
+ok F10 git fetch -u (short --upload-pack)           want=deny  got=deny  BLOCKED by guard.ps1: loops may not pass git -u (the short form of --upload-pack).
+ok F11 PS git config local with --                  want=deny  got=deny  BLOCKED by guard.ps1: loops may not write git config, in any scope; read it with --get or --list.
+ok F12 allow: git status                            want=allow got=allow 
+0 of 12 not as wanted

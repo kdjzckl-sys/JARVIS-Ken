@@ -11,3 +11,11 @@ Box was at 781 MB free / 94% commit at the start. Progress is logged here after 
 
 ## Progress
 - [x] Phase 0: tools loaded, Adobe fonts pulled, Framer project created.
+- [x] Phase 1 (Framer): Brand Lab home page built (nav, metal hero, "One identity. Three worlds.", 3 world cards, A2 + A1 cards, footer), all draft. Tokens AE Ground/Surface/Paper/Muted/Astra/Higher-Self/Brotherhood + 6 AE text styles. Michroma display; Inter Tight not accepted by Framer presets, body = Geist.
+- [x] Soft S recomputed as plain outline paths (gen_poly.py -> masters/poly-*.svg, poly-paths.json). Masks/clip-paths do not survive shader or tool rasterisation; these do. Use the poly masters for the final kit.
+- [x] Materials: logo-spectrum renders VERIFIED (Astra #33247A, Higher-Self #0F4350, Brotherhood #5A4210, A2 bands #2C2640) on draft pages /lab/spectrum-*. logo-glass and logo-crystal render BLACK in Framer's screenshot service with any custom image (default Framer logo renders fine): unverified, may work in the live editor. Pages /lab/glass-*, /lab/crystal, /lab/three-bands-glass left in place, flagged.
+- [x] Canva: flat mark (media MAHbnMo3y3U) + M1 metal render (MAHbnDDajA4) uploaded as references. Mockups: hoodie MAHbnEsqk18, chrome sculpture MAHbnN27hYY, app icon MAHbnLRLb5g, Instagram MAHbnL_pDRI (app icon + IG invented label text "Split"/"split studio": mark-only reads). Tool returns 161x200 thumbs; full size lives in Kenneth's Canva.
+- [x] Canvas v39: LiftSoftForms (09, x1680 y8420, F1-F12; picks F3 higher lift, F5 lean forward, F10 grown self) + LiftSoftMaterials (10, x3360 y8420; M1-M4 metal, F1 Framer page, C1-C4 Canva). 9 images in the artifact asset store.
+- [x] Canva create-design lockup sheet: design DAHbnJkkQ-Y https://canva.link/pjmouhcq6vdovjv (horizontal / stacked / tagline, mixed-case grotesk; close to L2). Exported PNG viewed.
+- [x] Canvas v40: LiftSoftLockups (11, x1680 y9840; L1-L12, picks L1 Michroma, L6 mark-as-O, L7 mark-as-dot; L12 = Adobe shortlist links) + LiftSoftContext (12, x3360 y9840; K1 Instagram profile, K2 reel end card, K3 splash, K4 favicon 16-48px, K5 business card, K6 Canva sheet).
+- Renders downloaded to scratchpad/symbol/renders/ (metal-astra/higherself/brotherhood/bands.jpg, framer-brandlab-page.jpg).

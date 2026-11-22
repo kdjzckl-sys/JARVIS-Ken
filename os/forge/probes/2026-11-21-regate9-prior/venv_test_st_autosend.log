@@ -1,0 +1,46 @@
+test_st_autosend: 138 tests, running 138, excluded []
+...............................refused: send-next --live needs an explicit --queue; the default send-day/<date>.json is the SHU card queue
+refused: send-day/*.json is carded on SEND.html for SHU; it is never a live Gmail queue
+......................................................................................WARNING: pat-test: Chrome did not exit; write-through deferred to the next run
+..WARNING: pat-test: Chrome did not exit; write-through deferred to the next run
+......WARNING: pat-test: Chrome did not exit; write-through deferred to the next run
+pat-test: deferred write-through done
+............queue queue.json: 1/1 eligible
+KILLED: 3 bounces in the first 3 auto-sends (> 5% of 40)
+queue queue.json: 1/1 eligible
+SENT: pat-test <tp@example.com>
+KILLED by the decision's kill condition: 3 bounces in the first 3 auto-sends (> 5% of 40)
+queue queue.json: 1/1 eligible
+SENT: pat-test <tp@example.com>
+queue queue.json: 1/1 eligible
+PAUSED until 10-28 09:00 ET: all Gmail sending in 24h is 30 (ceiling 30, manual included)
+queue queue.json: 1/1 eligible
+SENT: pat-test <tp@example.com>
+queue queue.json: 1/1 eligible
+KILLED: Google sending limit seen
+queue queue.json: 1/1 eligible
+HELD pat-test: Kenneth's Gmail already sent to this address: no double first touch
+queue queue.json: 1/1 eligible
+PAUSED until 10-28 09:00 ET: 1 mailer-daemon notice(s) in the last 24h; Kenneth looks first
+queue queue.json: 1/1 eligible
+SENT: pat-test <tp@example.com>
+queue queue.json: 1/1 eligible
+HELD pat-test: this address has written to Kenneth: his conversation
+queue queue.json: 1/1 eligible
+HELD pat-test: this address has written to Kenneth: his conversation
+queue queue.json: 1/1 eligible
+HELD pat-test: this address has written to Kenneth: his conversation
+queue queue.json: 1/1 eligible
+HELD pat-test: this address has written to Kenneth: his conversation
+queue queue.json: 1/1 eligible
+refused: sent-guard positive control failed
+queue queue.json: 1/1 eligible
+HELD pat-test: Sent search inconclusive
+queue queue.json: 1/1 eligible
+refused: profile is signed in as 'someone@else.com', not kenneth.lionel73@gmail.com
+.
+----------------------------------------------------------------------
+Ran 138 tests in 467.870s
+
+OK
+ok

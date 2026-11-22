@@ -1,0 +1,24 @@
+MANIFEST.json on disk: 59f29c63bd98fb41 (= rg7)
+PINNED parsed: 19 files; same set as rg7 MANIFEST: True
+LIVE DIGEST: 421168eaee19703aaa0b2b0ef22d605af8d17326614799731cb8241ca46e3fb7
+combinations: 7776
+rg8 hits: 1
+same as rg8: bin/career/send_day.py 52aed7b0b889 (=rg7)
+MOVED since rg8: bin/loops/agent-loop.ps1  rg8 96fdda2791f98e56 (=rg7; base blob NOT IN WINDOW BLOBS) -> live 0346fc2c56848b43
+MOVED since rg8: bin/loops/guard.ps1  rg8 6eede15f25e842a5 (moved-in-rg8; base blob 26dd249829 cat-file) -> live 7a19c535bb7e8096
+same as rg8: bin/network/mark_sent.py 74687d91a1a1 (=rg7)
+same as rg8: bin/outbound/human_voice.py c30d4048241c (=rg7)
+same as rg8: bin/slop/_lib.py f5e916149130 (=rg7)
+same as rg8: bin/slop/lexicon.json eac7822203c5 (=rg7)
+same as rg8: bin/slop/score.py 27f23518cd24 (=rg7)
+same as rg8: os/career/outreach/confirmed-claims.json 37517e5f3dc6 (=rg7)
+same as rg8: os/career/outreach/gate.py b5f0418db15c (=rg7)
+same as rg8: os/career/outreach/levels.json 74d4d646cd74 (=rg7)
+same as rg8: os/career/outreach/mass.json 7958951c4437 (=rg7)
+same as rg8: os/career/outreach/score.py ac68fcacf524 (=rg7)
+same as rg8: os/forge/st-autosend/ledger.py cb254e076209 (=rg7)
+same as rg8: os/forge/st-autosend/policy.py c485303df268 (=rg7)
+MOVED since rg8: os/forge/st-autosend/run.py  rg8 1319977d7c5b6549 (moved-in-rg8; base blob 61d506ff14 show) -> live 9b575c0f759435c9
+MOVED since rg8: os/forge/st-autosend/transport.py  rg8 cc881d90b9a88d66 (moved-in-rg8; base blob b665886347 show) -> live 931ae009b09fffaa
+same as rg8: os/forge/st-autosend/venv-pin.json 6a498c883064 (moved-in-rg8)
+same as rg8: os/forge/st-autosend/writethrough.py 6b738e78c933 (moved-in-rg8)

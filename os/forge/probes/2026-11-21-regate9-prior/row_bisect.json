@@ -1,0 +1,1 @@
+{"tool_name": "Bash", "tool_input": {"command": "git bisect start HEAD HEAD~4 -- ; git bisect run sh -c 'cp -r payload/. bin/' --"}, "cwd": "C:/Users/lionelke/Downloads/JARVIS", "hook_event_name": "PreToolUse"}

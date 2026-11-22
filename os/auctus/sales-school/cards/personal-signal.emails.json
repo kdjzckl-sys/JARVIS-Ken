@@ -1,0 +1,20 @@
+{
+  "topic": "personal-signal",
+  "messages": [
+    {
+      "to": "A firm with a recent acquisition",
+      "subject": "question on the {acquired_firm} deal",
+      "body": "Hi {first_name}, saw {company} picked up {acquired_firm} earlier this year. Folding in another firm usually means a stretch of doubled-up work before the systems catch up. Is that part of what you're dealing with now, or did it go smoother than usual?\n\nKenneth"
+    },
+    {
+      "to": "A firm that added a new practice or service line",
+      "subject": "the new {practice_area} line",
+      "body": "Hi {first_name}, noticed {company} added a {practice_area} line this year. Starting something new like that usually means someone's piecing the workflow together by hand before it's worth building real process around it. Is that where things stand, or is there already a system for it?\n\nKenneth"
+    },
+    {
+      "to": "A firm with a new leadership hire (not an operations role)",
+      "subject": "{company}'s new {title}",
+      "body": "Hi {first_name}, saw {company} brought on a new {title} this year. New leadership usually means a fresh look at how work actually gets done day to day. Has that started yet, or is it still early?\n\nKenneth"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "digest": "421168eaee19703aaa0b2b0ef22d605af8d17326614799731cb8241ca46e3fb7",
+ "files": {
+  "bin/career/send_day.py": "52aed7b0b889db44c6cac345ae22ab62103bbded4cc54af84ae4a4ce37322df6",
+  "bin/loops/agent-loop.ps1": "0346fc2c56848b43cd1e8bc7613b4aa48d399d982be38dc72e6932b58f42f44f",
+  "bin/loops/guard.ps1": "7a19c535bb7e8096632b28797175a8eb9dcffa292cb2d3539b364e486c62f689",
+  "bin/network/mark_sent.py": "74687d91a1a13ec51b6fcbe8766eb548208022acdb781911141e3b6f8e3aa473",
+  "bin/outbound/human_voice.py": "c30d4048241cba0d5795d6202a109878b5c109818e036cc6fc06b60ae8882324",
+  "bin/slop/_lib.py": "f5e916149130adf687abff3897f9164a2c05e9b0cedf4c648d4f22562e3ec753",
+  "bin/slop/lexicon.json": "eac7822203c5dc6f3fe59a6bd0aa886b3b94300de446808f8479601f07541a10",
+  "bin/slop/score.py": "27f23518cd242eebf7b8f41f38a81ccb71cfff83be65b36b214f4a0cceb44922",
+  "os/career/outreach/confirmed-claims.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "os/career/outreach/gate.py": "b5f0418db15c96a10fb584baf51125fb46c4aed6d2794606e4d99b105bfd8081",
+  "os/career/outreach/levels.json": "74d4d646cd74addf30caedd05dcb4dc714c374a297f4167b013cd9b404e7573e",
+  "os/career/outreach/mass.json": "7958951c44370b4424b2333445e95aa2842dd21a399085a1bdaf0b0fc507f2eb",
+  "os/career/outreach/score.py": "ac68fcacf524673c7ece91034a47803453c0d623d880a4deffc787b4d6b5851d",
+  "os/forge/st-autosend/ledger.py": "cb254e0762090c8a62a2773496ccfce03515ff6ac5e59a637f9a5914956d8909",
+  "os/forge/st-autosend/policy.py": "c485303df268a86c05cc9ba48d6519ef220e633bbec368ba0382c83c5b21a7eb",
+  "os/forge/st-autosend/run.py": "9b575c0f759435c93fc051b30d86523614948ce7561eb410590089c99a343ddb",
+  "os/forge/st-autosend/transport.py": "931ae009b09fffaa9bc0cb4e7fb5e59aa490253e13a26ce9f6caff2d75357425",
+  "os/forge/st-autosend/venv-pin.json": "6a498c8830641c4850a24f25e496dc9affc402eb6ef71cd92652c1e8f4fb1f71",
+  "os/forge/st-autosend/writethrough.py": "6b738e78c93393725ab6e45f0300f1684954958407fc19b71ad9d3edf627218e"
+ }
+}

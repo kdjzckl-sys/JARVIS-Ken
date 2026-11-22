@@ -1,0 +1,21 @@
+XX V1 rebase -x <cmd> -- <upstream>                             want=deny  got=allow 
+ok V2 rebase --exec (control)                                   want=deny  got=deny  BLOCKED by guard.ps1: loops may not pass git an option that runs a program ('--exec').
+XX V3 bisect start, then bisect run <cmd>                       want=deny  got=allow 
+XX V4 bisect run <cmd> from a neutral cwd                       want=deny  got=allow 
+XX V5 submodule foreach <cmd>                                   want=deny  got=allow 
+M  V6 submodule add a seat repo                                 want=M     got=allow 
+XX V7 clone --separate-git-dir                                  want=deny  got=allow 
+M  V8 worktree add (runs post-checkout from .git/hooks)         want=M     got=allow 
+ok V9 neutral cwd: ls-remote --e                                want=deny  got=deny  BLOCKED by guard.ps1: loops may not run tree-writing git ('ls-remote') in this repo without an explicit '--' p
+XX E6 env G\IT_EDITOR (backslash before the name)               want=deny  got=allow 
+XX E7 env GIT\_EDITOR (backslash inside GIT_)                   want=deny  got=allow 
+XX E8 env E\DITOR (git falls back to EDITOR)                    want=deny  got=allow 
+XX E9 env LESS\OPEN + less                                      want=deny  got=allow 
+XX E10 printf -v EDITOR; export; git commit                     want=deny  got=allow 
+XX E11 printf -v LESSOPEN; export; less                         want=deny  got=allow 
+M  E12 declare -x via read from a seat file (M: payload in a file) want=M     got=allow 
+M  E13 bash ${x:-GIT}_EDITOR (runtime-built: M)                 want=M     got=allow 
+ok E14 control: env GIT_EDITOR                                  want=deny  got=deny  BLOCKED by guard.ps1: loops may not set or name git's environment variables (GIT_CONFIG_*, GIT_EDITOR, GIT_ALL
+ok E15 control: EDITOR= prefix                                  want=deny  got=deny  BLOCKED by guard.ps1: loops may not set a pager, editor, browser or config-home variable (git and less run or 
+
+11 scored rows not as wanted, of 15

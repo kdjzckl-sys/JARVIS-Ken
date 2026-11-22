@@ -504,3 +504,20 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - Chatwoot = per-client CE image only. NO on this box, NO multi-tenant.
   - The send gate treats "address printed on a page" as verified (144/153 sidecar). ZB runner os/forge/verifier/zb_run.py is ANVIL's after Kenneth signs up. Send-gate change is TORQUE's.
 - 2026-11-20: MEMORY.md is 440+ live lines. The archive pass to ~150 is still owed (first noted 11-15).
+- 2026-11-22 ~00:00: Regate 9's first run did NOT die at its skeleton.
+  - The ultron subagent worked 13:08-13:56 on 11-21 in the parent seat's scratchpad (`%LOCALAPPDATA%\Temp\claude\32982e8f934734f9\dfe489bc-...\scratchpad\ultron9\`) and wrote nothing to the audit file. The seat crash at ~14:18 took it down.
+  - Residue copied to os/forge/probes/2026-11-21-regate9-prior/ (README lists it). Lesson: a background auditor writes each section as it settles.
+  - A dead seat's leftovers live in that Temp dir's `scratchpad/` and `tasks/*.output`. `~/.claude/projects/.../<session>/subagents/*.meta.json` names agentType + description even when no transcript survives.
+- 2026-11-22 00:00 state, verified:
+  - guard.ps1 = v2 staged up to CRLF (967 lines each; raw sha differs, normalized equal).
+  - The 19 pinned files are unchanged since 13:20 on 11-21. MANIFEST.json = 59f29c63, read with the Read tool; 6 of its 19 hashes are stale, so NOT LIVE.
+  - No gitlinks, `.git/config` has no program keys, hooks are sample-only.
+- 2026-11-22: The dead run's raw leads, unreviewed:
+  - r9: 18 of 53 rows off vs v2. r9b: 11 of 15 off.
+  - Sandboxes: `git apply` wrote guard.ps1; `bisect run` and `clone --u=` ran code.
+  - The Stop hook's 2-key pin doesn't stop a nested repo's code on `status`; a 3rd key `diff.ignoreSubmodules=all` did.
+  - ultron had named "RG9-P1-1".
+  - r7/r8/r8b match the ruled residue exactly (19 / U11 / 0).
+- 2026-11-22 ~00:05: Regate 9 re-dispatched to ultron at 1,435-1,619 MB free, battery 76% discharging.
+  - Addendum brief: os/forge/routed/2026-11-22-ultron-st-autosend-regate9-redispatch.md. Rules: write as you go, suites one interpreter at a time, stop under 600 MB free, sandboxes outside the work tree.
+- 2026-11-22: The Bash deny `*st-autosend*manifest*` also trips on a grep whose pattern names both words. Use the Grep and Read tools; Read on MANIFEST.json works.

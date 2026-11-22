@@ -14,18 +14,6 @@
    "diedAround": "2026-11-20T19:53:33",
    "cause": "exited",
    "revivedAt": "2026-11-20T20:10:58"
-  },
-  "aa2445fb-28e2-44bf-bc55-e4a72ba8106f": {
-   "pid": 13320,
-   "start": "2026-11-21T14:19:28",
-   "shellPid": 4176,
-   "shellStart": "2026-11-21T14:19:26",
-   "type": "tab",
-   "sessionId": "aa2445fb-28e2-44bf-bc55-e4a72ba8106f",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-83",
-   "state": "alive",
-   "lastSeen": "2026-11-21T23:51:34"
   }
  },
  "history": {
@@ -96,5 +84,5 @@
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7",
   "ANVIL-NEW"
  ],
- "lastTick": "2026-11-21T23:51:34"
+ "lastTick": "2026-11-22T00:03:31"
 }

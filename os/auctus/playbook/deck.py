@@ -241,10 +241,16 @@ FIT_JS = """
       var items = [].slice.call(box.children);
       var rows = box.tagName === 'UL' ? Math.ceil(items.length / 2) : (box.tagName === 'OL' ? items.length : 1);
       var bz = parseFloat(box.style.zoom || '1') || 1;
-      items.forEach(function (it) {
-        it.style.minHeight = ((it.getBoundingClientRect().height + spare / rows) / bz) + 'px';
-        it.classList.add('stretched');
-      });
+      // Read every height BEFORE changing any: a grid row stretches its neighbours, so reading as we go
+      // double-counts (11-21: 56 slides overflowed by up to 3.6in). Then back off until the footer is clear.
+      var hs = items.map(function (it) { return it.getBoundingClientRect().height; });
+      var stretch = function (k) {
+        items.forEach(function (it, i) { it.style.minHeight = k > 0 ? ((hs[i] + k * spare / rows) / bz) + 'px' : ''; });
+      };
+      var k = 1;
+      items.forEach(function (it) { it.classList.add('stretched'); });
+      stretch(k);
+      while (bottom() > limit() - 0.06 * IN && k > 0) { k = Math.round((k - 0.1) * 10) / 10; stretch(k); }
     }
     // A quote slide: center the quotes in the space above the footnote.
     var qs = f.querySelector(':scope > .qs');
@@ -451,4 +457,10 @@ def main() -> int:
     ap.add_argument("--final", action="store_true")
     a = ap.parse_args()
     paths = sorted(DECKS.glob("*.md")) if a.all else [DECKS / f"{a.slug}.md"]
-    for p in 
+    for p in paths:
+        print("deck:", build(p, a.final))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
