@@ -18,11 +18,13 @@ Brief: `2026-11-21-framer-homepage-brief.md` (same folder).
 - LESSON: api.guides.load dumps ~25k tokens of example JSON. Don't load guides.
 
 ## Done
-- [x] Project created + opened (home page id augiA20Il, Desktop breakpoint WQLkyLRf1).
+- [x] Project created + opened (home page id augiA20Il, Desktop breakpoint WQLkyLRf1, Tablet wRTDACWSQ, Phone J8MYLkvgO).
+- [x] 11 color styles (Amber = IV5815XJF), 10 text styles with tablet/phone sizes, link styles Link Green + Nav Link. Root metadata carried over; page noIndex ON until the switch; preserveQueryParams ON.
+- [x] Components: Button (Primary/Ghost/Ink + hovers), Promo Bar (4 slides, 7 s auto-advance, next, close -> Hidden), FAQ Item (Closed/Open), Nav (Desktop/Phone: phone = logo + Book a call, sticky).
+- [x] Sections 1-13 built on Desktop: masthead, hero (amber kicker + hairline, 50-999 fact), calculator, What I do (amber Moves labels), How it works (amber step values), Tri-State, Bottleneck (CMS "Bottleneck Issues", items 10-12, newest 3), Pick a time (Framer Embed -> Calendly inline + fallback button), One consultant (principal.jpg), FAQ (7), cream close band (ink button, no amber), footer. Anchor links wired with 108 px scroll offset.
+- [x] Calculator = code component LeakCalculator.tsx (port of live JS; defaults verified on canvas: $172,800 / $51,840 / 432 h / $71,280). 0 diagnostics.
+- Desktop height before calculator: 7,667 px. Phone layout broken until the responsive pass (grids stayed multi-column).
 
 ## Next
-- [ ] Tokens + text styles + breakpoints (1200 / 810 / 390)
-- [ ] Sections 1-13
-- [ ] Calculator code component
 - [ ] Screenshots 1440/768/390, grade, write <date>-framer-rating.md
 - [ ] Design audit file, switch plan
