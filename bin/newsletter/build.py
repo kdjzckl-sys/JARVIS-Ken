@@ -170,6 +170,16 @@ ISSUES = [
         blurb="HMDA 2025: 43,149 New Jersey first-mortgage applications, 26.5%, were withdrawn or closed incomplete. None were denied. The cost per loan hides them.",
         card="Federal HMDA data for 2025: of 162,839 first-lien purchase and refinance applications on New Jersey homes, 43,149 ended with the borrower withdrawing or the file closed for incompleteness. Nobody turned them down. For every 100 loans that closed, 44 files died this way. The lowest fifth of lenders lost 16.5% or less; the highest fifth, 31.7% or more.",
     ),
+    # Issue 13: staged 2026-10-08 (staging/13-the-59-percent.json; both PDFs read by TORQUE). Queued 2026-11-21 on
+    # Kenneth's "issue 13"; JARVIS-Newsletter-Ship publishes it Tue 11-24. "new survey" -> "September survey" (10 weeks on).
+    dict(
+        n=13, slug="the-59-percent", date="2026-11-24", read=6,
+        title="The 59%",
+        h1="59% of title firms saw a fake seller.<br>Two years earlier, <em>28%.</em>",
+        standfirst="ALTA's September survey says more than half of title firms had a seller impersonation attempt in 2025. New Jersey has the second-most FBI-reported cases in the State's own count, and requires no license of a settlement agent. The red flags need no search to spot. Twice as many firms say they catch it later.",
+        blurb="ALTA 2026: 59% of title firms saw a seller impersonation attempt in 2025, up from 28%. NJ has about 135 FBI-reported cases since 2020.",
+        card="ALTA's September study: 59% of title firms reported at least one seller impersonation attempt in 2025, against 28% two years earlier. New Jersey's State Commission of Investigation counts about 135 FBI-reported cases here since 2020; only Florida has more. The two most common red flags need no title search to spot, yet twice as many firms say they catch it at curative as at intake.",
+    ),
 ]
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",

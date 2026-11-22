@@ -33,7 +33,7 @@ Each card goes through four stages:
 | `areas/sales-trainer/library/drills/sales-school.json` | a drill for `/reps drill` | maverick |
 | `runs/<date>.md` | what passed, failed, healed or is held | rolls, Kenneth |
 
-maverick, lambo, cruise and apex each have a pointer line in their own MEMORY.md (added 2026-11-21).
+The pointers that send maverick, lambo, cruise and apex here belong in their agent files (`.claude/agents/`, kernel). They're requested in `os/auctus/2026-11-21-asks-for-jarvis.md`. Their MEMORY.md files are written by each agent only, so TORQUE doesn't put them there.
 
 ## The browser reader is polite on purpose
 

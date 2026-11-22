@@ -1,0 +1,20 @@
+{
+  "topic": "not-salesy-voice",
+  "messages": [
+    {
+      "to": "A first email where the one personalized line passes the swap test",
+      "subject": "a question on your intake",
+      "body": "Hi {first_name}, I pulled up {company}'s contact page before writing this, and noticed the form routes to one inbox rather than a person. When a lead comes in after hours, who sees it first, and how long does that usually take? No rush, just curious how you've got it set up.\n\nKenneth"
+    },
+    {
+      "to": "A first email built on a real hedge instead of a confident claim",
+      "subject": "might be off here",
+      "body": "Hi {first_name}, might be off here, but reading through {company}'s site, it looks like most new inquiries come in through one form rather than a phone line. Is that still how most people reach you, or has that shifted? Not fishing, just asking.\n\nKenneth"
+    },
+    {
+      "to": "A first email after cutting a triad and tightening the you to I ratio",
+      "subject": "one question about weekends",
+      "body": "Hi {first_name}, when a customer reaches out on a Saturday, what happens to that message until Monday? Does someone check it over the weekend, or does it sit until the office opens? Curious how you've thought about it.\n\nKenneth"
+    }
+  ]
+}

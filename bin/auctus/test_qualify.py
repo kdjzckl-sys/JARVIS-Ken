@@ -35,8 +35,10 @@ def verdict(firm_type, hc, wf):
     return "no" if v == 0 and h == 0 else out
 check("40-person HVAC with dispatch scheduling = fit",
       verdict("HVAC contractor", "40", "scheduling dispatch and follow up on quotes"), "fit")
-check("3-person title shop with a real workflow = fit",
-      verdict("title agency", "3", "chasing payoff letters"), "fit")
+check("3-person title shop with a real workflow = maybe (under the 50-999 target since 2026-11-21)",
+      verdict("title agency", "3", "chasing payoff letters"), "maybe")
+check("120-person title agency with a real workflow = fit (inside the 50-999 target)",
+      verdict("title agency", "120", "chasing payoff letters"), "fit")
 check("AI agency with no headcount = no", verdict("AI agency", "", "lead gen"), "no")
 
 print("\nthe 'no' draft no longer names a vertical")

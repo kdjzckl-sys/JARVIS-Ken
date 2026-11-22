@@ -1,0 +1,20 @@
+{
+  "topic": "cold-email-first-touch",
+  "messages": [
+    {
+      "to": "A firm that just opened a new location or office",
+      "subject": "noticed the new office",
+      "body": "Hi {first_name}, saw {company} opened a second location this fall. When a firm adds a location, the backlog usually grows before the systems catch up. Is that happening on your end too, or have you already got a way to keep client intake moving across both offices?\n\nKenneth"
+    },
+    {
+      "to": "A firm that just made an operations or leadership hire",
+      "subject": "question on {company}'s new hire",
+      "body": "Hi {first_name}, noticed {company} brought on a new operations lead recently. Usually that means someone's finally untangling how work gets handed off internally. Is that part of what they're taking on, or is the backlog still sitting with the team that's been doing it by hand?\n\nKenneth"
+    },
+    {
+      "to": "A firm with no hire or location signal, but a pattern worth asking about in its reviews",
+      "subject": "a pattern in your reviews",
+      "body": "Hi {first_name}, read through a chunk of {company}'s recent reviews. A few mention waiting on a callback or a follow up that took longer than expected. Is that something you've noticed too, or does it read differently from your side?\n\nKenneth"
+    }
+  ]
+}

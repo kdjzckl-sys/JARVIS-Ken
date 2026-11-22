@@ -73,3 +73,7 @@ py -3 os/auctus/leadsources/run.py advisers --states NJ,NY --promote 15
 - **Fails the gate on its own:** USASpending without DSBS, CMS DAC, LA permits.
 - **Coverage too thin:** Greenhouse/Lever/Ashby/BambooHR (~0.2-0.5% of SMBs), OSM phone fill (~1.5%).
 - **Corporate or marketing skew:** PR Newswire, Business Wire, GlobeNewswire, PRWeb.
+
+## Size target (Kenneth 2026-11-21, "option 2")
+
+New leads are aimed at **50-999 people** (or $10M-$1B revenue) to match the site's mid-market audience. Most sources here carry no headcount (CSLB, NPI, the NY broker and attorney registries), so a staged row needs a size check (SEC ADV employee count, offices or locations, a stated headcount) before `--promote`. A row with no size evidence stays staged. The existing small-firm pipeline keeps being worked. Background: `os/auctus/site/2026-11-21-leads-vs-site.md`.

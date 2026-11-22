@@ -73,11 +73,13 @@ vertical_score = business_score  # legacy name; any caller still gets the neutra
 
 
 def headcount_score(n: int | None) -> int:
+    """Kenneth 2026-11-21 (option 2: aim the leads at the site's mid-market audience): 50-999 people is the target.
+    10-49 and 1,000-2,500 can still buy (the Focused tier fits a 20-person firm), so they score 1. Was 5-200 = 2."""
     if n is None:
         return 0
-    if 5 <= n <= 200:
+    if 50 <= n <= 999:
         return 2
-    if 2 <= n <= 4 or 201 <= n <= 1000:
+    if 10 <= n <= 49 or 1000 <= n <= 2500:
         return 1
     return 0
 

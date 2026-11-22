@@ -692,6 +692,15 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - Industry MATCHES: real estate 28%, title 8%, PM 7%, wealth 6%, 41% outside the playbooks.
   - Size does NOT: 98 of 135 deals with a stated headcount (73%) are under 50 people, while the site says "mid-market" in the title, meta, hero, FAQ and /diagnostic kicker. Only 47 deals carry a real revenue figure (the rest are sales volume, AUM or raises).
   - Options, Kenneth's call: re-aim the site copy (6 lines), re-aim bmw at 50-999 people, or two doors.
+- 2026-11-21 23:40: Kenneth chose OPTION 2: aim the LEADS at the site's mid-market audience (50-999 people or $10M-$1B revenue). The existing small-firm pipeline keeps being worked.
+  - Done in walls: qualify.py headcount score (50-999 = 2; 10-49 and 1,000-2,500 = 1; was 5-200 = 2), tests green; leadsources/README size rule (no size evidence = stays staged).
+  - Routed:
+    - ANVIL: nightly-vertical.py lane bands + bmw-weekly.md "small/mid-market" (os/auctus/routed/2026-11-21-bmw-midmarket-anvil.md). NOT opened: the sales school was mid-run and a seat costs ~1.4 GB.
+    - JARVIS: bmw.md default target, the 4 sales-school agent pointers, and the manifest task line (os/auctus/2026-11-21-asks-for-jarvis.md).
+  - Preview-only proposal: calculator defaults for a cautious 60-person firm ($71,280 upside) to match option 2. Live is still the 10-person version ($16,560).
+- 2026-11-21: Issue 13 "The 59%" queued in build.py ISSUES for Tue 11-24 (JARVIS-Newsletter-Ship 05:46). "ALTA's new survey" -> "September survey". Body in bodies/. The hub's "scheduled" teaser and the noindex preview sit uncommitted in the site repo until Tuesday's run commits them. Dry run as of 11-24: published 13.
+- 2026-11-21: RULE: agent MEMORY.md files (os/auctus/agents/<x>/) say "Written by <x> only". TORQUE appended sales-school pointers to maverick/lambo/cruise/apex at 21:4x and REVERTED them at 23:3x. Pointers go into the agent files via JARVIS.
+- 2026-11-21: torque-sales-school first run STARTED 23:00 (free 1,740 MB, max_parallel 1).
 - 2026-11-21: LESSON: the auto-mode classifier DENIED testing a fetcher whose fallback tiers (browser UA, then the r.jina.ai reader) would get past a site's bot wall ("Unauthorized Access"). fetch.py is now polite: an honest UA, robots.txt obeyed, the browser used only for JS-rendered open pages, and 401/403/429, a bot wall or a robots disallow is final. Never build "self-healing" that routes around a site's access controls.
 - 2026-11-21: wfloop facts: one success a day at most (min_interval_days is in whole days, max 2 attempts/day), so a "24 h" job is one big parallel run plus daily heals. The mockrun fakes every number as 70 and every enum as its first value, so a fails-based hold short-circuits a dry run: test scratch copies with the threshold lifted.
 - 2026-11-21: Pre-existing registry --strict findings, not from today: bin/tmp orphan; the propsignal-bridge-radar loop is an orphan while auctus claims a goal of that name that isn't on disk, plus its pin drift.
