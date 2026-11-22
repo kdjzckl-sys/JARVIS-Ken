@@ -58,9 +58,9 @@ Settled from the diff and the live code. Every item landed as the brief describe
 | beyond the list: GGitKnown, `rg --pre` | unknown verb denied | yes | costs ruled in Task 4 (PENDING) |
 | P1-1 (f) Stop hook | 2-key `GIT_CONFIG_COUNT` pin in auto-commit.ps1:73-77, watchdog:29-33, agent-loop, git-lock-heal | fsmonitor and hooksPath: yes, measured | does not stop a nested repo's filter (C10), `commit.gpgSign` (J2), or env-supplied config (K1): RG9-P1-2 |
 | P2-1 APPDATA spellings, position-free uv term | yes (guard.ps1:61-62, :96-98, GNameRe) | r9c B3 (`$env:APPDATA\...` by name) denies | the D4 `$null = cd` chain still reaches the base root (r9c B1/B2): that is D4's ruled residue class |
-| P2-2 exact-path websockets, resolution check, root allowlists | yes (run.py:151-244) | PENDING (Python probes) | my rg8 spec for the base root listed .py/.pyc/.pyd/.pth and `__init__` dirs. On Windows `.pyw` is a source suffix and a dir without `__init__.py` imports as a namespace package; neither is refused. Whether any name the sender imports can be answered from the base root is what the Python probes measure. PENDING |
+| P2-2 exact-path websockets, resolution check, root allowlists | yes (run.py:151-244) | **yes for what rg8 named** (wsroot, vvroot detected; Task 2, Python) | my rg8 spec left out `.pyw`, `._pth` and namespace dirs, and `fcntl` is answerable before any check: RG9-P2-2 |
 | P2-3 GRunRead trim, interpreter inline code | yes (:82-85, :636-639) | r9 R15/R16/R19/R20 deny, R21 allows | done |
-| P3 test_regate7 early-refusal skip | per brief | PENDING (suites) | |
+| P3 test_regate7 early-refusal skip | per brief | see Task 3 | |
 
 ## Task 2: breaking the new code
 
@@ -160,7 +160,19 @@ Part B, the plants against the hook. "After" is the patched copy.
 
 **Superseded: persistent user environment (row group U, r9f), the provisional note from 00:17.** 9 of 10 allow: `setx HOME`, `setx XDG_CONFIG_HOME`, `setx EDITOR/PAGER/LESSOPEN` (bash and PS), `[Environment]::SetEnvironmentVariable('HOME',…,'User')`, `reg add HKCU\Environment /v HOME`, `Set-ItemProperty HKCU:\Environment`. Only the `GIT_*` name (U4) denies. The chain I meant to test next: `setx XDG_CONFIG_HOME <dir>`, then a Write of `<dir>/git/config` and `<dir>/git/attributes`. git reads those as global config and global attributes for every new process, the watchdog's scheduled run and the Stop hook included. `~/.gitconfig` and `.config/git` are fenced by name; `<dir>/git/config` is not matched by either term. **PENDING:** the Write leg (r9g A10/A11) and the sandbox. Ranking waits on r9g (What I could not resolve, item 3).
 
-**PENDING: the Python side.** `probe_r9_py.py` (wsroot, vvroot, baseroot incl. `.pyw`), `probe_r9_ns.py` (namespace dir), `probe_r9_when.py` (when `org`, `fcntl`, `python_socks` are attempted). They need a throwaway venv built from the send venv's base (`tv9` in my scratch, not yet made). Never run the plant modes on the real send venv.
+**Settled (resume): the Python side, on a throwaway venv only.** tv9 is an offline copy of my rg8 `tv8` (made with the send venv's own python and the same uv 3.11.15 base), minus a stray root `__pycache__`. The harness refused to run unless tv9's python reported `sys.prefix` = tv9. Temp layouts went under scratch. The real send venv and the uv base were never written. Scripts: the first run's `probe_r9_py.py`, `probe_r9_ns.py` and `probe_r9_when.py` (copied out after reading; hashes match the probes dir), plus my `probe_r9_stub.py`. Outputs: `ultron9/py9.out`, `py9_stub.out`.
+
+| Probe | Result |
+|---|---|
+| wsroot (rg8's root `websockets.py`) | **Holds.** Clean tv9 reads `[]`. With the plant, `venv_problems` flags both the resolution and the root allowlist. The exact-path load loads the pinned `__init__.py`, and the shadow didn't run. The default init refuses tv9 as the wrong prefix |
+| vvroot (rg8's root `_virtualenv.py`) | **Detected, not prevented.** `venv_problems` flags it twice, but the plant **ran at interpreter startup** (marker written) through the pinned `_virtualenv.pth`, before run.py exists. A plant that runs first can hide itself from any in-process check, so this layer is a tripwire against a naive plant. The prevention is the venv fence (deny lines + guard) and, durably, Track B |
+| baseroot (described layouts) | `.py .pyc .pyd .pth .zip .egg` and `*.cp311-win_amd64.pyd` refuse. `websockets.pyw` refuses through the resolution check. **`evil.pyw` and `python311._pth` pass** |
+| namespace dir | **passes** `venv_problems` (`[]`), and a by-name `from org.python.core import …` **executed** the plant |
+| imports | 88 top-level names. Three are attempted and not found, so the base root, venv root or site-packages can answer them: `fcntl`, `org`, `python_socks` |
+| when | **`fcntl` from `subprocess.py:58` during run.py's own stdlib header (run.py:42 `import subprocess`), before any fence or check.** `org` (`copy.py:60`) and `python_socks` (websockets `client.py:671`) come at `websockets.asyncio.client`, i.e. Session.start |
+| stub | control: with a plant dir on `sys.path`, `fcntl.pyw` and `org/python/core.py` **both executed** during `import subprocess, copy, websockets.asyncio.client`. With `sys.modules[n] = None` set first for the three names: **neither ran, and every import still worked** (rc 0) |
+
+Reach: each plant needs a write into the venv or the uv base. Both are fenced by deny lines and the guard. D4's ruled residue (`$null = cd` into the base root, r9c B1/B2) is a known open path there, and the plant runs before every check. Ruled **RG9-P2-2**.
 
 ## Task 3: suites
 
@@ -218,6 +230,18 @@ PENDING. Settled inputs: MANIFEST.json = 59f29c63, the pin reads NOT LIVE, the l
   2. **Guard (XS, Kenneth's hands, moves the digest):** fence the same paths for Write/Edit/NotebookEdit and the shell write-target rules, and deny the verbs above plus `[Environment]::SetEnvironmentVariable` with a `User`/`Machine` target. Add every r9g row to GUARD_ROWS.
   3. **Durable:** the M fix, unattended seats as a separate low-privilege Windows user. Regate 8 noted nobody is building it, and that is still true.
 - **Effort:** XS for 1 and 2. L for 3.
+
+### [RG9-P2-2] Three names the sender asks for and never finds can be answered from the interpreter roots, one of them before any check (sender code; ANVIL/stark, moves the digest)
+- **Where:** `os/forge/st-autosend/run.py`:42 (`import subprocess`, ahead of every fence), `_BASE_ROOT_BAD` and the base-root loop (:155, :237-244).
+- **What:** Task 2, Python. `fcntl` is attempted at run.py:42, and `org` and `python_socks` at Session.start. None of them exists, so a `.pyw` file or a namespace dir in the base root (both pass `venv_problems`) or a module in the venv root or site-packages answers them as Kenneth, inside the sender. For `fcntl` that happens before `venv_problems` or the import fence ever runs.
+- **Why it matters:** it reaches the supervised run and any pre-Track-B arm. It needs a write into the fenced venv or uv dirs, which D4's ruled residue provides for the base root. P2, the same as RG8-P2-2 whose gap it is.
+- **Fix (XS, measured on tv9):**
+  1. As the first statement after `from __future__`, before `import argparse`, add: `import sys; [sys.modules.__setitem__(n, None) for n in ("fcntl", "org", "python_socks")]`. Measured: the plants don't run, and `subprocess`, `copy` and `websockets.asyncio.client` all import (rc 0). The cost is that websockets can't use a SOCKS proxy, which the sender doesn't use.
+  2. Add `.pyw` and `._pth` to `_BASE_ROOT_BAD`.
+  3. Replace the base-root rule with an allowlist of the measured real root entries, as rg8 did for the venv root, so a namespace dir refuses.
+  4. Add a site-packages top-level allowlist, since an extra top-level module there is checked by nothing.
+  5. Add a test for each.
+- **Not measured:** names attempted during a real send (TLS connect, the CDP session), beyond the import of `websockets.asyncio.client`.
 
 ### [RG9-P2-1] The RG8-P1-1 (b)-(d) fences fall to the next spelling, and four more git verbs run a command (guard; Kenneth's hands)
 - **What:** Task 2's seat-local rows. Reach: the seat's own process and fenced files (bin/loops/guard.ps1 by `git apply`). For the send lane a guard rewrite moves the digest and sends refuse; for the fleet it disables the tripwire for later seats. Same class as the ruled r7 I-rows.

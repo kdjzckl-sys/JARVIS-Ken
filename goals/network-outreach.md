@@ -1454,3 +1454,31 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   `compass.md`/`memory.md`/`decisions/` untouched. Gate: `people=954/20 PASS, draftsToday=0/2
   FAIL` -- unchanged Kenneth's-action FAIL (send from the staged backlog). Files written:
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-22 (goal-run, 2nd invocation today).** Session flagged an active
+  handoff-pulse memory advisory (869 MB free / 1500 MB floor, 96% commit) at the top of this
+  invocation -- no subagents, workflows or renders started, direct tool calls only. No checklist
+  box open (12/12). Did not re-run the gate/people reconciliation the 1st invocation today
+  already closed (les-00071 bars re-sweeping unchanged state). Applied **les-00111** (seen
+  2026-11-21, confirmed by grep of `state.md` and this file to have never been cited by a
+  goal-run before, though the literal pattern appears inline in contact files themselves) to the
+  two most recent sourcing batches no goal-run entry had yet audited: 2026-11-21 01:29 (sourced
+  4: `clara-huang.md`, `joseph-sierotko.md`, `shigeo-sano.md`, `zakhar-azatian.md`) and 2026-11-21
+  16:14 (sourced 4: `christina-flynn.md`, `emily-filangieri.md`, `lucas-hudson.md`,
+  `mike-grekoski.md`). Opened all eight files directly rather than trusting the batch's own
+  self-report. **Zero defects: the one-door-per-house rule already held in both batches.** Mizuho
+  Americas (3 contacts in the 01:29 batch): only `joseph-sierotko.md` carries a draft (294 ch,
+  send 11-30); `clara-huang.md` and `shigeo-sano.md` are both explicitly `blocked_by:
+  joseph-sierotko` with no draft, each citing les-00111 by name in its own Touchpoints. Bank of
+  America (`christina-flynn.md`, `lucas-hudson.md`, both in the 16:14 batch): both
+  `blocked_by: pete-desantis.md`, no draft, les-00111 cited inline. Citi
+  (`emily-filangieri.md`, `mike-grekoski.md`, same batch): both `blocked_by: joshua-becker.md`,
+  no draft, les-00111 cited inline. `zakhar-azatian.md` (Be Hard, alt-ego lane) shares no house
+  with any other contact in either batch, so no gate applies -- correctly drafted. **A genuine
+  verification pass with a documented negative result** -- the lesson was already being honored
+  by the pipeline itself at draft time, this invocation is the first to confirm it from a
+  goal-run rather than take the batch's self-citation on faith -- not a new checklist box (none
+  open) and not a new draft (`draftsToday` still 0/2, unchanged -- no file was rewritten). Nothing
+  sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Gate FAIL remains Kenneth's action (send from
+  the staged backlog). Files written: `goals/network-outreach.md` (this addendum),
+  `areas/network/extro/state.md`.

@@ -1,0 +1,25 @@
+{
+  "topic": "email-us",
+  "messages": [
+    {
+      "to": "They named one real thing on the call before saying \"email me\"",
+      "subject": "about {thing} from our call",
+      "body": "Hi {first_name}, good catching up earlier. You mentioned {thing} eats the most time on your end. Does that happen weekly, or more like once a month? I've got {time1} or {time2} open this week if you want 20 minutes to walk through what fixing it would take.\n\nKenneth"
+    },
+    {
+      "to": "They handed the ask to someone else on their team before hanging up",
+      "subject": "following up on our call",
+      "body": "Hi {first_name}, thanks for pointing me to {company}. On the call, {prior_contact_first_name} mentioned {workflow_area} eats time when things get busy. I've got {time1} or {time2} this week if you want 20 minutes to see whether it's worth fixing.\n\nKenneth"
+    },
+    {
+      "to": "They gave nothing beyond \"email me\" before hanging up",
+      "subject": "short note after our call",
+      "body": "Hi {first_name}, following up like you asked. You mentioned things get busy enough that stuff slips through sometimes. Is that more of a daily thing, or does it come and go with the season? Happy to put 20 minutes on the calendar, {time1} or {time2}, if it's worth a look.\n\nKenneth"
+    },
+    {
+      "to": "One follow-up, days later, if the first email got no reply",
+      "subject": "circling back after our call",
+      "body": "Hi {first_name}, no worries if the timing's off, just circling back after we talked. Still happy to put 20 minutes on the calendar for {thing}, {time1} or {time2} this week if it's useful. If timing's still off, I'll leave it there.\n\nKenneth"
+    }
+  ]
+}
