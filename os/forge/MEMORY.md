@@ -539,6 +539,10 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - Status to JARVIS (jarvis-1a): os/forge/routed/2026-11-22-jarvis-regate9-status.md, plus the RG9-P1-2 heads-up. The message was HELD by that session (permission-mode mismatch) and NOT delivered, so Kenneth pastes the path.
   - TORQUE was told the gate is staged.
   - The chain at 715 MB was Chrome ~2.7 GB, claude x5 ~2.1 GB, node x39.
+- 2026-11-22 ~00:55: RAM recovered to 1,664 MB free and ram-floor passed. Two ultron instances are now running in parallel:
+  - the regate 9 resume, which checkpoints into the same audit file;
+  - the Resend forms gate.
+- 2026-11-22: bin/newsletter/send_issue.py:44 imports build ("the one list of issues"), so build.py's issue/date/preview logic is part of the Resend gate. TORQUE froze those parts; string edits stay OK (its build.py:327 em-dash fix checked, parses).
 - 2026-11-22: TORQUE's Resend forms gate (os/auctus/routed/2026-11-22-ultron-resend-forms.md) is staged as os/forge/routed/2026-11-22-ultron-auctus-resend-forms.md, with verdict to os/forge/audits/2026-11-22-auctus-resend-forms.md.
   - It adds to TORQUE's five questions: segment-only and unsubscribe/postal enforced in code; the ARMED Tuesday task as a headless broadcast; the Full-access key in user env via setx; and mailing arbitrary addresses from /subscribe.
   - NOT dispatched yet: it waits on RAM.

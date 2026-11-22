@@ -10,6 +10,8 @@
   - `api/_mail.js`, `api/contact.js`, `api/subscribe.js` (all written 11-22 00:04; site commit c0ff56a per TORQUE);
   - the `/contact` and `/subscribe` pages.
 - **JARVIS:** `bin/newsletter/send_issue.py` (00:09) and `bin/newsletter/ship-tuesday.ps1` (00:10). bin/newsletter is owned by auctus/TORQUE.
+  - **Also `bin/newsletter/build.py`:** `send_issue.py:44` does `import build`, "the one list of issues". Its issue list, its dates and its publish/preview logic decide what gets broadcast, so read them for Q7.
+  - TORQUE edited one banner string at build.py:327 around 00:50 on 11-22 (an em dash). That edit doesn't matter to the gate.
 - **Tests (16 offline):** TORQUE's scratch `C:\Users\lionelke\AppData\Local\Temp\claude\32982e8f934734f9\1a4d7ffe-8915-4c29-bffb-d014b9f5e4db\scratchpad\site\test_api.js`. Copy it to your own scratch to run it, then add the attack cases you want.
 
 ## Answer TORQUE's five, plus these

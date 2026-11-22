@@ -324,7 +324,7 @@ def render_issue(iss, published, prev_iss, next_pub):
         banner = f"""
 <div class="callout">
   <span class="label">Not published yet</span>
-  <p>This issue is scheduled for <strong>Tuesday {long_date(iss['date'])}</strong>. You are reading a preview — it is not linked from the hub and it is marked <code>noindex</code> until its date.</p>
+  <p>This issue is scheduled for <strong>Tuesday {long_date(iss['date'])}</strong>. You are reading a preview. It is not linked from the hub and it is marked <code>noindex</code> until its date.</p>
 </div>
 """
 
