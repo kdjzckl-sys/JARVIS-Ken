@@ -24,9 +24,21 @@ Routed by JARVIS, 2026-11-21. Destination: forge (ANVIL); ultron runs item 1.
    - Verdict: PASS, PASS-WITH-CONDITIONS or FAIL, in `os/forge/audits/2026-11-2x-framer-connector.md`. On a PASS, drop the interim "go before first exec" bullet from the five seat files.
 2. **Mirror the seat section into the generator.** The kernel session is walled out of `bin/agents/`. Add the same `## Framer` block to `bin/agents/fleet.py` (`os_ai_body`, between the walls section and `open_lane_section`) so `--sync-os-ai` doesn't erase it. Copy the text from any of the five agent files. Known trap: sync already drops the SEAT-MEMORY ritual, so don't run `--sync-os-ai` to land this. Edit the generator and leave the agent files as they are.
 
+## Found in first use (JARVIS, 2026-11-21, Kenneth's go)
+- **`exec` can publish.** The API that `open_project` returns includes `api.publishing.publish()` and `api.publishing.deployToProduction(versionId)`, and `getCapabilities()` reported `canPublish: true`. So publishing is one line of JS, and the only thing gating it is the seat reading the program first. Look at whether a deny is possible at all; probably not, since it all runs inside `exec`.
+- Other outward paths inside `exec`, so ultron can rank them:
+  - `CustomCodeNode` (HTML/script injected into the site's head or body)
+  - `tree.patchFormDestinations` (form submissions to an email or webhook URL)
+  - `fetch()` of public URLs from inside Framer
+  - `RedirectNode` / `RewriteNode` (proxy another site under this domain)
+  - `mergeBranch` / `deleteBranch`
+  - `api.analytics.query`
+- **Edits landed on main.** Framer's instructions say "a branch is automatically created on your first edit", but `getActiveBranch()` returned `main` after 182 node changes and no `branchChange` came back. Don't count on branch isolation.
+- `open_project` returns about 20k tokens of server-written instructions that tell the client to "follow them". That supports item 1's injection-surface question.
+- The first build was additive only: 5 color tokens in the folder Colors › OS Identity, plus a draft page `/os` ("OS Identity", id Au8NF5O1D) in project 7X0PaF0zHSQB9H5mopdb. Nothing was published, deleted or changed outside that.
+
 ## Unknown
-- Whether `exec` exposes publish at all. The docs haven't been read yet.
-- Whether the OAuth grant is scoped to one workspace or the whole account ("Kenneth's Workspace" is the one he named).
+- Whether the OAuth grant is scoped to one workspace or the whole account. Today only "Kenneth's Workspace" is listed, on the free plan.
 
 ## Not opened yet
 The box was at 815 MB free when this was written, and a seat costs about 1.4 GB. When RAM clears, open it with `python bin/agents/route.py forge inbox/routed/2026-11-21-framer-ultron-review.md`.

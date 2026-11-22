@@ -22,5 +22,5 @@
   "hold_after_fail_days": 3,
   "driver_model": "claude-sonnet-5",
   "driver_max_turns": 14,
-  "approved_at": "2026-11-21 17:00"
+  "approved_at": "2026-11-21 20:37"
 }
