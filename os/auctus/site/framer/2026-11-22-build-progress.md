@@ -25,6 +25,13 @@ Brief: `2026-11-21-framer-homepage-brief.md` (same folder).
 - [x] Calculator = code component LeakCalculator.tsx (port of live JS; defaults verified on canvas: $172,800 / $51,840 / 432 h / $71,280). 0 diagnostics.
 - Desktop height before calculator: 7,667 px. Phone layout broken until the responsive pass (grids stayed multi-column).
 
-## Next
-- [ ] Screenshots 1440/768/390, grade, write <date>-framer-rating.md
-- [ ] Design audit file, switch plan
+- [x] Responsive pass. Tablet breakpoint moved to 768. Final: desktop 7,994 / tablet 8,856 / phone ~10,150 px. Phone calculator opens on the result; phone hides inline Calendly (button instead).
+- [x] Slop 0.0 on all page text (1,543 words).
+- [x] Rating 8.6 (live 7.9): 2026-11-22-framer-rating.md. Audit: 2026-11-22-design-audit.md. Switch plan: 2026-11-22-switch-plan.md.
+
+## Next (owed)
+- [ ] Kenneth: Framer Preview check (5 items in the rating file).
+- [ ] Kenneth: JSON-LD go + the street-address call. Then TORQUE adds page-specific custom code.
+- [ ] Per-page screenshot audit WITH the design skills loaded (remote api.screenshot, no local RAM).
+- [ ] Four Leaks playbook download (Trust +1): needs Kenneth's OK to make it public.
+- [ ] Forms (/contact, /subscribe) only after ANVIL/Ultron's Resend gate. Don't touch the four surfaces before then.
