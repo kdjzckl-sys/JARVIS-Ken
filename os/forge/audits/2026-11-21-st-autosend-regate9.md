@@ -176,7 +176,29 @@ Reach: each plant needs a write into the venv or the uv base. Both are fenced by
 
 ## Task 3: suites
 
-PENDING. Not started. Plan on resume, one interpreter at a time, RAM checked before each: test_regate8, test_regate7, test_regate6_origin, then test_st_autosend with `Regate5Guard` (10 PowerShell workers) and `Regate8Probes` (4 scripts in parallel) run as separate steps. py -3 first, then the send venv.
+Runner: `ultron9/suites9r.ps1` + `run_suite9.py` (`-I -B`, one module at a time, free RAM checked before each, stop at 450 MB). Logs: `ultron9/suite9_<tag>_<module>.log`.
+
+**Excluded by me on every interpreter: the two tests that pass `--live`.** My hard limit says no `--live`, and I read that literally, refusal tests included:
+- `test_regate7.test_live_send_refuses_before_any_repo_import` runs `send-next --live` under a wrong-interpreter run.py;
+- `test_st_autosend.LiveQueue.test_main_refuses_before_the_ledger` calls `R.main(["send-next", "--live"])` with the ledger mocked.
+
+Each was verified by reading instead:
+- RG8-P3 holds. The skip is decided at test_regate7:291-292, before anything runs.
+- run.py:895 calls `live_queue_refusal` before the first `Ledger()` at :900. The other three LiveQueue tests exercise `live_queue_refusal` directly and pass.
+
+| Interpreter | test_regate8 | test_regate7 | test_regate6_origin | test_st_autosend (light) | Regate5Guard | Regate8Probes |
+|---|---|---|---|---|---|---|
+| py -3 (3.14.3) | 14 OK | 22 OK (1 excluded) | 26 OK | 135 OK (Regate5Guard, Regate8Probes, 1 excluded) | see below | see below |
+| send venv (3.11.15) | 14 OK | 22 OK (1 excluded) | 26 OK | 135 OK (same exclusions) | see below | see below |
+
+Free RAM swung between 515 and 1,282 MB during these runs. Something else on the box is drawing memory.
+
+**Regate5Guard and Regate8Probes: not run by me. I lean on the first run's 13:32 logs, by hash.** I checked twice under the ≥1,200 MB rule and read 1,299 MB and then 813 MB seconds apart. Ten PowerShell workers on a box swinging that hard is exactly how the last seat died. The proof that the 13:32 inputs are the inputs now (`ultron9/priorproof9.py`, read-only):
+- **the pinned set** (guard.ps1 included): the digest in the first run's `mbase9.out` (13:20) is 421168ea…, equal to my digest now. My per-file map equals ANVIL's 00:00 snapshot. ANVIL also matched all 19 files to the first run's 13:20 and 13:53 hashes, and 13:32 falls between them;
+- **`test_st_autosend.py`** (GUARD_ROWS live in it): last commit 940355eb at 12:22 on 11-21, working tree = HEAD, nothing untracked;
+- **`os/forge/probes/2026-11-21-regate8/`** (the scripts Regate8Probes runs): last commit bb411442 at 12:19, working tree = HEAD, nothing untracked.
+
+The 13:24-13:32 logs (`os/forge/probes/2026-11-21-regate9-prior/{py3,venv}_test_st_autosend.log`) read **Ran 138, OK** on both interpreters, and that 138 includes both classes. The residue: identical bytes are proven, an identical environment is not. Both classes call the live guard through powershell.exe, so a change to PowerShell itself since 13:32 would not show here. I rate that remote. It is why the verdict says "by hash" rather than "re-run".
 
 ## Task 4: rulings on the brief's items
 

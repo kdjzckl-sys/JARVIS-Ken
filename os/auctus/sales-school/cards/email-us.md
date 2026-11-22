@@ -17,7 +17,7 @@ Topic: email-us · built 2026-11-21 · sources read: 5
 - Cognism's SDR playbook gives the same move in different words: "Yes, of course I can send you an email! What in particular would you like me to include in the email?" Its SDR says the real goal of the question is getting back on the phone, not the email landing well on its own (Cognism / Ilse Van Rensburg, practitioner, published 2025-10-09, updated 2026-04-16) [3].
 - Apollo's objection playbook calls "send me an email" "a channel stall, not a rejection," and sets a concrete standard: send within 60 minutes, write a subject line that references the call and whatever the prospect said mattered, and close with two specific times rather than an open "let me know" (Apollo, practitioner, published 2026-06-15) [4].
 - Across 132,000+ cold emails Gong reviewed, using ROI language cut success rates by 15%, and a separate 304,174-email sample found a single direct, low-friction ask outperformed every other close line tested on meetings booked within 10 days (Gong / Jonathan Costet, data, n=132,000+ / n=304,174, published 2021-12-14, updated 2026-03-06) [5].
-- The same dataset found won deals averaged 8.21 emails exchanged per week against 1.87 for lost deals. Staying in the thread after the first note, not one drop and a long wait, is what the winning side's pattern looked like (Gong / Jonathan Costet, data, published 2021-12-14, updated 2026-03-06) [5].
+- A separate, unsized chart on the same Gong page tracks email volume inside deals already in motion: won deals averaged 8.21 emails exchanged per week against 1.87 for lost deals. That's a measure of in-deal email volume, not cold or post-call follow-up, and it carries no sample size (Gong / Jonathan Costet, data, published 2021-12-14, updated 2026-03-06) [5]. It doesn't argue for more follow-up here. This card's own rule stays at one.
 
 ## Talk tracks
 Each phone line is short enough to say in one breath. Each email is under 90 words, built only from what the call produced, no price, no claim about Auctus Kenneth can't back (OFFER.md). The same text is held in `cards/email-us.emails.json`.
@@ -27,15 +27,15 @@ Each phone line is short enough to say in one breath. Each email is under 90 wor
 **On the phone, if they won't give more than that.** "No problem, I'll keep it short. What's the best email, and is that you, or is it someone else on your team who should see it?"
 
 **Email: when they named one real thing on the call.** Subject: about {thing} from our call.
-Hi {first_name}, good catching up earlier. You mentioned {thing} eats the most time on your end. Does that happen weekly, or more like once a month? I've got {time1} or {time2} open this week if you want 20 minutes to walk through what fixing it would take.
+Hi {first_name}, thanks for the time on the phone earlier. You mentioned {thing} eats the most time on your end. Does that happen weekly, or more like once a month? I've got {time1} or {time2} open this week if you want 20 minutes to walk through what fixing it would take.
 Kenneth
 
-**Email: when they handed the ask to someone else.** Subject: following up on our call.
-Hi {first_name}, thanks for pointing me to {company}. On the call, {prior_contact_first_name} mentioned {workflow_area} eats time when things get busy. I've got {time1} or {time2} this week if you want 20 minutes to see whether it's worth fixing.
+**Email: when they handed the ask to someone else, and this is the first time Kenneth is writing to that person.** Subject: {prior_contact_first_name} suggested I write you.
+Hi {first_name}, I spoke with {prior_contact_first_name} today and they said you're the right person for {workflow_area}. Is that something that eats time on your end regularly, or only at certain points?
 Kenneth
 
 **Email: when they gave nothing beyond "email me" before hanging up.** Subject: short note after our call.
-Hi {first_name}, following up like you asked. You mentioned things get busy enough that stuff slips through sometimes. Is that more of a daily thing, or does it come and go with the season? Happy to put 20 minutes on the calendar, {time1} or {time2}, if it's worth a look.
+Hi {first_name}, you asked me to send a note, so here it is, short. I help owner-run firms take routine follow-up off the team's plate. Is there one workflow that eats the most time on your end? Happy to put 20 minutes on the calendar, {time1} or {time2}, once I know what it is.
 Kenneth
 
 **Email: one follow-up, days later, if the first got no reply.** Subject: circling back after our call.
