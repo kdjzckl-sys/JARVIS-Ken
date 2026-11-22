@@ -33,7 +33,11 @@
    - whether the trap or EAP changes can swallow a send failure, or report a send that didn't happen;
    - whether the lock can wedge after a crash and silently skip every future issue (and what clears it).
 3. Is the site patch correct and safe for Kenneth to push? Remember that `ship-tuesday` pushes main headless.
-4. What is still owed before a full PASS. Expect P0-1, P1-2 (Kenneth's half), P1-3 and the decision record; confirm or correct that list.
+4. **A cross-finding from regate 9** (`os/forge/audits/2026-11-21-st-autosend-regate9.md`, RG9-P1-3):
+   - 29 of the 42 scheduled-task script paths are writable past the guard, and `bin/newsletter/ship-tuesday.ps1` (JARVIS-Newsletter-Ship) is one of them.
+   - The Resend key sits in the same user environment, and `setx` / HKCU\Environment writes pass the guard.
+   - Rule on what that means for Tuesday's run: a seat-written ship-tuesday, or a seat-planted env, mailing anything to the segment. Say what fence or check closes it before 05:45, and who owns it. The deny lines are JARVIS's; the guard needs Kenneth's hands.
+5. What is still owed before a full PASS. Expect P0-1, P1-2 (Kenneth's half), P1-3 and the decision record; confirm or correct that list.
 
 ## Limits
 
