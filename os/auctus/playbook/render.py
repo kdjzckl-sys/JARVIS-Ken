@@ -512,6 +512,8 @@ td { border-bottom: 1px solid var(--rule); }
 @page cover { @bottom-left { content: none; } @bottom-right { content: none; } }
 @page back { @bottom-left { content: none; } @bottom-right { content: none; } }
 p, li { orphans: 3; widows: 3; }
+.endnotes p, .endnotes li { font-size: 8.4pt; line-height: 1.4; margin-top: 3px; margin-bottom: 3px; }
+.endnotes ol, .endnotes ul { padding-left: 18px; }
 h2 + p, h3 + p, h2 + ul, h3 + ul, h2 + ol, h3 + ol { break-before: avoid; }
 """
 
@@ -577,6 +579,8 @@ def to_html(md: str, title: str, final: bool, meta: dict | None = None, company:
     h1 = H.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else title
     if m:
         body = body[m.end():]
+    # Sources read as endnotes: smaller type from the Sources heading to the next h2 (or the end).
+    body = re.sub(r"(<h2>[^<]*Sources[^<]*</h2>)(.*?)(?=<h2>|\Z)", r'\1<div class="endnotes">\2</div>', body, flags=re.S)
     page = cover_html(meta, h1, final, company) + toc_html(body) + body + back_html(meta.get("slug", ""), meta)
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>{H.escape(title)}</title>"
             f"<style>{CSS}</style></head><body>{page}</body></html>")
@@ -652,11 +656,14 @@ def render(md: str, name: str, final: bool, meta: dict | None = None, company: s
     except ImportError:
         print("  pymupdf missing: page breaks kept as written")
         passes = 1
-    dropped: set[int] = set()
-    for _ in range(passes):
+    def tight(step: int) -> str:   # endnote type, one notch per step; used only to pull a short tail back
+        return ("" if not step else "<style>.endnotes p, .endnotes li { font-size: %.1fpt; line-height: %.2f; "
+                "margin-top: 2px; margin-bottom: 2px; }</style>" % (8.4 - 0.3 * step, 1.4 - 0.05 * step))
+
+    def print_pdf(dropped: set[int], step: int) -> None:
         out = re.sub(r'<div class="pb" data-pb="(\d+)"></div>',
                      lambda m: "" if int(m.group(1)) in dropped else m.group(0), html)
-        page.write_text(out, encoding="utf-8")
+        page.write_text(out.replace("</head>", tight(step) + "</head>", 1), encoding="utf-8")
         if pdf.exists():
             pdf.unlink()
         subprocess.run([edge(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=10000",
@@ -664,15 +671,32 @@ def render(md: str, name: str, final: bool, meta: dict | None = None, company: s
                        capture_output=True, timeout=300)
         if not pdf.exists() or pdf.stat().st_size < 5000:
             raise SystemExit(f"PDF not written: {pdf}")
-        if passes == 1:
-            break
+
+    dropped: set[int] = set()
+    print_pdf(dropped, 0)
+    if passes == 1:
+        return pdf
+    for _ in range(passes):                      # 1. soften breaks that leave a page under FILL_MIN
         new, fills = underfilled_breaks(pdf, after, dropped)
         if not new:
-            low = [f"p{k + 1} {f:.0%}" for k, f in enumerate(fills[1:-2], start=1) if f < FILL_MIN]
-            print(f"  {len(fills)} pages; {len(dropped)} of {len(after)} page breaks softened"
-                  + (f"; under {FILL_MIN:.0%} and not a break: {', '.join(low)}" if low else ""))
             break
         dropped |= new
+        print_pdf(dropped, 0)
+    step, base = 0, len(fills)                   # 2. a last body page under 25% (endnotes spilling): tighten notes
+    while len(fills) > 3 and fills[-2] < 0.25 and step < 3:
+        step += 1
+        print_pdf(dropped, step)
+        fills = underfilled_breaks(pdf, after, dropped)[1]
+        if len(fills) < base:
+            break
+    if step and len(fills) >= base:              # tightening didn't remove the page: keep the normal notes
+        step = 0
+        print_pdf(dropped, 0)
+        fills = underfilled_breaks(pdf, after, dropped)[1]
+    low = [f"p{k + 1} {f:.0%}" for k, f in enumerate(fills[1:-1], start=1) if f < FILL_MIN]
+    print(f"  {len(fills)} pages; {len(dropped)} of {len(after)} page breaks softened"
+          + (f"; endnotes tightened {step} step(s)" if step else "")
+          + (f"; pages under {FILL_MIN:.0%}: {', '.join(low)}" if low else ""))
     return pdf
 
 
