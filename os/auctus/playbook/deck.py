@@ -140,6 +140,38 @@ p, li, td, th { font-size: 16pt; }
 .back .link { color: var(--green); font-weight: 700; }
 .sources h2 { font-size: 20pt; }
 .sources .list p { color: var(--ink); }
+/* ---- Fit pass (2026-11-21, Kenneth: "fix formatting on the slides"). A long statement steps down a size; worksheet
+   blanks never break inside a cell; FIT_JS shrinks a slide only when its measured content would reach the footer. */
+.statement .big.long { font-size: 26pt; line-height: 1.25; margin-top: 1.1in; }
+.statement .big.xlong { font-size: 22pt; line-height: 1.3; margin-top: 0.8in; }
+.table td.fill { white-space: nowrap; }
+.table td.fill .blank, .table .blank { min-width: 0.8in; }
+"""
+
+# Runs in the page before Edge prints it (same engine that lays the slide out). For each slide, the lowest edge of any
+# in-flow content must sit 0.14in above the footer rule; if it doesn't, zoom the slide's content down in 2% steps, no
+# further than 80%. data-fit records the zoom used, data-over the overflow left (inches; > 0 = still too long).
+FIT_JS = """
+(function () {
+  var IN = 96, FLOOR = 0.8;
+  document.querySelectorAll('section.s').forEach(function (s) {
+    var f = s.querySelector(':scope > .fit'); if (!f) return;
+    var foot = s.querySelector(':scope > .foot');
+    function limit() { return (foot ? foot.getBoundingClientRect().top : s.getBoundingClientRect().bottom) - 0.14 * IN; }
+    function bottom() {
+      var b = -1e9;
+      f.querySelectorAll('*').forEach(function (e) {
+        if (getComputedStyle(e).position === 'absolute') return;
+        var r = e.getBoundingClientRect(); if (r.width || r.height) b = Math.max(b, r.bottom);
+      });
+      return b;
+    }
+    var z = 1;
+    while (bottom() > limit() && z > FLOOR + 1e-9) { z = Math.round((z - 0.02) * 100) / 100; f.style.zoom = z; }
+    s.setAttribute('data-fit', z);
+    s.setAttribute('data-over', ((bottom() - limit()) / IN).toFixed(2));
+  });
+})();
 """
 
 
@@ -207,7 +239,9 @@ def slide(kind: str, body: list[str]) -> tuple[str, bool]:
         return (f'<div class="k">{I(t[0])}</div><div class="t">{I(t[1])}</div>' + (f"<p>{I(t[2])}</p>" if t[2] else "")), True
     if kind == "statement":
         t = texts(body) + [""]
-        return f'<div class="big">{I(t[0])}</div>' + (f"<p>{I(t[1])}</p>" if t[1] else ""), False
+        n = len(re.sub(r"[*`]", "", t[0]))
+        size = " xlong" if n > 230 else (" long" if n > 160 else "")
+        return f'<div class="big{size}">{I(t[0])}</div>' + (f"<p>{I(t[1])}</p>" if t[1] else ""), False
     if kind == "number":
         t = texts(body) + ["", ""]
         src = re.sub(r"(?i)^source:\s*", "", t[2])
@@ -238,7 +272,9 @@ def slide(kind: str, body: list[str]) -> tuple[str, bool]:
     if kind == "table":
         tbl = [ln for ln in rest if ln.strip().startswith("|")]
         after = [ln.strip() for ln in rest if ln.strip() and not ln.strip().startswith("|")]
-        return head + R.md_html("\n".join(tbl)) + "".join(f'<div class="after">{I(a)}</div>' for a in after), False
+        table = re.sub(r'<td>((?:(?!</td>).)*?class="blank"(?:(?!</td>).)*?)</td>', r'<td class="fill">\1</td>',
+                       R.md_html("\n".join(tbl)))
+        return head + table + "".join(f'<div class="after">{I(a)}</div>' for a in after), False
     # points / steps: plain list lines, numbering stripped (CSS numbers steps)
     items = [re.sub(r"^(?:[-*]|\d+[.)])\s+", "", ln) for ln in texts(rest)]
     tag = "ol" if kind == "steps" else "ul"
@@ -255,11 +291,24 @@ def sources_slides(slug: str) -> list[str]:
         return []
     items = [re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", ln).strip() for ln in m.group(1).splitlines() if ln.strip()]
     items = [i for i in items if len(i) > 8]
-    pages, per = [], 22
-    for k in range(0, len(items), per):
-        part = items[k:k + per]
-        pages.append('<h2>Sources</h2><div class="list">' + "".join(f"<p>{R.inline(i)}</p>" for i in part) + "</div>")
-    return pages
+    if not items:
+        return []
+    # Paginate by length, not item count: one slide holds about 3,300 characters or 18 entries at 9.5pt in two
+    # columns (measured 2026-11-21: 3,821 chars fit with 0.33in to spare, 4,316 ran into the footer). Balance pages.
+    budget, cap = 3300, 18
+    total = sum(len(i) for i in items)
+    n_pages = max(-(-total // budget), -(-len(items) // cap))
+    target, parts, cur, size = total / n_pages, [], [], 0
+    for i in items:
+        if cur and (size + len(i) / 2 > target or len(cur) >= cap) and len(parts) < n_pages - 1:
+            parts.append(cur)
+            cur, size = [], 0
+        cur.append(i)
+        size += len(i)
+    parts.append(cur)
+    title = lambda k: "Sources" if len(parts) == 1 else f"Sources ({k + 1} of {len(parts)})"
+    return [f'<h2>{title(k)}</h2><div class="list">' + "".join(f"<p>{R.inline(i)}</p>" for i in part) + "</div>"
+            for k, part in enumerate(parts)]
 
 
 def build(path: Path, final: bool) -> Path:
@@ -273,7 +322,7 @@ def build(path: Path, final: bool) -> Path:
         nonlocal n
         n += 1
         foot = f'<div class="foot"><span>Auctus Systems &amp; Ops</span><span>{n} / {total}</span></div>'
-        return f'<section class="s {cls}{" dark" if dark else ""}">{inner}{foot}</section>'
+        return f'<section class="s {cls}{" dark" if dark else ""}"><div class="fit">{inner}</div>{foot}</section>'
 
     cover = ((f'<img class="logo" src="{logo}" alt="Auctus Systems &amp; Ops">' if logo else "")
              + ("" if final else '<div class="draft">Draft</div>')
@@ -294,7 +343,7 @@ def build(path: Path, final: bool) -> Path:
     for pg in sources_slides(slug):
         out.append(wrap(pg, "sources", False))
     html = (f"<!doctype html><html><head><meta charset='utf-8'><title>{H.escape(meta.get('title', slug))}</title>"
-            f"<style>{CSS}</style></head><body>{''.join(out)}</body></html>")
+            f"<style>{CSS}</style></head><body>{''.join(out)}<script>{FIT_JS}</script></body></html>")
     OUTDIR.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="deck-"))
     page = tmp / "deck.html"
