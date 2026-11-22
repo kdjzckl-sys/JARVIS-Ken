@@ -9,7 +9,7 @@
     {
       "to": "No hire or location signal, but a real pattern in their public reviews",
       "subject": "something in your reviews",
-      "body": "Hi {first_name}, read through a chunk of {company}'s recent reviews. A few mention waiting longer than expected on a callback. Is that something you've noticed too, or does it read differently from where you sit?\n\nKenneth"
+      "body": "Hi {first_name}, read through a chunk of {company}'s recent reviews. A few mention {review_pattern}. Is that something you've noticed too, or does it read differently from where you sit?\n\nKenneth"
     },
     {
       "to": "A first email got no reply after a few days",
