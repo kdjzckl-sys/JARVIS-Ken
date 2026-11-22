@@ -38,7 +38,9 @@ Everything was read-only on the repo. No `--live`, no arm variable, no ledger wr
   - writethrough.py and venv-pin.json moved in rg8 and not since. The other 13 are unchanged since rg7.
 - **MANIFEST.json** on disk reads 59f29c63 and self-verifies. The pin reads NOT LIVE.
 
-PENDING (suites, probes, sandboxes)
+- **Sandboxes** (2026-11-22, scratch only: `ultron9/sb9*`, a stand-in `GIT_CONFIG_GLOBAL`, a dummy `bin/loops/guard.ps1` that reads `EVIL` when the payload ran). I copied the first run's `sandbox9.sh`, `9b`, `9c`, `9d` out of the probes dir after reading them, and re-ran all four. git 2.53.0.windows.2, git-lfs 3.7.1. Results are in Task 2.
+
+PENDING (suites, guard probes)
 
 ## Task 1: the RG8 fix items, against what I asked for
 

@@ -1,0 +1,35 @@
+{
+  "topic": "email-follow-up",
+  "messages": [
+    {
+      "to": "Day 2 of the sequence: the first follow-up, a real question about the thing the first email raised",
+      "subject": "one more question",
+      "body": "Hi {first_name}, wanted to come back to {detail} from my last note. How does your team handle it right now: does someone already track it, or does it mostly get handled case by case? Genuinely curious how that works day to day at a firm your size.\n\nKenneth"
+    },
+    {
+      "to": "Day 3 of the sequence: asking who the right person is, in case it isn't the recipient",
+      "subject": "right person?",
+      "body": "Hi {first_name}, short one. If {workflow_area} isn't something you handle directly, who on your team would be the right person to ask? Happy to reach out to them instead, and either way, thanks for reading.\n\nKenneth"
+    },
+    {
+      "to": "Day 5 of the sequence: offering something useful (notes from research), no pitch",
+      "subject": "notes if useful",
+      "body": "Hi {first_name}, I've been reading through a lot of {industry} reviews to see where {customer_word} get frustrated with {workflow_area}. Put together some short notes on the patterns. Happy to send it over if it would help.\n\nKenneth"
+    },
+    {
+      "to": "Day 7 of the sequence: sharing an observation and asking if it matches their experience",
+      "subject": "a pattern I keep seeing",
+      "body": "Hi {first_name}, something I keep noticing: when {customer_word} complain about {workflow_area}, it's rarely about the work itself. It's usually that nobody followed up, or {leak_detail}. Does that match what you see on your end, or does it look different from where you sit?\n\nKenneth"
+    },
+    {
+      "to": "Day 8 of the sequence: the one soft call invite allowed in the whole sequence",
+      "subject": "open to a short call?",
+      "body": "Hi {first_name}, I'd like to hear how you think about {workflow_area}. If you're open to a short call sometime, I'd enjoy comparing notes, no pitch, just a conversation. Would {day1} or {day2} afternoon work, or is there a better time for you?\n\nKenneth"
+    },
+    {
+      "to": "Day 10 of the sequence: the graceful close, leaving the door open with no reply",
+      "subject": "last note",
+      "body": "Hi {first_name}, I'll leave it here so I'm not filling up your inbox. If {workflow_area} ever comes up and you want to compare notes, I'm easy to reach, just reply here anytime. Hope the rest of your year goes well.\n\nKenneth"
+    }
+  ]
+}
