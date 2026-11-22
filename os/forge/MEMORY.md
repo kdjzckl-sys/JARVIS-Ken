@@ -543,6 +543,14 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
   - the regate 9 resume, which checkpoints into the same audit file;
   - the Resend forms gate.
 - 2026-11-22: bin/newsletter/send_issue.py:44 imports build ("the one list of issues"), so build.py's issue/date/preview logic is part of the Resend gate. TORQUE froze those parts; string edits stay OK (its build.py:327 em-dash fix checked, parses).
+- 2026-11-22 ~01:15: Resend gate = PASS-WITH-FIXES, P0 1 · P1 3 · P2 5 · P3 5 (os/forge/audits/2026-11-22-auctus-resend-forms.md).
+  - The premise was stale: Kenneth set the keys and the lane went LIVE ~00:45, before the gate. ANVIL verified this: User env has RESEND_API_KEY (len 36), the segment id and NEWSLETTER_FROM; the site is at b9b03e5.
+  - JARVIS-Newsletter-Ship's next run is Tue 11-24 05:46:21 (05:45 + PT3M; not 06:45). It broadcasts Issue 13 headless. Its last run on 11-17 returned 1.
+  - P0-1 is an exposed, undeleted Resend key (see setup doc "OWED by Kenneth").
+  - P1-1: send_issue ignores build.py `hold`. P1-2: one Full key in the User env. P1-3: /subscribe mails attacker text to any address.
+  - Fix brief to TORQUE: os/forge/routed/2026-11-22-torque-resend-fixes.md. The freeze is lifted for the fix list only.
+  - Ledger and Vision lines go to BALLAST (owns areas/learning): os/forge/routed/2026-11-22-ballast-ultron-ledger-lines.md. Staged, with no seat opened because of RAM.
+  - The bus escalation is NOT sent, because runtime/ is outside ANVIL's walls; Kenneth was told directly.
 - 2026-11-22: TORQUE's Resend forms gate (os/auctus/routed/2026-11-22-ultron-resend-forms.md) is staged as os/forge/routed/2026-11-22-ultron-auctus-resend-forms.md, with verdict to os/forge/audits/2026-11-22-auctus-resend-forms.md.
   - It adds to TORQUE's five questions: segment-only and unsubscribe/postal enforced in code; the ARMED Tuesday task as a headless broadcast; the Full-access key in user env via setx; and mailing arbitrary addresses from /subscribe.
   - NOT dispatched yet: it waits on RAM.

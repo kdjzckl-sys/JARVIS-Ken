@@ -1,0 +1,45 @@
+{
+  "topic": "reply-handling",
+  "messages": [
+    {
+      "to": "Reply is curious or positive, something like \"interesting, tell me more\"",
+      "subject": "happy to explain",
+      "body": "Hi {first_name}, good question. I'm a one-person shop, I go into a business, find where calls or follow-up slip, and build something small with AI to catch it. No pitch, just curious, does {workflow_area} ever get missed when things get busy on your end?\n\nKenneth"
+    },
+    {
+      "to": "Reply asks flatly what this is, with little context",
+      "subject": "short answer",
+      "body": "Hi {first_name}, fair question. I'm Kenneth, I run a small firm that fixes the parts of a business that get missed when it's busy, a missed call, a slow follow-up, that kind of thing, and builds the fix with AI. Curious if that's ever a problem for you.\n\nKenneth"
+    },
+    {
+      "to": "Reply asks the price before anything else",
+      "subject": "on price",
+      "body": "Hi {first_name}, happy to give you a real number, it depends on a couple things about your setup and I don't want to guess over email. Would {day1} or {day2} afternoon work for a short call? I'll ask a few questions and tell you the number straight, and whether it's worth doing at all.\n\nKenneth"
+    },
+    {
+      "to": "Reply says it's not a good time, check back later",
+      "subject": "works for me",
+      "body": "Hi {first_name}, no problem at all. Is there a particular time that's better, after a season ends, after a new hire starts, something like that? I'd rather put a real date on my own calendar than guess when to come back.\n\nKenneth"
+    },
+    {
+      "to": "Reply asks to send more info without committing to anything",
+      "subject": "short version",
+      "body": "Hi {first_name}, happy to. Short version: I look at where calls or follow-up get missed and build something small with AI to catch it. Before I send anything useful, what's the part of your day that eats the most time right now?\n\nKenneth"
+    },
+    {
+      "to": "Reply says this isn't their area or they're not the right contact",
+      "subject": "who's the right person",
+      "body": "Hi {first_name}, appreciate you saying so. Who on your team handles {workflow_area}? Happy to reach out to them directly, or if you'd rather make the intro yourself, that works too.\n\nKenneth"
+    },
+    {
+      "to": "Reply is a polite decline, \"not interested\" or similar",
+      "subject": "totally fair",
+      "body": "Hi {first_name}, totally fair, thanks for the honest answer. One quick thing: is it that the timing's off, or {workflow_area} just isn't a priority right now? Either way, I won't keep emailing.\n\nKenneth"
+    },
+    {
+      "to": "Reply raises an objection: already has a solution, or tried AI/ChatGPT before",
+      "subject": "makes sense",
+      "body": "Hi {first_name}, makes sense, sounds like you've already looked at this. Curious, how's that working for the stuff that still slips through? If it's solid, no need to talk. If something still falls through the cracks, I'd like to hear what it is.\n\nKenneth"
+    }
+  ]
+}
