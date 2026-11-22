@@ -1,0 +1,33 @@
+{
+  "id": "torque-sales-school",
+  "os": "auctus",
+  "operator": "maverick",
+  "what": "Auctus sales school: one researched, refuted and graded card per sales skill (gatekeeper, 'email us', booking, discovery, price, closing the diagnostic...), the compiled sales playbook and a maverick drill. Failed cards rebuild next run, passed cards refresh after 30 days. Drafts only",
+  "workflow": "os/auctus/workflows/sales-school.js",
+  "args": {
+    "today": "{today}",
+    "max_topics": 18,
+    "refresh_days": 30
+  },
+  "cadence": {
+    "daily": true,
+    "at": "21:00",
+    "window_hours": 10
+  },
+  "min_interval_days": 1,
+  "wall_clock_min": 150,
+  "outputs": [
+    {
+      "path": "os/auctus/sales-school/runs/{today}.md",
+      "min_bytes": 600,
+      "must_contain": "Sales school run"
+    }
+  ],
+  "measured": "not yet run. Estimate: first run about 18 researchers + 18-30 opus checks + fixes + 3 clerks, roughly 45-60 agents at the measured ~$0.27 per agent = $12-16, up to ~2x for research-heavy agents. Later runs rebuild only failed, unchecked or 30-day-stale cards: a few dollars, near $0 when nothing is owed",
+  "class": "A",
+  "class_reason": "Inputs are public web pages plus cohort tape numbers and Auctus offer facts (no prospect PII), but it is Auctus-adjacent and the revolver's P1-1 identity gap blocks every Auctus payload, so it runs inside the Anthropic lane only.",
+  "approved_by_kenneth": false,
+  "max_budget_usd": null,
+  "approval_ref": "os/auctus/sales-school/README.md",
+  "cadence_note": "Kenneth 2026-11-21: 'learn sales ... in 24 hrs'. The first run builds all 18 cards in one go (about 1.5-2.5 h wall clock); daily runs after it heal and refresh. 21:00 start keeps clear of the 04:00-17:00 loops."
+}
