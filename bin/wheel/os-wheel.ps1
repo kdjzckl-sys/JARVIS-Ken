@@ -5,7 +5,7 @@
 #   up/down, k/j, w/s   spin the wheel
 #   1-6                 jump to an OS (6 = JARVIS, the kernel)
 #   enter               open that OS's console (torque / prism / outcry / anvil / ballast),
-#                       or a Claude Code session at the repo root for JARVIS.
+#                       or a Codex session at the repo root for JARVIS.
 #                       ANVIL spins a second wheel first (venture-wheel.ps1); esc there comes back here
 #   esc, q, space       close the wheel and drop to the prompt
 #
@@ -183,8 +183,10 @@ while ($true) {
     $goal = if ($o.Target) { "$($o.Metric) $ARR $($o.Target)" } else { $o.Metric }
     Write-Host "$(Rgb $o.Accent)$PTR $($o.Code)$RST $GREY$MID $goal$RST"
     if ($launch -eq 'jarvis') {
-        # the kernel has no console of its own -- JARVIS is a Claude Code session at the repo root
-        Push-Location $Root; try { & claude } finally { Pop-Location }
+        # The kernel is the general JARVIS session at the repo root.
+        Push-Location $Root
+        try { & codex --sandbox workspace-write --ask-for-approval on-request }
+        finally { Pop-Location }
         break
     }
     & $launch

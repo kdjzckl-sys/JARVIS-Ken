@@ -11,7 +11,7 @@
     python bin/agents/fleet.py --install-consoles   # then type `torque` etc. anywhere
     torque | prism | outcry | anvil | ballast   # one session scoped to that OS
     anvil                                # spins the venture wheel first, then opens the pick
-                                         #   (NORMAL SESSION card = plain `claude`, no agent/walls)
+                                         #   (NORMAL SESSION card = general read-only Codex)
     anvil --venture warrant              # skip the wheel: ANVIL on one venture
     anvil --venture alt-ego              # a venture another OS owns opens THAT console (prism)
     anvil --venture holdfast --greenlight   # pitch it to the Pitch Council (/greenlight)
@@ -506,9 +506,27 @@ def venture_session(vid: str, greenlight: bool, ros: list[dict], r: dict):
     return owner, brief
 
 
-def run_console(key: str, ros: list[dict], remote: bool, dry: bool, venture: str | None = None,
+def run_codex_console(prompt: str, dry: bool) -> int:
+    """Open a read-only console with its own Codex sign-in and settings."""
+    home = Path.home() / ".jarvis" / "codex-consoles"
+    executable_name = "codex.exe" if os.name == "nt" else "codex"
+    executable = shutil.which(executable_name)
+    cmd = [executable or executable_name, "--sandbox", "read-only",
+           "--ask-for-approval", "never", "--disable", "apps",
+           "--disable", "plugins", "--disable", "hooks", prompt]
+    if dry:
+        print(f"  CODEX_HOME={home}")
+        print("  would run: " + json.dumps(cmd))
+        return 0
+    if not executable:
+        print(f"Install the native {executable_name} CLI and put it on PATH.")
+        return 2
+    return subprocess.call(cmd, cwd=str(REPO), env={**os.environ, "CODEX_HOME": str(home)})
+
+
+def run_console(key: str, ros: list[dict], dry: bool, venture: str | None = None,
                 greenlight: bool = False, plain: bool = False) -> int:
-    """Open the OS AI: its own agent + its own walls, in this terminal."""
+    """Open a read-only Codex session with the selected OS brief."""
     r = resolve_os(key, ros)
     if not r or r["os"] == "kernel":
         print("Unknown OS %r. Consoles: %s" % (key, ", ".join(
@@ -521,8 +539,7 @@ def run_console(key: str, ros: list[dict], remote: bool, dry: bool, venture: str
         if pick and pick.get("action") == "abort":
             return 130
         if pick and pick.get("action") == "session":
-            # NORMAL SESSION card: plain Claude Code at the repo root -- no agent, no walls
-            return subprocess.call(["claude"], cwd=str(REPO))
+            return run_codex_console("Open a general JARVIS session. Read the root instructions.", dry)
         if pick and pick.get("action") in ("open", "greenlight", "new"):
             venture, greenlight = pick.get("id") or None, pick["action"] == "greenlight"
     prompt = None
@@ -532,20 +549,15 @@ def run_console(key: str, ros: list[dict], remote: bool, dry: bool, venture: str
             return 2
     name = r["codename"]
     agent = name.lower()
-    wall = REPO / "os" / r["os"] / "walls.settings.json"
-    if not (AGENTS_DIR / f"{agent}.md").exists() or not wall.exists():
-        print("  %s has no agent/walls yet -- run: python bin/agents/fleet.py --sync-os-ai" % name)
+    if not (AGENTS_DIR / f"{agent}.md").exists():
+        print("  %s has no OS brief yet -- run: python bin/agents/fleet.py --sync-os-ai" % name)
         return 2
-    label = "%s-%s" % (name, venture) if venture else name
-    cmd = ["claude", "--agent", agent, "--settings", str(wall), "--name", label]
-    if remote:
-        cmd += ["--remote-control", label]
+    brief = (f"Open {name} in read-only mode. Read .claude/agents/{agent}.md, "
+             f"os/{r['os']}/MEMORY.md, and the root instructions. "
+             "Summarize the current state. Keep proposed changes and drafts in the conversation.")
     if prompt:
-        cmd.append(prompt)
-    if dry:
-        print("  would run: " + " ".join(cmd))
-        return 0
-    return subprocess.call(cmd, cwd=str(REPO))
+        brief += "\n\n" + prompt
+    return run_codex_console(brief, dry)
 
 
 def install_consoles(ros: list[dict]) -> int:
@@ -597,7 +609,7 @@ def main() -> int:
     if a.install_consoles:
         return install_consoles(ros)
     if a.console:
-        return run_console(a.console, ros, remote=not a.local, dry=a.dry_run,
+        return run_console(a.console, ros, dry=a.dry_run,
                            venture=a.venture, greenlight=a.greenlight, plain=a.plain)
     known = {x for r in ros for x in r["agents"]}
     want: list[str] = list(a.agents)
