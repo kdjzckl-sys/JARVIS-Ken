@@ -36,9 +36,38 @@ codex mcp list
 
 Restart Codex and ask it to call `calendar_accounts` to confirm dry-run mode and report account availability. The cloud test verified server initialization, tool discovery, and dry-run mode. Verify account access under the Windows account that owns the existing calendar configuration. Remove this registration with `codex mcp remove jarvis-calendar` when you switch back.
 
+## Stage the other nine MCP integrations
+
+Use [the Codex MCP template](codex-mcp.template.toml) from this branch. Copy the desired tables into the general Codex profile's `config.toml`. If a server is already registered, update its existing table to avoid duplicate definitions. Keep the calendar registration above and keep the read-only consoles' separate profile free of MCP registrations. Set each stdio server's `cwd` to your checkout path.
+
+Install the locked Node dependencies from the JARVIS root.
+
+```powershell
+foreach ($package in @('mcp-servers', 'jarvis-mcp-calendly', 'jarvis-mcp-linkedin', 'jarvis-mcp-instagram', 'jarvis-mcp-vercel')) {
+    npm ci --prefix $package
+    if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed for $package" }
+}
+```
+
+The template starts with all nine servers disabled. Set the named environment variables through your existing credential setup and start Codex from a session that inherits them. Enable one server at a time, restart Codex, and check tool discovery and the corresponding smoke test. For the JARVIS HTTP server, use the existing bearer token as `JARVIS_MCP_TOKEN`. For Neon, enable the entry and use `codex mcp login neon` under the Windows account that will use it.
+
+| Server | Smoke test |
+| --- | --- |
+| Playwright | Open a benign public page in an isolated session and verify the blocked-origin policy with a controlled local address. |
+| Stripe | Verify tool discovery and a list operation with a restricted test-mode key. |
+| Calendly | Call `calendly_whoami` and confirm that the scheduling-link write tool is absent. |
+| Supabase | Confirm that the `--read-only` argument is active and list the expected projects or schemas. |
+| LinkedIn | Call `linkedin_whoami` and confirm that posting tools are absent. |
+| Instagram | Call `instagram_whoami` and confirm that publishing tools are absent. |
+| JARVIS | Start the existing local server and verify authenticated tool discovery. Review the catalog before invoking tools. |
+| Vercel | Call `vercel_whoami` and confirm that promote, rollback, redeploy, and environment writes are absent. |
+| Neon | List the expected projects after OAuth and leave database writes untested during this pass. |
+
+Use the narrowest available credentials when a server also exposes write tools. The template preserves Playwright isolation and its blocked-origin list and Supabase's read-only flag. Calendly link creation, LinkedIn posting, Instagram publishing, and Vercel writes are filtered out in Codex. LinkedIn and Instagram posting flags and Vercel's write flag are pinned off. Inspect the effective tool catalog before using any migrated server.
+
 ## Remaining permission checks
 
-- Inventory the other nine servers in `.mcp.json`. Each needs a Codex registration and a safe test under your Windows account. Use environment-variable bindings for tokens and preserve each integration's existing restrictions.
+- Complete the Windows smoke tests for each staged MCP server.
 - Claude-hosted connectors need their Codex counterparts and separate account authorization. Keep email send, reply, and forward actions blocked as required by the Claude deny rules.
 - Port and test the file, shell, and Vercel restrictions in `.claude/settings.json` before relying on equivalent enforcement. Check the agent dispatch guard, prompt handoff, and stop behavior separately. Instructions in `AGENTS.md` guide the agent.
 - Interactive Codex setup leaves the Windows scheduled jobs on their existing launchers. Test a read-only job under its scheduled identity before migrating jobs with external effects.
