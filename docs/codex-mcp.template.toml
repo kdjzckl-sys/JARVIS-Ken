@@ -1,0 +1,66 @@
+# Copy the desired tables into the general Codex profile after reviewing the setup guide.
+# Set cwd for each stdio server to the absolute path of the JARVIS checkout.
+
+[mcp_servers.playwright]
+enabled = false
+command = "node"
+cwd = 'C:\Users\lionelke\Downloads\JARVIS'
+args = ["./mcp-servers/node_modules/@playwright/mcp/cli.js","--isolated","--blocked-origins","localhost;127.0.0.1;[::1];169.254.169.254;10.0.0.0/8;172.16.0.0/12;192.168.0.0/16"]
+
+[mcp_servers.stripe]
+enabled = false
+command = "node"
+cwd = 'C:\Users\lionelke\Downloads\JARVIS'
+args = ["./mcp-servers/node_modules/@stripe/mcp/dist/index.js"]
+env_vars = ["STRIPE_SECRET_KEY"]
+
+[mcp_servers.calendly]
+enabled = false
+disabled_tools = ["calendly_create_scheduling_link"]
+command = "node"
+cwd = 'C:\Users\lionelke\Downloads\JARVIS'
+args = ["./jarvis-mcp-calendly/index.mjs"]
+env_vars = ["CALENDLY_TOKEN"]
+
+[mcp_servers.supabase]
+enabled = false
+command = "node"
+cwd = 'C:\Users\lionelke\Downloads\JARVIS'
+args = ["./mcp-servers/node_modules/@supabase/mcp-server-supabase/dist/transports/stdio.js","--read-only"]
+env_vars = ["SUPABASE_ACCESS_TOKEN"]
+
+[mcp_servers.linkedin]
+enabled = false
+disabled_tools = ["linkedin_create_text_post","linkedin_post_video"]
+command = "node"
+cwd = 'C:\Users\lionelke\Downloads\JARVIS'
+args = ["./jarvis-mcp-linkedin/index.mjs"]
+env_vars = ["LINKEDIN_ACCESS_TOKEN"]
+env = { LINKEDIN_ALLOW_POST = "0" }
+
+[mcp_servers.instagram]
+enabled = false
+disabled_tools = ["instagram_publish_reel","instagram_publish_image"]
+command = "node"
+cwd = 'C:\Users\lionelke\Downloads\JARVIS'
+args = ["./jarvis-mcp-instagram/index.mjs"]
+env_vars = ["INSTAGRAM_ACCESS_TOKEN","INSTAGRAM_MEDIA_STORE","INSTAGRAM_MEDIA_ROOTS"]
+env = { INSTAGRAM_ALLOW_POST = "0" }
+
+[mcp_servers.jarvis]
+enabled = false
+url = "http://127.0.0.1:3333/"
+bearer_token_env_var = "JARVIS_MCP_TOKEN"
+
+[mcp_servers.vercel]
+enabled = false
+command = "node"
+cwd = 'C:\Users\lionelke\Downloads\JARVIS'
+args = ["./jarvis-mcp-vercel/index.mjs"]
+env_vars = ["VERCEL_TOKEN"]
+disabled_tools = ["vercel_promote", "vercel_rollback", "vercel_redeploy", "vercel_set_env"]
+env = { VERCEL_ALLOW_WRITE = "0" }
+
+[mcp_servers.neon]
+enabled = false
+url = "https://mcp.neon.tech/mcp"
