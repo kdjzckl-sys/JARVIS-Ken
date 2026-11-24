@@ -34,6 +34,8 @@ codex mcp add jarvis-calendar --env CALENDAR_ALLOW_WRITE=0 -- $node $calendar
 codex mcp list
 ```
 
+For the four ICS slots, add `env_vars = ["CAL_ICS_SCHOOL", "CAL_ICS_PERSONAL", "CAL_ICS_BUSINESS", "CAL_ICS_CALENDLY"]` under `[mcp_servers.jarvis-calendar]` in the general profile. Follow [calendar account setup](../jarvis-mcp-calendar/SETUP.md) for the private feed URLs and Google and Microsoft account authorization.
+
 Restart Codex and ask it to call `calendar_accounts` to confirm dry-run mode and report account availability. The cloud test verified server initialization, tool discovery, and dry-run mode. Verify account access under the Windows account that owns the existing calendar configuration. Remove this registration with `codex mcp remove jarvis-calendar` when you switch back.
 
 ## Stage the other nine MCP integrations
@@ -64,6 +66,22 @@ The template starts with all nine servers disabled. Set the named environment va
 | Neon | List the expected projects after OAuth and leave database writes untested during this pass. |
 
 Use the narrowest available credentials when a server also exposes write tools. The template preserves Playwright isolation and its blocked-origin list and Supabase's read-only flag. Calendly link creation, LinkedIn posting, Instagram publishing, and Vercel writes are filtered out in Codex. LinkedIn and Instagram posting flags and Vercel's write flag are pinned off. Inspect the effective tool catalog before using any migrated server.
+
+### Windows OAuth alternatives
+
+The Windows general profile uses the official hosted endpoints below for Stripe and Supabase. Use each table in place of its stdio entry. Run `codex mcp login stripe` and `codex mcp login supabase` from the general profile. Select a Stripe sandbox for the smoke test. Check `list_products` and `list_projects` after signing in. The Supabase URL requests read-only access.
+
+```toml
+[mcp_servers.stripe]
+url = "https://mcp.stripe.com"
+enabled_tools = ["get_stripe_account_info", "list_products"]
+
+[mcp_servers.supabase]
+url = "https://mcp.supabase.com/mcp?read_only=true&features=account,database,docs"
+enabled_tools = ["list_projects", "list_tables", "list_extensions", "list_migrations", "search_docs"]
+```
+
+Playwright's host globs cover direct requests. Its upstream origin filter does not enforce network isolation across redirects. Keep the existing OS-level network controls where isolation is required.
 
 ## Remaining permission checks
 
